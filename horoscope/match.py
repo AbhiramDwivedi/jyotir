@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from .chart import NAKSHATRAS, SIGNS, SIGN_LORDS, relationship
+from .render import render_match  # noqa: F401 (moved to render.py; kept importable here)
 
 # 1. Varna by Moon sign: water=Brahmin, fire=Kshatriya, earth=Vaishya, air=Shudra.
 VARNA_NAMES = ["Shudra", "Vaishya", "Kshatriya", "Brahmin"]   # rank 0..3
@@ -156,27 +157,3 @@ def guna_milan(groom: dict, bride: dict) -> dict:
         "kootas": kootas, "total": total, "max": 36,
         "nadi_dosha": gn == bn, "bhakoot_dosha": bhakoot_bad,
     }
-
-
-def render_match(groom_name: str, bride_name: str, res: dict) -> str:
-    L = [f"# Guna Milan: {groom_name} (groom) x {bride_name} (bride)", ""]
-    L.append(f"- Groom Moon: {res['groom']['sign']}, {res['groom']['nakshatra']}")
-    L.append(f"- Bride Moon: {res['bride']['sign']}, {res['bride']['nakshatra']}")
-    L.append("")
-    L.append("| Koota | Score | Max | Reason |")
-    L.append("|---|---|---|---|")
-    for x in res["kootas"]:
-        L.append(f"| {x['koota']} | {x['score']:g} | {x['max']} | {x['reason']} |")
-    L.append(f"| **Total** | **{res['total']:g}** | **36** | |")
-    L.append("")
-    flags = []
-    if res["nadi_dosha"]:
-        flags.append("**Nadi dosha** (same Nadi)")
-    if res["bhakoot_dosha"]:
-        flags.append("**Bhakoot dosha** (2/12, 5/9 or 6/8 sign relation)")
-    L.append("Doshas: " + (", ".join(flags) if flags else "none flagged") + ".")
-    L.append("")
-    L.append("_Scored with standard North Indian Ashtakoota tables; commonly cited exceptions "
-             "(cancellations) exist and are not applied here._")
-    L.append("")
-    return "\n".join(L)

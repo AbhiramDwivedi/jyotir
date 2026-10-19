@@ -7,11 +7,10 @@ from datetime import date, datetime, timedelta
 
 import swisseph as swe
 
+from .signs import PLANET_ABBR, PLANETS, SIGN_ABBR, SIGNS  # noqa: F401 (re-exported)
+
 FLAGS = swe.FLG_SIDEREAL | swe.FLG_SPEED | swe.FLG_MOSEPH
 
-SIGNS = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo",
-         "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"]
-SIGN_ABBR = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag", "Cap", "Aqu", "Pis"]
 SIGN_LORDS = ["Mars", "Venus", "Mercury", "Moon", "Sun", "Mercury",
               "Venus", "Mars", "Jupiter", "Saturn", "Saturn", "Jupiter"]
 
@@ -31,9 +30,6 @@ DASHA_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7,
                "Rahu": 18, "Jupiter": 16, "Saturn": 19, "Mercury": 17}
 YEAR_DAYS = 365.25
 
-PLANETS = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"]
-PLANET_ABBR = {"Sun": "Su", "Moon": "Mo", "Mars": "Ma", "Mercury": "Me", "Jupiter": "Ju",
-               "Venus": "Ve", "Saturn": "Sa", "Rahu": "Ra", "Ketu": "Ke"}
 SWE_IDS = {"Sun": swe.SUN, "Moon": swe.MOON, "Mars": swe.MARS, "Mercury": swe.MERCURY,
            "Jupiter": swe.JUPITER, "Venus": swe.VENUS, "Saturn": swe.SATURN}
 
@@ -73,7 +69,7 @@ ENEMIES = {
     "Saturn": {"Sun", "Moon", "Mars"},
 }
 
-MANGAL_HOUSES = {1, 2, 4, 7, 8, 12}
+MANGAL_HOUSES = {1, 4, 7, 8, 12}   # North Indian set (South Indian adds house 2)
 
 
 def relationship(planet: str, other: str) -> str:

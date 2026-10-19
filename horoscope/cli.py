@@ -1,4 +1,4 @@
-"""Command line: `horoscope chart ...` and `horoscope match GROOM BRIDE`."""
+"""Command line: `horoscope chart ...`, `horoscope match GROOM BRIDE`, `horoscope pdf SLUG`."""
 
 from __future__ import annotations
 
@@ -10,9 +10,11 @@ from datetime import datetime
 from pathlib import Path
 
 from .chart import compute_chart
+from .export import ExportError, export
 from .match import guna_milan, moon_of, render_match
 from .place import ROOT, resolve_place, resolve_timezone, to_utc
 from .render import render_chart
+from .styles import DEFAULT_STYLE, names as style_names
 
 CHARTS_DIR = ROOT / "charts"
 
@@ -56,13 +58,32 @@ def cmd_chart(a: argparse.Namespace) -> int:
     data = build_chart(a.name, a.date, a.time, a.place, a.lat, a.lon, a.tz, a.true_node)
     slug = slugify(a.name)
     CHARTS_DIR.mkdir(parents=True, exist_ok=True)
-    md = render_chart(data)
+    md = render_chart(data, a.style)
     (CHARTS_DIR / f"{slug}.json").write_text(json.dumps(data, indent=2, ensure_ascii=False),
                                              encoding="utf-8")
     (CHARTS_DIR / f"{slug}.md").write_text(md, encoding="utf-8")
     print(md)
     print(f"Saved charts/{slug}.json and charts/{slug}.md")
+    if a.pdf:
+        return _write_pdf("chart", data, CHARTS_DIR / f"{slug}.pdf", style=a.style)
     return 0
+
+
+def _write_pdf(kind: str, data: dict, path: Path, **opts) -> int:
+    try:
+        export(kind, "pdf", data, path, **opts)
+    except ExportError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    print(f"Saved {_rel(path)}")
+    return 0
+
+
+def _rel(path: Path) -> str:
+    try:
+        return path.resolve().relative_to(ROOT).as_posix()
+    except ValueError:
+        return str(path)
 
 
 def _load(slug: str) -> dict:
@@ -80,7 +101,20 @@ def cmd_match(a: argparse.Namespace) -> int:
     out.write_text(md, encoding="utf-8")
     print(md)
     print(f"Saved charts/{out.name}")
+    if a.pdf:
+        return _write_pdf("match", {"groom": g, "bride": b, "result": res},
+                          out.with_suffix(".pdf"))
     return 0
+
+
+def cmd_pdf(a: argparse.Namespace) -> int:
+    out = Path(a.output) if a.output else CHARTS_DIR / f"{a.slug}.pdf"
+    return _write_pdf("chart", _load(a.slug), out, style=a.style)
+
+
+def _style_arg(parser: argparse.ArgumentParser) -> None:
+    parser.add_argument("--style", choices=style_names(), default=DEFAULT_STYLE,
+                        help=f"chart diagram style (default {DEFAULT_STYLE})")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,12 +132,21 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("--lon", type=float)
     c.add_argument("--tz", help="IANA zone, fixed offset like +05:30, or LMT")
     c.add_argument("--true-node", action="store_true", help="use true node for Rahu/Ketu")
+    _style_arg(c)
+    c.add_argument("--pdf", action="store_true", help="also write charts/<slug>.pdf")
     c.set_defaults(func=cmd_chart)
 
     m = sub.add_parser("match", help="Ashtakoota Guna Milan between two saved charts")
     m.add_argument("groom", help="groom chart slug")
     m.add_argument("bride", help="bride chart slug")
+    m.add_argument("--pdf", action="store_true", help="also write the match report as PDF")
     m.set_defaults(func=cmd_match)
+
+    p = sub.add_parser("pdf", help="write a PDF for a saved chart")
+    p.add_argument("slug", help="chart slug (charts/<slug>.json)")
+    _style_arg(p)
+    p.add_argument("-o", "--output", help="output path (default charts/<slug>.pdf)")
+    p.set_defaults(func=cmd_pdf)
 
     a = ap.parse_args(argv)
     return a.func(a)
