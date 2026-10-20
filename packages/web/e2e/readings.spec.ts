@@ -132,7 +132,9 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
     await page.emulateMedia({ media: 'print' });
     const lower = page.locator('[data-testid="more-detail"] [data-testid="finding"]').first();
     await expect(lower).toBeVisible();
-    await expect(lower.getByTestId('role-label')).toContainText('Already outweighed by the finding above');
+    await expect(lower.getByTestId('role-label')).toContainText(
+      'Already outweighed by the finding above',
+    );
     await expect(why.getByTestId('why-source')).toBeVisible();
     await expect(why.getByText('Source:')).toBeVisible();
     await expect(why.getByTestId('why-verse').first()).toBeHidden();
