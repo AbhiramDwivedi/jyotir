@@ -336,5 +336,6 @@
   "mangal.popularAbsent": "Mars is not in a mangal house from the lagna, the Moon or Venus.",
   "mangal.popular.none": "Neither partner has it by this count.",
   "mangal.popular.oneSided": "One partner has it by this count.",
-  "mangal.popular.both": "Both partners have it by this count."
+  "mangal.popular.both": "Both partners have it by this count.",
+  "place.credit": "Place data © <geo>GeoNames</geo> (CC BY 4.0), modified; searched on this device."
 }

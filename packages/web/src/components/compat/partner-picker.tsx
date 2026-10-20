@@ -29,9 +29,10 @@ export function PartnerPicker({
   onChange: (s: ShareV1 | undefined) => void;
 }) {
   const uid = useId();
-  const [mode, setMode] = useState<'saved' | 'form'>(saved.length > 0 ? 'saved' : 'form');
+  const [mode, setMode] = useState<'saved' | 'form' | undefined>(undefined);
   const title = role === 'groom' ? t('compat.groom') : t('compat.bride');
-  const effectiveMode = saved.length === 0 ? 'form' : mode;
+  // default to the saved list once storage has been read (it loads after mount)
+  const effectiveMode = saved.length === 0 ? 'form' : (mode ?? 'saved');
   return (
     <Card data-testid={`partner-${role}`} aria-labelledby={`${uid}-title`}>
       <CardHeader>

@@ -52,22 +52,25 @@ export function DashaTimeline({
                 </span>
               </summary>
               <ul className="grid gap-1 px-4 pb-3 sm:grid-cols-2">
-                {antardashas.map((ad) => (
-                  <li
-                    key={`${ad.lord}-${ad.start.earliest}`}
-                    className={
-                      'flex justify-between gap-2 rounded px-2 py-1 text-sm ' +
-                      (isCurrent(ad, current, asOfIso) ? 'bg-accent font-semibold' : '')
-                    }
-                  >
-                    <span>
-                      {md.lord}/{ad.lord}
-                    </span>
-                    <span className="text-muted-foreground tabular-nums">
-                      {fmtBounds(ad.start)}
-                    </span>
-                  </li>
-                ))}
+                {antardashas.map((ad) => {
+                  const cur = isCurrent(ad, current, asOfIso);
+                  return (
+                    <li
+                      key={`${ad.lord}-${ad.start.earliest}`}
+                      className={
+                        'flex justify-between gap-2 rounded px-2 py-1 text-sm ' +
+                        (cur ? 'bg-accent font-semibold' : '')
+                      }
+                    >
+                      <span>
+                        {md.lord}/{ad.lord}
+                      </span>
+                      <span className={cur ? 'tabular-nums' : 'text-muted-foreground tabular-nums'}>
+                        {fmtBounds(ad.start)}
+                      </span>
+                    </li>
+                  );
+                })}
               </ul>
             </details>
           </li>

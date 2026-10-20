@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { t } from '../../i18n';
+import { rich } from '../../i18n/rich';
+import { GEONAMES_URL } from '../../lib/site';
 import { placeLabel, type Place, type PlaceSearch } from '../../lib/places';
 import { cn } from '../../lib/utils';
 import { Input } from '../ui/input';
@@ -63,7 +65,7 @@ export function PlaceCombobox({
         (r) => {
           if (n !== seq.current) return;
           setResults(r);
-          setActive(r.length > 0 ? 0 : -1);
+          setActive(-1);
           setStatus('done');
         },
         () => {
@@ -185,6 +187,17 @@ export function PlaceCombobox({
           ? t('place.count', { n: results.length })
           : null}
       </p>
+      {showList ? (
+        <p className="text-xs text-muted-foreground">
+          {rich('place.credit', {
+            geo: (x) => (
+              <a href={GEONAMES_URL} className="underline">
+                {x}
+              </a>
+            ),
+          })}
+        </p>
+      ) : null}
       {status === 'error' || (status === 'done' && results.length === 0) ? (
         <button
           type="button"
