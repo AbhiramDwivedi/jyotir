@@ -143,7 +143,7 @@ test.describe('compatibility', () => {
     await expect(rows).toHaveCount(8);
     await expect(rows.first()).toContainText('Varna');
     await expect(rows.first()).toContainText(/of 1/);
-    await expect(rows.first()).toContainText('Why:');
+    await expect(rows.first()).toContainText("The groom's varna is");
     await expect(page.getByTestId('exceptions')).toBeVisible();
     await expect(page.getByTestId('mangal-classical')).toContainText('BPHS 80.47');
     await expect(page.getByTestId('mangal-popular')).toContainText(
@@ -204,7 +204,8 @@ test.describe('print', () => {
       await expect(hidden).toBeHidden();
     await expect(page.getByTestId('print-header')).toBeVisible();
     await expect(page.getByTestId('print-header')).toContainText('Jawaharlal Nehru');
-    await expect(page.getByTestId('print-header')).toContainText('fingerprint');
+    await expect(page.getByTestId('print-header')).not.toContainText('fingerprint');
+    await expect(page.getByTestId('provenance')).toContainText('fingerprint');
     await expect(page.getByTestId('print-footer')).toBeVisible();
     await expect(page.getByTestId('print-footer')).toContainText('GeoNames');
     await expect(page.getByTestId('chart-D1')).toBeVisible();

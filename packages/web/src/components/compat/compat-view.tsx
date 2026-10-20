@@ -18,8 +18,13 @@ import {
   type MangalSpan,
   type PairView,
 } from '../../lib/compat-model';
+import { keepParenWithWord } from '../../lib/readings-model';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+
+/** "MC 6.33" -> "Muhurta Chintamani 6.33": the work by name and the verse; no e-text locator. */
+export const citeMc = (text: string, locator: string): string =>
+  `${text} ${locator.replace(/^MC\s+/, '')}`;
 
 /** Score of max as a bar (decorative) plus text. Never a percentage. */
 function ScoreBar({ score, max }: { score: number; max: number }) {
@@ -49,13 +54,13 @@ function KootaRow({ k }: { k: KootaResult }) {
         <span className="font-semibold">{k.koota}</span>
         <ScoreBar score={k.score} max={k.max} />
       </div>
-      <p className="text-sm">{t('compat.reason', { detail: k.detail })}</p>
+      <p className="text-sm">{keepParenWithWord(t('compat.reason', { detail: k.detail }))}</p>
       {k.dosha ? (
         <p className="text-sm" data-testid="raw-dosha">
           <Badge variant="warning" className="mr-2">
             {t('compat.doshaBadge')}
-          </Badge>
-          {t('compat.doshaRule', { rule: DOSHA_RULES[k.koota] })}
+          </Badge>{' '}
+          {keepParenWithWord(t('compat.doshaRule', { rule: DOSHA_RULES[k.koota] }))}
           {k.doshaCancelled ? ` ${t('compat.doshaCancelledNote')}` : ''}
         </p>
       ) : null}
@@ -93,13 +98,13 @@ function Exceptions({ r }: { r: AshtakootaResult }) {
               data-testid="exception"
             >
               <p className="font-semibold">
-                {t('compat.exceptionTitle', { koota: e.koota, locator: e.source.locator })}
+                {t('compat.exceptionTitle', {
+                  koota: e.koota,
+                  source: citeMc(e.source.text, e.source.locator),
+                })}
               </p>
               <p>{t('compat.exceptionCondition', { condition: e.condition })}</p>
-              <p className="text-muted-foreground">
-                {t('compat.exceptionSource', { text: e.source.text, etext: e.source.etext })}{' '}
-                {t('compat.draft')}
-              </p>
+              <p className="text-muted-foreground">{t('compat.draft')}</p>
               {e.reading ? (
                 <p className="mt-1" data-testid="interpretation-note">
                   <span className="font-semibold">{t('compat.interpretationNote')}</span>{' '}
@@ -119,7 +124,7 @@ function Exceptions({ r }: { r: AshtakootaResult }) {
               {t('compat.unevaluated', {
                 koota: u.koota,
                 reason: u.reason,
-                locator: u.source.locator,
+                source: citeMc(u.source.text, u.source.locator),
               })}
             </li>
           ))}
@@ -214,7 +219,7 @@ function Mangal({ model, names }: { model: CompatModel; names: readonly [string,
             ))}
           </ul>
           <p className="text-xs text-muted-foreground">
-            {t('mangal.source', { etext: BPHS_80_47.etext })}
+            {t('mangal.source', { locator: BPHS_80_47.locator })}
           </p>
         </CardContent>
       </Card>
@@ -290,6 +295,9 @@ export function CompatView({
             {model.totals.length > 1
               ? t('compat.totalUncertain', { total: totalText, max: 36 })
               : t('compat.total', { total: totalText, max: 36 })}
+          </p>
+          <p className="text-base" data-testid="compat-verdict-note">
+            {Math.min(...model.totals) < 18 ? t('compat.lowScore') : t('compat.highScore')}
           </p>
           <p className="text-base">{t('compat.explain')}</p>
           <p className="text-sm text-muted-foreground">{t('compat.roles')}</p>

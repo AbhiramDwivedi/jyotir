@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { t } from '../../i18n';
 import { compatModel } from '../../lib/compat-model';
 import { EngineCrash, engineClient } from '../../lib/engine-client';
+import { withinDashaCycle } from '../../lib/birth-form';
 import { friendlyError } from '../../lib/friendly';
 import { decodePair, encodePair, type PairV1 } from '../../lib/pair-link';
 import { toBirthInput, type ShareV1 } from '../../lib/share-link';
@@ -34,7 +35,7 @@ async function factsFor(
   share: ShareV1,
 ): Promise<{ ok: true; facts: FullFacts } | { ok: false; calc: Calc }> {
   try {
-    const r = await engineClient().facts(toBirthInput(share));
+    const r = await engineClient().facts(toBirthInput(withinDashaCycle(share).share));
     if (r.ok) return { ok: true, facts: r.value };
     const amb = ambiguityOf(r.diagnostics);
     if (amb && share.ambiguityChoice === undefined)
@@ -128,7 +129,6 @@ export function CompatibilityPage() {
         <PrintHeader
           title={t('compat.printTitle', { a: names[0], b: names[1] })}
           details={`${names[0]}: ${birthLine(calc.pair.groom)} — ${names[1]}: ${birthLine(calc.pair.bride)}`}
-          provenance={provenanceLine(calc.groom)}
         />
       ) : null}
       <header className="screen-only flex flex-col gap-2">
@@ -177,9 +177,9 @@ export function CompatibilityPage() {
           <CompatView model={model} names={names} />
           <PersonReadings pair={calc.pair} names={names} />
           <PairShareCard pair={calc.pair} />
-          <p className="text-sm text-muted-foreground" data-testid="provenance">
+          <footer className="text-sm text-muted-foreground" data-testid="provenance">
             {provenanceLine(calc.groom)}
-          </p>
+          </footer>
         </>
       ) : null}
     </div>
