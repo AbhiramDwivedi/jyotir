@@ -26,7 +26,15 @@ import {
   summaryClauses,
   traceRenders,
 } from '../src/index.js';
-import type { Args, AssembledReport, ReportFacts, ReportOptions } from '../src/index.js';
+import type {
+  Args,
+  AssembledReport,
+  GlossaryEntry,
+  ReportFacts,
+  ReportOptions,
+  Text,
+} from '../src/index.js';
+import { familyLineOrder } from '../src/report/order.js';
 import { doubledWord, lintProblems } from './lint.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
@@ -881,5 +889,92 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     )?.[2];
     expect(f?.lines).toEqual([]);
     expect(f?.stateLabel.text).toBe('No deciding finding');
+  });
+});
+
+describe('M3e item 6: glossary terms marked by predict at their first use', () => {
+  const g = glossary('en');
+  const byId = new Map(g.map((x) => [x.id, x]));
+  /** The texts of each part of a report (a domain, the periods, the popular block), in reading order. */
+  function sections(r: AssembledReport): Text[][] {
+    const out: Text[][] = [];
+    for (const d of r.domains) {
+      const s: Text[] = [];
+      for (const t of [d.timeSensitive, d.summary, d.mergeNote, d.timeNeeded]) if (t) s.push(t);
+      for (const f of d.families) {
+        const { deciding, more } = familyLineOrder(f);
+        s.push(...deciding.map((l) => l.text), ...f.notes, ...more.map((l) => l.text));
+      }
+      out.push(s);
+    }
+    for (const t of r.timing) {
+      const s: Text[] = [];
+      if (t.intro) s.push(t.intro);
+      if (t.none) s.push(t.none);
+      for (const l of t.lines) s.push(l.text, l.why);
+      out.push(s);
+    }
+    out.push([r.popularBlock.text]);
+    return out;
+  }
+  const all = [...REVIEW.map(([, r]) => r), ...SWEEP.slice(0, 60)];
+  /** The entry occurs in the text somewhere not covered by a term marked there. */
+  const freeUse = (e: GlossaryEntry | undefined, t: Text): boolean =>
+    (e?.match ?? []).some((m) =>
+      [...t.text.matchAll(new RegExp(m, 'gi'))].some(
+        (r) => !(t.terms ?? []).some((u) => r.index < u.end && u.start < r.index + r[0].length),
+      ),
+    );
+
+  it('each marked term is the words of its entry, once per part, and the first use in reading order', () => {
+    for (const r of all)
+      for (const s of sections(r)) {
+        const seen = new Set<string>();
+        s.forEach((t, i) => {
+          let at = 0;
+          for (const u of t.terms ?? []) {
+            const e = byId.get(u.id);
+            expect(e, u.id).toBeDefined();
+            const words = t.text.slice(u.start, u.end);
+            expect(
+              e?.match.some((m) => new RegExp(`^(?:${m})$`, 'i').test(words)),
+              `${u.id}: "${words}"`,
+            ).toBe(true);
+            expect(u.start).toBeGreaterThanOrEqual(at);
+            at = u.end;
+            expect(seen.has(u.id), `${u.id} marked twice`).toBe(false);
+            seen.add(u.id);
+            // no earlier text of this part uses the term where it is free to be marked
+            for (const earlier of s.slice(0, i))
+              expect(freeUse(e, earlier), `${u.id} occurs before its mark`).toBe(false);
+          }
+        });
+      }
+  });
+
+  it('every text a reader sees carries its terms, and report.glossary is their union in glossary order', () => {
+    for (const r of all) {
+      const ids = new Set(
+        sections(r).flatMap((s) => s.flatMap((t) => (t.terms ?? []).map((u) => u.id))),
+      );
+      for (const s of sections(r)) for (const t of s) expect(t.terms, t.id).toBeDefined();
+      expect(r.glossary).toEqual(g.map((x) => x.id).filter((id) => ids.has(id)));
+    }
+  });
+
+  it('house and lord are glossed only as a numbered house and a house lord, not every use', () => {
+    const house = byId.get('glossary.house');
+    const lord = byId.get('glossary.lord');
+    const hit = (e: GlossaryEntry | undefined, s: string) =>
+      e?.match.some((m) => new RegExp(m, 'i').test(s)) ?? false;
+    expect(hit(house, 'Saturn sits in your seventh house')).toBe(true);
+    expect(hit(house, 'it rules good houses whatever its nature')).toBe(false);
+    expect(hit(house, 'Mars is in such a house from it')).toBe(false);
+    expect(hit(lord, 'the lord of your seventh house is under strain')).toBe(true);
+    expect(hit(lord, 'your lagna lord')).toBe(true);
+    expect(hit(lord, 'the period of the seventh lord')).toBe(true);
+    expect(hit(lord, 'the lord of the period')).toBe(false);
+    expect(hit(byId.get('glossary.bphs'), 'Parashara says')).toBe(false);
+    expect(hit(byId.get('glossary.bphs'), '(BPHS 18.1)')).toBe(true);
   });
 });

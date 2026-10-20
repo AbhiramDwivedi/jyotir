@@ -113,6 +113,7 @@ export type {
 // ---- M4b (readings): the assembled report, its glossary and the provenance records behind it.
 // buildReport runs in the worker only (the composition root); the page receives the result.
 export { buildReport } from './report/build.js';
+export { familyLineOrder, isLowerLine } from './report/order.js';
 export type {
   AssembledReport,
   DomainReport,
@@ -124,7 +125,7 @@ export type {
   TimingLine,
   TimingReport,
 } from './report/build.js';
-export type { ContentLocale, Text } from './report/content.js';
+export type { ContentLocale, TermUse, Text } from './report/content.js';
 export type { TimingReading } from './timing/marriage.js';
 export type { PopularMangal } from './popular/mangal.js';
 export type { DomainState, FamilyState, ReviewStatus, RuleMatch } from '@jyotir/engine';

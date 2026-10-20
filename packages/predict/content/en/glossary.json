@@ -25,7 +25,9 @@
       "term": "House",
       "sanskrit": "bhava (भाव)",
       "text": "One of the twelve divisions of the chart, each ruling a part of life; here each house is one whole sign.",
-      "match": ["\\bhouses?\\b"],
+      "match": [
+        "\\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) house\\b"
+      ],
       "status": "draft",
       "sourceRefs": []
     },
@@ -34,7 +36,11 @@
       "term": "Lord",
       "sanskrit": "adhipati, -pa (अधिपति)",
       "text": "The planet that rules the sign on a house; the house is read partly through its lord's condition.",
-      "match": ["\\blord\\b"],
+      "match": [
+        "\\blord of (?:your|the|its) (?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) )?house\\b",
+        "\\blagna lord\\b",
+        "\\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) lord\\b"
+      ],
       "status": "draft",
       "sourceRefs": []
     },
@@ -178,7 +184,7 @@
       "term": "BPHS (Parashara)",
       "sanskrit": "Brihat Parashara Hora Shastra",
       "text": "The classical Sanskrit treatise on astrology ascribed to the sage Parashara; cited as BPHS chapter.verse.",
-      "match": ["\\bBPHS\\b", "\\bParashara\\b"],
+      "match": ["\\bBPHS\\b"],
       "status": "draft",
       "sourceRefs": []
     },

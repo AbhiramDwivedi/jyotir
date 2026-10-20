@@ -1,14 +1,16 @@
 /**
  * Pure view model for the readings (M4b): verdict tones, how a family's lines split into
- * deciding lines and 'More detail', the reader-facing source of a finding, and where the
- * glossary terms sit in a text. The text itself comes from predict's catalogue unchanged.
+ * deciding lines and 'More detail', the reader-facing source of a finding, and the segments
+ * of a text at the glossary terms predict marked on it. The text itself comes from predict's catalogue unchanged.
  */
+import { familyLineOrder } from '@jyotir/predict/src/api';
 import type {
   DomainState,
   FamilyReport,
   FindingLine,
   GlossaryEntry,
   ProvenanceSource,
+  Text,
 } from '@jyotir/predict/src/api';
 import { t, type MessageKey } from '../i18n';
 
@@ -31,34 +33,14 @@ export function verdictTone(state: DomainState): VerdictTone {
   }
 }
 
-/**
- * Lines that are 'counted for less' (shown under More detail): lower rung, outweighed, or
- * counted under another heading. A line counted under another heading without a role label
- * (the same graha's condition, said once) is itself the explanation and stays visible.
- */
-export const isLowerLine = (l: FindingLine): boolean =>
-  l.role === 'lower-rung' ||
-  l.role === 'outweighed' ||
-  (l.role === 'counted-under' && l.roleLabel !== undefined);
-
 export interface FamilyLines {
   /** The lines that decided, the notes counted elsewhere, then those holding only at another birth time. */
   readonly deciding: readonly FindingLine[];
   readonly more: readonly FindingLine[];
 }
 
-export function familyLines(f: FamilyReport): FamilyLines {
-  const pick = (want: (l: FindingLine) => boolean) =>
-    f.lines.filter((l) => !isLowerLine(l) && want(l));
-  return {
-    deciding: [
-      ...pick((l) => l.role === 'counted'),
-      ...pick((l) => l.role === 'counted-under'),
-      ...pick((l) => l.role === 'alternative'),
-    ],
-    more: f.lines.filter(isLowerLine),
-  };
-}
+/** Deciding lines and 'More detail', in predict's reading order (the order its glossary marks follow). */
+export const familyLines = (f: FamilyReport): FamilyLines => familyLineOrder(f);
 
 /** A family is shown when it has something to say (as predict's plain-text rendering). */
 export const familyShown = (f: FamilyReport): boolean =>
@@ -93,54 +75,23 @@ export const verseCite = (s: ProvenanceSource): string =>
 /** A run of text, or a glossary term to underline. */
 export type Segment = string | { readonly entry: GlossaryEntry; readonly text: string };
 
-interface Hit {
-  readonly start: number;
-  readonly end: number;
-  readonly entry: GlossaryEntry;
-}
-
 /**
- * Splits several texts (in reading order) into segments, marking each glossary term the first
- * time it occurs across them, so a card underlines a term once and not on every line.
+ * Splits one text into segments at the glossary terms predict marked on it (Text.terms: each
+ * term at its first use in its part of the report), so the web never re-runs the patterns.
  */
-export function markTerms(
-  texts: readonly string[],
-  entries: readonly GlossaryEntry[],
-): Segment[][] {
-  const seen = new Set<string>();
-  return texts.map((text) => {
-    const hits: Hit[] = [];
-    for (const entry of entries) {
-      if (seen.has(entry.id)) continue;
-      let best: Hit | undefined;
-      for (const m of entry.match) {
-        const re = new RegExp(m, 'gi');
-        for (let r = re.exec(text); r; r = re.exec(text)) {
-          if (r[0].length === 0) break;
-          const h = { start: r.index, end: r.index + r[0].length, entry };
-          const free = !hits.some((x) => h.start < x.end && x.start < h.end);
-          if (free) {
-            if (!best || h.start < best.start) best = h;
-            break;
-          }
-        }
-      }
-      if (best) {
-        hits.push(best);
-        seen.add(entry.id);
-      }
-    }
-    hits.sort((a, b) => a.start - b.start);
-    const out: Segment[] = [];
-    let at = 0;
-    for (const h of hits) {
-      if (h.start > at) out.push(text.slice(at, h.start));
-      out.push({ entry: h.entry, text: text.slice(h.start, h.end) });
-      at = h.end;
-    }
-    if (at < text.length) out.push(text.slice(at));
-    return out;
-  });
+export function segmentsOf(text: Text, entries: readonly GlossaryEntry[]): Segment[] {
+  const byId = new Map(entries.map((e) => [e.id, e]));
+  const out: Segment[] = [];
+  let at = 0;
+  for (const u of text.terms ?? []) {
+    const entry = byId.get(u.id);
+    if (!entry || u.start < at) continue;
+    if (u.start > at) out.push(text.text.slice(at, u.start));
+    out.push({ entry, text: text.text.slice(u.start, u.end) });
+    at = u.end;
+  }
+  if (at < text.text.length) out.push(text.text.slice(at));
+  return out;
 }
 
 /** The anchor id of a glossary entry in the page's glossary section. */

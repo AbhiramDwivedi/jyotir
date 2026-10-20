@@ -34,7 +34,8 @@ import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
 import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
-import { catalog, glossaryIdsIn, render } from './content.js';
+import { catalog, glossary, render, termUses } from './content.js';
+import { familyLineOrder } from './order.js';
 
 export type ReportFacts = FactsSource & Pick<Facts, 'dasha' | 'provenance'>;
 
@@ -123,7 +124,10 @@ export interface AssembledReport extends Report {
   readonly domains: readonly DomainReport[];
   readonly timing: readonly TimingReport[];
   readonly popularBlock: PopularBlock;
-  /** Ids of the glossary entries (content/<locale>/glossary.json) whose terms the report uses. */
+  /**
+   * Ids of the glossary entries (content/<locale>/glossary.json) the report's text uses, in
+   * glossary order: the union of every Text.terms.
+   */
   readonly glossary: readonly string[];
   readonly diagnostics: readonly Diagnostic[];
 }
@@ -568,16 +572,92 @@ export function summaryClauses(
   return capitalise(clauses.join('; '));
 }
 
-function allTexts(d: readonly DomainReport[], t: readonly TimingReport[], p: PopularBlock) {
-  const out: string[] = [];
-  for (const x of d) {
-    out.push(x.summary.text);
-    for (const f of x.families) out.push(...f.lines.map((l) => l.text.text));
+/** Sets Text.terms on a run of texts read in order: each glossary term marked at its first use. */
+function glossRun(locale: ContentLocale, run: readonly Text[]): Map<Text, Text> {
+  const uses = termUses(
+    locale,
+    run.map((t) => t.text),
+  );
+  return new Map(run.map((t, i) => [t, { ...t, terms: uses[i] ?? [] }]));
+}
+
+/** A domain's texts as a reader meets them: time note, summary, notes, then each family. */
+function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
+  const run: Text[] = [];
+  const add = (t: Text | undefined) => {
+    if (t) run.push(t);
+  };
+  add(d.timeSensitive);
+  add(d.summary);
+  add(d.mergeNote);
+  add(d.timeNeeded);
+  for (const f of d.families) {
+    const { deciding, more } = familyLineOrder(f);
+    deciding.forEach((l) => run.push(l.text));
+    f.notes.forEach(add);
+    more.forEach((l) => run.push(l.text));
   }
-  for (const x of t)
-    out.push(x.intro?.text ?? '', ...x.lines.map((l) => `${l.text.text} ${l.why.text}`));
-  out.push(p.text.text);
-  return out;
+  const g = glossRun(locale, run);
+  const at = (t: Text): Text => g.get(t) ?? t;
+  return {
+    ...d,
+    summary: at(d.summary),
+    ...(d.timeSensitive ? { timeSensitive: at(d.timeSensitive) } : {}),
+    ...(d.mergeNote ? { mergeNote: at(d.mergeNote) } : {}),
+    ...(d.timeNeeded ? { timeNeeded: at(d.timeNeeded) } : {}),
+    families: d.families.map((f) => ({
+      ...f,
+      lines: f.lines.map((l) => ({ ...l, text: at(l.text) })),
+      notes: f.notes.map(at),
+    })),
+  };
+}
+
+/** The periods: intro, the no-period line, then each period's line and reason. */
+function glossTiming(locale: ContentLocale, t: TimingReport): TimingReport {
+  const run: Text[] = [];
+  if (t.intro) run.push(t.intro);
+  if (t.none) run.push(t.none);
+  for (const l of t.lines) run.push(l.text, l.why);
+  const g = glossRun(locale, run);
+  const at = (x: Text): Text => g.get(x) ?? x;
+  return {
+    ...t,
+    ...(t.intro ? { intro: at(t.intro) } : {}),
+    ...(t.none ? { none: at(t.none) } : {}),
+    lines: t.lines.map((l) => ({ ...l, text: at(l.text), why: at(l.why) })),
+  };
+}
+
+/** Glossary ids used anywhere in the report, in glossary order. */
+function usedGlossary(
+  locale: ContentLocale,
+  d: readonly DomainReport[],
+  t: readonly TimingReport[],
+  p: PopularBlock,
+): string[] {
+  const ids = new Set<string>();
+  const note = (x: Text | undefined) => x?.terms?.forEach((u) => ids.add(u.id));
+  for (const x of d) {
+    [x.timeSensitive, x.summary, x.mergeNote, x.timeNeeded].forEach(note);
+    for (const f of x.families) {
+      f.lines.forEach((l) => {
+        note(l.text);
+      });
+      f.notes.forEach(note);
+    }
+  }
+  for (const x of t) {
+    [x.intro, x.none].forEach(note);
+    x.lines.forEach((l) => {
+      note(l.text);
+      note(l.why);
+    });
+  }
+  note(p.text);
+  return glossary(locale)
+    .map((g) => g.id)
+    .filter((id) => ids.has(id));
 }
 
 /**
@@ -685,14 +765,16 @@ export function buildReport(
 
   const snapshot = snapshotAt(facts, statedMs);
   const mangal = popularMangal(snapshot, profile);
+  const popular = popularText(cat, mangal);
   const popularBlock: PopularBlock = {
     label: render(cat, 'popular.label'),
     mangal,
-    text: popularText(cat, mangal),
+    text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
   };
   const timingReports = [
     timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),
-  ];
+  ].map((t) => glossTiming(contentLocale, t));
+  const glossedDomains = domains.map((d) => glossDomain(contentLocale, d));
 
   return {
     ok: true,
@@ -701,11 +783,11 @@ export function buildReport(
       locale: contentLocale,
       contentVersion: cat.contentVersion,
       provenance: { ...facts.provenance, contentVersion: cat.contentVersion },
-      domains,
+      domains: glossedDomains,
       timing: timingReports,
       popular: mangal.match ? [mangal.match] : [],
       popularBlock,
-      glossary: glossaryIdsIn(contentLocale, allTexts(domains, timingReports, popularBlock)),
+      glossary: usedGlossary(contentLocale, glossedDomains, timingReports, popularBlock),
       diagnostics,
     },
     diagnostics,

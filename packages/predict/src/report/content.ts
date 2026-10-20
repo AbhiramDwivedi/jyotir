@@ -57,6 +57,18 @@ export interface Text {
   readonly id: string;
   readonly text: string;
   readonly status: ReviewStatus;
+  /**
+   * Glossary terms used here for the first time in their part of the report (one domain, the
+   * periods, the popular block), in text order. Set by buildReport on the texts a reader sees.
+   */
+  readonly terms?: readonly TermUse[];
+}
+
+/** One glossary term in a text: the entry id and the [start, end) offsets of the words. */
+export interface TermUse {
+  readonly id: string;
+  readonly start: number;
+  readonly end: number;
 }
 
 export type Args = Readonly<Record<string, string | number>>;
@@ -98,10 +110,34 @@ export function glossary(locale: ContentLocale): readonly GlossaryEntry[] {
   return GLOSSARY[locale];
 }
 
-/** Glossary ids whose term occurs in any of `texts`, in glossary order. */
-export function glossaryIdsIn(locale: ContentLocale, texts: readonly string[]): string[] {
-  const all = texts.join('\n');
-  return glossary(locale)
-    .filter((g) => g.match.some((m) => new RegExp(m, 'i').test(all)))
-    .map((g) => g.id);
+/**
+ * Marks each glossary term the first time it occurs across `texts` (read in order). Within a
+ * text the earliest occurrence wins, and of two starting together the longer ("lord of your
+ * seventh house" over "seventh house"); a term overlapping one already marked is passed over
+ * and may be marked at a later occurrence. Later texts do not repeat a term already marked.
+ */
+export function termUses(locale: ContentLocale, texts: readonly string[]): TermUse[][] {
+  const entries = glossary(locale);
+  const seen = new Set<string>();
+  return texts.map((text) => {
+    const found: TermUse[] = [];
+    for (const entry of entries) {
+      if (seen.has(entry.id)) continue;
+      for (const m of entry.match) {
+        const re = new RegExp(m, 'gi');
+        for (let r = re.exec(text); r; r = re.exec(text)) {
+          if (r[0].length === 0) break;
+          found.push({ id: entry.id, start: r.index, end: r.index + r[0].length });
+        }
+      }
+    }
+    found.sort((a, b) => a.start - b.start || b.end - a.end);
+    const hits: TermUse[] = [];
+    for (const h of found) {
+      if (seen.has(h.id) || hits.some((x) => h.start < x.end && x.start < h.end)) continue;
+      hits.push(h);
+      seen.add(h.id);
+    }
+    return hits;
+  });
 }

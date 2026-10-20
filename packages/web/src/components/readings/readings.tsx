@@ -2,8 +2,7 @@
 
 import type { AssembledReport, GlossaryEntry } from '@jyotir/predict/src/api';
 import Link from 'next/link';
-import { useMemo } from 'react';
-import { markTerms } from '../../lib/readings-model';
+import { segmentsOf } from '../../lib/readings-model';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { DomainCard } from './domain-card';
 import { GlossaryText } from './glossary-text';
@@ -57,15 +56,6 @@ function Periods({
   timing: AssembledReport['timing'][number];
   glossary: readonly GlossaryEntry[];
 }) {
-  const texts = useMemo(
-    () => [
-      timing.intro?.text ?? '',
-      timing.none?.text ?? '',
-      ...timing.lines.flatMap((l) => [l.text.text, l.why.text]),
-    ],
-    [timing],
-  );
-  const seg = useMemo(() => markTerms(texts, glossary), [texts, glossary]);
   return (
     <Card aria-labelledby="periods-heading" data-testid="periods" className="print-section">
       <CardHeader>
@@ -74,12 +64,12 @@ function Periods({
       <CardContent className="flex flex-col gap-3">
         {timing.intro ? (
           <p className="text-base leading-relaxed" data-testid="periods-intro">
-            <GlossaryText segments={seg[0] ?? []} />
+            <GlossaryText segments={segmentsOf(timing.intro, glossary)} />
           </p>
         ) : null}
         {timing.none ? (
           <p className="text-base">
-            <GlossaryText segments={seg[1] ?? []} />
+            <GlossaryText segments={segmentsOf(timing.none, glossary)} />
           </p>
         ) : null}
         {timing.lines.length > 0 ? (
@@ -91,10 +81,10 @@ function Periods({
                 data-testid="period"
               >
                 <p className="text-base leading-relaxed">
-                  <GlossaryText segments={seg[2 + 2 * i] ?? []} />
+                  <GlossaryText segments={segmentsOf(l.text, glossary)} />
                 </p>
                 <p className="text-sm text-muted-foreground">
-                  <GlossaryText segments={seg[3 + 2 * i] ?? []} />
+                  <GlossaryText segments={segmentsOf(l.why, glossary)} />
                 </p>
                 <Why ruleKey={l.ruleKey} locator={l.locator} />
               </li>
@@ -114,8 +104,6 @@ function Popular({
   glossary: readonly GlossaryEntry[];
 }) {
   const p = report.popularBlock;
-  const text = p.text.text;
-  const seg = useMemo(() => markTerms([text], glossary)[0] ?? [text], [text, glossary]);
   const match = p.mangal.match;
   return (
     <Card
@@ -128,7 +116,7 @@ function Popular({
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         <p className="text-base leading-relaxed" data-testid="popular-text">
-          <GlossaryText segments={seg} />
+          <GlossaryText segments={segmentsOf(p.text, glossary)} />
         </p>
         {match ? (
           <Why

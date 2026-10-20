@@ -1,7 +1,13 @@
 import type { FamilyReport, FindingLine, GlossaryEntry } from '@jyotir/predict/src/api';
 import { glossary, loadGlossary, loadProvenance } from '@jyotir/predict/src/api';
 import { describe, expect, it } from 'vitest';
-import { familyLines, glossaryAnchor, markTerms, sourceLabel, verdictTone } from './readings-model';
+import {
+  familyLines,
+  glossaryAnchor,
+  segmentsOf,
+  sourceLabel,
+  verdictTone,
+} from './readings-model';
 
 const entry = (id: string, match: string[]): GlossaryEntry => ({
   id,
@@ -34,28 +40,38 @@ describe('readings model', () => {
     expect(verdictTone('no-indication')).toBe('unknown');
   });
 
-  it('marks each glossary term once across texts, first occurrence, no overlaps', () => {
+  it("splits a text at predict's marked terms only, never re-running the patterns", () => {
     const g = [entry('glossary.house', ['\\bhouses?\\b']), entry('glossary.lord', ['\\blord\\b'])];
-    const [a, b] = markTerms(
-      ['The lord of your seventh house.', 'Another house, another lord.'],
-      g,
-    );
-    expect(a).toEqual([
+    const text = 'The lord of your seventh house.';
+    expect(
+      segmentsOf(
+        {
+          id: 'x',
+          text,
+          status: 'draft',
+          terms: [
+            { id: 'glossary.lord', start: 4, end: 8 },
+            { id: 'glossary.house', start: 25, end: 30 },
+          ],
+        },
+        g,
+      ),
+    ).toEqual([
       'The ',
       { entry: g[1], text: 'lord' },
       ' of your seventh ',
       { entry: g[0], text: 'house' },
       '.',
     ]);
-    expect(b).toEqual(['Another house, another lord.']);
-    // case-insensitive, overlapping patterns resolved by the earlier entry
-    const [c] = markTerms(
-      ['Lagna lord'],
-      [entry('x', ['\\blagna lord\\b']), entry('y', ['\\blord\\b'])],
-    );
-    expect(c).toEqual([
-      { entry: expect.objectContaining({ id: 'x' }) as unknown, text: 'Lagna lord' },
-    ]);
+    // no terms: plain text, though the patterns would match
+    expect(segmentsOf({ id: 'x', text, status: 'draft' }, g)).toEqual([text]);
+    // an id the page's glossary does not have is left as text
+    expect(
+      segmentsOf(
+        { id: 'x', text, status: 'draft', terms: [{ id: 'glossary.y', start: 4, end: 8 }] },
+        g,
+      ),
+    ).toEqual([text]);
     expect(glossaryAnchor('glossary.own-sign')).toBe('glossary-own-sign');
   });
 

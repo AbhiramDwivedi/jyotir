@@ -5,12 +5,12 @@ import type {
   FamilyReport,
   FindingLine,
   GlossaryEntry,
+  Text,
 } from '@jyotir/predict/src/api';
-import { useMemo } from 'react';
 import {
   familyLines,
   familyShown,
-  markTerms,
+  segmentsOf,
   verdictTone,
   type Segment,
 } from '../../lib/readings-model';
@@ -22,22 +22,6 @@ import { VerdictLabel } from './verdict';
 import { Why } from './why';
 import { t, tn } from '../../i18n';
 
-/** Every text of a card in reading order, keyed, so glossary terms are marked once per card. */
-function cardTexts(d: DomainReport): [string, string][] {
-  const out: [string, string][] = [];
-  if (d.timeSensitive) out.push(['timeSensitive', d.timeSensitive.text]);
-  out.push(['summary', d.summary.text]);
-  if (d.mergeNote) out.push(['merge', d.mergeNote.text]);
-  if (d.timeNeeded) out.push(['needed', d.timeNeeded.text]);
-  d.families.forEach((f, fi) => {
-    const { deciding, more } = familyLines(f);
-    deciding.forEach((l, li) => out.push([`f${String(fi)}d${String(li)}`, l.text.text]));
-    f.notes.forEach((n, ni) => out.push([`f${String(fi)}n${String(ni)}`, n.text]));
-    more.forEach((l, li) => out.push([`f${String(fi)}m${String(li)}`, l.text.text]));
-  });
-  return out;
-}
-
 export function DomainCard({
   domain: d,
   glossary,
@@ -48,15 +32,8 @@ export function DomainCard({
   /** False when the birth time is uncertain or unknown: link the uncertainty panel. */
   timeExact: boolean;
 }) {
-  const seg = useMemo(() => {
-    const texts = cardTexts(d);
-    const marked = markTerms(
-      texts.map(([, s]) => s),
-      glossary,
-    );
-    return new Map(texts.map(([k], i) => [k, marked[i] ?? []]));
-  }, [d, glossary]);
-  const segOf = (k: string, fallback: string): readonly Segment[] => seg.get(k) ?? [fallback];
+  // predict marks each glossary term at its first use in the card (Text.terms)
+  const segOf = (x: Text): readonly Segment[] => segmentsOf(x, glossary);
   const draft = d.summary.status !== 'reviewed';
   const headingId = `reading-${d.domain}`;
 
@@ -89,7 +66,7 @@ export function DomainCard({
           >
             {d.timeSensitive ? (
               <p>
-                <GlossaryText segments={segOf('timeSensitive', d.timeSensitive.text)} />
+                <GlossaryText segments={segOf(d.timeSensitive)} />
               </p>
             ) : null}
             {!timeExact ? (
@@ -105,26 +82,21 @@ export function DomainCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <p className="text-base leading-relaxed" data-testid="domain-summary">
-          <GlossaryText segments={segOf('summary', d.summary.text)} />
+          <GlossaryText segments={segOf(d.summary)} />
         </p>
         {d.mergeNote ? (
           <p className="text-sm text-muted-foreground">
-            <GlossaryText segments={segOf('merge', d.mergeNote.text)} />
+            <GlossaryText segments={segOf(d.mergeNote)} />
           </p>
         ) : null}
         {d.timeNeeded ? (
           <p className="text-sm">
-            <GlossaryText segments={segOf('needed', d.timeNeeded.text)} />
+            <GlossaryText segments={segOf(d.timeNeeded)} />
           </p>
         ) : null}
-        {d.families.map((f, fi) =>
+        {d.families.map((f) =>
           familyShown(f) ? (
-            <Family
-              key={`${f.family}-${f.frame}`}
-              family={f}
-              prefix={`f${String(fi)}`}
-              segOf={segOf}
-            />
+            <Family key={`${f.family}-${f.frame}`} family={f} segOf={segOf} />
           ) : null,
         )}
       </CardContent>
@@ -134,12 +106,10 @@ export function DomainCard({
 
 function Family({
   family: f,
-  prefix,
   segOf,
 }: {
   family: FamilyReport;
-  prefix: string;
-  segOf: (k: string, fallback: string) => readonly Segment[];
+  segOf: (x: Text) => readonly Segment[];
 }) {
   const { deciding, more } = familyLines(f);
   return (
@@ -155,11 +125,11 @@ function Family({
       {deciding.length > 0 || f.notes.length > 0 || f.unevaluatedLabels.length > 0 ? (
         <ul className="flex flex-col gap-3" data-testid="deciding-lines">
           {deciding.map((l, li) => (
-            <Line key={li} line={l} segments={segOf(`${prefix}d${String(li)}`, l.text.text)} />
+            <Line key={li} line={l} segments={segOf(l.text)} />
           ))}
           {f.notes.map((n, ni) => (
             <li key={`n${String(ni)}`} className="text-base text-muted-foreground">
-              <GlossaryText segments={segOf(`${prefix}n${String(ni)}`, n.text)} />
+              <GlossaryText segments={segOf(n)} />
             </li>
           ))}
           {f.unevaluatedLabels.map((u, ui) => (
@@ -179,7 +149,7 @@ function Family({
           </summary>
           <ul className="mt-2 flex flex-col gap-3">
             {more.map((l, li) => (
-              <Line key={li} line={l} segments={segOf(`${prefix}m${String(li)}`, l.text.text)} />
+              <Line key={li} line={l} segments={segOf(l.text)} />
             ))}
           </ul>
         </details>
