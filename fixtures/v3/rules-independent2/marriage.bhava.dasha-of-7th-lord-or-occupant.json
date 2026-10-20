@@ -8,7 +8,7 @@
       "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "48.1 (period results by placement and by house lords) with 48.12 'kendrasthānāṃ … daśāḥ śubhāḥ' and 34 (Mars, lord of 5 and 10, yogakaraka for Cancer): Cancer lagna, Mars occupies Capricorn, the 7th (a kendra). A Mars AD window supporting.",
+      "derivedFrom": "48.1 (period results by placement and by house lords) with 48.12 'kendrasthānāṃ … daśāḥ śubhāḥ' and 34 (Mars, lord of 5 and 10, yogakaraka for Cancer): Cancer lagna, Mars occupies Capricorn, the 7th (a kendra). A Mars AD window supporting. R1a S1 (2026-10-20, editorial review): every period ruler's strength now counts, and Mars is debilitated in Capricorn (BJ 20.11 'nīca', fruitless), so the window is mixed: supported by the kendra and the yogakaraka role, asking patience for the debilitation.",
       "chart": {
         "lagna": "Cancer 10",
         "planets": {
@@ -27,7 +27,7 @@
           {
             "level": "AD",
             "lord": "Mars",
-            "direction": "supports"
+            "direction": "mixed"
           }
         ]
       }

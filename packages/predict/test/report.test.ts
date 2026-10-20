@@ -82,16 +82,16 @@ describe('buildReport: contract', () => {
     const lines = [SAMPLE_A, SAMPLE_C].flatMap((c) => report(c).timing[0]?.lines ?? []);
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
-      // the rule that activates the period: the 7th lord's (owns or occupies) before Venus's
-      expect(l.ruleKey).toBe(
-        l.window.activates.some((a) => a !== 'karaka')
-          ? 'marriage.bhava.dasha-of-7th-lord-or-occupant@1'
-          : 'marriage.karaka.dasha-of-venus@1',
-      );
-      // BPHS 48.1 for the 7th lord's periods, 32.34 (Venus the karaka of the 7th) for Venus's
-      expect(l.locator).toMatch(
-        l.ruleKey.startsWith('marriage.bhava') ? /^BPHS 48\.1 \(etext:/ : /^BPHS 32\.34 \(etext:/,
-      );
+      // R1a S6: the verse the line cites first, else the rule's own (48.1 for the 7th lord's
+      // periods, 32.34 for Venus's), read from a rule that activates the period
+      const cite = /\((BPHS|Brihat Jataka) (\d+\.\d+)\)/.exec(l.why.text);
+      const want = cite
+        ? `${cite[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${cite[2] ?? ''} `
+        : l.ruleKey.startsWith('marriage.bhava')
+          ? 'BPHS 48.1 '
+          : 'BPHS 32.34 ';
+      expect(l.locator.startsWith(want), `${l.locator} / ${l.why.text}`).toBe(true);
+      expect(l.window.ruleIds).toContain(l.ruleKey);
       // never in the reader's text
       expect(`${l.text.text} ${l.why.text}`).not.toMatch(/etext:|@1/);
     }
@@ -144,10 +144,10 @@ describe('buildReport: contract', () => {
       lines.filter((l) => l.window.period.lord === lord).map((l) => l.why.text);
     expect(why('Mars').length).toBeGreaterThan(0);
     for (const t of why('Mars'))
-      expect(t).toMatch(/shares a sign with Mercury, ruler of your third/);
+      expect(t).toMatch(/the company of Mercury, ruler of your third and twelfth houses/);
     for (const t of why('Venus'))
-      expect(t).toMatch(/Venus is debilitated here, so it lacks the strength .*\(BPHS 60\.1\)/);
-    for (const t of why('Saturn')) expect(t).toMatch(/care in married life .*\(BPHS 48\.5\)/);
+      expect(t).toMatch(/its debilitation, which leaves it without the strength .*\(BPHS 60\.1\)/);
+    for (const t of why('Saturn')) expect(t).toMatch(/care in marriage matters .*\(BPHS 48\.5\)/);
     expect(why('Venus').length + why('Saturn').length).toBeGreaterThan(0);
     for (const l of lines) {
       if (l.window.period.lord !== 'Saturn') expect(l.why.text).not.toMatch(/BPHS 48\.5/);

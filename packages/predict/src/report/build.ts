@@ -29,6 +29,7 @@ import { factsView } from '../facts/view.js';
 import type { PopularMangal } from '../popular/mangal.js';
 import { popularMangal } from '../popular/mangal.js';
 import { RULES } from '../rules/catalog.js';
+import { BJ_SCHEME, BPHS_SCHEME } from '../rules/common.js';
 import type { TimingReading } from '../timing/marriage.js';
 import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage.js';
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
@@ -447,6 +448,119 @@ export function timingArgs(w: TimingReading): Args {
   };
 }
 
+/** "fourth and seventh houses", "sixth house". */
+function housesPhrase(cat: Catalog, houses: readonly number[], and: string): string {
+  return render(cat, 'label.houses', {
+    plural: houses.length > 1 ? 'yes' : 'no',
+    list: listOf(houses.map(ordinal), and),
+  }).text;
+}
+
+/** Reasons as a list; items that hold commas themselves are set off with semicolons. */
+function reasonList(items: readonly string[], and: string): string {
+  if (!items.some((x) => x.includes(','))) return listOf(items, and);
+  return items.length <= 1
+    ? items.join('')
+    : `${items.slice(0, -1).join('; ')}; ${and} ${items[items.length - 1] ?? ''}`;
+}
+
+/** The verse a period line cites first ("BPHS 60.1"), as a locator, with the rule whose record holds it. */
+const CITE = /\((BPHS|Brihat Jataka) (\d+\.\d+)\)/;
+
+/** One period's reason: its activation, its functional role and the leans for and against. */
+function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: string): Text {
+  const g = w.period.lord;
+  const lord = capitalise(grahaName(g));
+  const others = w.ruledHouses.filter((h) => h !== 1);
+  const hasRule = firstForGraha && w.functionalRule !== 'node';
+  const ruleText = hasRule
+    ? render(cat, 'timing.marriage.rule', {
+        rule: w.functionalRule,
+        houses: housesPhrase(cat, w.ruledHouses, and),
+        others: housesPhrase(cat, others, and),
+        hasOthers: others.length > 0 ? 'yes' : 'no',
+        plural: w.ruledHouses.length > 1 ? 'yes' : 'no',
+      }).text
+    : '';
+  const kind = houseKind(w.house);
+  const reason = (k: string): string =>
+    render(cat, 'timing.marriage.reason', {
+      kind: k,
+      fn: w.functional,
+      house: ordinal(w.house),
+      good: kind !== 'none' ? 'yes' : 'no',
+      houseKind: kind,
+      api: [3, 6, 8, 11].includes(w.house) ? 'yes' : 'no',
+      benefic: w.evenBenefic ? 'yes' : 'no',
+      joined: listOf(
+        w.joinedBy.map(
+          (x, i) =>
+            render(cat, 'timing.marriage.joined', {
+              Graha: capitalise(grahaName(x)),
+              houses: housesPhrase(cat, w.joinedHouses[i] ?? [], and),
+            }).text,
+        ),
+        and,
+      ),
+      weak: w.weak || 'none',
+      cite: w.activates.includes('karaka')
+        ? 'venus'
+        : w.activates.includes('owns')
+          ? 'lord'
+          : 'other',
+    }).text;
+  const pos = w.reasons.for.map(reason);
+  const neg = w.reasons.against.map(reason);
+  const reasons = render(cat, 'timing.marriage.reasons', {
+    direction: w.direction,
+    side:
+      pos.length > 0 && neg.length > 0
+        ? 'both'
+        : pos.length > 0
+          ? 'pos'
+          : neg.length > 0
+            ? 'neg'
+            : 'none',
+    pos: reasonList(pos, and),
+    neg: reasonList(neg, and),
+  }).text;
+  return render(cat, 'timing.marriage.why', {
+    Lord: lord,
+    why: w.activates[0] ?? 'karaka',
+    fn: w.functional,
+    house: ordinal(w.house),
+    inSeventh: w.house === 7 ? 'yes' : 'no',
+    hasRule: hasRule ? 'yes' : 'no',
+    ruleText,
+    again: firstForGraha ? 'no' : 'yes',
+    reasons,
+    caution: w.caution ? 'yes' : 'no',
+  });
+}
+
+/**
+ * The Why? of a period line opens the verse the line cites (R1a S6): its first citation, read
+ * from the rule whose record holds it; a line citing nothing opens its rule's own verse.
+ */
+export function timingSource(
+  w: TimingReading,
+  why: string,
+): { readonly ruleKey: string; readonly locator: string } {
+  const m = CITE.exec(why);
+  const cite = m ? `${m[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${m[2] ?? ''}` : undefined;
+  const rules = w.ruleIds.length > 0 ? w.ruleIds : [DASHA_OF_VENUS];
+  const holder = cite
+    ? TIMING_RULES.find((r) => rules.includes(r.key) && r.cites.includes(cite))
+    : undefined;
+  const rule = holder ?? TIMING_RULES.find((r) => r.key === rules[0]);
+  if (!rule) return { ruleKey: rules[0] ?? DASHA_OF_VENUS, locator: '' };
+  if (!holder || !cite) return { ruleKey: rule.key, locator: rule.provenanceRef.locator };
+  return {
+    ruleKey: rule.key,
+    locator: `${cite} (${cite.startsWith('BJ') ? BJ_SCHEME : BPHS_SCHEME})`,
+  };
+}
+
 function timingReport(
   cat: Catalog,
   windows: readonly TimingReading[],
@@ -459,30 +573,17 @@ function timingReport(
   );
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
-  // S2: 'functional' is glossed the first time each class is named.
-  const glossed = new Set<string>();
+  // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
+  const said = new Set<string>();
   const lines = current.map((w) => {
-    const gloss = glossed.has(w.functional) ? 'no' : 'yes';
-    glossed.add(w.functional);
-    const key = w.ruleIds[0] ?? DASHA_OF_VENUS;
+    const first = !said.has(w.period.lord);
+    said.add(w.period.lord);
+    const why = timingWhy(cat, w, first, and);
     return {
       window: w,
-      ruleKey: key,
-      locator: TIMING_RULES.find((r) => r.key === key)?.provenanceRef.locator ?? '',
+      ...timingSource(w, why.text),
       text: render(cat, 'timing.marriage.window', timingArgs(w)),
-      why: render(cat, 'timing.marriage.why', {
-        Lord: capitalise(grahaName(w.period.lord)),
-        why: w.activates[0] ?? 'karaka',
-        fn: w.functional,
-        gloss,
-        house: ordinal(w.house),
-        inSeventh: w.house === 7 ? 'yes' : 'no',
-        hasJoined: w.joinedBy.length > 0 ? 'yes' : 'no',
-        joined: listOf(w.joinedBy.map(grahaName), and),
-        joinedPlural: w.joinedBy.length > 1 ? 'yes' : 'no',
-        weak: w.weakKaraka || 'no',
-        caution: w.caution ? 'yes' : 'no',
-      }),
+      why,
     };
   });
   return {

@@ -709,8 +709,16 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
   const timingText = g.timing
     .flatMap((t) => t.lines.map((l) => `${l.text.text} ${l.why.text}`))
     .join('\n');
-  it('S2: "functional" is glossed once, and the intro says a period depends on its ruler’s role', () => {
-    expect(timingText.match(/it rules difficult houses whatever its nature/g)?.length).toBe(1);
+  it("S2: each ruler's functional rule is said once, and the intro says a period depends on its ruler’s role", () => {
+    // R1a S11: the rule is said the first time a planet rules a period, then referred back
+    for (const lord of new Set(g.timing[0]?.lines.map((l) => l.window.period.lord))) {
+      const whys = (g.timing[0]?.lines ?? [])
+        .filter((l) => l.window.period.lord === lord)
+        .map((l) => l.why.text);
+      expect(whys.filter((t) => /For your rising sign it is [^.]*: /.test(t)).length).toBe(1);
+      expect(whys.slice(1).every((t) => /, as said above\./.test(t))).toBe(true);
+    }
+    expect(timingText).not.toMatch(/whatever its nature/);
     expect(g.timing[0]?.intro?.text).toMatch(/depends on its ruler's role for your rising sign/);
   });
   it('S3: headings per domain; karaka families "in the birth chart"; merge note once per domain', () => {

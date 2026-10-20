@@ -203,6 +203,29 @@
       "uncertainReadings": [],
       "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good.",
       "translationShownEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
   "interpretation": "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the four-lean combination of marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature; natal house; company of a 3rd/6th/11th lord, 48.18b; 'śubhānām api', 48.19), with two Venus changes from 60.1: (1) the 11th counts as a good place (+) for Venus ('lābhe vā'), so it is not one of the 48.18b places that override a functional benefic; (2) strength lean (M3d, finding F04): 'balasaṃyukte' (endowed with strength) is a condition of 60.1's good result, so a Venus lacking strength leans - . Before M5 (no Shadbala) a lack of strength is read as debilitated, in an enemy's sign or combust: the markers 18.5 lists beside 'nirbale' and the proxy marriage.yoga.moon-7th-lord-12th-weak-karaka@1 already uses for 18.18's 'balahīna'; a Venus with none of them is not counted weak. The decision tables' positive proxy (own, moolatrikona, exaltation; decision-tables.md OQ-DT-5) is not used here: it gates an extra 'supports' match there, while here strength gates a support the place already gives. So a weak Venus in a good place is 'mixed', not 'supports'. A 3rd/6th/8th placement prevails over Venus's functional-benefic lean and gives 'afflicts' (48.19 'śubhānām api'; M3d, finding F03). Editorial generalisation (M3d): 60.1 speaks of Venus's own sub-period within its own period ('svāntargate śukre'); the rule reads its place and strength conditions for every Venus MD and AD, because activation comes from 32.34 and 70.3, which are not limited to that sub-period, and 60.1 is the only verse that states Venus-specific period conditions. Flagged for the human reviewer. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",

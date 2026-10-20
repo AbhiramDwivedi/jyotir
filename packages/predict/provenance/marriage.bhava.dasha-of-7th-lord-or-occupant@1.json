@@ -180,9 +180,78 @@
       "uncertainReadings": [],
       "translationEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results.",
       "translationShownEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1074-1076",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "5"
+      },
+      "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 1074-1076): «नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives.",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1100-1101",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "16"
+      },
+      "verseSa": "कलत्रे तत्पतौ वापि पापग्रहसमन्विते । भार्याहानिं वदेत् तस्य निर्बले च विशेषतः ॥",
+      "normalisation": "E-text verbatim (lines 1100-1101): «कलत्रे तत्पतौ वापि पापग्रहसमन्विते भार्याहानिं वदेत् तस्य निर्बले च विशेषतः १६». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'हानि' may mean harm or loss; the product renders it only as strain in married life (plan section 2)"
+      ],
+      "translationEn": "When the 7th house or its lord is joined with malefic grahas, declare harm to his wife, especially when [the lord is] weak.",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here), from four leans: (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic +, malefic -, neutral, mixed or the nodes' conditional 0; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) +, the 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -; (c) joined in its D1 sign by a lord of the 3rd, 6th or 11th from the lagna, other than itself (48.18b 'triṣaḍāyādhipair yujām') -, else 0 (M3d, finding F05; conjunction only, as 'yuj' says; the lord's own rulership of those houses is already in (a) by 34.4); (d) Venus-only strength lean of marriage.karaka.dasha-of-venus@1, 0 here. 48.19 'śubhānām api kheṭānāṃ daśā pāpaphalapradā' (even of benefics the period gives evil): when (b) is the 3rd, 6th, 8th or 11th, or (c) leans -, a functional-benefic (a) is set to 0, so the placement or the company prevails over the benefic (M3d, finding F03). The 2nd and 12th are not in 48.18b-20, so they stay an ordinary lean; 48.8a's '[even of a malefic]' is supplied, not in the text, so a good place does not likewise override a functional malefic (that reading would leave functional nature no part, against 34.2 and 48.12). Combination: any + with any - gives 'mixed'; only + gives 'supports', only - 'afflicts'; all 0 'mixed'. A good place (b +) with an afflicting company (c -) is 'mixed': 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet' lets the kendra or kona count against it. 'supports' is the record's nominal default; each window carries its own direction. 48.5 (see dispute M3B-T1): every period of the 7th lord carries a caution, worded only as care in married life. NOT used: 48.5's 'mṛtyuto bhayam' (fear of death) and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates.",
+  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here), from four leans: (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic +, malefic -, neutral, mixed or the nodes' conditional 0; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) +, the 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -; (c) joined in its D1 sign by a lord of the 3rd, 6th or 11th from the lagna, other than itself (48.18b 'triṣaḍāyādhipair yujām') -, else 0 (M3d, finding F05; conjunction only, as 'yuj' says; the lord's own rulership of those houses is already in (a) by 34.4); (d) Venus-only strength lean of marriage.karaka.dasha-of-venus@1, 0 here. 48.19 'śubhānām api kheṭānāṃ daśā pāpaphalapradā' (even of benefics the period gives evil): when (b) is the 3rd, 6th, 8th or 11th, or (c) leans -, a functional-benefic (a) is set to 0, so the placement or the company prevails over the benefic (M3d, finding F03). The 2nd and 12th are not in 48.18b-20, so they stay an ordinary lean; 48.8a's '[even of a malefic]' is supplied, not in the text, so a good place does not likewise override a functional malefic (that reading would leave functional nature no part, against 34.2 and 48.12). Combination: any + with any - gives 'mixed'; only + gives 'supports', only - 'afflicts'; all 0 'mixed'. A good place (b +) with an afflicting company (c -) is 'mixed': 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet' lets the kendra or kona count against it. 'supports' is the record's nominal default; each window carries its own direction. 48.5 (see dispute M3B-T1): every period of the 7th lord carries a caution, worded only as care in married life. NOT used: 48.5's 'mṛtyuto bhayam' (fear of death) and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates. R1a (S1): two more leans for every period lord: (e) strength: debilitated, in an enemy's sign or combust leans - (18.5 names these for the 7th lord; BJ 20.11 grades them little or fruitless for any graha); (f) a natural malefic (3.11) occupying the 7th leans - (18.16, as the malefic-in-7th finding). R1a (S2): a lagna lord the functional table classes other than benefic (Taurus: Venus, also 6th lord) leans 0 and is called mixed, never a functional malefic (34.3).",
   "noteEn": "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods.",
   "exceptions": [],
   "crossChecks": [],
