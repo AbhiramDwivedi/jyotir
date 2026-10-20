@@ -97,9 +97,9 @@ Copyrighted modern translations remain cross-check only (plan §2):
 
 | Text | Accessible e-text | Basis stated | Terms verified | Verses located this session |
 |---|---|---|---|---|
-| BPHS | B1 (GitHub) | no | B1 has no licence; primary sites not verified | 45 (ch. 34) + 16 others (see `functional-nature.md`, `decision-tables.md`) |
+| BPHS | B1 (GitHub) | no | B1 has no licence; primary sites not verified | 64: ch. 34 (45/45) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md`) |
 | Phaladīpikā | none | — | no | 0 (NOT LOCATED) |
-| Bṛhajjātaka | J1/J2 (GRETIL via GitHub mirror) | yes (OBRC 1979 reprint) | yes for the GRETIL file (CC BY-NC-SA 4.0) | 3 (BJ 1.14, 2.5, 20.10) |
+| Bṛhajjātaka | J1/J2 (GRETIL via GitHub mirror) | yes (OBRC 1979 reprint) | yes for the GRETIL file (CC BY-NC-SA 4.0) | 5 (BJ 1.13, 1.14, 2.1, 2.5, 20.10) |
 | Sārāvalī | none | — | no | 0 |
 | Jātaka Pārijāta | none | — | no | 0 |
 | Muhūrta Cintāmaṇi | M1 (GitHub) | no | no licence stated | 0 cited (text located, not yet used) |
