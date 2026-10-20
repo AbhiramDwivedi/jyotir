@@ -1,5 +1,5 @@
 import type { Period } from '@jyotir/predict/src/api';
-import { fmtBounds, type MahaDasha } from '../../lib/report-model';
+import { fmtBounds, periodStart, type MahaDasha, type PeriodStart } from '../../lib/report-model';
 import { t } from '../../i18n';
 
 /**
@@ -16,22 +16,42 @@ const isCurrent = (p: Period, current: readonly Period[], asOfIso: string): bool
   p.start.earliest.slice(0, 10) <= asOfIso &&
   asOfIso < p.end.latest.slice(0, 10);
 
-/** Vimshottari mahadashas; each expands to its antardashas. The as-of period is highlighted. */
+function startText(s: PeriodStart, balance: string, md: boolean): string {
+  if (s.kind === 'date') return s.text;
+  if (s.kind === 'before-birth') return t('dasha.beforeBirth');
+  return md ? t('dasha.fromBirth', { balance }) : t('dasha.adFromBirth');
+}
+
+/**
+ * Vimshottari mahadashas; each expands to its antardashas. The as-of period is highlighted; with
+ * an uncertain birth time every period that is current for some birth time in the window is
+ * marked, and periods that began before the birth read "from birth" (or "before birth").
+ */
 export function DashaTimeline({
   tree,
   current,
   asOf,
   asOfIso,
+  birthWindow,
+  balance,
 }: {
   tree: readonly MahaDasha[];
-  current: readonly Period[];
+  /** The as-of periods (MD, AD, PD) of every segment of the birth window. */
+  current: readonly (readonly Period[])[];
   asOf: string;
   asOfIso: string;
+  /** Earliest and latest possible birth instants (UTC). */
+  birthWindow: readonly [string, string];
+  /** The balance of the first mahadasha at birth, e.g. "3.2 years". */
+  balance: string;
 }) {
+  const all = current.flat();
+  const several = new Set(current.map((c) => c[0]?.lord)).size > 1;
   return (
     <ol className="flex flex-col gap-2" data-testid="dasha-timeline">
       {tree.map(({ md, antardashas }) => {
-        const now = isCurrent(md, current, asOfIso);
+        const now = isCurrent(md, all, asOfIso);
+        const start = periodStart(md, birthWindow);
         return (
           <li key={`${md.lord}-${md.start.earliest}`}>
             <details
@@ -43,17 +63,19 @@ export function DashaTimeline({
                   {t('dasha.md', { lord: md.lord })}
                   {now ? (
                     <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
-                      {t('dasha.asOf', { date: asOf })}
+                      {several
+                        ? t('dasha.asOfPossible', { date: asOf })
+                        : t('dasha.asOf', { date: asOf })}
                     </span>
                   ) : null}
                 </span>
-                <span className="text-sm text-muted-foreground tabular-nums">
-                  {fmtBounds(md.start)} → {fmtBounds(md.end)}
+                <span className="text-sm text-muted-foreground tabular-nums" data-testid="md-dates">
+                  {startText(start, balance, true)} → {fmtBounds(md.end)}
                 </span>
               </summary>
               <ul className="grid gap-1 px-4 pb-3 sm:grid-cols-2">
                 {antardashas.map((ad) => {
-                  const cur = isCurrent(ad, current, asOfIso);
+                  const cur = isCurrent(ad, all, asOfIso);
                   return (
                     <li
                       key={`${ad.lord}-${ad.start.earliest}`}
@@ -66,7 +88,7 @@ export function DashaTimeline({
                         {md.lord}/{ad.lord}
                       </span>
                       <span className={cur ? 'tabular-nums' : 'text-muted-foreground tabular-nums'}>
-                        {fmtBounds(ad.start)}
+                        {startText(periodStart(ad, birthWindow), balance, false)}
                       </span>
                     </li>
                   );

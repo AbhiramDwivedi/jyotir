@@ -4,7 +4,9 @@ import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
 import { EngineCrash, engineClient, type ReadingResult } from '../../lib/engine-client';
+import { dashaCycleEnd, localToday, withinDashaCycle } from '../../lib/birth-form';
 import { friendlyError } from '../../lib/friendly';
+import { fmtDate, type Notice } from '../../lib/report-model';
 import { decodeShare, encodeShare, toBirthInput, type ShareV1 } from '../../lib/share-link';
 import { Alert } from '../ui/alert';
 import { Button } from '../ui/button';
@@ -25,18 +27,57 @@ type State =
       facts: FullFacts;
       diagnostics: readonly Diagnostic[];
       reading: ReadingResult | undefined;
+      notices: readonly Notice[];
     };
+
+/**
+ * Why the as-of date is not today: a link beyond the 120-year dasha cycle moved to its last
+ * date, or a birth whose cycle has already ended (the form then defaults to that last date).
+ */
+export function asOfNotices(
+  share: ShareV1,
+  askedAsOf: string | undefined,
+  today: string,
+): Notice[] {
+  const end = dashaCycleEnd(share.localDate);
+  if (askedAsOf !== undefined)
+    return [
+      {
+        code: 'ASOF_CLAMPED',
+        tone: 'info',
+        text: t('report.asOfClamped', { asked: fmtDate(askedAsOf), date: fmtDate(end) }),
+      },
+    ];
+  if (share.asOf === end && end < today)
+    return [
+      {
+        code: 'ASOF_CYCLE_END',
+        tone: 'info',
+        text: t('report.asOfCycle', { year: end.slice(0, 4), date: fmtDate(end) }),
+      },
+    ];
+  return [];
+}
 
 /** /report: reads the `#v1:` fragment, computes the facts in the worker, renders the report. */
 export function ReportPage() {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
-  const compute = useCallback(async (share: ShareV1): Promise<void> => {
+  const compute = useCallback(async (asked: ShareV1): Promise<void> => {
     setState({ kind: 'loading' });
+    // An as-of date beyond the dasha cycle is moved into it and explained, not an error page.
+    const { share, askedAsOf } = withinDashaCycle(asked);
     try {
       const { result: r, reading } = await engineClient().compute(toBirthInput(share));
       if (r.ok) {
-        setState({ kind: 'ready', share, facts: r.value, diagnostics: r.diagnostics, reading });
+        setState({
+          kind: 'ready',
+          share,
+          facts: r.value,
+          diagnostics: r.diagnostics,
+          reading,
+          notices: asOfNotices(share, askedAsOf, localToday()),
+        });
         return;
       }
       const amb = ambiguityOf(r.diagnostics);
@@ -131,6 +172,7 @@ export function ReportPage() {
           facts={state.facts}
           diagnostics={state.diagnostics}
           reading={state.reading}
+          extraNotices={state.notices}
         />
       );
   }

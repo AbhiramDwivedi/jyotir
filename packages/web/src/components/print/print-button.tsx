@@ -39,25 +39,17 @@ export function PrintButton() {
 }
 
 /**
- * Shown only on paper: the subject line and the provenance, so a printed page stands alone.
- * The footer note (attribution, disclaimer) is in the layout's print-only block.
+ * Shown only on paper: the subject line, so a printed page stands alone. The engine line
+ * (versions, fingerprint) is the page's own footer, and the attribution and disclaimer are in
+ * the layout's print-only block.
  */
-export function PrintHeader({
-  title,
-  details,
-  provenance,
-}: {
-  title: string;
-  details: string;
-  provenance: string;
-}) {
+export function PrintHeader({ title, details }: { title: string; details: string }) {
   return (
     <div className="print-only print-header" data-testid="print-header">
       <p className="font-serif text-lg font-semibold">
         {t('print.site')} · {title}
       </p>
       <p className="text-sm">{details}</p>
-      <p className="text-xs">{provenance}</p>
     </div>
   );
 }

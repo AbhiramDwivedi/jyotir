@@ -5,7 +5,7 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { createJyotishWorkerApi, type FullFacts } from '@jyotir/predict/src/api';
+import { createJyotishWorkerApi, type FullFacts, type Result } from '@jyotir/predict/src/api';
 import { createZoneLoader } from '@jyotir/tzdata';
 import { nodeFsFetcher } from '@jyotir/tzdata/node';
 import { loadSweFrom } from '../worker/load-swe';
@@ -33,10 +33,22 @@ function wasmPath(): string {
   }
 }
 
+let shared: ReturnType<typeof loadSweFrom> | undefined;
+/** The swe-wasm module from the committed artifact (also for independent ephemeris checks). */
+export const testSwe = (): ReturnType<typeof loadSweFrom> =>
+  (shared ??= loadSweFrom({ wasmBinary: new Uint8Array(readFileSync(wasmPath())) }));
+
+/** The engine's full Result for a share (failures included). */
+export async function computeResult(share: ShareV1): Promise<Result<FullFacts>> {
+  const api = createJyotishWorkerApi({
+    swe: await testSwe(),
+    loader: createZoneLoader(nodeFsFetcher()),
+  });
+  return api.facts(toBirthInput(share));
+}
+
 export async function computeFixture(share: ShareV1 = NEHRU_SHARE): Promise<FullFacts> {
-  const swe = await loadSweFrom({ wasmBinary: new Uint8Array(readFileSync(wasmPath())) });
-  const api = createJyotishWorkerApi({ swe, loader: createZoneLoader(nodeFsFetcher()) });
-  const r = await api.facts(toBirthInput(share));
+  const r = await computeResult(share);
   if (!r.ok) throw new Error(JSON.stringify(r.diagnostics));
   return r.value;
 }

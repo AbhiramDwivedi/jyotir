@@ -146,7 +146,7 @@ details.more-detail > summary {
   button,
   input,
   select,
-  [role='status'] {
+  [role='status']:not(.print-keep) {
     display: none !important;
   }
   .print-only {

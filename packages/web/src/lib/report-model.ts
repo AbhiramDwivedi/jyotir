@@ -237,7 +237,7 @@ export function dashaTree(f: FullFacts, atUtc: string): MahaDasha[] {
   return out;
 }
 
-/** "1889-11-14" or "1889-11-12 .. 1889-11-16" when the birth time is uncertain. */
+/** "14 Nov 1889" or "12 Nov 1889 – 16 Nov 1889" when the birth time is uncertain. */
 export function fmtBounds(b: Period['start']): string {
   const e = b.earliest.slice(0, 10);
   const l = b.latest.slice(0, 10);
@@ -331,6 +331,7 @@ export interface Notice {
 /** Diagnostics a reader should see, in plain words. Routine info codes are dropped. */
 export function notices(diags: readonly Diagnostic[]): Notice[] {
   const out: Notice[] = [];
+  const near: Diagnostic[] = [];
   const seen = new Set<string>();
   for (const d of diags) {
     const key = `${d.code}|${d.path ?? ''}`;
@@ -370,15 +371,104 @@ export function notices(diags: readonly Diagnostic[]): Notice[] {
         out.push({ code: d.code, tone: 'warning', text: d.message });
         break;
       case 'BOUNDARY_NEAR':
-        out.push({
-          code: d.code,
-          tone: 'warning',
-          text: `Close to a boundary: ${d.message}. A few minutes of error in the birth time would change it.`,
-        });
+        near.push(d);
         break;
       default:
         if (d.severity !== 'info') out.push({ code: d.code, tone: d.severity, text: d.message });
     }
   }
+  const boundary = boundaryNotice(near);
+  if (boundary !== undefined) out.push(boundary);
   return out;
+}
+
+interface NearData {
+  readonly point?: string;
+  readonly boundary?: string;
+  readonly varga?: string;
+  readonly minutes?: number;
+}
+
+/** What a BOUNDARY_NEAR diagnostic would change: "navamsa", "lagna's nakshatra", "Moon's sign". */
+function nearSubject(n: NearData): string {
+  if (n.varga === 'D9') return 'navamsa';
+  if (n.varga === 'D10') return 'dasamsa';
+  const who = n.point === 'Lagna' ? "lagna's" : `${n.point ?? ''}'s`;
+  return n.boundary === 'sign' ? `${who} sign` : `${who} nakshatra`;
+}
+
+const andList = (xs: readonly string[]): string =>
+  xs.length <= 1 ? (xs[0] ?? '') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1] ?? ''}`;
+
+/**
+ * Every BOUNDARY_NEAR diagnostic as one plain sentence, shown once: the smallest margin in
+ * whole minutes (no decimals) and what would change, e.g. "…if it is off by about 3 minutes,
+ * the navamsa reading changes."
+ */
+export function boundaryNotice(near: readonly Diagnostic[]): Notice | undefined {
+  if (near.length === 0) return undefined;
+  const data = near.map((d) => (d.data ?? {}) as NearData);
+  const minutes = Math.max(1, Math.round(Math.min(...data.map((n) => n.minutes ?? Infinity))));
+  const subjects = [...new Set(data.map(nearSubject))];
+  const many = subjects.length > 1;
+  return {
+    code: 'BOUNDARY_NEAR',
+    tone: 'warning',
+    text:
+      `Your birth time is close to a boundary; if it is off by about ${String(minutes)} ` +
+      `minute${minutes === 1 ? '' : 's'}, the ${andList(subjects)} reading${many ? 's change' : ' changes'}.`,
+  };
+}
+
+// ------------------------------------------------------------------ unknown time
+
+/** Which position facts change during the window, per graha, e.g. ["Moon: nakshatra, dignity"]. */
+export function changingPositions(f: FullFacts): string[] {
+  const out: string[] = [];
+  for (const g of GRAHAS) {
+    const segs = f.planets[g];
+    if (segs.length < 2) continue;
+    const what: string[] = [];
+    const differs = (k: (p: (typeof segs)[number]['value']) => string): boolean =>
+      new Set(segs.map((s) => k(s.value))).size > 1;
+    if (differs((p) => String(p.sign))) what.push('sign');
+    if (differs((p) => `${String(p.nakshatra)}-${String(p.pada)}`)) what.push('nakshatra');
+    if (differs((p) => p.dignity.state)) what.push('dignity');
+    if (differs((p) => String(p.retro))) what.push('motion');
+    if (differs((p) => String(p.combust))) what.push('combustion');
+    if (what.length > 0) out.push(`${g}: ${what.join(', ')}`);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ dasha display
+
+/** The mahadasha (and antardasha) lords at the as-of date across the birth window, in order. */
+export function currentOptions(f: FullFacts): { md: Graha[]; mdAd: string[] } {
+  const md = [...new Set(f.dasha.currentAsOf.map((s) => s.value[0].lord))];
+  const mdAd = [
+    ...new Set(f.dasha.currentAsOf.map((s) => `${s.value[0].lord}/${s.value[1].lord}`)),
+  ];
+  return { md, mdAd };
+}
+
+/** How a period's start is shown: its dates, or relative to the birth when it began before it. */
+export type PeriodStart =
+  | { readonly kind: 'date'; readonly text: string }
+  | { readonly kind: 'from-birth' }
+  | { readonly kind: 'before-birth' };
+
+/** A period that began before the earliest possible birth is shown 'from birth' (or 'before birth' when it also ended before it). */
+export function periodStart(p: Period, birthWindow: readonly [string, string]): PeriodStart {
+  const w0 = ms(birthWindow[0]);
+  if (ms(p.end.latest) <= w0) return { kind: 'before-birth' };
+  if (ms(p.start.earliest) < w0) return { kind: 'from-birth' };
+  return { kind: 'date', text: fmtBounds(p.start) };
+}
+
+/** "3.2 years" or "0.0 to 6.0 years" (the balance of the first mahadasha at birth). */
+export function fmtBalance(b: { yearsMin: number; yearsMax: number }): string {
+  const a = b.yearsMin.toFixed(1);
+  const z = b.yearsMax.toFixed(1);
+  return a === z ? `${a} years` : `${a} to ${z} years`;
 }
