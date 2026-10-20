@@ -224,8 +224,13 @@ describe('ayanamsa wiring (profile.ayanamsa.seSidMode)', () => {
     const raman = unwrap(
       computeChartFacts(input, { ...P, ayanamsa: { name: 'lahiri', seSidMode: RAMAN } }, swe),
     );
-    const ayaL = unwrap(swe.ayanamsaExUt(input.jdUt)).ayanamsa;
-    const ayaR = unwrap(swe.ayanamsaExUt(input.jdUt, RAMAN)).ayanamsa;
+    const aya = (mode?: number): number => {
+      const r = swe.ayanamsaExUt(input.jdUt, mode);
+      if (!r.ok) throw new Error('ayanamsa failed');
+      return r.value.ayanamsa;
+    };
+    const ayaL = aya();
+    const ayaR = aya(RAMAN);
     const shift = ayaL - ayaR; // sidereal = tropical - ayanamsa, so Raman = Lahiri + (ayaL - ayaR)
     expect(shift).toBeGreaterThan(1);
     for (const g of GRAHAS) {
