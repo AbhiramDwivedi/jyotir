@@ -1,0 +1,18 @@
+{
+  "contract": "V1 astronomical accuracy (independent reference)",
+  "source": "US Naval Observatory, Astronomical Applications API v4.0.1 (rstt/oneday)",
+  "definition": "Sunrise/sunset: upper limb on the horizon, standard refraction 34', sea level, no local horizon. Times rounded to the minute.",
+  "retrieved": "2026-10-19",
+  "points": [
+    {
+      "place": "New Delhi",
+      "lat": 28.6139,
+      "lon": 77.209,
+      "tzHours": 5.5,
+      "date": "2024-01-01",
+      "rise": "07:14",
+      "set": "17:35",
+      "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2024-01-01&coords=28.6139,77.2090&tz=5.5"
+    }
+  ]
+}

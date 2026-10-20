@@ -1,0 +1,128 @@
+{
+  "contract": "V1 astronomical accuracy (independent reference)",
+  "source": "JPL Horizons API, observer table quantity 31: geocentric apparent ecliptic longitude/latitude of date (IAU76/80), tropical; TIME_TYPE=UT",
+  "retrieved": "2026-10-19",
+  "generator": "tools/fixtures/fetch_horizons.py",
+  "points": [
+    {
+      "body": "sun",
+      "seBody": 0,
+      "horizonsId": "10",
+      "jdUt": 2460310.5,
+      "lon": 280.0389812,
+      "lat": 0.0001723,
+      "row": "2024-Jan-01 00:00:00.000, , , 280.0389812,  0.0001723,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='10'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "moon",
+      "seBody": 1,
+      "horizonsId": "301",
+      "jdUt": 2460310.5,
+      "lon": 155.9921866,
+      "lat": 3.5675449,
+      "row": "2024-Jan-01 00:00:00.000, , , 155.9921866,  3.5675449,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='301'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "venus",
+      "seBody": 3,
+      "horizonsId": "299",
+      "jdUt": 2460310.5,
+      "lon": 242.6122975,
+      "lat": 1.9498256,
+      "row": "2024-Jan-01 00:00:00.000, , , 242.6122975,  1.9498256,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='299'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "mars",
+      "seBody": 4,
+      "horizonsId": "499",
+      "jdUt": 2460310.5,
+      "lon": 267.3083422,
+      "lat": -0.5504977,
+      "row": "2024-Jan-01 00:00:00.000, , , 267.3083422, -0.5504977,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "jupiter",
+      "seBody": 5,
+      "horizonsId": "599",
+      "jdUt": 2460310.5,
+      "lon": 35.5823812,
+      "lat": -1.1854765,
+      "row": "2024-Jan-01 00:00:00.000, , ,  35.5823812, -1.1854765,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='599'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "saturn",
+      "seBody": 6,
+      "horizonsId": "699",
+      "jdUt": 2460310.5,
+      "lon": 333.243533,
+      "lat": -1.6341214,
+      "row": "2024-Jan-01 00:00:00.000, , , 333.2435330, -1.6341214,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='699'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2460310.5'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "sun",
+      "seBody": 0,
+      "horizonsId": "10",
+      "jdUt": 2451545.0,
+      "lon": 280.3689092,
+      "lat": 0.0002381,
+      "row": "2000-Jan-01 12:00:00.000, , , 280.3689092,  0.0002381,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='10'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "moon",
+      "seBody": 1,
+      "horizonsId": "301",
+      "jdUt": 2451545.0,
+      "lon": 223.323786,
+      "lat": 5.1707422,
+      "row": "2000-Jan-01 12:00:00.000, , , 223.3237860,  5.1707422,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='301'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "venus",
+      "seBody": 3,
+      "horizonsId": "299",
+      "jdUt": 2451545.0,
+      "lon": 241.5657794,
+      "lat": 2.0663548,
+      "row": "2000-Jan-01 12:00:00.000, , , 241.5657794,  2.0663548,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='299'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "mars",
+      "seBody": 4,
+      "horizonsId": "499",
+      "jdUt": 2451545.0,
+      "lon": 327.9632921,
+      "lat": -1.0677752,
+      "row": "2000-Jan-01 12:00:00.000, , , 327.9632921, -1.0677752,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='499'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "jupiter",
+      "seBody": 5,
+      "horizonsId": "599",
+      "jdUt": 2451545.0,
+      "lon": 25.2530685,
+      "lat": -1.2621868,
+      "row": "2000-Jan-01 12:00:00.000, , ,  25.2530685, -1.2621868,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='599'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    },
+    {
+      "body": "saturn",
+      "seBody": 6,
+      "horizonsId": "699",
+      "jdUt": 2451545.0,
+      "lon": 40.3956366,
+      "lat": -2.4448533,
+      "row": "2000-Jan-01 12:00:00.000, , ,  40.3956366, -2.4448533,",
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=json&COMMAND='699'&OBJ_DATA='NO'&MAKE_EPHEM='YES'&EPHEM_TYPE='OBSERVER'&CENTER='500%40399'&TLIST='2451545.0'&TLIST_TYPE='JD'&TIME_TYPE='UT'&QUANTITIES='31'&ANG_FORMAT='DEG'&EXTRA_PREC='YES'&CSV_FORMAT='YES'"
+    }
+  ]
+}
