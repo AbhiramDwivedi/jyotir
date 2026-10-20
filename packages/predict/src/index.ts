@@ -8,3 +8,8 @@ export * from './family/same-graha.js';
 export * from './frames/merge.js';
 export * from './frames/dedupe.js';
 export * from './rules/match.js';
+export * from './decision/types.js';
+export * from './decision/engine.js';
+export * from './decision/validate.js';
+export * from './decision/tables/marriage.js';
+export * from './decision/tables/personality.js';

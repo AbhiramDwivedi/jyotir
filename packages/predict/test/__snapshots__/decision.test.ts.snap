@@ -1,0 +1,239 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`table validator over every combination > records the fire counts (reported in the handoff) 1`] = `
+{
+  "MAR-00": 625,
+  "MAR-01": 369,
+  "MAR-02": 3,
+  "MAR-03": 4,
+  "MAR-04": 2,
+  "MAR-05": 3,
+  "MAR-97": 1,
+  "MAR-98": 10,
+  "MAR-98c": 10,
+  "MAR-99": 223,
+}
+`;
+
+exports[`table validator over every combination > records the fire counts (reported in the handoff) 2`] = `
+{
+  "PER-00": 125,
+  "PER-01": 61,
+  "PER-02": 6,
+  "PER-03": 6,
+  "PER-97": 1,
+  "PER-98": 3,
+  "PER-98c": 3,
+  "PER-99": 45,
+}
+`;
+
+exports[`table validator over every combination > records the fire counts (reported in the handoff) 3`] = `
+[
+  {
+    "combinations": 369,
+    "row": "MAR-01",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 3,
+    "row": "MAR-02",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 4,
+    "row": "MAR-03",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 2,
+    "row": "MAR-04",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 3,
+    "row": "MAR-05",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 1,
+    "row": "MAR-97",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 65,
+    "row": "MAR-98",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 50,
+    "row": "MAR-98",
+    "shadowedBy": "MAR-01",
+  },
+  {
+    "combinations": 2,
+    "row": "MAR-98",
+    "shadowedBy": "MAR-02",
+  },
+  {
+    "combinations": 3,
+    "row": "MAR-98",
+    "shadowedBy": "MAR-05",
+  },
+  {
+    "combinations": 65,
+    "row": "MAR-98c",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 50,
+    "row": "MAR-98c",
+    "shadowedBy": "MAR-01",
+  },
+  {
+    "combinations": 4,
+    "row": "MAR-98c",
+    "shadowedBy": "MAR-03",
+  },
+  {
+    "combinations": 1,
+    "row": "MAR-98c",
+    "shadowedBy": "MAR-04",
+  },
+  {
+    "combinations": 625,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-00",
+  },
+  {
+    "combinations": 369,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-01",
+  },
+  {
+    "combinations": 3,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-02",
+  },
+  {
+    "combinations": 4,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-03",
+  },
+  {
+    "combinations": 2,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-04",
+  },
+  {
+    "combinations": 3,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-05",
+  },
+  {
+    "combinations": 1,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-97",
+  },
+  {
+    "combinations": 10,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-98",
+  },
+  {
+    "combinations": 10,
+    "row": "MAR-99",
+    "shadowedBy": "MAR-98c",
+  },
+]
+`;
+
+exports[`table validator over every combination > records the fire counts (reported in the handoff) 4`] = `
+[
+  {
+    "combinations": 61,
+    "row": "PER-01",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 6,
+    "row": "PER-02",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 6,
+    "row": "PER-03",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 1,
+    "row": "PER-97",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 19,
+    "row": "PER-98",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 12,
+    "row": "PER-98",
+    "shadowedBy": "PER-01",
+  },
+  {
+    "combinations": 4,
+    "row": "PER-98",
+    "shadowedBy": "PER-02",
+  },
+  {
+    "combinations": 19,
+    "row": "PER-98c",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 12,
+    "row": "PER-98c",
+    "shadowedBy": "PER-01",
+  },
+  {
+    "combinations": 4,
+    "row": "PER-98c",
+    "shadowedBy": "PER-03",
+  },
+  {
+    "combinations": 125,
+    "row": "PER-99",
+    "shadowedBy": "PER-00",
+  },
+  {
+    "combinations": 61,
+    "row": "PER-99",
+    "shadowedBy": "PER-01",
+  },
+  {
+    "combinations": 6,
+    "row": "PER-99",
+    "shadowedBy": "PER-02",
+  },
+  {
+    "combinations": 6,
+    "row": "PER-99",
+    "shadowedBy": "PER-03",
+  },
+  {
+    "combinations": 1,
+    "row": "PER-99",
+    "shadowedBy": "PER-97",
+  },
+  {
+    "combinations": 3,
+    "row": "PER-99",
+    "shadowedBy": "PER-98",
+  },
+  {
+    "combinations": 3,
+    "row": "PER-99",
+    "shadowedBy": "PER-98c",
+  },
+]
+`;

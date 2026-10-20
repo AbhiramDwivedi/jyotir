@@ -1,0 +1,252 @@
+/** Decision tables: transcription, validator findings, first-match semantics, properties. */
+import fc from 'fast-check';
+import { describe, expect, it } from 'vitest';
+import type { FamilyState, TableContext } from '../src/index.js';
+import { tableAfter, unbold } from './spec-text.js';
+import {
+  FAMILY_STATES,
+  MARRIAGE_TABLE,
+  PERSONALITY_TABLE,
+  allContexts,
+  decide,
+  validateTable,
+} from '../src/index.js';
+
+const S = (s: string): FamilyState =>
+  ({ f: 'favourable', c: 'challenging', m: 'mixed', n: 'n/a', i: 'insufficient' })[
+    s
+  ] as FamilyState;
+/** "fcnm" -> B=f, L=c, K=n, N=m. */
+const mar = (code: string, lagnaAvailable = true): TableContext<'B' | 'L' | 'K' | 'N'> => ({
+  lagnaAvailable,
+  inputs: { B: S(code[0] ?? ''), L: S(code[1] ?? ''), K: S(code[2] ?? ''), N: S(code[3] ?? '') },
+});
+const per = (code: string, lagnaAvailable = true): TableContext<'B' | 'L' | 'K'> => ({
+  lagnaAvailable,
+  inputs: { B: S(code[0] ?? ''), L: S(code[1] ?? ''), K: S(code[2] ?? '') },
+});
+const marRow = (code: string, lagna = true) => {
+  const r = decide(MARRIAGE_TABLE, mar(code, lagna));
+  if (!r.ok) throw new Error(r.diagnostics[0].message);
+  return r.value.row.id;
+};
+const perRow = (code: string, lagna = true) => {
+  const r = decide(PERSONALITY_TABLE, per(code, lagna));
+  if (!r.ok) throw new Error(r.diagnostics[0].message);
+  return r.value.row.id;
+};
+
+describe('transcription: row ids, order and states as in decision-tables.md 6.3 / 7.3', () => {
+  it('marriage', () => {
+    expect(MARRIAGE_TABLE.rows.map((r) => `${r.id}:${r.state}`)).toEqual([
+      'MAR-00:insufficient',
+      'MAR-01:insufficient',
+      'MAR-02:favourable',
+      'MAR-03:challenging',
+      'MAR-04:challenging',
+      'MAR-05:favourable',
+      'MAR-97:no-indication',
+      'MAR-98:leans-favourable',
+      'MAR-98c:leans-challenging',
+      'MAR-99:mixed',
+    ]);
+  });
+  it('personality (PER-04 retired in 0.2.0)', () => {
+    expect(PERSONALITY_TABLE.rows.map((r) => `${r.id}:${r.state}`)).toEqual([
+      'PER-00:insufficient',
+      'PER-01:insufficient',
+      'PER-02:favourable',
+      'PER-03:challenging',
+      'PER-97:no-indication',
+      'PER-98:leans-favourable',
+      'PER-98c:leans-challenging',
+      'PER-99:mixed',
+    ]);
+  });
+});
+
+describe('transcription against the spec text', () => {
+  it.each([
+    ['### 6.3 Rows', MARRIAGE_TABLE],
+    ['### 7.3 Rows', PERSONALITY_TABLE],
+  ] as const)('%s: ids and states parsed from decision-tables.md', (heading, table) => {
+    const rows = tableAfter(heading).map(([id, , state]) => [
+      unbold(id ?? ''),
+      unbold(state ?? ''),
+    ]);
+    expect(table.rows.map((r) => [r.id, r.state])).toEqual(rows);
+  });
+});
+
+describe('one case per row (marriage)', () => {
+  it.each([
+    ['ffff', false, 'MAR-00'],
+    ['fffi', true, 'MAR-01'], // V3/semantic/marriage/insufficient-navamsa-1
+    ['ffff', true, 'MAR-02'],
+    ['fffm', true, 'MAR-02'],
+    ['fffn', true, 'MAR-02'],
+    ['ccnc', true, 'MAR-03'], // V3/semantic/marriage/two-challenging-silent-1
+    ['cccc', true, 'MAR-03'],
+    ['cccm', true, 'MAR-04'],
+    ['cccn', true, 'MAR-04'],
+    ['fnff', true, 'MAR-05'],
+    ['nnnn', true, 'MAR-97'], // V3/semantic/marriage/all-silent-1
+    ['fnnn', true, 'MAR-98'],
+    ['ffnn', true, 'MAR-98'],
+    ['cnnn', true, 'MAR-98c'], // V3/semantic/marriage/one-sided-challenging-1
+    ['fcfm', true, 'MAR-99'], // V3/semantic/marriage/contradiction-1
+    ['fffc', true, 'MAR-99'],
+    ['ccfc', true, 'MAR-99'], // 0.1.0 had MAR-03 here; 0.2.0 sends it to MAR-99 (version note)
+  ] as const)('%s lagna=%s -> %s', (code, lagna, row) => {
+    expect(marRow(code, lagna)).toBe(row);
+  });
+});
+
+describe('one case per row (personality)', () => {
+  it.each([
+    ['fff', false, 'PER-00'],
+    ['ffi', true, 'PER-01'], // V3/semantic/personality/insufficient-karaka-1
+    ['ffm', true, 'PER-02'],
+    ['nfn', true, 'PER-02'],
+    ['ccm', true, 'PER-03'],
+    ['ncn', true, 'PER-03'],
+    ['nnn', true, 'PER-97'],
+    ['fnn', true, 'PER-98'],
+    ['nnf', true, 'PER-98'],
+    ['cnn', true, 'PER-98c'],
+    ['mff', true, 'PER-99'], // V3/semantic/personality/moon-in-lagna-1: B mixed
+    ['ffc', true, 'PER-99'],
+  ] as const)('%s lagna=%s -> %s', (code, lagna, row) => {
+    expect(perRow(code, lagna)).toBe(row);
+  });
+});
+
+describe('table validator over every combination', () => {
+  const marriage = validateTable(MARRIAGE_TABLE);
+  const personality = validateTable(PERSONALITY_TABLE);
+
+  it('covers 2 x 5^k combinations', () => {
+    expect(marriage.combinations).toBe(2 * 5 ** 4);
+    expect(personality.combinations).toBe(2 * 5 ** 3);
+  });
+
+  it('both draft tables are exhaustive, every row reachable', () => {
+    for (const r of [marriage, personality]) {
+      expect(r.uncovered).toEqual([]);
+      expect(r.unreachable).toEqual([]);
+    }
+  });
+
+  it('section 1.1 / plan 6.4 invariants hold', () => {
+    for (const r of [marriage, personality]) {
+      expect(r.mixedWithoutContradiction).toEqual([]);
+      expect(r.insufficientLeaks).toEqual([]);
+      expect(r.tailOrderOk).toBe(true);
+      expect(r.rowsWithoutBasis).toEqual([]);
+    }
+  });
+
+  it('section 5 mirror: every favourable outcome has a challenging mirror', () => {
+    expect(marriage.asymmetric).toEqual([]);
+    expect(personality.asymmetric).toEqual([]);
+  });
+
+  it('FINDING: rows with no semantic fixture named in section 8 (section 5 requires >= 1)', () => {
+    expect(marriage.rowsWithoutFixture).toEqual(['MAR-04', 'MAR-05', 'MAR-98']);
+    expect(personality.rowsWithoutFixture).toEqual([
+      'PER-00',
+      'PER-02',
+      'PER-03',
+      'PER-97',
+      'PER-98',
+      'PER-98c',
+    ]);
+  });
+
+  it('overlaps are only specific rows ahead of the structural fallbacks (intended shadowing)', () => {
+    const structural = new Set([
+      'MAR-97',
+      'MAR-98',
+      'MAR-98c',
+      'MAR-99',
+      'PER-97',
+      'PER-98',
+      'PER-98c',
+      'PER-99',
+    ]);
+    const firstTwo = new Set(['MAR-00', 'MAR-01', 'PER-00', 'PER-01']);
+    for (const r of [marriage, personality])
+      for (const o of r.overlaps)
+        expect(
+          structural.has(o.row) || firstTwo.has(o.shadowedBy),
+          `${o.row} shadowed by ${o.shadowedBy}`,
+        ).toBe(true);
+  });
+
+  it('records the fire counts (reported in the handoff)', () => {
+    expect(marriage.firesFor).toMatchSnapshot();
+    expect(personality.firesFor).toMatchSnapshot();
+    expect(marriage.overlaps).toMatchSnapshot();
+    expect(personality.overlaps).toMatchSnapshot();
+  });
+});
+
+describe('the validator finds defects in a broken table', () => {
+  it('reports uncovered combinations, unreachable rows, leaks and asymmetry', () => {
+    const broken = {
+      ...PERSONALITY_TABLE,
+      rows: [
+        PERSONALITY_TABLE.rows[2], // PER-02 first: insufficient K can no longer leak (positive list), but no lagna can
+        PERSONALITY_TABLE.rows[0],
+        { ...PERSONALITY_TABLE.rows[2], id: 'DUP' },
+      ],
+    } as unknown as typeof PERSONALITY_TABLE;
+    const r = validateTable(broken);
+    expect(r.uncovered.length).toBeGreaterThan(0);
+    expect(r.unreachable).toEqual(['DUP']);
+    expect(r.insufficientLeaks.length).toBeGreaterThan(0);
+    expect(r.asymmetric.length).toBeGreaterThan(0);
+    expect(r.tailOrderOk).toBe(false);
+    expect(decide(broken, per('nnn')).ok).toBe(false);
+  });
+
+  it('decide fails on a missing input instead of guessing', () => {
+    const r = decide(PERSONALITY_TABLE, {
+      lagnaAvailable: true,
+      inputs: { B: 'n/a', L: 'n/a' } as unknown as Record<'B' | 'L' | 'K', FamilyState>,
+    });
+    expect(r.ok).toBe(false);
+  });
+
+  it('a mixed catch-all reached without contradiction is reported', () => {
+    const t = {
+      ...PERSONALITY_TABLE,
+      rows: [PERSONALITY_TABLE.rows[7]],
+    } as unknown as typeof PERSONALITY_TABLE;
+    expect(validateTable(t).mixedWithoutContradiction.length).toBeGreaterThan(0);
+  });
+});
+
+const arbState = fc.constantFrom(...FAMILY_STATES);
+describe('properties', () => {
+  it('decide is total and deterministic over arbitrary inputs', () => {
+    fc.assert(
+      fc.property(fc.boolean(), arbState, arbState, arbState, arbState, (lagna, B, L, K, N) => {
+        const ctx = { lagnaAvailable: lagna, inputs: { B, L, K, N } };
+        const a = decide(MARRIAGE_TABLE, ctx);
+        const b = decide(MARRIAGE_TABLE, structuredClone(ctx));
+        expect(a.ok).toBe(true);
+        expect(b).toEqual(a);
+        const p = decide(PERSONALITY_TABLE, { lagnaAvailable: lagna, inputs: { B, L, K } });
+        expect(p.ok).toBe(true);
+      }),
+      { numRuns: 1000 },
+    );
+  });
+
+  it('enumeration yields every assignment exactly once', () => {
+    const seen = new Set<string>();
+    for (const c of allContexts(['B', 'L', 'K'])) seen.add(JSON.stringify(c));
+    expect(seen.size).toBe(2 * 125);
+  });
+});

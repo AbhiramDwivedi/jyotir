@@ -1,0 +1,133 @@
+/** DRAFT table marriage@0.2.0-draft, transcribed from decision-tables.md section 6.3. Not reviewed. */
+import type { DecisionTable } from '../types.js';
+import { allIn, and, anyIn, count, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
+
+export type MarriageInput = 'B' | 'L' | 'K' | 'N';
+const BLK = ['B', 'L', 'K'] as const;
+const ALL = ['B', 'L', 'K', 'N'] as const;
+
+export const MARRIAGE_TABLE: DecisionTable<MarriageInput> = {
+  domain: 'marriage',
+  version: 'marriage@0.2.0-draft',
+  inputs: {
+    B: { kind: 'd1', family: 'bhava', meaning: 'D1(bhava) for house 7' },
+    L: { kind: 'd1', family: 'bhavesh', meaning: 'D1(bhavesh) for the 7th lord' },
+    K: { kind: 'd1', family: 'karaka', meaning: 'D1(karaka) Venus' },
+    N: {
+      kind: 'varga',
+      varga: 'D9',
+      families: ['bhava', 'bhavesh', 'karaka'],
+      meaning: 'D9 combined verdict: 7th of D9, its lord, Venus in D9',
+    },
+  },
+  rows: [
+    {
+      id: 'MAR-00',
+      when: lagnaUnavailable,
+      state: 'insufficient',
+      spec: 'lagna frame unavailable (time unknown)',
+      principle: ['BPHS 11.8'],
+      basis: 'classical',
+      note: 'The 7th house is counted from the lagna. Moon-frame findings are shown, not judged',
+      fixtures: ['V3/semantic/marriage/unknown-time-1'],
+    },
+    {
+      id: 'MAR-01',
+      when: anyIn(ALL, 'insufficient'),
+      state: 'insufficient',
+      spec: 'any of B, L, K, N is insufficient',
+      principle: [],
+      basis: 'structural',
+      note: 'plan section 6.4; N is included because every later row reads it',
+      fixtures: ['V3/semantic/marriage/insufficient-navamsa-1'],
+    },
+    {
+      id: 'MAR-02',
+      when: and(allIn(BLK, 'favourable'), isIn('N', 'favourable', 'mixed', 'n/a')),
+      state: 'favourable',
+      spec: 'B = L = K = favourable and N in {favourable, mixed, n/a}',
+      principle: ['BPHS 11.14-15', 'BPHS 18.1', 'BPHS 18.4', 'BPHS 32.34'],
+      basis: 'classical',
+      note: 'House, lord and karaka all well disposed; D9 must not contradict',
+      fixtures: ['V3/semantic/marriage/vargottama-1'],
+    },
+    {
+      id: 'MAR-03',
+      when: and(
+        count(BLK, ['challenging'], 2),
+        allIn(BLK, 'challenging', 'n/a'),
+        isIn('N', 'challenging'),
+      ),
+      state: 'challenging',
+      spec: 'at least two of {B, L, K} = challenging, the rest challenging or n/a, and N = challenging',
+      principle: ['BPHS 11.15-16', 'BPHS 18.16'],
+      basis: 'editorial',
+      note: 'Mirror of MAR-02/MAR-05 (D9 confirms); BPHS 18.18 related only',
+      fixtures: ['V3/semantic/marriage/two-challenging-silent-1'],
+    },
+    {
+      id: 'MAR-04',
+      when: and(allIn(BLK, 'challenging'), isIn('N', 'mixed', 'n/a')),
+      state: 'challenging',
+      spec: 'B = L = K = challenging and N in {mixed, n/a}',
+      principle: [],
+      basis: 'editorial',
+      note: 'Mirror of MAR-02 (D9 does not contradict); BPHS 18.18 related only',
+      fixtures: [],
+    },
+    {
+      id: 'MAR-05',
+      when: and(
+        count(BLK, ['favourable'], 2, 2),
+        count(BLK, ['n/a'], 1, 1),
+        isIn('N', 'favourable'),
+      ),
+      state: 'favourable',
+      spec: 'two of {B, L, K} = favourable, the third = n/a, and N = favourable',
+      principle: ['BPHS 11.14-15'],
+      basis: 'editorial',
+      note: 'The third family being silent is not counted against (editorial)',
+      fixtures: [],
+    },
+    {
+      id: 'MAR-97',
+      when: allIn(ALL, 'n/a'),
+      state: 'no-indication',
+      spec: 'B, L, K, N all n/a',
+      principle: [],
+      basis: 'structural',
+      note: 'Nothing points either way (section 1.1)',
+      fixtures: ['V3/semantic/marriage/all-silent-1'],
+    },
+    {
+      id: 'MAR-98',
+      when: and(noneIn(ALL, 'challenging', 'mixed'), anyIn(ALL, 'favourable')),
+      state: 'leans-favourable',
+      spec: 'none of B, L, K, N is challenging or mixed, at least one is favourable',
+      principle: [],
+      basis: 'structural',
+      note: 'One-sided evidence below a full row (section 1.1)',
+      fixtures: [],
+    },
+    {
+      id: 'MAR-98c',
+      when: and(noneIn(ALL, 'favourable', 'mixed'), anyIn(ALL, 'challenging')),
+      state: 'leans-challenging',
+      spec: 'none of B, L, K, N is favourable or mixed, at least one is challenging',
+      principle: [],
+      basis: 'structural',
+      note: 'Mirror of MAR-98',
+      fixtures: ['V3/semantic/marriage/one-sided-challenging-1'],
+    },
+    {
+      id: 'MAR-99',
+      when: otherwise,
+      state: 'mixed',
+      spec: 'otherwise',
+      principle: [],
+      basis: 'structural',
+      note: 'plan section 6.4: contradictions are shown, never averaged',
+      fixtures: ['V3/semantic/marriage/contradiction-1'],
+    },
+  ],
+};
