@@ -16,8 +16,17 @@ module.exports = {
     // predict may use engine only: no skip-level to swe-wasm
     forbid('predict-no-upward', 'predict', '^packages/web/'),
     forbid('predict-no-skip-level', 'predict', '^packages/swe-wasm/'),
-    // web may use predict only: no skip-level to engine or swe-wasm
-    forbid('web-no-skip-level', 'web', '^packages/(engine|swe-wasm)/'),
+    // web may use predict only: no skip-level to engine or swe-wasm. One exception: the
+    // engine worker's composition root (packages/web/src/worker/load-swe.ts) instantiates the
+    // swe-wasm artifact and hands it to predict's createJyotishWorkerApi; nothing else in web
+    // may import swe-wasm (engine already exports no loader, and predict may not import it).
+    forbid('web-no-skip-level', 'web', '^packages/engine/'),
+    {
+      name: 'web-swe-wasm-only-in-composition-root',
+      severity: 'error',
+      from: { path: '^packages/web/', pathNot: '^packages/web/src/worker/load-swe\\.ts$' },
+      to: { path: '^packages/swe-wasm/' },
+    },
     // tzdata is a build-step data package: it imports no other workspace package
     forbid('tzdata-isolated', 'tzdata', '^packages/(swe-wasm|engine|predict|web)/'),
     // places is a build-step data package: it imports no other workspace package (web may import it)
