@@ -187,7 +187,7 @@ test('N5, N7: an old birth defaults to the end of the dasha cycle; a later link 
   // 1889 + 120 years: the cycle ends in 2009; the form sets the as-of there and says so
   const cycle = page.locator('[data-code="ASOF_CYCLE_END"]');
   await expect(cycle).toContainText('ends in 2009');
-  await expect(page.getByText('Dasha as of 12 Nov 2009')).toBeVisible();
+  await expect(page.getByText('Dasha as of 12 Nov 2009', { exact: true })).toBeVisible();
   // a link dated after the cycle (and after the computed periods) shows the report anyway
   await page.goto(await withAsOf(page, '2030-01-01'));
   await page.reload();
@@ -195,6 +195,6 @@ test('N5, N7: an old birth defaults to the end of the dasha cycle; a later link 
   await expect(page.locator('[data-code="ASOF_CLAMPED"]')).toContainText(
     'This link asks for the periods as of 1 Jan 2030',
   );
-  await expect(page.getByText('Dasha as of 12 Nov 2009')).toBeVisible();
+  await expect(page.getByText('Dasha as of 12 Nov 2009', { exact: true })).toBeVisible();
   expect(errors).toEqual([]);
 });
