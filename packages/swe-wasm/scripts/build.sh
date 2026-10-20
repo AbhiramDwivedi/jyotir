@@ -99,7 +99,7 @@ mkdir -p "${ARTIFACT_DIR}"
 rm -f "${ARTIFACT_DIR}/swe.mjs" "${ARTIFACT_DIR}/swe.wasm"
 (
   cd "${SRC}"
-  "${EMCC}" "${FLAGS[@]}" \
+  "${EMCC}" "${FLAGS[@]}" "--js-library=${SCRIPT_DIR}/no_fs.js" \
     "-ffile-prefix-map=${SRC}=swisseph" "-ffile-prefix-map=${PKG_DIR}=swe-wasm" \
     "${SOURCES[@]}" -o "${ARTIFACT_DIR}/swe.mjs"
 )
@@ -157,7 +157,7 @@ cat > "${ARTIFACT_DIR}/BUILD_INFO.json" <<EOF
   "sourceSha256": "${SE_SHA256}",
   "emsdkVersion": "${EMCC_VERSION}",
   "sources": $(json_list "${SOURCES[@]}"),
-  "flags": $(json_list "${FLAGS[@]}" "-ffile-prefix-map=<src>=swisseph" "-ffile-prefix-map=<pkg>=swe-wasm"),
+  "flags": $(json_list "${FLAGS[@]}" "--js-library=scripts/no_fs.js" "-ffile-prefix-map=<src>=swisseph" "-ffile-prefix-map=<pkg>=swe-wasm"),
   "artifactSha256": { "swe.wasm": "${WASM_SHA}", "swe.mjs": "${GLUE_SHA}" },
   "gzipBytes": { "swe.wasm": ${WASM_GZ}, "swe.mjs": ${GLUE_GZ}, "total": $((WASM_GZ + GLUE_GZ)) }
 }
