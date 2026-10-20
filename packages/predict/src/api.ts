@@ -109,3 +109,76 @@ export type {
   MangalMatch,
   Aspect,
 } from '@jyotir/engine';
+
+// ---- M4b (readings): the assembled report, its glossary and the provenance records behind it.
+// buildReport runs in the worker only (the composition root); the page receives the result.
+export { buildReport } from './report/build.js';
+export type {
+  AssembledReport,
+  DomainReport,
+  FamilyReport,
+  FindingLine,
+  FindingRole,
+  PopularBlock,
+  ReportOptions,
+  TimingLine,
+  TimingReport,
+} from './report/build.js';
+export type { ContentLocale, Text } from './report/content.js';
+export type { TimingReading } from './timing/marriage.js';
+export type { PopularMangal } from './popular/mangal.js';
+export type { DomainState, FamilyState, ReviewStatus, RuleMatch } from '@jyotir/engine';
+
+/** One located verse of a provenance record (packages/predict/provenance/<rule>@<v>.json). */
+export interface ProvenanceSource {
+  readonly text: string;
+  readonly locator: {
+    readonly scheme: string;
+    readonly chapter: number | string;
+    readonly verse: string;
+  };
+  readonly verseSa: string;
+  readonly translationEn: string;
+  readonly uncertainReadings: readonly string[];
+}
+
+/** The reader-facing part of a provenance record: the Why? panel's data. */
+export interface ProvenanceRecord {
+  readonly rule: string;
+  readonly sources: readonly ProvenanceSource[];
+  readonly interpretation: string;
+  readonly popularTradition?: boolean;
+  readonly review: { readonly status: string };
+}
+
+const RULE_KEY = /^[a-z0-9-]+(\.[a-z0-9-]+)+@\d+$/;
+
+/**
+ * The provenance record of one rule ("marriage.bhava.malefic-in-7th@1"), loaded on demand: a
+ * bundler splits each record into its own chunk, so a page ships only the records it opens.
+ * Undefined for an unknown key.
+ */
+export async function loadProvenance(ruleKey: string): Promise<ProvenanceRecord | undefined> {
+  if (!RULE_KEY.test(ruleKey)) return undefined;
+  try {
+    const mod = (await import(`../provenance/${ruleKey}.json`)) as { default: ProvenanceRecord };
+    return mod.default;
+  } catch {
+    return undefined;
+  }
+}
+
+type GlossaryRecord = import('./report/content.js').GlossaryEntry;
+
+/** The whole glossary of a locale, loaded on demand (its own chunk). */
+export async function loadGlossary(
+  locale: import('./report/content.js').ContentLocale = 'en',
+): Promise<readonly GlossaryRecord[]> {
+  const mod = (await import(`../content/${locale}/glossary.json`)) as {
+    default: { entries: readonly (Omit<GlossaryRecord, 'status'> & { status: string })[] };
+  };
+  return mod.default.entries.map((e) => ({
+    ...e,
+    status: e.status === 'reviewed' || e.status === 'verse-checked' ? e.status : 'draft',
+  }));
+}
