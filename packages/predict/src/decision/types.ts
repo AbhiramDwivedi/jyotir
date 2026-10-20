@@ -33,13 +33,14 @@ export interface DecisionRow<S extends string> {
   readonly id: string;
   readonly when: Condition<S>;
   readonly state: DomainState;
-  /** Verbatim condition text of the spec row, for audit. */
+  /** The spec row's condition cell, verbatim (decision-tables.md), for audit. */
   readonly spec: string;
   /** Located verses the row encodes; empty for a purely editorial or structural row. */
   readonly principle: readonly string[];
   /** `classical`: the structure is verse-stated; `editorial`: ours, with reason; `structural`: section 1.1/5 fallbacks. */
   readonly basis: 'classical' | 'editorial' | 'structural';
-  readonly note: string;
+  /** The spec row's "Principle encoded" cell, verbatim. */
+  readonly principleText: string;
   /** Semantic fixtures named for this row in decision-tables.md section 8. */
   readonly fixtures: readonly string[];
 }

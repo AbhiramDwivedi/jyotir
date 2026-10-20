@@ -80,27 +80,27 @@ const M1_NO_TIME: ChartSpec = {
 const M1: ChartSpec = { ...M1_NO_TIME, lagna: SIGN.Libra };
 
 describe('V3/semantic/marriage/vargottama-1 (section 6.4)', () => {
-  const e = run(MARRIAGE_V, MAR_RULES, M1);
+  const e = () => run(MARRIAGE_V, MAR_RULES, M1);
   it('fires MAR-02 favourable', () => {
-    expect(e.stated.inputs).toEqual({
+    expect(e().stated.inputs).toEqual({
       B: 'favourable',
       L: 'favourable',
       K: 'favourable',
       N: 'n/a',
     });
-    expect(e.verdict.decisionRow).toBe('MAR-02');
-    expect(e.verdict.state).toBe('favourable');
-    expect(e.verdict.tableVersion).toBe('marriage@0.2.0-draft');
-    expect(e.verdict.certainty).toBe('stable');
+    expect(e().verdict.decisionRow).toBe('MAR-02');
+    expect(e().verdict.state).toBe('favourable');
+    expect(e().verdict.tableVersion).toBe('marriage@0.2.0-draft');
+    expect(e().verdict.certainty).toBe('stable');
   });
   it('family verdicts as in the worked example', () => {
-    expect(fv(e, 'bhava', 'lagna').state).toBe('favourable');
-    expect(fv(e, 'bhava', 'moon').state).toBe('n/a');
-    expect(fv(e, 'bhavesh', 'lagna').state).toBe('favourable');
-    expect(fv(e, 'bhavesh', 'moon').state).toBe('favourable'); // Saturn own sign, 7th from the Moon
+    expect(fv(e(), 'bhava', 'lagna').state).toBe('favourable');
+    expect(fv(e(), 'bhava', 'moon').state).toBe('n/a');
+    expect(fv(e(), 'bhavesh', 'lagna').state).toBe('favourable');
+    expect(fv(e(), 'bhavesh', 'moon').state).toBe('favourable'); // Saturn own sign, 7th from the Moon
   });
   it('karaka: vargottama listed, one vargottama match, dusthana placement shown but not deciding', () => {
-    const k = fv(e, 'karaka', 'lagna');
+    const k = fv(e(), 'karaka', 'lagna');
     expect(k.state).toBe('favourable');
     expect(k.vargottama).toEqual(['Venus']);
     expect(k.because.map((x) => `${x.ruleId}:${x.precedence}:${x.direction}`)).toEqual([
@@ -110,7 +110,7 @@ describe('V3/semantic/marriage/vargottama-1 (section 6.4)', () => {
     ]);
   });
   it('no D9 karaka dignity match (dropped, listed under countedUnder)', () => {
-    const d9 = fv(e, 'karaka', 'D9');
+    const d9 = fv(e(), 'karaka', 'D9');
     expect(d9.because).toEqual([]);
     expect(d9.state).toBe('n/a');
     expect(d9.countedUnder?.map((x) => x.ruleId)).toEqual(['marriage.karaka.test-venus-d9-own']);
@@ -402,71 +402,72 @@ const P1: ChartSpec = {
 };
 
 describe('V3/semantic/personality/moon-in-lagna-1 (section 7.4)', () => {
-  const e = run(PERSONALITY_V, PER_RULES, P1);
+  const e = () => run(PERSONALITY_V, PER_RULES, P1);
   it('one verdict per family, all with mergedFrames [moon], no Moon-frame verdicts', () => {
-    expect(e.verdict.families.map((f) => `${f.family}/${f.frame}`)).toEqual([
+    expect(e().verdict.families.map((f) => `${f.family}/${f.frame}`)).toEqual([
       'bhava/lagna',
       'bhavesh/lagna',
       'karaka/lagna',
     ]);
-    for (const f of e.verdict.families) expect(f.mergedFrames).toEqual(['moon']);
+    for (const f of e().verdict.families) expect(f.mergedFrames).toEqual(['moon']);
   });
   it('B mixed (independent aspects), L favourable, K challenging with the Moon in countedUnder', () => {
-    expect(e.stated.inputs).toEqual({ B: 'mixed', L: 'favourable', K: 'challenging' });
-    expect(fv(e, 'karaka', 'lagna').countedUnder?.map((x) => x.ruleId)).toEqual([
+    expect(e().stated.inputs).toEqual({ B: 'mixed', L: 'favourable', K: 'challenging' });
+    expect(fv(e(), 'karaka', 'lagna').countedUnder?.map((x) => x.ruleId)).toEqual([
       'personality.karaka.test-moon-own',
     ]);
   });
   it('decisionRow PER-99', () => {
-    expect(e.verdict.decisionRow).toBe('PER-99');
-    expect(e.verdict.state).toBe('mixed');
+    expect(e().verdict.decisionRow).toBe('PER-99');
+    expect(e().verdict.state).toBe('mixed');
   });
   it('the merge removes duplicates only: the lagna frame alone gives the same inputs', () => {
     const apart = run({ ...PERSONALITY_V, frames: ['lagna'] }, PER_RULES, P1);
-    expect(apart.stated.inputs).toEqual(e.stated.inputs);
+    expect(apart.stated.inputs).toEqual(e().stated.inputs);
   });
 });
 
 describe('V3/semantic/personality/segmented-moon-1 (section 7.5)', () => {
-  const e = run(PERSONALITY_V, PER_RULES, {
-    ...P1,
-    planets: { ...P1.planets, Sun: { sign: SIGN.Gemini, dignity: 'neutral' } },
-    aspects: [asp('Jupiter', SIGN.Cancer, 5)],
-    window: ['2000-01-01T05:30:00Z', '2000-01-01T06:30:00Z'],
-    stated: '2000-01-01T06:00:00Z',
-    moon: [
-      {
-        from: '2000-01-01T05:30:00Z',
-        to: '2000-01-01T05:50:00Z',
-        value: { sign: SIGN.Gemini, deg: 28 },
-      },
-      {
-        from: '2000-01-01T05:50:00Z',
-        to: '2000-01-01T06:10:00Z',
-        value: { sign: SIGN.Gemini, deg: 29 },
-      },
-      {
-        from: '2000-01-01T06:10:00Z',
-        to: '2000-01-01T06:30:00Z',
-        value: { sign: SIGN.Cancer, dignity: 'own', deg: 0.1 },
-      },
-    ],
-  });
+  const e = () =>
+    run(PERSONALITY_V, PER_RULES, {
+      ...P1,
+      planets: { ...P1.planets, Sun: { sign: SIGN.Gemini, dignity: 'neutral' } },
+      aspects: [asp('Jupiter', SIGN.Cancer, 5)],
+      window: ['2000-01-01T05:30:00Z', '2000-01-01T06:30:00Z'],
+      stated: '2000-01-01T06:00:00Z',
+      moon: [
+        {
+          from: '2000-01-01T05:30:00Z',
+          to: '2000-01-01T05:50:00Z',
+          value: { sign: SIGN.Gemini, deg: 28 },
+        },
+        {
+          from: '2000-01-01T05:50:00Z',
+          to: '2000-01-01T06:10:00Z',
+          value: { sign: SIGN.Gemini, deg: 29 },
+        },
+        {
+          from: '2000-01-01T06:10:00Z',
+          to: '2000-01-01T06:30:00Z',
+          value: { sign: SIGN.Cancer, dignity: 'own', deg: 0.1 },
+        },
+      ],
+    });
   it('three elementary segments; the Moon frame merges only in the third', () => {
-    expect(e.segments).toHaveLength(3);
-    expect(e.segments.map((s) => s.value.moonMerged)).toEqual([false, false, true]);
+    expect(e().segments).toHaveLength(3);
+    expect(e().segments.map((s) => s.value.moonMerged)).toEqual([false, false, true]);
   });
   it('bySegment merges equal adjacent states; differing states -> time-sensitive', () => {
-    expect(e.verdict.bySegment.map((s) => [s.fromUtc, s.toUtc, s.value.decisionRow])).toEqual([
-      ['2000-01-01T05:30:00Z', '2000-01-01T06:10:00Z', e.segments[0].value.decisionRow],
+    expect(e().verdict.bySegment.map((s) => [s.fromUtc, s.toUtc, s.value.decisionRow])).toEqual([
+      ['2000-01-01T05:30:00Z', '2000-01-01T06:10:00Z', e().segments[0].value.decisionRow],
       ['2000-01-01T06:10:00Z', '2000-01-01T06:30:00Z', 'PER-02'],
     ]);
-    expect(e.segments[0].value.decisionRow).not.toBe('PER-02');
-    expect(e.verdict.certainty).toBe('time-sensitive');
+    expect(e().segments[0].value.decisionRow).not.toBe('PER-02');
+    expect(e().verdict.certainty).toBe('time-sensitive');
   });
   it('the verdict is the state of the segment containing the stated time (06:00)', () => {
-    expect(e.verdict.decisionRow).toBe(e.segments[1]?.value.decisionRow);
-    expect(e.verdict.state).toBe(e.segments[1]?.value.state);
+    expect(e().verdict.decisionRow).toBe(e().segments[1]?.value.decisionRow);
+    expect(e().verdict.state).toBe(e().segments[1]?.value.state);
   });
 });
 

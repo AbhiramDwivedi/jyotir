@@ -2,7 +2,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { FamilyState, TableContext } from '../src/index.js';
-import { tableAfter, unbold } from './spec-text.js';
+import { tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
   MARRIAGE_TABLE,
@@ -66,15 +66,49 @@ describe('transcription: row ids, order and states as in decision-tables.md 6.3 
 });
 
 describe('transcription against the spec text', () => {
-  it.each([
+  const cases = [
     ['### 6.3 Rows', MARRIAGE_TABLE],
     ['### 7.3 Rows', PERSONALITY_TABLE],
-  ] as const)('%s: ids and states parsed from decision-tables.md', (heading, table) => {
-    const rows = tableAfter(heading).map(([id, , state]) => [
-      unbold(id ?? ''),
-      unbold(state ?? ''),
+  ] as const;
+  it.each(cases)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
+    const rows = tableAfter(heading);
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
+      rows.map(([id, cond, state, principle]) => [id, cond, state, principle]),
+    );
+  });
+
+  it.each(cases)('%s: every cited verse appears in the row text', (_h, table) => {
+    for (const r of table.rows)
+      for (const ref of r.principle) {
+        const num = ref.replace(/^(BPHS|BJ) /, '');
+        expect(r.principleText, `${r.id} ${ref}`).toContain(num);
+      }
+  });
+
+  it.each(cases)('%s: basis label follows the row text', (_h, table) => {
+    const structuralStates = new Set([
+      'no-indication',
+      'leans-favourable',
+      'leans-challenging',
+      'mixed',
     ]);
-    expect(table.rows.map((r) => [r.id, r.state])).toEqual(rows);
+    for (const r of table.rows) {
+      const expected = /editorial/i.test(r.principleText)
+        ? 'editorial'
+        : structuralStates.has(r.state) || r.principleText.startsWith('plan §6.4')
+          ? 'structural'
+          : 'classical';
+      expect(r.basis, r.id).toBe(expected);
+      if (r.basis === 'classical') expect(r.principle.length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(cases)('%s: every fixture id is one of section 8', (_h, table) => {
+    const section8 = new Set(
+      tableAfter('## 8. Semantic fixtures').map(([id]) => (id ?? '').replace(/`/g, '')),
+    );
+    for (const r of table.rows)
+      for (const f of r.fixtures) expect(section8, `${r.id} ${f}`).toContain(f);
   });
 });
 
@@ -122,23 +156,23 @@ describe('one case per row (personality)', () => {
 });
 
 describe('table validator over every combination', () => {
-  const marriage = validateTable(MARRIAGE_TABLE);
-  const personality = validateTable(PERSONALITY_TABLE);
+  const marriage = () => validateTable(MARRIAGE_TABLE);
+  const personality = () => validateTable(PERSONALITY_TABLE);
 
   it('covers 2 x 5^k combinations', () => {
-    expect(marriage.combinations).toBe(2 * 5 ** 4);
-    expect(personality.combinations).toBe(2 * 5 ** 3);
+    expect(marriage().combinations).toBe(2 * 5 ** 4);
+    expect(personality().combinations).toBe(2 * 5 ** 3);
   });
 
   it('both draft tables are exhaustive, every row reachable', () => {
-    for (const r of [marriage, personality]) {
+    for (const r of [marriage(), personality()]) {
       expect(r.uncovered).toEqual([]);
       expect(r.unreachable).toEqual([]);
     }
   });
 
   it('section 1.1 / plan 6.4 invariants hold', () => {
-    for (const r of [marriage, personality]) {
+    for (const r of [marriage(), personality()]) {
       expect(r.mixedWithoutContradiction).toEqual([]);
       expect(r.insufficientLeaks).toEqual([]);
       expect(r.tailOrderOk).toBe(true);
@@ -147,13 +181,13 @@ describe('table validator over every combination', () => {
   });
 
   it('section 5 mirror: every favourable outcome has a challenging mirror', () => {
-    expect(marriage.asymmetric).toEqual([]);
-    expect(personality.asymmetric).toEqual([]);
+    expect(marriage().asymmetric).toEqual([]);
+    expect(personality().asymmetric).toEqual([]);
   });
 
   it('FINDING: rows with no semantic fixture named in section 8 (section 5 requires >= 1)', () => {
-    expect(marriage.rowsWithoutFixture).toEqual(['MAR-04', 'MAR-05', 'MAR-98']);
-    expect(personality.rowsWithoutFixture).toEqual([
+    expect(marriage().rowsWithoutFixture).toEqual(['MAR-04', 'MAR-05', 'MAR-98']);
+    expect(personality().rowsWithoutFixture).toEqual([
       'PER-00',
       'PER-02',
       'PER-03',
@@ -175,7 +209,7 @@ describe('table validator over every combination', () => {
       'PER-99',
     ]);
     const firstTwo = new Set(['MAR-00', 'MAR-01', 'PER-00', 'PER-01']);
-    for (const r of [marriage, personality])
+    for (const r of [marriage(), personality()])
       for (const o of r.overlaps)
         expect(
           structural.has(o.row) || firstTwo.has(o.shadowedBy),
@@ -184,10 +218,10 @@ describe('table validator over every combination', () => {
   });
 
   it('records the fire counts (reported in the handoff)', () => {
-    expect(marriage.firesFor).toMatchSnapshot();
-    expect(personality.firesFor).toMatchSnapshot();
-    expect(marriage.overlaps).toMatchSnapshot();
-    expect(personality.overlaps).toMatchSnapshot();
+    expect(marriage().firesFor).toMatchSnapshot();
+    expect(personality().firesFor).toMatchSnapshot();
+    expect(marriage().overlaps).toMatchSnapshot();
+    expect(personality().overlaps).toMatchSnapshot();
   });
 });
 

@@ -4,8 +4,7 @@ import type { FactsView, FamilyId, ProvenanceRef, RuleMatch } from '../types.js'
 
 /** Section 3.1: the Moon frame is the lagna frame when the Moon's sign is the lagna sign. */
 export function moonMergesIntoLagna(view: FactsView): boolean {
-  const lagna = view.lagnaSign();
-  return lagna !== undefined && view.planet('Moon').sign === lagna;
+  return view.planet('Moon').sign === view.lagnaSign();
 }
 
 /** The rule that emits the D1 vargottama match of one family (content: one record per domain/family). */
@@ -48,11 +47,11 @@ export function applyVargottama(
   d9Matches: readonly RuleMatch[],
   rules: Readonly<Partial<Record<FamilyId, VargottamaRuleRef>>>,
 ): VargottamaResult {
-  const vg = new Set(view.vargottama());
+  const vg = new Set<string>(view.vargottama());
   const isDropped = (m: RuleMatch): boolean =>
     m.frame === 'D9' &&
     m.precedence === 'dignity' &&
-    m.baseFacts.some((b) => b.varga === 'D9' && b.graha !== 'Lagna' && vg.has(b.graha));
+    m.baseFacts.some((b) => b.varga === 'D9' && vg.has(b.graha));
   const added: RuleMatch[] = [];
   const listed: Partial<Record<FamilyId, Graha[]>> = {};
   for (const { family, graha } of roles) {

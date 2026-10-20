@@ -92,15 +92,9 @@ export function evaluateFamily(input: FamilyInput): FamilyEvaluation {
     );
 
   // Step 3/4: the highest rung that still has a supports or afflicts match.
-  let decidingRung: Precedence | undefined;
-  let deciding: RuleMatch[] = [];
-  for (const rung of RUNGS) {
-    deciding = surviving.filter((m) => m.precedence === rung && m.direction !== 'modifies');
-    if (deciding.length > 0) {
-      decidingRung = rung;
-      break;
-    }
-  }
+  const decides = (m: RuleMatch): boolean => m.direction !== 'modifies';
+  const decidingRung = RUNGS.find((r) => surviving.some((m) => m.precedence === r && decides(m)));
+  const deciding = surviving.filter((m) => m.precedence === decidingRung && decides(m));
 
   let state: FamilyState;
   if (decidingRung === undefined) state = 'n/a';
@@ -129,8 +123,9 @@ export function evaluateFamily(input: FamilyInput): FamilyEvaluation {
 
   // Step 1: an unevaluated rule at or above the deciding rung could have changed the result.
   const unevaluated = [...(input.unevaluated ?? [])].sort(compareUnevaluated);
-  const limit = decidingRung === undefined ? RUNGS.length - 1 : rungRank(decidingRung);
-  if (unevaluated.some((u) => rungRank(u.precedence) <= limit)) state = 'insufficient';
+  const couldChange = (u: UnevaluatedRule): boolean =>
+    decidingRung === undefined || rungRank(u.precedence) <= rungRank(decidingRung);
+  if (unevaluated.some(couldChange)) state = 'insufficient';
 
   const verdict: FamilyVerdict = {
     family: input.family,

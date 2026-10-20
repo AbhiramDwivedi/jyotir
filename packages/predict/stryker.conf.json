@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "comment": "Mutation testing of the family, frame and decision-table logic (plan R-10). Run from packages/predict: pnpm exec stryker run. Not part of pnpm verify.",
+  "packageManager": "pnpm",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.config.mjs"
+  },
+  "mutate": ["src/family/**/*.ts", "src/frames/**/*.ts", "src/decision/**/*.ts"],
+  "reporters": ["clear-text", "progress"],
+  "coverageAnalysis": "perTest",
+  "thresholds": {
+    "high": 90,
+    "low": 80,
+    "break": null
+  },
+  "concurrency": 4,
+  "timeoutMS": 30000,
+  "plugins": ["./node_modules/@stryker-mutator/vitest-runner/dist/src/index.js"]
+}

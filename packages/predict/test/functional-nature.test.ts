@@ -15,9 +15,7 @@ import {
 import { SIGN } from './helpers.js';
 import { readRepo } from './spec-text.js';
 
-const json = JSON.parse(
-  readRepo('docs/spec/functional-nature.json'),
-) as unknown;
+const json = JSON.parse(readRepo('docs/spec/functional-nature.json')) as unknown;
 const md = readRepo('docs/spec/functional-nature.md');
 
 describe('functional-nature.json shape', () => {
