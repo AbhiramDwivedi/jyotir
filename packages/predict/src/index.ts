@@ -19,3 +19,4 @@ export * from './provenance/locator.js';
 export * from './rules/match.js';
 export * from './rules/catalog.js';
 export { SEVENTH_LORD_OWN_OR_EXALTED } from './rules/marriage/bhavesh-7th-lord-own-or-exalted.js';
+export * from './api.js';
