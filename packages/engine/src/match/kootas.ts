@@ -75,7 +75,8 @@ export function tara(fromNak: number, toNak: number): number {
 }
 
 const lord7 = (g: Graha): SevenGraha => g as SevenGraha;
-const article = (r: string): string => (r === 'enemy' ? 'an enemy' : `a ${r}`);
+const article = (r: string): string =>
+  r === 'enemy' ? 'an enemy' : r === 'friend' ? 'a friend' : r;
 
 /** match.py _maitri(): Graha Maitri points from the two rashi lords. */
 export function maitri(a: Graha, b: Graha): number {
