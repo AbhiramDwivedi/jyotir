@@ -8,8 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
-charts/
-data/
+/reference/python/charts/
+/reference/python/data/
 .claude/
 
 # Node / web
@@ -23,3 +23,6 @@ private/
 
 # swe-wasm build cache (downloaded source, extracted tree)
 packages/swe-wasm/.build/
+# Legacy Python outputs from before the move (may contain personal birth data)
+/charts/
+/data/
