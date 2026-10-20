@@ -1,0 +1,297 @@
+/**
+ * computeFacts: the top-level engine entry point (plan section 5).
+ *
+ *   BirthInput --resolveBirthTime--> Resolved (instant + possible window)
+ *              --segmentChartFacts--> chart, varga and dasha facts as
+ *                                     Segmented<T> over the window, with
+ *                                     BoundaryEvents and margins
+ *              --extensions--------> further Segmented facts (panchang,
+ *                                     avakhada: plugged in by their module)
+ *
+ * Ambiguous or non-existent local times (TZ_AMBIGUOUS / TZ_GAP) without an
+ * ambiguityChoice are returned as the failure diagnostic; nothing is
+ * defaulted. An unknown time never assumes noon: the window is the whole
+ * local civil day (23 h or 25 h on DST-change days) and every lagna-dependent
+ * fact is absent.
+ *
+ * Extension point: `deps.extensions`. An extension may add scan fields (e.g.
+ * tithi, karana, yoga as FactFields with their own keys and exclusion tests),
+ * says which field ids start a new segment of its value, and evaluates its
+ * value at a representative instant of each segment (with the chart facts of
+ * that instant). The results land in `CoreFacts.extensions[id]`; once
+ * panchang and avakhada exist, `CoreFacts` plus those two is `Facts`.
+ */
+import type { Swe } from '@jyotir/swe-wasm';
+import type { ZoneLoader, ZoneTable } from '@jyotir/tzdata';
+import type {
+  BirthInput,
+  Diagnostic,
+  Facts,
+  NonEmpty,
+  Resolved,
+  Result,
+  Segmented,
+} from './contracts.js';
+import type { RashiAspect } from './chart/aspects.js';
+import type { ChartFacts, PointKey } from './chart/facts.js';
+import { ENGINE_VERSION } from './chart/facts.js';
+import { fnv1a64 } from './chart/fingerprint.js';
+import { isoToJd } from './chart/instant.js';
+import type { MarginDetail } from './chart/margin.js';
+import { NORTH_INDIAN_V1, type ConventionProfile } from './profile/north-indian.js';
+import { resolveBirthTime } from './time/resolve.js';
+import { julianDayUt } from './time/civil.js';
+import { typeAtUtc } from './time/zone.js';
+import type { FactField, FieldContext } from './uncertainty/fields.js';
+import { SampleError } from './uncertainty/sampler.js';
+import {
+  ChartError,
+  isoToSec,
+  segmentChartFacts,
+  type UncertaintySummary,
+} from './uncertainty/segment.js';
+
+/** What an extension sees at the representative instant of one of its segments. */
+export interface ExtensionInstant {
+  readonly utcSec: number;
+  readonly jdUt: number;
+  readonly input: BirthInput;
+  readonly resolved: Resolved;
+  /** Chart facts at this instant (one segment each). */
+  readonly chart: ChartFacts;
+  readonly swe: Swe;
+  readonly profile: ConventionProfile;
+}
+
+export interface FactsExtension<V = unknown> {
+  /** Key in CoreFacts.extensions, e.g. 'panchang'. */
+  readonly id: string;
+  /** Extra discrete fields to scan (ids should be prefixed with the extension id). */
+  fields?(ctx: FieldContext): readonly FactField[];
+  /** Field ids (core, e.g. 'Moon.nakshatra', or own) whose changes start a new segment. */
+  dependsOn(fieldId: string): boolean;
+  evaluate(at: ExtensionInstant): Result<V>;
+  /** Discrete projection: adjacent segments with equal projections are merged. */
+  discrete(v: V): string;
+}
+
+export interface FactsDeps {
+  readonly swe: Swe;
+  /** The tzdata table for place.tz (needed when the offset comes from tzdb). */
+  readonly zone?: ZoneTable;
+  readonly profile?: ConventionProfile;
+  /** Overrides the profile's default node. */
+  readonly node?: 'mean' | 'true';
+  readonly extensions?: readonly FactsExtension[];
+}
+
+/** Facts without the parts other modules own (panchang, avakhada, paksha), plus uncertainty detail. */
+export type CoreFacts = Omit<Facts, 'panchang' | 'avakhada' | 'paksha'> & {
+  /** Rashi drishti (BPHS 8.2-5), segmented like aspects. */
+  readonly rashiDrishti: Segmented<readonly RashiAspect[]>;
+  /** Margins of every boundary kind at the stated instant (absent for an unknown time). */
+  readonly margins?: Readonly<Partial<Record<PointKey, MarginDetail>>>;
+  /** deg/day at the stated instant (absent for an unknown time). */
+  readonly ascendantRate?: number;
+  readonly uncertainty: UncertaintySummary;
+  readonly extensions: Readonly<Record<string, Segmented<unknown>>>;
+};
+
+const fail = <T>(d: Diagnostic, ...more: Diagnostic[]): Result<T> => ({
+  ok: false,
+  diagnostics: [d, ...more] as NonEmpty<Diagnostic>,
+});
+
+const FAMILY_PATHS = (f: CoreFacts): [string, readonly unknown[]][] => [
+  ...(f.lagnaFrame === undefined
+    ? []
+    : [['/lagnaFrame', f.lagnaFrame] as [string, readonly unknown[]]]),
+  ...Object.entries(f.planets).map(([g, s]): [string, readonly unknown[]] => [`/planets/${g}`, s]),
+  ...Object.entries(f.vargas).map(([v, s]): [string, readonly unknown[]] => [`/vargas/${v}`, s]),
+  ['/aspects', f.aspects],
+  ['/conjunctions', f.conjunctions],
+  ['/dasha/balance', f.dasha.balance],
+  ['/dasha/currentAsOf', f.dasha.currentAsOf],
+  ...Object.entries(f.extensions).map(([id, s]): [string, readonly unknown[]] => [
+    `/extensions/${id}`,
+    s,
+  ]),
+];
+
+export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFacts> {
+  const profile = deps.profile ?? NORTH_INDIAN_V1;
+  const node = deps.node ?? profile.node.default;
+  const res = resolveBirthTime(input, deps.zone);
+  if (!res.ok) return res; // includes TZ_AMBIGUOUS / TZ_GAP without a choice
+  const resolved = res.value;
+  const timeKnown = input.timeAccuracy !== 'unknown';
+  const t0 = isoToSec(resolved.window[0]);
+  const t1 = isoToSec(resolved.window[1]);
+
+  const asOfJd = isoToJd(input.asOf);
+  if (Number.isNaN(asOfJd)) {
+    return fail({
+      code: 'INVALID_INPUT',
+      severity: 'error',
+      message: 'asOf is not an ISO date or UTC instant',
+      path: '/asOf',
+    });
+  }
+  if (asOfJd < julianDayUt(t1)) {
+    return fail({
+      code: 'ASOF_BEFORE_BIRTH',
+      severity: 'error',
+      message: `asOf precedes the latest possible birth instant ${resolved.window[1]}`,
+      path: '/asOf',
+    });
+  }
+
+  const zone = deps.zone;
+  const offsetAt =
+    resolved.offsetSource === 'tzdb' && zone !== undefined
+      ? (t: number): number => typeAtUtc(zone, t).offsetSec
+      : (): number => resolved.offsetSec;
+  const extensions = deps.extensions ?? [];
+
+  let seg: ReturnType<typeof segmentChartFacts>;
+  try {
+    seg = segmentChartFacts(
+      {
+        t0,
+        t1,
+        ...(timeKnown ? { stated: isoToSec(resolved.utc) } : {}),
+        lat: input.place.lat,
+        lon: input.place.lon,
+        asOf: input.asOf,
+        node,
+        timeKnown,
+        tzdbVersion: resolved.tzdbVersion,
+        offsetAt,
+      },
+      profile,
+      deps.swe,
+      { extraFields: (ctx) => extensions.flatMap((e) => e.fields?.(ctx) ?? []) },
+    );
+  } catch (e) {
+    if (e instanceof ChartError || e instanceof SampleError) {
+      const [d, ...more] = e.diagnostics;
+      if (d !== undefined) return fail(d, ...more);
+    }
+    throw e;
+  }
+
+  // ---- extensions
+  const extOut: Record<string, Segmented<unknown>> = {};
+  for (const ext of extensions) {
+    let failure: readonly Diagnostic[] | undefined;
+    const s = seg.segmentBy(
+      (id) => ext.dependsOn(id),
+      (rep) => {
+        const r = ext.evaluate({
+          utcSec: rep.utcSec,
+          jdUt: julianDayUt(rep.utcSec),
+          input,
+          resolved,
+          chart: rep.chart,
+          swe: deps.swe,
+          profile,
+        });
+        if (!r.ok) {
+          failure = r.diagnostics;
+          return undefined;
+        }
+        return r.value;
+      },
+      (v) => (v === undefined ? '' : ext.discrete(v)),
+    );
+    if (failure !== undefined) {
+      const [d, ...more] = failure;
+      if (d !== undefined) return fail(d, ...more);
+    }
+    extOut[ext.id] = s;
+  }
+
+  // ---- provenance
+  const p = seg.chart.provenance;
+  const versions = {
+    engineVersion: ENGINE_VERSION,
+    seVersion: p.seVersion,
+    ephemeris: p.ephemeris,
+    ayanamsa: p.ayanamsa,
+    node: p.node,
+    tzdbVersion: resolved.tzdbVersion,
+    profile: p.profile,
+  } as const;
+  const fingerprint = fnv1a64(
+    JSON.stringify({
+      input,
+      extensions: extensions.map((e) => e.id),
+      ...versions,
+    }),
+  );
+
+  const facts: CoreFacts = {
+    ...seg.chart,
+    provenance: { fingerprint, ...versions },
+    resolved,
+    changes: seg.changes,
+    ...(seg.stated === undefined
+      ? {}
+      : {
+          margins: seg.stated.margins[0].value,
+          ...(seg.stated.ascendantRate === undefined
+            ? {}
+            : { ascendantRate: seg.stated.ascendantRate }),
+        }),
+    uncertainty: seg.summary,
+    extensions: extOut,
+  };
+
+  // ---- diagnostics
+  const diagnostics: Diagnostic[] = [...res.diagnostics];
+  if (!timeKnown) {
+    diagnostics.push({
+      code: 'TIME_UNKNOWN',
+      severity: 'info',
+      message:
+        'Birth time unknown: no lagna, houses, lordship or varga lagnas; facts are segmented over the whole local day',
+      path: '/timeAccuracy',
+      data: { windowStart: resolved.window[0], windowEnd: resolved.window[1] },
+    });
+  }
+  diagnostics.push(...seg.diagnostics);
+  for (const [path, s] of FAMILY_PATHS(facts)) {
+    if (s.length > 1) {
+      diagnostics.push({
+        code: 'FACT_SEGMENTED',
+        severity: 'info',
+        message: `${path} takes ${String(s.length)} values inside the possible birth-time window`,
+        path,
+        data: { segments: s.length },
+      });
+    }
+  }
+  return { ok: true, value: facts, diagnostics };
+}
+
+/** computeFacts with place.tz loaded through a ZoneLoader when the offset comes from tzdb. */
+export async function computeFactsWith(
+  input: BirthInput,
+  deps: Omit<FactsDeps, 'zone'> & { readonly loader: ZoneLoader },
+): Promise<Result<CoreFacts>> {
+  const p = input.place;
+  if (p.offsetOverrideSec !== undefined || p.lmt === true || p.tz === undefined) {
+    return computeFacts(input, deps);
+  }
+  const z = await deps.loader.zone(p.tz);
+  if (!z.ok) {
+    return fail({
+      code: 'TZ_UNKNOWN_ZONE',
+      severity: 'error',
+      message: z.message,
+      path: '/place/tz',
+      data: { tz: p.tz, reason: z.error },
+    });
+  }
+  return computeFacts(input, { ...deps, zone: z.value });
+}
