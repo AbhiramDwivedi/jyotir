@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.3.0-r1a",
+  "contentVersion": "0.4.0-r2",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -18,6 +18,7 @@
     {
       "id": "timing.marriage.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which marriage matters are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for marriage matters} afflicts {a stretch that asks for more patience in marriage matters} other {a stretch with both support and strain for marriage matters}}{approx, select, yes {; the years are approximate} other {}}.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -83,12 +84,14 @@
     {
       "id": "timing.marriage.none",
       "text": "No periods for marriage matters are read without the birth time: the seventh house and its lord are counted from the lagna.",
+      "impact": "Times for marriage matters need your birth time, so none are listed.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1"]
     },
     {
       "id": "timing.marriage.empty",
       "text": "No period ruled by the lord of your seventh house, a planet in it, or Venus falls within the thirty years from {from}.",
+      "impact": "No stretch in the thirty years from {from} stands out for marriage matters.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -104,12 +107,14 @@
     {
       "id": "popular.mangal.present",
       "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
+      "impact": "{classical, select, present {By the classical rule you have mangal dosha, and the popular method agrees. In matching, it is set aside when both partners have it.} cancelled {By the classical rule, the mangal dosha in your chart is set aside. The popular method, which counts from three points, says you have it; most charts have it that way.} absent {By the classical rule you do not have mangal dosha. The popular method, which counts from three points, says you do; most charts have it that way.} other {The classical rule needs your birth time. The popular method, which counts from three points, says you have mangal dosha; most charts have it that way.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
     {
       "id": "popular.mangal.absent",
       "text": "{classical, select, absent {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.} other {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
+      "impact": "{classical, select, absent {Neither the classical rule nor the popular method finds mangal dosha in your chart.} other {The popular method does not find mangal dosha in your chart. The classical rule needs your birth time.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -272,6 +277,18 @@
     {
       "id": "label.unevaluated",
       "text": "{count, plural, one {One finding here could not be read: it needs} other {# findings here could not be read: they need}} {code, select, TIME_UNKNOWN {the birth time} other {a condition this report does not yet read}}.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline",
+      "text": "{state, select, favourable {Well supported} leansfavourable {Leaning towards support} mixed {Some real support, some strain} leanschallenging {Leaning towards strain} challenging {Asks for patience and care} noindication {No strong lean either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.impactDependsOnTime",
+      "text": "Each of these points depends on your exact birth time.",
       "status": "draft",
       "sourceRefs": []
     }

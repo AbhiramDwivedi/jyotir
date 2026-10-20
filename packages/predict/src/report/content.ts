@@ -16,6 +16,13 @@ export const CONTENT_LOCALES: readonly ContentLocale[] = ['en'];
 export interface ContentEntry {
   readonly id: string;
   readonly text: string;
+  /**
+   * R2: the plain reading of the same entry, for the impact layer ("What this means for you",
+   * the periods' plain lines, the popular block's first sentence): life terms, no technical
+   * words and no citations (STYLE.md section 6). Set on every rule line, row summary, period
+   * line and popular block entry.
+   */
+  readonly impact?: string;
   readonly status: ReviewStatus;
   readonly sourceRefs: readonly string[];
 }
@@ -24,7 +31,13 @@ interface CatalogFile {
   readonly locale: string;
   readonly kind: string;
   readonly contentVersion?: string;
-  readonly entries: readonly { id: string; text: string; status: string; sourceRefs: string[] }[];
+  readonly entries: readonly {
+    id: string;
+    text: string;
+    impact?: string;
+    status: string;
+    sourceRefs: string[];
+  }[];
 }
 
 export interface Catalog {
@@ -85,6 +98,15 @@ export function render(cat: Catalog, id: string, args: Args = {}): Text {
   const e = cat.entries.get(id);
   if (!e) throw new Error(`no ${cat.locale} content for ${id}`);
   const out = new IntlMessageFormat(e.text, cat.locale).format(args);
+  return { id, text: String(out), status: e.status };
+}
+
+/** The plain reading of an entry (ContentEntry.impact), with the same arguments as its text. */
+export function renderImpact(cat: Catalog, id: string, args: Args = {}): Text {
+  tracer?.(id, args);
+  const e = cat.entries.get(id);
+  if (!e?.impact) throw new Error(`no ${cat.locale} impact for ${id}`);
+  const out = new IntlMessageFormat(e.impact, cat.locale).format(args);
   return { id, text: String(out), status: e.status };
 }
 
