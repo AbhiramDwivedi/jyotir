@@ -158,13 +158,23 @@ describe('Popular tradition block (labelled)', () => {
     expect(d.popular.frames).toEqual(['lagna', 'Moon', 'Venus']);
   });
 
-  it('the house set comes from the profile', () => {
+  it('the popular house set comes from the profile; the classical one is the verse (BPHS 80.47)', () => {
     const d = mangalDosha(
       { signs: BASE, lagnaSign: 0, aspects: grahaDrishti(BASE, P), ...WAXING },
       { ...P, mangalHouses: [2] },
     );
-    expect(d.classical.state).toBe('absent');
+    // Mars 7th from the lagna: still the classical yoga, whatever the profile says.
+    expect(d.classical.state).toBe('present');
+    expect(d.classical.inMangalHouse).toBe(true);
     expect(d.popular.present).toBe(false);
+    expect(d.raw.every((r) => !r.dosha)).toBe(true);
+    // And a profile house outside the verse never makes the classical yoga.
+    const second = mangalDosha(
+      { signs: { ...BASE, Mars: 1 }, lagnaSign: 0, aspects: grahaDrishti(BASE, P), ...WAXING },
+      { ...P, mangalHouses: [2] },
+    );
+    expect(second.classical.state).toBe('absent');
+    expect(second.popular.frames).toEqual(['lagna']);
   });
 });
 

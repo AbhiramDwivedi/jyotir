@@ -3,12 +3,13 @@
  *
  * Classical, BPHS 80.47 (strijatakadhyaya; e-text sanskrit/raw_etexts @1ee0342b
  * jyotiSham/parashara_hora_shastra.md L8214-8215): Mars in the lagna, 12th, 4th, 7th or 8th,
- * without a benefic's aspect or conjunction. The verse counts from the lagna only. BPHS
- * 80.48 applies the same yoga to a man (wife-killing), and 80.49 cancels it when both partners
- * have it (L8216-8220). Benefics are those of BPHS 3.11 (L111-112).
+ * without a benefic's aspect or conjunction. The verse counts from the lagna only and its house
+ * set is pinned (CLASSICAL_MANGAL_HOUSES). BPHS 80.48 applies the same yoga to a man, and 80.49
+ * cancels it when both partners have it (L8216-8220). Benefics are those of BPHS 3.11 (L111-112).
  *
  * Popular tradition (plan section 2, labelled): the same houses counted separately from the
- * lagna, the Moon and Venus, with no benefic condition, as reference/python chart.py does.
+ * lagna, the Moon and Venus, with no benefic condition, as reference/python chart.py does. Only
+ * this block and `raw` read profile.mangalHouses.
  * The `raw` block reproduces chart.py exactly (V2).
  */
 import type { Aspect, Graha, HouseNumber, SignIndex } from '../contracts.js';
@@ -43,6 +44,9 @@ export const BPHS_80_47 = {
   locator: 'BPHS 80.47',
   etext: 'sanskrit/raw_etexts@1ee0342b jyotiSham/parashara_hora_shastra.md L8214-8215',
 } as const;
+/** BPHS 80.47 "lagne vyaye sukhe vāpi saptame cāṣṭame kuje": houses 1, 12, 4, 7, 8. */
+export const CLASSICAL_MANGAL_HOUSES: readonly HouseNumber[] = [1, 4, 7, 8, 12];
+
 export const BPHS_80_48_49 = {
   text: 'Brihat Parashara Hora Shastra',
   locator: 'BPHS 80.48-49',
@@ -125,10 +129,11 @@ export function mangalDosha(input: MangalInput, profile: ConventionProfile): Man
     ),
   ];
   const lagna = raw.find((r) => r.frame === 'lagna');
+  const inMangalHouse = lagna !== undefined && CLASSICAL_MANGAL_HOUSES.includes(lagna.house);
   const state =
     lagna === undefined
       ? 'insufficient'
-      : lagna.dosha && beneficConjunct.length === 0 && beneficAspect.length === 0
+      : inMangalHouse && beneficConjunct.length === 0 && beneficAspect.length === 0
         ? 'present'
         : 'absent';
   const popularFrames = raw.filter((r) => r.dosha).map((r) => r.frame);
@@ -138,7 +143,7 @@ export function mangalDosha(input: MangalInput, profile: ConventionProfile): Man
       tradition: 'classical',
       source: BPHS_80_47,
       state,
-      ...(lagna === undefined ? {} : { marsHouse: lagna.house, inMangalHouse: lagna.dosha }),
+      ...(lagna === undefined ? {} : { marsHouse: lagna.house, inMangalHouse }),
       beneficConjunct,
       beneficAspect,
     },
@@ -198,7 +203,7 @@ export function mangalMatch(groom: MangalDosha, bride: MangalDosha): MangalMatch
             state: 'cancelled-both',
             cancellation: {
               source: BPHS_80_48_49,
-              condition: 'both partners have the BPHS 80.47 yoga: the vaidhavya yoga is cancelled',
+              condition: 'both partners have the BPHS 80.47 yoga: it is cancelled (BPHS 80.49)',
             },
           }
         : g === 'present' || b === 'present'
