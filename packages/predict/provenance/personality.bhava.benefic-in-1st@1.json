@@ -24,7 +24,8 @@
       "verseSa": "लग्ने सौम्ये सुरूपः स्यात् क्रूरे रूपविवर्जितः । सौम्यखेटैर्युते दृष्टे लग्ने देहसुखान्वितः ॥",
       "normalisation": "E-text verbatim (lines 798-800): «लग्ने सौम्ये सुरूपः स्यात् क्रूरेरूपविवर्जितः सौम्यखेटैर्युते दृष्टे लग्ने देहसुखान्वितः ४». e-text 'क्रूरेरूपविवर्जितः' divided as 'क्रूरे रूपविवर्जितः'",
       "uncertainReadings": [],
-      "translationEn": "With a gentle graha in the lagna one is good-looking; with a cruel one, lacking in looks. With the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness."
+      "translationEn": "With a gentle graha in the lagna one is good-looking; with a cruel one, lacking in looks. With the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness.",
+      "translationShownEn": "With a gentle graha in the lagna one is good-looking; with a cruel one, lacking in looks. With the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -44,7 +45,8 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "One placement-rung 'supports' match per natural benefic in the 1st house of the frame (12.4 'lagne saumye surūpaḥ', 'saumyakhetair yute … dehasukhānvitaḥ'). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. decision-tables.md section 7.2 names BJ 2.5b for 'cruel'; BJ 2.5b agrees with BPHS 3.11 on the seven grahas and is silent on the nodes, so the BPHS set is used for these BPHS verses. In the Moon frame the Moon is the anchor and is not an occupant. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",

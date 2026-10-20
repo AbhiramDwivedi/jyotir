@@ -1,0 +1,31 @@
+{
+  "rule": "marriage.karaka.malefic-in-7th-from-venus@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "23"
+      },
+      "verseSa": "कुजात् तृतीयतो भ्राता बुधात् षष्ठे च मातुलः । देवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे ॥",
+      "translationShownEn": "… and from the 7th from Venus, the wife.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "16"
+      },
+      "verseSa": "कलत्रे तत्पतौ वापि पापग्रहसमन्विते । भार्याहानिं वदेत् तस्य निर्बले च विशेषतः ॥",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says the spouse is also read from the seventh sign counted from Venus. We judge that sign as the seventh house is judged: each malefic in it counts against.",
+  "review": {
+    "status": "draft"
+  }
+}

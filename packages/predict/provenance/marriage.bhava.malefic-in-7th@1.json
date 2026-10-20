@@ -26,7 +26,9 @@
       "uncertainReadings": [
         "'हानि' may mean harm or loss; the product renders it only as strain in married life (plan section 2)"
       ],
-      "translationEn": "When the 7th house or its lord is joined with malefic grahas, declare harm to his wife, especially when [the lord is] weak."
+      "translationEn": "When the 7th house or its lord is joined with malefic grahas, declare harm to his wife, especially when [the lord is] weak.",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -48,7 +50,9 @@
       "uncertainReadings": [
         "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
       ],
-      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results."
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results.",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -68,11 +72,12 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "One placement-rung 'afflicts' match per natural malefic occupying the 7th house of the frame (18.16 'kalatre … pāpagrahasamanvite'). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Conjunction (occupation) only: 18.16 does not mention aspect, and malefic aspect on the 7th has no located verse (OQ-DT-7), so it is not a rule. The product renders 18.16's 'bhāryāhāni' only as strain in married life, never as loss of the spouse (plan section 2). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.",
-  "noteEn": "Only a malefic actually sitting in the seventh house counts; the verse says nothing of a malefic's glance, so that is not counted. Where the verse speaks of harm to the wife, we say only that married life may meet strain.",
+  "noteEn": "Only a malefic actually sitting in the seventh house counts; the verse says nothing of a malefic's glance, so that is not counted.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

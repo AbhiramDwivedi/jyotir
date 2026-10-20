@@ -24,7 +24,9 @@
       "verseSa": "जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम । जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥",
       "normalisation": "E-text verbatim (lines 1063-1065): «जायाभावफलं वक्ष्ये स्रृणु त्वं द्विजसत्तम जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् १». e-text 'स्रृणु' read as 'शृणु'",
       "uncertainReadings": [],
-      "translationEn": "I shall tell the results of the house of the wife; listen, best of the twice-born. When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife."
+      "translationEn": "I shall tell the results of the house of the wife; listen, best of the twice-born. When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife.",
+      "translationShownEn": "When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -46,7 +48,9 @@
       "uncertainReadings": [
         "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
       ],
-      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results."
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results.",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
     }
   ],
   "interpretation": "The D9 counterpart of marriage.bhavesh.7th-lord-own-or-exalted@1 (whose frames are fixed by the M0b example): dignity-rung 'supports' when the lord of the 7th of the D9 chart has, in its D9 sign, own sign, moolatrikona or exaltation by sign (FactsView.dignityIn, facts/dignity.ts). Moolatrikona counts as own sign, as in the D1 rule. When the lord is vargottama this match is dropped by decision-tables.md section 3.3 and the D1 vargottama finding counts it. Base fact: (lord, D9). The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.",

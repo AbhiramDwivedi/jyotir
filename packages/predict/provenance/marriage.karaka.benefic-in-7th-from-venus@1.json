@@ -24,7 +24,9 @@
       "verseSa": "कुजात् तृतीयतो भ्राता बुधात् षष्ठे च मातुलः । देवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे ॥",
       "normalisation": "E-text verbatim (lines 2378-2379): «कुजात् तृतीयतो भ्राता बुधात् षष्ठे च मातुलः देवेज्यात् पञ्चमात् पुत्रो दाराः श्क्रुआ\\!च्च सप्तमे २३». e-text 'श्क्रुआ\\!च्च' read as 'शुक्राच्च'",
       "uncertainReadings": [],
-      "translationEn": "From the 3rd from Mars, the brother; from the 6th from Mercury, the maternal uncle; from the 5th from Jupiter, the son; and from the 7th from Venus, the wife."
+      "translationEn": "From the 3rd from Mars, the brother; from the 6th from Mercury, the maternal uncle; from the 5th from Jupiter, the son; and from the 7th from Venus, the wife.",
+      "translationShownEn": "… and from the 7th from Venus, the wife.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -48,11 +50,13 @@
         "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
         "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
       ],
-      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —"
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
     }
   ],
   "interpretation": "Placement-rung 'supports', one match per natural benefic occupying the 7th sign counted from Venus (32.23 'dārāḥ śukrāc ca saptame': the wife from the 7th from Venus), judged as a house is by 11.14 (joined by benefics). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Lagna-independent (counted from Venus's D1 sign). Base fact: the occupant only, as decision-tables.md section 2.2 names for this rule; Venus is the reference point, like a frame anchor.",
-  "noteEn": "Parashara says the wife is also read from the seventh sign counted from Venus. We judge that sign as a house is judged: each benefic in it counts in favour.",
+  "noteEn": "Parashara says the spouse is also read from the seventh sign counted from Venus. We judge that sign as a house is judged: each benefic in it counts in favour.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

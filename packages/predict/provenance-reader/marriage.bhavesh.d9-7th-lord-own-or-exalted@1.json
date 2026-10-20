@@ -1,0 +1,31 @@
+{
+  "rule": "marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "1"
+      },
+      "verseSa": "जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम । जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥",
+      "translationShownEn": "When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "The lord of the seventh house of the navamsa is read as in the birth chart: its own sign, moolatrikona or exaltation counts in favour. When the planet stands in the same sign in both charts, it is counted once, as vargottama, and not twice.",
+  "review": {
+    "status": "draft"
+  }
+}

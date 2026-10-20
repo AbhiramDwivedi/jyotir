@@ -26,7 +26,8 @@
       "uncertainReadings": [
         "chapter 48 is headed विशेषनक्षत्रदशाफलाध्यायः in the e-text; its verses 2-20 give the results of periods"
       ],
-      "translationEn": "Thus the results [of periods] by virtue of placement in the houses have been told by the ancients; now I shall tell the results from the mutual relations of the house lords."
+      "translationEn": "Thus the results [of periods] by virtue of placement in the houses have been told by the ancients; now I shall tell the results from the mutual relations of the house lords.",
+      "translationShownEn": "Thus the results [of periods] by virtue of placement in the houses have been told by the ancients; now I shall tell the results from the mutual relations of the house lords."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -46,7 +47,9 @@
       "verseSa": "सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम् । अष्टमेशदशाकाले मृत्युभीतिर्धनक्षतिः ॥",
       "normalisation": "E-text verbatim (lines 4649-4650): «सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम् अष्टमेशदशाकाले मृत्युभीतिर्धनक्षतिः ५». daṇḍas added; no letters changed",
       "uncertainReadings": [],
-      "translationEn": "In the ripening [period] of the 7th lord, trouble concerning the wife and fear of death; in the period of the 8th lord, fear of death and loss of wealth."
+      "translationEn": "In the ripening [period] of the 7th lord, trouble concerning the wife and fear of death; in the period of the 8th lord, fear of death and loss of wealth.",
+      "translationShownEn": "In the ripening [period] of the 7th lord, trouble concerning the wife …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -69,7 +72,8 @@
         "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement",
         "'स्थितस्यापि': the text has only 'even' (अपि); '[of a malefic]' is supplied from the parallel 'शुभस्यापि' (even of a benefic) in the second half"
       ],
-      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good.",
+      "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -89,7 +93,8 @@
       "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
       "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
       "uncertainReadings": [],
-      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
+      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
+      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -109,7 +114,9 @@
       "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
       "normalisation": "E-text verbatim (lines 4680-4684): «त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् १८ श्भुआ\\!नामपि खेटानां दशा पापफलप्रदा मारकस्थानगानां च मारकेशयुजामपि १९ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा एवं भावेशसम्बन्धादूरनीयं दशाफलम् २०». e-text 'युजम्' read as 'युजाम्'; 'श्भुआ\\!नामपि' as 'शुभानामपि'; 'दूरनीयं' as 'दूहनीयं' (र for ह)",
       "uncertainReadings": ["'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"],
-      "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords."
+      "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -129,7 +136,8 @@
       "verseSa": "पुनस्तन्वादयो भावाः स्थाप्यास्तेषां शुभाशुभम् । लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ॥ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम । एषां योगेन यो भावस्तस्य हानिः प्रजायते ॥ भावा भद्राश्च केन्द्राख्याः कोणाख्यौ द्विजसत्तम । एषां संयोगमात्रेण ह्यशुभोऽपि शुभो भवेत् ॥",
       "normalisation": "E-text verbatim (lines 2405-2412): «पुनस्तन्वादयो भावः स्थाप्यास्तेषां श्भुआ\\!ऽश्भुम् लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ३५ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम एषां योगेन यो भावस्तस्य हानिः प्रजायते ३६ भावा भद्राश्च केन्द्रारव्याः कोणाख्यौ द्विजसत्तम एषां संयोगमात्रेण ह्वश्भुओ\\!ऽपि श्भुओ\\! भवेत् ३७». e-text 'भावः' read as 'भावाः'; 'श्भुआ\\!ऽश्भुम्' as 'शुभाशुभम्'; 'केन्द्रारव्याः' as 'केन्द्राख्याः' (र+व for ख); 'ह्वश्भुओ\\!ऽपि श्भुओ\\!' as 'ह्यशुभोऽपि शुभो'",
       "uncertainReadings": ["'कोणाख्यौ' (dual): the two trikonas, the 5th and the 9th"],
-      "translationEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious."
+      "translationEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious.",
+      "translationShownEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -149,7 +157,8 @@
       "verseSa": "केन्द्राधिपतयः सौम्या न दिशन्ति शुभं फलम् । क्रूरा नैवाशुभं कुर्युः शुभदाश्च त्रिकोणपाः ॥",
       "normalisation": "E-text verbatim (lines 2638-2640): «केन्द्राधिपतयः सौम्या न दिशन्ति श्भुं फलम् क्रूरा नैवाऽश्भुं कुर्युः श्भुदाश्च त्रिकोणपाः २». e-text 'श्भुं' read as 'शुभं'; 'नैवाऽश्भुं' as 'नैवाशुभं'; 'श्भुदाश्च' as 'शुभदाश्च'",
       "uncertainReadings": [],
-      "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+      "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good.",
+      "translationShownEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -169,11 +178,12 @@
       "verseSa": "लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण शुभप्रदम् । पञ्चमं नवमं चैव विशेषधनमुच्यते ॥ सप्तमं दशमं चैव विशेषसुखमुच्यते । त्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः ॥",
       "normalisation": "E-text verbatim (lines 2641-2644): «लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण श्भुप्रदम् पञ्चमं नवमं चैव विशेषधनमुच्यते ३ सप्तमं दशमं चैव विशेषसुखमुच्यते त्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः ४». e-text 'श्भुप्रदम्' read as 'शुभप्रदम्'",
       "uncertainReadings": [],
-      "translationEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results."
+      "translationEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results.",
+      "translationShownEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results."
     }
   ],
   "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here), from four leans: (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic +, malefic -, neutral, mixed or the nodes' conditional 0; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) +, the 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -; (c) joined in its D1 sign by a lord of the 3rd, 6th or 11th from the lagna, other than itself (48.18b 'triṣaḍāyādhipair yujām') -, else 0 (M3d, finding F05; conjunction only, as 'yuj' says; the lord's own rulership of those houses is already in (a) by 34.4); (d) Venus-only strength lean of marriage.karaka.dasha-of-venus@1, 0 here. 48.19 'śubhānām api kheṭānāṃ daśā pāpaphalapradā' (even of benefics the period gives evil): when (b) is the 3rd, 6th, 8th or 11th, or (c) leans -, a functional-benefic (a) is set to 0, so the placement or the company prevails over the benefic (M3d, finding F03). The 2nd and 12th are not in 48.18b-20, so they stay an ordinary lean; 48.8a's '[even of a malefic]' is supplied, not in the text, so a good place does not likewise override a functional malefic (that reading would leave functional nature no part, against 34.2 and 48.12). Combination: any + with any - gives 'mixed'; only + gives 'supports', only - 'afflicts'; all 0 'mixed'. A good place (b +) with an afflicting company (c -) is 'mixed': 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet' lets the kendra or kona count against it. 'supports' is the record's nominal default; each window carries its own direction. 48.5 (see dispute M3B-T1): every period of the 7th lord carries a caution, worded only as care in married life. NOT used: 48.5's 'mṛtyuto bhayam' (fear of death) and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates.",
-  "noteEn": "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods. Where the verses speak of harsher outcomes, we say only that the period asks for care in married life.",
+  "noteEn": "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

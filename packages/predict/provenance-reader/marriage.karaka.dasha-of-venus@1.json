@@ -1,0 +1,101 @@
+{
+  "rule": "marriage.karaka.dasha-of-venus@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "translationShownEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 70,
+        "verse": "3"
+      },
+      "verseSa": "गुरुणा देहपुष्टिञ्च विद्यापुत्रार्थसम्पदः । भृगोर्विवाहकर्माणि भोगस्थानं च वाहनम् ॥",
+      "translationShownEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; from Venus, the affairs of marriage, places of enjoyment and vehicles."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 60,
+        "verse": "1"
+      },
+      "verseSa": "अथ स्वान्तर्गते शुक्रे लग्नात् केन्द्रत्रिकोणगे । लाभे वा बलसंयुक्ते तद्भुक्तौ च शुभं फलम् ॥",
+      "translationShownEn": "Now, in Venus’s own sub-period [of its period], with Venus in a kendra or trikona from the lagna, or in the 11th, and endowed with strength, the sub-period gives good results."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 60,
+        "verse": "4"
+      },
+      "verseSa": "नूतनालयनिर्माणं नित्यं मिष्टान्नभोजनम् । कलत्रपुत्रविभवं मित्रसंयुक्तभोजनम् ॥",
+      "translationShownEn": "The building of a new house, daily meals of sweet food, prosperity of wife and children, meals in the company of friends."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "8"
+      },
+      "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
+      "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "18b-20"
+      },
+      "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "5"
+      },
+      "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "35-37"
+      },
+      "verseSa": "पुनस्तन्वादयो भावाः स्थाप्यास्तेषां शुभाशुभम् । लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ॥ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम । एषां योगेन यो भावस्तस्य हानिः प्रजायते ॥ भावा भद्राश्च केन्द्राख्याः कोणाख्यौ द्विजसत्तम । एषां संयोगमात्रेण ह्यशुभोऽपि शुभो भवेत् ॥",
+      "translationShownEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "2"
+      },
+      "verseSa": "केन्द्राधिपतयः सौम्या न दिशन्ति शुभं फलम् । क्रूरा नैवाशुभं कुर्युः शुभदाश्च त्रिकोणपाः ॥",
+      "translationShownEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+    }
+  ],
+  "noteEn": "Venus signifies marriage, so its periods bring marriage matters forward. Parashara gives Venus's own sub-period good results when Venus is well placed and strong; we apply those conditions to every Venus period, a wider reading that is open to review. Since planetary strength is not yet weighed, Venus counts as weak when debilitated, in an enemy's sign or combust.",
+  "review": {
+    "status": "draft"
+  }
+}

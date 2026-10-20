@@ -283,3 +283,125 @@ describe('reader text of the Why? panel', () => {
     expect(whyTextProblems('The verse can be read two ways; we follow the first.')).toEqual([]);
   });
 });
+
+/**
+ * R1a B1: what the Why? panel shows. Each source carries translationShownEn (only the clause the
+ * rule uses) and the reader files under provenance-reader/ carry nothing else of the verse; no
+ * shown text or note states or hints at death, killing, widowhood, longevity, a sickly spouse or
+ * several spouses (plan section 2).
+ */
+const SENSITIVE: readonly RegExp[] = [
+  /\b(death|deaths|die|dies|dying|dead|kill\w*|widow\w*|longevity|long-lived|lifespan|fatal|maraka\w*|destroy\w*)\b/i,
+  /\bsickly\b/i,
+  /\b(several|many|more than one) (wives|husbands|spouses)\b/i,
+  /\bfear of\b/i,
+  /\bno bodily happiness\b/i,
+];
+/** Notes that only point at an out-of-policy clause ("what it says of the husband"). */
+const HINTS: readonly RegExp[] = [
+  /\bwhat (it|the verse|the verses) says? of the (husband|wife|spouse)\b/i,
+  /\bharm to the (husband|wife|spouse)\b/i,
+  /\bharsher outcomes?\b/i,
+  /\bon principle\b/i,
+  /\bleft out\b/i,
+  /\b(husband|wife|wives)\b/i,
+];
+
+export function sensitiveProblems(text: string, note = false): string[] {
+  return [...SENSITIVE, ...(note ? HINTS : [])]
+    .filter((re) => re.test(text))
+    .map((re) => `sensitive ${String(re)}`);
+}
+
+interface ReaderRecord_ {
+  rule: string;
+  sources: { translationShownEn: string; omitted?: boolean; [k: string]: unknown }[];
+  noteEn: string;
+  [k: string]: unknown;
+}
+const READER_DIR = dir('../provenance-reader/');
+const readers = new Map<string, ReaderRecord_>(
+  readdirSync(READER_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [
+      f.replace(/\.json$/, ''),
+      JSON.parse(readFileSync(READER_DIR + f, 'utf8')) as ReaderRecord_,
+    ]),
+);
+const EXAMPLE = 'marriage.bhavesh.7th-lord-own-or-exalted@1';
+
+describe('what the Why? panel shows (R1a B1)', () => {
+  it('every record has a reader file and nothing else is there', () => {
+    expect([...readers.keys()].sort()).toEqual([...records.keys()].sort());
+  });
+
+  it.each([...records.entries()].filter(([k]) => k !== EXAMPLE))(
+    '%s: every source has a shown translation',
+    (_f, rec) => {
+      for (const s of rec.sources as { translationShownEn?: string }[])
+        expect(s.translationShownEn?.length ?? 0).toBeGreaterThan(0);
+    },
+  );
+
+  it.each([...readers.entries()])(
+    '%s: the reader file holds no full translation, interpretation or uncertain readings',
+    (_f, r) => {
+      expect(Object.keys(r).sort()).toEqual(
+        [
+          'noteEn',
+          'review',
+          'rule',
+          'sources',
+          ...(r.popularTradition ? ['popularTradition'] : []),
+        ].sort(),
+      );
+      for (const s of r.sources) {
+        expect(
+          Object.keys(s).filter(
+            (k) => !['text', 'locator', 'verseSa', 'translationShownEn', 'omitted'].includes(k),
+          ),
+        ).toEqual([]);
+        expect(s.translationShownEn.length).toBeGreaterThan(0);
+        expect(whyTextProblems(s.translationShownEn)).toEqual([]);
+      }
+    },
+  );
+
+  it.each([...readers.entries()])('%s: shown text and note are within policy', (_f, r) => {
+    for (const s of r.sources) expect(sensitiveProblems(s.translationShownEn)).toEqual([]);
+    expect(sensitiveProblems(r.noteEn, true)).toEqual([]);
+  });
+
+  it('a shown clause shorter than the verse is flagged omitted', () => {
+    for (const [, rec] of records)
+      for (const s of rec.sources as {
+        translationEn: string;
+        translationShownEn?: string;
+        omitted?: true;
+      }[])
+        if (
+          s.translationShownEn !== undefined &&
+          s.translationShownEn.length <
+            s.translationEn.replace(/ \[the connective[^\]]*\]/, '').length - 10
+        )
+          expect(s.omitted, s.translationShownEn).toBe(true);
+  });
+
+  it('the lint catches the M4b and R1a review examples', () => {
+    for (const bad of [
+      '[the girl] kills the husband, no doubt.',
+      'trouble concerning the wife and fear of death',
+      'his wife too is sickly, and the man may have several wives.',
+      'one born with this placement is long-lived, wealthy',
+      'the person has no bodily happiness.',
+      'of those in the maraka places',
+    ])
+      expect(sensitiveProblems(bad), bad).not.toEqual([]);
+    for (const bad of [
+      'The verse is quoted for its definition only; what it says of the husband is not taken up here.',
+      'Where the verse speaks of harm to the wife, we say only that married life may meet strain.',
+      'One promise of the verse is left out on principle.',
+    ])
+      expect(sensitiveProblems(bad, true), bad).not.toEqual([]);
+  });
+});

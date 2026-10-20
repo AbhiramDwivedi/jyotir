@@ -1,0 +1,30 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-combust@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "5"
+      },
+      "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The verse names combustion as a weakness of the seventh lord but does not say what happens when the lord is also in its own sign or exalted. We let the combustion decide, so a combust lord is not also counted as well placed.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -504,3 +504,68 @@ export const VERSES = {
     en: 'With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.',
   },
 };
+
+/**
+ * What the Why? panel shows of each verse (R1a B1): `en` is a faithful translation of only the
+ * clause the rules use, and `omitted` is true when the verse says more than that. The full
+ * `en` above stays in the records for developers and is not shipped to readers. A verse
+ * missing here is shown whole. Records may narrow it further (records.mjs `shown`).
+ * Clauses on death, longevity, the spouse's health or several spouses are never shown
+ * (plan section 2); nor is the bracketed note on 18.4's connective (a developer note).
+ */
+export const SHOWN = {
+  'BPHS 7.3': { en: 'In the navamsha [is the consideration] of wives.', omitted: true },
+  'BPHS 11.14': {
+    en: 'Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —',
+    omitted: true,
+  },
+  'BPHS 11.15': {
+    en: '— by virtue of that aspect the wise declare the well-being of that house.',
+    omitted: true,
+  },
+  'BPHS 12.2': {
+    en: 'The lagna lord combust, in debilitation, or in an enemy’s sign causes illness.',
+    omitted: true,
+  },
+  'BPHS 12.3': {
+    en: 'When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, …',
+    omitted: true,
+  },
+  'BPHS 12.5': {
+    en: 'If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, one born with this placement is wealthy, intelligent and dear to the king.',
+    omitted: true,
+  },
+  'BPHS 18.1': {
+    en: 'When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife.',
+    omitted: true,
+  },
+  'BPHS 18.2': {
+    en: 'The lord of the 7th placed in the 12th, 6th or 8th, unless in its own sign, or likewise unless in exaltation and the like, …',
+    omitted: true,
+  },
+  'BPHS 18.4': {
+    en: 'If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength, then the person is wealthy, honoured, and endowed with happiness and good fortune.',
+    omitted: false,
+  },
+  'BPHS 18.5': {
+    en: 'When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …',
+    omitted: true,
+  },
+  'BPHS 18.16': {
+    en: 'When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …',
+    omitted: true,
+  },
+  'BPHS 32.23': { en: '… and from the 7th from Venus, the wife.', omitted: true },
+  'BPHS 48.5': {
+    en: 'In the ripening [period] of the 7th lord, trouble concerning the wife …',
+    omitted: true,
+  },
+  'BPHS 48.18-20': {
+    en: 'Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.',
+    omitted: true,
+  },
+  'BPHS 80.47': {
+    en: 'With Mars in the lagna, the 12th, the 4th, the 7th or the 8th, and without the aspect or company of a benefic, …',
+    omitted: true,
+  },
+};

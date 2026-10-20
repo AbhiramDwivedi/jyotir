@@ -24,7 +24,9 @@
       "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
       "normalisation": "E-text verbatim (lines 1074-1076): «नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ५». daṇḍas added; no letters changed",
       "uncertainReadings": [],
-      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives."
+      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives.",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -46,7 +48,9 @@
       "uncertainReadings": [
         "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
       ],
-      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results."
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results.",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -66,7 +70,8 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "Dignity-rung 'afflicts' when the 7th lord of the frame is debilitated or in an enemy's sign (18.5 'nīce śatrugṛhe'). D1 frames read Facts dignity (natural relationship); the D9 frame reads the sign-level dignity of the lord's D9 sign (FactsView.dignityIn). 'Without strength' (nirbale) is not used before M5. Combustion is the separate exception rule marriage.bhavesh.7th-lord-combust@1. Base fact: (lord, varga of the frame). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.",
