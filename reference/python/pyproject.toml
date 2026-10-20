@@ -5,7 +5,7 @@ description = "Vedic (Jyotish) birth-chart engine: sidereal Lahiri, whole-sign h
 requires-python = ">=3.12"
 dependencies = [
     "geopy>=2.5.0",
-    "pyswisseph>=2.10.3.2",
+    "pyswisseph==2.10.3.2",
     "reportlab>=5.0.1",
     "timezonefinder>=9.0.0",
     "tzdata>=2026.5",
