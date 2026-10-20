@@ -1,0 +1,6 @@
+# copied at build time by scripts/copy-assets.mjs
+/public/tzdata/
+/public/swe/
+/next-env.d.ts
+/test-results/
+/playwright-report/

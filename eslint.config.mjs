@@ -13,12 +13,19 @@ export default tseslint.config(
       'private/**',
       '.claude/**',
       'packages/swe-wasm/artifact/**',
+      'packages/web/public/**',
+      'packages/web/next-env.d.ts',
+      'packages/web/test-results/**',
+      'packages/web/playwright-report/**',
     ],
   },
   js.configs.recommended,
-  ...tseslint.configs.strictTypeChecked.map((c) => ({ ...c, files: ['packages/**/*.ts'] })),
+  ...tseslint.configs.strictTypeChecked.map((c) => ({
+    ...c,
+    files: ['packages/**/*.ts', 'packages/**/*.tsx'],
+  })),
   {
-    files: ['packages/**/*.ts'],
+    files: ['packages/**/*.ts', 'packages/**/*.tsx'],
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },

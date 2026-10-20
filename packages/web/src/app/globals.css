@@ -1,0 +1,113 @@
+@import 'tailwindcss';
+
+/*
+ * Design tokens (v0 prototype visual language) as semantic CSS variables.
+ * Light theme only for now. Dark-mode hook: set data-theme="dark" on <html> and fill the
+ * [data-theme='dark'] block below; components use only the semantic names, never hex values.
+ *
+ * Contrast (WCAG 2.x, checked by src/lib/tokens.test.ts): foreground 12.1:1 and
+ * muted-foreground 4.7:1 on background; primary-foreground on primary 6.8:1.
+ * gold and rose are decorative (rules, chart accents), never body text.
+ */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --background: #f8f9f6;
+  --foreground: #29352f;
+  --card: #ffffff;
+  --card-foreground: #29352f;
+  --popover: #ffffff;
+  --popover-foreground: #29352f;
+  --primary: #34644e;
+  --primary-foreground: #ffffff;
+  --secondary: #edf2ea;
+  --secondary-foreground: #29352f;
+  --muted: #f0f2ed;
+  --muted-foreground: #6b716b;
+  --accent: #e7eee4;
+  --accent-foreground: #29352f;
+  --destructive: #a24536;
+  --destructive-foreground: #ffffff;
+  --border: #e5e8e0;
+  --input: #e5e8e0;
+  --ring: #34644e;
+  --chart-paper: #fcfbf5;
+  --chart-line: #c2c2a1;
+  --gold: #b49654;
+  --rose: #ad7567;
+  --radius: 0.75rem;
+}
+
+[data-theme='dark'] {
+  /* Hook for a later dark theme: redefine the variables above here. */
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-paper: var(--chart-paper);
+  --color-chart-line: var(--chart-line);
+  --color-gold: var(--gold);
+  --color-rose: var(--rose);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: var(--font-geist-sans), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), var(--font-devanagari), ui-serif, Georgia, serif;
+
+  /* Type scale: body 16px, labels 14px, nothing below 13px (text-xs is raised to 13px). */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 100%;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-size: 1rem;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-serif;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

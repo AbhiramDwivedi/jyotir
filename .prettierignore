@@ -20,3 +20,9 @@ packages/tzdata/data/
 # Generated place data (written by tools/places/build.py)
 packages/places/data/
 tools/places/cache/
+# packages/web: copied engine assets (scripts/copy-assets.mjs) and generated files
+packages/web/public/tzdata/
+packages/web/public/swe/
+packages/web/next-env.d.ts
+packages/web/test-results/
+packages/web/playwright-report/
