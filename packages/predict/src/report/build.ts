@@ -335,6 +335,11 @@ function familyReport(
   for (const u of v.unevaluated ?? [])
     if (u.code !== 'TIME_UNKNOWN') codes.set(u.code, (codes.get(u.code) ?? 0) + 1);
   const stateText = (s: FamilyState) => render(cat, 'label.state', { state: stateKey(s) }).text;
+  // 'n/a': no deciding finding; when the family's findings are counted under another heading
+  // (the same graha, or vargottama) or replaced by a note, say so rather than nothing.
+  const countedElsewhere =
+    v.state === 'n/a' && (notes.length > 0 || lines.some((l) => l.role === 'counted-under'));
+  const ownState = countedElsewhere ? 'countedelsewhere' : stateKey(v.state);
   const otherStates = [
     ...new Set(others.map((s) => findIn(s.value)?.state).filter((s) => s !== undefined)),
   ].filter((s) => s !== v.state);
@@ -348,9 +353,9 @@ function familyReport(
     }),
     stateLabel:
       otherStates.length === 0
-        ? render(cat, 'label.state', { state: stateKey(v.state) })
+        ? render(cat, 'label.state', { state: ownState })
         : render(cat, 'label.stateAlt', {
-            state: stateText(v.state),
+            state: render(cat, 'label.state', { state: ownState }).text,
             alts: listOf(
               otherStates.map((s) => stateText(s).toLowerCase()),
               'or',

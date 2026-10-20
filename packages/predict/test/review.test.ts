@@ -829,3 +829,40 @@ describe('glossary and reader text', () => {
     }
   });
 });
+
+describe('M3e item 3: a family with no deciding finding is never "Silent"', () => {
+  const families = REVIEW.flatMap(([id, r]) =>
+    r.domains.flatMap((d) => d.families.map((f) => [id, d.domain, f] as const)),
+  );
+
+  it('n/a reads "Counted elsewhere" when its findings are counted under another heading, else "No deciding finding"', () => {
+    const na = families.filter(([, , f]) => f.state === 'n/a');
+    expect(na.length).toBeGreaterThan(0);
+    for (const [id, d, f] of na) {
+      const elsewhere = f.notes.length > 0 || f.lines.some((l) => l.role === 'counted-under');
+      expect(f.stateLabel.text.split(', or ')[0], `${id} ${d} ${f.family} ${f.frame}`).toBe(
+        elsewhere ? 'Counted elsewhere' : 'No deciding finding',
+      );
+    }
+    for (const [, , f] of families) expect(f.stateLabel.text).not.toMatch(/Silent/);
+  });
+
+  it('Nehru: the Sun and Moon (lagna) are counted under the lagna lord, so "Counted elsewhere"', () => {
+    const f = families.find(
+      ([id, d, x]) =>
+        id === 'nehru' && d === 'personality' && x.family === 'karaka' && x.frame === 'lagna',
+    )?.[2];
+    expect(f?.state).toBe('n/a');
+    expect(f?.stateLabel.text).toBe('Counted elsewhere');
+    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
+  });
+
+  it('a family with no finding at all reads "No deciding finding"', () => {
+    const f = families.find(
+      ([id, d, x]) =>
+        id === 'nehru' && d === 'marriage' && x.family === 'bhava' && x.frame === 'lagna',
+    )?.[2];
+    expect(f?.lines).toEqual([]);
+    expect(f?.stateLabel.text).toBe('No deciding finding');
+  });
+});

@@ -126,7 +126,7 @@
     },
     {
       "id": "label.state",
-      "text": "{state, select, favourable {Favourable} challenging {Challenging} mixed {Mixed} insufficient {Not enough data} leansfavourable {Leans favourable} leanschallenging {Leans challenging} noindication {No clear indication} other {Silent}}",
+      "text": "{state, select, favourable {Favourable} challenging {Challenging} mixed {Mixed} insufficient {Not enough data} leansfavourable {Leans favourable} leanschallenging {Leans challenging} noindication {No clear indication} na {No deciding finding} countedelsewhere {Counted elsewhere} other {No deciding finding}}",
       "status": "draft",
       "sourceRefs": []
     },
