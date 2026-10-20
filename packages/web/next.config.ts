@@ -22,7 +22,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   // Workspace packages ship TypeScript sources.
-  transpilePackages: ['@jyotir/predict', '@jyotir/engine', '@jyotir/swe-wasm', '@jyotir/tzdata'],
+  transpilePackages: ['@jyotir/places', '@jyotir/predict', '@jyotir/engine', '@jyotir/swe-wasm', '@jyotir/tzdata'],
   // Built with webpack (`next build --webpack`): the workspace packages use NodeNext-style
   // '.js' specifiers for '.ts' files, which needs resolve.extensionAlias (not in Turbopack).
   webpack: (cfg: WebpackConfig, { isServer }: { isServer: boolean }) => {

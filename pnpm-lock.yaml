@@ -99,6 +99,9 @@ importers:
 
   packages/web:
     dependencies:
+      '@jyotir/places':
+        specifier: workspace:*
+        version: link:../places
       '@jyotir/predict':
         specifier: workspace:*
         version: link:../predict

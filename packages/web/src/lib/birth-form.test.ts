@@ -7,7 +7,7 @@ import {
   validateForm,
   type BirthFormState,
 } from './birth-form';
-import { STUB_PLACES } from './places';
+import { STUB_PLACES } from '../test/stub-places';
 
 const TODAY = '2026-10-20';
 const allahabad = STUB_PLACES[0];
@@ -15,6 +15,7 @@ if (!allahabad) throw new Error('stub places');
 const ALLAHABAD = {
   name: allahabad.name,
   admin1: allahabad.admin1,
+  countryCode: allahabad.countryCode,
   country: allahabad.country,
   lat: allahabad.lat,
   lon: allahabad.lon,
@@ -44,11 +45,11 @@ describe('form validation', () => {
         localDate: '1889-11-14',
         localTime: '23:30',
         timeAccuracy: 'exact',
-        lat: 25.45,
-        lon: 81.85,
+        lat: 25.44478,
+        lon: 81.84322,
         tz: 'Asia/Kolkata',
         asOf: '1989-11-14',
-        place: 'Allahabad, Uttar Pradesh, IN',
+        place: 'Prayagraj, Uttar Pradesh, India',
       },
     });
   });

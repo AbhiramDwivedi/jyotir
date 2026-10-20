@@ -2,6 +2,7 @@
  * The /generate form's state, validation and conversion to a share payload. Pure functions:
  * the component only renders fields and errors.
  */
+import { t } from '../i18n';
 import type { Place } from './places';
 import { placeLabel } from './places';
 import {
@@ -107,24 +108,21 @@ export function localToday(now: Date = new Date()): string {
 export function validateForm(s: BirthFormState, today: string): FormResult {
   const errors: FormErrors = {};
   const name = s.name.trim();
-  if (name.length > MAX_NAME_LEN)
-    errors.name = `Please keep the name under ${String(MAX_NAME_LEN)} characters.`;
+  if (name.length > MAX_NAME_LEN) errors.name = t('validate.nameLong', { max: MAX_NAME_LEN });
 
-  if (s.date === '') errors.date = 'Please enter the date of birth.';
-  else if (!isValidIsoDate(s.date)) errors.date = 'This date does not exist. Please check it.';
-  else if (s.date < '1800-01-01' || s.date > '2100-12-31')
-    errors.date = 'Dates from 1800 to 2100 are supported.';
-  else if (s.date > today) errors.date = 'The date of birth is in the future.';
+  if (s.date === '') errors.date = t('validate.dateMissing');
+  else if (!isValidIsoDate(s.date)) errors.date = t('validate.dateInvalid');
+  else if (s.date < '1800-01-01' || s.date > '2100-12-31') errors.date = t('validate.dateRange');
+  else if (s.date > today) errors.date = t('validate.dateFuture');
 
   let plusMinusMin: number | undefined;
   if (s.accuracy !== 'unknown') {
-    if (s.time === '') errors.time = 'Please enter the time of birth, or choose "Time unknown".';
-    else if (!isValidClock(s.time)) errors.time = 'Please enter the time as HH:MM (24-hour).';
+    if (s.time === '') errors.time = t('validate.timeMissing');
+    else if (!isValidClock(s.time)) errors.time = t('validate.timeInvalid');
   }
   if (s.accuracy === 'window') {
     const n = Number(s.plusMinus);
-    if (!Number.isInteger(n) || n < 1 || n > 720)
-      errors.plusMinus = 'Enter a whole number of minutes from 1 to 720.';
+    if (!Number.isInteger(n) || n < 1 || n > 720) errors.plusMinus = t('validate.plusMinus');
     else plusMinusMin = n;
   }
 
@@ -133,7 +131,7 @@ export function validateForm(s: BirthFormState, today: string): FormResult {
   let placeName: string | undefined;
   let zone: string | undefined;
   if (s.placeMode === 'search') {
-    if (s.place === undefined) errors.place = 'Please search for the place of birth and pick it.';
+    if (s.place === undefined) errors.place = t('validate.place');
     else {
       lat = s.place.lat;
       lon = s.place.lon;
@@ -143,26 +141,24 @@ export function validateForm(s: BirthFormState, today: string): FormResult {
   } else {
     lat = parseCoord(s.lat, 'lat');
     lon = parseCoord(s.lon, 'lon');
-    if (lat === undefined) errors.lat = 'Latitude is a number from -90 to 90 (north positive).';
-    if (lon === undefined) errors.lon = 'Longitude is a number from -180 to 180 (east positive).';
+    if (lat === undefined) errors.lat = t('validate.lat');
+    if (lon === undefined) errors.lon = t('validate.lon');
   }
 
   let tz: string | undefined;
   let offsetOverride: number | undefined;
   switch (s.tzMode) {
     case 'auto':
-      if (s.placeMode === 'coords')
-        errors.tz = 'With coordinates, please choose a time zone, a UTC offset or local mean time.';
+      if (s.placeMode === 'coords') errors.tz = t('validate.tzCoords');
       tz = zone;
       break;
     case 'iana':
-      if (!IANA_RE.test(s.tz.trim()))
-        errors.tz = 'Enter a time-zone name such as Asia/Kolkata or Europe/London.';
+      if (!IANA_RE.test(s.tz.trim())) errors.tz = t('validate.tzName');
       else tz = s.tz.trim();
       break;
     case 'offset':
       offsetOverride = parseUtcOffset(s.offset);
-      if (offsetOverride === undefined) errors.offset = 'Enter an offset such as +05:30 or -04:00.';
+      if (offsetOverride === undefined) errors.offset = t('validate.offset');
       tz = zone ?? (s.tz.trim() !== '' ? s.tz.trim() : 'UTC');
       break;
     case 'lmt':

@@ -2,10 +2,12 @@
 
 import type { Diagnostic } from '@jyotir/predict/src/api';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useState, type ReactNode, type SyntheticEvent } from 'react';
+import { useEffect, useId, useMemo, useState, type ReactNode, type SyntheticEvent } from 'react';
+import { t } from '../../i18n';
 import {
   EMPTY_FORM,
   localToday,
+  parseCoord,
   validateForm,
   type BirthFormState,
   type FieldName,
@@ -17,7 +19,7 @@ import { friendlyError } from '../../lib/friendly';
 import {
   placeLabel,
   placeSearch as defaultSearch,
-  type Place,
+  type NearestPlace,
   type PlaceSearch,
 } from '../../lib/places';
 import { encodeShare, toBirthInput, type ShareV1 } from '../../lib/share-link';
@@ -28,6 +30,7 @@ import { Alert } from '../ui/alert';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import { Label } from '../ui/label';
+import { PlaceCombobox } from './place-combobox';
 
 function Field({
   id,
@@ -66,33 +69,67 @@ const describedBy = (id: string, error?: string, hint?: boolean): string | undef
 const selectClass =
   'h-10 w-full rounded-md border border-input bg-card px-3 text-base focus-visible:outline-2 focus-visible:outline-ring';
 
+/** Nearest known town for typed coordinates, to suggest its time zone (debounced). */
+function useNearest(search: PlaceSearch, s: BirthFormState): NearestPlace | undefined | 'none' {
+  const [hit, setHit] = useState<NearestPlace | undefined | 'none'>(undefined);
+  const lat = s.placeMode === 'coords' ? parseCoord(s.lat, 'lat') : undefined;
+  const lon = s.placeMode === 'coords' ? parseCoord(s.lon, 'lon') : undefined;
+  useEffect(() => {
+    if (lat === undefined || lon === undefined) {
+      setHit(undefined);
+      return;
+    }
+    let live = true;
+    const timer = setTimeout(() => {
+      search.nearest(lat, lon).then(
+        (h) => {
+          if (live) setHit(h ?? 'none');
+        },
+        () => {
+          if (live) setHit(undefined);
+        },
+      );
+    }, 250);
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
+  }, [search, lat, lon]);
+  return hit;
+}
+
 type Pending =
   | { kind: 'idle' }
   | { kind: 'busy' }
   | { kind: 'ambiguous'; share: ShareV1; diagnostic: Diagnostic }
   | { kind: 'failed'; message: string; debug: unknown };
 
-/** Birth details form: validates on submit, checks fold/gap with the engine, then opens /report. */
+/**
+ * Birth details form: validates on submit, checks fold/gap with the engine, then opens /report.
+ * With `onShare` (compatibility page, tests) it hands the validated payload over instead.
+ */
 export function BirthForm({
-  search = defaultSearch,
+  search: searchProp,
   today,
   onShare,
+  submitLabel,
 }: {
   search?: PlaceSearch;
   /** Fixed "today" for tests; otherwise read from the browser clock after hydration. */
   today?: string;
-  /** Test hook: called with the share payload instead of computing and navigating. */
+  /** Called with the share payload instead of computing and navigating. */
   onShare?: (share: ShareV1) => void;
+  submitLabel?: string;
 }) {
   const router = useRouter();
+  const search = useMemo(() => searchProp ?? defaultSearch(), [searchProp]);
   const uid = useId();
   const id = (n: string): string => `${uid}-${n}`;
   const [s, setS] = useState<BirthFormState>(EMPTY_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [query, setQuery] = useState('');
-  const [results, setResults] = useState<readonly Place[]>([]);
   const [pending, setPending] = useState<Pending>({ kind: 'idle' });
   const [maxDate, setMaxDate] = useState(today ?? '');
+  const nearest = useNearest(search, s);
 
   useEffect(() => {
     if (today === undefined) setMaxDate(localToday());
@@ -101,20 +138,6 @@ export function BirthForm({
   const set = <K extends keyof BirthFormState>(k: K, v: BirthFormState[K]): void => {
     setS((prev) => ({ ...prev, [k]: v }));
   };
-
-  useEffect(() => {
-    let live = true;
-    if (s.place !== undefined && query === placeLabel(s.place)) {
-      setResults([]);
-      return;
-    }
-    void search.search(query, 8).then((r) => {
-      if (live) setResults(r);
-    });
-    return () => {
-      live = false;
-    };
-  }, [query, search, s.place]);
 
   const err = (f: FieldName): string | undefined => errors[f];
 
@@ -143,10 +166,7 @@ export function BirthForm({
     } catch (e) {
       setPending({
         kind: 'failed',
-        message:
-          e instanceof EngineCrash
-            ? 'The calculation engine could not run in this browser. Please reload and try again.'
-            : 'Something went wrong while calculating.',
+        message: e instanceof EngineCrash ? t('engine.crashShort') : t('engine.unexpected'),
         debug: { input: share, error: String(e) },
       });
     }
@@ -165,10 +185,13 @@ export function BirthForm({
     void finish(r.share);
   };
 
-  const choosePlace = (p: Place): void => {
-    setS((prev) => ({ ...prev, place: p }));
-    setQuery(placeLabel(p));
-    setResults([]);
+  const toCoords = (): void => {
+    setS((prev) => ({
+      ...prev,
+      placeMode: 'coords',
+      tzMode: prev.tzMode === 'auto' ? 'iana' : prev.tzMode,
+    }));
+    setErrors({});
   };
 
   const errorCount = Object.keys(errors).length;
@@ -182,17 +205,13 @@ export function BirthForm({
     >
       {errorCount > 0 ? (
         <Alert tone="error">
-          Please correct{' '}
-          {errorCount === 1
-            ? 'the highlighted field'
-            : `the ${String(errorCount)} highlighted fields`}
-          .
+          {errorCount === 1 ? t('form.fixOne') : t('form.fixMany', { n: errorCount })}
         </Alert>
       ) : null}
 
       <fieldset className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
-        <legend className="px-1 font-serif text-lg font-semibold">Person</legend>
-        <Field id={id('name')} label="Name (optional)" error={err('name')}>
+        <legend className="px-1 font-serif text-lg font-semibold">{t('form.person')}</legend>
+        <Field id={id('name')} label={t('form.name')} error={err('name')}>
           <Input
             id={id('name')}
             autoComplete="off"
@@ -204,20 +223,14 @@ export function BirthForm({
             }}
           />
         </Field>
-        <div className="flex flex-col gap-1.5">
-          <span className="text-sm font-medium" id={id('gender-label')}>
-            Gender
-          </span>
-          <div
-            role="radiogroup"
-            aria-labelledby={id('gender-label')}
-            className="flex flex-wrap gap-4"
-          >
+        <fieldset className="flex flex-col gap-1.5">
+          <legend className="mb-1.5 text-sm font-medium">{t('form.gender')}</legend>
+          <div className="flex flex-wrap gap-4">
             {(
               [
-                ['male', 'Male'],
-                ['female', 'Female'],
-                ['unspecified', 'Prefer not to say'],
+                ['male', t('form.gender.male')],
+                ['female', t('form.gender.female')],
+                ['unspecified', t('form.gender.unspecified')],
               ] as const
             ).map(([v, l]) => (
               <label key={v} className="flex items-center gap-2 text-base">
@@ -235,12 +248,12 @@ export function BirthForm({
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
-        <legend className="px-1 font-serif text-lg font-semibold">Date and time</legend>
-        <Field id={id('date')} label="Date of birth" error={err('date')}>
+        <legend className="px-1 font-serif text-lg font-semibold">{t('form.dateTime')}</legend>
+        <Field id={id('date')} label={t('form.date')} error={err('date')}>
           <Input
             id={id('date')}
             type="date"
@@ -254,7 +267,7 @@ export function BirthForm({
             }}
           />
         </Field>
-        <Field id={id('accuracy')} label="How accurate is the birth time?">
+        <Field id={id('accuracy')} label={t('form.accuracy')}>
           <select
             id={id('accuracy')}
             className={selectClass}
@@ -263,14 +276,14 @@ export function BirthForm({
               set('accuracy', e.target.value as BirthFormState['accuracy']);
             }}
           >
-            <option value="exact">Exact (as recorded)</option>
-            <option value="window">Approximate (plus or minus some minutes)</option>
-            <option value="unknown">Time unknown</option>
+            <option value="exact">{t('form.accuracy.exact')}</option>
+            <option value="window">{t('form.accuracy.window')}</option>
+            <option value="unknown">{t('form.accuracy.unknown')}</option>
           </select>
         </Field>
         {s.accuracy !== 'unknown' ? (
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field id={id('time')} label="Time of birth (local clock)" error={err('time')}>
+            <Field id={id('time')} label={t('form.time')} error={err('time')}>
               <Input
                 id={id('time')}
                 type="time"
@@ -284,7 +297,7 @@ export function BirthForm({
               />
             </Field>
             {s.accuracy === 'window' ? (
-              <Field id={id('plusMinus')} label="Plus or minus (minutes)" error={err('plusMinus')}>
+              <Field id={id('plusMinus')} label={t('form.plusMinus')} error={err('plusMinus')}>
                 <Input
                   id={id('plusMinus')}
                   inputMode="numeric"
@@ -299,117 +312,112 @@ export function BirthForm({
             ) : null}
           </div>
         ) : (
-          <p className="text-sm text-muted-foreground">
-            Without a time there is no lagna or houses; the report shows what can be known for the
-            whole day.
-          </p>
+          <p className="text-sm text-muted-foreground">{t('form.unknownTimeNote')}</p>
         )}
       </fieldset>
 
       <fieldset className="flex flex-col gap-4 rounded-xl border border-border bg-card p-5">
-        <legend className="px-1 font-serif text-lg font-semibold">Place of birth</legend>
+        <legend className="px-1 font-serif text-lg font-semibold">{t('form.place')}</legend>
         {s.placeMode === 'search' ? (
           <Field
             id={id('place')}
-            label="Town or city"
-            hint="Type a few letters and pick the place from the list."
+            label={t('form.town')}
+            hint={t('form.town.hint')}
             error={err('place')}
           >
-            <Input
+            <PlaceCombobox
               id={id('place')}
-              autoComplete="off"
-              role="combobox"
-              aria-expanded={results.length > 0}
-              aria-controls={id('place-list')}
-              aria-autocomplete="list"
-              value={query}
-              aria-invalid={Boolean(err('place'))}
-              aria-describedby={describedBy(id('place'), err('place'), true)}
-              onChange={(e) => {
-                setQuery(e.target.value);
+              search={search}
+              value={s.place}
+              invalid={Boolean(err('place'))}
+              describedBy={describedBy(id('place'), err('place'), true)}
+              onChoose={(p) => {
+                setS((prev) => ({ ...prev, place: p }));
+              }}
+              onClear={() => {
                 setS((prev) => omit(prev, 'place'));
               }}
+              onWantCoords={toCoords}
             />
-            {results.length > 0 ? (
-              <ul
-                id={id('place-list')}
-                role="listbox"
-                aria-label="Matching places"
-                className="flex flex-col overflow-hidden rounded-md border border-border bg-card"
-              >
-                {results.map((p) => (
-                  <li
-                    key={`${p.name}-${String(p.lat)}-${String(p.lon)}`}
-                    role="option"
-                    aria-selected={false}
-                  >
-                    <button
-                      type="button"
-                      className="w-full px-3 py-2 text-left text-base hover:bg-accent focus-visible:bg-accent"
-                      onClick={() => {
-                        choosePlace(p);
-                      }}
-                    >
-                      {placeLabel(p)}
-                      <span className="ml-2 text-sm text-muted-foreground">
-                        {p.lat.toFixed(2)}, {p.lon.toFixed(2)} · {p.tz}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            ) : null}
           </Field>
         ) : (
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Field id={id('lat')} label="Latitude (north positive)" error={err('lat')}>
-              <Input
-                id={id('lat')}
-                inputMode="decimal"
-                placeholder="25.45"
-                value={s.lat}
-                aria-invalid={Boolean(err('lat'))}
-                aria-describedby={describedBy(id('lat'), err('lat'))}
-                onChange={(e) => {
-                  set('lat', e.target.value);
-                }}
-              />
-            </Field>
-            <Field id={id('lon')} label="Longitude (east positive)" error={err('lon')}>
-              <Input
-                id={id('lon')}
-                inputMode="decimal"
-                placeholder="81.85"
-                value={s.lon}
-                aria-invalid={Boolean(err('lon'))}
-                aria-describedby={describedBy(id('lon'), err('lon'))}
-                onChange={(e) => {
-                  set('lon', e.target.value);
-                }}
-              />
-            </Field>
-          </div>
+          <>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <Field id={id('lat')} label={t('form.lat')} error={err('lat')}>
+                <Input
+                  id={id('lat')}
+                  inputMode="decimal"
+                  placeholder="25.45"
+                  value={s.lat}
+                  aria-invalid={Boolean(err('lat'))}
+                  aria-describedby={describedBy(id('lat'), err('lat'))}
+                  onChange={(e) => {
+                    set('lat', e.target.value);
+                  }}
+                />
+              </Field>
+              <Field id={id('lon')} label={t('form.lon')} error={err('lon')}>
+                <Input
+                  id={id('lon')}
+                  inputMode="decimal"
+                  placeholder="81.85"
+                  value={s.lon}
+                  aria-invalid={Boolean(err('lon'))}
+                  aria-describedby={describedBy(id('lon'), err('lon'))}
+                  onChange={(e) => {
+                    set('lon', e.target.value);
+                  }}
+                />
+              </Field>
+            </div>
+            <div aria-live="polite" data-testid="nearest-place">
+              {nearest === 'none' ? (
+                <p className="text-sm text-muted-foreground">{t('form.nearest.none')}</p>
+              ) : nearest !== undefined ? (
+                <div className="flex flex-col gap-2 rounded-lg border border-border bg-secondary p-3 text-sm">
+                  <p>
+                    {t('form.nearest', {
+                      place: placeLabel(nearest),
+                      km: Math.round(nearest.distanceKm),
+                      tz: nearest.tz,
+                    })}
+                  </p>
+                  <p className="text-muted-foreground">{t('form.nearest.caution')}</p>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    className="self-start"
+                    onClick={() => {
+                      setS((prev) => ({ ...prev, tzMode: 'iana', tz: nearest.tz }));
+                    }}
+                  >
+                    {t('form.nearest.use', { tz: nearest.tz })}
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+          </>
         )}
         <Button
           type="button"
           variant="link"
           className="self-start px-0"
           onClick={() => {
-            setS((prev) => ({
-              ...prev,
-              placeMode: prev.placeMode === 'search' ? 'coords' : 'search',
-              tzMode: prev.placeMode === 'search' && prev.tzMode === 'auto' ? 'iana' : prev.tzMode,
-            }));
-            setErrors({});
+            if (s.placeMode === 'search') toCoords();
+            else {
+              setS((prev) => ({ ...prev, placeMode: 'search' }));
+              setErrors({});
+            }
           }}
         >
-          {s.placeMode === 'search' ? 'Enter coordinates instead' : 'Search for a place instead'}
+          {s.placeMode === 'search' ? t('form.toCoords') : t('form.toSearch')}
         </Button>
 
         <Field
           id={id('tzMode')}
-          label="Time zone"
-          hint="Automatic uses the historical rules for the place. Use local mean time for old records kept in local time."
+          label={t('form.tzMode')}
+          hint={t('form.tzMode.hint')}
           error={err('tz')}
         >
           <select
@@ -422,15 +430,15 @@ export function BirthForm({
             }}
           >
             {s.placeMode === 'search' ? (
-              <option value="auto">Automatic (from the place)</option>
+              <option value="auto">{t('form.tzMode.auto')}</option>
             ) : null}
-            <option value="iana">Time-zone name (e.g. Asia/Kolkata)</option>
-            <option value="offset">Fixed UTC offset</option>
-            <option value="lmt">Local mean time (LMT)</option>
+            <option value="iana">{t('form.tzMode.iana')}</option>
+            <option value="offset">{t('form.tzMode.offset')}</option>
+            <option value="lmt">{t('form.tzMode.lmt')}</option>
           </select>
         </Field>
         {s.tzMode === 'iana' ? (
-          <Field id={id('tz')} label="Time-zone name" error={err('tz')}>
+          <Field id={id('tz')} label={t('form.tz')} error={err('tz')}>
             <Input
               id={id('tz')}
               placeholder="Asia/Kolkata"
@@ -444,7 +452,7 @@ export function BirthForm({
           </Field>
         ) : null}
         {s.tzMode === 'offset' ? (
-          <Field id={id('offset')} label="UTC offset" error={err('offset')}>
+          <Field id={id('offset')} label={t('form.offset')} error={err('offset')}>
             <Input
               id={id('offset')}
               placeholder="+05:30"
@@ -461,20 +469,18 @@ export function BirthForm({
 
       {pending.kind === 'failed' ? (
         <EngineError
-          title="We could not calculate this chart"
+          title={t('engine.failedTitle')}
           message={pending.message}
           debug={pending.debug}
         />
       ) : null}
 
       <Button type="submit" size="lg" disabled={pending.kind === 'busy'}>
-        {pending.kind === 'busy' ? 'Calculating…' : 'Generate birth chart'}
+        {pending.kind === 'busy' ? t('form.calculating') : (submitLabel ?? t('form.submit'))}
       </Button>
-      {pending.kind === 'busy' ? (
-        <p role="status" className="text-sm text-muted-foreground">
-          Loading the ephemeris and calculating…
-        </p>
-      ) : null}
+      <p role="status" aria-live="polite" className="text-sm text-muted-foreground">
+        {pending.kind === 'busy' ? t('form.loadingEphemeris') : null}
+      </p>
 
       {pending.kind === 'ambiguous' ? (
         <AmbiguityDialog

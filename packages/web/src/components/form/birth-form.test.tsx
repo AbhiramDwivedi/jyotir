@@ -3,7 +3,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ShareV1 } from '../../lib/share-link';
-import { stubPlaceSearch } from '../../lib/places';
+import { stubPlaceSearch } from '../../test/stub-places';
 import { BirthForm } from './birth-form';
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
@@ -46,7 +46,9 @@ describe('BirthForm', () => {
       target: { value: '23:30' },
     });
     await user.type(screen.getByLabelText('Town or city'), 'Prayag');
-    await user.click(await screen.findByRole('button', { name: /Allahabad, Uttar Pradesh, IN/ }));
+    await user.click(
+      await screen.findByRole('option', { name: /Prayagraj, Uttar Pradesh, India/ }),
+    );
     await user.selectOptions(screen.getByLabelText('Time zone'), 'lmt');
     await user.click(screen.getByRole('button', { name: 'Generate birth chart' }));
     expect(onShare).toHaveBeenCalledWith({
@@ -55,11 +57,11 @@ describe('BirthForm', () => {
       localDate: '1889-11-14',
       localTime: '23:30',
       timeAccuracy: 'exact',
-      lat: 25.45,
-      lon: 81.85,
+      lat: 25.44478,
+      lon: 81.84322,
       tz: 'LMT',
       asOf: '1989-11-14',
-      place: 'Allahabad, Uttar Pradesh, IN',
+      place: 'Prayagraj, Uttar Pradesh, India',
     });
   });
 

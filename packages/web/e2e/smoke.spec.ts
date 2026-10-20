@@ -20,7 +20,7 @@ async function fillNehru(page: Page, accuracy: 'exact' | 'window'): Promise<void
   }
   await page.getByLabel('Time of birth (local clock)').fill('23:30');
   await page.getByLabel('Town or city').fill('Allah');
-  await page.getByRole('option', { name: /Allahabad, Uttar Pradesh, IN/ }).click();
+  await page.getByRole('option', { name: /Prayagraj, Uttar Pradesh, India/ }).click();
   // Old Indian records are in local mean time; tzdata's 1889 Asia/Kolkata offset (+05:21:10) is
   // a different clock, and with it 23:30 falls 1 minute after Leo rises.
   await page.getByLabel('Time zone', { exact: true }).selectOption('lmt');

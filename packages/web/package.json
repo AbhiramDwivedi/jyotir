@@ -13,6 +13,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@jyotir/places": "workspace:*",
     "@jyotir/predict": "workspace:*",
     "@jyotir/swe-wasm": "workspace:*",
     "@jyotir/tzdata": "workspace:*",
