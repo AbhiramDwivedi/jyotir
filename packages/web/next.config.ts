@@ -42,6 +42,13 @@ const config: NextConfig = {
       type: 'asset/resource',
       generator: { emit: false },
     });
+    // predict and engine sources are pure modules (no import-time side effects the app relies
+    // on): marking them lets webpack drop the facade's re-exports a page does not use, so the
+    // report rules, catalogues and provenance stay in the worker and lazy chunks.
+    cfg.module.rules.push({
+      test: /packages[\\/](predict|engine)[\\/]src[\\/].*\.ts$/,
+      sideEffects: false,
+    });
     if (!isServer) {
       // The Emscripten glue (swe.mjs) has Node-only branches that never run in a browser.
       cfg.resolve.fallback = {
