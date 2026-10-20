@@ -1,0 +1,81 @@
+/**
+ * The `north-indian@1` convention profile (plan section 4, ADR 3).
+ *
+ * Every convention that differs between traditions lives here, and the chart,
+ * varga and dasha code reads it: there are no `if (north)` branches. Tables
+ * that all Parashari traditions share (sign lords, exaltation signs,
+ * moolatrikona, natural friendships) live in chart/tables.ts.
+ */
+import type { Graha, HouseNumber } from '../contracts.js';
+
+/** Graha drishti offsets, counted inclusively from the aspecting sign (7 = the 7th sign). */
+export type AspectKind = 3 | 4 | 5 | 7 | 8 | 9 | 10;
+
+export interface CombustionOrb {
+  /** Degrees from the Sun when the planet is direct. */
+  readonly direct: number;
+  /** Degrees from the Sun when the planet is retrograde. */
+  readonly retrograde: number;
+}
+
+export interface ConventionProfile {
+  readonly id: 'north-indian@1';
+  readonly ayanamsa: { readonly name: 'lahiri'; readonly seSidMode: 1 };
+  /** Rahu = mean node unless the caller asks for the true node. Ketu = Rahu + 180. */
+  readonly node: { readonly default: 'mean' | 'true' };
+  /** Houses for judgement: whole-sign from the lagna sign. */
+  readonly houses: 'whole-sign';
+  /** Mangal dosha houses, counted separately from lagna, Moon and Venus. */
+  readonly mangalHouses: readonly HouseNumber[];
+  readonly dasha: {
+    readonly system: 'vimshottari';
+    /** Length of one Vimshottari year in days. */
+    readonly yearDays: number;
+    /** Dasha boundaries are computed on the UTC (JD UT) axis, never in naive local time. */
+    readonly arithmetic: 'utc';
+  };
+  /** Node exaltation signs (contested; debilitation is the 7th from it). Sign index. */
+  readonly nodeExaltation: { readonly Rahu: number; readonly Ketu: number };
+  /** Combustion orbs from the Sun. Grahas without an entry are never combust. */
+  readonly combustion: Readonly<Partial<Record<Graha, CombustionOrb>>>;
+  /** Full graha drishti per graha (BPHS 26.3-4; nodes editorial, see docs/handoff/M2a.md). */
+  readonly grahaDrishti: Readonly<Record<Graha, readonly AspectKind[]>>;
+  /** Facts whose margin is under this many birth-time minutes are flagged time-sensitive. */
+  readonly timeSensitiveMinutes: number;
+  /** |speed| below this (deg/day) flags a planet as stationary (V1-SPD: 1 arc-minute/day). */
+  readonly stationDegPerDay: number;
+}
+
+export const NORTH_INDIAN_V1: ConventionProfile = {
+  id: 'north-indian@1',
+  ayanamsa: { name: 'lahiri', seSidMode: 1 },
+  node: { default: 'mean' },
+  houses: 'whole-sign',
+  mangalHouses: [1, 4, 7, 8, 12],
+  dasha: { system: 'vimshottari', yearDays: 365.25, arithmetic: 'utc' },
+  // reference/python/horoscope/chart.py EXALT: Rahu in Taurus, Ketu in Scorpio.
+  nodeExaltation: { Rahu: 1, Ketu: 7 },
+  // reference/python/horoscope/chart.py COMBUST_ORBS (direct, retrograde).
+  combustion: {
+    Moon: { direct: 12, retrograde: 12 },
+    Mars: { direct: 17, retrograde: 17 },
+    Mercury: { direct: 14, retrograde: 12 },
+    Jupiter: { direct: 11, retrograde: 11 },
+    Venus: { direct: 10, retrograde: 8 },
+    Saturn: { direct: 15, retrograde: 15 },
+  },
+  grahaDrishti: {
+    Sun: [7],
+    Moon: [7],
+    Mars: [4, 7, 8],
+    Mercury: [7],
+    Jupiter: [5, 7, 9],
+    Venus: [7],
+    Saturn: [3, 7, 10],
+    // Editorial: BPHS 26.4 gives "all" the 7th; no verse on node aspects was found in the e-text.
+    Rahu: [7],
+    Ketu: [7],
+  },
+  timeSensitiveMinutes: 5,
+  stationDegPerDay: 1 / 60,
+};

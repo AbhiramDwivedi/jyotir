@@ -115,6 +115,8 @@ export type DiagnosticCode =
   | 'SE_VERSION_MISMATCH' // WASM/oracle SE version differs from the pinned one
   | 'DATE_OUT_OF_RANGE' // outside the Moshier range (3000 BCE - 3000 CE) or the tested range
   | 'HIGH_LATITUDE' // ascendant numerically unstable near the polar circles
+  | 'SE_ERROR' // Swiss Ephemeris returned an error (swe-wasm SweDiagnosticCode)
+  | 'SE_WARNING' // Swiss Ephemeris returned a warning string (swe-wasm SweDiagnosticCode)
   // facts
   | 'BOUNDARY_NEAR' // a fact's margin is under the time-sensitive threshold (5 min)
   | 'FACT_SEGMENTED' // a fact has more than one segment inside the possible time range

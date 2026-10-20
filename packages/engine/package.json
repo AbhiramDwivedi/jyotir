@@ -6,13 +6,14 @@
   "main": "src/index.ts",
   "types": "src/index.ts",
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json"
   },
   "dependencies": {
     "@jyotir/swe-wasm": "workspace:*",
     "@jyotir/tzdata": "workspace:*"
   },
   "devDependencies": {
+    "@types/node": "^22.20.5",
     "fast-check": "^4.10.2"
   }
 }
