@@ -88,8 +88,7 @@ export interface RiseTransOptions {
 
 /** 'circumpolar': the body does not rise/set on that day (SE return -2). */
 export type RiseTransEvent =
-  | { readonly kind: 'event'; readonly jdUt: number }
-  | { readonly kind: 'circumpolar' };
+  { readonly kind: 'event'; readonly jdUt: number } | { readonly kind: 'circumpolar' };
 
 export interface SiderealOption {
   /** true: Lahiri sidereal (SE_SIDM_LAHIRI set inside the call). false: tropical. */
@@ -109,11 +108,21 @@ export interface Swe {
    * swe_houses_ex. iflag is SEFLG_SIDEREAL or 0, exactly as the Python engine calls it.
    * (Houses use no planetary ephemeris, so there is no ephemeris flag to assert.)
    */
-  housesEx(jdUt: number, geo: { lat: number; lon: number }, hsys: HouseSystem, opts: SiderealOption): SweResult<Houses>;
+  housesEx(
+    jdUt: number,
+    geo: { lat: number; lon: number },
+    hsys: HouseSystem,
+    opts: SiderealOption,
+  ): SweResult<Houses>;
   /** swe_get_ayanamsa_ex_ut, Lahiri, SEFLG_MOSEPH. Moshier is asserted. */
   ayanamsaExUt(jdUt: number): SweResult<Ayanamsa>;
   /** swe_rise_trans with epheflag SEFLG_MOSEPH (| SEFLG_SIDEREAL is irrelevant here). */
-  riseTrans(jdUt: number, body: BodyId, geo: GeoPosition, opts: RiseTransOptions): SweResult<RiseTransEvent>;
+  riseTrans(
+    jdUt: number,
+    body: BodyId,
+    geo: GeoPosition,
+    opts: RiseTransOptions,
+  ): SweResult<RiseTransEvent>;
   /** swe_solcross_ut: next UT at which the Sun reaches longitude x2cross. */
   solcrossUt(x2cross: number, jdUt: number, opts: SiderealOption): SweResult<number>;
   /** swe_mooncross_ut: next UT at which the Moon reaches longitude x2cross. */
@@ -127,15 +136,24 @@ export interface Swe {
 
 const SERR_BYTES = 256;
 
-const fail = <T>(code: SweDiagnosticCode, message: string, data?: SweDiagnostic['data']): SweResult<T> => ({
+const fail = <T>(
+  code: SweDiagnosticCode,
+  message: string,
+  data?: SweDiagnostic['data'],
+): SweResult<T> => ({
   ok: false,
-  diagnostics: [data === undefined ? { code, severity: 'error', message } : { code, severity: 'error', message, data }],
+  diagnostics: [
+    data === undefined
+      ? { code, severity: 'error', message }
+      : { code, severity: 'error', message, data },
+  ],
 });
 
 const succeed = <T>(value: T, warning: string): SweResult<T> => ({
   ok: true,
   value,
-  diagnostics: warning === '' ? [] : [{ code: 'SE_WARNING', severity: 'warning', message: warning }],
+  diagnostics:
+    warning === '' ? [] : [{ code: 'SE_WARNING', severity: 'warning', message: warning }],
 });
 
 const allFinite = (...xs: readonly number[]): boolean => xs.every((x) => Number.isFinite(x));
@@ -174,16 +192,27 @@ export function wrapModule(m: SweModule): Swe {
   const assertMoshier = <T>(iflag: number, value: T, op: string): SweResult<T> => {
     if (iflag < 0) return fail('SE_ERROR', serr() || `${op} failed`, { op, iflag });
     if ((iflag & SEFLG_MOSEPH) === 0) {
-      return fail('MOSHIER_NOT_USED', `${op}: returned flags ${String(iflag)} lack SEFLG_MOSEPH`, { op, iflag });
+      return fail('MOSHIER_NOT_USED', `${op}: returned flags ${String(iflag)} lack SEFLG_MOSEPH`, {
+        op,
+        iflag,
+      });
     }
     return succeed(value, serr());
   };
 
-  const cross = (fn: 'mooncross' | 'solcross', x2cross: number, jdUt: number, opts: SiderealOption): SweResult<number> => {
+  const cross = (
+    fn: 'mooncross' | 'solcross',
+    x2cross: number,
+    jdUt: number,
+    opts: SiderealOption,
+  ): SweResult<number> => {
     if (!allFinite(x2cross, jdUt)) return fail('INVALID_INPUT', `${fn}: non-finite input`);
     clearSerr();
     const flag = SEFLG_MOSEPH | lahiri(opts.sidereal);
-    const jd = fn === 'solcross' ? m._swe_solcross_ut(x2cross, jdUt, flag, pSerr) : m._swe_mooncross_ut(x2cross, jdUt, flag, pSerr);
+    const jd =
+      fn === 'solcross'
+        ? m._swe_solcross_ut(x2cross, jdUt, flag, pSerr)
+        : m._swe_mooncross_ut(x2cross, jdUt, flag, pSerr);
     if (!(jd >= jdUt)) return fail('SE_ERROR', serr() || `${fn}_ut failed`, { op: `${fn}_ut` });
     return succeed(jd, serr());
   };
@@ -220,13 +249,29 @@ export function wrapModule(m: SweModule): Swe {
       return assertMoshier(ret, pos, 'swe_calc_ut');
     },
     housesEx(jdUt, geo, hsys, opts) {
-      if (!allFinite(jdUt, geo.lat, geo.lon)) return fail('INVALID_INPUT', 'housesEx: non-finite input');
+      if (!allFinite(jdUt, geo.lat, geo.lon))
+        return fail('INVALID_INPUT', 'housesEx: non-finite input');
       clearSerr();
-      const ret = m._swe_houses_ex(jdUt, lahiri(opts.sidereal), geo.lat, geo.lon, hsys.charCodeAt(0), pCusps, pAscmc);
-      if (ret === ERR) return fail('SE_ERROR', `swe_houses_ex failed for system ${hsys}`, { op: 'swe_houses_ex' });
+      const ret = m._swe_houses_ex(
+        jdUt,
+        lahiri(opts.sidereal),
+        geo.lat,
+        geo.lon,
+        hsys.charCodeAt(0),
+        pCusps,
+        pAscmc,
+      );
+      if (ret === ERR)
+        return fail('SE_ERROR', `swe_houses_ex failed for system ${hsys}`, { op: 'swe_houses_ex' });
       const cusps = Array.from({ length: 12 }, (_, i) => f64(pCusps, i + 1));
       return succeed(
-        { cusps, ascendant: f64(pAscmc, 0), mc: f64(pAscmc, 1), armc: f64(pAscmc, 2), vertex: f64(pAscmc, 3) },
+        {
+          cusps,
+          ascendant: f64(pAscmc, 0),
+          mc: f64(pAscmc, 1),
+          armc: f64(pAscmc, 2),
+          vertex: f64(pAscmc, 3),
+        },
         '',
       );
     },
@@ -247,9 +292,21 @@ export function wrapModule(m: SweModule): Swe {
       setF64(pGeo, 0, geo.lon);
       setF64(pGeo, 1, geo.lat);
       setF64(pGeo, 2, geo.alt);
-      const ret = m._swe_rise_trans(jdUt, body, 0, SEFLG_MOSEPH, opts.rsmi, pGeo, atpress, attemp, pTret, pSerr);
+      const ret = m._swe_rise_trans(
+        jdUt,
+        body,
+        0,
+        SEFLG_MOSEPH,
+        opts.rsmi,
+        pGeo,
+        atpress,
+        attemp,
+        pTret,
+        pSerr,
+      );
       if (ret === -2) return succeed<RiseTransEvent>({ kind: 'circumpolar' }, serr());
-      if (ret < 0) return fail('SE_ERROR', serr() || 'swe_rise_trans failed', { op: 'swe_rise_trans' });
+      if (ret < 0)
+        return fail('SE_ERROR', serr() || 'swe_rise_trans failed', { op: 'swe_rise_trans' });
       return succeed<RiseTransEvent>({ kind: 'event', jdUt: f64(pTret) }, serr());
     },
     solcrossUt(x2cross, jdUt, opts) {

@@ -12,3 +12,5 @@ docs/spec
 
 # Generated WebAssembly build output (byte-exact, hashed in BUILD_INFO.json)
 packages/swe-wasm/artifact/
+# Generated V2 fixtures (written by tools/fixtures/*.py)
+fixtures/v2/
