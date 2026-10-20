@@ -109,6 +109,11 @@ export function scanField<S>(
  * noise, so the retrograde flag can flicker several times within a second.
  * Genuine changes of one field are much further apart (the closest are
  * dasha-current PD changes, >= ~54 s).
+ *
+ * Caveat: beyond +-66 deg latitude the ascendant can cross a boundary and come
+ * back within 5 s (no ascendant-rate bound there); such a sub-5 s
+ * cross-and-return of a lagna field is dropped as flicker. Those windows are
+ * already flagged HIGH_LATITUDE (segment.ts).
  */
 export const DEBOUNCE_SEC = 5;
 
