@@ -27,7 +27,7 @@ export function navamsaSign(lon: number): SignIndex {
 export function dasamsaSign(lon: number): SignIndex {
   const l = norm(lon);
   const s = signIndex(l);
-  const part = Math.max(0, Math.min(Math.trunc(l / 3) - s * 10, 9));
+  const part = Math.max(0, Math.min(Math.trunc(pyFloorDiv(l, 3)) - s * 10, 9));
   const start = s % 2 === 0 ? s : s + 8;
   return ((start + part) % 12) as SignIndex;
 }

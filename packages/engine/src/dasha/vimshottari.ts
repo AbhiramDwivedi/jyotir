@@ -13,6 +13,13 @@
  * [first start, last end) without gaps. Sub-periods are proportional
  * (years(MD) * years(AD) / 120) and the last child is snapped to its parent's
  * end so children partition the parent exactly.
+ *
+ * Precision note: DashaSpan bounds and currentAt() work on the raw JD (double).
+ * The public Period bounds (chart/facts.ts toPeriod) are ISO strings rounded to
+ * the millisecond, so a Period's ISO start/end can differ from the raw JD by up
+ * to 0.5 ms. currentAt() decides membership on the raw JD, not on the rounded
+ * ISO strings: an asOf within 0.5 ms of a boundary can therefore be reported in
+ * a span whose rounded ISO bound equals (or marginally passes) asOf.
  */
 import type { DashaLevel, Graha, NakshatraIndex } from '../contracts.js';
 import type { ConventionProfile } from '../profile/north-indian.js';

@@ -3,11 +3,73 @@
  * themselves (BPHS 6.12 navamsa, 6.13 dashamsha, read in sanskrit/raw_etexts@1ee0342b), with
  * exact-boundary tests (a boundary belongs to the later division).
  */
-import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import { SIGNS, dasamsaSign, navamsaSign, vargaSign } from '../src/index.js';
 
 const name = (s: number): string => SIGNS[s] ?? '?';
+
+/** Sign abbreviations for the hand-written tables below. */
+const AB: Readonly<Record<string, number>> = {
+  Ar: 0,
+  Ta: 1,
+  Ge: 2,
+  Cn: 3,
+  Le: 4,
+  Vi: 5,
+  Li: 6,
+  Sc: 7,
+  Sg: 8,
+  Cp: 9,
+  Aq: 10,
+  Pi: 11,
+};
+const abbr = (s: number): string => Object.keys(AB).find((k) => AB[k] === s) ?? '?';
+const row = (r: string): string[] => r.split(' ');
+
+/**
+ * D9, written out by hand from BPHS 6.12 (movable signs count from themselves, fixed from the
+ * 9th, dual from the 5th): rows = D1 sign Aries..Pisces, columns = the 9 navamsas.
+ */
+const D9_TABLE: readonly (readonly string[])[] = [
+  row('Ar Ta Ge Cn Le Vi Li Sc Sg'), // Aries (movable): from Aries
+  row('Cp Aq Pi Ar Ta Ge Cn Le Vi'), // Taurus (fixed): from Capricorn
+  row('Li Sc Sg Cp Aq Pi Ar Ta Ge'), // Gemini (dual): from Libra
+  row('Cn Le Vi Li Sc Sg Cp Aq Pi'), // Cancer
+  row('Ar Ta Ge Cn Le Vi Li Sc Sg'), // Leo: from Aries
+  row('Cp Aq Pi Ar Ta Ge Cn Le Vi'), // Virgo: from Capricorn
+  row('Li Sc Sg Cp Aq Pi Ar Ta Ge'), // Libra
+  row('Cn Le Vi Li Sc Sg Cp Aq Pi'), // Scorpio: from Cancer
+  row('Ar Ta Ge Cn Le Vi Li Sc Sg'), // Sagittarius: from Aries
+  row('Cp Aq Pi Ar Ta Ge Cn Le Vi'), // Capricorn
+  row('Li Sc Sg Cp Aq Pi Ar Ta Ge'), // Aquarius: from Libra
+  row('Cn Le Vi Li Sc Sg Cp Aq Pi'), // Pisces: from Cancer
+];
+
+/**
+ * D10, written out by hand from BPHS 6.13 (odd sign: from itself; even sign: from its 9th):
+ * rows = D1 sign Aries..Pisces, columns = the 10 dashamshas of 3 degrees.
+ */
+const D10_TABLE: readonly (readonly string[])[] = [
+  row('Ar Ta Ge Cn Le Vi Li Sc Sg Cp'), // Aries (odd): from Aries
+  row('Cp Aq Pi Ar Ta Ge Cn Le Vi Li'), // Taurus (even): 9th = Capricorn
+  row('Ge Cn Le Vi Li Sc Sg Cp Aq Pi'), // Gemini (odd)
+  row('Pi Ar Ta Ge Cn Le Vi Li Sc Sg'), // Cancer: 9th = Pisces
+  row('Le Vi Li Sc Sg Cp Aq Pi Ar Ta'), // Leo (odd)
+  row('Ta Ge Cn Le Vi Li Sc Sg Cp Aq'), // Virgo: 9th = Taurus
+  row('Li Sc Sg Cp Aq Pi Ar Ta Ge Cn'), // Libra (odd)
+  row('Cn Le Vi Li Sc Sg Cp Aq Pi Ar'), // Scorpio: 9th = Cancer
+  row('Sg Cp Aq Pi Ar Ta Ge Cn Le Vi'), // Sagittarius (odd)
+  row('Vi Li Sc Sg Cp Aq Pi Ar Ta Ge'), // Capricorn: 9th = Virgo
+  row('Aq Pi Ar Ta Ge Cn Le Vi Li Sc'), // Aquarius (odd)
+  row('Sc Sg Cp Aq Pi Ar Ta Ge Cn Le'), // Pisces: 9th = Scorpio
+];
+
+const ulpBelow = (x: number): number => {
+  const v = new DataView(new ArrayBuffer(8));
+  v.setFloat64(0, x);
+  v.setBigUint64(0, v.getBigUint64(0) - 1n);
+  return v.getFloat64(0);
+};
 
 describe('D9 navamsa', () => {
   it.each([
@@ -31,16 +93,14 @@ describe('D9 navamsa', () => {
     expect(name(navamsaSign(90 - 1e-9))).toBe('Gemini'); // last navamsa of Gemini (from Libra, 9th)
   });
 
-  it('equals BPHS 6.12: movable from itself, fixed from its 9th, dual from its 5th', () => {
-    fc.assert(
-      fc.property(fc.double({ min: 0, max: 360, maxExcluded: true, noNaN: true }), (lon) => {
-        const s = Math.floor(lon / 30);
-        const part = Math.floor((lon - s * 30) / (10 / 3));
-        fc.pre(Math.abs((lon - s * 30) / (10 / 3) - Math.round((lon - s * 30) / (10 / 3))) > 1e-9);
-        const start = [s, s + 8, s + 4][s % 3] ?? s;
-        expect(navamsaSign(lon)).toBe((start + part) % 12);
-      }),
-    );
+  it('matches the hand-written BPHS 6.12 table: start and middle of every navamsa', () => {
+    for (let sign = 0; sign < 12; sign++)
+      for (let n = 0; n < 9; n++) {
+        const start = sign * 30 + (n * 10) / 3;
+        const want = D9_TABLE[sign]?.[n];
+        expect(abbr(navamsaSign(start + 1e-9)), `${sign}/${n} start`).toBe(want);
+        expect(abbr(navamsaSign(start + 5 / 3)), `${sign}/${n} middle`).toBe(want);
+      }
   });
 });
 
@@ -62,23 +122,24 @@ describe('D10 dashamsha (BPHS 6.13)', () => {
     expect(name(dasamsaSign(lon))).toBe(want);
   });
 
-  it('exact 3-degree boundaries fall in the later dashamsha', () => {
-    for (let k = 0; k < 120; k++) {
-      const s = Math.floor(k / 10);
-      const start = s % 2 === 0 ? s : s + 8;
-      expect(dasamsaSign(k * 3)).toBe((start + (k % 10)) % 12);
-    }
+  it('matches the hand-written BPHS 6.13 table: start and middle of every dashamsha', () => {
+    for (let sign = 0; sign < 12; sign++)
+      for (let d = 0; d < 10; d++) {
+        const want = D10_TABLE[sign]?.[d];
+        expect(abbr(dasamsaSign(sign * 30 + d * 3 + 0.001)), `${sign}/${d} start`).toBe(want);
+        expect(abbr(dasamsaSign(sign * 30 + d * 3 + 1.5)), `${sign}/${d} middle`).toBe(want);
+      }
   });
 
-  it('equals the verse rule for any longitude', () => {
-    fc.assert(
-      fc.property(fc.double({ min: 0, max: 360, maxExcluded: true, noNaN: true }), (lon) => {
-        const s = Math.floor(lon / 30);
-        const part = Math.floor((lon - s * 30) / 3);
-        fc.pre(Math.abs((lon - s * 30) / 3 - Math.round((lon - s * 30) / 3)) > 1e-9);
-        expect(dasamsaSign(lon)).toBe(((s % 2 === 0 ? s : s + 8) + part) % 12);
-      }),
-    );
+  it('exact 3-degree multiples fall in the later dashamsha, one ulp below in the earlier', () => {
+    for (let k = 0; k < 120; k++) {
+      const sign = Math.floor(k / 10);
+      const d = k % 10;
+      expect(abbr(dasamsaSign(k * 3)), `${k * 3} exact`).toBe(D10_TABLE[sign]?.[d]);
+      if (k === 0) continue;
+      const prev = D10_TABLE[Math.floor((k - 1) / 10)]?.[(k - 1) % 10];
+      expect(abbr(dasamsaSign(ulpBelow(k * 3))), `${k * 3} - 1ulp`).toBe(prev);
+    }
   });
 
   it('vargaSign dispatches D1/D9/D10', () => {
