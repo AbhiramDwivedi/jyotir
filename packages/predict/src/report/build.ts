@@ -48,6 +48,8 @@ export interface FindingLine {
   readonly role: FindingRole;
   readonly match: RuleMatch;
   readonly text: Text;
+  /** Set unless the finding decided: lower rung, outweighed, or counted once elsewhere. */
+  readonly roleLabel?: Text;
   readonly locator: string;
 }
 
@@ -56,6 +58,8 @@ export interface FamilyReport extends FamilyVerdict {
   readonly frameLabel: Text;
   readonly stateLabel: Text;
   readonly lines: readonly FindingLine[];
+  /** One line per missing-fact code, when rules could not be evaluated. */
+  readonly unevaluatedLabels: readonly Text[];
 }
 
 export interface DomainReport extends DomainVerdict {
@@ -149,13 +153,24 @@ function familyReport(
   gender: string,
   wanted: (k: string) => boolean,
 ): FamilyReport {
-  const line = (m: RuleMatch, role: FindingRole): FindingLine => ({
-    ruleKey: ruleKey(m),
-    role,
-    match: m,
-    text: render(cat, `rule.${ruleKey(m)}`, matchArgs(m, gender)),
-    locator: m.provenance.locator,
-  });
+  const ROLE_LABEL: Partial<Record<FindingRole, string>> = {
+    'lower-rung': 'label.lowerRung',
+    outweighed: 'label.outweighed',
+    'counted-under': 'label.countedUnder',
+  };
+  const line = (m: RuleMatch, role: FindingRole): FindingLine => {
+    const label = ROLE_LABEL[role];
+    return {
+      ruleKey: ruleKey(m),
+      role,
+      match: m,
+      text: render(cat, `rule.${ruleKey(m)}`, matchArgs(m, gender)),
+      ...(label ? { roleLabel: render(cat, label, { frame: m.frame }) } : {}),
+      locator: m.provenance.locator,
+    };
+  };
+  const codes = new Map<string, number>();
+  for (const u of v.unevaluated ?? []) codes.set(u.code, (codes.get(u.code) ?? 0) + 1);
   // The rung that decided (decision-tables.md section 2 step 3); lower rungs are display only.
   const decisive = v.because.filter((m) => m.direction !== 'modifies');
   const top = Math.min(...decisive.map((m) => rungRank(m.precedence)));
@@ -173,6 +188,9 @@ function familyReport(
     }),
     stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
     lines,
+    unevaluatedLabels: [...codes].map(([code, count]) =>
+      render(cat, 'label.unevaluated', { code, count }),
+    ),
   };
 }
 

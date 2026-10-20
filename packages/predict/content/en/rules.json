@@ -165,7 +165,7 @@
     },
     {
       "id": "rule.personality.bhavesh.lord-combust@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. The texts count this as an affliction of the lagna lord (BPHS 12.2), and it outweighs the sign the lord holds.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. The texts count this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-combust@1", "verse:BPHS 12.2"]
     },
@@ -183,7 +183,7 @@
     },
     {
       "id": "rule.personality.bhavesh.lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}. The texts read the lagna lord in a malefic's company as reducing ease of body (BPHS 12.1).",
+      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}. The texts read this lord in a malefic's company as reducing ease of body (BPHS 12.1).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-with-malefic@1", "verse:BPHS 12.1"]
     },

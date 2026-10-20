@@ -15,15 +15,10 @@ export function renderReportText(r: AssembledReport): string {
       if (f.lines.length === 0 && f.state === 'n/a') continue;
       out.push(`### ${f.title.text}, ${f.frameLabel.text}: ${f.stateLabel.text}`);
       for (const l of f.lines) {
-        const role =
-          l.role === 'outweighed'
-            ? ' (outweighed)'
-            : l.role === 'counted-under'
-              ? ' (counted under the lord)'
-              : '';
+        const role = l.roleLabel ? ` (${l.roleLabel.text.toLowerCase()})` : '';
         out.push(`- ${l.text.text}${role} [${l.locator}]${badge(l.text.status)}`);
       }
-      for (const u of f.unevaluated ?? []) out.push(`- Not evaluated: ${u.ruleId} (${u.code})`);
+      for (const u of f.unevaluatedLabels) out.push(`- ${u.text}`);
       out.push('');
     }
     if (d.domain === 'marriage')

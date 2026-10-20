@@ -57,6 +57,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.frame$/, ['frame', 'merged']],
   [/^label\.state$/, ['state']],
   [/^label\.countedUnder$/, ['frame']],
+  [/^label\.unevaluated$/, ['count', 'code']],
   [/^(timing\.marriage\.none|popular\.label|label\.)/, []],
 ];
 

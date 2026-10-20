@@ -25,7 +25,7 @@
     },
     {
       "id": "timing.marriage.why",
-      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the significator of marriage}}; it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} other {functionally neutral}} for your lagna (BPHS 34.2) and sits in your {house} house.",
+      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the significator of marriage}}; it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} other {functionally neutral}} for your lagna (BPHS 34.2){why, select, occupies {} other {, and sits in your {house} house}}.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -109,6 +109,12 @@
     {
       "id": "label.lowerRung",
       "text": "Shown for completeness; a higher-ranking finding decides",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.unevaluated",
+      "text": "{count, plural, one {One finding here could not be read: it needs} other {# findings here could not be read: they need}} {code, select, TIME_UNKNOWN {the birth time} other {a fact not yet computed}}.",
       "status": "draft",
       "sourceRefs": []
     }
