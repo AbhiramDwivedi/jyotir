@@ -103,11 +103,79 @@
   }
 }
 
+/* Print / Save as PDF (ADR 0007). Elements marked .print-only exist only on paper. */
+.print-only {
+  display: none;
+}
+
 @media print {
-  .no-print {
-    display: none !important;
+  @page {
+    size: auto;
+    margin: 14mm 12mm 16mm;
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font-size: 9pt;
+      color: #555;
+    }
+  }
+  * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    box-shadow: none !important;
+  }
+  html {
+    font-size: 10.5pt;
   }
   body {
     background: #fff;
+    min-height: 0;
+  }
+  .no-print,
+  .screen-only,
+  nav,
+  form,
+  button,
+  input,
+  select,
+  [role='status'] {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .print-header {
+    border-bottom: 1px solid var(--chart-line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .print-footer {
+    border-top: 1px solid var(--chart-line);
+    margin-top: 1rem;
+    padding-top: 0.5rem;
+    color: #444;
+  }
+  section,
+  figure,
+  table,
+  tr,
+  li,
+  .print-avoid {
+    break-inside: avoid;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  details > summary {
+    list-style: none;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
   }
 }
