@@ -43,3 +43,28 @@ export async function expectVisibleFocus(target: Locator): Promise<void> {
   expect(outline.style).not.toBe('none');
   expect(outline.width).toBeGreaterThanOrEqual(2);
 }
+
+/** Nehru (saved) as the groom and a typed bride on the compatibility page, up to the result. */
+export async function compareNehruWith(
+  page: Page,
+  bride: { date: string; time?: string; place: string; option: RegExp },
+): Promise<void> {
+  await generateNehru(page);
+  await page.getByRole('button', { name: 'Save this person' }).click();
+  await page.goto('compatibility/');
+  const groom = page.getByTestId('partner-groom');
+  await groom.getByLabel('Choose a saved person').selectOption({ index: 1 });
+  await expect(page.getByTestId('chosen-groom')).toHaveText('Jawaharlal Nehru');
+  const b = page.getByTestId('partner-bride');
+  await b.getByRole('button', { name: 'Enter details' }).click();
+  await b.getByLabel('Name (optional)').fill('Test Bride');
+  await b.getByLabel('Female', { exact: true }).check();
+  await b.getByLabel('Date of birth').fill(bride.date);
+  if (bride.time === undefined)
+    await b.getByLabel('How accurate is the birth time?').selectOption('unknown');
+  else await b.getByLabel('Time of birth (local clock)').fill(bride.time);
+  await b.getByLabel('Town or city').fill(bride.place);
+  await b.getByRole('option', { name: bride.option }).click();
+  await b.getByRole('button', { name: 'Use these details for the Bride' }).click();
+  await expect(page.getByTestId('compat-result')).toBeVisible();
+}
