@@ -88,3 +88,24 @@ export function createJyotishWorkerApi(deps: JyotishWorkerDeps): JyotishWorkerAp
 /** Report glossary (content/<locale>/glossary.json): AssembledReport.glossary lists the ids its text uses. */
 export { glossary } from './report/content.js';
 export type { GlossaryEntry } from './report/content.js';
+
+// ---- M4a2 (compatibility page): mangal dosha and match result types for the web app.
+export {
+  mangalDosha,
+  mangalMatch,
+  BPHS_80_47,
+  BPHS_80_48_49,
+  CLASSICAL_MANGAL_HOUSES,
+  POPULAR_LABEL,
+  DOSHA_RULES,
+} from '@jyotir/engine';
+export type {
+  AshtakootaResult,
+  KootaResult,
+  KootaException,
+  UnevaluatedException,
+  MangalDosha,
+  MangalInput,
+  MangalMatch,
+  Aspect,
+} from '@jyotir/engine';
