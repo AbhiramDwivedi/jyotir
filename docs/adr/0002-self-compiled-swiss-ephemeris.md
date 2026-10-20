@@ -8,7 +8,7 @@ Planetary positions need a trusted, reproducible ephemeris without shipping larg
 
 ## Decision
 
-Compile the official Swiss Ephemeris 2.10.3b C sources to WASM with a pinned Emscripten (packages/swe-wasm). Use the built-in Moshier ephemeris and assert at runtime that no other source is in use. The Python oracle pins pyswisseph==2.10.3.2.
+Compile the official Swiss Ephemeris 2.10.03 C (tag v2.10.03) sources to WASM with a pinned Emscripten (packages/swe-wasm). Use the built-in Moshier ephemeris and assert at runtime that no other source is in use. The Python oracle pins pyswisseph==2.10.3.2.
 
 ## Consequences
 

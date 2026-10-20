@@ -11,6 +11,7 @@ export default tseslint.config(
       '**/coverage/**',
       'reference/**',
       'private/**',
+      '.claude/**',
       'packages/swe-wasm/artifact/**',
     ],
   },

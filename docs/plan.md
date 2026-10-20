@@ -65,7 +65,7 @@ A = accepted. M = accepted with modification. D = disagree, with an alternative.
 
 ## 4. Architecture (largely unchanged)
 ```
-packages/swe-wasm/   Official Swiss Ephemeris 2.10.3b C -> WASM (Emscripten, pinned), Moshier asserted.
+packages/swe-wasm/   Official Swiss Ephemeris 2.10.03 C (tag v2.10.03) -> WASM (Emscripten, pinned), Moshier asserted.
 packages/engine/     Pure TS facts: time, astro, chart, varga, dasha, panchang, match, uncertainty. No DOM.
 packages/predict/    Facts -> rule matches -> families -> domain verdicts -> report model; content catalogs; provenance.
 packages/web/        Next.js static export + Tailwind + shadcn/ui (visual language from v0); worker; print CSS.
@@ -170,7 +170,7 @@ type Report = { domains: DomainVerdict[]; popular: RuleMatch[]; provenance: Prov
 | Contract | Question | Reference | Tolerance |
 |---|---|---|---|
 | **V1 Astronomical accuracy** | Are positions right? | Independent: JPL Horizons spot values, published Lahiri ayanamsa tables, published sunrise and tithi tables | Per operation: planets ≤ 1″ (Moshier spec); Moon ≤ 5″; ayanamsa ≤ 1″ vs published Lahiri; sunrise ≤ 1 min vs a stated reference definition; ingress ≤ 5 min |
-| **V2 Implementation fidelity** | Does the TS port reproduce the Python engine? | `reference/python` (pyswisseph pinned to the same SE version; versions asserted) | Longitudes ≤ 1e-9°; discrete facts (signs, nakshatras, koota scores, dasha dates) exact. Ported features only; never counted as correctness evidence. |
+| **V2 Implementation fidelity** | Does the TS port reproduce the Python engine? | `reference/python` (pyswisseph pinned to the same SE version; versions asserted) | Longitudes and latitudes ≤ 1e-9° (true node ≤ 1e-7°; speeds ≤ 1e-6°/day, because MSVC vs musl libm last-bit differences are amplified by numerical differentiation; measured in M1a); discrete facts (signs, nakshatras, koota scores, dasha dates) exact. Ported features only; never counted as correctness evidence. |
 | **V3 Traditional fidelity** | Do we apply the classical rules the way the texts and recognised experts do? | Textbook tables; worked examples in the classics; Raman's analyses (as structured facts) | Discrete: the expert-named factors appear, with the same direction; koota and dignity tables exact |
 | **V4 Empirical validity** | Do predictions come true? | n/a | **Not claimed.** Exploratory life-events notes (Astro-Databank AA) are reported, never gated. The disclaimer cites Narlikar et al. 2009. |
 
@@ -216,7 +216,7 @@ review: { status: draft|verse-checked|reviewed, by: [...], date }
 | M | Scope | Acceptance |
 |---|---|---|
 | **M0 Foundations & specs** | Cloud smoke test (remote agents, pnpm, emsdk, network, push); git history audit; licence audit v1; move Python to `reference/python`, pin pyswisseph's SE version; pnpm workspace + CI skeleton; ADR stubs; **specs: functional nature (12 lagnas), validation contracts, provenance schema, Facts/Report contracts, decision-table format**; CLAUDE.md update | Specs reviewed by an independent agent and by the user; CI green; environment risks resolved |
-| **M1 Ephemeris & time** | swe-wasm with Moshier asserted; astro module; bundled tzdata; DST fold/gap detection; known-gap warnings; margins; benchmark baseline | V1 tolerances met on reference points; V2 positions ≤ 1e-9°; ambiguity fixtures pass |
+| **M1 Ephemeris & time** | swe-wasm with Moshier asserted; astro module; bundled tzdata; DST fold/gap detection; known-gap warnings; margins; benchmark baseline | V1 tolerances met on reference points; V2 positions ≤ 1e-9° (true node / speeds per §8); ambiguity fixtures pass |
 | **M2 Core facts** | chart, D9, D10, Vimshottari MD/AD/PD (UTC), basic panchang, Avakhada, Ashtakoota + Muhurta Chintamani exceptions, mangal (classical vs popular), **uncertainty (unknown time, windows, dasha range, two-valued Moon)** | V2 exact on discrete facts; V3 textbook tables; properties; uncertainty fixtures |
 | **M3 Prediction architecture proof** | Facts→families→decision tables for **marriage** and **personality (lagna/Moon)**, plus one dasha-period reading; about 25 rules with full provenance; STYLE.md + lint | Semantic fixtures pass; V3 against ≥ 5 expert worked examples; mutation ≥ 80%; **external review of the architecture before any content scaling** |
 | **M4 Web MVP (first public release)** | Next.js static UI on the v0 visual language (font sizes fixed, tokens, no analytics); form with accuracy/ambiguity/override; report (predictions first, charts appendix); matching report; share/privacy; saved people; print; service worker; i18n scaffold | E2E on 3 engines; licence audit passes; history audit clean; thin slice reviewed; repo made public (user decision) |
@@ -255,7 +255,7 @@ review: { status: draft|verse-checked|reviewed, by: [...], date }
 ## 17. Assumptions to verify before implementation
 - [ ] Remote cloud agents are available on this account; the sandbox can install pnpm and emsdk and reach GitHub, archive.org, GeoNames and GRETIL.
 - [ ] pyswisseph can be pinned to the same SE C version as the WASM build (otherwise V2 tolerances must loosen).
-- [ ] An SE WASM build exposes `calc_ut` with `SEFLG_MOSEPH`, `houses_ex` ('W','S'), `get_ayanamsa_ex_ut`, `rise_trans`, and `solcross_ut` with sidereal flags in 2.10.3b.
+- [ ] An SE WASM build exposes `calc_ut` with `SEFLG_MOSEPH`, `houses_ex` ('W','S'), `get_ayanamsa_ex_ut`, `rise_trans`, and `solcross_ut` with sidereal flags in 2.10.03. (Verified in M1a.)
 - [ ] Next.js 16 `output: 'export'` works with our routing (fragment payload, `404.html` redirect) and base path.
 - [ ] GRETIL / sanskritdocuments.org licences permit our use; PD status of the specific printed editions we cite.
 - [ ] tzdata indeed lacks Bombay Time (one inference above was medium confidence).
