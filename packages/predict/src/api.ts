@@ -84,3 +84,7 @@ export function createJyotishWorkerApi(deps: JyotishWorkerDeps): JyotishWorkerAp
       computeFactsWith(input, { swe: deps.swe, loader: deps.loader, profile: NORTH_INDIAN_V1 }),
   };
 }
+
+/** Report glossary (content/<locale>/glossary.json): AssembledReport.glossary lists the ids its text uses. */
+export { glossary } from './report/content.js';
+export type { GlossaryEntry } from './report/content.js';
