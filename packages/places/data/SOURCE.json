@@ -1,0 +1,42 @@
+{
+ "dataset": "GeoNames cities1000 (places with population > 1000 or seats of admin divisions)",
+ "license": "CC BY 4.0",
+ "files": {
+  "cities1000.zip": {
+   "url": "https://download.geonames.org/export/dump/cities1000.zip",
+   "sha256": "afb4a82283e78bfb821486109be27062c620a994ad29d54feb2856dcee0db4ff",
+   "bytes": 11069789,
+   "downloaded": "2026-10-20",
+   "lastModified": null
+  },
+  "admin1CodesASCII.txt": {
+   "url": "https://download.geonames.org/export/dump/admin1CodesASCII.txt",
+   "sha256": "b577baa3476bbe94f0454545e517e1835401d79c5b1105c8e02cf1d4a505e8ec",
+   "bytes": 151583,
+   "downloaded": "2026-10-20",
+   "lastModified": null
+  },
+  "countryInfo.txt": {
+   "url": "https://download.geonames.org/export/dump/countryInfo.txt",
+   "sha256": "c55f638cfaafb4fe45a9aa15120a0f1f78e8a34a8e1847d7b9320cf740fbc9ab",
+   "bytes": 31690,
+   "downloaded": "2026-10-20",
+   "lastModified": null
+  },
+  "alternateNamesV2.zip": {
+   "url": "https://download.geonames.org/export/dump/alternateNamesV2.zip",
+   "sha256": "cd0dc6c4c8ed82dc2cd223469c147ac614781b1743c20195bc70a442b4a118a7",
+   "bytes": 204948246,
+   "downloaded": "2026-10-20",
+   "lastModified": null
+  }
+ },
+ "built": "2026-10-20",
+ "counts": {
+  "places": 171399,
+  "searchRows": 185413,
+  "searchShards": 193,
+  "gridCells": 9522,
+  "gridFiles": 95
+ }
+}
