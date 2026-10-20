@@ -1,0 +1,65 @@
+{
+  "rule": "marriage.karaka.malefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.malefic-in-7th-from-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.23 with 18.16: Saturn in Taurus, the 7th from Venus in Scorpio.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.malefic-in-7th-from-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter there is a benefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.malefic-in-7th-from-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The waning Moon in Taurus (Sun in Leo) is malefic by BPHS 3.11.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

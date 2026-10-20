@@ -1,0 +1,77 @@
+{
+  "rule": "marriage.karaka.benefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.23 'dārāḥ śukrāc ca saptame' with 11.14: Venus in Scorpio, the 7th from it Taurus, joined by Jupiter.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Taurus, the 7th from Venus, is empty.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the Moon in Taurus is waning (the Sun in Leo is 90 deg ahead), so not a benefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "The waxing Moon in Taurus (the Sun in Sagittarius is behind it by 145 deg) is a benefic in the 7th from Venus.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-malefic@1",
+  "verse": "BPHS 18.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'tatpatau … pāpagrahasamanvite': Saturn joins the 7th lord Mars in Leo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Gemini aspects Mars (its 3rd) but does not join it; 'samanvita' is joining.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'kṣīṇendu': the waning Moon joins Mars in Leo (the Sun in Sagittarius is 115 deg ahead of it).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Leo 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Two malefics joining the lord, two findings: Mars in Sagittarius with the Sun and Ketu.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Sagittarius 10",
+          "Rahu": "Gemini 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

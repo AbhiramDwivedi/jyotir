@@ -1,0 +1,76 @@
+{
+  "rule": "marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a with 18.1: the D9 7th (Cancer) lord the Moon, at Aquarius 25, has its navamsha in Taurus, its exaltation.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aquarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "D9",
+      "derivedFrom": "The Moon at Aquarius 20 has its navamsha in Aries: neither own nor exalted.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "D9",
+      "derivedFrom": "The Moon at Pisces 1 has its navamsha in Cancer, its own sign.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Pisces 1"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/negative-2",
+      "kind": "negative",
+      "frame": "D9",
+      "derivedFrom": "The Moon at Pisces 15 has its navamsha in Scorpio, its debilitation: this rule is silent.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Pisces 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

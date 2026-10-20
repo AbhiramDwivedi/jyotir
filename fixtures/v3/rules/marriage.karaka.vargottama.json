@@ -1,0 +1,55 @@
+{
+  "rule": "marriage.karaka.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Scorpio is fixed; Venus at Scorpio 15 is in the middle navamsha, vargottama (neutral sign).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Scorpio 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Scorpio 25 has its navamsha in Aquarius.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Virgo is dual, its last navamsha is vargottama: Venus at Virgo 28 is vargottama but debilitated: listed, no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 28"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Venus"
+      }
+    }
+  ]
+}

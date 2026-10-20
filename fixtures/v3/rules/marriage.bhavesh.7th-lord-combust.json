@@ -1,0 +1,76 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-combust@1",
+  "verse": "BPHS 18.5",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.5 'aste': Mars at Sagittarius 5 is 10 deg from the Sun (orb 17): combust.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Leo is far from the Sun: not set.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Combust even in its own sign: Mars at Scorpio 29 is 16 deg from the Sun, inside the 17 deg orb.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 29"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-combust/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Just outside the orb: Mars at Scorpio 27 is 18 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 27"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

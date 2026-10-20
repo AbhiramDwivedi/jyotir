@@ -1,0 +1,78 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-in-dusthana@1",
+  "verse": "BPHS 18.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.2 'vyayaṣaṣṭhāṣṭamasthitaḥ': Mars in Pisces, the 6th from Libra, not its own sign.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Leo is in the 11th, not the 6th, 8th or 12th.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.2 'vinā svarkṣam': Leo lagna, the 7th lord Saturn in Capricorn, the 6th but its own sign: the verse's own exception, silent.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Leo 10",
+        "set": {
+          "Saturn": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Leo lagna, Saturn in Cancer, the 12th, in the sign of its enemy the Moon: afflicted placement.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Leo 10",
+        "set": {
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

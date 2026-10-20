@@ -1,0 +1,101 @@
+{
+  "rule": "marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+  "verse": "BPHS 48.5",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.5 the 7th lord's period concerns the wife; Mars (7th lord of Libra) is a functional malefic for Libra (BPHS 34) and sits in the 11th (48.18b 'triṣaḍāya'): both afflict.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "afflicts",
+            "reasons": ["owns"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter neither owns nor occupies the 7th (Aries) here, so its mahadasha is not a marriage window.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.1 'sthānasthitivaśena': Jupiter occupying the 7th activates it; it is a functional malefic for Libra (34) but in a kendra (48.12, 32.37): disagreement gives 'mixed'.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Aries 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "mixed",
+            "reasons": ["occupies"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Rahu in the 7th: the nodes' functional nature is conditional (34.16-17), so the kendra placement decides: supports.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Rahu",
+            "direction": "supports",
+            "reasons": ["occupies"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/insufficient-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "With the birth time unknown there is no lagna, so no 7th lord: no window is given.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": {
+        "windows": [],
+        "none": true
+      }
+    }
+  ]
+}

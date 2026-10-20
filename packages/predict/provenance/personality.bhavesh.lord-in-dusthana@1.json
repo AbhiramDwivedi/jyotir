@@ -1,0 +1,65 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.bhavesh.lord-in-dusthana@1",
+  "family": "bhavesh",
+  "domain": "personality",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "791-793",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "1"
+      },
+      "verseSa": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् । केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 791-793): «सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् १». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "whether 'सपापः' (with a malefic) and 'अष्टारिव्ययगः' (in the 8th, 6th or 12th) are alternatives or one joint condition; read as alternatives"
+      ],
+      "translationEn": "The lord of the body (the lagna lord) with a malefic, or gone to the 8th, 6th or 12th, takes away bodily happiness. The lagna lord placed in a kendra or a trikona always gives bodily happiness."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' when the 1st lord occupies house 6, 8 or 12 of the frame (12.1a 'aṣṭārivyayago'). 12.1a's 'sapāpaḥ' is read as a separate alternative (personality.bhavesh.lord-with-malefic@1). Unlike 18.2 the verse has no own-sign exception, so none is applied; dignity decides on its higher rung anyway. Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.bhavesh.lord-in-dusthana/positive-1",
+    "V3/rules/personality.bhavesh.lord-in-dusthana/negative-1",
+    "V3/rules/personality.bhavesh.lord-in-dusthana/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

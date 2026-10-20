@@ -1,0 +1,76 @@
+{
+  "rule": "personality.bhavesh.lord-own-or-exalted@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'ucca … sampūrṇa': the lagna lord Venus exalted in Pisces.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Scorpio is neutral.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A friend's sign is only 'a quarter' (BJ 20.11): Venus in Gemini does not fire.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-own-or-exalted/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "From the Moon (12.11): the lord of Aquarius, Saturn, is exalted in Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

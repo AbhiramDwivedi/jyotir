@@ -1,0 +1,403 @@
+/**
+ * The M3b provenance records (one per rule version), written against the verses in
+ * verses.mjs. gen-provenance.mjs turns them into packages/predict/provenance/*.json.
+ * The M0b spec example (marriage.bhavesh.7th-lord-own-or-exalted@1) is not here: its
+ * JSON is the spec example verbatim and is edited by hand only.
+ */
+
+const MALEFIC_BPHS =
+  'Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic.';
+const ASPECT =
+  'Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s).';
+const MOON_FRAME =
+  'The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.';
+const D9_FRAME =
+  'The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.';
+const STRONG =
+  "Strength (bala) is not computed before M5; until then 'strong' is satisfied only by own sign, moolatrikona or exaltation (decision-tables.md OQ-DT-5).";
+const ASSOC =
+  "Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19).";
+
+/** @typedef {{rule:string,family:string,frames:string[],direction:string,sources:string[],interpretation:string,exceptions?:string[],disputes?:{id:string,choice:string,why:string}[],tests?:string[]}} Rec */
+
+/** @type {Rec[]} */
+export const RECORDS = [
+  // ------------------------------------------------------------------ marriage: bhava (house 7)
+  {
+    rule: 'marriage.bhava.benefic-in-7th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon', 'D9'],
+    direction: 'supports',
+    sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 7.3', 'BPHS 12.11'],
+    interpretation: `One placement-rung 'supports' match per natural benefic occupying the 7th house of the frame (11.14 'śubhair yuto … bhāvo'; 11.15 declares the house's well-being). ${MALEFIC_BPHS} The nature is always judged in D1 (paksha and D1 company), also in the D9 frame. Base fact: (occupant, varga of the frame). ${MOON_FRAME} ${D9_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhava.benefic-aspects-7th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 12.11'],
+    interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the sign of the 7th house (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt', by virtue of that aspect). ${ASPECT} ${MALEFIC_BPHS} Not evaluated in D9: aspects are D1 only. ${MOON_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhava.lord-in-or-aspecting-7th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon', 'D9'],
+    direction: 'supports',
+    sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 7.3', 'BPHS 12.11'],
+    interpretation: `One placement-rung 'supports' match when the 7th lord of the frame occupies the 7th or (lagna and Moon frames only) casts graha drishti on it (11.14 'bhāvo vā patidṛṣṭayuk'). The verse names joining and aspect by the lord as one condition, so one rule and one rung: placement (editorial; OQ-DT-1 ranks aspect below placement, and this keeps the lord's relation to its house level with a benefic occupant). Base fact: (lord, varga of the frame). ${ASPECT} ${MOON_FRAME} ${D9_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhava.malefic-in-7th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon', 'D9'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.16', 'BPHS 7.3', 'BPHS 12.11'],
+    interpretation: `One placement-rung 'afflicts' match per natural malefic occupying the 7th house of the frame (18.16 'kalatre … pāpagrahasamanvite'). ${MALEFIC_BPHS} Conjunction (occupation) only: 18.16 does not mention aspect, and malefic aspect on the 7th has no located verse (OQ-DT-7), so it is not a rule. The product renders 18.16's 'bhāryāhāni' only as strain in married life, never as loss of the spouse (plan section 2). ${MOON_FRAME} ${D9_FRAME}`,
+  },
+  // ------------------------------------------------------------------ marriage: bhavesh (7th lord)
+  {
+    rule: 'marriage.bhavesh.7th-lord-debilitated-or-enemy@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon', 'D9'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.5', 'BPHS 7.3', 'BPHS 12.11'],
+    interpretation: `Dignity-rung 'afflicts' when the 7th lord of the frame is debilitated or in an enemy's sign (18.5 'nīce śatrugṛhe'). D1 frames read Facts dignity (natural relationship); the D9 frame reads the sign-level dignity of the lord's D9 sign (FactsView.dignityIn). 'Without strength' (nirbale) is not used before M5. Combustion is the separate exception rule marriage.bhavesh.7th-lord-combust@1. Base fact: (lord, varga of the frame). ${MOON_FRAME} ${D9_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhavesh.7th-lord-combust@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.5', 'BPHS 12.11'],
+    interpretation: `Fires when the 7th lord is combust (18.5 'aste', set). Encoded once, as decision-tables.md section 2 requires: one exception-rung 'afflicts' match with exceptionOf = marriage.bhavesh.7th-lord-own-or-exalted@1, which removes that rule's match if it fired (listed in overriddenBy) and otherwise still decides the family on the exception rung (OQ-DT-2). Combustion is a D1 fact, so no D9 frame. Base fact: (lord, D1). ${MOON_FRAME}`,
+    disputes: [
+      {
+        id: 'OQ-DT-2',
+        choice: 'combustion on the exception rung, overriding own-sign or exalted dignity',
+        why: 'BPHS 18.5 names combustion as an affliction but says nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding',
+      },
+    ],
+  },
+  {
+    rule: 'marriage.bhavesh.7th-lord-in-dusthana@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.2', 'BPHS 12.11'],
+    interpretation: `Placement-rung 'afflicts' when the 7th lord occupies the 6th, 8th or 12th house of the frame, unless it is in its own sign, moolatrikona or exaltation (18.2 'vinā svarkṣaṃ … tathā tuṅgādikaṃ vinā'): the verse's own exception, so the rule is silent then rather than overridden. Base fact: (lord, D1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhavesh.7th-lord-with-benefic@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 18.4', 'BPHS 12.11'],
+    interpretation: `Aspect-rung 'supports' when the 7th lord shares a sign with a natural benefic or receives a benefic's graha drishti, and is strong (18.4 'śubhair yukto dṛṣṭo vā balasaṃyutaḥ'). ${STRONG} ${MALEFIC_BPHS} One match listing the lord and every associating benefic. ${ASSOC} Association is on the aspect rung (editorial, OQ-DT-1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhavesh.7th-lord-with-malefic@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.16', 'BPHS 12.11'],
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} ${ASSOC} Base fact: (malefic, D1). When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
+  },
+  {
+    rule: 'marriage.bhavesh.d9-7th-lord-own-or-exalted@1',
+    family: 'bhavesh',
+    frames: ['D9'],
+    direction: 'supports',
+    sources: ['BPHS 18.1', 'BPHS 7.3'],
+    interpretation: `The D9 counterpart of marriage.bhavesh.7th-lord-own-or-exalted@1 (whose frames are fixed by the M0b example): dignity-rung 'supports' when the lord of the 7th of the D9 chart has, in its D9 sign, own sign, moolatrikona or exaltation by sign (FactsView.dignityIn, facts/dignity.ts). Moolatrikona counts as own sign, as in the D1 rule. When the lord is vargottama this match is dropped by decision-tables.md section 3.3 and the D1 vargottama finding counts it. Base fact: (lord, D9). ${D9_FRAME}`,
+  },
+  // ------------------------------------------------------------------ marriage: karaka (Venus)
+  {
+    rule: 'marriage.karaka.venus-dignified@1',
+    family: 'karaka',
+    frames: ['lagna', 'D9'],
+    direction: 'supports',
+    exceptions: ['marriage.karaka.venus-combust@1'],
+    sources: ['BJ 20.11', 'BPHS 32.34', 'BPHS 7.3'],
+    interpretation:
+      "Dignity-rung 'supports' when Venus, the karaka of the 7th (32.34), is exalted, in moolatrikona or in its own sign: BJ 20.11 grades the good of a graha in these as complete, three-quarters and half; a friend's sign (a quarter) does not fire. The lagna frame reads the D1 dignity; it needs no lagna, so it is evaluated with an unknown time too. The D9 frame reads Venus's D9 sign (sign-level dignity) and is dropped for a vargottama Venus (section 3.3). Base fact: (Venus, D1) or (Venus, D9). Same graha as the 7th lord (Aries, Scorpio lagna): counted under bhavesh (section 2.2).",
+  },
+  {
+    rule: 'marriage.karaka.venus-debilitated-or-enemy@1',
+    family: 'karaka',
+    frames: ['lagna', 'D9'],
+    direction: 'afflicts',
+    sources: ['BJ 20.11', 'BPHS 18.18', 'BPHS 32.34'],
+    interpretation:
+      "Dignity-rung 'afflicts' when Venus is debilitated or in an enemy's sign: BJ 20.11 grades these 'fruitless' and 'little'; BPHS 18.18 makes a karaka devoid of strength ('kārako balahīnaḥ') take away marital happiness. Lagna frame: D1 dignity; D9 frame: sign-level dignity of Venus's D9 sign. Base fact: (Venus, varga).",
+  },
+  {
+    rule: 'marriage.karaka.venus-combust@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    sources: ['BJ 20.11', 'BPHS 32.34'],
+    interpretation:
+      "Exception-rung 'afflicts' with exceptionOf = marriage.karaka.venus-dignified@1 when Venus is combust: BJ 20.11 'arkagaiḥ' (gone to the Sun) gives fruitless results, so a combust Venus's own-sign or exalted match is removed and the combustion decides. Same encoding as the 7th-lord combustion rule (decision-tables.md section 2, OQ-DT-2). Base fact: (Venus, D1).",
+    disputes: [
+      {
+        id: 'OQ-DT-2',
+        choice: 'combustion on the exception rung, overriding own-sign or exalted dignity',
+        why: "BJ 20.11 ranks 'arkaga' with debilitation as fruitless; how it meets own sign is our encoding",
+      },
+    ],
+  },
+  {
+    rule: 'marriage.karaka.benefic-in-7th-from-venus@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BPHS 32.23', 'BPHS 11.14'],
+    interpretation: `Placement-rung 'supports', one match per natural benefic occupying the 7th sign counted from Venus (32.23 'dārāḥ śukrāc ca saptame': the wife from the 7th from Venus), judged as a house is by 11.14 (joined by benefics). ${MALEFIC_BPHS} Lagna-independent (counted from Venus's D1 sign). Base fact: the occupant only, as decision-tables.md section 2.2 names for this rule; Venus is the reference point, like a frame anchor.`,
+  },
+  {
+    rule: 'marriage.karaka.malefic-in-7th-from-venus@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    sources: ['BPHS 32.23', 'BPHS 18.16'],
+    interpretation: `Placement-rung 'afflicts', one match per natural malefic occupying the 7th sign from Venus (32.23), judged as the 7th house is by 18.16 (joined with malefics). ${MALEFIC_BPHS} Base fact: the occupant only.`,
+  },
+  // ------------------------------------------------------------------ marriage: yoga
+  {
+    rule: 'marriage.yoga.moon-7th-lord-12th-weak-karaka@1',
+    family: 'yoga',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    sources: ['BPHS 18.18'],
+    interpretation:
+      "Placement-rung 'afflicts' when all three hold (18.18): the Moon occupies the 7th from the lagna, the 7th lord occupies the 12th, and Venus (the karaka, 32.34) is devoid of strength. Before M5 'devoid of strength' is read as debilitated, in an enemy's sign or combust (the conditions BJ 20.11 grades little or fruitless). The yoga family is not an input of marriage@0.2.0-draft, so this is shown, not tabled. Base facts: Moon, the 7th lord, Venus (D1).",
+  },
+  // ------------------------------------------------------------------ marriage: vargottama (section 3.3)
+  {
+    rule: 'marriage.bhavesh.vargottama@1',
+    family: 'bhavesh',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BJ 1.14'],
+    interpretation:
+      "Emitted by the framework (frames/dedupe.ts applyVargottama, decision-tables.md section 3.3), not by a rule function: when the 7th lord (lagna frame) has the same sign in D9 and D1, one dignity-rung 'supports' match with base facts {(lord, D1), (lord, D9)} is added to the lagna frame and the lord's D9 dignity match is dropped. BJ 1.14a calls vargottama navamshas auspicious. No match when the D1 dignity is debilitated or enemy (OQ-DT-6); the graha is still listed.",
+    disputes: [
+      {
+        id: 'OQ-DT-6',
+        choice: 'no vargottama match for a debilitated or enemy-sign graha',
+        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+      },
+    ],
+  },
+  {
+    rule: 'marriage.karaka.vargottama@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BJ 1.14'],
+    interpretation:
+      'As marriage.bhavesh.vargottama@1, for Venus as the karaka. If Venus is also the 7th lord, the match counts under bhavesh only (section 2.2).',
+    disputes: [
+      {
+        id: 'OQ-DT-6',
+        choice: 'no vargottama match for a debilitated or enemy-sign graha',
+        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+      },
+    ],
+  },
+  // ------------------------------------------------------------------ marriage: timing
+  {
+    rule: 'marriage.bhava.dasha-of-7th-lord-or-occupant@1',
+    family: 'bhava',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: [
+      'BPHS 48.1',
+      'BPHS 48.5',
+      'BPHS 48.8',
+      'BPHS 48.12',
+      'BPHS 48.18-20',
+      'BPHS 32.35-37',
+      'BPHS 34.2',
+      'BPHS 34.3-4',
+    ],
+    interpretation:
+      "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here): (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic -> supports, malefic -> afflicts, neutral, mixed or the nodes' conditional -> no lean; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) -> supports, 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -> afflicts. (a) and (b) agreeing, or one leaning and the other not, give that direction; disagreeing give 'mixed'; neither leaning gives 'mixed'. 'supports' is the record's nominal default; each window carries its own direction. NOT used: 48.5's 'fear of death' and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates.",
+    disputes: [
+      {
+        id: 'M3B-T1',
+        choice:
+          '48.5 read only as "the 7th lord’s period concerns the spouse"; direction from 34 and 48.8/48.12/48.18-20',
+        why: '48.5 states afflicting results for every 7th-lord period; the plan (section 6.5) takes direction from functional nature, and the verse’s maraka sense is excluded by plan section 2',
+      },
+    ],
+  },
+  {
+    rule: 'marriage.karaka.dasha-of-venus@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: [
+      'BPHS 32.34',
+      'BPHS 70.3',
+      'BPHS 60.1',
+      'BPHS 60.4',
+      'BPHS 48.8',
+      'BPHS 32.35-37',
+      'BPHS 34.2',
+    ],
+    interpretation:
+      "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the same editorial combination as marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature for the lagna, then natal house from the lagna), except that the 11th counts as supporting for Venus, by 60.1's 'lābhe vā'. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
+  },
+  // ------------------------------------------------------------------ personality: bhava (house 1 / the Moon's sign)
+  {
+    rule: 'personality.bhava.benefic-in-1st@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 12.4', 'BPHS 12.11'],
+    interpretation: `One placement-rung 'supports' match per natural benefic in the 1st house of the frame (12.4 'lagne saumye surūpaḥ', 'saumyakhetair yute … dehasukhānvitaḥ'). ${MALEFIC_BPHS} decision-tables.md section 7.2 names BJ 2.5b for 'cruel'; BJ 2.5b agrees with BPHS 3.11 on the seven grahas and is silent on the nodes, so the BPHS set is used for these BPHS verses. In the Moon frame the Moon is the anchor and is not an occupant. ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhava.malefic-in-1st@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.4', 'BPHS 12.3', 'BPHS 12.11'],
+    interpretation: `One placement-rung 'afflicts' match per natural malefic in the 1st house of the frame (12.4 'krūre rūpavivarjitaḥ'; 12.3 'krūragrahair … yute'). 12.4's clause has no benefic condition, so the match stands even when a benefic also aspects (the family then shows the contradiction). ${MALEFIC_BPHS} In the Moon frame the Moon is the anchor, not an occupant. ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhava.benefic-aspects-1st@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 12.4', 'BPHS 12.11'],
+    interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the sign of the 1st house of the frame (12.4 'saumyakhetair … dṛṣṭe lagne'). ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhava.malefic-aspects-1st-without-benefic@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.3', 'BPHS 12.11'],
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic casting graha drishti on the 1st house of the frame, only when no benefic aspects it (12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'). With a benefic aspect present this rule is silent, by the verse's own condition. 12.3 names 'the lagna or the Moon', so both frames are classical here. ${ASPECT} ${MALEFIC_BPHS}`,
+  },
+  // ------------------------------------------------------------------ personality: bhavesh (lagna lord / lord of the Moon's sign)
+  {
+    rule: 'personality.bhavesh.lord-own-or-exalted@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    exceptions: ['personality.bhavesh.lord-combust@1'],
+    sources: ['BJ 20.11', 'BPHS 12.11'],
+    interpretation: `Dignity-rung 'supports' when the 1st lord of the frame is exalted, in moolatrikona or in its own sign: BJ 20.11 grades these complete, three-quarters and half; a friend's sign (a quarter) does not fire. Mirrors decision-tables.md worked example P1 ('own sign: supports (dignity)'). Base fact: (lord, D1). Combustion overrides it (personality.bhavesh.lord-combust@1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhavesh.lord-debilitated-or-enemy@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.2', 'BPHS 12.11'],
+    interpretation: `Dignity-rung 'afflicts' when the 1st lord of the frame is debilitated or in an enemy's sign (12.2 'nīce śatrubhe'). The verse's result ('rogakṛd', causes illness) is rendered only as a tendency (plan section 2). Base fact: (lord, D1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhavesh.lord-combust@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.2', 'BPHS 12.11'],
+    interpretation: `Exception-rung 'afflicts' with exceptionOf = personality.bhavesh.lord-own-or-exalted@1 when the 1st lord is combust (12.2 'astaṅgata'), the single combustion encoding of decision-tables.md section 2 (OQ-DT-2). The Sun as lagna lord (Leo) is never combust. Base fact: (lord, D1). ${MOON_FRAME}`,
+    disputes: [
+      {
+        id: 'OQ-DT-2',
+        choice: 'combustion on the exception rung, overriding own-sign or exalted dignity',
+        why: 'BPHS 12.2 names combustion as an affliction but says nothing on how it meets own sign',
+      },
+    ],
+  },
+  {
+    rule: 'personality.bhavesh.lord-in-kendra-or-trikona@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 12.1', 'BPHS 12.11'],
+    interpretation: `Placement-rung 'supports' when the 1st lord of the frame occupies house 1, 4, 5, 7, 9 or 10 of that frame (12.1b 'kendre koṇe sthito 'ṅgeśaḥ'). Base fact: (lord, D1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhavesh.lord-in-dusthana@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.1', 'BPHS 12.11'],
+    interpretation: `Placement-rung 'afflicts' when the 1st lord occupies house 6, 8 or 12 of the frame (12.1a 'aṣṭārivyayago'). 12.1a's 'sapāpaḥ' is read as a separate alternative (personality.bhavesh.lord-with-malefic@1). Unlike 18.2 the verse has no own-sign exception, so none is applied; dignity decides on its higher rung anyway. Base fact: (lord, D1). ${MOON_FRAME}`,
+  },
+  {
+    rule: 'personality.bhavesh.lord-with-malefic@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    sources: ['BPHS 12.1', 'BPHS 12.11'],
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} In the Moon frame the Moon itself (the anchor) is not counted as company. ${ASSOC} ${MOON_FRAME}`,
+  },
+  // ------------------------------------------------------------------ personality: yoga
+  {
+    rule: 'personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
+    family: 'yoga',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    sources: ['BPHS 12.5', 'BPHS 12.11'],
+    interpretation: `Placement-rung 'supports' when the 1st lord of the frame is Mercury, Jupiter or Venus and occupies house 1, 4, 5, 7, 9 or 10 of the frame (12.5). The verse names the grahas, so their natural nature (Mercury's company, BPHS 3.11) is not consulted. The yoga family is not an input of personality@0.2.0-draft, so this is shown, not tabled. The verse's 'dīrghāyuḥ' (long-lived) is never rendered (plan section 2); the product says intelligent, prosperous and well regarded. ${MOON_FRAME}`,
+  },
+  // ------------------------------------------------------------------ personality: karaka (Sun, Moon)
+  {
+    rule: 'personality.karaka.sun-or-moon-dignified@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BJ 20.11', 'BPHS 32.34', 'BJ 2.1'],
+    interpretation:
+      "Dignity-rung 'supports', one match each for the Sun (karaka of the 1st, BPHS 32.34; the soul, BJ 2.1a) and the Moon (the mind, BJ 2.1a) when exalted, in moolatrikona or in own sign (BJ 20.11 complete, three-quarters, half). Lagna-independent, evaluated once in the lagna frame (also with an unknown time). The waning Moon is not used here: BJ 2.5b classes it malefic but says nothing about it as karaka of the mind (handoff M3b open issues). Same graha as the 1st lord (Leo: Sun; Cancer: Moon): counted under bhavesh (section 2.2).",
+  },
+  {
+    rule: 'personality.karaka.sun-or-moon-debilitated-or-enemy@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    sources: ['BJ 20.11', 'BPHS 32.34', 'BJ 2.1'],
+    interpretation:
+      "Dignity-rung 'afflicts', one match each for the Sun or the Moon when debilitated or in an enemy's sign (BJ 20.11 'little', 'fruitless'). The Moon has no natural enemies, so for the Moon only debilitation (Scorpio) fires. Lagna-independent, evaluated in the lagna frame.",
+  },
+  {
+    rule: 'personality.bhavesh.vargottama@1',
+    family: 'bhavesh',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BJ 1.14'],
+    interpretation:
+      "Emitted by the framework (decision-tables.md section 3.3) for the lagna lord when it is vargottama: one dignity-rung 'supports' match {(lord, D1), (lord, D9)} in the lagna frame (BJ 1.14a). Personality evaluates no D9 frame, so nothing is dropped; the D9 chart is read only to find vargottama (handoff M3b A20). No match when the D1 dignity is debilitated or enemy (OQ-DT-6).",
+    disputes: [
+      {
+        id: 'OQ-DT-6',
+        choice: 'no vargottama match for a debilitated or enemy-sign graha',
+        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+      },
+    ],
+  },
+  {
+    rule: 'personality.karaka.vargottama@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    sources: ['BJ 1.14'],
+    interpretation:
+      'As personality.bhavesh.vargottama@1, for the Sun and the Moon as karakas; counted under bhavesh when the karaka is also the lagna lord (section 2.2).',
+    disputes: [
+      {
+        id: 'OQ-DT-6',
+        choice: 'no vargottama match for a debilitated or enemy-sign graha',
+        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+      },
+    ],
+  },
+];

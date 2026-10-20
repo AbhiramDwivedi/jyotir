@@ -1,0 +1,55 @@
+{
+  "rule": "personality.karaka.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Sagittarius is dual; the Sun at Sagittarius 28 is in the last navamsha, vargottama (a friend's sign).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Sagittarius 28"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun at Sagittarius 15: navamsha Leo.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Libra is movable, its first navamsha vargottama: the Sun at Libra 2 is vargottama but debilitated: listed only.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 2"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

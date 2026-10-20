@@ -1,0 +1,18 @@
+{
+  "bases": {
+    "libra": {
+      "note": "Libra lagna (7th Aries, lord Mars; 1st lord Venus). Quiet for the lagna frame: the 7th and the 1st are empty and unaspected; Mars in Leo (friend, 11th), Venus in Scorpio (neutral, 2nd). Waxing Moon in Aquarius. Schematic positions, not an astronomical chart.",
+      "lagna": "Libra 10",
+      "planets": {
+        "Sun": "Sagittarius 15",
+        "Moon": "Aquarius 20",
+        "Mars": "Leo 10",
+        "Mercury": "Capricorn 5",
+        "Jupiter": "Pisces 15",
+        "Venus": "Scorpio 25",
+        "Saturn": "Gemini 5",
+        "Rahu": "Gemini 20"
+      }
+    }
+  }
+}

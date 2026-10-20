@@ -1,0 +1,79 @@
+{
+  "rule": "marriage.bhava.benefic-aspects-7th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.benefic-aspects-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'śubhair … dṛṣṭo' / 11.15 'tadīkṣaṇavaśāt': Jupiter in Leo aspects Aries, the 7th, by its 9th-house aspect.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Leo 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-aspects-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Only a benefic's aspect counts: Saturn in Cancer aspects the 7th (its 10th) but is a malefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-aspects-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'kṣīṇendu' is cruel: the waning Moon in Libra aspects the 7th, but a waning Moon is not a benefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-aspects-7th/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11: read from the Moon too. Moon in Aquarius, the 7th from it is Leo; Jupiter in Aries aspects Leo by its 5th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

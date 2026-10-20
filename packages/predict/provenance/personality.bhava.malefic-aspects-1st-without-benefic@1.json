@@ -1,0 +1,64 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
+  "family": "bhava",
+  "domain": "personality",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "796-797",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "3"
+      },
+      "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
+      "normalisation": "E-text verbatim (lines 796-797): «लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते श्भुदृष्टिविहीने च जन्तोर्देहसुखं न हि ३». e-text 'चन्द्रेऽथव' read as 'चन्द्रेऽथवा'; 'श्भुदृष्टि' as 'शुभदृष्टि'",
+      "uncertainReadings": [],
+      "translationEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the native has no bodily happiness."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Aspect-rung 'afflicts', one match per natural malefic casting graha drishti on the 1st house of the frame, only when no benefic aspects it (12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'). With a benefic aspect present this rule is silent, by the verse's own condition. 12.3 names 'the lagna or the Moon', so both frames are classical here. Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/positive-1",
+    "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/negative-1",
+    "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/boundary-1",
+    "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/positive-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

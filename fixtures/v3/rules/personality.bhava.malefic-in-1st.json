@@ -1,0 +1,86 @@
+{
+  "rule": "personality.bhava.malefic-in-1st@1",
+  "verse": "BPHS 12.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.malefic-in-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'krūre rūpavivarjitaḥ': Saturn in the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-in-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in the lagna is gentle.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-in-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.4b has no benefic condition: Saturn in the lagna counts even though Jupiter in Aries aspects it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Libra 10",
+          "Jupiter": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-in-1st/boundary-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "From the Moon: Rahu joins the Moon in Aquarius (BPHS 3.11 counts Rahu cruel).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

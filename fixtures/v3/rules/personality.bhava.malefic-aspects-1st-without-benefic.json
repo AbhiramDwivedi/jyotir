@@ -1,0 +1,90 @@
+{
+  "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
+  "verse": "BPHS 12.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne': Saturn in Leo aspects Libra, and no benefic aspects it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The verse requires the benefic aspect to be absent: Jupiter in Aquarius also aspects Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10",
+          "Jupiter": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two cruel aspects and no benefic one: Saturn in Leo and the waning Moon in Aries both aspect Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10",
+          "Sun": "Leo 10",
+          "Moon": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.3 'lagne candre 'thavā': the Moon in Aquarius is aspected by Mars from Leo and by no benefic.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

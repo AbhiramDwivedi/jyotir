@@ -1,0 +1,104 @@
+{
+  "rule": "marriage.bhava.malefic-in-7th@1",
+  "verse": "BPHS 18.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'kalatre … pāpagrahasamanvite': Saturn, a malefic, is in the 7th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in the 7th is a benefic, not a pāpagraha.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with Rahu is cruel; both Mercury and Rahu are malefics in the 7th, two findings.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Pisces 25",
+          "Mercury": "Aries 5",
+          "Rahu": "Aries 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a with 18.16: Mars at Leo 10 has its navamsha in Cancer, the D9 7th.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Conjunction only: Saturn in Cancer aspects the 7th but does not join it (no located verse for malefic aspect on the 7th, OQ-DT-7).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

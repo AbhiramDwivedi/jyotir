@@ -1,0 +1,52 @@
+{
+  "rule": "personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
+  "verse": "BPHS 12.5",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.5: the lagna lord is Venus and is in a kendra (Capricorn, the 4th).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus is in the 2nd, neither kendra nor trikona.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.5 names Mercury, Jupiter, Venus: from the Moon the lord is Saturn, in Gemini (the 5th from Aquarius), so no.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

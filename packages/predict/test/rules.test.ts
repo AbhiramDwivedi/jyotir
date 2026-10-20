@@ -1,99 +1,117 @@
-/** The production catalogue's example rule, end to end. */
+/**
+ * Every rule fixture in fixtures/v3/rules/ against the production catalogue.
+ * Fixtures are written from the verse (each case quotes the clause it rests on
+ * in `derivedFrom`); charts are positions, every fact is derived by the engine.
+ */
 import { describe, expect, it } from 'vitest';
+import type { RuleMatch } from '@jyotir/engine';
 import {
   MARRIAGE,
+  PERSONALITY,
   RULES,
-  SEVENTH_LORD_OWN_OR_EXALTED,
+  TIMING_RULES,
   evaluateDomain,
   factsView,
   isInsufficient,
+  marriageTiming,
   ruleKey,
   snapshotAt,
 } from '../src/index.js';
-import { SIGN, chart } from './helpers.js';
-import { RULE_FIXTURES } from './fixtures/rule-fixtures.js';
+import { FIXTURE_FILES, chartOf } from './fixtures/load.js';
+import type { ExpectedMatch, FixtureCase, FixtureFile } from './fixtures/load.js';
+import { positionsChart } from './positions.js';
 
-const viewOf = (c: Parameters<typeof chart>[0]) => {
-  const f = chart(c);
-  return factsView(snapshotAt(f, Date.parse(f.resolved.utc)));
-};
+const norm = (ms: readonly ExpectedMatch[]) =>
+  ms.map((m) => `${m.direction}:${m.varga}:${[...m.grahas].sort().join('+')}`).sort();
+const actual = (ms: readonly RuleMatch[]) =>
+  ms
+    .map(
+      (m) =>
+        `${m.direction}:${m.baseFacts[0].varga}:${m.baseFacts
+          .map((b) => b.graha)
+          .sort()
+          .join('+')}`,
+    )
+    .sort();
 
-describe('marriage.bhavesh.7th-lord-own-or-exalted@1 fixtures', () => {
-  it.each(Object.entries(RULE_FIXTURES))('%s', (_id, fx) => {
-    const rule = RULES.find((r) => `${r.id}@${String(r.version)}` === fx.rule);
-    expect(rule).toBeDefined();
-    if (!rule) return;
-    const out = rule.evaluate(viewOf(fx.chart), fx.frame);
-    if (fx.expect === 'insufficient') {
-      expect(isInsufficient(out)).toBe(true);
-      return;
-    }
-    if (isInsufficient(out)) throw new Error('unexpected insufficient');
-    if (fx.expect === 'none') {
-      expect(out).toEqual([]);
-      return;
-    }
-    expect(out).toHaveLength(1);
-    const match = out[0];
-    expect(match).toMatchObject({
-      ruleId: rule.id,
-      ruleVersion: 1,
-      family: 'bhavesh',
-      frame: fx.frame,
-      direction: 'supports',
-      precedence: 'dignity',
-      baseFacts: [{ graha: fx.expect.fires.lord, varga: 'D1' }],
-      provenance: SEVENTH_LORD_OWN_OR_EXALTED.provenanceRef,
-    });
-    expect(match?.facts).toContainEqual({
-      path: `planets.${fx.expect.fires.lord}.dignity`,
-      value: fx.expect.fires.dignity,
-    });
-  });
+function runRule(file: FixtureFile, c: FixtureCase): void {
+  const rule = RULES.find((r) => ruleKey({ ruleId: r.id, ruleVersion: r.version }) === file.rule);
+  if (!rule) throw new Error(`no production rule ${file.rule}`);
+  expect(rule.frames, `${file.rule} is not evaluated in ${c.frame}`).toContain(c.frame);
+  const f = positionsChart(chartOf(c));
+  const out = rule.evaluate(factsView(snapshotAt(f, Date.parse(f.resolved.utc))), c.frame);
+  if (c.expect === 'insufficient') {
+    expect(isInsufficient(out)).toBe(true);
+    return;
+  }
+  if (isInsufficient(out)) throw new Error(`unexpected insufficient: ${out.missing.join(', ')}`);
+  if (!('matches' in c.expect)) throw new Error('rule runner needs `matches`');
+  expect(actual(out)).toEqual(norm(c.expect.matches));
+  for (const m of out) {
+    expect(m.ruleId).toBe(rule.id);
+    expect(m.precedence).toBe(rule.precedence);
+    expect(m.provenance).toEqual(rule.provenanceRef);
+  }
+}
 
-  it('Moon frame: the 7th from the Moon (BPHS 12.11)', () => {
-    // Moon in Leo: 7th Aquarius, lord Saturn, own sign
-    const v = viewOf({
-      lagna: SIGN.Aries,
-      planets: { Moon: { sign: SIGN.Leo }, Saturn: { sign: SIGN.Aquarius, dignity: 'own' } },
-    });
-    const out = SEVENTH_LORD_OWN_OR_EXALTED.evaluate(v, 'moon');
-    expect(isInsufficient(out) ? out : out.map((x) => x.baseFacts)).toEqual([
-      [{ graha: 'Saturn', varga: 'D1' }],
+function runVargottama(file: FixtureFile, c: FixtureCase): void {
+  if (typeof c.expect !== 'object' || !('match' in c.expect)) throw new Error('needs `match`');
+  const [domain, family] = file.rule.split('.');
+  const spec = domain === 'marriage' ? MARRIAGE : PERSONALITY;
+  const r = evaluateDomain(spec, RULES, positionsChart(chartOf(c)));
+  if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+  const v = r.value.verdict.families.find((x) => x.family === family && x.frame === 'lagna');
+  const all = [...(v?.because ?? []), ...(v?.countedUnder ?? []), ...(v?.overriddenBy ?? [])];
+  const hit = all.filter((m) => ruleKey(m) === file.rule);
+  expect(hit.length > 0, 'vargottama match').toBe(c.expect.match);
+  if (c.expect.match)
+    expect(hit[0]?.baseFacts).toEqual([
+      { graha: c.expect.graha, varga: 'D1' },
+      { graha: c.expect.graha, varga: 'D9' },
     ]);
+  expect(v?.vargottama?.includes(c.expect.graha) ?? false, 'listed').toBe(c.expect.listed);
+}
+
+function runTiming(file: FixtureFile, c: FixtureCase): void {
+  if (typeof c.expect !== 'object' || 'match' in c.expect || 'matches' in c.expect)
+    throw new Error('needs windows');
+  const t = marriageTiming(positionsChart(chartOf(c)));
+  const mine = t.windows.filter((w) => w.ruleIds.includes(file.rule));
+  if (c.expect.none) expect(mine).toEqual([]);
+  for (const w of c.expect.windows ?? []) {
+    const hit = mine.find((x) => x.period.level === w.level && x.period.lord === w.lord);
+    expect(hit, `${w.level} ${w.lord}`).toBeDefined();
+    if (w.direction) expect(hit?.direction).toBe(w.direction);
+    if (w.reasons) expect(hit?.activates).toEqual(w.reasons);
+  }
+  for (const w of c.expect.absent ?? [])
+    expect(mine.some((x) => x.period.level === w.level && x.period.lord === w.lord)).toBe(false);
+}
+
+describe.each(FIXTURE_FILES.map((f) => [f.rule, f] as const))('%s', (_k, file) => {
+  it.each(file.cases.map((c) => [c.id, c] as const))('%s', (_id, c) => {
+    if (file.runner === 'rule') runRule(file, c);
+    else if (file.runner === 'vargottama') runVargottama(file, c);
+    else runTiming(file, c);
   });
 
-  it('exalted fires; friend sign does not', () => {
-    const fires = (dignity: 'exalted' | 'friend') =>
-      SEVENTH_LORD_OWN_OR_EXALTED.evaluate(
-        viewOf({ lagna: SIGN.Libra, planets: { Mars: { sign: SIGN.Capricorn, dignity } } }),
-        'lagna',
-      );
-    expect(fires('exalted')).toHaveLength(1);
-    expect(fires('friend')).toEqual([]);
+  it('has a positive, a negative and a boundary case, each with its verse clause', () => {
+    for (const k of ['positive', 'negative', 'boundary'] as const)
+      expect(file.cases.some((c) => c.kind === k)).toBe(true);
+    for (const c of file.cases) expect(c.derivedFrom.length).toBeGreaterThan(20);
   });
+});
 
-  it('time unknown: the lagna frame is insufficient (TIME_UNKNOWN), the Moon frame still evaluates', () => {
-    const v = viewOf({
-      planets: { Moon: { sign: SIGN.Leo }, Saturn: { sign: SIGN.Aquarius, dignity: 'own' } },
-    });
-    const out = SEVENTH_LORD_OWN_OR_EXALTED.evaluate(v, 'lagna');
-    expect(out).toEqual({ kind: 'insufficient', code: 'TIME_UNKNOWN', missing: ['lagnaFrame'] });
-    expect(SEVENTH_LORD_OWN_OR_EXALTED.evaluate(v, 'moon')).toHaveLength(1);
+describe('fixture coverage', () => {
+  it('every production rule, vargottama ref and timing rule has a fixture file', () => {
+    const keys = new Set(FIXTURE_FILES.map((f) => f.rule));
+    for (const r of RULES) expect(keys, r.id).toContain(`${r.id}@${String(r.version)}`);
+    for (const spec of [MARRIAGE, PERSONALITY])
+      for (const ref of Object.values(spec.vargottama))
+        expect(keys).toContain(`${ref.ruleId}@${String(ref.ruleVersion)}`);
+    for (const t of TIMING_RULES) expect(keys).toContain(t.key);
   });
-
-  it('end to end with the production catalogue: L favourable alone -> MAR-98 leans-favourable', () => {
-    const r = evaluateDomain(
-      MARRIAGE,
-      RULES,
-      chart({ lagna: SIGN.Libra, planets: { Mars: { sign: SIGN.Capricorn, dignity: 'exalted' } } }),
-    );
-    expect(r.ok).toBe(true);
-    if (!r.ok) return;
-    expect(r.value.stated.inputs).toEqual({ B: 'n/a', L: 'favourable', K: 'n/a', N: 'n/a' });
-    expect(r.value.verdict.decisionRow).toBe('MAR-98');
-    expect(r.value.verdict.state).toBe('leans-favourable');
-    const l = r.value.verdict.families.find((f) => f.family === 'bhavesh' && f.frame === 'lagna');
-    expect(l?.because.map(ruleKey)).toEqual(['marriage.bhavesh.7th-lord-own-or-exalted@1']);
+  it('fixture files are named after their rule id', () => {
+    for (const f of FIXTURE_FILES) expect(f.file).toBe(`${f.rule.replace(/@\d+$/, '')}.json`);
   });
 });

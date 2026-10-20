@@ -516,7 +516,8 @@ describe('robustness', () => {
     expect(r.ok).toBe(false);
   });
   it('rules of another domain are ignored', () => {
-    const e = run(MARRIAGE, PER_RULES, M1);
+    // MARRIAGE now carries the M3b vargottama refs; without them nothing speaks
+    const e = run({ ...MARRIAGE, vargottama: {} }, PER_RULES, M1);
     expect(e.verdict.decisionRow).toBe('MAR-97');
     // with vargottama configured, the framework's own vargottama match still speaks for Venus
     expect(run(MARRIAGE_V, PER_RULES, M1).stated.inputs).toEqual({

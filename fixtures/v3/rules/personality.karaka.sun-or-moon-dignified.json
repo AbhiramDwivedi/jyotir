@@ -1,0 +1,67 @@
+{
+  "rule": "personality.karaka.sun-or-moon-dignified@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'ucca … sampūrṇa': the Sun exalted in Aries (BPHS 32.34: the Sun is karaka of the 1st).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun in Sagittarius (a friend) and the Moon in Aquarius (neutral): neither dignified.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Both karakas: the Moon exalted at Taurus 2 (BJ 2.1 the mind) and the Sun at Leo 25, its own sign past moolatrikona.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 25",
+          "Moon": "Taurus 2"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

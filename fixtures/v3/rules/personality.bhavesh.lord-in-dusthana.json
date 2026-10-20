@@ -1,0 +1,61 @@
+{
+  "rule": "personality.bhavesh.lord-in-dusthana@1",
+  "verse": "BPHS 12.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-in-dusthana/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.1a 'aṣṭārivyayago': Venus in Virgo, the 12th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-in-dusthana/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.1a names the 6th, 8th and 12th: Venus in Scorpio is in the 2nd from Libra.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-in-dusthana/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.1 has no own-sign exception (unlike 18.2): Venus in Taurus, its own sign, is still in the 8th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

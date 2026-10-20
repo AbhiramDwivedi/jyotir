@@ -10,7 +10,9 @@ import addFormats from 'ajv-formats';
 import { describe, expect, it } from 'vitest';
 import type { Rule } from '../src/index.js';
 import { RULES, formatLocator } from '../src/index.js';
-import { RULE_FIXTURES } from './fixtures/rule-fixtures.js';
+import { execFileSync } from 'node:child_process';
+import { MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
+import { FIXTURE_CASES } from './fixtures/load.js';
 import { repoFile } from './spec-text.js';
 
 const dir = (rel: string) => fileURLToPath(new URL(rel, import.meta.url));
@@ -43,12 +45,6 @@ const records = new Map<string, Record_>(
     ]),
 );
 
-/**
- * Exception targets named by records whose rules arrive in M3b. Each entry is
- * a known gap (handoff section 6), not a silent pass.
- */
-const PENDING_M3B = new Set(['marriage.bhavesh.7th-lord-combust@1']);
-
 /** All problems that make a rule's provenance invalid; [] when it is valid. */
 function provenanceProblems(rule: Rule, recs: ReadonlyMap<string, Record_>): string[] {
   const key = `${rule.id}@${String(rule.version)}`;
@@ -69,11 +65,7 @@ function provenanceProblems(rule: Rule, recs: ReadonlyMap<string, Record_>): str
   const src = rec.sources[0];
   if (src && ref.locator !== formatLocator(src))
     errs.push(`locator ${ref.locator} != ${formatLocator(src)}`);
-  if (
-    rule.precedence === 'exception' &&
-    !recs.has(rule.exceptionOf) &&
-    !PENDING_M3B.has(rule.exceptionOf)
-  )
+  if (rule.precedence === 'exception' && !recs.has(rule.exceptionOf))
     errs.push(`exceptionOf ${rule.exceptionOf} has no record`);
   return errs;
 }
@@ -96,16 +88,69 @@ describe('provenance records', () => {
     },
   );
 
+  it.each([...records.entries()])('%s: exceptions resolve to a record', (_f, rec) => {
+    for (const x of rec.exceptions) expect(records.has(x), x).toBe(true);
+  });
+
   it.each([...records.entries()])(
-    '%s: exceptions resolve to a record or a listed M3b gap',
+    '%s: every test id resolves to a case of fixtures/v3/rules/<ruleId>.json',
     (_f, rec) => {
-      for (const x of rec.exceptions) expect(records.has(x) || PENDING_M3B.has(x), x).toBe(true);
+      for (const t of rec.tests) {
+        const hit = FIXTURE_CASES.get(t);
+        expect(hit, t).toBeDefined();
+        expect(hit?.file.rule, t).toBe(rec.rule);
+      }
     },
   );
 
-  it.each([...records.entries()])('%s: every test id resolves to a fixture', (_f, rec) => {
-    for (const t of rec.tests) expect(Object.keys(RULE_FIXTURES), t).toContain(t);
+  it('the generated records are up to date (scripts/provenance/gen-provenance.mjs --check)', () => {
+    const out = execFileSync(
+      process.execPath,
+      [
+        fileURLToPath(new URL('../scripts/provenance/gen-provenance.mjs', import.meta.url)),
+        '--check',
+      ],
+      { encoding: 'utf8' },
+    );
+    expect(out).toMatch(/up to date/);
   });
+
+  it('every record belongs to a production rule, a vargottama ref or a timing rule', () => {
+    const owners = new Set<string>([
+      ...RULES.map((r) => `${r.id}@${String(r.version)}`),
+      ...[MARRIAGE, PERSONALITY].flatMap((s) =>
+        Object.values(s.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
+      ),
+      ...TIMING_RULES.map((t) => t.key),
+    ]);
+    expect([...records.keys()].filter((k) => !owners.has(k))).toEqual([]);
+  });
+
+  it.each(
+    [MARRIAGE, PERSONALITY].flatMap((s) =>
+      Object.values(s.vargottama).map((v) => [v.ruleId, v] as const),
+    ),
+  )('vargottama ref %s has a record that agrees with it', (_id, ref) => {
+    const rec = records.get(`${ref.ruleId}@${String(ref.ruleVersion)}`);
+    expect(rec).toBeDefined();
+    const src = rec?.sources[0];
+    if (!rec || !src) return;
+    expect(ref.provenance.locator).toBe(formatLocator(src));
+    expect(ref.provenance.reviewStatus).toBe(rec.review.status);
+    expect(rec.direction).toBe('supports');
+  });
+
+  it.each(TIMING_RULES.map((t) => [t.key, t] as const))(
+    'timing rule %s has a record that agrees with it',
+    (key, t) => {
+      const rec = records.get(key);
+      expect(rec).toBeDefined();
+      const src = rec?.sources[0];
+      if (!rec || !src) return;
+      expect(t.provenanceRef.locator).toBe(formatLocator(src));
+      expect(rec.family).toBe(t.family);
+    },
+  );
 
   it('the example record is the spec example verbatim', () => {
     const spec = JSON.parse(

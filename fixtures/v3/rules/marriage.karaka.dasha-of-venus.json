@@ -1,0 +1,62 @@
+{
+  "rule": "marriage.karaka.dasha-of-venus@1",
+  "verse": "BPHS 70.3",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.dasha-of-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "70.3 'bhṛgor vivāhakarmāṇi': Venus's period activates marriage; for Libra Venus is functionally neutral (34) and sits in the 2nd, a 'cruel' house (32.35): afflicts.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "direction": "afflicts",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.dasha-of-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "60.1 'lābhe vā': Venus in Leo, the 11th, counts as well placed for its own period: supports.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Leo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.dasha-of-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: functional nature and houses need the lagna, so no window.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": {
+        "windows": [],
+        "none": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "rule": "marriage.karaka.venus-combust@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'arkagaiḥ … niṣphalam': Venus at Sagittarius 10, 5 deg from the Sun (orb 10).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Scorpio 25 is 20 deg from the Sun.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Inside the orb by 1 deg: Venus at Sagittarius 6, 9 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 6"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-combust/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Outside the orb by 1 deg: Venus at Sagittarius 4, 11 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 4"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

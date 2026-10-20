@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
+  "family": "bhavesh",
+  "domain": "marriage",
+  "frames": ["D9"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1063-1065",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "1"
+      },
+      "verseSa": "जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम । जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 1063-1065): «जायाभावफलं वक्ष्ये स्रृणु त्वं द्विजसत्तम जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् १». e-text 'स्रृणु' read as 'शृणु'",
+      "uncertainReadings": [],
+      "translationEn": "I shall tell the results of the house of the wife; listen, best of the twice-born. When the lord of the wife’s house is in its own sign or exaltation, declare full happiness from the wife."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "512",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "normalisation": "E-text verbatim (lines 512): «नवमांशे कलत्राणां दशमांशे महत्फलम्». daṇḍa added; no letters changed",
+      "uncertainReadings": [
+        "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
+      ],
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great deeds."
+    }
+  ],
+  "interpretation": "The D9 counterpart of marriage.bhavesh.7th-lord-own-or-exalted@1 (whose frames are fixed by the M0b example): dignity-rung 'supports' when the lord of the 7th of the D9 chart has, in its D9 sign, own sign, moolatrikona or exaltation by sign (FactsView.dignityIn, facts/dignity.ts). Moolatrikona counts as own sign, as in the D1 rule. When the lord is vargottama this match is dropped by decision-tables.md section 3.3 and the D1 vargottama finding counts it. Base fact: (lord, D9). The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/positive-1",
+    "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/negative-1",
+    "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/boundary-1",
+    "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/negative-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage/7th-lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.1 'jāyādhipe svabhe': Libra lagna, the 7th lord Mars in Scorpio, its other own sign.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage/7th-lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.1 names own sign and exaltation only: Mars in Cancer is debilitated; this rule stays silent (the affliction is another rule).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage/7th-lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The record's interpretation counts moolatrikona as own sign: Capricorn lagna, the 7th lord the Moon at Taurus 4 (moolatrikona, Taurus 3-30).",
+      "chart": {
+        "base": "libra",
+        "lagna": "Capricorn 10",
+        "set": {
+          "Moon": "Taurus 4"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

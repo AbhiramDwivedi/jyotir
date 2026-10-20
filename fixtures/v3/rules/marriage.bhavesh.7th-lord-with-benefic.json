@@ -1,0 +1,57 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-benefic@1",
+  "verse": "BPHS 18.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.4 'śubhair yukto dṛṣṭo vā balasaṃyutaḥ': Mars exalted in Capricorn (strong) receives Jupiter's 7th aspect from Cancer.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Capricorn 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Strength is required: Mars in Leo (a friend's sign) is aspected by the waxing Moon, a benefic, but is not strong.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars exalted, joined by Mercury: BPHS 3.11 makes Mercury cruel when joined with a cruel one (Mars), so no benefic joins it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

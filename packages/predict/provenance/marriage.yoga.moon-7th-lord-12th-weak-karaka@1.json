@@ -1,0 +1,43 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "marriage.yoga.moon-7th-lord-12th-weak-karaka@1",
+  "family": "yoga",
+  "domain": "marriage",
+  "frames": ["lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1104-1106",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "18"
+      },
+      "verseSa": "कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे । कारको बलहीनश्च दारसौख्यं न विद्यते ॥",
+      "normalisation": "E-text verbatim (lines 1104-1106): «कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे कारको बलहीनश्च दारसौख्यं न विद्यते १८». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "When the Moon is in the 7th, its lord in the sign of the 12th, and the karaka is devoid of strength, there is no happiness from the wife."
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' when all three hold (18.18): the Moon occupies the 7th from the lagna, the 7th lord occupies the 12th, and Venus (the karaka, 32.34) is devoid of strength. Before M5 'devoid of strength' is read as debilitated, in an enemy's sign or combust (the conditions BJ 20.11 grades little or fruitless). The yoga family is not an input of marriage@0.2.0-draft, so this is shown, not tabled. Base facts: Moon, the 7th lord, Venus (D1).",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/positive-1",
+    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/negative-1",
+    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

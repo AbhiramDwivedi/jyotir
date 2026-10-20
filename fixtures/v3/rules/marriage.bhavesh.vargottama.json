@@ -1,0 +1,55 @@
+{
+  "rule": "marriage.bhavesh.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Leo is fixed, its middle navamsha (Leo 13°20′-16°40′) is vargottama; the 7th lord Mars at Leo 15 (a friend's sign).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Leo 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars at Leo 10 has its navamsha in Cancer: not vargottama.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Cancer is movable, its first navamsha is vargottama: Mars at Cancer 2 is vargottama but debilitated, so no match, only listed (OQ-DT-6).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Cancer 2"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Mars"
+      }
+    }
+  ]
+}

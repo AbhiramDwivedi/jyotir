@@ -1,0 +1,92 @@
+{
+  "rule": "marriage.bhava.benefic-in-7th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.benefic-in-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'yo yo śubhair yuto … bhāvo': Jupiter, a benefic (BPHS 3.11), joins the 7th (Aries for Libra lagna).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-in-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "11.14 speaks of benefics only: Saturn (a malefic) in the 7th is not a benefic joining the house.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-in-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'krūraḥ krūrayuto budhaḥ': Mercury in the 7th together with Rahu is cruel, so no benefic joins the 7th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Pisces 25",
+          "Mercury": "Aries 5",
+          "Rahu": "Aries 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-in-7th/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a 'navamāṃśe kalatrāṇām' with 11.14: Venus at Scorpio 2 has its navamsha in Cancer, the 7th from the D9 lagna (Capricorn); a benefic joins the D9 7th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Scorpio 2"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.benefic-in-7th/insufficient-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 7th is counted from the lagna (BPHS 11.8); with the birth time unknown the lagna-frame house cannot be read.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

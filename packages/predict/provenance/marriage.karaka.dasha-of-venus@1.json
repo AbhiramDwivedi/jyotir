@@ -1,0 +1,169 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "marriage.karaka.dasha-of-venus@1",
+  "family": "karaka",
+  "domain": "marriage",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2403-2404",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "normalisation": "E-text verbatim (lines 2403-2404): «सूर्यो गुरुः कुजः सोमो गुरुर्भौभः सितः शनिः गुरुश्चन्द्रसुतो जीवो मन्दश्च भवकारकाः ३४». e-text 'भौभः' read as 'भौमः'; 'भवकारकाः' as 'भावकारकाः'",
+      "uncertainReadings": [
+        "'भवकारकाः' / 'भावकारकाः': the metre allows either; the sense (house karakas) needs bhava"
+      ],
+      "translationEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7602-7603",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 70,
+        "verse": "3"
+      },
+      "verseSa": "गुरुणा देहपुष्टिञ्च विद्यापुत्रार्थसम्पदः । भृगोर्विवाहकर्माणि भोगस्थानं च वाहनम् ॥",
+      "normalisation": "E-text verbatim (lines 7602-7603): «गुरुणा देहपुष्टिञ्च विद्या पुत्रार्थसम्पदः भृगोर्विवाहकर्माणि भोगस्थान च वाहनम् ३». e-text 'भोगस्थान' read as 'भोगस्थानं'",
+      "uncertainReadings": [
+        "the verb ('निरीक्षयेत्', consider) comes in 70.4; the chapter is the ashtakavarga-phala chapter, where each graha's significations are listed"
+      ],
+      "translationEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; from Venus, the affairs of marriage, places of enjoyment and vehicles."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "6447-6449",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 60,
+        "verse": "1"
+      },
+      "verseSa": "अथ स्वान्तर्गते शुक्रे लग्नात् केन्द्रत्रिकोणगे । लाभे वा बलसंयुक्ते तद्भुक्तौ च शुभं फलम् ॥",
+      "normalisation": "E-text verbatim (lines 6447-6449): «अथ स्वान्तर्गते श्क्रुए\\! लग्नात्केन्द्रत्रिकोणगे लाभे वा बलसंयुक्ते तद्भुक्तौ च श्भुं फलम् १». e-text 'श्क्रुए\\!' read as 'शुक्रे'; 'श्भुं' as 'शुभं'",
+      "uncertainReadings": [],
+      "translationEn": "Now, in Venus’s own sub-period [of its period], with Venus in a kendra or trikona from the lagna, or in the 11th, and endowed with strength, the sub-period gives good results."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "6454-6455",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 60,
+        "verse": "4"
+      },
+      "verseSa": "नूतनालयनिर्माणं नित्यं मिष्टान्नभोजनम् । कलत्रपुत्रविभवं मित्रसंयुक्तभोजनम् ॥",
+      "normalisation": "E-text verbatim (lines 6454-6455): «नूतनालयनिर्माणं नित्यं मिष्ठान्नभोजनम् कलत्रपुत्रविभवं मित्रसंयुक्तभोजनम् ४». e-text 'मिष्ठान्न' read as 'मिष्टान्न'",
+      "uncertainReadings": [],
+      "translationEn": "The building of a new house, daily meals of sweet food, prosperity of wife and children, meals in the company of friends."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4655-4656",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "8"
+      },
+      "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
+      "normalisation": "E-text verbatim (lines 4655-4656): «दशारम्भे श्भुस्थाने स्थितस्यापि श्भुं फलम् अश्भुस्थानगस्यैवं श्भुस्यापि न शोभनम् ८». e-text 'श्भु' read as 'शुभ' (three times)",
+      "uncertainReadings": [
+        "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement"
+      ],
+      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2405-2412",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "35-37"
+      },
+      "verseSa": "पुनस्तन्वादयो भावाः स्थाप्यास्तेषां शुभाशुभम् । लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ॥ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम । एषां योगेन यो भावस्तस्य हानिः प्रजायते ॥ भावा भद्राश्च केन्द्राख्याः कोणाख्यौ द्विजसत्तम । एषां संयोगमात्रेण ह्यशुभोऽपि शुभो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 2405-2412): «पुनस्तन्वादयो भावः स्थाप्यास्तेषां श्भुआ\\!ऽश्भुम् लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ३५ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम एषां योगेन यो भावस्तस्य हानिः प्रजायते ३६ भावा भद्राश्च केन्द्रारव्याः कोणाख्यौ द्विजसत्तम एषां संयोगमात्रेण ह्वश्भुओ\\!ऽपि श्भुओ\\! भवेत् ३७». e-text 'भावः' read as 'भावाः'; 'श्भुआ\\!ऽश्भुम्' as 'शुभाशुभम्'; 'केन्द्रारव्याः' as 'केन्द्राख्याः' (र+व for ख); 'ह्वश्भुओ\\!ऽपि श्भुओ\\!' as 'ह्यशुभोऽपि शुभो'",
+      "uncertainReadings": ["'कोणाख्यौ' (dual): the two trikonas, the 5th and the 9th"],
+      "translationEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2638-2640",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "2"
+      },
+      "verseSa": "केन्द्राधिपतयः सौम्या न दिशन्ति शुभं फलम् । क्रूरा नैवाशुभं कुर्युः शुभदाश्च त्रिकोणपाः ॥",
+      "normalisation": "E-text verbatim (lines 2638-2640): «केन्द्राधिपतयः सौम्या न दिशन्ति श्भुं फलम् क्रूरा नैवाऽश्भुं कुर्युः श्भुदाश्च त्रिकोणपाः २». e-text 'श्भुं' read as 'शुभं'; 'नैवाऽश्भुं' as 'नैवाशुभं'; 'श्भुदाश्च' as 'शुभदाश्च'",
+      "uncertainReadings": [],
+      "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+    }
+  ],
+  "interpretation": "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the same editorial combination as marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature for the lagna, then natal house from the lagna), except that the 11th counts as supporting for Venus, by 60.1's 'lābhe vā'. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/marriage.karaka.dasha-of-venus/positive-1",
+    "V3/rules/marriage.karaka.dasha-of-venus/boundary-1",
+    "V3/rules/marriage.karaka.dasha-of-venus/negative-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

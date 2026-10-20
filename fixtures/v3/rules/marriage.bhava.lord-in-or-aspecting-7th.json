@@ -1,0 +1,82 @@
+{
+  "rule": "marriage.bhava.lord-in-or-aspecting-7th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'bhāvo vā patidṛṣṭayuk': Mars, lord of Aries, is in Aries, joining its house.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Leo aspects Scorpio, Aquarius and Pisces (4th, 7th, 8th), not Aries: the lord neither joins nor aspects the 7th.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lord's aspect counts: Mars in Capricorn casts its special 4th-house aspect on Aries.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a with 11.14: the D9 7th is Cancer, lord the Moon; the Moon at Pisces 1 has its navamsha in Cancer, so the lord joins the D9 7th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Pisces 1"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D9"
+          }
+        ]
+      }
+    }
+  ]
+}

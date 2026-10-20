@@ -1,0 +1,59 @@
+{
+  "rule": "personality.bhava.benefic-aspects-1st@1",
+  "verse": "BPHS 12.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.benefic-aspects-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'saumyakhetair … dṛṣṭe lagne': Jupiter in Aquarius aspects Libra by its 9th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.benefic-aspects-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Leo aspects Libra by its 3rd, but is cruel.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhava.benefic-aspects-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The waning Moon in Aries aspects Libra; waning, it is cruel (BPHS 3.11).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

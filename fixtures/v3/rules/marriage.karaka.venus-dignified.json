@@ -1,0 +1,122 @@
+{
+  "rule": "marriage.karaka.venus-dignified@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'ucca … sampūrṇa': Venus exalted in Pisces, complete good.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Leo, its enemy the Sun's sign: 'little' by BJ 20.11, not dignified.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 grades a friend's sign 'a quarter': Venus in Gemini does not reach own-sign dignity.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'trikoṇa … pādona': Venus at Libra 10 is in moolatrikona (Libra 0-15).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a: Venus at Scorpio 28 has its navamsha in Pisces, exaltation by sign.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Scorpio 28"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/time-unknown-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus's sign needs no lagna: exalted Venus is read even with the birth time unknown.",
+      "chart": {
+        "base": "libra",
+        "lagna": null,
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

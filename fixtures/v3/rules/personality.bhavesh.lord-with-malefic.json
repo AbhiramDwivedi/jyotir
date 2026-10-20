@@ -1,0 +1,58 @@
+{
+  "rule": "personality.bhavesh.lord-with-malefic@1",
+  "verse": "BPHS 12.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.1a 'sapāpo dehapaḥ': Saturn joins Venus in Scorpio.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Leo aspects Venus (its 4th) but does not join it.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "From the Moon: the lord of Aquarius, Saturn, is joined by Rahu in Gemini (Rahu is cruel by BPHS 3.11).",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

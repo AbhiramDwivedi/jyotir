@@ -1,0 +1,69 @@
+{
+  "rule": "marriage.yoga.moon-7th-lord-12th-weak-karaka@1",
+  "verse": "BPHS 18.18",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.18: the Moon in Aries (the 7th), its lord Mars in Virgo (the 12th), and Venus debilitated in Virgo (devoid of strength).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 10",
+          "Mars": "Virgo 10",
+          "Venus": "Virgo 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "All but the third condition: Venus in Scorpio is neutral and not combust, so the karaka is not weak.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 10",
+          "Mars": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The karaka is weak by combustion: Venus at Sagittarius 10, 5 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 10",
+          "Mars": "Virgo 10",
+          "Venus": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

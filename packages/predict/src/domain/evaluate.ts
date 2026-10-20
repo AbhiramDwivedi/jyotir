@@ -112,7 +112,9 @@ export function evaluateSegment(
   if (lord !== undefined) roles.unshift({ family: 'bhavesh', graha: lord });
   const d9Dropped = new Map<FamilyId, RuleMatch[]>();
   const listed = new Map<FamilyId, readonly Graha[]>();
-  if (frames.includes('D9')) {
+  // A domain without a D9 frame (personality) still gets the D1 vargottama
+  // finding: the D9 chart is read only to see which grahas are vargottama.
+  {
     const allD9 = FAMILY_ORDER.flatMap((f) => buckets.get(key(f, 'D9'))?.matches ?? []);
     const vg = applyVargottama(view, roles, allD9, spec.vargottama);
     for (const f of FAMILY_ORDER) {

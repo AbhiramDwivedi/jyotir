@@ -1,0 +1,61 @@
+{
+  "rule": "personality.bhavesh.lord-debilitated-or-enemy@1",
+  "verse": "BPHS 12.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'lagnapo … nīce': Venus, the lagna lord, debilitated in Virgo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Scorpio is neutral.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.bhavesh.lord-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'śatrubhe': Venus in Leo, the sign of its enemy the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

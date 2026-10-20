@@ -1,0 +1,67 @@
+{
+  "rule": "personality.karaka.sun-or-moon-debilitated-or-enemy@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'nīca … niṣphala': the Sun debilitated in Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Neither karaka is debilitated or in an enemy's sign.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon debilitated in Scorpio, and the Sun in Capricorn, the sign of its enemy Saturn.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Capricorn 10",
+          "Moon": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
