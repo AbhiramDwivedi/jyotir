@@ -30,6 +30,14 @@ export interface KootaException {
   readonly source: ExceptionSource;
   readonly tradition: 'classical';
   readonly reviewStatus: 'draft';
+  /** Present when the implementation rests on an editorial reading of an ambiguous verse. */
+  readonly reading?: EditorialReading;
+}
+
+/** An editorial reading of the Sanskrit, open for review (docs/handoff/M2b.md section 3.1). */
+export interface EditorialReading {
+  readonly editorial: true;
+  readonly note: string;
 }
 
 /** An exception whose verse was located but which could not be evaluated for this pair. */
@@ -61,8 +69,16 @@ interface ExceptionRule {
   readonly id: string;
   readonly kootas: readonly KootaName[];
   readonly source: ExceptionSource;
-  /** The condition text when the exception holds for this koota, else undefined. */
-  readonly test: (c: Ctx, koota: KootaName) => string | undefined | { unevaluated: string };
+  readonly reading?: EditorialReading;
+  /**
+   * The condition text when the exception holds for this koota, else undefined (also when the
+   * clause does not apply). `prior` are the ids already found for this koota, in rule order.
+   */
+  readonly test: (
+    c: Ctx,
+    koota: KootaName,
+    prior: readonly string[],
+  ) => string | undefined | { unevaluated: string };
 }
 
 const nadiPure = (c: Ctx): boolean => !c.raw.Nadi.dosha;
@@ -73,6 +89,13 @@ export const EXCEPTION_RULES: readonly ExceptionRule[] = [
     id: 'mc6.32-bhakoot-same-lord',
     kootas: ['Bhakoot'],
     source: MC_6_32,
+    reading: {
+      editorial: true,
+      note:
+        'the condition yadi (nāḍyṛkṣaśuddhi) is read as governing only the friendship clause ' +
+        '(atho … api … yadi), so one lord cancels without it; attaching yadi to ekādhipatya as ' +
+        'well would also require no Nadi dosha',
+    },
     test: ({ g, b }) =>
       g.rashiLord === b.rashiLord
         ? `both Moon signs have one lord (${g.rashiLord}): ekādhipatya`
@@ -83,6 +106,12 @@ export const EXCEPTION_RULES: readonly ExceptionRule[] = [
     id: 'mc6.32-bhakoot-friendly-lords',
     kootas: ['Bhakoot'],
     source: MC_6_32,
+    reading: {
+      editorial: true,
+      note:
+        'nāḍyṛkṣaśuddhi is read as "the nakshatras are not of one nadi", i.e. no Nadi dosha; ' +
+        'a dvandva reading (nadi purity and nakshatra/tara purity) would add a tara condition',
+    },
     test: (c) =>
       c.g.rashiLord !== c.b.rashiLord && lordsFriendly(c.g.rashiLord, c.b.rashiLord) && nadiPure(c)
         ? `rashi lords ${c.g.rashiLord} and ${c.b.rashiLord} are mutual friends and there is no Nadi dosha`
@@ -90,19 +119,33 @@ export const EXCEPTION_RULES: readonly ExceptionRule[] = [
   },
   {
     // "anyarkṣe 'ṃśapayor balitvasakhite nāḍyṛkṣaśuddhau tathā": needs navamsa-lord strength.
+    // Not applicable (no finding) under Nadi dosha (the clause requires nāḍyṛkṣaśuddhau) or when
+    // the one-lord / friendly-lord clause already cancelled (anya = otherwise).
     id: 'mc6.32-bhakoot-navamsa-lords',
     kootas: ['Bhakoot'],
     source: MC_6_32,
-    test: () => ({
-      unevaluated:
-        'needs the strength (balitva) of the Moon-navamsa lords, which is not computed before Shadbala (M5)',
-    }),
+    test: (c, _koota, prior) =>
+      !nadiPure(c) ||
+      prior.includes('mc6.32-bhakoot-same-lord') ||
+      prior.includes('mc6.32-bhakoot-friendly-lords')
+        ? undefined
+        : {
+            unevaluated:
+              'needs the strength (balitva) of the Moon-navamsa lords, which is not computed before Shadbala (M5)',
+          },
   },
   {
     // "tārāśuddhivaśena rāśivaśatābhāve"
     id: 'mc6.32-vashya-tara',
     kootas: ['Vashya'],
     source: MC_6_32,
+    reading: {
+      editorial: true,
+      note:
+        'tārāśuddhi is read as both taras auspicious (Tara 3/3); the clause is attached to Vashya ' +
+        '(rāśivaśatābhāve) although the verse opens with prokte duṣṭabhakūṭake, so it may be meant ' +
+        'only within an evil bhakoot; here it applies whatever the bhakoot',
+    },
     test: ({ raw }) =>
       raw.Tara.score === raw.Tara.max ? 'no vashya, but both taras are auspicious' : undefined,
   },
@@ -193,7 +236,8 @@ export function kootaExceptions(
     if (!enabled.includes(rule.id)) continue;
     for (const koota of rule.kootas) {
       if (!byName[koota].dosha) continue;
-      const r = rule.test(ctx, koota);
+      const prior = found.filter((f) => f.koota === koota).map((f) => f.id);
+      const r = rule.test(ctx, koota, prior);
       if (r === undefined) continue;
       if (typeof r === 'string') {
         found.push({
@@ -204,6 +248,7 @@ export function kootaExceptions(
           source: rule.source,
           tradition: 'classical',
           reviewStatus: 'draft',
+          ...(rule.reading === undefined ? {} : { reading: rule.reading }),
         });
       } else {
         unevaluated.push({

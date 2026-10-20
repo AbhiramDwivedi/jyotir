@@ -125,8 +125,9 @@ describe('Exceptions (MC 6.32-35): positive and negative fixtures per verse', ()
   });
 
   it('MC 6.32 negative: Aries x Virgo (6/8, Mars x Mercury, enemies) stays a dosha', () => {
-    const r = ashtakoota(at(5), at(165), P);
+    const r = ashtakoota(at(5), at(175), P); // Ashwini (Adi) x Chitra (Madhya): no Nadi dosha
     expect(koota(r, 'Bhakoot').dosha).toBe(true);
+    expect(r.nadiDosha).toBe(false);
     expect(ids(r, 'Bhakoot')).toEqual([]);
     expect(koota(r, 'Bhakoot').doshaCancelled).toBe(false);
     // The navamsa-lord clause is located but needs strength: reported, not guessed.
@@ -230,6 +231,52 @@ describe('Exceptions (MC 6.32-35): positive and negative fixtures per verse', ()
     const r = ashtakoota(at(45), at(46), P);
     expect(r.nadiDosha).toBe(true);
     expect(ids(r, 'Nadi')).toEqual([]);
+  });
+
+  it('editorial readings are visible on the findings that rest on them', () => {
+    const reading = (r: AshtakootaResult, k: KootaName, id: string) =>
+      koota(r, k).exceptions.find((e) => e.id === id)?.reading;
+    const sameLord = reading(ashtakoota(at(5), at(215), P), 'Bhakoot', 'mc6.32-bhakoot-same-lord');
+    expect(sameLord?.editorial).toBe(true);
+    expect(sameLord?.note).toContain('yadi');
+    const friendly = reading(
+      ashtakoota(at(125), at(340), P),
+      'Bhakoot',
+      'mc6.32-bhakoot-friendly-lords',
+    );
+    expect(friendly?.editorial).toBe(true);
+    expect(friendly?.note).toContain('no Nadi dosha');
+    const vt = reading(ashtakoota(at(140), at(245), P), 'Vashya', 'mc6.32-vashya-tara');
+    expect(vt?.editorial).toBe(true);
+    expect(vt?.note).toContain('3/3');
+    expect(vt?.note).toContain('prokte duṣṭabhakūṭake');
+    // A clause with a plain reading carries none.
+    const r = ashtakoota(at(32), at(45), P); // Taurus Krittika x Taurus Rohini
+    const plain = koota(r, 'Nadi').exceptions.find(
+      (e) => e.id === 'mc6.35-same-rashi-different-nakshatra',
+    );
+    expect(plain).toBeDefined();
+    expect(plain?.reading).toBeUndefined();
+  });
+
+  it('MC 6.32 navamsa-lord clause: not applicable under Nadi dosha or after an earlier cancellation', () => {
+    const nav = (r: AshtakootaResult) => koota(r, 'Bhakoot').unevaluated.map((u) => u.id);
+    // Leo (Magha) x Pisces (Revati): Bhakoot and Nadi dosha -> nāḍyṛkṣaśuddhau fails.
+    const nadi = ashtakoota(at(125), at(350), P);
+    expect(nadi.bhakootDosha && nadi.nadiDosha).toBe(true);
+    expect(nav(nadi)).toEqual([]);
+    expect(ids(nadi, 'Bhakoot')).toEqual([]);
+    // One lord (Aries x Scorpio) and friendly lords (Leo x Pisces U. Bhadrapada) already cancel.
+    const same = ashtakoota(at(5), at(215), P);
+    expect(same.nadiDosha).toBe(false);
+    expect(nav(same)).toEqual([]);
+    const friendly = ashtakoota(at(125), at(340), P);
+    expect(nav(friendly)).toEqual([]);
+    // Aries (Ashwini, Adi) x Virgo (Chitra, Madhya): no Nadi dosha, enemy lords: the clause
+    // applies and stays unevaluated.
+    const open = ashtakoota(at(5), at(175), P);
+    expect(open.nadiDosha).toBe(false);
+    expect(nav(open)).toEqual(['mc6.32-bhakoot-navamsa-lords']);
   });
 
   it('exceptions are profile-controlled: with none enabled, no findings', () => {

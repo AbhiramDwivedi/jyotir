@@ -108,12 +108,12 @@ nadi and nakshatra. Otherwise, when the navamsa lords have strength and friendsh
 of nadi and nakshatra, likewise. And by the learned it is declared [acceptable], through purity
 of tara, when the vashya of the signs is absent."
 
-| id                              | Implemented as                                                                                                                                                                 |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `mc6.32-bhakoot-same-lord`      | Bhakoot dosha and both Moon signs have one lord (Aries/Scorpio, Taurus/Libra, Capricorn/Aquarius)                                                                              |
-| `mc6.32-bhakoot-friendly-lords` | Bhakoot dosha, different lords that are mutual natural friends, **and no Nadi dosha**                                                                                          |
-| `mc6.32-bhakoot-navamsa-lords`  | **Located, not evaluated.** Always reported in `unevaluated` (`FACT_NOT_COMPUTED`) when Bhakoot dosha holds: the strength (_balitva_) of the navamsa lords needs Shadbala (M5) |
-| `mc6.32-vashya-tara`            | Vashya score 0 and Tara full (both taras auspicious, 3/3)                                                                                                                      |
+| id                              | Implemented as                                                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mc6.32-bhakoot-same-lord`      | Bhakoot dosha and both Moon signs have one lord (Aries/Scorpio, Taurus/Libra, Capricorn/Aquarius)                                                                                                                                                                                                                                                                               |
+| `mc6.32-bhakoot-friendly-lords` | Bhakoot dosha, different lords that are mutual natural friends, **and no Nadi dosha**                                                                                                                                                                                                                                                                                           |
+| `mc6.32-bhakoot-navamsa-lords`  | **Located, not evaluated.** Reported in `unevaluated` (`FACT_NOT_COMPUTED`) when Bhakoot dosha holds, there is no Nadi dosha (_nāḍyṛkṣaśuddhau_) and neither the one-lord nor the friendly-lord clause cancelled (_anya_ = otherwise); in those cases it is not applicable and gives no finding (M2bc-fixes). The strength (_balitva_) of the navamsa lords needs Shadbala (M5) |
+| `mc6.32-vashya-tara`            | Vashya score 0 and Tara full (both taras auspicious, 3/3)                                                                                                                                                                                                                                                                                                                       |
 
 Readings chosen (editorial, open for review):
 
@@ -122,6 +122,15 @@ Readings chosen (editorial, open for review):
 - The _yadi_ clause is attached to the friendship case only, not to _ekādhipatya_, following
   the word order (_atho … api … yadi_).
 - _tārāśuddhi_ is read as both taras auspicious.
+- **Scope of the vashya-tara clause (ambiguous).** The verse opens _prokte duṣṭabhakūṭake_ ("when
+  an evil bhakoot is found"), and the last pāda (_tārāśuddhivaśena rāśivaśatābhāve_) may continue
+  that frame, i.e. be one more way of accepting an evil bhakoot when vashya is absent but tara is
+  pure. We attach it to **Vashya** instead (a Vashya dosha cancelled by tara purity), applied
+  whatever the bhakoot. Under the other reading it would be a Bhakoot exception requiring both an
+  evil bhakoot and Vashya 0. Editorial; a Sanskritist should decide.
+- Each finding that rests on one of these readings carries `reading: { editorial: true, note }`
+  (`mc6.32-bhakoot-same-lord`, `mc6.32-bhakoot-friendly-lords`, `mc6.32-vashya-tara`), so the
+  report can show that the cancellation depends on our reading.
 
 **MC 6.33** (L786–787):
 
