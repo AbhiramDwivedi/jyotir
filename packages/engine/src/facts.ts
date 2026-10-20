@@ -5,8 +5,9 @@
  *              --segmentChartFacts--> chart, varga and dasha facts as
  *                                     Segmented<T> over the window, with
  *                                     BoundaryEvents and margins
- *              --extensions--------> further Segmented facts (panchang,
- *                                     avakhada: plugged in by their module)
+ *              --extensions--------> panchang, avakhada (built in,
+ *                                     facts-extensions.ts) and paksha, plus
+ *                                     any caller extensions
  *
  * Ambiguous or non-existent local times (TZ_AMBIGUOUS / TZ_GAP) without an
  * ambiguityChoice are returned as the failure diagnostic; nothing is
@@ -18,8 +19,9 @@
  * tithi, karana, yoga as FactFields with their own keys and exclusion tests),
  * says which field ids start a new segment of its value, and evaluates its
  * value at a representative instant of each segment (with the chart facts of
- * that instant). The results land in `CoreFacts.extensions[id]`; once
- * panchang and avakhada exist, `CoreFacts` plus those two is `Facts`.
+ * that instant). Panchang and Avakhada are built in this way and land in
+ * `FullFacts.panchang` / `.avakhada` (so the result is the full `Facts` of
+ * contracts.ts); caller extensions land in `extensions[id]`.
  */
 import type { Swe } from '@jyotir/swe-wasm';
 import type { ZoneLoader, ZoneTable } from '@jyotir/tzdata';
@@ -28,12 +30,12 @@ import type {
   Diagnostic,
   Facts,
   NonEmpty,
-  Resolved,
+  Paksha,
   Result,
   Segmented,
 } from './contracts.js';
 import type { RashiAspect } from './chart/aspects.js';
-import type { ChartFacts, PointKey } from './chart/facts.js';
+import type { PointKey } from './chart/facts.js';
 import { ENGINE_VERSION } from './chart/facts.js';
 import { fnv1a64 } from './chart/fingerprint.js';
 import { isoToJd } from './chart/instant.js';
@@ -42,7 +44,10 @@ import { NORTH_INDIAN_V1, type ConventionProfile } from './profile/north-indian.
 import { resolveBirthTime } from './time/resolve.js';
 import { julianDayUt } from './time/civil.js';
 import { typeAtUtc } from './time/zone.js';
-import type { FactField, FieldContext } from './uncertainty/fields.js';
+import type { AvakhadaFacts } from './avakhada/avakhada.js';
+import type { BirthPanchang } from './panchang/panchang.js';
+import { avakhadaExtension, panchangExtension, projectSegments } from './facts-extensions.js';
+import type { FactsExtension } from './uncertainty/extension.js';
 import { SampleError } from './uncertainty/sampler.js';
 import {
   ChartError,
@@ -51,29 +56,7 @@ import {
   type UncertaintySummary,
 } from './uncertainty/segment.js';
 
-/** What an extension sees at the representative instant of one of its segments. */
-export interface ExtensionInstant {
-  readonly utcSec: number;
-  readonly jdUt: number;
-  readonly input: BirthInput;
-  readonly resolved: Resolved;
-  /** Chart facts at this instant (one segment each). */
-  readonly chart: ChartFacts;
-  readonly swe: Swe;
-  readonly profile: ConventionProfile;
-}
-
-export interface FactsExtension<V = unknown> {
-  /** Key in CoreFacts.extensions, e.g. 'panchang'. */
-  readonly id: string;
-  /** Extra discrete fields to scan (ids should be prefixed with the extension id). */
-  fields?(ctx: FieldContext): readonly FactField[];
-  /** Field ids (core, e.g. 'Moon.nakshatra', or own) whose changes start a new segment. */
-  dependsOn(fieldId: string): boolean;
-  evaluate(at: ExtensionInstant): Result<V>;
-  /** Discrete projection: adjacent segments with equal projections are merged. */
-  discrete(v: V): string;
-}
+export type { ExtensionInstant, FactsExtension } from './uncertainty/extension.js';
 
 export interface FactsDeps {
   readonly swe: Swe;
@@ -97,12 +80,22 @@ export type CoreFacts = Omit<Facts, 'panchang' | 'avakhada' | 'paksha'> & {
   readonly extensions: Readonly<Record<string, Segmented<unknown>>>;
 };
 
+/**
+ * The full Facts of contracts.ts (CoreFacts plus panchang, avakhada and paksha, each Segmented
+ * over the window) with the engine's richer panchang and avakhada values.
+ */
+export type FullFacts = CoreFacts & {
+  readonly panchang: Segmented<BirthPanchang>;
+  readonly avakhada: Segmented<AvakhadaFacts>;
+  readonly paksha: Segmented<Paksha>;
+};
+
 const fail = <T>(d: Diagnostic, ...more: Diagnostic[]): Result<T> => ({
   ok: false,
   diagnostics: [d, ...more] as NonEmpty<Diagnostic>,
 });
 
-const FAMILY_PATHS = (f: CoreFacts): [string, readonly unknown[]][] => [
+const FAMILY_PATHS = (f: FullFacts): [string, readonly unknown[]][] => [
   ...(f.lagnaFrame === undefined
     ? []
     : [['/lagnaFrame', f.lagnaFrame] as [string, readonly unknown[]]]),
@@ -112,13 +105,16 @@ const FAMILY_PATHS = (f: CoreFacts): [string, readonly unknown[]][] => [
   ['/conjunctions', f.conjunctions],
   ['/dasha/balance', f.dasha.balance],
   ['/dasha/currentAsOf', f.dasha.currentAsOf],
+  ['/panchang', f.panchang],
+  ['/avakhada', f.avakhada],
+  ['/paksha', f.paksha],
   ...Object.entries(f.extensions).map(([id, s]): [string, readonly unknown[]] => [
     `/extensions/${id}`,
     s,
   ]),
 ];
 
-export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFacts> {
+export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFacts> {
   const profile = deps.profile ?? NORTH_INDIAN_V1;
   const node = deps.node ?? profile.node.default;
   const res = resolveBirthTime(input, deps.zone);
@@ -152,6 +148,16 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
       ? (t: number): number => typeAtUtc(zone, t).offsetSec
       : (): number => resolved.offsetSec;
   const extensions = deps.extensions ?? [];
+  const panchangExt = panchangExtension({
+    swe: deps.swe,
+    lat: input.place.lat,
+    lon: input.place.lon,
+    t0,
+    t1,
+  });
+  const avakhadaExt = avakhadaExtension();
+  const builtins: readonly FactsExtension[] = [panchangExt, avakhadaExt];
+  const allExtensions = [...builtins, ...extensions];
 
   let seg: ReturnType<typeof segmentChartFacts>;
   try {
@@ -170,7 +176,7 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
       },
       profile,
       deps.swe,
-      { extraFields: (ctx) => extensions.flatMap((e) => e.fields?.(ctx) ?? []) },
+      { extraFields: (ctx) => allExtensions.flatMap((e) => e.fields?.(ctx) ?? []) },
     );
   } catch (e) {
     if (e instanceof ChartError || e instanceof SampleError) {
@@ -182,7 +188,7 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
 
   // ---- extensions
   const extOut: Record<string, Segmented<unknown>> = {};
-  for (const ext of extensions) {
+  for (const ext of allExtensions) {
     let failure: readonly Diagnostic[] | undefined;
     const s = seg.segmentBy(
       (id) => ext.dependsOn(id),
@@ -226,11 +232,18 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
     JSON.stringify({
       input,
       extensions: extensions.map((e) => e.id),
+      // the whole profile, not only its name: two profiles sharing a name must not share a key
+      profileHash: fnv1a64(JSON.stringify(profile)),
       ...versions,
     }),
   );
 
-  const facts: CoreFacts = {
+  const { panchang: panchangSegs, avakhada: avakhadaSegs, ...userExt } = extOut;
+  if (panchangSegs === undefined || avakhadaSegs === undefined) {
+    throw new Error('built-in panchang/avakhada extensions produced no segments');
+  }
+  const panchang = panchangSegs as Segmented<BirthPanchang>;
+  const facts: FullFacts = {
     ...seg.chart,
     provenance: { fingerprint, ...versions },
     resolved,
@@ -244,7 +257,10 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
             : { ascendantRate: seg.stated.ascendantRate }),
         }),
     uncertainty: seg.summary,
-    extensions: extOut,
+    paksha: projectSegments(panchang, (p) => p.tithi.paksha),
+    panchang,
+    avakhada: avakhadaSegs as Segmented<AvakhadaFacts>,
+    extensions: userExt,
   };
 
   // ---- diagnostics
@@ -278,7 +294,7 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<CoreFac
 export async function computeFactsWith(
   input: BirthInput,
   deps: Omit<FactsDeps, 'zone'> & { readonly loader: ZoneLoader },
-): Promise<Result<CoreFacts>> {
+): Promise<Result<FullFacts>> {
   const p = input.place;
   if (p.offsetOverrideSec !== undefined || p.lmt === true || p.tz === undefined) {
     return computeFacts(input, deps);

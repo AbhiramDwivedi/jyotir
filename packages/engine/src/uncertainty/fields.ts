@@ -20,6 +20,7 @@ import {
 } from '../chart/tables.js';
 import {
   NAK_SPAN,
+  degInSign,
   PADA_SPAN,
   nakshatra,
   nakshatraLord,
@@ -29,6 +30,8 @@ import {
 } from '../chart/zodiac.js';
 import { dashaAt, lordsFrom } from '../dasha/vimshottari.js';
 import type { ConventionProfile } from '../profile/north-indian.js';
+import { VASHYA_GROUPS, vashyaIndex } from '../avakhada/tables.js';
+import { karanaOf, TITHI_NAMES, VARAS, YOGA_NAMES } from '../panchang/tables.js';
 import { julianDayUt } from '../time/civil.js';
 import { dasamsaSign, navamsaSign } from '../varga/varga.js';
 import { bodyBound, lagnaVmax, type MotionBound } from './bounds.js';
@@ -328,6 +331,117 @@ function dashaCurrentField(ctx: FieldContext): FactField {
     excludes: (_a, _b, dt) => dt < 4,
     label: (k) => `MD/AD/PD ${String(k)}`,
   };
+}
+
+// ---------------------------------------------------------------- panchang and avakhada fields
+
+/**
+ * A key of an angle of the Sun and Moon (elongation Moon - Sun, or sum Moon + Sun, both
+ * sidereal, from the same samples computePanchang's calls give) that changes only where the
+ * angle crosses a multiple of `span`. Exclusion: the angle's path between the samples is at
+ * most the Moon's travel plus the Sun's travel (|d(m -+ s)| <= |dm| + |ds|), each bounded by
+ * maxTravel exactly as for the positional fields. Step: span / (vmax Moon + vmax Sun) =
+ * span / 17.1 deg/day, i.e. 6 deg (half-tithi) 8.4 h, 12 deg (tithi) 16.8 h, 13 deg 20' (yoga)
+ * 18.7 h, so a step normally holds at most one boundary. Neither angle has stations (the Moon's
+ * speed never drops below 11.7 deg/day, the Sun's never exceeds 1.02), but completeness does
+ * not rest on that: it rests on the exclusion test.
+ */
+function sunMoonField(
+  ctx: FieldContext,
+  id: string,
+  kind: BoundaryKind,
+  which: 'elongation' | 'sum',
+  span: number,
+  key: (angle: number) => Key,
+  label: (k: Key) => string,
+): FactField {
+  const angle = (t: number): number => {
+    const m = ctx.sampler.at('Moon', t).lon;
+    const s = ctx.sampler.at('Sun', t).lon;
+    return norm(which === 'elongation' ? m - s : m + s);
+  };
+  const travel = (p: Point, a: number, b: number, dt: number): number =>
+    maxTravel(p, ctx, ctx.sampler.at(p, a), ctx.sampler.at(p, b), dt);
+  return {
+    id,
+    kind,
+    stepSec: (span / (vmaxOf('Moon', ctx) + vmaxOf('Sun', ctx))) * SEC_PER_DAY,
+    sample: (t) => t,
+    key: (t) => key(angle(t)),
+    excludes: (a, b, dt) =>
+      gridDistance(angle(a), span) + gridDistance(angle(b), span) - 2 * SLACK_DEG >
+      travel('Moon', a, b, dt) + travel('Sun', a, b, dt),
+    label,
+  };
+}
+
+/** Half-tithi 1..60 of an elongation, as computePanchang counts it. */
+export const halfTithiOf = (elong: number): number => Math.min(Math.floor(elong / 6), 59) + 1;
+/** Tithi 1..30 of an elongation, derived from the half-tithi as computePanchang does. */
+export const tithiOf = (elong: number): number => Math.floor((halfTithiOf(elong) - 1) / 2) + 1;
+/** Yoga 0..26 of the sidereal Sun + Moon sum (x*3/40, as computePanchang). */
+export const yogaOf = (sum: number): number => Math.min(Math.floor((sum * 3) / 40), 26);
+
+/** Tithi, karana (half-tithi) and yoga fields: ids `panchang.tithi|karana|yoga`. */
+export function panchangAngleFields(ctx: FieldContext): FactField[] {
+  return [
+    sunMoonField(ctx, 'panchang.tithi', 'tithi', 'elongation', 12, tithiOf, (k) => {
+      const i = Number(k);
+      return `${TITHI_NAMES[i] ?? String(i)} (${i <= 15 ? 'shukla' : 'krishna'})`;
+    }),
+    sunMoonField(ctx, 'panchang.karana', 'karana', 'elongation', 6, halfTithiOf, (k) => {
+      const h = Number(k);
+      return `${karanaOf(h).name} (half-tithi ${String(h)})`;
+    }),
+    sunMoonField(ctx, 'panchang.yoga', 'yoga', 'sum', 40 / 3, yogaOf, (k) =>
+      String(YOGA_NAMES[Number(k)] ?? k),
+    ),
+  ];
+}
+
+/**
+ * The vara (weekday of the most recent sunrise) from the sunrises around the window, UTC
+ * seconds in increasing order, the first at or before the window start. The key changes only
+ * at a listed sunrise, so a bracket is change-free exactly when no sunrise falls in (a, b]:
+ * one step over the whole window suffices and bisection locates each sunrise to 1 ms.
+ * `weekdayOf(i)` is the weekday index (0 = Sunday) of sunrise i.
+ */
+export function varaField(
+  sunrises: readonly number[],
+  weekdayOf: (i: number) => number,
+  windowSec: number,
+): FactField {
+  const idx = (t: number): number => {
+    let i = 0;
+    while (i + 1 < sunrises.length && (sunrises[i + 1] ?? Infinity) <= t) i++;
+    return i;
+  };
+  return {
+    id: 'panchang.vara',
+    kind: 'vara',
+    stepSec: Math.max(windowSec, 1),
+    sample: (t) => t,
+    key: (t) => weekdayOf(idx(t)),
+    excludes: (a, b) => idx(a) === idx(b),
+    label: (k) => VARAS[Number(k)] ?? String(k),
+  };
+}
+
+/** Vashya changes inside Sagittarius and Capricorn at 15 deg (match.py), besides sign edges. */
+const VASHYA_POINTS = [8 * 30 + 15, 9 * 30 + 15];
+
+/** The Moon's Vashya group (Avakhada): changes at sign boundaries and at 15 Sag / 15 Cap. */
+export function moonVashyaField(ctx: FieldContext): FactField {
+  return positional(
+    ctx,
+    'Moon',
+    'Moon.vashya',
+    'moon-vashya',
+    15,
+    (lon) => vashyaIndex(signIndex(lon), degInSign(lon)),
+    (lon) => Math.min(gridDistance(lon, 30), nearest(lon, VASHYA_POINTS)),
+    (k) => VASHYA_GROUPS[Number(k)] ?? String(k),
+  );
 }
 
 /** Every field tracked for one window. Lagna fields only when the time is known. */

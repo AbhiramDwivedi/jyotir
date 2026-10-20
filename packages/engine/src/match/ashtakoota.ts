@@ -2,7 +2,14 @@
  * Ashtakoota Guna Milan (36 points) with the Muhurta Chintamani exceptions as separate findings.
  * The itemised score is exactly reference/python/horoscope/match.py; exceptions never change it.
  */
-import type { MatchInput, Segmented, TimeSegment } from '../contracts.js';
+import type {
+  Avakhada,
+  Facts,
+  MatchInput,
+  Segmented,
+  SignIndex,
+  TimeSegment,
+} from '../contracts.js';
 import { NAKSHATRAS, SIGNS } from '../chart/tables.js';
 import type { ConventionProfile } from '../profile/north-indian.js';
 import {
@@ -75,4 +82,31 @@ export function matchSegments(input: MatchInput, profile: ConventionProfile): Se
     for (const bs of b)
       pairs.push({ groom: gs, bride: bs, result: ashtakoota(gs.value, bs.value, profile) });
   return pairs;
+}
+
+/** Each Avakhada segment as a MatchPartner; the Moon's navamsa follows from its pada. */
+function partnerSegments(s: Segmented<Avakhada>): Segmented<MatchPartner> {
+  return s.map((seg) => ({
+    ...seg,
+    value: {
+      ...seg.value,
+      // D9 sign = pada units (nakshatra * 4 + pada - 1) mod 12, as varga.ts navamsaSign
+      moonNavamsa: ((seg.value.nakshatra * 4 + seg.value.pada - 1) % 12) as SignIndex,
+    },
+  })) as unknown as Segmented<MatchPartner>;
+}
+
+/**
+ * Ashtakoota for two people straight from their Facts: every pair of the partners' Avakhada
+ * segments (two-valued Moon with an uncertain time), so no manual wiring is needed.
+ */
+export function matchFromFacts(
+  groom: Pick<Facts, 'avakhada'>,
+  bride: Pick<Facts, 'avakhada'>,
+  profile: ConventionProfile,
+): SegmentPairResult[] {
+  return matchSegments(
+    { groom: partnerSegments(groom.avakhada), bride: partnerSegments(bride.avakhada) },
+    profile,
+  );
 }

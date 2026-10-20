@@ -361,7 +361,8 @@ export type BoundaryKind =
   | 'tithi'
   | 'karana'
   | 'yoga'
-  | 'vara';
+  | 'vara'
+  | 'moon-vashya'; // Avakhada Vashya group (sign edges and 15 deg Sagittarius / Capricorn)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {

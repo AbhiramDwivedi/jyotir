@@ -18,7 +18,9 @@ import {
   NORTH_INDIAN_V1 as P,
   SIGNS,
   SPEED_NOISE,
+  avakhada,
   computeChartFacts,
+  computePanchang,
   computeFacts,
   julianDayUt,
   maxTravel,
@@ -238,7 +240,12 @@ function families(f: CoreFacts): Family[] {
 }
 
 /** The value an event's kind describes, recomputed from chart facts at one instant. */
-function eventValue(e: BoundaryEvent, c: ChartFacts, t: number): string {
+function eventValue(
+  e: BoundaryEvent,
+  c: ChartFacts,
+  t: number,
+  place: { lat: number; lon: number },
+): string {
   const g = e.graha;
   const sign = (i: number | undefined): string => (i === undefined ? 'none' : (SIGNS[i] ?? 'none'));
   const nak = (i: number | undefined): string =>
@@ -281,8 +288,22 @@ function eventValue(e: BoundaryEvent, c: ChartFacts, t: number): string {
       return `MD/AD/PD ${only(c.dasha.currentAsOf)
         .map((x) => x.lord)
         .join('/')}`;
+    case 'tithi':
+    case 'karana':
+    case 'yoga':
+    case 'vara': {
+      // computePanchang (Newton/riseTrans), independent of the scan's keys
+      const pa = unwrap(computePanchang({ jdUt: julianDayUt(t), ...place }, P, swe));
+      if (e.kind === 'tithi') return `${pa.tithiName} (${pa.tithi.paksha})`;
+      if (e.kind === 'karana')
+        return `${pa.karana.name} (half-tithi ${String(pa.karana.halfTithi)})`;
+      if (e.kind === 'yoga') return pa.yogaName;
+      return pa.vara;
+    }
+    case 'moon-vashya':
+      return avakhada(only(c.planets.Moon).lon).vashya;
     default:
-      return `unhandled ${e.kind}`;
+      return `unhandled ${e.kind as string}`;
   }
 }
 
@@ -403,11 +424,11 @@ describe('[property] segments over random birth windows (fast-check, seeded)', (
             if (tb < w0 || ta > w1) continue;
           }
           expect(
-            eventValue(e, chartAt(tb, f, input), tb),
+            eventValue(e, chartAt(tb, f, input), tb, input.place),
             `${e.kind} ${String(e.graha)} before`,
           ).toBe(e.from);
           expect(
-            eventValue(e, chartAt(ta, f, input), ta),
+            eventValue(e, chartAt(ta, f, input), ta, input.place),
             `${e.kind} ${String(e.graha)} after`,
           ).toBe(e.to);
           checked++;
@@ -693,8 +714,10 @@ describe('[fixture] extension point (shape the panchang module will use)', () =>
     const f = unwrap(r);
     checkStructure(f);
     const segs = f.extensions.demo ?? [];
-    const events = f.changes.filter((e) => e.kind === 'tithi');
+    // the built-in panchang also emits 'tithi' events (labelled by name): keep the demo's own
+    const events = f.changes.filter((e) => e.kind === 'tithi' && e.from.startsWith('tithi '));
     expect(segs.length).toBe(events.length + 1);
+    expect(Object.keys(f.extensions)).toEqual(['demo']);
     for (const e of events) {
       const t = sec(e.atUtc);
       const k = (x: number): number => Math.floor(norm(moonLon(x) - sunLon(x)) / 12);
