@@ -5,12 +5,14 @@
  * position charts. Independent facts: the functional-nature spec (docs/spec/functional-nature.json),
  * the verse texts of the provenance records and BJ 20.11's grades as read in the GRETIL file.
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
+import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { fileURLToPath } from 'node:url';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
 import type { Graha, IsoDate, SignIndex } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
-import { buildReport } from '../src/index.js';
+import { buildReport, catalog, glossary, renderReportText } from '../src/index.js';
 import { snapshotAt } from '../src/facts/segments.js';
 import { factsView } from '../src/facts/view.js';
 import type { AssembledReport, ReportFacts, ReportOptions } from '../src/index.js';
@@ -536,5 +538,139 @@ describe('S11: no stock sentences', () => {
             seen.add(k);
           }
         }
+  });
+});
+
+// ------------------------------------------------------------ S8: gendered words
+
+const GENDERED = /\b(wife|wife's|wives|husband|husband's|husbands)\b/i;
+/** The literal text of an ICU message reachable when `gender` is `g` (other selects: every branch). */
+function textFor(els: readonly MessageFormatElement[], g: string): string {
+  return els
+    .map((el) => {
+      if (el.type === TYPE.literal) return el.value;
+      if (el.type === TYPE.select) {
+        if (el.value === 'gender')
+          return textFor((el.options[g] ?? el.options.other)?.value ?? [], g);
+        return Object.values(el.options)
+          .map((o) => textFor(o.value, g))
+          .join(' ');
+      }
+      if (el.type === TYPE.plural)
+        return Object.values(el.options)
+          .map((o) => textFor(o.value, g))
+          .join(' ');
+      return '';
+    })
+    .join('');
+}
+
+describe('S8: "wife" or "husband" only when the reader’s gender is known and matches', () => {
+  const cat = catalog('en');
+  const gendered = [...cat.entries.values()].filter((e) => GENDERED.test(e.text));
+
+  it('the catalogue has gendered entries, all behind the gender select', () => {
+    expect(gendered.length).toBeGreaterThan(3);
+  });
+
+  it.each(gendered.map((e) => [e.id, e.text] as const))('%s, in all three genders', (_id, text) => {
+    const ast = parse(text);
+    expect(textFor(ast, 'other')).not.toMatch(GENDERED);
+    expect(textFor(ast, 'male')).not.toMatch(/\bhusbands?('s)?\b/i);
+    expect(textFor(ast, 'female')).not.toMatch(/\b(wife('s)?|wives)\b/i);
+  });
+
+  it('the glossary and every reader note say "spouse"', () => {
+    for (const g of glossary('en')) expect(`${g.term} ${g.text}`).not.toMatch(GENDERED);
+    for (const f of readdirSync(fileURLToPath(new URL('../provenance-reader/', import.meta.url))))
+      expect(
+        (
+          JSON.parse(
+            readFileSync(
+              fileURLToPath(new URL(`../provenance-reader/${f}`, import.meta.url)),
+              'utf8',
+            ),
+          ) as { noteEn: string }
+        ).noteEn,
+        f,
+      ).not.toMatch(GENDERED);
+  });
+
+  it('every rendered report: no wife or husband for an unspecified reader, the matching word otherwise', () => {
+    for (const [i, r] of SWEEP.entries()) {
+      const t = renderReportText(r);
+      const g = GENDERS[i % 3];
+      if (g === 'unspecified') expect(t).not.toMatch(GENDERED);
+      if (g === 'male') expect(t).not.toMatch(/\bhusbands?\b/i);
+      if (g === 'female') expect(t).not.toMatch(/\b(wife|wives)\b/i);
+    }
+  });
+});
+
+// ------------------------------------------------------------ S14: glossary
+
+describe('S14: the glossary', () => {
+  const g = glossary('en');
+  const byId = new Map(g.map((x) => [x.id, x]));
+
+  it('has the terms the review asked for', () => {
+    for (const id of [
+      'mangal-dosha',
+      'combust',
+      'moolatrikona',
+      'rahu-ketu',
+      'nakshatra',
+      'retrograde',
+      'dignity',
+      'paksha',
+    ])
+      expect(byId.has(`glossary.${id}`), id).toBe(true);
+    expect(byId.get('glossary.combust')?.sanskrit).toMatch(/asta/);
+    expect(byId.get('glossary.retrograde')?.sanskrit).toMatch(/vakri/);
+    expect(byId.get('glossary.paksha')?.sanskrit).toMatch(/shukla paksha.*krishna paksha/);
+  });
+
+  it('the Sanskrit/Hindi field holds Sanskrit or Hindi terms only', () => {
+    const ENGLISH =
+      /\b(the|of|by|a|an|its|it|rules?|planet|role|houses?|sign|good|bad|which|planets?)\b/i;
+    for (const x of g) {
+      expect(x.sanskrit, x.id).not.toMatch(ENGLISH);
+      expect(x.sanskrit, x.id).toMatch(/[ऀ-ॿ]/);
+    }
+    expect(byId.get('glossary.functional')?.sanskrit).toMatch(/kendradhipati dosha.*yogakaraka/);
+  });
+
+  it('a numbered house is glossed with what that house governs', () => {
+    const ORD = [
+      'first',
+      'second',
+      'third',
+      'fourth',
+      'fifth',
+      'sixth',
+      'seventh',
+      'eighth',
+      'ninth',
+      'tenth',
+      'eleventh',
+      'twelfth',
+    ];
+    ORD.forEach((o, i) => {
+      const e = byId.get(`glossary.house-${String(i + 1)}`);
+      expect(e?.term).toBe(`${o.charAt(0).toUpperCase()}${o.slice(1)} house`);
+      expect(e?.text).toMatch(new RegExp(`^The ${o} house (governs|is)`));
+      expect(e?.match.some((m) => new RegExp(m, 'i').test(`your ${o} house`))).toBe(true);
+      expect(lintProblems(e?.text ?? '')).toEqual([]);
+    });
+    expect(byId.get('glossary.house-7')?.text).toMatch(/governs marriage and partnership/);
+    expect(byId.get('glossary.house-8')?.text).not.toMatch(/longevity|life|death/i);
+    const r = rev('tendulkar');
+    expect(r.glossary).toContain('glossary.house-7');
+    const md = dom(r, 'marriage');
+    const terms = [md.summary, ...md.families.flatMap((f) => f.lines.map((l) => l.text))].flatMap(
+      (t) => t.terms ?? [],
+    );
+    expect(terms.some((t) => t.id === 'glossary.house-7')).toBe(true);
+    expect(terms.some((t) => t.id === 'glossary.house')).toBe(false);
   });
 });

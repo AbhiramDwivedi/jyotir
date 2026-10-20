@@ -980,7 +980,9 @@ describe('M3e item 6: glossary terms marked by predict at their first use', () =
     const lord = byId.get('glossary.lord');
     const hit = (e: GlossaryEntry | undefined, s: string) =>
       e?.match.some((m) => new RegExp(m, 'i').test(s)) ?? false;
-    expect(hit(house, 'Saturn sits in your seventh house')).toBe(true);
+    // R1a S14: a numbered house is glossed by its own entry; the general entry marks nothing
+    expect(hit(byId.get('glossary.house-7'), 'Saturn sits in your seventh house')).toBe(true);
+    expect(hit(house, 'Saturn sits in your seventh house')).toBe(false);
     expect(hit(house, 'it rules good houses whatever its nature')).toBe(false);
     expect(hit(house, 'Mars is in such a house from it')).toBe(false);
     expect(hit(lord, 'the lord of your seventh house is under strain')).toBe(true);

@@ -60,7 +60,7 @@ describe('buildReport: contract', () => {
   it('is a superset of contracts.ts Report and echoes asOf and the content version', () => {
     const r = report(SAMPLE_A);
     expect(r.asOf).toBe('2026-10-20');
-    expect(r.contentVersion).toBe('en@0.2.0-m3c');
+    expect(r.contentVersion).toBe('en@0.3.0-r1a');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
     expect(r.domains.map((d) => d.domain)).toEqual(['marriage', 'personality']);
   });
