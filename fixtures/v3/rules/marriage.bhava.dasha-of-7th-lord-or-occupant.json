@@ -96,6 +96,29 @@
         "windows": [],
         "none": true
       }
+    },
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.18b 'triṣaḍāyādhipair yujām … śubhānām api … daśā pāpaphalapradā' against 48.12/32.37 (a kendra is a good place): Libra lagna, the 7th lord Mars in Aries (the 7th, own sign) is joined there by Jupiter, lord of the 3rd and 6th. The place supports, the company afflicts: mixed.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Aries 10",
+          "Jupiter": "Aries 20"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "mixed",
+            "reasons": ["owns", "occupies"]
+          }
+        ]
+      }
     }
   ]
 }

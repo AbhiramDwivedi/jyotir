@@ -8,7 +8,7 @@
       "id": "V3/rules/marriage.karaka.dasha-of-venus/independent-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 60.1 'with Venus in a kendra or trikona from the lagna, or in the 11th (lābhe vā) ... gives good results', and 70.3 'from Venus, the affairs of marriage'. Libra lagna: Venus in Leo is in house 11, which for Venus counts as supporting; Venus is functionally neutral for Libra (BPHS 34), so the Venus window supports. Venus does not own or occupy the 7th (Aries), so the only reason is karaka. Mars (7th lord) gets no window from this rule.",
+      "derivedFrom": "BPHS 60.1 'with Venus in a kendra or trikona from the lagna, or in the 11th (lābhe vā) ... gives good results', and 70.3 'from Venus, the affairs of marriage'. Libra lagna: Venus in Leo is in house 11, which for Venus counts as supporting; Venus is functionally neutral for Libra (BPHS 34), so the Venus window supports. Venus does not own or occupy the 7th (Aries), so the only reason is karaka. Mars (7th lord) gets no window from this rule. [Amended in M3d (finding F04 of the second independent set): Leo is the Sun's sign, an enemy's for Venus, so 60.1's 'balasaṃyukte' (endowed with strength) is not met; the place supports and the strength does not, so the expected direction is changed from supports to mixed. The rest of the case is unchanged.]",
       "chart": {
         "lagna": "Libra 10",
         "planets": {
@@ -27,7 +27,7 @@
           {
             "level": "MD",
             "lord": "Venus",
-            "direction": "supports",
+            "direction": "mixed",
             "reasons": ["karaka"]
           }
         ],

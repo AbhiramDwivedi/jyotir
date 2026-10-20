@@ -119,6 +119,46 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4680-4684",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "18b-20"
+      },
+      "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
+      "normalisation": "E-text verbatim (lines 4680-4684): «त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् १८ श्भुआ\\!नामपि खेटानां दशा पापफलप्रदा मारकस्थानगानां च मारकेशयुजामपि १९ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा एवं भावेशसम्बन्धादूरनीयं दशाफलम् २०». e-text 'युजम्' read as 'युजाम्'; 'श्भुआ\\!नामपि' as 'शुभानामपि'; 'दूरनीयं' as 'दूहनीयं' (र for ह)",
+      "uncertainReadings": ["'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"],
+      "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1074-1076",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "5"
+      },
+      "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 1074-1076): «नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "2405-2412",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -154,13 +194,14 @@
       "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
     }
   ],
-  "interpretation": "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the same editorial combination as marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature for the lagna, then natal house from the lagna), except that the 11th counts as supporting for Venus, by 60.1's 'lābhe vā'. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
+  "interpretation": "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the four-lean combination of marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature; natal house; company of a 3rd/6th/11th lord, 48.18b; 'śubhānām api', 48.19), with two Venus changes from 60.1: (1) the 11th counts as a good place (+) for Venus ('lābhe vā'), so it is not one of the 48.18b places that override a functional benefic; (2) strength lean (M3d, finding F04): 'balasaṃyukte' (endowed with strength) is a condition of 60.1's good result, so a Venus lacking strength leans - . Before M5 (no Shadbala) a lack of strength is read as debilitated, in an enemy's sign or combust: the markers 18.5 lists beside 'nirbale' and the proxy marriage.yoga.moon-7th-lord-12th-weak-karaka@1 already uses for 18.18's 'balahīna'; a Venus with none of them is not counted weak. The decision tables' positive proxy (own, moolatrikona, exaltation; decision-tables.md OQ-DT-5) is not used here: it gates an extra 'supports' match there, while here strength gates a support the place already gives. So a weak Venus in a good place is 'mixed', not 'supports'. A 3rd/6th/8th placement prevails over Venus's functional-benefic lean and gives 'afflicts' (48.19 'śubhānām api'; M3d, finding F03). Editorial generalisation (M3d): 60.1 speaks of Venus's own sub-period within its own period ('svāntargate śukre'); the rule reads its place and strength conditions for every Venus MD and AD, because activation comes from 32.34 and 70.3, which are not limited to that sub-period, and 60.1 is the only verse that states Venus-specific period conditions. Flagged for the human reviewer. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
     "V3/rules/marriage.karaka.dasha-of-venus/positive-1",
     "V3/rules/marriage.karaka.dasha-of-venus/boundary-1",
     "V3/rules/marriage.karaka.dasha-of-venus/negative-1",
+    "V3/rules/marriage.karaka.dasha-of-venus/boundary-2",
     "V3/rules/marriage.karaka.dasha-of-venus/independent-1"
   ],
   "independentFixture": "V3/rules/marriage.karaka.dasha-of-venus/independent-1",

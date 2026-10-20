@@ -46,7 +46,7 @@ export interface FixtureCase {
   readonly expect: Expectation;
   /** A known disagreement between the verse reading and the rule (second independent set only). */
   readonly expectedFailure?: boolean;
-  /** Finding id for an expected failure (see the file's findings). */
+  /** Finding id: an expected failure, or (without expectedFailure) a resolved finding (see _findings.json). */
   readonly finding?: string;
 }
 

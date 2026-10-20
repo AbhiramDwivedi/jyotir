@@ -179,7 +179,6 @@
           }
         ]
       },
-      "expectedFailure": true,
       "finding": "F05"
     }
   ]

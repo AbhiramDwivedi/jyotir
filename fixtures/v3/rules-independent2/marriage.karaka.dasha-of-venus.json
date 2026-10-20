@@ -87,7 +87,6 @@
           }
         ]
       },
-      "expectedFailure": true,
       "finding": "F03"
     },
     {
@@ -138,7 +137,6 @@
           }
         ]
       },
-      "expectedFailure": true,
       "finding": "F04"
     }
   ]
