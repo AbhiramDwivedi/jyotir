@@ -15,7 +15,10 @@ import type {
   SignIndex,
   VargaChart,
 } from '@jyotir/engine';
+import { functionalNature } from '../functional-nature/index.js';
 import type { FactsView, PlanetView } from '../types.js';
+import { signDignity } from './dignity.js';
+import { naturalNature } from './nature.js';
 
 /** The part of Facts the predict layer reads at all. */
 export type FactsSource = Pick<
@@ -63,6 +66,13 @@ export function factsView(s: FactsSnapshot): FactsView {
       ? undefined
       : ((mod12(sign - a) + 1) as HouseNumber);
   };
+  const d1Signs = Object.fromEntries(GRAHAS.map((g) => [g, s.planets[g].sign])) as Record<
+    Graha,
+    SignIndex
+  >;
+  const aspectors = (hit: (a: Aspect) => boolean): readonly Graha[] => [
+    ...new Set(s.aspects.filter(hit).map((a) => a.from)),
+  ];
   return {
     timeKnown: s.lagnaFrame !== undefined,
     lagnaSign: () => s.lagnaFrame?.lagna.sign,
@@ -95,5 +105,20 @@ export function factsView(s: FactsSnapshot): FactsView {
       anchorSign(frame) === undefined
         ? undefined
         : GRAHAS.filter((g) => houseOf(frame, g) === house),
+    signIn,
+    dignityIn: (frame, g) => {
+      if (frame === 'lagna' || frame === 'moon') return s.planets[g].dignity.state;
+      const sign = vargaSign(frame, g);
+      return sign === undefined ? undefined : signDignity(g, sign);
+    },
+    aspectorsOfSign: (sign) => aspectors((a) => a.target.kind === 'sign' && a.target.sign === sign),
+    aspectorsOfGraha: (g) => aspectors((a) => a.target.kind === 'graha' && a.target.graha === g),
+    conjunctWith: (g) => GRAHAS.filter((o) => o !== g && d1Signs[o] === d1Signs[g]),
+    nature: (g, scheme) => naturalNature(g, d1Signs, s.paksha, scheme),
+    moonWaning: () => s.paksha === 'krishna',
+    functionalNature: (g) => {
+      const lagna = s.lagnaFrame?.lagna.sign;
+      return lagna === undefined ? undefined : functionalNature(lagna, g);
+    },
   };
 }

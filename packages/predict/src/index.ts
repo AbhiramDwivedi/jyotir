@@ -2,6 +2,8 @@ export const PACKAGE = 'predict';
 export * from './types.js';
 export * from './facts/view.js';
 export * from './facts/segments.js';
+export * from './facts/nature.js';
+export * from './facts/dignity.js';
 export * from './family/evaluate.js';
 export * from './family/order.js';
 export * from './family/same-graha.js';

@@ -19,6 +19,10 @@ import type {
   RuleMatch,
   SignIndex,
 } from '@jyotir/engine';
+import type { Nature, NatureScheme } from './facts/nature.js';
+import type { FunctionalNatureEntry } from './functional-nature/types.js';
+
+export type { Nature, NatureScheme } from './facts/nature.js';
 
 export type {
   BaseFact,
@@ -86,6 +90,28 @@ export interface FactsView {
   /** Whole-sign house of a graha in a frame (D9/D10 frames use the graha's varga sign). */
   houseOf(frame: Frame, g: Graha): HouseNumber | undefined;
   occupants(frame: Frame, house: HouseNumber): readonly Graha[] | undefined;
+
+  // --- Helpers added for the M3b rules (docs/handoff/M3b.md section 2) ---
+
+  /** A graha's sign in a frame: D1 for lagna/moon, the varga sign for D9/D10. */
+  signIn(frame: Frame, g: Graha): SignIndex | undefined;
+  /**
+   * Dignity in a frame: the D1 dignity (Facts) for lagna/moon, the sign-level
+   * dignity of the varga sign for D9/D10 (facts/dignity.ts, engine tables).
+   */
+  dignityIn(frame: Frame, g: Graha): DignityState | undefined;
+  /** Grahas casting graha drishti (D1, BPHS 26) on a sign. */
+  aspectorsOfSign(sign: SignIndex): readonly Graha[];
+  /** Grahas casting graha drishti (D1) on a graha. */
+  aspectorsOfGraha(g: Graha): readonly Graha[];
+  /** Other grahas in the same D1 sign. */
+  conjunctWith(g: Graha): readonly Graha[];
+  /** BPHS 3.11 (default) or BJ 2.5b natural nature, incl. the waning Moon and Mercury's company. */
+  nature(g: Graha, scheme?: NatureScheme): Nature | undefined;
+  /** krishna paksha: the waning Moon of BPHS 3.11 / BJ 2.5b (profile north-indian@1). */
+  moonWaning(): boolean;
+  /** Functional nature of a graha for this lagna (BPHS 34); undefined when the time is unknown. */
+  functionalNature(g: Graha): FunctionalNatureEntry | undefined;
 }
 
 /** A rule could not be evaluated because a fact it needs is absent (decision-tables.md section 2 step 1). */
