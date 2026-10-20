@@ -26,3 +26,7 @@ export * from './rules/common.js';
 export { MARRIAGE_RULES } from './rules/marriage/catalog.js';
 export { PERSONALITY_RULES } from './rules/personality/catalog.js';
 export * from './timing/marriage.js';
+export * from './popular/mangal.js';
+export * from './report/content.js';
+export * from './report/build.js';
+export * from './report/render-text.js';

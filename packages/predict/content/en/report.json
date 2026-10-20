@@ -1,0 +1,116 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "contentVersion": "0.1.0-m3b",
+  "entries": [
+    {
+      "id": "timing.marriage.intro",
+      "text": "The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, within the thirty years from {from}. The texts read matters of marriage as more active in them (BPHS 48.1). They are periods, not dates of events, and each carries its own reading.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "verse:BPHS 48.1",
+        "verse:BPHS 70.3"
+      ]
+    },
+    {
+      "id": "timing.marriage.window",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the {parent} mahadasha}}, {start} to {end}: the texts read this period as {direction, select, supports {supportive for marriage} afflicts {testing for marriage} other {pointing both ways for marriage}}{approx, select, yes { (the dates are approximate, because the birth time has a margin)} other {}}.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1"
+      ]
+    },
+    {
+      "id": "timing.marriage.why",
+      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the significator of marriage}}; it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} other {functionally neutral}} for your lagna (BPHS 34.2) and sits in your {house} house.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 48.8"
+      ]
+    },
+    {
+      "id": "timing.marriage.none",
+      "text": "No marriage periods are read without the birth time: the seventh house and its lord are counted from the lagna.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1"]
+    },
+    {
+      "id": "popular.label",
+      "text": "Popular tradition, not in classical texts",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
+    },
+    {
+      "id": "popular.mangal.present",
+      "text": "Counted from {frames}, Mars falls in the first, fourth, seventh, eighth or twelfth house. Popular tradition calls this mangal dosha. The classical rule (BPHS 80.47) counts from the lagna only and is set aside by a benefic's aspect or company; by that rule your chart {classical, select, present {has it} absent {does not have it} other {cannot be judged without the birth time}}.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
+    },
+    {
+      "id": "label.domain.marriage",
+      "text": "Marriage",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.domain.personality",
+      "text": "Personality and constitution",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family",
+      "text": "{family, select, bhava {The house} bhavesh {Its lord} karaka {The significator} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame",
+      "text": "{frame, select, lagna {from the lagna} moon {from the Moon} D9 {in the navamsa} other {in the dashamsa}}{merged, select, yes { (the Moon is in the lagna sign, so both readings are one)} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.state",
+      "text": "{state, select, favourable {Favourable} challenging {Challenging} mixed {Mixed} insufficient {Not enough data} leansfavourable {Leans favourable} leanschallenging {Leans challenging} noindication {No clear indication} other {Silent}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.outweighed",
+      "text": "Outweighed by the finding above it",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.countedUnder",
+      "text": "{frame, select, D9 {Counted once, as vargottama} other {Counted under the lord, the same planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.draft",
+      "text": "Draft: not yet reviewed by a qualified reader",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeSensitive",
+      "text": "This reading changes within the possible range of your birth time.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.lowerRung",
+      "text": "Shown for completeness; a higher-ranking finding decides",
+      "status": "draft",
+      "sourceRefs": []
+    }
+  ]
+}

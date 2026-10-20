@@ -9,9 +9,11 @@
     "typecheck": "tsc -p tsconfig.src.json && tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@jyotir/engine": "workspace:*"
+    "@jyotir/engine": "workspace:*",
+    "intl-messageformat": "10.7.16"
   },
   "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "2.11.2",
     "@stryker-mutator/core": "^10.0.0",
     "@stryker-mutator/vitest-runner": "^10.0.0",
     "@types/node": "^22.20.5",
