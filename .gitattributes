@@ -3,3 +3,4 @@
 *.jpg binary
 *.pdf binary
 *.wasm binary
+packages/swe-wasm/artifact/** -text

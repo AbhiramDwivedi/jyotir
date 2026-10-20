@@ -20,3 +20,6 @@ out/
 coverage/
 private/
 .claude/worktrees
+
+# swe-wasm build cache (downloaded source, extracted tree)
+packages/swe-wasm/.build/

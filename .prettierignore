@@ -9,3 +9,6 @@ pnpm-lock.yaml
 LICENSE
 docs/plan.md
 docs/spec
+
+# Generated WebAssembly build output (byte-exact, hashed in BUILD_INFO.json)
+packages/swe-wasm/artifact/
