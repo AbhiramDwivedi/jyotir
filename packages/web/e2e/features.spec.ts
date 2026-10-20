@@ -160,6 +160,12 @@ test.describe('compatibility', () => {
     await page.goto('about/');
     await page.goto(share);
     await expect(page.getByTestId('compat-total')).toHaveText(shown);
+    // each person's own report (with predict's marriage reading), no combined reading
+    const readings = page.getByTestId('person-readings');
+    await readings.getByRole('link', { name: 'Test Bride: report and marriage reading' }).click();
+    await expect(page).toHaveURL(/\/horoscope\/report\/#v1:[A-Za-z0-9_-]+$/);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Test Bride');
+    await expect(page.getByTestId('domain-marriage').getByTestId('verdict')).toBeVisible();
     expect(errors).toEqual([]);
   });
 
