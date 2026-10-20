@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import type { FullFacts } from '@jyotir/predict/src/api';
 import { computeFixture, NEHRU_SHARE } from '../test/nehru-facts';
 import { omit } from './utils';
-import { compatModel, fmtScore, mangalSpans } from './compat-model';
+import { compatModel, fmtScore, fmtSpan, mangalSpans } from './compat-model';
 
 let nehru: FullFacts;
 let unknownDay: FullFacts;
@@ -54,6 +54,15 @@ describe('compatibility model', () => {
     for (let i = 1; i < day.length; i++) expect(day[i]?.fromLocal).toBe(day[i - 1]?.toLocal);
     const m = compatModel(nehru, unknownDay);
     expect(m.mangal.matches.map((x) => x.classical.state)).toEqual(['insufficient']);
+  });
+
+  it('formats an exact time as one clock time, a window as a range', () => {
+    expect(fmtSpan({ fromLocal: '1889-11-14T23:30:00', toLocal: '1889-11-14T23:30:00' })).toBe(
+      '23:30',
+    );
+    expect(fmtSpan({ fromLocal: '1899-08-01T00:00:00', toLocal: '1899-08-01T01:28:30' })).toBe(
+      '00:00–01:28',
+    );
   });
 
   it('formats half points without a percentage', () => {

@@ -51,8 +51,11 @@ const span = (f: FullFacts, fromUtc: string, toUtc: string): LocalSpan => ({
   toLocal: utcToLocalIso(toUtc, f.resolved.offsetSec),
 });
 
-/** "06:00–06:40" (the clock part; both ends are in the same window). */
-export const fmtSpan = (s: LocalSpan): string => `${fmtClock(s.fromLocal)}–${fmtClock(s.toLocal)}`;
+/** "06:00–06:40" (the clock part); an exact time is one instant: "23:30". */
+export const fmtSpan = (s: LocalSpan): string =>
+  s.fromLocal === s.toLocal
+    ? fmtClock(s.fromLocal)
+    : `${fmtClock(s.fromLocal)}–${fmtClock(s.toLocal)}`;
 
 /** Mangal dosha at one instant of the window. */
 function mangalAt(f: FullFacts, at: string): MangalDosha {
