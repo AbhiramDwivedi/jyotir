@@ -41,4 +41,7 @@ The findings counted from the lagna need the birth time, so they are not shown.
 ### Combinations, read as a second lagna: Favourable
 - Venus, a natural benefic, rules your Moon sign and stands in the fifth house from it, a trikona, one of the houses of fortune. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).
 
+## Popular tradition, not in classical texts
+Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).
+
 Content en@0.2.0-m3c; as of 2026-10-20.
