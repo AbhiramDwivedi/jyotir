@@ -27,7 +27,7 @@
       "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
     }
   ],
-  "interpretation": "As personality.bhavesh.vargottama@1, for the Sun and the Moon as karakas; counted under bhavesh when the karaka is also the lagna lord (section 2.2).",
+  "interpretation": "As personality.bhavesh.vargottama@1, for the Sun and the Moon as karakas; counted under bhavesh when the karaka is also the lagna lord (section 2.2). Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
@@ -46,7 +46,7 @@
     {
       "id": "OQ-DT-6",
       "choice": "no vargottama match for a debilitated or enemy-sign graha",
-      "why": "BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides"
+      "why": "Editorial (decision-tables.md section 3.3, OQ-DT-6; finding F02 of the second independent set): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer."
     }
   ]
 }

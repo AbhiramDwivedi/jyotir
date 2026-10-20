@@ -45,7 +45,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon', 'D9'],
     direction: 'supports',
     sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 7.3', 'BPHS 12.11'],
-    interpretation: `One placement-rung 'supports' match when the 7th lord of the frame occupies the 7th or (lagna and Moon frames only) casts graha drishti on it (11.14 'bhāvo vā patidṛṣṭayuk'). The verse names joining and aspect by the lord as one condition, so one rule and one rung: placement (editorial; OQ-DT-1 ranks aspect below placement, and this keeps the lord's relation to its house level with a benefic occupant). Base fact: (lord, varga of the frame). ${ASPECT} ${MOON_FRAME} ${D9_FRAME}`,
+    interpretation: `One placement-rung 'supports' match when the 7th lord of the frame occupies the 7th or (lagna and Moon frames only) casts graha drishti on it (11.14 'bhāvo vā patidṛṣṭayuk'). The verse names joining and aspect by the lord as one condition, so one rule and one rung: placement (editorial; OQ-DT-1 ranks aspect below placement, and this keeps the lord's relation to its house level with a benefic occupant). Base fact: (lord, varga of the frame). ${ASPECT} ${MOON_FRAME} ${D9_FRAME} Policy (editorial, not in the verse; finding F01 of the second independent set): graha drishti is not read in vargas, so in the D9 frame only the lord's occupation of the D9 7th counts, never its aspect. 11.14 'patidṛṣṭayuk' names the aspect without limiting it to D1, and 7.3a sends wives to the navamsha, so reading the lord's aspect in D9 is a defensible alternative; the engine computes aspects (BPHS 26) for D1 only, and the rule keeps one aspect convention for all rules (marriage.bhava.benefic-aspects-7th@1 is not evaluated in D9 either).`,
   },
   {
     rule: 'marriage.bhava.malefic-in-7th@1',
@@ -181,12 +181,12 @@ export const RECORDS = [
     direction: 'supports',
     sources: ['BJ 1.14'],
     interpretation:
-      "Emitted by the framework (frames/dedupe.ts applyVargottama, decision-tables.md section 3.3), not by a rule function: when the 7th lord (lagna frame) has the same sign in D9 and D1, one dignity-rung 'supports' match with base facts {(lord, D1), (lord, D9)} is added to the lagna frame and the lord's D9 dignity match is dropped. BJ 1.14a calls vargottama navamshas auspicious. No match when the D1 dignity is debilitated or enemy (OQ-DT-6); the graha is still listed.",
+      "Emitted by the framework (frames/dedupe.ts applyVargottama, decision-tables.md section 3.3), not by a rule function: when the 7th lord (lagna frame) has the same sign in D9 and D1, one dignity-rung 'supports' match with base facts {(lord, D1), (lord, D9)} is added to the lagna frame and the lord's D9 dignity match is dropped. BJ 1.14a calls vargottama navamshas auspicious. No match when the D1 dignity is debilitated or enemy (OQ-DT-6); the graha is still listed. Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
     disputes: [
       {
         id: 'OQ-DT-6',
         choice: 'no vargottama match for a debilitated or enemy-sign graha',
-        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+        why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6; finding F02 of the second independent set): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
       },
     ],
   },
@@ -197,12 +197,12 @@ export const RECORDS = [
     direction: 'supports',
     sources: ['BJ 1.14'],
     interpretation:
-      'As marriage.bhavesh.vargottama@1, for Venus as the karaka. If Venus is also the 7th lord, the match counts under bhavesh only (section 2.2).',
+      "As marriage.bhavesh.vargottama@1, for Venus as the karaka. If Venus is also the 7th lord, the match counts under bhavesh only (section 2.2). Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
     disputes: [
       {
         id: 'OQ-DT-6',
         choice: 'no vargottama match for a debilitated or enemy-sign graha',
-        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+        why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6; finding F02 of the second independent set): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
       },
     ],
   },
@@ -390,12 +390,12 @@ export const RECORDS = [
     direction: 'supports',
     sources: ['BJ 1.14'],
     interpretation:
-      "Emitted by the framework (decision-tables.md section 3.3) for the lagna lord when it is vargottama: one dignity-rung 'supports' match {(lord, D1), (lord, D9)} in the lagna frame (BJ 1.14a). Personality evaluates no D9 frame, so nothing is dropped; the D9 chart is read only to find vargottama (handoff M3b A20). No match when the D1 dignity is debilitated or enemy (OQ-DT-6).",
+      "Emitted by the framework (decision-tables.md section 3.3) for the lagna lord when it is vargottama: one dignity-rung 'supports' match {(lord, D1), (lord, D9)} in the lagna frame (BJ 1.14a). Personality evaluates no D9 frame, so nothing is dropped; the D9 chart is read only to find vargottama (handoff M3b A20). No match when the D1 dignity is debilitated or enemy (OQ-DT-6). Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
     disputes: [
       {
         id: 'OQ-DT-6',
         choice: 'no vargottama match for a debilitated or enemy-sign graha',
-        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+        why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6; finding F02 of the second independent set): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
       },
     ],
   },
@@ -406,12 +406,12 @@ export const RECORDS = [
     direction: 'supports',
     sources: ['BJ 1.14'],
     interpretation:
-      'As personality.bhavesh.vargottama@1, for the Sun and the Moon as karakas; counted under bhavesh when the karaka is also the lagna lord (section 2.2).',
+      "As personality.bhavesh.vargottama@1, for the Sun and the Moon as karakas; counted under bhavesh when the karaka is also the lagna lord (section 2.2). Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
     disputes: [
       {
         id: 'OQ-DT-6',
         choice: 'no vargottama match for a debilitated or enemy-sign graha',
-        why: 'BJ 1.14 is silent on a debilitated vargottama graha; the D1 affliction decides',
+        why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6; finding F02 of the second independent set): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
       },
     ],
   },
