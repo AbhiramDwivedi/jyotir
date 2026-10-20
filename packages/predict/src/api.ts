@@ -120,10 +120,12 @@ export type {
   FamilyReport,
   FindingLine,
   FindingRole,
+  ImpactLine,
   PopularBlock,
   ReportOptions,
   TimingLine,
   TimingReport,
+  WhenLine,
 } from './report/build.js';
 export type { ContentLocale, TermUse, Text } from './report/content.js';
 export type { TimingReading } from './timing/marriage.js';

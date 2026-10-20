@@ -2,45 +2,72 @@
  * Plain-text rendering of an AssembledReport (handoff samples, print previews,
  * tests). Reader-facing: no e-text locators, row ids or table versions (those
  * stay in the report data and the Why panels).
+ *
+ * R2: impact first. Each domain opens with its plain headline, "What this means for you" and,
+ * for marriage, "When"; what the web keeps behind a chevron (closed <details>) follows a
+ * "▸" line: the full period list, then "Why we say this" with the technical findings.
  */
-import type { AssembledReport } from './build.js';
+import type { AssembledReport, DomainReport, FamilyReport, TimingReport } from './build.js';
+
+/** The chevron labels, as the web shows them. */
+export const CHEVRON = {
+  why: 'Why we say this',
+  periods: 'All periods and their reasons',
+  popular: 'How this is worked out',
+} as const;
+
+function families(out: string[], fs: readonly FamilyReport[]): void {
+  for (const f of fs) {
+    if (f.lines.length === 0 && f.notes.length === 0 && f.unevaluatedLabels.length === 0) continue;
+    out.push(`#### ${f.title.text}, ${f.frameLabel.text}: ${f.stateLabel.text}`);
+    if (f.stateNote) out.push(f.stateNote.text);
+    for (const l of f.lines) {
+      const label = l.roleLabel?.text ?? '';
+      const role = label
+        ? ` (${label.charAt(0).toLowerCase()}${label.slice(1).replace(/\.$/, '')})`
+        : '';
+      out.push(`- ${l.text.text}${role}`);
+    }
+    for (const n of f.notes) out.push(`- ${n.text}`);
+    for (const u of f.unevaluatedLabels) out.push(`- ${u.text}`);
+    out.push('');
+  }
+}
+
+function when(out: string[], t: TimingReport): void {
+  out.push('When:');
+  if (t.whenNone) out.push(t.whenNone.text);
+  for (const w of t.when) if (w.shown) out.push(`- ${w.text.text}`);
+  out.push('');
+  if (t.lines.length === 0) return;
+  out.push(`▸ ${CHEVRON.periods}`);
+  const later = t.when.filter((w) => !w.shown);
+  for (const w of later) out.push(`- ${w.text.text}`);
+  if (later.length > 0) out.push('');
+  if (t.intro) out.push(t.intro.text);
+  for (const l of t.lines) out.push(`- ${l.text.text} ${l.why.text}`);
+  out.push('');
+}
+
+function domain(out: string[], d: DomainReport, timing: readonly TimingReport[]): void {
+  out.push(`## ${d.title.text}: ${d.headline.text}`);
+  if (d.timeSensitive) out.push(d.timeSensitive.text);
+  out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
+  if (d.domain === 'marriage') for (const t of timing) when(out, t);
+  out.push(`▸ ${CHEVRON.why}`);
+  out.push(`Overall: ${d.stateLabel.text}.`, '', d.summary.text, '');
+  if (d.mergeNote) out.push(d.mergeNote.text, '');
+  if (d.timeNeeded) out.push(d.timeNeeded.text, '');
+  families(out, d.families);
+}
 
 export function renderReportText(r: AssembledReport): string {
   const out: string[] = [];
   const draft = r.domains.some((d) => d.summary.status !== 'reviewed');
   if (draft) out.push('Draft: not yet reviewed by a qualified reader.', '');
-  for (const d of r.domains) {
-    out.push(`## ${d.title.text}: ${d.stateLabel.text}`);
-    if (d.timeSensitive) out.push(d.timeSensitive.text);
-    out.push('', d.summary.text, '');
-    if (d.mergeNote) out.push(d.mergeNote.text, '');
-    if (d.timeNeeded) out.push(d.timeNeeded.text, '');
-    for (const f of d.families) {
-      if (f.lines.length === 0 && f.notes.length === 0 && f.unevaluatedLabels.length === 0)
-        continue;
-      out.push(`### ${f.title.text}, ${f.frameLabel.text}: ${f.stateLabel.text}`);
-      if (f.stateNote) out.push(f.stateNote.text);
-      for (const l of f.lines) {
-        const label = l.roleLabel?.text ?? '';
-        const role = label
-          ? ` (${label.charAt(0).toLowerCase()}${label.slice(1).replace(/\.$/, '')})`
-          : '';
-        out.push(`- ${l.text.text}${role}`);
-      }
-      for (const n of f.notes) out.push(`- ${n.text}`);
-      for (const u of f.unevaluatedLabels) out.push(`- ${u.text}`);
-      out.push('');
-    }
-    if (d.domain === 'marriage')
-      for (const t of r.timing) {
-        out.push('### Periods');
-        if (t.intro) out.push(t.intro.text);
-        if (t.none) out.push(t.none.text);
-        for (const l of t.lines) out.push(`- ${l.text.text} ${l.why.text}`);
-        out.push('');
-      }
-  }
-  out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.text.text, '');
+  for (const d of r.domains) domain(out, d, r.timing);
+  out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.impact.text, '');
+  out.push(`▸ ${CHEVRON.popular}`, r.popularBlock.text.text, '');
   out.push(`Content ${r.contentVersion}; as of ${r.asOf}.`);
   return out.join('\n');
 }

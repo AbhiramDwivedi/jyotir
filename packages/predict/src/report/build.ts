@@ -35,7 +35,7 @@ import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
 import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
-import { catalog, glossary, render, termUses } from './content.js';
+import { catalog, glossary, render, renderImpact, termUses } from './content.js';
 import { familyLineOrder } from './order.js';
 
 export type ReportFacts = FactsSource & Pick<Facts, 'dasha' | 'provenance'>;
@@ -88,10 +88,26 @@ export interface FamilyReport extends FamilyVerdict {
   readonly unevaluatedLabels: readonly Text[];
 }
 
+/**
+ * R2: one sentence of the impact layer ("What this means for you"), in plain words and without
+ * citations: the plain reading (ContentEntry.impact) of a deciding finding, or of the row.
+ */
+export interface ImpactLine {
+  readonly text: Text;
+  /** 'supports' / 'afflicts': from deciding findings; 'overall': the row's own plain line. */
+  readonly side: 'supports' | 'afflicts' | 'overall';
+  /** The rule keys whose deciding findings say this (several when they say the same), or the row id. */
+  readonly from: readonly string[];
+}
+
 export interface DomainReport extends DomainVerdict {
   readonly title: Text;
   readonly summary: Text;
   readonly stateLabel: Text;
+  /** R2: the state in plain words ("Some real support, some strain"), shown as the headline. */
+  readonly headline: Text;
+  /** R2: two to four plain sentences, what helps first, then what needs care, then the row's line. */
+  readonly impact: readonly ImpactLine[];
   /** Set when other instants of the birth-time window give another state. */
   readonly timeSensitive?: Text;
   /** Set once when findings could not be read for want of the birth time. */
@@ -111,6 +127,25 @@ export interface TimingLine {
   readonly locator: string;
 }
 
+/**
+ * R2: one plain line of 'When' ("1912 to 1932: a supportive stretch for marriage matters"). Periods
+ * read the same way are merged: one nested in another, or one following straight on.
+ */
+export interface WhenLine {
+  readonly text: Text;
+  readonly startUtc: string;
+  readonly endUtc: string;
+  readonly direction: TimingReading['direction'];
+  /** Running at asOf. */
+  readonly current: boolean;
+  /** Inside an earlier line of the list that reads differently. */
+  readonly within: boolean;
+  /** Shown before the chevron: the current lines and the next ones, at most three in all. */
+  readonly shown: boolean;
+  /** Indices into TimingReport.lines of the periods this line stands for. */
+  readonly periods: readonly number[];
+}
+
 export interface TimingReport {
   readonly domain: 'marriage';
   /** Absent when no period is listed. */
@@ -118,6 +153,10 @@ export interface TimingReport {
   /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
   readonly lines: readonly TimingLine[];
   readonly none?: Text;
+  /** R2: the periods in plain words, merged where they read the same. */
+  readonly when: readonly WhenLine[];
+  /** R2: the plain form of `none`. */
+  readonly whenNone?: Text;
 }
 
 export interface PopularBlock {
@@ -125,6 +164,8 @@ export interface PopularBlock {
   readonly mangal: PopularMangal;
   /** popular.mangal.present, or popular.mangal.absent when no point counted has it. */
   readonly text: Text;
+  /** R2: the plain reading of the same entry, shown first. */
+  readonly impact: Text;
 }
 
 export interface AssembledReport extends Report {
@@ -677,6 +718,91 @@ export function timingSource(
   };
 }
 
+/** R2: how many plain period lines show before the chevron. */
+export const WHEN_SHOWN = 3;
+
+/**
+ * R2: the plain 'When' lines. A period nested in a listed one that reads the same is part of it;
+ * a period of the same reading that starts by the year the previous line ends (the precision the
+ * lines are given in) extends it, unless it sits inside a line that reads otherwise. The current lines
+ * and the next ones show (at most WHEN_SHOWN); the rest wait behind the chevron.
+ */
+export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: number): WhenLine[] {
+  interface Item {
+    start: number;
+    end: number;
+    direction: TimingReading['direction'];
+    approx: boolean;
+    within: boolean;
+    periods: number[];
+  }
+  const order = lines
+    .map((l, i) => ({
+      l,
+      i,
+      start: Date.parse(l.window.startUtc),
+      end: Date.parse(l.window.endUtc),
+    }))
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const items: Item[] = [];
+  for (const { l, i, start, end } of order) {
+    const direction = l.window.direction;
+    const outer = items.filter((x) => x.start <= start && end <= x.end);
+    const same = outer.find((x) => x.direction === direction);
+    if (same) {
+      same.periods.push(i);
+      same.approx ||= l.window.approximate;
+      continue;
+    }
+    const last = items[items.length - 1];
+    if (
+      last &&
+      outer.length === 0 &&
+      last.direction === direction &&
+      new Date(start).getUTCFullYear() <= new Date(last.end).getUTCFullYear()
+    ) {
+      last.end = Math.max(last.end, end);
+      last.periods.push(i);
+      last.approx ||= l.window.approximate;
+      continue;
+    }
+    items.push({
+      start,
+      end,
+      direction,
+      approx: l.window.approximate,
+      within: outer.length > 0,
+      periods: [i],
+    });
+  }
+  const isCurrent = (x: Item) => x.start <= asOfMs && asOfMs < x.end;
+  const current = items.filter(isCurrent);
+  const next = items.filter((x) => x.start > asOfMs);
+  const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
+  return items.map((x) => {
+    const start = year(new Date(x.start).toISOString());
+    const end = year(new Date(x.end).toISOString());
+    return {
+      text: renderImpact(cat, 'timing.marriage.window', {
+        start,
+        end,
+        single: start === end ? 'yes' : 'no',
+        current: isCurrent(x) ? 'yes' : 'no',
+        within: x.within ? 'yes' : 'no',
+        direction: x.direction,
+        approx: x.approx ? 'yes' : 'no',
+      }),
+      startUtc: new Date(x.start).toISOString(),
+      endUtc: new Date(x.end).toISOString(),
+      direction: x.direction,
+      current: isCurrent(x),
+      within: x.within,
+      shown: shown.has(x),
+      periods: [...x.periods].sort((a, b) => a - b),
+    };
+  });
+}
+
 function timingReport(
   cat: Catalog,
   windows: readonly TimingReading[],
@@ -702,15 +828,18 @@ function timingReport(
       why,
     };
   });
+  const noneId = !timeKnown
+    ? 'timing.marriage.none'
+    : lines.length === 0
+      ? 'timing.marriage.empty'
+      : undefined;
   return {
     domain: 'marriage',
     ...(lines.length > 0 ? { intro: render(cat, 'timing.marriage.intro', { from }) } : {}),
     lines,
-    ...(!timeKnown
-      ? { none: render(cat, 'timing.marriage.none') }
-      : lines.length === 0
-        ? { none: render(cat, 'timing.marriage.empty', { from }) }
-        : {}),
+    ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
+    when: whenLines(cat, lines, asOfMs),
+    ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
 
@@ -770,6 +899,18 @@ export function popularText(cat: Catalog, mangal: PopularMangal, view?: FactsVie
     frames: frameList(mangal.frames, and),
     classical,
     reason,
+  });
+}
+
+/** R2: the popular block's plain first sentence, from the same entry as its text. */
+export function popularImpact(cat: Catalog, mangal: PopularMangal): Text {
+  if (!mangal.present)
+    return renderImpact(cat, 'popular.mangal.absent', {
+      classical: mangal.classical === 'absent' ? 'absent' : 'unknown',
+    });
+  return renderImpact(cat, 'popular.mangal.present', {
+    classical:
+      mangal.classical === 'absent' && mangal.inMangalHouse ? 'cancelled' : mangal.classical,
   });
 }
 
@@ -894,6 +1035,95 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
     families: d.families.map((f) => ({ ...f, lines: f.lines.map(redo) })),
   }));
 }
+
+/** R2: at most this many sentences in a domain's impact layer. */
+export const IMPACT_MAX_SENTENCES = 4;
+
+/** "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ". */
+const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
+
+/**
+ * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
+ * for or against), each said once however many findings share it, what helps first and then
+ * what needs care, then the row's own plain line. A finding that holds over only part of the
+ * birth-time window says so. With findings on both sides, both sides are said.
+ */
+export function domainImpact(
+  cat: Catalog,
+  row: string,
+  families: readonly FamilyReport[],
+  gender: string,
+): ImpactLine[] {
+  interface Said {
+    /** The plain sentence: the key it is said once by. */
+    readonly text: Text;
+    stable: boolean;
+    readonly from: string[];
+  }
+  const overall = renderImpact(cat, `row.${row}`, { gender });
+  const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
+  for (const f of families)
+    for (const l of familyLineOrder(f).deciding) {
+      const side = l.match.direction;
+      if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
+      const text = renderImpact(cat, `rule.${l.ruleKey}`, LATER.get(l)?.args ?? { gender });
+      const stable = l.certainty === 'stable';
+      const prior = sides[side].find((x) => x.text.text === text.text);
+      if (!prior) {
+        sides[side].push({ text, stable, from: [l.ruleKey] });
+        continue;
+      }
+      if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
+      prior.stable ||= stable;
+    }
+  type Picked = ImpactLine & { readonly stable: boolean };
+  const pickFor = (room: number): Picked[] => {
+    const [s, a] = [sides.supports, sides.afflicts];
+    let nS = Math.min(s.length, room);
+    let nA = Math.min(a.length, room);
+    if (s.length > 0 && a.length > 0) {
+      // Both sides: one of each, and any place left to the side with more to say.
+      const spare = Math.max(0, room - 2);
+      const toA = a.length > s.length;
+      nS = Math.min(s.length, 1 + (toA ? 0 : spare));
+      nA = Math.min(a.length, 1 + (toA ? spare : 0));
+    }
+    const pick = (xs: readonly Said[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
+      xs.slice(0, n).map((x) => ({ text: x.text, side, from: x.from, stable: x.stable }));
+    return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
+  };
+  // A finding holding over only part of the birth-time window says so. When every sentence is
+  // such a finding, one lead sentence says it for all of them rather than each in turn.
+  const allUnsure = (xs: readonly Picked[]) => xs.length >= 2 && xs.every((x) => !x.stable);
+  const room = Math.min(3, IMPACT_MAX_SENTENCES - sentenceCount(overall.text));
+  let picked = pickFor(room);
+  let lead = false;
+  if (allUnsure(picked) && allUnsure(pickFor(room - 1))) {
+    picked = pickFor(room - 1);
+    lead = true;
+  }
+  const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
+    side,
+    from,
+    text:
+      lead || stable
+        ? text
+        : {
+            ...text,
+            text: render(cat, 'label.dependsOnTime', { text: lowerInitial(text.text) }).text,
+          },
+  });
+  return [
+    ...(lead
+      ? [{ text: render(cat, 'label.impactDependsOnTime'), side: 'overall' as const, from: [] }]
+      : []),
+    ...picked.map(said),
+    { text: overall, side: 'overall', from: [row] },
+  ];
+}
+
+const sentenceCount = (t: string): number =>
+  t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
 
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
 export function summaryClauses(
@@ -1097,6 +1327,8 @@ export function buildReport(
         ),
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
+      headline: render(cat, 'label.headline', { state: stateKey(v.state) }),
+      impact: domainImpact(cat, v.decisionRow, families, gender),
       ...(altStates.length > 0
         ? {
             timeSensitive: render(cat, 'label.timeSensitive', {
@@ -1124,6 +1356,7 @@ export function buildReport(
     label: render(cat, 'popular.label'),
     mangal,
     text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
+    impact: popularImpact(cat, mangal),
   };
   const timingReports = [
     timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),
