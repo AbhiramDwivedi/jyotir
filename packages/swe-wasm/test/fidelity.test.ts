@@ -33,7 +33,7 @@ interface Fixture {
   cases: FixtureCase[];
 }
 
-const fx = readFixture<Fixture>('v2/swe.json');
+const fx = readFixture('v2/swe.json') as Fixture;
 const BODY_IDS: Record<string, BodyId> = {
   sun: Body.SUN,
   moon: Body.MOON,

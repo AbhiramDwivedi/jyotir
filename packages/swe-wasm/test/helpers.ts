@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 
 /** Reads a JSON file from the repo-root fixtures/ directory. The caller states the shape. */
-export function readFixture<T>(relPath: string): T {
+export function readFixture(relPath: string): unknown {
   const url = new URL(`../../../fixtures/${relPath}`, import.meta.url);
-  return JSON.parse(readFileSync(url, 'utf8')) as unknown as T;
+  return JSON.parse(readFileSync(url, 'utf8'));
 }
 
 /** Smallest absolute difference between two angles, degrees. */
