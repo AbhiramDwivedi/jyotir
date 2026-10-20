@@ -3,6 +3,7 @@
 Vedic (Jyotish) birth-chart engine, migrating to a static TypeScript site (see `docs/plan.md`). The Python engine is frozen under `reference/python/` as an implementation-fidelity oracle.
 
 ## Commands
+
 - Merge gate: `pnpm verify` (format check + lint + typecheck + dependency-cruiser + vitest + Python tests). `scripts/verify.sh` does the same for agents. No GitHub Actions; the merge gate is `pnpm verify`.
 - Python (from `reference/python/`): `uv run horoscope chart ... [--style north|south] [--pdf]` / `uv run horoscope match GROOM BRIDE [--pdf]` / `uv run horoscope pdf SLUG [--style ...] [-o PATH]`. Tests: `cd reference/python && uv run pytest -q`.
 - TypeScript: `pnpm test` (vitest), `pnpm lint`, `pnpm typecheck`, `pnpm depcruise`, `pnpm format`.
@@ -19,6 +20,7 @@ Vedic (Jyotish) birth-chart engine, migrating to a static TypeScript site (see `
 - Python outputs go to `reference/python/charts/`, the geocode cache to `reference/python/data/places.json` (both git-ignored).
 
 ## Layout
+
 - `packages/` pnpm workspace, `@jyotir/*`, dependencies one-way and enforced by dependency-cruiser: `swe-wasm` <- `engine` <- `predict` <- `web`; `tzdata` is a build-step data package. `engine`, `predict` and `swe-wasm` may not import react/next or DOM globals. Currently stubs (M0a); `web` has no Next.js yet.
 - `reference/python/` the frozen Python engine (below). `docs/spec/` specs (owned by the spec agent), `docs/adr/` ADRs 0001-0012, `docs/plan.md` the plan, `docs/handoff/` per-milestone handoffs.
 - Licences: code AGPL-3.0 (`LICENSE`); rule content catalogs and translations CC BY-SA 4.0 (`LICENSE-CONTENT.md`).
@@ -31,5 +33,6 @@ Vedic (Jyotish) birth-chart engine, migrating to a static TypeScript site (see `
 - Tests check against independent facts (published charts, textbook tables), never the code's own output.
 
 ## Testing rules
+
 - Differential tests against `reference/python` are 'fidelity' tests for ported features only and never count as correctness evidence; correctness tests use independent facts.
 - Never push to `main`; work on branches. No GitHub Actions workflows.
