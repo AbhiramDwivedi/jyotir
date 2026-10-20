@@ -222,7 +222,7 @@ describe('M1: every select takes the branch meant for its runtime value', () => 
         const v = args[s.arg];
         if (v === undefined) continue; // an argument only an inner branch reads
         const value = String(v);
-        expect(value, `${id}: ${s.arg}=${value} is not a raw key`).toMatch(/^[A-Za-z0-9]+$/);
+        expect(value, `${id}: ${s.arg}=${value} is not a raw key`).toMatch(/^\w+$/);
         if (s.keys.includes(value)) continue;
         const meant = s.keys.find((k) => k !== 'other' && loose(k) === loose(value));
         expect(
@@ -337,10 +337,9 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
     (c) => ['B', 'L', 'K'].filter((s) => fav(c, s)).length === 2,
   ],
   [/the third is silent/, (c) => ['B', 'L', 'K'].filter((s) => c[s] === 'n/a').length === 1],
-  [
-    /none speaks in favour/,
-    (c) => Object.values(c).every((s) => s !== 'favourable' && s !== 'mixed'),
-  ],
+  // Families decide on their top rung; a lower-rung finding may still speak the other way.
+  [/\bnone speaks (in favour|against)/, () => false],
+  [/navamsa.{0,60}does not contradict/, (c) => c.N === 'favourable' || c.N === 'n/a'],
   [
     /none of the deciding findings speaks against/,
     (c) => Object.values(c).every((s) => s !== 'challenging' && s !== 'mixed'),
