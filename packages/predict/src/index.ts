@@ -13,3 +13,4 @@ export * from './decision/engine.js';
 export * from './decision/validate.js';
 export * from './decision/tables/marriage.js';
 export * from './decision/tables/personality.js';
+export * from './functional-nature/index.js';
