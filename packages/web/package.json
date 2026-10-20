@@ -6,7 +6,7 @@
   "scripts": {
     "assets": "node scripts/copy-assets.mjs",
     "dev": "node scripts/copy-assets.mjs && next dev --webpack",
-    "build": "node scripts/copy-assets.mjs && next build --webpack && node scripts/postbuild-csp.mjs",
+    "build": "node scripts/copy-assets.mjs && next build --webpack && node scripts/postbuild-flatten-rsc.mjs && node scripts/postbuild-csp.mjs",
     "serve": "node scripts/serve.mjs",
     "budget": "node scripts/check-budget.mjs",
     "e2e": "node scripts/e2e.mjs",
