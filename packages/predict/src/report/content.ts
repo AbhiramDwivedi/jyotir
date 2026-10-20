@@ -4,6 +4,7 @@
  * MessageFormat (FormatJS intl-messageformat). STYLE.md governs the text.
  */
 import { IntlMessageFormat } from 'intl-messageformat';
+import enGlossary from '../../content/en/glossary.json';
 import enReport from '../../content/en/report.json';
 import enRows from '../../content/en/rows.json';
 import enRules from '../../content/en/rules.json';
@@ -60,9 +61,47 @@ export interface Text {
 
 export type Args = Readonly<Record<string, string | number>>;
 
+type RenderTracer = (id: string, args: Args) => void;
+let tracer: RenderTracer | undefined;
+/** Test hook: observe every render's entry id and arguments; undefined stops it. */
+export function traceRenders(t: RenderTracer | undefined): void {
+  tracer = t;
+}
+
 export function render(cat: Catalog, id: string, args: Args = {}): Text {
+  tracer?.(id, args);
   const e = cat.entries.get(id);
   if (!e) throw new Error(`no ${cat.locale} content for ${id}`);
   const out = new IntlMessageFormat(e.text, cat.locale).format(args);
   return { id, text: String(out), status: e.status };
+}
+
+/** A glossary entry (content/<locale>/glossary.json): a term the report uses, explained once. */
+export interface GlossaryEntry {
+  readonly id: string;
+  readonly term: string;
+  /** The Sanskrit or Hindi term. */
+  readonly sanskrit: string;
+  /** One plain line. */
+  readonly text: string;
+  /** Patterns (regular expression sources, case-insensitive) that mark the term in report text. */
+  readonly match: readonly string[];
+  readonly status: ReviewStatus;
+  readonly sourceRefs: readonly string[];
+}
+
+const GLOSSARY: Readonly<Record<ContentLocale, readonly GlossaryEntry[]>> = {
+  en: enGlossary.entries.map((e) => ({ ...e, status: asStatus(e.status) })),
+};
+
+export function glossary(locale: ContentLocale): readonly GlossaryEntry[] {
+  return GLOSSARY[locale];
+}
+
+/** Glossary ids whose term occurs in any of `texts`, in glossary order. */
+export function glossaryIdsIn(locale: ContentLocale, texts: readonly string[]): string[] {
+  const all = texts.join('\n');
+  return glossary(locale)
+    .filter((g) => g.match.some((m) => new RegExp(m, 'i').test(all)))
+    .map((g) => g.id);
 }

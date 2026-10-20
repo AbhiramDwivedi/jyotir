@@ -1,0 +1,195 @@
+{
+  "locale": "en",
+  "kind": "glossary",
+  "entries": [
+    {
+      "id": "glossary.lagna",
+      "term": "Lagna",
+      "sanskrit": "lagna (लग्न)",
+      "text": "The sign rising on the eastern horizon at your birth; it is the first house, and the other houses are counted from it.",
+      "match": ["\\blagna\\b", "\\brising sign\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.2"]
+    },
+    {
+      "id": "glossary.rashi",
+      "term": "Rashi, the Moon sign",
+      "sanskrit": "rashi (राशि), chandra rashi",
+      "text": "The sign the Moon occupied at your birth; houses are also counted from it as a second point of view.",
+      "match": ["\\bMoon sign\\b", "\\bfrom your Moon\\b", "\\brashi\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house",
+      "term": "House",
+      "sanskrit": "bhava (भाव)",
+      "text": "One of the twelve divisions of the chart, each ruling a part of life; here each house is one whole sign.",
+      "match": ["\\bhouses?\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.lord",
+      "term": "Lord",
+      "sanskrit": "adhipati, -pa (अधिपति)",
+      "text": "The planet that rules the sign on a house; the house is read partly through its lord's condition.",
+      "match": ["\\blord\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.karaka",
+      "term": "Karaka",
+      "sanskrit": "karaka (कारक)",
+      "text": "The planet that signifies a matter by nature, whatever the chart: Venus for marriage, the Sun for the self, the Moon for the mind.",
+      "match": ["\\bkaraka\\b", "\\bsignificator\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 32.34"]
+    },
+    {
+      "id": "glossary.benefic-malefic",
+      "term": "Benefic and malefic",
+      "sanskrit": "saumya (सौम्य), krura (क्रूर)",
+      "text": "By nature Jupiter, Venus, the waxing Moon and Mercury are benefics; the Sun, Mars, Saturn, Rahu and Ketu are malefics. The Moon counts as a malefic when waning, and Mercury when it shares a sign with a malefic.",
+      "match": ["\\bbenefics?\\b", "\\bmalefics?\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 3.11"]
+    },
+    {
+      "id": "glossary.functional",
+      "term": "Functional benefic and malefic",
+      "sanskrit": "the role of a planet by the houses it rules",
+      "text": "A planet's role for a particular rising sign, set by the houses it rules rather than by its nature; it decides how its periods read.",
+      "match": ["\\bfunctional\\b", "\\bby rulership\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 34.2"]
+    },
+    {
+      "id": "glossary.exalted",
+      "term": "Exalted",
+      "sanskrit": "uchcha (उच्च)",
+      "text": "The sign where a planet is at its strongest.",
+      "match": ["\\bexalt\\w*\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.debilitated",
+      "term": "Debilitated",
+      "sanskrit": "neecha (नीच)",
+      "text": "The sign opposite a planet's exaltation, where it is at its weakest.",
+      "match": ["\\bdebilitat\\w*\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.own-sign",
+      "term": "Own sign",
+      "sanskrit": "svakshetra (स्वक्षेत्र)",
+      "text": "A sign the planet itself rules; a planet there is comfortable and strong.",
+      "match": ["\\bown sign\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.moolatrikona",
+      "term": "Moolatrikona",
+      "sanskrit": "moolatrikona (मूलत्रिकोण)",
+      "text": "A stretch of one of a planet's signs where it is stronger than in its own sign, below exaltation.",
+      "match": ["\\bmoolatrikona\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.friend-enemy",
+      "term": "Friend's and enemy's sign",
+      "sanskrit": "mitra-, shatru-kshetra",
+      "text": "A sign ruled by a planet that is friendly or hostile to the one placed in it; an enemy's sign weakens a planet.",
+      "match": ["\\benemy\\b", "\\bfriend\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.combust",
+      "term": "Combust",
+      "sanskrit": "asta (अस्त)",
+      "text": "Too close to the Sun to be seen; a combust planet loses much of its good.",
+      "match": ["\\bcombust\\w*\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.aspect",
+      "term": "Aspect",
+      "sanskrit": "drishti (दृष्टि)",
+      "text": "A planet's glance on a house or planet: every planet looks at the seventh sign from it, and Mars, Jupiter and Saturn at others too.",
+      "match": ["\\baspect\\w*\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.navamsa",
+      "term": "Navamsa (D9)",
+      "sanskrit": "navamsha (नवांश)",
+      "text": "The ninth-division chart, which Parashara uses to read marriage.",
+      "match": ["\\bnavamsa\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 7.3"]
+    },
+    {
+      "id": "glossary.vargottama",
+      "term": "Vargottama",
+      "sanskrit": "vargottama (वर्गोत्तम)",
+      "text": "A planet in the same sign in the navamsa as in the birth chart, a placement counted as auspicious.",
+      "match": ["\\bvargottama\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 1.14"]
+    },
+    {
+      "id": "glossary.kendra",
+      "term": "Kendra",
+      "sanskrit": "kendra (केन्द्र)",
+      "text": "The four angles: the first, fourth, seventh and tenth houses.",
+      "match": ["\\bkendras?\\b", "\\bangles\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.trikona",
+      "term": "Trikona",
+      "sanskrit": "trikona (त्रिकोण)",
+      "text": "The houses of fortune: the first, fifth and ninth.",
+      "match": ["\\btrikonas?\\b", "\\bhouses of fortune\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.dasha",
+      "term": "Mahadasha and antardasha",
+      "sanskrit": "mahadasha (महादशा), antardasha (अन्तर्दशा)",
+      "text": "The planetary periods of the Vimshottari scheme: each mahadasha is ruled by one planet and divided into antardashas ruled by each planet in turn.",
+      "match": ["\\bmahadasha\\b", "\\bantardasha\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.bphs",
+      "term": "BPHS (Parashara)",
+      "sanskrit": "Brihat Parashara Hora Shastra",
+      "text": "The classical Sanskrit treatise on astrology ascribed to the sage Parashara; cited as BPHS chapter.verse.",
+      "match": ["\\bBPHS\\b", "\\bParashara\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.brihat-jataka",
+      "term": "Brihat Jataka (Varahamihira)",
+      "sanskrit": "Brihat Jataka (बृहज्जातक)",
+      "text": "Varahamihira's classical treatise on birth charts, of the sixth century.",
+      "match": ["\\bBrihat Jataka\\b", "\\bVarahamihira\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    }
+  ]
+}

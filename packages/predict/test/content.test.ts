@@ -43,20 +43,47 @@ const VERSE_KEYS = new Set(
 const ROWS = new Set([...MARRIAGE_TABLE.rows, ...PERSONALITY_TABLE.rows].map((r) => r.id));
 
 /** Arguments buildReport passes, per entry id prefix. */
+const RULE_ARGS = [
+  'graha',
+  'Graha',
+  'grahaKey',
+  'lord',
+  'Lord',
+  'lordKey',
+  'dignity',
+  'house',
+  'houseKind',
+  'frame',
+  'gender',
+  'how',
+  'nature',
+  'associate',
+];
 const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
-  [/^row\./, ['gender']],
-  [/^rule\./, ['graha', 'Graha', 'lord', 'Lord', 'dignity', 'house', 'frame', 'gender', 'how']],
-  [/^timing\.marriage\.intro$/, ['from']],
+  [/^row\./, ['gender', 'clauses']],
+  [/^rule\./, RULE_ARGS],
+  [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
+  [/^cause\./, RULE_ARGS],
+  [/^timing\.marriage\.(intro|empty)$/, ['from']],
   [
     /^timing\.marriage\.window$/,
-    ['level', 'lord', 'parent', 'start', 'end', 'direction', 'approx'],
+    ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
   ],
-  [/^timing\.marriage\.why$/, ['Lord', 'why', 'fn', 'house']],
-  [/^popular\.mangal\.present$/, ['frames', 'classical']],
-  [/^label\.family$/, ['family']],
-  [/^label\.frame$/, ['frame', 'merged']],
+  [/^timing\.marriage\.why$/, ['Lord', 'why', 'fn', 'gloss', 'house', 'inSeventh']],
+  [/^popular\.mangal\.present$/, ['houses', 'frames', 'classical', 'reason', 'both']],
+  [/^popular\.mangal\.from$/, ['first', 'house', 'frame']],
+  [/^popular\.mangal\.reason$/, ['conj', 'hasConj', 'asp', 'hasAsp', 'both']],
+  [/^summary\.part$/, ['domain', 'part']],
+  [/^summary\.clause$/, ['side', 'parts', 'plural', 'domain']],
+  [/^label\.family$/, ['domain', 'family', 'frame']],
+  [/^label\.frame$/, ['frame', 'family', 'domain']],
   [/^label\.state$/, ['state']],
-  [/^label\.countedUnder$/, ['frame']],
+  [/^label\.stateAlt$/, ['state', 'alts']],
+  [/^label\.outweighed$/, ['by']],
+  [/^label\.sameGraha$/, [...RULE_ARGS, 'domain']],
+  [/^label\.timeSensitive$/, ['alts']],
+  [/^label\.timeNeeded$/, ['domain']],
+  [/^label\.(dependsOnTime|alternative)$/, ['text']],
   [/^label\.unevaluated$/, ['count', 'code']],
   [/^(timing\.marriage\.none|popular\.label|label\.)/, []],
 ];
@@ -90,14 +117,24 @@ function branches(els: readonly MessageFormatElement[]): string {
 const SAMPLE_RULE_ARGS = {
   graha: 'Mars',
   Graha: 'Mars',
+  grahaKey: 'Mars',
   lord: 'the Sun',
   Lord: 'The Sun',
+  lordKey: 'Sun',
   dignity: 'own',
   house: 'sixth',
+  houseKind: 'none',
   frame: 'lagna',
   gender: 'other',
   how: 'joins',
+  nature: 'mercury',
+  associate: 'the Sun and Mars',
 };
+/** The longest clause list a summary can carry (every input on some side). */
+const SAMPLE_CLAUSES =
+  'Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain; your navamsa pulls both ways';
+/** Rows whose first sentences are templated from the family verdicts (M10). */
+const TEMPLATED = /^row\.(MAR|PER)-(98c?|99)$/;
 
 const words = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 
@@ -112,8 +149,20 @@ describe('content lint: the patterns themselves', () => {
     ['A favorable period.', 'American spelling'],
     ['The texts speak of longevity here.', 'banned word'],
     ['The universe has a plan.', 'banned phrase'],
+    ["A tendency to concern over the wife's health.", 'spouse health'],
+    ['Strain on the health or well-being of your husband.', 'spouse health'],
+    ['The engine computed this from your chart.', 'software talk'],
+    ['Enter it with its margin of error.', 'software talk'],
+    ['Antardasha of Mars within the the Sun mahadasha.', 'doubled word'],
   ])('rejects %s', (text, kind) => {
     expect(lintProblems(text).join('; ')).toContain(kind);
+  });
+  it('allows health far from any spouse word', () => {
+    expect(
+      lintProblems(
+        'Parashara links a strong lagna lord with bodily comfort and health. Marriage, he says, is read from the seventh house, which shows the spouse.',
+      ),
+    ).toEqual([]);
   });
   it('accepts a measured sentence and a noun list', () => {
     expect(
@@ -188,14 +237,17 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
   });
 
   it('passes the banned-pattern lint in every select branch', () => {
-    expect(lintProblems(branches(ast))).toEqual([]);
+    // Branches are joined side by side here, so doubled words are checked on rendered text only.
+    expect(lintProblems(branches(ast)).filter((p) => !p.startsWith('doubled word'))).toEqual([]);
   });
 
   it('has the shape STYLE.md asks for', () => {
     if (id.startsWith('row.')) {
-      const n = words(render(cat, id, { gender: 'other' }).text);
-      expect(n, `${id}: ${String(n)} words`).toBeGreaterThanOrEqual(60);
-      expect(n, `${id}: ${String(n)} words`).toBeLessThanOrEqual(120);
+      const n = words(render(cat, id, { gender: 'other', clauses: SAMPLE_CLAUSES }).text);
+      // M10: the mixed summaries stay near 70 words even with the longest clause list.
+      const [min, max] = /-99$/.test(id) ? [40, 75] : TEMPLATED.test(id) ? [50, 100] : [60, 120];
+      expect(n, `${id}: ${String(n)} words`).toBeGreaterThanOrEqual(min);
+      expect(n, `${id}: ${String(n)} words`).toBeLessThanOrEqual(max);
     }
     if (id.startsWith('rule.')) {
       const text = render(cat, id, SAMPLE_RULE_ARGS).text;

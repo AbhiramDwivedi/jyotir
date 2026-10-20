@@ -4,67 +4,71 @@
   "entries": [
     {
       "id": "rule.marriage.bhava.benefic-in-7th@1",
-      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}. A benefic in the house of marriage is read as support for married happiness (BPHS 11.14).",
+      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.benefic-in-7th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.marriage.bhava.benefic-aspects-7th@1",
-      "text": "{Graha} aspects the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}. The texts count a benefic's aspect on a house as protecting its affairs (BPHS 11.15).",
+      "text": "{Graha} aspects the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.benefic-aspects-7th@1", "verse:BPHS 11.15"]
     },
     {
       "id": "rule.marriage.bhava.lord-in-or-aspecting-7th@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {how, select, joins {occupies} other {aspects}} its own house. A house watched over by its own lord is read as well kept (BPHS 11.14).",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {how, select, joins {occupies its own house{frame, select, D9 { in the navamsa} other {}}} other {aspects its own house}}. Parashara reads a house watched over by its own lord as well kept (BPHS 11.14).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.lord-in-or-aspecting-7th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.marriage.bhava.malefic-in-7th@1",
-      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}. The texts read a malefic in the house of marriage as a source of strain in married life (BPHS 18.16).",
+      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. {nature, select, waningmoon {As a malefic in the house of marriage, Parashara reads it} mercury {As a malefic in the house of marriage, Parashara reads it} other {Parashara reads a malefic in the house of marriage}} as a source of strain in married life (BPHS 18.16).",
       "status": "draft",
-      "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 18.16"]
+      "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 3.11", "verse:BPHS 18.16"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-own-or-exalted@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. The texts promise full happiness from the {gender, select, male {wife} female {husband} other {spouse}} when this is so (BPHS 18.1).",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara promises full happiness from the {gender, select, male {wife} female {husband} other {spouse}} when this is so (BPHS 18.1).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-own-or-exalted@1", "verse:BPHS 18.1"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-debilitated-or-enemy@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}. The texts read this as a weakness in what marriage brings, including a tendency to concern over the {gender, select, male {wife's} female {husband's} other {spouse's}} health (BPHS 18.5).",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {frame, select, D9 {is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}} there, in the navamsa} other {is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}}}. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-debilitated-or-enemy@1", "verse:BPHS 18.5"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-combust@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. The texts count combustion as an affliction (BPHS 18.5), and here it outweighs any dignity the lord has.",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara counts combustion as an affliction of the seventh lord (BPHS 18.5), and here it outweighs any dignity the lord has.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-combust@1", "verse:BPHS 18.5"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-in-dusthana@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house and is not in its own sign or exaltation. The texts read this as a tendency to strain in the {gender, select, male {wife's} female {husband's} other {spouse's}} health or well-being (BPHS 18.2).",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}, and is not in its own sign or exaltation. The texts read this as strain in married life, often from circumstances outside the home (BPHS 18.2).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-in-dusthana@1", "verse:BPHS 18.2"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-with-benefic@1",
-      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong and has a benefic beside it or looking on it. The texts associate this with prosperity and good standing through marriage (BPHS 18.4).",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong and has a benefic beside it or looking on it. Parashara links this with prosperity and good standing through marriage (BPHS 18.4).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-benefic@1", "verse:BPHS 18.4"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}. The texts read a malefic beside the seventh lord as strain in married life, more so when the lord is weak (BPHS 18.16).",
+      "text": "{Graha} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
       "status": "draft",
-      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-malefic@1", "verse:BPHS 18.16"]
+      "sourceRefs": [
+        "rule:marriage.bhavesh.7th-lord-with-malefic@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 18.16"
+      ]
     },
     {
       "id": "rule.marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
-      "text": "{Lord}, lord of the seventh house of your navamsa, is {dignity, select, exalted {exalted} other {in its own sign}} there. The navamsa is the chart the texts use for marriage (BPHS 7.3), and a dignified seventh lord in it supports married happiness.",
+      "text": "{Lord}, lord of the seventh house of your navamsa, is {dignity, select, exalted {exalted} other {in its own sign}} there, in the navamsa. Parashara reads marriage in the navamsa (BPHS 7.3), and a dignified seventh lord there supports married happiness.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
@@ -74,13 +78,13 @@
     },
     {
       "id": "rule.marriage.karaka.venus-dignified@1",
-      "text": "Venus, the significator of marriage, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D9 { in your navamsa} other {}}. The texts grade a planet so placed as giving much of its good (Brihat Jataka 20.11).",
+      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D9 { in your navamsa} other {}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-dignified@1", "verse:BJ 20.11", "verse:BPHS 32.34"]
     },
     {
       "id": "rule.marriage.karaka.venus-debilitated-or-enemy@1",
-      "text": "Venus, the significator of marriage, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D9 { in your navamsa} other {}}. The texts give little good from a planet so placed (Brihat Jataka 20.11), and a weak significator lessens ease in marriage.",
+      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D9 { in your navamsa} other {}}. Varahamihira gives little good from a planet so placed (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.venus-debilitated-or-enemy@1",
@@ -90,106 +94,119 @@
     },
     {
       "id": "rule.marriage.karaka.venus-combust@1",
-      "text": "Venus is combust, too close to the Sun. The texts treat the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Venus holds.",
+      "text": "Venus is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Venus holds.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-combust@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.marriage.karaka.benefic-in-7th-from-venus@1",
-      "text": "{Graha} occupies the seventh sign from Venus. The texts also read the {gender, select, male {wife} female {husband} other {spouse}} from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage.",
+      "text": "{Graha} occupies the seventh sign from Venus. Parashara also reads the {gender, select, male {wife} female {husband} other {spouse}} from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.benefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
     },
     {
       "id": "rule.marriage.karaka.malefic-in-7th-from-venus@1",
-      "text": "{Graha} occupies the seventh sign from Venus. The texts read the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
+      "text": "{Graha} occupies the seventh sign from Venus{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
       "status": "draft",
-      "sourceRefs": ["rule:marriage.karaka.malefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
+      "sourceRefs": [
+        "rule:marriage.karaka.malefic-in-7th-from-venus@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 32.23"
+      ]
     },
     {
       "id": "rule.marriage.yoga.moon-7th-lord-12th-weak-karaka@1",
-      "text": "The Moon is in your seventh house, its lord {lord} is in the twelfth, and Venus is weak. The texts name this combination as one that withholds ease in marriage (BPHS 18.18), so married life calls for patience.",
+      "text": "The Moon is in your seventh house, its lord {lord} is in the twelfth, and Venus is weak. Parashara names this combination as one that withholds ease in marriage (BPHS 18.18), so married life calls for patience.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.yoga.moon-7th-lord-12th-weak-karaka@1", "verse:BPHS 18.18"]
     },
     {
       "id": "rule.marriage.bhavesh.vargottama@1",
-      "text": "{Graha}, lord of your seventh house, holds the same sign in the navamsa as in the birth chart (vargottama). The texts call such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
+      "text": "{Graha}, lord of your seventh house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.marriage.karaka.vargottama@1",
-      "text": "Venus holds the same sign in the navamsa as in the birth chart (vargottama), a placement the texts call auspicious (Brihat Jataka 1.14).",
+      "text": "Venus holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.personality.bhava.benefic-in-1st@1",
-      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. The texts say a benefic there gives good looks and ease of body (BPHS 12.4).",
+      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. Parashara links a benefic there with good looks and bodily comfort (BPHS 12.4).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.personality.bhava.malefic-in-1st@1",
-      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. The texts associate a malefic there with plainer looks and less ease of body (BPHS 12.4).",
+      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).",
       "status": "draft",
-      "sourceRefs": ["rule:personality.bhava.malefic-in-1st@1", "verse:BPHS 12.4"]
+      "sourceRefs": [
+        "rule:personality.bhava.malefic-in-1st@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 12.4"
+      ]
     },
     {
       "id": "rule.personality.bhava.benefic-aspects-1st@1",
-      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}. The texts count a benefic's aspect there as giving ease of body (BPHS 12.4).",
+      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.personality.bhava.malefic-aspects-1st-without-benefic@1",
-      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it. The texts read this as reduced ease of body, as a tendency (BPHS 12.3).",
+      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhava.malefic-aspects-1st-without-benefic@1",
+        "verse:BPHS 3.11",
         "verse:BPHS 12.3"
       ]
     },
     {
       "id": "rule.personality.bhavesh.lord-own-or-exalted@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. The texts grade a planet so placed as giving much of its good (Brihat Jataka 20.11), here to your constitution and bearing.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11), here to your constitution and bearing.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-own-or-exalted@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.personality.bhavesh.lord-debilitated-or-enemy@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. The texts associate this with a tendency to ailments (BPHS 12.2); it is a tendency, not a diagnosis.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-debilitated-or-enemy@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.personality.bhavesh.lord-combust@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. The texts count this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. Parashara counts this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-combust@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.personality.bhavesh.lord-in-kendra-or-trikona@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, a kendra or trikona. The texts say this gives lasting ease of body (BPHS 12.1).",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara says this always gives bodily comfort (BPHS 12.1).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-in-kendra-or-trikona@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.personality.bhavesh.lord-in-dusthana@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it. The texts read this as taking away some ease of body (BPHS 12.1).",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, one of the difficult houses. Parashara reads this as taking away some bodily comfort (BPHS 12.1).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-in-dusthana@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.personality.bhavesh.lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}. The texts read this lord in a malefic's company as reducing ease of body (BPHS 12.1).",
+      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
       "status": "draft",
-      "sourceRefs": ["rule:personality.bhavesh.lord-with-malefic@1", "verse:BPHS 12.1"]
+      "sourceRefs": [
+        "rule:personality.bhavesh.lord-with-malefic@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 12.1"
+      ]
     },
     {
       "id": "rule.personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
-      "text": "{Lord}, a natural benefic, rules {frame, select, lagna {your lagna} other {your Moon sign}} and stands in the {house} house from it. The texts associate this with intelligence and the regard of people in authority (BPHS 12.5).",
+      "text": "{Lord}, a natural benefic, rules {frame, select, lagna {your lagna} other {your Moon sign}} and stands in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
@@ -198,7 +215,7 @@
     },
     {
       "id": "rule.personality.karaka.sun-or-moon-dignified@1",
-      "text": "{graha, select, Sun {The Sun, significator of the self,} other {The Moon, significator of the mind,}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. The texts grade a planet so placed as giving much of its good (Brihat Jataka 20.11).",
+      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-dignified@1",
@@ -208,7 +225,7 @@
     },
     {
       "id": "rule.personality.karaka.sun-or-moon-debilitated-or-enemy@1",
-      "text": "{graha, select, Sun {The Sun, significator of the self,} other {The Moon, significator of the mind,}} is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. The texts give little good from a planet so placed (Brihat Jataka 20.11).",
+      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Varahamihira gives little good from a planet so placed (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-debilitated-or-enemy@1",
@@ -218,15 +235,114 @@
     },
     {
       "id": "rule.personality.bhavesh.vargottama@1",
-      "text": "{Graha}, lord of your lagna, holds the same sign in the navamsa as in the birth chart (vargottama), a placement the texts call auspicious (Brihat Jataka 1.14).",
+      "text": "{Graha}, lord of your lagna, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.personality.karaka.vargottama@1",
-      "text": "{Graha} holds the same sign in the navamsa as in the birth chart (vargottama), a placement the texts call auspicious (Brihat Jataka 1.14).",
+      "text": "{Graha} holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
       "status": "draft",
       "sourceRefs": ["rule:personality.karaka.vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "collapse.marriage.bhava.benefic-in-7th@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}} as well (BPHS 11.14).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhava.benefic-in-7th@1", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "collapse.marriage.bhava.benefic-aspects-7th@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}} as well (BPHS 11.15).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhava.benefic-aspects-7th@1", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "collapse.marriage.bhava.malefic-in-7th@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}} as well (BPHS 18.16).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 18.16"]
+    },
+    {
+      "id": "collapse.marriage.bhavesh.7th-lord-with-malefic@1",
+      "text": "{Grahas} also {plural, select, yes {share} other {shares}} a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}} (BPHS 18.16).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-malefic@1", "verse:BPHS 18.16"]
+    },
+    {
+      "id": "collapse.marriage.karaka.benefic-in-7th-from-venus@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} the seventh sign from Venus as well (BPHS 32.23).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.benefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
+    },
+    {
+      "id": "collapse.marriage.karaka.malefic-in-7th-from-venus@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} the seventh sign from Venus as well (BPHS 32.23).",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.malefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
+    },
+    {
+      "id": "collapse.personality.bhava.benefic-in-1st@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.personality.bhava.malefic-in-1st@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhava.malefic-in-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.personality.bhava.benefic-aspects-1st@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.personality.bhava.malefic-aspects-1st-without-benefic@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.3).",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:personality.bhava.malefic-aspects-1st-without-benefic@1",
+        "verse:BPHS 12.3"
+      ]
+    },
+    {
+      "id": "collapse.personality.bhavesh.lord-with-malefic@1",
+      "text": "{Grahas} also {plural, select, yes {share} other {shares}} a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}} (BPHS 12.1).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-with-malefic@1", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "collapse.personality.karaka.sun-or-moon-dignified@1",
+      "text": "{Grahas} {plural, select, yes {are} other {is}} dignified as well (Brihat Jataka 20.11).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-dignified@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "collapse.personality.karaka.sun-or-moon-debilitated-or-enemy@1",
+      "text": "{Grahas} {plural, select, yes {are} other {is}} weak by sign as well (Brihat Jataka 20.11).",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-debilitated-or-enemy@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "cause.marriage.bhavesh.7th-lord-combust@1",
+      "text": "{lord}'s combustion",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-combust@1"]
+    },
+    {
+      "id": "cause.marriage.karaka.venus-combust@1",
+      "text": "the combustion of Venus",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.venus-combust@1"]
+    },
+    {
+      "id": "cause.personality.bhavesh.lord-combust@1",
+      "text": "{lord}'s combustion",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-combust@1"]
     }
   ]
 }

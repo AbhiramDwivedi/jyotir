@@ -26,8 +26,37 @@ function adjectiveTriad(s: string): string | undefined {
   return undefined;
 }
 
+/** S7: software talk does not belong in reader text. */
+const SOFTWARE =
+  /\b(engine|computed|compute|computes|computing|software|algorithm\w*|margin of error|database)\b/i;
+
+/** M8 (plan section 2): no statement about a spouse's health. 'health' within 8 words of a spouse word. */
+export function healthNearSpouse(text: string): string | undefined {
+  const words = text.toLowerCase().match(/[a-z']+/g) ?? [];
+  const spouse =
+    /^(spouse|spouses|spouse's|wife|wife's|wives|husband|husband's|husbands|partner|partner's|partners)$/;
+  for (let i = 0; i < words.length; i++) {
+    if (!/^health/.test(words[i] ?? '')) continue;
+    const near = words.slice(Math.max(0, i - 8), i + 9);
+    const hit = near.find((w) => spouse.test(w));
+    if (hit) return `${words[i] ?? ''} ... ${hit}`;
+  }
+  return undefined;
+}
+
+/** M2: the same word twice in a row ("the the Sun"). */
+export function doubledWord(text: string): string | undefined {
+  return /\b(\w+)\s+\1\b/i.exec(text)?.[0];
+}
+
 export function lintProblems(text: string): string[] {
   const p: string[] = [];
+  const sw = SOFTWARE.exec(text);
+  if (sw) p.push(`software talk "${sw[0]}"`);
+  const h = healthNearSpouse(text);
+  if (h) p.push(`spouse health "${h}"`);
+  const dw = doubledWord(text);
+  if (dw) p.push(`doubled word "${dw}"`);
   const w = BANNED_WORDS.exec(text);
   if (w) p.push(`banned word "${w[0]}"`);
   for (const re of BANNED_PHRASES) if (re.test(text)) p.push(`banned phrase ${String(re)}`);

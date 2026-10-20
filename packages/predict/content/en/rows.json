@@ -4,111 +4,111 @@
   "entries": [
     {
       "id": "row.MAR-00",
-      "text": "Without a birth time the lagna cannot be fixed, and marriage is read from the seventh house counted from the lagna (BPHS 11.8). This section therefore gives no overall judgement. What can be read without the time is shown below: the seventh house counted from your Moon sign, and the condition of Venus, the significator of marriage. Treat these as partial indications only. If you can find the time of birth, even approximately, enter it with its margin of error and the full reading will follow.",
+      "text": "Without a birth time the lagna cannot be fixed, and Parashara counts the house of marriage from the lagna (BPHS 11.8). So no overall judgement is given here. What can be read without the time follows: the seventh house counted from your Moon sign, and the condition of Venus, the karaka (significator) of marriage. Take these as partial indications. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
       "status": "draft",
       "sourceRefs": ["row:MAR-00", "verse:BPHS 11.8"]
     },
     {
       "id": "row.MAR-01",
-      "text": "One of the facts this reading needs could not be worked out for your chart, so no overall judgement on marriage is given. Usually this is the navamsa (the ninth-division chart), which needs a reliable birth time, or a condition the engine does not yet compute. The findings that could be read are listed below with their reasons. Read them as individual indications rather than as a verdict until the missing part is available.",
+      "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on marriage is given. Most often this is the navamsa (the ninth-division chart), which needs a reliable birth time, or a condition this report does not yet read. The findings that could be read are listed below with their reasons. Take them as separate indications rather than a verdict until the missing part is available.",
       "status": "draft",
       "sourceRefs": ["row:MAR-01"]
     },
     {
       "id": "row.MAR-02",
-      "text": "Your chart speaks well for marriage. The seventh house is supported, its lord is well placed, and Venus, the significator of marriage, is in good condition; the navamsa (the ninth-division chart) does not contradict them. The texts read such a chart as promising happiness from the {gender, select, male {wife} female {husband} other {spouse}} and a settled married life (BPHS 18.1). In practice this tends to show as a partner who adds to your standing and comfort, and a home that grows steadier with the years. The periods listed below show when these indications are most active.",
+      "text": "Your chart speaks well for marriage. The seventh house, its lord and Venus, the karaka of marriage, are all well disposed, and the navamsa (the ninth-division chart) does not overturn them. Parashara promises happiness from the {gender, select, male {wife} female {husband} other {spouse}} when the lord of the seventh is strong (BPHS 18.1). In practice this tends to show as a partner who adds to your standing and comfort. The findings below give the reason for each part, and the periods show when these indications are most active.",
       "status": "draft",
       "sourceRefs": ["row:MAR-02", "verse:BPHS 18.1", "verse:BPHS 18.4", "verse:BPHS 11.14"]
     },
     {
       "id": "row.MAR-03",
-      "text": "Your chart shows marriage as an area that asks for patience. Of the three main indicators (the seventh house, its lord and Venus), at least two are under strain, none speaks in favour, and the navamsa (the ninth-division chart) confirms the picture. The texts associate such placements with delay or disagreement, and with a {gender, select, male {wife} female {husband} other {spouse}} whose health or circumstances need care (BPHS 18.16). This describes a tendency, not a fixed outcome. The findings below say exactly where the strain lies, and the periods show when it is most likely to be felt.",
+      "text": "Your chart shows marriage as an area that asks for patience. Of the three main indicators (the seventh house, its lord and Venus), at least two are under strain, none speaks in favour, and the navamsa (the ninth-division chart) confirms the picture. Parashara names malefics on the seventh house or its lord as a source of strain in married life (BPHS 18.16), and the findings below show which kind of strain applies here. This describes a tendency, not a fixed fate. The periods show when it is most likely to be felt.",
       "status": "draft",
       "sourceRefs": ["row:MAR-03", "verse:BPHS 18.16", "verse:BPHS 11.15", "verse:BPHS 11.16"]
     },
     {
       "id": "row.MAR-04",
-      "text": "All three main indicators of marriage in your chart, the seventh house, its lord and Venus, are under strain, and the navamsa (the ninth-division chart) does not offset them. The texts read this as a part of life that needs more effort than most: agreement may come slowly, and married life may meet difficulties that call for patience and practical care (BPHS 18.5). It is a description of tendencies, not a sentence passed on you. The findings below give the reason for each indication, and the periods show when they are most active.",
+      "text": "All three main indicators of marriage in your chart, the seventh house, its lord and Venus, are under strain, and the navamsa (the ninth-division chart) does not offset them. Parashara reads a weak seventh lord as a weakness in what marriage brings (BPHS 18.5): agreement may come slowly, and married life may meet difficulties that call for patience and practical care. This is a description of tendencies, not a fixed fate. The findings below give the reason for each, and the periods show when they are most active.",
       "status": "draft",
       "sourceRefs": ["row:MAR-04", "verse:BPHS 18.5", "verse:BPHS 18.16"]
     },
     {
       "id": "row.MAR-05",
-      "text": "Your chart is favourable for marriage. Two of the three main indicators, among the seventh house, its lord and Venus, are well disposed, the third is silent, and the navamsa (the ninth-division chart) agrees with them. The texts take the well-being of a house from the support of benefics and of its own lord (BPHS 11.14), and nothing here speaks against it. Married life is likely to bring you steadiness and contentment, in the ways the findings below describe. The periods listed show when these indications are most active.",
+      "text": "Your chart is favourable for marriage. Two of the three main indicators, among the seventh house, its lord and Venus, are well disposed, the third is silent, and the navamsa (the ninth-division chart) agrees with them. Parashara says a house prospers when benefics or its own lord support it (BPHS 11.14), and none of the deciding findings speaks against it here. Married life is likely to bring you steadiness and contentment, in the ways the findings below describe. The periods listed show when these indications are most active.",
       "status": "draft",
       "sourceRefs": ["row:MAR-05", "verse:BPHS 11.14", "verse:BPHS 11.15"]
     },
     {
       "id": "row.MAR-97",
-      "text": "None of the classical indicators read here (the seventh house, its lord and Venus, in the birth chart and the navamsa) points either way for marriage in your chart. The rules therefore give no lean. This is not a poor sign. It means that married life is shaped more by the periods you pass through, and by your own choices, than by a marked natal indication. The periods below show when matters of marriage are most active, and each is read on its own merits.",
+      "text": "None of the classical indicators read here (the seventh house, its lord and Venus, in the birth chart and the navamsa) points either way for marriage in your chart, so this reading gives no lean. That is not a poor sign. It means married life is shaped more by the periods you pass through, and by your own choices, than by a marked indication at birth. The periods below show when matters of marriage are most active, and each is read on its own merits.",
       "status": "draft",
       "sourceRefs": ["row:MAR-97"]
     },
     {
       "id": "row.MAR-98",
-      "text": "Your chart leans favourably on marriage. Some indicators speak well (see the findings below) and none speaks against, though not enough of them align for a full favourable reading. The texts would read this as a sound basis: married life tends to go well in the area where the supporting factor lies, and the silent factors neither help nor hinder. The periods listed below, when the relevant planets are active, are the times these indications are most likely to show.",
+      "text": "Your chart leans favourably on marriage. {clauses}, and none of the deciding findings speaks against it, though not enough indicators align for a full favourable reading. The silent factors neither help nor hinder. Married life tends to go well in the area where the support lies, and the findings below give the reasons. The periods listed show when that support is most active.",
       "status": "draft",
       "sourceRefs": ["row:MAR-98"]
     },
     {
       "id": "row.MAR-98c",
-      "text": "Your chart leans towards difficulty in marriage. One or more indicators are under strain and none speaks in favour, though the strain is not broad enough for a full challenging reading. The texts read such a placement as a particular point of friction rather than a general obstacle, and the findings below show where it lies. With patience and care in that area, married life can run steadily. The periods listed show when the indication is most active.",
+      "text": "Your chart leans towards difficulty in marriage. {clauses}, and none of the deciding findings speaks in favour, though the strain is not broad enough for a full challenging reading. Such a placement is a particular point of friction rather than a general obstacle, and the findings below show where it lies. With patience in that area, married life can run steadily. The periods listed show when the indication is most active.",
       "status": "draft",
       "sourceRefs": ["row:MAR-98c"]
     },
     {
       "id": "row.MAR-99",
-      "text": "Your chart gives a mixed picture of marriage, and this reading does not average it away. Some indicators speak well and others point to strain; both are real, and both are listed below with their reasons. The texts judge each factor on its own (BPHS 11.14), so expect married life to show both sides: support where the favourable findings lie, and effort where the challenging ones do. The periods listed below show which side is likely to be more active at a given time.",
+      "text": "Your chart gives a mixed picture of marriage. {clauses}. Parashara weighs each factor on its own (BPHS 11.14): expect support where the favourable findings lie and patience where the others do. The findings below give the reasons, and the periods show which side is more active when.",
       "status": "draft",
-      "sourceRefs": ["row:MAR-99", "verse:BPHS 11.14", "verse:BPHS 11.16"]
+      "sourceRefs": ["row:MAR-99", "verse:BPHS 11.14"]
     },
     {
       "id": "row.PER-00",
-      "text": "Without a birth time the lagna, the rising sign, cannot be fixed, and the texts read your body and temperament from it (BPHS 11.2). No overall judgement is given here. The reading from your Moon sign is shown below as a partial guide to your temperament, together with the condition of the Sun and the Moon. If you can find the time of birth, even approximately, enter it with its margin of error and the full reading will follow.",
+      "text": "Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads body and temperament from it (BPHS 11.2). So no overall judgement is given here. The reading from your Moon sign is shown below as a partial guide to your temperament, with the condition of the Sun and the Moon. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
       "status": "draft",
       "sourceRefs": ["row:PER-00", "verse:BPHS 11.2"]
     },
     {
       "id": "row.PER-01",
-      "text": "One of the facts this reading needs could not be worked out for your chart, so no overall judgement on your temperament and constitution is given. The findings that could be read are listed below with their reasons; read them as individual indications. The missing part is usually a condition the engine does not yet compute, and the reading will be completed when it is available.",
+      "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on your temperament and constitution is given. The findings that could be read are listed below with their reasons; take them as separate indications. The missing part is usually a condition this report does not yet read, and the reading will be completed when it is available.",
       "status": "draft",
       "sourceRefs": ["row:PER-01"]
     },
     {
       "id": "row.PER-02",
-      "text": "Your lagna and its lord are well disposed. The texts say that a lagna lord in a kendra or trikona gives ease of body, and that benefics on the lagna give good looks and comfort (BPHS 12.1). You are likely to have a sound constitution and a steady temperament, and the Sun and the Moon do not contradict this. People tend to find you approachable and dependable. Health is read here only as a tendency: the chart inclines you towards resilience rather than frequent complaint.",
+      "text": "Your lagna lord is well disposed, and nothing on the lagna itself speaks against it. Parashara links a well-placed lagna lord with bodily comfort and health (BPHS 12.1), and the Sun and the Moon do not contradict this. You are likely to have a sound constitution and a steady temperament. Health is read here only as a tendency: the chart inclines you towards resilience rather than frequent complaint. The findings below say which placements give this reading.",
       "status": "draft",
       "sourceRefs": ["row:PER-02", "verse:BPHS 12.1", "verse:BPHS 12.4", "verse:BPHS 12.5"]
     },
     {
       "id": "row.PER-03",
-      "text": "Your lagna lord is under strain, and nothing on the lagna offsets it. The texts associate an afflicted lagna lord with reduced ease of body and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care, and a temperament that turns inward under pressure. This is a tendency, not a diagnosis. The findings below say where the strain lies, and the Sun and Moon findings show which parts of your nature remain steady.",
+      "text": "Your lagna lord is under strain, and nothing on the lagna itself outweighs it. Parashara links an afflicted lagna lord with less bodily comfort and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care and steady habits. This is a tendency, not a diagnosis. The findings below say where the strain lies, and which placements, if any, ease it.",
       "status": "draft",
       "sourceRefs": ["row:PER-03", "verse:BPHS 12.1", "verse:BPHS 12.2", "verse:BPHS 12.3"]
     },
     {
       "id": "row.PER-97",
-      "text": "Neither the lagna nor its lord shows a marked condition in your chart, and the Sun and the Moon are in ordinary signs. The classical rules used here therefore give no lean either way. Your temperament is then read less from the lagna and more from the planets that are strong elsewhere in the chart, which this report does not yet cover. Nothing here points to a difficulty, and nothing marks out a particular strength.",
+      "text": "Neither the lagna nor its lord shows a marked condition in your chart, and the Sun and the Moon are in ordinary signs, so the classical rules used here give no lean either way. Your temperament is then read less from the lagna and more from the planets that are strong elsewhere in the chart, which this report does not yet cover. Nothing here points to a difficulty, and nothing marks out a particular strength.",
       "status": "draft",
       "sourceRefs": ["row:PER-97"]
     },
     {
       "id": "row.PER-98",
-      "text": "Your lagna leans favourably. Some indicators speak well of your constitution and bearing (see the findings below) and none speaks against, though they fall short of a full favourable reading. The texts would read this as a sound foundation: you are likely to carry yourself well and to recover steadily from strain, above all in the area where the supporting factor lies. The silent factors neither help nor hinder.",
+      "text": "Your lagna leans favourably. {clauses}, and none of the deciding findings speaks against it, though they fall short of a full favourable reading. You are likely to carry yourself well and to recover steadily from strain, above all in the area where the support lies. The silent factors neither help nor hinder, and the findings below give the reasons.",
       "status": "draft",
       "sourceRefs": ["row:PER-98"]
     },
     {
       "id": "row.PER-98c",
-      "text": "Your lagna leans towards strain. One or more indicators are afflicted and none speaks in favour, though not broadly enough for a full challenging reading. The texts read this as a particular point to look after rather than a general weakness. The findings below show where it lies, and care and regular habits in that area tend to keep it in check. Health is read here only as a tendency, never as a diagnosis.",
+      "text": "Your lagna leans towards strain. {clauses}, and none of the deciding findings speaks in favour, though not broadly enough for a full challenging reading. This is a particular point to look after rather than a general weakness. The findings below show where it lies, and regular habits in that area tend to keep it in check. Health is read here only as a tendency, never as a diagnosis.",
       "status": "draft",
       "sourceRefs": ["row:PER-98c"]
     },
     {
       "id": "row.PER-99",
-      "text": "Your lagna gives a mixed picture: some indicators speak well of your constitution and temperament, and others point to strain. This reading keeps both. The texts judge each factor on its own (BPHS 12.1), so expect both sides to show in your nature: ease and confidence where the favourable findings lie, and a need for care where the challenging ones do. The findings below give the reason for each.",
+      "text": "Your lagna gives a mixed picture. {clauses}. Parashara weighs each factor on its own (BPHS 12.1), so expect ease where the favourable findings lie and a need for care where the others do. The findings below give the reason for each.",
       "status": "draft",
-      "sourceRefs": ["row:PER-99", "verse:BPHS 12.1", "verse:BPHS 12.4"]
+      "sourceRefs": ["row:PER-99", "verse:BPHS 12.1"]
     }
   ]
 }
