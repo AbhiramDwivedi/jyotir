@@ -57,8 +57,10 @@
     "V3/rules/marriage.karaka.benefic-in-7th-from-venus/positive-1",
     "V3/rules/marriage.karaka.benefic-in-7th-from-venus/negative-1",
     "V3/rules/marriage.karaka.benefic-in-7th-from-venus/boundary-1",
-    "V3/rules/marriage.karaka.benefic-in-7th-from-venus/positive-2"
+    "V3/rules/marriage.karaka.benefic-in-7th-from-venus/positive-2",
+    "V3/rules/marriage.karaka.benefic-in-7th-from-venus/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

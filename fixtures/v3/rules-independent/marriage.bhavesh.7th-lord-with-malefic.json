@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-malefic@1",
+  "verse": "BPHS 18.16, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 18.16 'when ... its lord is joined with malefic grahas (tatpatau ... pāpagrahasamanvite)', from the Moon by 12.11a. Moon in Leo (waning, 285 deg ahead of the Sun): 7th from the Moon is Aquarius, lord Saturn, which sits in Leo with Rahu and the Moon. Rahu is malefic company: one match. Saturn is not its own company, and the waning Moon is the frame's anchor, not company.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 20",
+          "Moon": "Leo 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Pisces 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Leo 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

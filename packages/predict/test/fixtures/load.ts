@@ -23,6 +23,7 @@ export type Expectation =
   | 'insufficient'
   | { readonly matches: readonly ExpectedMatch[] }
   | { readonly match: boolean; readonly listed: boolean; readonly graha: Graha }
+  | { readonly present: boolean; readonly frames: readonly string[]; readonly classical: string }
   | {
       readonly windows?: readonly ExpectedWindow[];
       readonly absent?: readonly ExpectedWindow[];
@@ -35,10 +36,12 @@ export interface FixtureCase {
   readonly frame: Frame;
   /** The verse clause the case is written from. */
   readonly derivedFrom: string;
+  /** A named base with overrides, or a full chart (independent fixtures). */
   readonly chart: {
-    readonly base: string;
+    readonly base?: string;
     readonly lagna?: string | null;
     readonly set?: Partial<Record<Graha, string>>;
+    readonly planets?: PositionSpec['planets'];
   };
   readonly expect: Expectation;
 }
@@ -47,7 +50,9 @@ export interface FixtureFile {
   readonly file: string;
   readonly rule: string; // rule key
   readonly verse: string;
-  readonly runner: 'rule' | 'vargottama' | 'timing';
+  readonly runner: 'rule' | 'vargottama' | 'timing' | 'popular';
+  /** Set on files written by a separate agent that did not see the rule code (plan section 11). */
+  readonly author?: string;
   readonly cases: readonly FixtureCase[];
 }
 
@@ -63,20 +68,33 @@ const BASES = (
   }
 ).bases;
 
-export const FIXTURE_FILES: readonly FixtureFile[] = readdirSync(FIXTURE_DIR)
-  .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
-  .sort()
-  .map((f) => ({
-    file: f,
-    ...(JSON.parse(readFileSync(FIXTURE_DIR + f, 'utf8')) as Omit<FixtureFile, 'file'>),
-  }));
+/** Written by a separate agent from the verse and the record only (plan section 11). */
+export const INDEPENDENT_DIR = repoFile('fixtures/v3/rules-independent/');
+
+const readDir = (dir: string): FixtureFile[] =>
+  readdirSync(dir)
+    .filter((f) => f.endsWith('.json') && !f.startsWith('_'))
+    .sort()
+    .map((f) => ({
+      file: f,
+      ...(JSON.parse(readFileSync(dir + f, 'utf8')) as Omit<FixtureFile, 'file'>),
+    }));
+
+export const FIXTURE_FILES: readonly FixtureFile[] = readDir(FIXTURE_DIR);
+export const INDEPENDENT_FILES: readonly FixtureFile[] = readDir(INDEPENDENT_DIR);
 
 /** id -> (file, case) over every fixture file. */
 export const FIXTURE_CASES: ReadonlyMap<string, { file: FixtureFile; case: FixtureCase }> = new Map(
-  FIXTURE_FILES.flatMap((file) => file.cases.map((c) => [c.id, { file, case: c }])),
+  [...FIXTURE_FILES, ...INDEPENDENT_FILES].flatMap((file) =>
+    file.cases.map((c) => [c.id, { file, case: c }]),
+  ),
 );
 
 export function chartOf(c: FixtureCase): PositionSpec {
+  if (c.chart.base === undefined) {
+    if (!c.chart.planets) throw new Error(`${c.id}: chart has neither base nor planets`);
+    return { ...(c.chart.lagna ? { lagna: c.chart.lagna } : {}), planets: c.chart.planets };
+  }
   const base = BASES[c.chart.base];
   if (!base) throw new Error(`unknown base ${c.chart.base}`);
   const lagna = c.chart.lagna === undefined ? base.lagna : c.chart.lagna;

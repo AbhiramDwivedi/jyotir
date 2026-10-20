@@ -99,8 +99,10 @@
     "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/positive-1",
     "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/negative-1",
     "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/boundary-1",
-    "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/positive-2"
+    "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/positive-2",
+    "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

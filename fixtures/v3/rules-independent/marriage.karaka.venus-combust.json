@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.karaka.venus-combust@1",
+  "verse": "BJ 20.11, BPHS 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 '... or gone to the Sun (arkagaiḥ), the good is ... fruitless'. Venus at Taurus 2 (own sign) is 7.0 deg from the Sun at Aries 25, under Venus's orb (10 direct, 8 retrograde) although in a different sign, so Venus is combust.",
+      "chart": {
+        "lagna": "Virgo 10",
+        "planets": {
+          "Sun": "Aries 25",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 2",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

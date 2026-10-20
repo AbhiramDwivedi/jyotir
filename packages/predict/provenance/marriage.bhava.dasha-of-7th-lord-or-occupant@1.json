@@ -179,8 +179,10 @@
     "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/negative-1",
     "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-1",
     "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/positive-2",
-    "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/insufficient-1"
+    "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/insufficient-1",
+    "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

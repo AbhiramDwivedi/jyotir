@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1, 7.3a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.d9-7th-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "BPHS 18.1 'when the lord of the wife's house is in its own sign or exaltation', in the navamsha by 7.3a. Ascendant Taurus 8 falls in the Pisces navamsha, so the D9 7th is Virgo, lord Mercury. Mercury at Aries 18 (neutral sign in D1, not vargottama) has its navamsha in Virgo, its own and exaltation sign.",
+      "chart": {
+        "lagna": "Taurus 8",
+        "planets": {
+          "Sun": "Pisces 25",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 10",
+          "Mercury": "Aries 18",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aquarius 20",
+          "Saturn": "Libra 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D9"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -82,8 +82,10 @@
     "V3/rules/marriage.karaka.venus-dignified/boundary-1",
     "V3/rules/marriage.karaka.venus-dignified/boundary-2",
     "V3/rules/marriage.karaka.venus-dignified/positive-2",
-    "V3/rules/marriage.karaka.venus-dignified/time-unknown-1"
+    "V3/rules/marriage.karaka.venus-dignified/time-unknown-1",
+    "V3/rules/marriage.karaka.venus-dignified/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.venus-dignified/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

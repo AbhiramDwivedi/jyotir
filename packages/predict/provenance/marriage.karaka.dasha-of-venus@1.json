@@ -159,8 +159,10 @@
   "tests": [
     "V3/rules/marriage.karaka.dasha-of-venus/positive-1",
     "V3/rules/marriage.karaka.dasha-of-venus/boundary-1",
-    "V3/rules/marriage.karaka.dasha-of-venus/negative-1"
+    "V3/rules/marriage.karaka.dasha-of-venus/negative-1",
+    "V3/rules/marriage.karaka.dasha-of-venus/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.dasha-of-venus/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

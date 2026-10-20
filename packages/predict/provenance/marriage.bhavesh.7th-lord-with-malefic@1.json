@@ -56,8 +56,10 @@
     "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-1",
     "V3/rules/marriage.bhavesh.7th-lord-with-malefic/negative-1",
     "V3/rules/marriage.bhavesh.7th-lord-with-malefic/boundary-1",
-    "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-2"
+    "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-2",
+    "V3/rules/marriage.bhavesh.7th-lord-with-malefic/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

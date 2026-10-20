@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.karaka.benefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23, 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/independent-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.23 'from the 7th from Venus, the wife', judged by 11.14 'joined by benefics'. Venus in Aries: the 7th from Venus is Libra, occupied by Jupiter and the Moon. Jupiter is benefic: one match. The Moon is exactly 180.0 deg ahead of the Sun (Libra 20 vs Aries 20), the first instant of krishna paksha, so it is malefic and gives no match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Libra 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 25",
+          "Jupiter": "Libra 10",
+          "Venus": "Aries 5",
+          "Saturn": "Cancer 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -33,8 +33,10 @@
   "tests": [
     "V3/rules/marriage.karaka.vargottama/positive-1",
     "V3/rules/marriage.karaka.vargottama/negative-1",
-    "V3/rules/marriage.karaka.vargottama/boundary-1"
+    "V3/rules/marriage.karaka.vargottama/boundary-1",
+    "V3/rules/marriage.karaka.vargottama/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.vargottama/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

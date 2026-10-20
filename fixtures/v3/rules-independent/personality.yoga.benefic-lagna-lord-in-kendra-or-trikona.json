@@ -1,0 +1,36 @@
+{
+  "rule": "personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
+  "verse": "BPHS 12.5, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.5 'if the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona', from the Moon by 12.11a. Moon in Gemini: the 1st lord is Mercury, in Virgo, the 4th from the Moon (kendra). Mercury shares Virgo with Saturn, but the verse names the graha, so its malefic company does not matter.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Leo 10",
+          "Saturn": "Virgo 20",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

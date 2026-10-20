@@ -77,8 +77,10 @@
   "tests": [
     "V3/rules/personality.karaka.sun-or-moon-dignified/positive-1",
     "V3/rules/personality.karaka.sun-or-moon-dignified/negative-1",
-    "V3/rules/personality.karaka.sun-or-moon-dignified/boundary-1"
+    "V3/rules/personality.karaka.sun-or-moon-dignified/boundary-1",
+    "V3/rules/personality.karaka.sun-or-moon-dignified/independent-1"
   ],
+  "independentFixture": "V3/rules/personality.karaka.sun-or-moon-dignified/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

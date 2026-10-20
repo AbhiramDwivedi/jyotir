@@ -250,6 +250,19 @@ export const RECORDS = [
     interpretation:
       "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the same editorial combination as marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature for the lagna, then natal house from the lagna), except that the 11th counts as supporting for Venus, by 60.1's 'lābhe vā'. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
   },
+  // ------------------------------------------------------------------ marriage: popular tradition
+  {
+    rule: 'marriage.popular.mangal-dosha-moon-venus@1',
+    family: 'popular',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    popularTradition: true,
+    definition:
+      'Mars in house 1, 4, 7, 8 or 12 counted separately from the lagna, from the Moon and from Venus, with no benefic condition (engine match/mangal.ts, popular block). Shown under "Popular tradition, not in classical texts"; never a decision-table input.',
+    sources: ['BPHS 80.47'],
+    interpretation:
+      'Popular tradition, not classical. The classical rule (BPHS 80.47, cited here only for contrast) counts from the lagna only and is void with a benefic aspect or company; the popular reckoning adds the Moon and Venus as reference points and drops the benefic condition. The report states the definition, the frames in which it holds, and the classical state beside it. The verse’s result (harm to the spouse) is never rendered (plan section 2).',
+  },
   // ------------------------------------------------------------------ personality: bhava (house 1 / the Moon's sign)
   {
     rule: 'personality.bhava.benefic-in-1st@1',

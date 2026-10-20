@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 18.1 'when the lord of the wife's house is in its own sign or exaltation, declare full happiness from the wife', from the Moon (12.11a). Moon in Pisces: 7th from the Moon is Virgo, lord Mercury. Mercury at Virgo 17 is past its exaltation range (0-15) and in its moolatrikona (15-20), which the record counts as own sign. Mercury is 27 deg from the Sun, not combust.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 20",
+          "Moon": "Pisces 10",
+          "Mars": "Aries 10",
+          "Mercury": "Virgo 17",
+          "Jupiter": "Taurus 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

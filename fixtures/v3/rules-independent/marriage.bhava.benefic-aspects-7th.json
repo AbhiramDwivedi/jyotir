@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhava.benefic-aspects-7th@1",
+  "verse": "BPHS 11.14-15, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.benefic-aspects-7th/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 11.14 'whatever house is joined or aspected (dṛṣṭo) by benefics', read from the Moon by 12.11a ('in the same way ... from the Moon too'). Moon in Gemini, so the 7th from the Moon is Sagittarius. Jupiter in Aries casts its 9th aspect on Sagittarius: one benefic aspect. Saturn (Libra, 3rd aspect) also aspects Sagittarius but is malefic; the Moon itself is waning (230 deg ahead of the Sun) and malefic. No other graha aspects Sagittarius.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 20",
+          "Moon": "Gemini 10",
+          "Mars": "Pisces 10",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Aries 5",
+          "Venus": "Virgo 15",
+          "Saturn": "Libra 5",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

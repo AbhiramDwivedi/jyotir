@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhavesh.lord-in-kendra-or-trikona@1",
+  "verse": "BPHS 12.1, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-in-kendra-or-trikona/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.1 'the lagna lord placed in a kendra or a trikona always gives bodily happiness', from the Moon by 12.11a. Moon in Leo: the 1st lord from the Moon is the Sun, in Sagittarius, the 5th from the Moon (a trikona).",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Gemini 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

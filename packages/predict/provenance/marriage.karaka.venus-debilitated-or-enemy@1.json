@@ -78,8 +78,10 @@
     "V3/rules/marriage.karaka.venus-debilitated-or-enemy/positive-1",
     "V3/rules/marriage.karaka.venus-debilitated-or-enemy/negative-1",
     "V3/rules/marriage.karaka.venus-debilitated-or-enemy/boundary-1",
-    "V3/rules/marriage.karaka.venus-debilitated-or-enemy/positive-2"
+    "V3/rules/marriage.karaka.venus-debilitated-or-enemy/positive-2",
+    "V3/rules/marriage.karaka.venus-debilitated-or-enemy/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.venus-debilitated-or-enemy/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

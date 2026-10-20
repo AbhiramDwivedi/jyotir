@@ -20,6 +20,15 @@ function fixtureIds(id) {
   if (!existsSync(file)) throw new Error(`no fixture file for ${id}`);
   return JSON.parse(readFileSync(file, 'utf8')).cases.map((c) => c.id);
 }
+const INDEPENDENT = fileURLToPath(
+  new URL('../../../../fixtures/v3/rules-independent/', import.meta.url),
+);
+
+/** The first case id of the rule's independent fixture file, if a separate agent wrote one. */
+function independentId(id) {
+  const file = `${INDEPENDENT}${id}.json`;
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).cases[0]?.id : undefined;
+}
 const REVIEW = { status: 'draft', by: ['claude (M3b rules agent)'], date: '2026-10-20' };
 
 function source(key) {
@@ -52,11 +61,13 @@ export function buildRecord(r) {
     domain: r.rule.split('.')[0],
     frames: r.frames,
     direction: r.direction,
+    ...(r.popularTradition ? { popularTradition: true, definition: r.definition } : {}),
     sources: r.sources.map(source),
     interpretation: r.interpretation,
     exceptions: r.exceptions ?? [],
     crossChecks: [],
-    tests: fixtureIds(id),
+    tests: [...fixtureIds(id), ...(independentId(id) ? [independentId(id)] : [])],
+    ...(independentId(id) ? { independentFixture: independentId(id) } : {}),
     review: REVIEW,
     ...(r.disputes ? { disputes: r.disputes } : {}),
   };

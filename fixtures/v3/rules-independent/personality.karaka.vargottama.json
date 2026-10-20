@@ -1,0 +1,32 @@
+{
+  "rule": "personality.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottama, in ... fixed ... signs the middle [navamsha] ... give auspicious results'. The Sun at Leo 15 is in the middle navamsha of the fixed sign Leo, which is Leo: vargottama, D1 moolatrikona, so the match is added. Gemini lagna, so the Sun is not the lagna lord; the Moon (Aries 20, navamsha Libra) is not vargottama.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 15",
+          "Moon": "Aries 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Virgo 2",
+          "Jupiter": "Cancer 10",
+          "Venus": "Cancer 25",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

@@ -56,8 +56,10 @@
     "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/positive-1",
     "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/negative-1",
     "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/boundary-1",
-    "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/positive-2"
+    "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/positive-2",
+    "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.bhavesh.7th-lord-in-dusthana/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

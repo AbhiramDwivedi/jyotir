@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.karaka.venus-dignified@1",
+  "verse": "BJ 20.11, BPHS 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-dignified/independent-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'with grahas in exaltation, moolatrikona, own sign ... the good is complete, three-quarters, half'. Venus at Libra 15.0 is just past its moolatrikona range (0-15) but still in its own sign, so it fires. Birth time unknown: the record says the lagna-frame Venus dignity needs no lagna and is evaluated with an unknown time.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Virgo 20",
+          "Moon": "Taurus 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

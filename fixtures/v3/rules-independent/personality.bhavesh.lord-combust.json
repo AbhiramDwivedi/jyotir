@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhavesh.lord-combust@1",
+  "verse": "BPHS 12.2",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.2 'the lagna lord combust (astaṅgata) ... causes illness'. Cancer lagna, lord the Moon. The Moon at Gemini 25 is 10 deg from the Sun at Cancer 5, under its 12 deg orb, so it is combust although in another sign.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Gemini 25",
+          "Mars": "Leo 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

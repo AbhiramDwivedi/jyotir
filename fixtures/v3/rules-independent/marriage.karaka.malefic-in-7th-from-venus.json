@@ -1,0 +1,41 @@
+{
+  "rule": "marriage.karaka.malefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23, 18.16",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.malefic-in-7th-from-venus/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.23 'from the 7th from Venus, the wife', judged by 18.16 'joined with malefic grahas'. Venus in Taurus: the 7th from Venus is Scorpio. Rahu at Taurus 15 puts Ketu at Scorpio 15, a malefic occupant; Mercury in Scorpio shares its sign with Ketu and is therefore malefic too. Two matches.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Aquarius 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Taurus 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

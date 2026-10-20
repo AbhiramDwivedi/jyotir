@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhavesh.lord-debilitated-or-enemy@1",
+  "verse": "BPHS 12.2, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.2 'the lagna lord ... in an enemy's sign (śatrubhe) causes illness', from the Moon by 12.11a. Moon in Gemini: the 1st lord from the Moon is Mercury, which sits in Cancer, the Moon's sign; the Moon is Mercury's natural enemy, so Mercury is in an enemy's sign.",
+      "chart": {
+        "lagna": "Pisces 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Gemini 10",
+          "Mars": "Aries 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

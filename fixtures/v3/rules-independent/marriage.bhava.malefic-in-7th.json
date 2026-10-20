@@ -1,0 +1,41 @@
+{
+  "rule": "marriage.bhava.malefic-in-7th@1",
+  "verse": "BPHS 18.16",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.malefic-in-7th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 18.16 'when the 7th house ... is joined with malefic grahas (pāpagrahasamanvite)'. Aries lagna, 7th = Libra. The Moon in Libra is 315 deg ahead of the Sun (krishna paksha), so it is malefic; Mercury in Libra shares its sign with that waning Moon, so it is malefic too (BPHS 3.11). Two malefic occupants, one match each.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Scorpio 25",
+          "Moon": "Libra 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

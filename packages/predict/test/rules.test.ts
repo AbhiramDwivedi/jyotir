@@ -12,12 +12,14 @@ import {
   TIMING_RULES,
   evaluateDomain,
   factsView,
+  MANGAL_POPULAR,
   isInsufficient,
   marriageTiming,
+  popularMangal,
   ruleKey,
   snapshotAt,
 } from '../src/index.js';
-import { FIXTURE_FILES, chartOf } from './fixtures/load.js';
+import { FIXTURE_FILES, INDEPENDENT_FILES, chartOf } from './fixtures/load.js';
 import type { ExpectedMatch, FixtureCase, FixtureFile } from './fixtures/load.js';
 import { positionsChart } from './positions.js';
 
@@ -34,7 +36,25 @@ const actual = (ms: readonly RuleMatch[]) =>
     )
     .sort();
 
+function runPopular(file: FixtureFile, c: FixtureCase): void {
+  expect(file.rule).toBe(`${MANGAL_POPULAR}@1`);
+  const f = positionsChart(chartOf(c));
+  const p = popularMangal(snapshotAt(f, Date.parse(f.resolved.utc)));
+  if (typeof c.expect === 'object' && 'present' in c.expect) {
+    expect(p.present).toBe(c.expect.present);
+    expect([...p.frames].sort()).toEqual([...c.expect.frames].sort());
+    expect(p.classical).toBe(c.expect.classical);
+  } else if (typeof c.expect === 'object' && 'matches' in c.expect) {
+    expect(actual(p.match ? [p.match] : [])).toEqual(norm(c.expect.matches));
+  } else throw new Error('popular runner needs present/frames or matches');
+  if (p.match) expect(p.match.family).toBe('popular');
+}
+
 function runRule(file: FixtureFile, c: FixtureCase): void {
+  if (file.rule === `${MANGAL_POPULAR}@1`) {
+    runPopular(file, c);
+    return;
+  }
   const rule = RULES.find((r) => ruleKey({ ruleId: r.id, ruleVersion: r.version }) === file.rule);
   if (!rule) throw new Error(`no production rule ${file.rule}`);
   expect(rule.frames, `${file.rule} is not evaluated in ${c.frame}`).toContain(c.frame);
@@ -73,7 +93,12 @@ function runVargottama(file: FixtureFile, c: FixtureCase): void {
 }
 
 function runTiming(file: FixtureFile, c: FixtureCase): void {
-  if (typeof c.expect !== 'object' || 'match' in c.expect || 'matches' in c.expect)
+  if (
+    typeof c.expect !== 'object' ||
+    'match' in c.expect ||
+    'matches' in c.expect ||
+    'present' in c.expect
+  )
     throw new Error('needs windows');
   const t = marriageTiming(positionsChart(chartOf(c)));
   const mine = t.windows.filter((w) => w.ruleIds.includes(file.rule));
@@ -88,11 +113,16 @@ function runTiming(file: FixtureFile, c: FixtureCase): void {
     expect(mine.some((x) => x.period.level === w.level && x.period.lord === w.lord)).toBe(false);
 }
 
+function run(file: FixtureFile, c: FixtureCase): void {
+  if (file.runner === 'rule') runRule(file, c);
+  else if (file.runner === 'vargottama') runVargottama(file, c);
+  else if (file.runner === 'popular') runPopular(file, c);
+  else runTiming(file, c);
+}
+
 describe.each(FIXTURE_FILES.map((f) => [f.rule, f] as const))('%s', (_k, file) => {
   it.each(file.cases.map((c) => [c.id, c] as const))('%s', (_id, c) => {
-    if (file.runner === 'rule') runRule(file, c);
-    else if (file.runner === 'vargottama') runVargottama(file, c);
-    else runTiming(file, c);
+    run(file, c);
   });
 
   it('has a positive, a negative and a boundary case, each with its verse clause', () => {
@@ -102,6 +132,16 @@ describe.each(FIXTURE_FILES.map((f) => [f.rule, f] as const))('%s', (_k, file) =
   });
 });
 
+describe.each(INDEPENDENT_FILES.map((f) => [f.rule, f] as const))(
+  'independent fixture (separate agent, no rule code): %s',
+  (_k, file) => {
+    it.each(file.cases.map((c) => [c.id, c] as const))('%s', (_id, c) => {
+      expect(file.author).toMatch(/independent/);
+      run(file, c);
+    });
+  },
+);
+
 describe('fixture coverage', () => {
   it('every production rule, vargottama ref and timing rule has a fixture file', () => {
     const keys = new Set(FIXTURE_FILES.map((f) => f.rule));
@@ -110,6 +150,7 @@ describe('fixture coverage', () => {
       for (const ref of Object.values(spec.vargottama))
         expect(keys).toContain(`${ref.ruleId}@${String(ref.ruleVersion)}`);
     for (const t of TIMING_RULES) expect(keys).toContain(t.key);
+    expect(keys).toContain(`${MANGAL_POPULAR}@1`);
   });
   it('fixture files are named after their rule id', () => {
     for (const f of FIXTURE_FILES) expect(f.file).toBe(`${f.rule.replace(/@\d+$/, '')}.json`);

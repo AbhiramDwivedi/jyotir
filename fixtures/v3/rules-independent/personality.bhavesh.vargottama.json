@@ -1,0 +1,32 @@
+{
+  "rule": "personality.bhavesh.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottama, in ... fixed ... signs the middle [navamsha] ... give auspicious results'. Capricorn lagna, lord Saturn at Aquarius 15: the middle (5th) navamsha of the fixed sign Aquarius is Aquarius, so Saturn is vargottama; its D1 dignity is moolatrikona, so the match is added.",
+      "chart": {
+        "lagna": "Capricorn 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Virgo 2",
+          "Jupiter": "Pisces 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 15",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    }
+  ]
+}

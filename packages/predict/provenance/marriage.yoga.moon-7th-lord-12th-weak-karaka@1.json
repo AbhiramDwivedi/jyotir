@@ -33,8 +33,10 @@
   "tests": [
     "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/positive-1",
     "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/negative-1",
-    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1"
+    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1",
+    "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

@@ -1,0 +1,36 @@
+{
+  "rule": "personality.karaka.sun-or-moon-dignified@1",
+  "verse": "BJ 20.11, BJ 2.1a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-dignified/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'with grahas in exaltation ... the good is complete', for the Moon as the mind (BJ 2.1a). Birth time unknown. The Moon at Taurus 2 is in its exaltation range (0-3); it is waning (222 deg ahead of the Sun), which the record says is not used here. The Sun in Virgo (neutral) does not fire.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Virgo 20",
+          "Moon": "Taurus 2",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Libra 5",
+          "Saturn": "Gemini 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

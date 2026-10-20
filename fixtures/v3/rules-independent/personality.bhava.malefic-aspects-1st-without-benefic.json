@@ -1,0 +1,46 @@
+{
+  "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
+  "verse": "BPHS 12.3",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.3 'when the lagna ... is aspected by cruel grahas ... and is without the aspect of a benefic'. Aries lagna. Mars in Libra (7th aspect), Mercury in Libra with Mars (so malefic, 7th aspect) and Saturn in Cancer (10th aspect) all aspect Aries. Jupiter (Taurus), Venus (Leo) and the Moon (Gemini) do not aspect Aries, so no benefic aspect: one match per malefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 20",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Taurus 10",
+          "Venus": "Leo 25",
+          "Saturn": "Cancer 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

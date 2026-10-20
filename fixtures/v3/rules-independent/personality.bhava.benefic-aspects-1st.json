@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhava.benefic-aspects-1st@1",
+  "verse": "BPHS 12.4, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.benefic-aspects-1st/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.4 'with the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness', from the Moon by 12.11a. Moon in Cancer (1st from the Moon). Jupiter in Scorpio aspects Cancer by its 9th aspect. Mercury in Capricorn also aspects Cancer (7th) but shares its sign with Rahu, so it is malefic. One benefic aspect: Jupiter.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Sagittarius 25",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 10",
+          "Mercury": "Capricorn 20",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-combust@1",
+  "verse": "BPHS 18.5",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-combust/independent-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 18.5 'when the lord of the 7th is ... set (aste, combust)'. Leo lagna, 7th = Aquarius, lord Saturn. Saturn at Aquarius 0 is exactly 15.0 deg from the Sun at Capricorn 15; Saturn's orb is 15 (direct and retrograde) and combustion requires a separation strictly under the orb, so Saturn is not combust and the rule must not fire.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Capricorn 15",
+          "Moon": "Taurus 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 0",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.karaka.venus-debilitated-or-enemy@1",
+  "verse": "BJ 20.11, BPHS 18.18",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "BJ 20.11 '... the sign of debilitation ... the good is ... fruitless' applied to Venus's navamsha sign. Venus at Pisces 8 is exalted in D1, but its navamsha (9*11 + floor(8*0.3) = 101, mod 12 = 5) is Virgo, its debilitation sign: afflicts in the D9 frame.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Aquarius 15",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Capricorn 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Pisces 8",
+          "Saturn": "Libra 10",
+          "Rahu": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D9"
+          }
+        ]
+      }
+    }
+  ]
+}

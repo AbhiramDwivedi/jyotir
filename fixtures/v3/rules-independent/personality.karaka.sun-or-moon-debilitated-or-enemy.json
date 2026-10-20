@@ -1,0 +1,36 @@
+{
+  "rule": "personality.karaka.sun-or-moon-debilitated-or-enemy@1",
+  "verse": "BJ 20.11, BPHS 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.karaka.sun-or-moon-debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 '... an enemy's sign, the sign of debilitation ... little, and fruitless'. The Sun in Libra is debilitated: one match. The Moon in Capricorn is in Saturn's sign, but the Moon has no natural enemies (Saturn is neutral to it), so no Moon match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Capricorn 10",
+          "Mars": "Aries 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Cancer 10",
+          "Venus": "Virgo 25",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

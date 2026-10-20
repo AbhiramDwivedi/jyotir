@@ -58,8 +58,10 @@
     "V3/rules/marriage.karaka.venus-combust/positive-1",
     "V3/rules/marriage.karaka.venus-combust/negative-1",
     "V3/rules/marriage.karaka.venus-combust/boundary-1",
-    "V3/rules/marriage.karaka.venus-combust/negative-2"
+    "V3/rules/marriage.karaka.venus-combust/negative-2",
+    "V3/rules/marriage.karaka.venus-combust/independent-1"
   ],
+  "independentFixture": "V3/rules/marriage.karaka.venus-combust/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

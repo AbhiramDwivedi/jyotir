@@ -1,0 +1,41 @@
+{
+  "rule": "personality.bhavesh.lord-with-malefic@1",
+  "verse": "BPHS 12.1",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.1 'the lord of the body (the lagna lord) with a malefic (sapāpo dehapaḥ)'. Taurus lagna: lord Venus in Gemini with Saturn and Mercury. Saturn is malefic; Mercury shares a sign with Saturn and so is malefic too (BPHS 3.11). One match per malefic company.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Taurus 25",
+          "Moon": "Leo 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Gemini 25",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

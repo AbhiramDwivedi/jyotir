@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhava.lord-in-or-aspecting-7th@1",
+  "verse": "BPHS 11.14-15, 12.11a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.lord-in-or-aspecting-7th/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 11.14 'bhāvo vā patidṛṣṭayuk' (the house aspected by or joined with its own lord), from the Moon by 12.11a. Moon in Cancer: the 7th from the Moon is Capricorn, lord Saturn. Saturn in Scorpio casts its 3rd-sign aspect on Capricorn, so the lord aspects its own house (it does not occupy it).",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

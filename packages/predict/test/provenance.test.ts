@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import type { Rule } from '../src/index.js';
 import { RULES, formatLocator } from '../src/index.js';
 import { execFileSync } from 'node:child_process';
-import { MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
+import { MANGAL_POPULAR, MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
 import { FIXTURE_CASES } from './fixtures/load.js';
 import { repoFile } from './spec-text.js';
 
@@ -115,13 +115,14 @@ describe('provenance records', () => {
     expect(out).toMatch(/up to date/);
   });
 
-  it('every record belongs to a production rule, a vargottama ref or a timing rule', () => {
+  it('every record belongs to a production rule, a vargottama ref, a timing rule or the popular block', () => {
     const owners = new Set<string>([
       ...RULES.map((r) => `${r.id}@${String(r.version)}`),
       ...[MARRIAGE, PERSONALITY].flatMap((s) =>
         Object.values(s.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
       ),
       ...TIMING_RULES.map((t) => t.key),
+      `${MANGAL_POPULAR}@1`,
     ]);
     expect([...records.keys()].filter((k) => !owners.has(k))).toEqual([]);
   });

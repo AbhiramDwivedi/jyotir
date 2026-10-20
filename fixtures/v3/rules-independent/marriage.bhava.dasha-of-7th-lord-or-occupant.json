@@ -1,0 +1,53 @@
+{
+  "rule": "marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+  "verse": "BPHS 48.1, 48.5, 48.12, 48.18b-20, 32.35-37, 34.2-4",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhava.dasha-of-7th-lord-or-occupant/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.5 'in the ripening [period] of the 7th lord, trouble concerning the wife', with 48.1 (results by placement and house-lord relations). Taurus lagna: the 7th is Scorpio, lord Mars. Mars (functionally neutral for Taurus) sits in Aries, house 12, a 'cruel' house (32.35-36), so its window afflicts. Jupiter occupies Scorpio (house 7, a kendra, 32.37: supports) but is functionally malefic for Taurus (8th and 11th lord), so (a) and (b) disagree: mixed. Venus and Saturn neither own nor occupy the 7th: no windows.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 10",
+          "Mars": "Aries 5",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Cancer 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "afflicts",
+            "reasons": ["owns"]
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "mixed",
+            "reasons": ["occupies"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    }
+  ]
+}

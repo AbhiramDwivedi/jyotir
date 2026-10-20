@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.popular.mangal-dosha-moon-venus@1",
+  "verse": "BPHS 80.47 (contrast; popular tradition)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.popular.mangal-dosha-moon-venus/independent-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Popular tradition per the record: BPHS 80.47's houses 'the lagna, the 12th, the 4th, the 7th or the 8th' counted from the Moon, with the benefic condition ('without the aspect or company of a benefic') dropped. Moon in Gemini: Mars in Capricorn is in the 8th from the Moon. Jupiter in Cancer aspects Mars (7th aspect), which would void the classical rule but not the popular reckoning. Mars is 3rd from Venus (Scorpio), so the Venus reckoning adds nothing.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Libra 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

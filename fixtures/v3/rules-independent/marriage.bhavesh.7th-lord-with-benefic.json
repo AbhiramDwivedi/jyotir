@@ -1,0 +1,36 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-benefic@1",
+  "verse": "BPHS 18.4",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 18.4 'if the lord of the 7th is joined with benefics or aspected by them, and is endowed with strength (balasaṃyutaḥ)'. Leo lagna: 7th lord Saturn, exalted in Libra (strong). Jupiter in Gemini aspects Libra by its 5th aspect: a benefic aspect. Mercury is joined with Saturn in Libra but is malefic there (it shares a sign with Saturn), so it is not an associating benefic. One match: the lord plus Jupiter.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Virgo 25",
+          "Moon": "Taurus 10",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Leo 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

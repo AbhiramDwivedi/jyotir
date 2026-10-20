@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhavesh.lord-in-dusthana@1",
+  "verse": "BPHS 12.1",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhavesh.lord-in-dusthana/independent-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.1 'the lord of the body ... gone to the 8th, 6th or 12th, takes away bodily happiness'; unlike 18.2 it has no own-sign exception. Libra lagna: Venus in Taurus is in house 8 although in its own sign, so the rule still fires.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "rule": "marriage.popular.mangal-dosha-moon-venus@1",
+  "verse": "definition (popular)",
+  "runner": "popular",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.popular.mangal-dosha-moon-venus/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Popular definition: Mars in house 1, 4, 7, 8 or 12 counted from the Moon. Moon in Aquarius, Mars in Leo: the 7th from the Moon.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "present": true,
+        "frames": ["Moon"],
+        "classical": "absent"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.popular.mangal-dosha-moon-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars at Sagittarius 5 is 3rd from the lagna (Libra), 11th from the Moon (Aquarius) and 2nd from Venus (Scorpio): in no mangal house from any of the three.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "present": false,
+        "frames": [],
+        "classical": "absent"
+      }
+    },
+    {
+      "id": "V3/rules/marriage.popular.mangal-dosha-moon-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Aries is 7th from the lagna only; with no benefic aspect or company it is also the classical yoga (BPHS 80.47), shown beside the popular one, which counts the lagna as well.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "present": true,
+        "frames": ["lagna"],
+        "classical": "present"
+      }
+    }
+  ]
+}

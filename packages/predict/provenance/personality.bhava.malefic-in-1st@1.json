@@ -74,8 +74,10 @@
     "V3/rules/personality.bhava.malefic-in-1st/positive-1",
     "V3/rules/personality.bhava.malefic-in-1st/negative-1",
     "V3/rules/personality.bhava.malefic-in-1st/boundary-1",
-    "V3/rules/personality.bhava.malefic-in-1st/boundary-2"
+    "V3/rules/personality.bhava.malefic-in-1st/boundary-2",
+    "V3/rules/personality.bhava.malefic-in-1st/independent-1"
   ],
+  "independentFixture": "V3/rules/personality.bhava.malefic-in-1st/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

@@ -1,0 +1,36 @@
+{
+  "rule": "personality.bhava.malefic-in-1st@1",
+  "verse": "BPHS 12.4, 12.3",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/personality.bhava.malefic-in-1st/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.4 'with a cruel one [in the lagna], lacking in looks'. Sagittarius lagna with Saturn in it. Jupiter in Leo aspects Sagittarius (5th aspect), but 12.4's clause carries no benefic condition, so the malefic-occupant match stands.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Aries 10",
+          "Mars": "Aquarius 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Sagittarius 20",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

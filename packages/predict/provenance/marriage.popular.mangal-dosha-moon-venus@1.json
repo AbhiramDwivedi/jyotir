@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "marriage.popular.mangal-dosha-moon-venus@1",
+  "family": "popular",
+  "domain": "marriage",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "popularTradition": true,
+  "definition": "Mars in house 1, 4, 7, 8 or 12 counted separately from the lagna, from the Moon and from Venus, with no benefic condition (engine match/mangal.ts, popular block). Shown under \"Popular tradition, not in classical texts\"; never a decision-table input.",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "8214-8215",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 80,
+        "verse": "47"
+      },
+      "verseSa": "लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे । शुभदृग्योगहीने च पतिं हन्ति न संशयः ॥",
+      "normalisation": "E-text verbatim (lines 8214-8215): «लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे श्भुदृग्योगहीने च पतिं हन्ति न संशयः ४७». e-text 'श्भुदृग्योगहीने' read as 'शुभदृग्योगहीने'",
+      "uncertainReadings": [],
+      "translationEn": "With Mars in the lagna, the 12th, the 4th, the 7th or the 8th, and without the aspect or company of a benefic, [the girl] kills the husband, no doubt. (Translated literally for the record; only the definition is used, and the product never renders the result, plan section 2.)"
+    }
+  ],
+  "interpretation": "Popular tradition, not classical. The classical rule (BPHS 80.47, cited here only for contrast) counts from the lagna only and is void with a benefic aspect or company; the popular reckoning adds the Moon and Venus as reference points and drops the benefic condition. The report states the definition, the frames in which it holds, and the classical state beside it. The verse’s result (harm to the spouse) is never rendered (plan section 2).",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/marriage.popular.mangal-dosha-moon-venus/positive-1",
+    "V3/rules/marriage.popular.mangal-dosha-moon-venus/negative-1",
+    "V3/rules/marriage.popular.mangal-dosha-moon-venus/boundary-1",
+    "V3/rules/marriage.popular.mangal-dosha-moon-venus/independent-1"
+  ],
+  "independentFixture": "V3/rules/marriage.popular.mangal-dosha-moon-venus/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "rule": "marriage.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottama, in movable ... signs the first [navamsha] ... give auspicious results'. Venus at Capricorn 2 (movable sign, first navamsha = Capricorn) is vargottama. Its D1 dignity is a friend's sign (Saturn), neither debilitated nor enemy, so the vargottama match is added. Cancer lagna, so Venus is not also the 7th lord.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Leo 10",
+          "Mars": "Aries 20",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Capricorn 2",
+          "Saturn": "Gemini 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    }
+  ]
+}
