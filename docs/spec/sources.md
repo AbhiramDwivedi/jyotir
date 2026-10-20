@@ -29,7 +29,7 @@ So every verse cited in `docs/spec/` comes from **GitHub-hosted copies**: a GRET
 
 | # | Source | URL | Edition / transcription basis | Terms as stated (quoted) | Accessible |
 |---|---|---|---|---|---|
-| B1 | `sanskrit/raw_etexts`, file `jyotiSham/parashara_hora_shastra.md` (Devanagari, 97 chapters, ~9.2k lines) | https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md | **Not stated.** No colophon or edition line. The repository README describes its contents as "important raw texts, some not yet proofread". Systematic transliteration garbling (e.g. `श्भु` for शुभ) suggests a converted ITRANS source, plausibly sanskritdocuments.org (**unverified**) | **No licence stated.** There is no LICENSE file, and the README has no licence statement (checked 2026-10-20). | **yes** (used) |
+| B1 | `sanskrit/raw_etexts`, file `jyotiSham/parashara_hora_shastra.md` (Devanagari, 97 chapters, ~9.2k lines) | https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md | **Not stated.** No colophon or edition line. The repository README describes its contents as "important raw texts, some not yet proofread". Systematic transliteration garbling (e.g. `श्भु` for शुभ) suggests a converted ITRANS source, plausibly sanskritdocuments.org (**unverified**) | **No licence stated.** There is no LICENSE file, and the README has no licence statement (checked 2026-10-20). No licence means all rights reserved by default. | **yes** (used; re-fetched 2026-10-20 for the review fixes) |
 | B2 | sanskritdocuments.org BPHS chapter files | https://sanskritdocuments.org/sanskrit/brihatparashara/ (URL from a search result) | Unknown. The search snippet says some ranges are linked to "scans" and English/Hindi versions | NOT VERIFIED (site blocked) | no |
 | B3 | GRETIL | — | **No BPHS file** in three GRETIL snapshots: `wujastyk/GRETIL-mirror` @0baf718 (Feb 2026), `sanskrit/GRETIL-mirror` @48a4ab6, `ambuda-project/gretil` @96e9622 | — | n/a |
 | B4 | archive.org "ParasharaHoraSastra" | https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt (from a search result) | Unknown; the title suggests an English translation, possibly a modern copyrighted one. **Do not use until checked** | NOT VERIFIED | no |
@@ -97,7 +97,7 @@ Copyrighted modern translations remain cross-check only (plan §2):
 
 | Text | Accessible e-text | Basis stated | Terms verified | Verses located this session |
 |---|---|---|---|---|
-| BPHS | B1 (GitHub) | no | B1 has no licence; primary sites not verified | 64: ch. 34 (45/45) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md`) |
+| BPHS | B1 (GitHub) | no | B1 has no licence (all rights reserved by default); primary sites not verified | 65: ch. 34 (46/46, 34.46 being the bridge verse) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md`) |
 | Phaladīpikā | none | — | no | 0 (NOT LOCATED) |
 | Bṛhajjātaka | J1/J2 (GRETIL via GitHub mirror) | yes (OBRC 1979 reprint) | yes for the GRETIL file (CC BY-NC-SA 4.0) | 5 (BJ 1.13, 1.14, 2.1, 2.5, 20.10) |
 | Sārāvalī | none | — | no | 0 |

@@ -24,8 +24,10 @@
           "5th lord (trikona) [G1]",
           "named shubha in BPHS 34.20"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "neutral",
@@ -36,8 +38,10 @@
           "4th lord only; natural benefic owning a kendra loses beneficence (kendradhipati dosha) [G2]",
           "not named in the Aries verses 34.19-22"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "benefic",
@@ -49,8 +53,10 @@
           "lagna lord (1st is kendra and trikona) [G1]",
           "also 8th lord, but BPHS 34.19: 'randhreshatve 'pi bhuputro bhavec chubhasahayavan' (even as 8th lord Mars assists the good)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "malefic",
@@ -62,8 +68,10 @@
           "3rd and 6th lord [G3]",
           "named papa in BPHS 34.20"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "benefic",
@@ -73,10 +81,13 @@
         ],
         "reasons": [
           "9th lord (trikona) [G1]; 12th lordship judged by its other sign (9th) [G4]",
-          "named shubha in BPHS 34.20"
+          "named shubha in BPHS 34.20",
+          "caveat, BPHS 34.21a: 'paratantryena jivasya papakarmapi nishcitam' (through dependence, Jupiter too surely [gives] evil deeds) [uncertain reading]; class kept benefic from the explicit list in 34.20"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -88,8 +99,10 @@
           "2nd and 7th lord",
           "named papa in BPHS 34.20 and the direct killer (maraka) in 34.21"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "malefic",
@@ -101,8 +114,10 @@
           "10th and 11th lord; 11th lordship [G3] prevails",
           "named papa in BPHS 34.20"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -111,9 +126,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -122,9 +139,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -134,16 +153,32 @@
     ],
     "disputed": [
       {
+        "id": "D-Ar-1",
         "graha": "Moon",
         "issue": "not named in 34.19-22",
         "choice": "neutral",
         "why": "G2: natural benefic owning only a kendra; 34.10 makes the Moon's kendradhipati dosha the weakest, so neutral rather than malefic"
       },
       {
+        "id": "D-Ar-2",
         "graha": "Mars",
         "issue": "8th lordship (G5) vs lagna lordship (G1)",
         "choice": "benefic",
         "why": "34.19 states it explicitly; the reading 'shubhasahayavan' is slightly uncertain (see Sanskrit notes)"
+      },
+      {
+        "id": "D-Ar-3",
+        "graha": "Jupiter",
+        "issue": "34.20 names Jupiter shubha, but 34.21a says that through dependence (paratantryena) Jupiter too surely gives evil deeds [uncertain reading]",
+        "choice": "benefic, caveat recorded in reasons",
+        "why": "the explicit benefic list of 34.20 is taken as the class; 34.21a is read as a conditional qualification (results when Jupiter depends on others, e.g. by association) that M3 may evaluate per chart"
+      },
+      {
+        "id": "D-Ar-4",
+        "graha": "Mercury",
+        "issue": "BPHS 34.22 'मन्दादयः' (Saturn and the others): scope of -adi",
+        "choice": "maraka flag for Mercury (adi rule)",
+        "why": "adi rule: the papa list for this lagna is Saturn, Mercury, Venus, headed by Saturn; the flag for Mercury rests on this reading, not on an explicit name"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.19-22"
@@ -173,8 +208,10 @@
           "4th lord; natural malefic owning a kendra loses maleficence [G2]",
           "named shubha in BPHS 34.23"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "malefic",
@@ -185,8 +222,10 @@
           "3rd lord [G3]",
           "named papa in BPHS 34.23"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "neutral",
@@ -198,8 +237,10 @@
           "7th lord (natural malefic owning kendra [G2]) and 12th lord (by association [G4])",
           "listed among maraka-lakshana grahas in 34.24 (maraka flag, not a class)"
         ],
-        "source": "derived",
-        "maraka": true
+        "classSource": "derived",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "benefic",
@@ -209,10 +250,13 @@
         ],
         "reasons": [
           "2nd and 5th lord; 5th (trikona) [G1]",
-          "BPHS 34.23: 'budhas tv alpashubhapradah' (gives a little good): mild"
+          "BPHS 34.23: 'budhas tv alpashubhapradah' (gives a little good): qualifier 'mild'"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false,
+        "qualifier": "mild"
       },
       "Jupiter": {
         "class": "malefic",
@@ -224,8 +268,10 @@
           "8th and 11th lord [G3][G5]",
           "named papa in BPHS 34.23; maraka-lakshana in 34.24"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -237,8 +283,10 @@
           "lagna lord but also 6th lord",
           "named papa in BPHS 34.23"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "benefic",
@@ -250,8 +298,10 @@
           "9th (trikona) and 10th (kendra) lord [G6]",
           "named shubha and rajayogakara in BPHS 34.23"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -260,9 +310,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -271,9 +323,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -281,20 +335,36 @@
     ],
     "yogakarakaCombinations": [],
     "notes": [
-      "34.24 reads 'jivadayo kujash capi santi maraka-lakshanah': Jupiter 'and the others' (scope of 'adayah' unclear) and Mars are maraka."
+      "34.24 reads 'jivadayo kujash capi santi maraka-lakshanah': Jupiter 'and the others' and Mars are maraka. 'Jupiter and the others' is read by the adi rule (functional-nature.md section 3.2) as the malefics listed in 34.23 (Jupiter, Venus, Moon)."
     ],
     "disputed": [
       {
+        "id": "D-Ta-1",
         "graha": "Venus",
         "issue": "lagna lord (G1) called papa by the verse",
         "choice": "malefic",
         "why": "the verse is explicit; 6th lordship [G3] is taken to prevail per 34.7a ('the stronger combination overrides the weaker'). Many modern authors call Venus neutral/benefic for Taurus; owner review needed"
       },
       {
+        "id": "D-Ta-2",
         "graha": "Mars",
         "issue": "class not stated, only maraka",
         "choice": "neutral",
         "why": "G2 + G4; maraka is recorded as a separate flag"
+      },
+      {
+        "id": "D-Ta-3",
+        "graha": "Mercury",
+        "issue": "34.23 'alpashubhapradah' (gives a little good)",
+        "choice": "benefic with qualifier 'mild'",
+        "why": "the verse grades the benefic result; the class enum has no 'mildly benefic', so the grade is carried in the qualifier field"
+      },
+      {
+        "id": "D-Ta-4",
+        "graha": "Venus+Moon",
+        "issue": "BPHS 34.24 'जीवादयः' (Jupiter and the others): scope of -adi",
+        "choice": "maraka flag for Venus, Moon (adi rule)",
+        "why": "adi rule: the papa list for this lagna is Jupiter, Venus, Moon, headed by Jupiter; the flag for Venus, Moon rests on this reading, not on an explicit name"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.23-24"
@@ -324,8 +394,10 @@
           "3rd lord [G3]",
           "named papa in BPHS 34.25"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "neutral",
@@ -336,8 +408,10 @@
           "2nd lord: results by association [G4]",
           "BPHS 34.26: chief killer (maraka) and 'sahacaryac ca pakadah' (gives results by association)"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "malefic",
@@ -349,21 +423,25 @@
           "6th and 11th lord [G3]",
           "named papa in BPHS 34.25"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
-        "class": "benefic",
+        "class": "neutral",
         "houses": [
           1,
           4
         ],
         "reasons": [
-          "lagna lord [G1]; 4th lordship would bring kendradhipati dosha [G2]",
-          "not named in 34.25-26"
+          "lagna lord [G1] and 4th lord: kendradhipati dosha of Mercury, mid-strength by 34.10 [G2]",
+          "not named in 34.25-26; BPHS 34.25 'eka eva kavih shubhah' (Venus ALONE is benefic) excludes a benefic class, so the lagna lordship is offset by the 4th-lord dosha"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "malefic",
@@ -375,8 +453,10 @@
           "7th and 10th lord: double kendra lordship of the strongest natural benefic (34.10) [G2]",
           "named papa in BPHS 34.25"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "benefic",
@@ -388,8 +468,10 @@
           "5th lord (trikona) [G1]; 12th judged by the other sign [G4]",
           "BPHS 34.25: 'eka eva kavih shubhah' (Venus alone is benefic)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "mixed",
@@ -400,10 +482,13 @@
         "reasons": [
           "9th lord (trikona) [G1] and 8th lord [G5]",
           "34.6b: an 8th lord that also owns a trikona gives good results",
-          "34.25: Saturn-Jupiter combination is 'as for Aries' (i.e. no yoga)"
+          "34.25: Saturn-Jupiter combination is 'as for Aries' (i.e. no yoga)",
+          "'mixed' is not a benefic class, so it does not contradict 34.25 'eka eva kavih shubhah'"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -412,9 +497,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -423,9 +510,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -435,16 +524,18 @@
     ],
     "disputed": [
       {
+        "id": "D-Ge-1",
         "graha": "Mercury",
-        "issue": "not named; lagna lord vs 4th-lord kendradhipati dosha",
-        "choice": "benefic",
-        "why": "lagna is both kendra and trikona (34.3) so trikona beneficence prevails"
+        "issue": "not named; lagna lord (G1) vs 4th-lord kendradhipati dosha (G2); BPHS 34.25 'eka eva kavih shubhah' says Venus ALONE is benefic",
+        "choice": "neutral (derived)",
+        "why": "a derived class must not contradict an exclusive 'eka eva' clause, so benefic is excluded; nothing makes Mercury papa, so neutral. Many modern authors call the lagna lord benefic; owner review needed"
       },
       {
+        "id": "D-Ge-2",
         "graha": "Saturn",
         "issue": "not classified; 8th + 9th lord",
         "choice": "mixed",
-        "why": "34.6b favours good results for a trikona-owning 8th lord, but 34.25 denies yoga with Jupiter; reported as mixed rather than guessed"
+        "why": "34.6b favours good results for a trikona-owning 8th lord, but 34.25 denies yoga with Jupiter; reported as mixed rather than guessed. 'mixed' asserts neither benefic nor malefic, so it is consistent with 34.25 'eka eva kavih shubhah'"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.25-26"
@@ -474,8 +565,10 @@
           "2nd lord: results by association [G4]",
           "BPHS 34.28: 'arkas tu sahacaryat phalapradah'"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "benefic",
@@ -486,8 +579,10 @@
           "lagna lord [G1]",
           "named shubha in BPHS 34.27"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "benefic",
@@ -499,8 +594,10 @@
           "5th (trikona) and 10th (kendra) lord [G6]",
           "BPHS 34.27: 'purnayogakarah sakshan mangalo' (Mars is a full yogakaraka)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "malefic",
@@ -512,8 +609,10 @@
           "3rd and 12th lord [G3]",
           "named papa in BPHS 34.27"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "benefic",
@@ -525,8 +624,10 @@
           "9th lord (trikona) [G1]; 6th lord [G3]",
           "named shubha in BPHS 34.27"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -538,8 +639,10 @@
           "4th and 11th lord [G2][G3]",
           "named papa in BPHS 34.27"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "malefic",
@@ -549,10 +652,12 @@
         ],
         "reasons": [
           "7th and 8th lord [G5]",
-          "BPHS 34.28: 'nihanta 'rkasutah' (Saturn is the killer)"
+          "BPHS 34.28: 'nihanta 'rkasutah' (Saturn is the killer): the verse gives the maraka flag only, the class is derived"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "derived",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -561,9 +666,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -572,9 +679,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -584,10 +693,11 @@
     "notes": [],
     "disputed": [
       {
+        "id": "D-Cn-1",
         "graha": "Saturn",
         "issue": "verse says killer, not papa",
-        "choice": "malefic",
-        "why": "8th lordship [G5] with no trikona and no Sun/Moon exemption"
+        "choice": "malefic (derived), maraka true from the verse",
+        "why": "8th lordship [G5] with no trikona and no Sun/Moon exemption; classSource 'derived', marakaSource 'verse'"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.27-28"
@@ -617,8 +727,10 @@
           "lagna lord [G1]",
           "named shubha in BPHS 34.29"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "neutral",
@@ -627,10 +739,12 @@
         ],
         "reasons": [
           "12th lord: results by association [G4]",
-          "BPHS 34.30: maraka, 'sahacaryat phalapradah'"
+          "BPHS 34.30: 'marakas tu shanish candrah sahacaryat phalapradah': singular 'marakah' = Saturn; the Moon gives results by association (not maraka, as for the Cancer Sun in 34.28)"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "benefic",
@@ -642,8 +756,10 @@
           "4th (kendra) and 9th (trikona) lord [G6]",
           "named shubha in BPHS 34.29"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "malefic",
@@ -655,8 +771,10 @@
           "2nd and 11th lord [G3]",
           "named papa in BPHS 34.29"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "benefic",
@@ -668,8 +786,10 @@
           "5th lord (trikona) and 8th lord: 34.6b trikona lordship gives good results [G5]",
           "named shubha in BPHS 34.29"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -681,8 +801,10 @@
           "3rd and 10th lord [G3]",
           "named papa in BPHS 34.29"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "malefic",
@@ -694,8 +816,10 @@
           "6th and 7th lord [G3]",
           "named papa and maraka in BPHS 34.29-30"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -704,9 +828,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -715,9 +841,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -729,10 +857,18 @@
     ],
     "disputed": [
       {
+        "id": "D-Le-1",
         "graha": "Mars",
         "issue": "verse says shubha but does not use the word yogakaraka for Leo",
         "choice": "yogakaraka",
         "why": "general rule 34.13 (one planet owning kendra and trikona) applies; label is derived, not verse-stated"
+      },
+      {
+        "id": "D-Le-2",
+        "graha": "Moon",
+        "issue": "34.30 'marakas tu shanish candrah sahacaryat phalapradah': does 'marakah' cover the Moon?",
+        "choice": "maraka false",
+        "why": "'marakah' is singular and agrees with Saturn; the Moon takes the predicate 'sahacaryat phalapradah', the same construction as the Cancer Sun in 34.28"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.29-30"
@@ -762,8 +898,10 @@
           "12th lord: results by association [G4]",
           "BPHS 34.32: 'suryah sahacaryaphalapradah'"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "malefic",
@@ -774,8 +912,10 @@
           "11th lord [G3]",
           "named papa in BPHS 34.31"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "malefic",
@@ -787,8 +927,10 @@
           "3rd and 8th lord [G3][G5]",
           "named papa in BPHS 34.31"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "benefic",
@@ -800,8 +942,10 @@
           "lagna and 10th lord [G1]",
           "named shubha in BPHS 34.31"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "malefic",
@@ -813,8 +957,10 @@
           "4th and 7th lord: double kendradhipati dosha [G2]",
           "named papa in BPHS 34.31"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "benefic",
@@ -826,8 +972,10 @@
           "2nd and 9th lord; 9th (trikona) [G1]",
           "named shubha in BPHS 34.31; also maraka per 34.32"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "mixed",
@@ -839,8 +987,10 @@
           "5th lord (trikona) [G1] and 6th lord [G3]",
           "not named in 34.31-32"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -849,9 +999,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -860,9 +1012,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -875,12 +1029,14 @@
     "notes": [],
     "disputed": [
       {
+        "id": "D-Vi-1",
         "graha": "Saturn",
         "issue": "not named; trikona + 6th",
         "choice": "mixed",
         "why": "two opposing lordships of the same rank; no verse resolves it"
       },
       {
+        "id": "D-Vi-2",
         "graha": "Venus+Mercury",
         "issue": "34.31 'bhargavendusutav eva bhavetam yogakarakau' (dual)",
         "choice": "recorded as a yogakaraka combination, not two single yogakarakas",
@@ -914,8 +1070,10 @@
           "11th lord [G3]",
           "named papa in BPHS 34.33"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "neutral",
@@ -926,8 +1084,10 @@
           "10th lord; natural benefic owning a kendra [G2]",
           "part of the rajayoga pair in 34.33"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "malefic",
@@ -939,8 +1099,10 @@
           "2nd and 7th lord",
           "named papa in BPHS 34.33; 'kujo nihanti' (killer) in 34.34"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "benefic",
@@ -952,8 +1114,10 @@
           "9th lord (trikona) [G1]; 12th by the other sign [G4]",
           "named shubha in BPHS 34.33"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "malefic",
@@ -965,8 +1129,10 @@
           "3rd and 6th lord [G3]",
           "named papa in BPHS 34.33"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "neutral",
@@ -978,8 +1144,10 @@
           "lagna lord [G1] and 8th lord [G5]",
           "BPHS 34.34: 'shukrah samah' (Venus is neutral)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "benefic",
@@ -991,8 +1159,10 @@
           "4th (kendra) and 5th (trikona) lord [G6]",
           "named shubha in BPHS 34.33"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1001,9 +1171,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1012,9 +1184,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -1031,16 +1205,25 @@
     ],
     "disputed": [
       {
+        "id": "D-Li-1",
         "graha": "Saturn",
         "issue": "verse says shubha only",
         "choice": "yogakaraka",
         "why": "34.13 (kendra + trikona owner); label derived"
       },
       {
+        "id": "D-Li-2",
         "graha": "Venus",
         "issue": "lagna lord called neutral",
         "choice": "neutral",
         "why": "verse-stated; 8th lordship [G5] offsets lagna lordship"
+      },
+      {
+        "id": "D-Li-3",
+        "graha": "Sun",
+        "issue": "BPHS 34.34 'जीवाद्याः' (Jupiter and the others): scope of -adi",
+        "choice": "maraka flag for Sun (adi rule)",
+        "why": "adi rule: the papa list for this lagna is Jupiter, Sun, Mars, headed by Jupiter; the flag for Sun rests on this reading, not on an explicit name"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.33-34"
@@ -1070,8 +1253,10 @@
           "10th lord; natural malefic owning a kendra [G2]",
           "part of the yogakaraka pair in 34.35"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "benefic",
@@ -1082,8 +1267,10 @@
           "9th lord (trikona) [G1]",
           "named shubha in BPHS 34.35"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "neutral",
@@ -1095,8 +1282,10 @@
           "lagna lord [G1] and 6th lord [G3]",
           "BPHS 34.36: 'kujah samah' (Mars neutral)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "malefic",
@@ -1108,8 +1297,10 @@
           "8th and 11th lord [G3][G5]",
           "named papa in BPHS 34.35"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "benefic",
@@ -1121,8 +1312,10 @@
           "2nd and 5th lord; 5th (trikona) [G1]",
           "named shubha in BPHS 34.35"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -1134,8 +1327,10 @@
           "7th and 12th lord",
           "named papa and maraka in BPHS 34.35-36"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "malefic",
@@ -1147,8 +1342,10 @@
           "3rd and 4th lord; 3rd lordship [G3]",
           "named papa in BPHS 34.35"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1157,9 +1354,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1168,9 +1367,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -1183,10 +1384,18 @@
     "notes": [],
     "disputed": [
       {
+        "id": "D-Sc-1",
         "graha": "Mars",
         "issue": "lagna lord called neutral",
         "choice": "neutral",
         "why": "verse-stated (6th lordship offsets)"
+      },
+      {
+        "id": "D-Sc-2",
+        "graha": "Mercury+Saturn",
+        "issue": "BPHS 34.36 'सिताद्याः' (Venus and the others): scope of -adi",
+        "choice": "maraka flag for Mercury, Saturn (adi rule)",
+        "why": "adi rule: the papa list for this lagna is Venus, Mercury, Saturn, headed by Venus; the flag for Mercury, Saturn rests on this reading, not on an explicit name"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.35-36"
@@ -1216,8 +1425,10 @@
           "9th lord (trikona) [G1]",
           "named shubha in BPHS 34.37"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "neutral",
@@ -1228,8 +1439,10 @@
           "8th lord, but the 8th-lord fault does not apply to Sun and Moon (34.7b) [G5]",
           "not named in 34.37-38"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "benefic",
@@ -1241,8 +1454,10 @@
           "5th lord (trikona) [G1]; 12th by the other sign [G4]",
           "named shubha in BPHS 34.37"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "neutral",
@@ -1254,8 +1469,10 @@
           "7th and 10th lord: double kendradhipati dosha [G2]",
           "part of the yoga pair in 34.37"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "neutral",
@@ -1267,8 +1484,10 @@
           "lagna and 4th lord",
           "BPHS 34.38: 'guruh samaphalah' (Jupiter gives neutral results)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -1280,21 +1499,25 @@
           "6th and 11th lord [G3]",
           "BPHS 34.37: 'eka eva kavih papah'; maraka in 34.38"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Saturn": {
-        "class": "malefic",
+        "class": "neutral",
         "houses": [
           2,
           3
         ],
         "reasons": [
-          "2nd and 3rd lord [G3]",
-          "BPHS 34.37: killer (nihanta)"
+          "2nd lord (by association [G4]) and 3rd lord [G3]",
+          "BPHS 34.37: 'eka eva kavih papah' (Venus ALONE is malefic) excludes a malefic class; 'nihanta bhaskaratmajah' (Saturn is the killer) gives the maraka flag only"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "derived",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1303,9 +1526,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1314,9 +1539,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -1329,16 +1556,25 @@
     "notes": [],
     "disputed": [
       {
+        "id": "D-Sg-1",
         "graha": "Mercury",
         "issue": "not classified alone",
         "choice": "neutral",
         "why": "G2; Mercury's kendradhipati dosha is mid-strength (34.10); yoga only with the Sun"
       },
       {
+        "id": "D-Sg-2",
         "graha": "Jupiter",
         "issue": "lagna lord called neutral",
         "choice": "neutral",
         "why": "verse-stated (kendradhipati dosha of the 4th)"
+      },
+      {
+        "id": "D-Sg-3",
+        "graha": "Saturn",
+        "issue": "3rd lord [G3] would be malefic, but BPHS 34.37 'eka eva kavih papah' says Venus ALONE is malefic; the same verse calls Saturn the killer",
+        "choice": "neutral (derived), maraka true",
+        "why": "a derived class must not contradict an exclusive 'eka eva' clause; the killer statement is a maraka flag, not a class (same treatment as Taurus Mars)"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.37-38"
@@ -1368,8 +1604,10 @@
           "8th lord; Sun/Moon exemption (34.7b) [G5]",
           "BPHS 34.40: 'suryah samaphalah'"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "malefic",
@@ -1380,8 +1618,10 @@
           "7th lord",
           "named papa in BPHS 34.39"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "malefic",
@@ -1393,8 +1633,10 @@
           "4th and 11th lord [G3]",
           "named papa and killer in BPHS 34.39"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "benefic",
@@ -1406,8 +1648,10 @@
           "6th and 9th lord; 9th (trikona) [G1]",
           "named shubha in BPHS 34.39"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "malefic",
@@ -1419,8 +1663,10 @@
           "3rd and 12th lord [G3]",
           "named papa in BPHS 34.39"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "adi-rule",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "benefic",
@@ -1432,8 +1678,10 @@
           "5th (trikona) and 10th (kendra) lord [G6]",
           "BPHS 34.40: 'kavir ekah suyogakrt' (Venus alone makes good yoga)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "benefic",
@@ -1445,8 +1693,10 @@
           "lagna and 2nd lord [G1]",
           "BPHS 34.39: 'mandah svayam na hanta' (Saturn does not kill by himself)"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1455,9 +1705,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1466,9 +1718,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -1476,20 +1730,29 @@
     ],
     "yogakarakaCombinations": [],
     "notes": [
-      "34.39: 'hanti papah kujadayah' - the malefics Mars etc. kill."
+      "34.39: 'hanti papah kujadayah' - the malefics Mars etc. kill; by the adi rule, the malefics listed in 34.39 (Mars, Jupiter, Moon)."
     ],
     "disputed": [
       {
+        "id": "D-Cp-1",
         "graha": "Moon",
         "issue": "natural benefic kendra lord called papa",
         "choice": "malefic",
         "why": "verse-stated; G2 alone would give neutral"
       },
       {
+        "id": "D-Cp-2",
         "graha": "Saturn",
         "issue": "only 'does not kill by himself'",
-        "choice": "benefic",
-        "why": "lagna lord [G1]; 2nd lordship by association"
+        "choice": "benefic; maraka false; doesNotKill false",
+        "why": "lagna lord [G1]; 2nd lordship by association. 'svayam na hanta' (not by himself) is qualified, so it is not encoded as doesNotKill, which records an unqualified 'na hanta'"
+      },
+      {
+        "id": "D-Cp-3",
+        "graha": "Jupiter+Moon",
+        "issue": "BPHS 34.39 'कुजादयः' (Mars and the others): scope of -adi",
+        "choice": "maraka flag for Jupiter, Moon (adi rule)",
+        "why": "adi rule: the papa list for this lagna is Mars, Jupiter, Moon, headed by Mars; the flag for Jupiter, Moon rests on this reading, not on an explicit name"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.39-40"
@@ -1517,10 +1780,12 @@
         ],
         "reasons": [
           "7th lord; natural malefic owning a kendra [G2]",
-          "BPHS 34.42: killer (hanta)"
+          "BPHS 34.42: killer (hanta): the verse gives the maraka flag only, the class is derived"
         ],
-        "source": "derived",
-        "maraka": true
+        "classSource": "derived",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "malefic",
@@ -1531,8 +1796,10 @@
           "6th lord [G3]",
           "named papa in BPHS 34.41"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "malefic",
@@ -1544,8 +1811,10 @@
           "3rd and 10th lord [G3]",
           "named papa in BPHS 34.41; killer in 34.42"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Mercury": {
         "class": "mixed",
@@ -1557,8 +1826,10 @@
           "5th (trikona) and 8th lord",
           "BPHS 34.42: 'budho madhyaphalah' (Mercury gives middling results)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "malefic",
@@ -1570,8 +1841,10 @@
           "2nd and 11th lord [G3]",
           "named papa in BPHS 34.41"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "benefic",
@@ -1583,8 +1856,10 @@
           "4th (kendra) and 9th (trikona) lord [G6]",
           "named shubha in BPHS 34.41; rajayogakara (reading uncertain, see notes)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "benefic",
@@ -1596,8 +1871,10 @@
           "lagna lord [G1]; 12th by the other sign [G4]",
           "named shubha in BPHS 34.41"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1606,9 +1883,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1617,9 +1896,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [
@@ -1631,12 +1912,14 @@
     ],
     "disputed": [
       {
+        "id": "D-Aq-1",
         "graha": "Mercury",
         "issue": "trikona lord also 8th lord",
         "choice": "mixed",
         "why": "verse 'madhyaphala'; contrast 34.6b which would make it good"
       },
       {
+        "id": "D-Aq-2",
         "graha": "Jupiter",
         "issue": "possibly also a killer depending on reading of 34.41/42",
         "choice": "malefic, maraka not set",
@@ -1670,8 +1953,10 @@
           "6th lord [G3]",
           "named papa (amshumat) in BPHS 34.43"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Moon": {
         "class": "benefic",
@@ -1682,8 +1967,10 @@
           "5th lord (trikona) [G1]",
           "named shubha in BPHS 34.43"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Mars": {
         "class": "benefic",
@@ -1693,10 +1980,12 @@
         ],
         "reasons": [
           "2nd lord and 9th lord (trikona) [G1]",
-          "named shubha in BPHS 34.43; 34.44: maraka but does not kill"
+          "named shubha in BPHS 34.43; 34.44 'marako 'pi na hanta': maraka but does not kill (maraka true, doesNotKill true)"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": true
       },
       "Mercury": {
         "class": "malefic",
@@ -1708,8 +1997,10 @@
           "4th and 7th lord: double kendradhipati dosha [G2]",
           "named papa and maraka in BPHS 34.43-44"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Jupiter": {
         "class": "benefic",
@@ -1721,8 +2012,10 @@
           "lagna and 10th lord [G1]",
           "part of the yogakaraka pair in 34.43"
         ],
-        "source": "derived",
-        "maraka": false
+        "classSource": "derived",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Venus": {
         "class": "malefic",
@@ -1734,8 +2027,10 @@
           "3rd and 8th lord [G3][G5]",
           "named papa in BPHS 34.43"
         ],
-        "source": "verse",
-        "maraka": false
+        "classSource": "verse",
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Saturn": {
         "class": "malefic",
@@ -1747,8 +2042,10 @@
           "11th and 12th lord [G3]",
           "named papa and maraka in BPHS 34.43-44"
         ],
-        "source": "verse",
-        "maraka": true
+        "classSource": "verse",
+        "maraka": true,
+        "marakaSource": "verse",
+        "doesNotKill": false
       },
       "Rahu": {
         "class": "neutral",
@@ -1757,9 +2054,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       },
       "Ketu": {
         "class": "neutral",
@@ -1768,9 +2067,11 @@
           "No fixed functional nature. BPHS 34.16: Rahu and Ketu give the results of the house lord they are joined with and of the house they occupy.",
           "BPHS 34.17: if in a kendra or trikona and joined with or aspected by the lord of the other kind of house, they become yogakarakas. Evaluated per chart by the engine, never static."
         ],
-        "source": "derived",
+        "classSource": "derived",
         "houses": [],
-        "maraka": false
+        "maraka": false,
+        "marakaSource": "none",
+        "doesNotKill": false
       }
     },
     "yogakaraka": [],
@@ -1785,10 +2086,18 @@
     ],
     "disputed": [
       {
+        "id": "D-Pi-1",
         "graha": "Jupiter",
         "issue": "not classified alone",
         "choice": "benefic",
         "why": "lagna lord [G1]; kendradhipati dosha of the 10th outweighed"
+      },
+      {
+        "id": "D-Pi-2",
+        "graha": "Mars",
+        "issue": "34.44 'marako 'pi na hanta' (though maraka, does not kill)",
+        "choice": "maraka true, doesNotKill true",
+        "why": "one convention for 'marakah ... na hanta': the maraka mark is kept and the explicit denial of killing is a separate flag (contrast Virgo Venus, 34.32 'marako 'pi kavih', maraka true with no denial)"
       }
     ],
     "verses": "BPHS 34.2-17 (general) and 34.43-44"

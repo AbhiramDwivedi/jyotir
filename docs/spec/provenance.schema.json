@@ -2,181 +2,758 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/AbhiramDwivedi/horoscope/docs/spec/provenance.schema.json",
   "title": "Rule provenance record",
-  "description": "One record per prediction rule version (plan section 9). See docs/spec/provenance.md.",
+  "description": "One record per prediction rule version (plan section 9). See docs/spec/provenance.md. Cross-field rules JSON Schema cannot express (own id in exceptions) are checked by tools/validate_provenance.py.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schemaVersion", "rule", "family", "domain", "frames", "sources", "interpretation", "exceptions", "crossChecks", "tests", "review"],
+  "required": [
+    "schemaVersion",
+    "rule",
+    "family",
+    "domain",
+    "frames",
+    "direction",
+    "sources",
+    "interpretation",
+    "exceptions",
+    "crossChecks",
+    "tests",
+    "review"
+  ],
   "properties": {
-    "schemaVersion": { "const": "1.0.0" },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
     "rule": {
       "description": "<domain>.<family>.<slug>@<major>",
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*\\.(bhava|bhavesh|karaka|yoga|strength|popular)\\.[a-z0-9][a-z0-9-]*@[1-9][0-9]*$"
     },
-    "family": { "$ref": "#/$defs/familyId" },
-    "domain": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
-    "frames": {
-      "type": "array", "minItems": 1, "uniqueItems": true,
-      "items": { "enum": ["lagna", "moon", "D9", "D10"] }
+    "family": {
+      "$ref": "#/$defs/familyId"
     },
-    "direction": { "enum": ["supports", "afflicts", "modifies"] },
+    "domain": {
+      "description": "Must equal the first segment of `rule` (enforced in allOf). Same list as contracts.ts Domain.",
+      "enum": [
+        "marriage",
+        "personality",
+        "career",
+        "wealth",
+        "health",
+        "children",
+        "education"
+      ]
+    },
+    "frames": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "lagna",
+          "moon",
+          "D9",
+          "D10"
+        ]
+      }
+    },
+    "direction": {
+      "enum": [
+        "supports",
+        "afflicts",
+        "modifies"
+      ],
+      "description": "Default direction of a match (required)."
+    },
     "popularTradition": {
       "description": "true for 'Popular tradition, not in classical texts' items (plan section 2); such rules need no classical verse but must carry a precise definition.",
-      "type": "boolean", "default": false
+      "type": "boolean",
+      "default": false
     },
-    "definition": { "type": "string", "minLength": 1 },
+    "definition": {
+      "type": "string",
+      "minLength": 1
+    },
     "sources": {
       "type": "array",
-      "items": { "$ref": "#/$defs/source" }
+      "items": {
+        "$ref": "#/$defs/source"
+      }
     },
     "interpretation": {
       "description": "How the verse becomes logic, including choices made where it is ambiguous.",
-      "type": "string", "minLength": 1
+      "type": "string",
+      "minLength": 1
     },
     "exceptions": {
-      "description": "Rule ids that cancel or modify this rule.",
-      "type": "array", "uniqueItems": true,
-      "items": { "$ref": "#/$defs/ruleRef" }
+      "description": "Rule ids that cancel or modify this rule. Must not contain this record's own `rule` id: JSON Schema 2020-12 cannot compare two instance values, so validate_provenance.py checks it.",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/ruleRef"
+      }
     },
     "crossChecks": {
       "type": "array",
-      "items": { "$ref": "#/$defs/crossCheck" }
+      "items": {
+        "$ref": "#/$defs/crossCheck"
+      }
     },
     "tests": {
-      "type": "array", "minItems": 1, "uniqueItems": true,
-      "items": { "type": "string", "pattern": "^V[1-3]/[A-Za-z0-9._/-]+$" }
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^V[1-3]/[A-Za-z0-9._/-]+$"
+      }
     },
     "independentFixture": {
       "description": "Fixture id written from the verse or a worked example by an agent that did not see the rule code (plan section 11).",
-      "type": "string", "pattern": "^V3/[A-Za-z0-9._/-]+$"
+      "type": "string",
+      "pattern": "^V3/[A-Za-z0-9._/-]+$"
     },
-    "review": { "$ref": "#/$defs/review" },
+    "review": {
+      "$ref": "#/$defs/review"
+    },
     "disputes": {
       "type": "array",
       "items": {
-        "type": "object", "additionalProperties": false,
-        "required": ["id", "choice", "why"],
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "choice",
+          "why"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "choice": { "type": "string" },
-          "why": { "type": "string" }
+          "id": {
+            "type": "string"
+          },
+          "choice": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
         }
       }
     }
   },
   "allOf": [
     {
-      "if": { "properties": { "popularTradition": { "const": true } }, "required": ["popularTradition"] },
-      "then": { "required": ["definition"], "properties": { "family": { "const": "popular" } } },
-      "else": { "properties": { "sources": { "minItems": 1 }, "family": { "not": { "const": "popular" } } } }
+      "if": {
+        "properties": {
+          "popularTradition": {
+            "const": true
+          }
+        },
+        "required": [
+          "popularTradition"
+        ]
+      },
+      "then": {
+        "required": [
+          "definition"
+        ],
+        "properties": {
+          "family": {
+            "const": "popular"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "sources": {
+            "minItems": 1
+          },
+          "family": {
+            "not": {
+              "const": "popular"
+            }
+          }
+        }
+      }
     },
     {
-      "if": { "properties": { "review": { "properties": { "status": { "enum": ["verse-checked", "reviewed"] } } } } },
-      "then": { "properties": { "sources": { "items": { "properties": { "locator": { "properties": { "verse": { "not": { "const": "NOT LOCATED" } } } } } } } } }
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "verse-checked",
+                  "reviewed"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "items": {
+              "properties": {
+                "locator": {
+                  "properties": {
+                    "verse": {
+                      "not": {
+                        "const": "NOT LOCATED"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     },
     {
-      "if": { "properties": { "review": { "properties": { "status": { "const": "reviewed" } } } } },
-      "then": { "required": ["independentFixture"] }
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {
+              "status": {
+                "const": "reviewed"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "independentFixture"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "marriage"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^marriage\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "personality"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^personality\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "career"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^career\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "wealth"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^wealth\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "health"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^health\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "children"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^children\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain": {
+            "const": "education"
+          }
+        },
+        "required": [
+          "domain"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^education\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "bhava"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.bhava\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "bhavesh"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.bhavesh\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "karaka"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.karaka\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "yoga"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.yoga\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "strength"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.strength\\."
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "family": {
+            "const": "popular"
+          }
+        },
+        "required": [
+          "family"
+        ]
+      },
+      "then": {
+        "properties": {
+          "rule": {
+            "pattern": "^[a-z][a-z0-9-]*\\.popular\\."
+          }
+        }
+      }
     }
   ],
   "$defs": {
-    "familyId": { "enum": ["bhava", "bhavesh", "karaka", "yoga", "strength", "popular"] },
+    "familyId": {
+      "enum": [
+        "bhava",
+        "bhavesh",
+        "karaka",
+        "yoga",
+        "strength",
+        "popular"
+      ]
+    },
     "ruleRef": {
       "type": "string",
       "pattern": "^[a-z][a-z0-9-]*\\.(bhava|bhavesh|karaka|yoga|strength|popular)\\.[a-z0-9][a-z0-9-]*@[1-9][0-9]*$"
     },
     "source": {
-      "type": "object", "additionalProperties": false,
-      "required": ["text", "edition", "etext", "locator", "verseSa", "translationEn"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text",
+        "edition",
+        "etext",
+        "locator",
+        "verseSa",
+        "translationEn"
+      ],
       "properties": {
         "text": {
-          "enum": ["Brihat Parashara Hora Shastra", "Phaladeepika", "Brihat Jataka", "Saravali", "Jataka Parijata", "Muhurta Chintamani", "Uttara Kalamrita", "Laghu Parashari", "Vivahapatala"]
+          "enum": [
+            "Brihat Parashara Hora Shastra",
+            "Phaladeepika",
+            "Brihat Jataka",
+            "Saravali",
+            "Jataka Parijata",
+            "Muhurta Chintamani",
+            "Uttara Kalamrita",
+            "Laghu Parashari",
+            "Vivahapatala"
+          ]
         },
         "edition": {
           "description": "PD printed edition the locator is checked against; null until one is identified (sources.md section 4).",
           "oneOf": [
-            { "type": "null" },
             {
-              "type": "object", "additionalProperties": false,
-              "required": ["id", "year", "publicDomain"],
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "year",
+                "publicDomain"
+              ],
               "properties": {
-                "id": { "type": "string", "minLength": 1 },
-                "year": { "type": "integer", "minimum": 1700, "maximum": 2100 },
-                "publicDomain": { "type": "boolean" },
-                "scanUrl": { "type": "string", "format": "uri" }
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "year": {
+                  "type": "integer",
+                  "minimum": 1700,
+                  "maximum": 2100
+                },
+                "publicDomain": {
+                  "type": "boolean"
+                },
+                "scanUrl": {
+                  "type": "string",
+                  "format": "uri"
+                }
               }
             }
           ]
         },
         "etext": {
-          "type": "object", "additionalProperties": false,
-          "required": ["url", "commit", "licence", "retrieved"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "commit",
+            "licence",
+            "retrieved"
+          ],
           "properties": {
-            "url": { "type": "string", "format": "uri" },
-            "commit": { "type": ["string", "null"], "pattern": "^[0-9a-f]{7,40}$" },
-            "lines": { "type": "string", "pattern": "^[0-9]+(-[0-9]+)?$" },
+            "url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "commit": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9a-f]{7,40}$"
+            },
+            "lines": {
+              "type": "string",
+              "pattern": "^[0-9]+(-[0-9]+)?$"
+            },
             "licence": {
               "description": "Licence or terms line as stated by the host, quoted; 'none stated' or 'NOT VERIFIED' allowed.",
-              "type": "string", "minLength": 1
+              "type": "string",
+              "minLength": 1
             },
-            "retrieved": { "type": "string", "format": "date" }
+            "retrieved": {
+              "type": "string",
+              "format": "date"
+            }
           }
         },
         "locator": {
-          "type": "object", "additionalProperties": false,
-          "required": ["scheme", "chapter", "verse"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "scheme",
+            "chapter",
+            "verse"
+          ],
           "properties": {
             "scheme": {
               "description": "Whose numbering: the e-text's own or a printed edition id.",
-              "type": "string", "minLength": 1
+              "type": "string",
+              "minLength": 1
             },
-            "chapter": { "type": "integer", "minimum": 1 },
+            "chapter": {
+              "type": "integer",
+              "minimum": 1
+            },
             "verse": {
               "oneOf": [
-                { "type": "string", "pattern": "^[0-9]+[a-d]?(-[0-9]+[a-d]?)?$" },
-                { "const": "NOT LOCATED" }
+                {
+                  "type": "string",
+                  "pattern": "^[0-9]+[a-d]?(-[0-9]+[a-d]?)?$"
+                },
+                {
+                  "const": "NOT LOCATED"
+                }
               ]
             },
             "searched": {
-              "description": "Required when verse is NOT LOCATED: what was searched.",
-              "type": "string"
+              "description": "Required (non-empty) when verse is NOT LOCATED: what was searched.",
+              "type": "string",
+              "minLength": 1
             }
-          },
-          "if": { "properties": { "verse": { "const": "NOT LOCATED" } } },
-          "then": { "required": ["searched"] }
+          }
         },
         "verseSa": {
-          "description": "Sanskrit (PD), Devanagari, normalised as stated in normalisation; null only when NOT LOCATED.",
-          "type": ["string", "null"]
+          "description": "Sanskrit (PD), Devanagari, normalised as stated in normalisation. Non-empty string when located; null when NOT LOCATED (enforced in allOf).",
+          "type": [
+            "string",
+            "null"
+          ]
         },
-        "normalisation": { "type": "string" },
-        "uncertainReadings": { "type": "array", "items": { "type": "string" } },
+        "normalisation": {
+          "type": "string"
+        },
+        "uncertainReadings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
         "translationEn": {
-          "description": "Our own translation (CC BY-SA 4.0). Never a copyrighted translation.",
-          "type": ["string", "null"]
+          "description": "Our own translation (CC BY-SA 4.0). Never a copyrighted translation. Non-empty string when located; null when NOT LOCATED.",
+          "type": [
+            "string",
+            "null"
+          ]
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "locator": {
+                "properties": {
+                  "verse": {
+                    "const": "NOT LOCATED"
+                  }
+                },
+                "required": [
+                  "verse"
+                ]
+              }
+            },
+            "required": [
+              "locator"
+            ]
+          },
+          "then": {
+            "properties": {
+              "verseSa": {
+                "type": "null"
+              },
+              "translationEn": {
+                "type": "null"
+              },
+              "locator": {
+                "required": [
+                  "searched"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "verseSa": {
+                "type": "string",
+                "minLength": 1
+              },
+              "translationEn": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
     },
     "crossCheck": {
-      "type": "object", "additionalProperties": false,
-      "required": ["work", "locator", "agrees"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "work",
+        "locator",
+        "agrees"
+      ],
       "properties": {
-        "work": { "type": "string", "minLength": 1 },
-        "locator": { "type": "string", "minLength": 1 },
-        "agrees": { "enum": [true, false, "partly"] },
+        "work": {
+          "type": "string",
+          "minLength": 1
+        },
+        "locator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "agrees": {
+          "enum": [
+            true,
+            false,
+            "partly"
+          ]
+        },
         "note": {
           "description": "Facts only; for copyrighted works at most a one-line paraphrase, never a quotation.",
-          "type": "string", "maxLength": 200
+          "type": "string",
+          "maxLength": 200
         }
       }
     },
     "review": {
-      "type": "object", "additionalProperties": false,
-      "required": ["status", "by", "date"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "by",
+        "date"
+      ],
       "properties": {
-        "status": { "enum": ["draft", "verse-checked", "reviewed"] },
-        "by": { "type": "array", "items": { "type": "string", "minLength": 1 } },
-        "date": { "type": "string", "format": "date" }
+        "status": {
+          "enum": [
+            "draft",
+            "verse-checked",
+            "reviewed"
+          ]
+        },
+        "by": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        }
       }
     }
   }
