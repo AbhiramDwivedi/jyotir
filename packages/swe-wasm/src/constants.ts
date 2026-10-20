@@ -28,6 +28,8 @@ export const SEFLG_EPHMASK = SEFLG_JPLEPH | SEFLG_SWIEPH | SEFLG_MOSEPH;
 
 /** Sidereal mode: Lahiri (Chitrapaksha). */
 export const SE_SIDM_LAHIRI = 1;
+/** Sidereal mode: B.V. Raman (not a project convention; used to test the sid-mode wiring). */
+export const SE_SIDM_RAMAN = 3;
 
 /** Calendar flags for swe_julday / swe_revjul. */
 export const SE_JUL_CAL = 0;

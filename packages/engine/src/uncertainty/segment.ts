@@ -261,7 +261,7 @@ export function segmentChartFacts(
 ): SegmentedChartFacts {
   const { t0, t1 } = w;
   const geo = w.timeKnown ? { lat: w.lat, lon: w.lon } : undefined;
-  const sampler = new Sampler(swe, w.node, geo);
+  const sampler = new Sampler(swe, w.node, geo, profile.ayanamsa.seSidMode);
   const asOfJd =
     Date.parse(/T/.test(w.asOf) ? w.asOf : `${w.asOf}T00:00:00Z`) / 86_400_000 + 2440587.5;
   const ctx: FieldContext = {

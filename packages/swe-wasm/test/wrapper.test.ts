@@ -5,6 +5,7 @@ import createSweModule, { type SweModule } from '../artifact/swe.mjs';
 import {
   Body,
   SE_GREG_CAL,
+  SE_SIDM_RAMAN,
   SEFLG_MOSEPH,
   SEFLG_SPEED,
   SEFLG_SWIEPH,
@@ -66,6 +67,25 @@ describe('wrapper', () => {
     const sid = unwrap(swe.calcUt(jd, Body.MARS, { sidereal: true }));
     const aya = unwrap(swe.ayanamsaExUt(jd)).ayanamsa;
     expect(Math.abs(((trop.lon - sid.lon + 360) % 360) - aya)).toBeLessThan(1e-6);
+  });
+
+  it('sidMode: Raman shifts sidereal positions by the ayanamsa difference; default stays Lahiri', () => {
+    const jd = 2460310.5;
+    const lahiri = unwrap(swe.calcUt(jd, Body.MARS, { sidereal: true }));
+    const raman = unwrap(swe.calcUt(jd, Body.MARS, { sidereal: true, sidMode: SE_SIDM_RAMAN }));
+    const ayaL = unwrap(swe.ayanamsaExUt(jd)).ayanamsa;
+    const ayaR = unwrap(swe.ayanamsaExUt(jd, SE_SIDM_RAMAN)).ayanamsa;
+    expect(Math.abs(ayaL - ayaR)).toBeGreaterThan(1); // Lahiri 24.2 vs Raman 22.7 deg in 2024
+    expect(Math.abs(raman.lon - lahiri.lon - (ayaL - ayaR))).toBeLessThan(1e-9);
+    // SE keeps the mode as global state: the next default call sets Lahiri again, bit-identical.
+    const again = unwrap(swe.calcUt(jd, Body.MARS, { sidereal: true }));
+    expect(again.lon).toBe(lahiri.lon);
+    expect(unwrap(swe.ayanamsaExUt(jd)).ayanamsa).toBe(ayaL);
+    // houses honour it too
+    const geo = { lat: 28.6, lon: 77.2 };
+    const hl = unwrap(swe.housesEx(jd, geo, 'W', { sidereal: true }));
+    const hr = unwrap(swe.housesEx(jd, geo, 'W', { sidereal: true, sidMode: SE_SIDM_RAMAN }));
+    expect(Math.abs(hr.ascendant - hl.ascendant - (ayaL - ayaR))).toBeLessThan(1e-6);
   });
 
   it('round-trips julday / revjul', () => {

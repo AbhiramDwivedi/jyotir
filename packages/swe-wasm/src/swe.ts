@@ -91,8 +91,10 @@ export type RiseTransEvent =
   { readonly kind: 'event'; readonly jdUt: number } | { readonly kind: 'circumpolar' };
 
 export interface SiderealOption {
-  /** true: Lahiri sidereal (SE_SIDM_LAHIRI set inside the call). false: tropical. */
+  /** true: sidereal in `sidMode` (set inside the call; SE keeps it as global state). false: tropical. */
   readonly sidereal: boolean;
+  /** swe_set_sid_mode value; default SE_SIDM_LAHIRI. Ignored when `sidereal` is false. */
+  readonly sidMode?: number;
 }
 
 export interface Swe {
@@ -114,8 +116,8 @@ export interface Swe {
     hsys: HouseSystem,
     opts: SiderealOption,
   ): SweResult<Houses>;
-  /** swe_get_ayanamsa_ex_ut, Lahiri, SEFLG_MOSEPH. Moshier is asserted. */
-  ayanamsaExUt(jdUt: number): SweResult<Ayanamsa>;
+  /** swe_get_ayanamsa_ex_ut in `sidMode` (default SE_SIDM_LAHIRI), SEFLG_MOSEPH. Moshier is asserted. */
+  ayanamsaExUt(jdUt: number, sidMode?: number): SweResult<Ayanamsa>;
   /** swe_rise_trans with epheflag SEFLG_MOSEPH (| SEFLG_SIDEREAL is irrelevant here). */
   riseTrans(
     jdUt: number,
@@ -183,9 +185,9 @@ export function wrapModule(m: SweModule): Swe {
     m.HEAP32[pSerr >> 2] = 0;
   };
   const serr = (): string => m.UTF8ToString(pSerr, SERR_BYTES).trim();
-  const lahiri = (sidereal: boolean): number => {
-    if (!sidereal) return 0;
-    m._swe_set_sid_mode(SE_SIDM_LAHIRI, 0, 0);
+  const siderealFlag = (o: SiderealOption): number => {
+    if (!o.sidereal) return 0;
+    m._swe_set_sid_mode(o.sidMode ?? SE_SIDM_LAHIRI, 0, 0);
     return SEFLG_SIDEREAL;
   };
 
@@ -208,7 +210,7 @@ export function wrapModule(m: SweModule): Swe {
   ): SweResult<number> => {
     if (!allFinite(x2cross, jdUt)) return fail('INVALID_INPUT', `${fn}: non-finite input`);
     clearSerr();
-    const flag = SEFLG_MOSEPH | lahiri(opts.sidereal);
+    const flag = SEFLG_MOSEPH | siderealFlag(opts);
     const jd =
       fn === 'solcross'
         ? m._swe_solcross_ut(x2cross, jdUt, flag, pSerr)
@@ -235,7 +237,7 @@ export function wrapModule(m: SweModule): Swe {
     calcUt(jdUt, body, opts) {
       if (!allFinite(jdUt)) return fail('INVALID_INPUT', 'calcUt: non-finite jdUt');
       clearSerr();
-      const iflag = SEFLG_SPEED | SEFLG_MOSEPH | lahiri(opts.sidereal);
+      const iflag = SEFLG_SPEED | SEFLG_MOSEPH | siderealFlag(opts);
       const ret = m._swe_calc_ut(jdUt, body, iflag, pXX, pSerr);
       const pos: BodyPosition = {
         lon: f64(pXX, 0),
@@ -254,7 +256,7 @@ export function wrapModule(m: SweModule): Swe {
       clearSerr();
       const ret = m._swe_houses_ex(
         jdUt,
-        lahiri(opts.sidereal),
+        siderealFlag(opts),
         geo.lat,
         geo.lon,
         hsys.charCodeAt(0),
@@ -275,10 +277,10 @@ export function wrapModule(m: SweModule): Swe {
         '',
       );
     },
-    ayanamsaExUt(jdUt) {
+    ayanamsaExUt(jdUt, sidMode = SE_SIDM_LAHIRI) {
       if (!allFinite(jdUt)) return fail('INVALID_INPUT', 'ayanamsaExUt: non-finite jdUt');
       clearSerr();
-      m._swe_set_sid_mode(SE_SIDM_LAHIRI, 0, 0);
+      m._swe_set_sid_mode(sidMode, 0, 0);
       const ret = m._swe_get_ayanamsa_ex_ut(jdUt, SEFLG_MOSEPH, pD, pSerr);
       return assertMoshier(ret, { ayanamsa: f64(pD), iflag: ret }, 'swe_get_ayanamsa_ex_ut');
     },

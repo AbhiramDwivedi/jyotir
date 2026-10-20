@@ -67,10 +67,10 @@ interface SunMoon {
   readonly moonSpeed: number;
 }
 
-function sunMoon(swe: Swe, jdUt: number, warnings: Diagnostic[]): Step<SunMoon> {
-  const s = swe.calcUt(jdUt, Body.SUN, { sidereal: true });
+function sunMoon(swe: Swe, jdUt: number, sidMode: number, warnings: Diagnostic[]): Step<SunMoon> {
+  const s = swe.calcUt(jdUt, Body.SUN, { sidereal: true, sidMode });
   if (!s.ok) return { ok: false, diagnostics: toDiagnostics(s.diagnostics) };
-  const m = swe.calcUt(jdUt, Body.MOON, { sidereal: true });
+  const m = swe.calcUt(jdUt, Body.MOON, { sidereal: true, sidMode });
   if (!m.ok) return { ok: false, diagnostics: toDiagnostics(m.diagnostics) };
   warnings.push(...toDiagnostics(s.diagnostics), ...toDiagnostics(m.diagnostics));
   return {
@@ -100,12 +100,13 @@ function nextBoundary(
   jd0: number,
   boundary: number,
   which: keyof typeof ANGLES,
+  sidMode: number,
   warnings: Diagnostic[],
 ): Step<number> {
   const target = norm(boundary);
   let jd = jd0;
   for (let i = 0; i < 30; i++) {
-    const p = sunMoon(swe, jd, warnings);
+    const p = sunMoon(swe, jd, sidMode, warnings);
     if (!p.ok) return p;
     const { angle, rate } = ANGLES[which](p.value);
     const d = norm(target - angle + 180) - 180;
@@ -216,7 +217,7 @@ export function computePanchang(
       { code: 'INVALID_INPUT', severity: 'error', message: 'lat/lon out of range', path: '/lat' },
     ]);
   const warnings: Diagnostic[] = [];
-  const p = sunMoon(swe, jdUt, warnings);
+  const p = sunMoon(swe, jdUt, profile.ayanamsa.seSidMode, warnings);
   if (!p.ok) return fail(p.diagnostics);
   const { angle: elong } = ANGLES.elongation(p.value);
   const { angle: sum } = ANGLES.sum(p.value);
@@ -227,13 +228,41 @@ export function computePanchang(
   const yogaIndex = Math.min(Math.floor((sum * 3) / 40), 26);
   const nak = nakshatra(p.value.moon).index;
 
-  const tithiEnd = nextBoundary(swe, jdUt, tithiIndex * TITHI_SPAN, 'elongation', warnings);
+  const tithiEnd = nextBoundary(
+    swe,
+    jdUt,
+    tithiIndex * TITHI_SPAN,
+    'elongation',
+    profile.ayanamsa.seSidMode,
+    warnings,
+  );
   if (!tithiEnd.ok) return fail(tithiEnd.diagnostics);
-  const karanaEnd = nextBoundary(swe, jdUt, halfTithi * HALF_TITHI_SPAN, 'elongation', warnings);
+  const karanaEnd = nextBoundary(
+    swe,
+    jdUt,
+    halfTithi * HALF_TITHI_SPAN,
+    'elongation',
+    profile.ayanamsa.seSidMode,
+    warnings,
+  );
   if (!karanaEnd.ok) return fail(karanaEnd.diagnostics);
-  const yogaEnd = nextBoundary(swe, jdUt, ((yogaIndex + 1) * 40) / 3, 'sum', warnings);
+  const yogaEnd = nextBoundary(
+    swe,
+    jdUt,
+    ((yogaIndex + 1) * 40) / 3,
+    'sum',
+    profile.ayanamsa.seSidMode,
+    warnings,
+  );
   if (!yogaEnd.ok) return fail(yogaEnd.diagnostics);
-  const nakEnd = nextBoundary(swe, jdUt, ((nak + 1) * 40) / 3, 'moon', warnings);
+  const nakEnd = nextBoundary(
+    swe,
+    jdUt,
+    ((nak + 1) * 40) / 3,
+    'moon',
+    profile.ayanamsa.seSidMode,
+    warnings,
+  );
   if (!nakEnd.ok) return fail(nakEnd.diagnostics);
 
   const geo = { lat, lon };

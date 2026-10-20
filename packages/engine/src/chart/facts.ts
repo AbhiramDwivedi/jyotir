@@ -218,7 +218,14 @@ export function computeChartFacts(
     });
   }
 
-  const raw = computeRaw(swe, jdUt, timeKnown ? { lat, lon } : undefined, node, warnings);
+  const raw = computeRaw(
+    swe,
+    jdUt,
+    timeKnown ? { lat, lon } : undefined,
+    node,
+    warnings,
+    profile.ayanamsa.seSidMode,
+  );
   if (!raw.ok) return fail(...(raw.diagnostics as [Diagnostic, ...Diagnostic[]]));
   const { planets: pos, ascendant } = raw.value;
   const utc = jdToIsoUtc(jdUt);
@@ -305,7 +312,15 @@ export function computeChartFacts(
     profile: profile.id,
   } as const;
   const fingerprint = fnv1a64(
-    JSON.stringify({ jdUt, lat, lon, asOf: input.asOf, timeKnown, ...versions }),
+    JSON.stringify({
+      jdUt,
+      lat,
+      lon,
+      asOf: input.asOf,
+      timeKnown,
+      sidMode: profile.ayanamsa.seSidMode,
+      ...versions,
+    }),
   );
 
   const value: ChartFacts = {

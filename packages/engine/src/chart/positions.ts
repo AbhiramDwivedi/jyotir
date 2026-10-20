@@ -43,17 +43,20 @@ export function computeRaw(
   geo: { readonly lat: number; readonly lon: number } | undefined,
   node: 'mean' | 'true',
   warnings: Diagnostic[],
+  /** swe_set_sid_mode value, profile.ayanamsa.seSidMode. */
+  sidMode: number,
 ): Raw<RawChart> {
   const planets = {} as Record<Graha, RawPosition>;
   for (const g of GRAHAS) {
     if (g === 'Rahu' || g === 'Ketu') continue;
-    const r = swe.calcUt(jdUt, SWE_IDS[g], { sidereal: true });
+    const r = swe.calcUt(jdUt, SWE_IDS[g], { sidereal: true, sidMode });
     if (!r.ok) return { ok: false, diagnostics: toDiagnostics(r.diagnostics) };
     warnings.push(...toDiagnostics(r.diagnostics));
     planets[g] = { lon: norm(r.value.lon), speed: r.value.lonSpeed };
   }
   const n = swe.calcUt(jdUt, node === 'true' ? Body.TRUE_NODE : Body.MEAN_NODE, {
     sidereal: true,
+    sidMode,
   });
   if (!n.ok) return { ok: false, diagnostics: toDiagnostics(n.diagnostics) };
   warnings.push(...toDiagnostics(n.diagnostics));
@@ -63,7 +66,7 @@ export function computeRaw(
   const seVersion = swe.version();
   if (geo === undefined) return { ok: true, value: { planets, seVersion } };
   const asc = (jd: number): Raw<number> => {
-    const h = swe.housesEx(jd, geo, 'W', { sidereal: true });
+    const h = swe.housesEx(jd, geo, 'W', { sidereal: true, sidMode });
     return h.ok
       ? { ok: true, value: norm(h.value.ascendant) }
       : { ok: false, diagnostics: toDiagnostics(h.diagnostics) };

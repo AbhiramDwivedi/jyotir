@@ -45,6 +45,8 @@ export class Sampler {
     private readonly swe: Swe,
     private readonly node: 'mean' | 'true',
     private readonly geo?: { readonly lat: number; readonly lon: number },
+    /** swe_set_sid_mode value, profile.ayanamsa.seSidMode. */
+    private readonly sidMode: number = 1,
   ) {}
 
   /** Position of a graha (Ketu derived from Rahu) or the lagna at UTC seconds `t`. */
@@ -70,13 +72,16 @@ export class Sampler {
     const jd = julianDayUt(t);
     if (point === 'Lagna') {
       if (this.geo === undefined) throw new Error('lagna sampled without a place');
-      const h = this.swe.housesEx(jd, this.geo, 'W', { sidereal: true });
+      const h = this.swe.housesEx(jd, this.geo, 'W', {
+        sidereal: true,
+        sidMode: this.sidMode,
+      });
       if (!h.ok) throw new SampleError(toDiagnostics(h.diagnostics));
       return { lon: norm(h.value.ascendant), speed: Number.NaN };
     }
     const id =
       point === 'Rahu' ? (this.node === 'true' ? Body.TRUE_NODE : Body.MEAN_NODE) : SWE_IDS[point];
-    const r = this.swe.calcUt(jd, id, { sidereal: true });
+    const r = this.swe.calcUt(jd, id, { sidereal: true, sidMode: this.sidMode });
     if (!r.ok) throw new SampleError(toDiagnostics(r.diagnostics));
     return { lon: norm(r.value.lon), speed: r.value.lonSpeed };
   }

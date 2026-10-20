@@ -20,12 +20,17 @@ export interface CombustionOrb {
 
 export interface ConventionProfile {
   readonly id: 'north-indian@1';
-  readonly ayanamsa: { readonly name: 'lahiri'; readonly seSidMode: 1 };
+  /** seSidMode is passed to every sidereal Swiss Ephemeris call (chart, uncertainty sampler, panchang). */
+  readonly ayanamsa: { readonly name: 'lahiri'; readonly seSidMode: number };
   /** Rahu = mean node unless the caller asks for the true node. Ketu = Rahu + 180. */
   readonly node: { readonly default: 'mean' | 'true' };
-  /** Houses for judgement: whole-sign from the lagna sign. */
+  /**
+   * Houses for judgement: whole-sign from the lagna sign. FIXED, not configurable: the code
+   * (chart/positions.ts housesEx 'W', zodiac.houseFrom) implements only whole-sign and does not
+   * read this field; it documents the convention.
+   */
   readonly houses: 'whole-sign';
-  /** Mangal dosha houses, counted separately from lagna, Moon and Venus. */
+  /** Mangal dosha houses, counted separately from lagna, Moon and Venus. Read by match/mangal.ts. */
   readonly mangalHouses: readonly HouseNumber[];
   readonly dasha: {
     readonly system: 'vimshottari';

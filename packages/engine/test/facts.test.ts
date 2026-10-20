@@ -215,6 +215,35 @@ describe('computeChartFacts structure', () => {
   });
 });
 
+describe('ayanamsa wiring (profile.ayanamsa.seSidMode)', () => {
+  const RAMAN = 3; // SE_SIDM_RAMAN
+  const input = { jdUt: 2460310.5, lat: 28.6139, lon: 77.209, asOf: '2024-06-01' };
+
+  it('a different sid mode moves every longitude by the ayanamsa difference; default unchanged', () => {
+    const lahiri = unwrap(computeChartFacts(input, P, swe));
+    const raman = unwrap(
+      computeChartFacts(input, { ...P, ayanamsa: { name: 'lahiri', seSidMode: RAMAN } }, swe),
+    );
+    const ayaL = unwrap(swe.ayanamsaExUt(input.jdUt)).ayanamsa;
+    const ayaR = unwrap(swe.ayanamsaExUt(input.jdUt, RAMAN)).ayanamsa;
+    const shift = ayaL - ayaR; // sidereal = tropical - ayanamsa, so Raman = Lahiri + (ayaL - ayaR)
+    expect(shift).toBeGreaterThan(1);
+    for (const g of GRAHAS) {
+      const l = only(lahiri.planets[g]).lon;
+      const r = only(raman.planets[g]).lon;
+      expect(angleDiff(r, l + shift), g).toBeLessThan(1e-7);
+    }
+    const lagL = only(lahiri.lagnaFrame ?? []).lagna.lon;
+    const lagR = only(raman.lagnaFrame ?? []).lagna.lon;
+    expect(angleDiff(lagR, lagL + shift)).toBeLessThan(1e-6);
+    expect(raman.provenance.fingerprint).not.toBe(lahiri.provenance.fingerprint);
+    // evaluation order must not leak the global SE mode: Lahiri again, bit-identical.
+    const again = unwrap(computeChartFacts(input, P, swe));
+    expect(again.planets.Moon).toEqual(lahiri.planets.Moon);
+    expect(again.provenance.fingerprint).toBe(lahiri.provenance.fingerprint);
+  });
+});
+
 describe('computeChartFacts diagnostics', () => {
   const run = (i: Partial<ChartFactsInput>) =>
     computeChartFacts({ jdUt: J2000, lat: 10, lon: 10, asOf: '2001-01-01', ...i }, P, swe);
