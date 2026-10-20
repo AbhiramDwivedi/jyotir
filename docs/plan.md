@@ -261,7 +261,7 @@ review: { status: draft|verse-checked|reviewed, by: [...], date }
 - [ ] tzdata indeed lacks Bombay Time (one inference above was medium confidence).
 - [ ] Astro-Databank terms allow using AA birth data in public fixtures.
 - [ ] GeoNames `cities1000` shard sizes after trimming fit the lazy-loading budget.
-- [ ] The sunrise definition used by the target North Indian panchang (disc centre vs upper limb, with or without refraction).
+- [x] The sunrise definition used by the target North Indian panchang (disc centre vs upper limb, with or without refraction). **Verified (M2bc-fixes, 2026-10-20):** upper limb + standard refraction, sea level, matches drikpanchang (Delhi, 3 days: sunrise within 0.6 min, tithi/nakshatra/yoga/karana ends within 1.1 min) and USNO (rise/set within 0.5 min); `fixtures/v1/panchang-drik.json`.
 
 ## 18. Verification
 - `pnpm -r test` runs the V1–V3, property, rule, semantic, lint, and nightly mutation tests. `pnpm --filter web e2e` runs on 3 engines. `uv run pytest -q` stays green in `reference/python`.

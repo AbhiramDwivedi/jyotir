@@ -1,15 +1,17 @@
 /**
  * Panchang at birth.
- * - V1 correctness: definitional facts (karana mapping, 30 tithis and 11 karanas over the 60
- *   half-tithis of a synodic month, the tithi being sidereal-independent), vara before/after
- *   sunrise, and sunrise against USNO (fixtures/v1/sunrise.json, same stated definition).
- * - Properties: karana partition; end times are the real boundaries.
+ * - V1 correctness: published drikpanchang values for Delhi on three days (names exact, end
+ *   times within 2 min, sunrise within 1 min) and sunrise/sunset against USNO
+ *   (fixtures/v1/panchang-drik.json, fixtures/v1/sunrise.json); vara before/after sunrise; the
+ *   karana of each half-tithi as a literal table (V1-KAR).
+ * - Properties (the engine against its own definitions, not correctness evidence): 30 tithis
+ *   and 11 karanas over a synodic month, tithi sidereal-independent, yoga = sidereal sum, end
+ *   times are the real boundaries.
  */
 import { Body, type BodyId, type Swe } from '@jyotir/swe-wasm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
-  FIXED_KARANAS,
-  MOVABLE_KARANAS,
+  NAKSHATRAS,
   NORTH_INDIAN_V1,
   VARAS,
   computePanchang,
@@ -18,6 +20,7 @@ import {
   lmtWeekday,
   type BirthPanchang,
   type ConventionProfile,
+  type IsoUtc,
 } from '../src/index.js';
 import { readFixture, swe as loadShared, unwrap } from './helpers.js';
 
@@ -53,22 +56,26 @@ describe('V1 correctness: karana mapping (definition, plan R-8 / V1-KAR)', () =>
     for (const h of [0, 61, 1.5, Number.NaN]) expect(() => karanaOf(h)).toThrow(RangeError);
   });
 
-  it('property: 11 karanas partition the 60 half-tithis (7 movable x 8, 4 fixed x 1)', () => {
-    const count = new Map<string, number[]>();
-    for (let h = 1; h <= 60; h++) {
-      const k = karanaOf(h);
-      count.set(k.name, [...(count.get(k.name) ?? []), h]);
-    }
-    expect(count.size).toBe(11);
-    for (const m of MOVABLE_KARANAS) expect(count.get(m)).toHaveLength(8);
-    for (const [f, h] of Object.entries(FIXED_KARANAS)) expect(count.get(f)).toEqual([h]);
-    expect([...count.values()].flat().sort((a, b) => a - b)).toEqual(
-      Array.from({ length: 60 }, (_, i) => i + 1),
-    );
+  it('the 60 half-tithis map to this literal karana sequence (V1-KAR)', () => {
+    // prettier-ignore
+    const expected = [
+      'Kimstughna',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Bava', 'Balava', 'Kaulava', 'Taitila', 'Gara', 'Vanija', 'Vishti',
+      'Shakuni', 'Chatushpada', 'Naga',
+    ];
+    expect(expected).toHaveLength(60);
+    expect(Array.from({ length: 60 }, (_, i) => karanaOf(i + 1).name)).toEqual(expected);
   });
 });
 
-describe('V1 correctness: tithi, karana and yoga over a synodic month (engine)', () => {
+describe('Properties: tithi, karana and yoga over a synodic month (engine vs its own definitions)', () => {
   // 31 days from 2024-01-01 00:00 UT in 3-hour steps (a half-tithi lasts at least ~9 h).
   const start = 2460310.5;
   const samples: { jd: number; p: BirthPanchang }[] = [];
@@ -227,5 +234,102 @@ describe('V1 correctness: sunrise and vara', () => {
   it('rejects invalid input', () => {
     const r = computePanchang({ jdUt: Number.NaN, lat: 0, lon: 0 }, NORTH_INDIAN_V1, swe);
     expect(r.ok).toBe(false);
+  });
+});
+
+interface DrikElement {
+  name: string;
+  ends: string;
+  nextDay?: boolean;
+  index?: number;
+  paksha?: 'shukla' | 'krishna';
+}
+interface DrikDay {
+  date: string;
+  url: string;
+  sunrise: string;
+  vara?: { name: string; weekday: string };
+  tithi: DrikElement;
+  nakshatra: DrikElement;
+  yoga: DrikElement;
+  karana: DrikElement;
+}
+interface DrikFixture {
+  retrieved: string;
+  place: { geonameId: number; lat: number; lon: number; tzHours: number };
+  days: DrikDay[];
+  usno: { date: string; url: string; rise: string; set: string }[];
+}
+const drik = readFixture('v1/panchang-drik.json') as DrikFixture;
+
+/** drikpanchang's transliterations that differ from the engine's table spellings. */
+const SPELLING: Readonly<Record<string, string>> = {
+  Dwadashi: 'Dvadashi',
+  Ayushmana: 'Ayushman',
+  Somawara: 'Monday',
+  Budhawara: 'Wednesday',
+};
+const spelled = (drikName: string): string => SPELLING[drikName] ?? drikName;
+
+describe('V1 correctness: published panchang (drikpanchang, Delhi) and USNO sunrise', () => {
+  const { lat, lon, tzHours } = drik.place;
+  /** JD (UT) of a local "HH:MM" on a civil date, optionally the next day. */
+  const localJd = (date: string, hhmm: string, nextDay = false): number => {
+    const [y, m, d] = date.split('-').map(Number) as [number, number, number];
+    const [hh, mm] = hhmm.split(':').map(Number) as [number, number];
+    return swe.julday(y, m, d, hh + mm / 60 - tzHours) + (nextDay ? 1 : 0);
+  };
+  const minutes = (a: number, b: number): number => (a - b) * 1440;
+
+  it('fixture records its sources', () => {
+    expect(drik.retrieved).toBe('2026-10-20');
+    expect(drik.place.geonameId).toBe(1273294);
+    for (const d of drik.days) expect(d.url).toContain('drikpanchang.com');
+    expect(drik.days).toHaveLength(3);
+  });
+
+  it.each(drik.days.map((d) => [d.date, d] as const))(
+    '%s: names exact, end times within 2 min, sunrise within 1 min',
+    (_date, d) => {
+      const at = localJd(d.date, d.sunrise) + 1 / 1440; // 1 minute after sunrise
+      const p = unwrap(computePanchang({ jdUt: at, lat, lon }, NORTH_INDIAN_V1, swe));
+      expect(Math.abs(minutes(isoToJd(p.sunriseUtc), localJd(d.date, d.sunrise)))).toBeLessThan(1);
+      if (d.vara !== undefined) {
+        expect(p.vara).toBe(d.vara.weekday);
+        expect(p.vara).toBe(spelled(d.vara.name));
+      }
+      expect(p.tithiName).toBe(spelled(d.tithi.name));
+      if (d.tithi.index !== undefined) expect(p.tithi.index).toBe(d.tithi.index);
+      if (d.tithi.paksha !== undefined) expect(p.tithi.paksha).toBe(d.tithi.paksha);
+      expect(NAKSHATRAS[p.nakshatra.index]).toBe(spelled(d.nakshatra.name));
+      expect(p.yogaName).toBe(spelled(d.yoga.name));
+      expect(p.karana.name).toBe(spelled(d.karana.name));
+      const ends: [string, IsoUtc, DrikElement][] = [
+        ['tithi', p.tithi.endsUtc, d.tithi],
+        ['nakshatra', p.nakshatra.endsUtc, d.nakshatra],
+        ['yoga', p.yoga.endsUtc, d.yoga],
+        ['karana', p.karana.endsUtc, d.karana],
+      ];
+      for (const [what, got, ref] of ends) {
+        const dev = minutes(isoToJd(got), localJd(d.date, ref.ends, ref.nextDay === true));
+        expect(Math.abs(dev), `${d.date} ${what} end: ${dev.toFixed(2)} min`).toBeLessThanOrEqual(
+          2,
+        );
+      }
+    },
+  );
+
+  it('sunrise and sunset agree with USNO within 1 minute (upper limb + refraction)', () => {
+    for (const u of drik.usno) {
+      const p = unwrap(
+        computePanchang({ jdUt: localJd(u.date, '12:00'), lat, lon }, NORTH_INDIAN_V1, swe),
+      );
+      expect(Math.abs(minutes(isoToJd(p.sunriseUtc), localJd(u.date, u.rise)))).toBeLessThanOrEqual(
+        1,
+      );
+      expect(Math.abs(minutes(isoToJd(p.sunsetUtc), localJd(u.date, u.set)))).toBeLessThanOrEqual(
+        1,
+      );
+    }
   });
 });

@@ -1,0 +1,60 @@
+{
+  "contract": "V1 astronomical accuracy (independent reference)",
+  "opIds": ["V1-SR", "V1-TITHI", "V1-YOGA", "V1-KAR", "V1-ING"],
+  "source": "drikpanchang.com day panchang (published values, read by the independent reviewer); USNO Astronomical Applications API (rstt/oneday) for sunrise/sunset",
+  "retrieved": "2026-10-20",
+  "place": {
+    "name": "New Delhi",
+    "geonameId": 1273294,
+    "lat": 28.6519,
+    "lon": 77.2314,
+    "tz": "Asia/Kolkata",
+    "tzHours": 5.5
+  },
+  "definition": "Panchang elements evaluated at 1 minute after drikpanchang's published sunrise (local IST). Names are drikpanchang's spellings verbatim; end times are local IST, rounded to the minute by the source. 'nextDay: true' means the end falls on the following civil date.",
+  "tolerance": {
+    "sunriseMinutes": 1,
+    "endMinutes": 2,
+    "names": "exact (after the transliteration aliases listed in the test)"
+  },
+  "days": [
+    {
+      "date": "2024-03-15",
+      "url": "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1273294&date=15/03/2024",
+      "sunrise": "06:30",
+      "tithi": { "name": "Shashthi", "ends": "22:09" },
+      "nakshatra": { "name": "Krittika", "ends": "16:08" },
+      "yoga": { "name": "Vishkambha", "ends": "19:46" },
+      "karana": { "name": "Kaulava", "ends": "10:42" }
+    },
+    {
+      "date": "2024-01-01",
+      "url": "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1273294&date=01/01/2024",
+      "sunrise": "07:14",
+      "vara": { "name": "Somawara", "weekday": "Monday" },
+      "tithi": { "name": "Panchami", "paksha": "krishna", "index": 20, "ends": "14:28" },
+      "nakshatra": { "name": "Magha", "ends": "08:36" },
+      "yoga": { "name": "Ayushmana", "ends": "04:36", "nextDay": true },
+      "karana": { "name": "Taitila", "ends": "14:28" }
+    },
+    {
+      "date": "2025-08-20",
+      "url": "https://www.drikpanchang.com/panchang/day-panchang.html?geoname-id=1273294&date=20/08/2025",
+      "sunrise": "05:53",
+      "vara": { "name": "Budhawara", "weekday": "Wednesday" },
+      "tithi": { "name": "Dwadashi", "paksha": "krishna", "index": 27, "ends": "13:58" },
+      "nakshatra": { "name": "Punarvasu", "ends": "00:27", "nextDay": true },
+      "yoga": { "name": "Siddhi", "ends": "18:13" },
+      "karana": { "name": "Taitila", "ends": "13:58" }
+    }
+  ],
+  "usno": [
+    {
+      "date": "2024-03-15",
+      "url": "https://aa.usno.navy.mil/api/rstt/oneday?date=2024-03-15&coords=28.6519,77.2314&tz=5.5",
+      "definition": "upper limb on the horizon, standard refraction 34', sea level; rounded to the minute",
+      "rise": "06:31",
+      "set": "18:30"
+    }
+  ]
+}

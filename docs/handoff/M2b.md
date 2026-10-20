@@ -37,10 +37,10 @@ three-value union could not all name. Nothing else in `contracts.ts` changed. `B
    refraction, no local horizon. The default is the upper limb with refraction, which is the
    common modern drik convention and the USNO definition in `fixtures/v1/sunrise.json`. Centre of
    disc sets `SE_BIT_DISC_CENTER`; no refraction sets `SE_BIT_NO_REFRACTION`.
-   `SE_BIT_GEOCTR_NO_ECL_LAT` (part of SE's "Hindu rising") is not set. **This default must
-   still be validated against a published North Indian panchang (plan §17).** drikpanchang and
-   similar sites could not be fetched from this session, so no published panchang value is used
-   anywhere and none was invented.
+   `SE_BIT_GEOCTR_NO_ECL_LAT` (part of SE's "Hindu rising") is not set. At the time of M2b this
+   default was not yet validated against a published panchang (drikpanchang could not be fetched
+   from that session). **Validated in M2bc-fixes** against reviewer-fetched drikpanchang values
+   and USNO (open issue 1, `fixtures/v1/panchang-drik.json`).
 2. **Vara.** The weekday of the most recent sunrise at or before the birth instant, so a birth
    before local sunrise belongs to the previous weekday. A birth exactly at sunrise belongs to
    the new day. The weekday is that of the sunrise's local mean time date (longitude/15 h), so no
@@ -266,10 +266,12 @@ pnpm exec vitest run packages/engine/test/{panchang,avakhada,match,match-fidelit
 
 ## 6. Open issues
 
-1. **The sunrise definition is not validated against a published North Indian panchang**
-   (plan §17). The default (upper limb, refraction, sea level) matches USNO's definition, and
-   that is the only independent comparison made. Before M7 muhurat, compare against a stated
-   panchang and record the result in an ADR. `SE_BIT_GEOCTR_NO_ECL_LAT` may also need deciding.
+1. **Sunrise definition: resolved (M2bc-fixes).** The default (upper limb, standard refraction,
+   sea level) was compared with published drikpanchang values for Delhi on 2024-01-01,
+   2024-03-15 and 2025-08-20 (`fixtures/v1/panchang-drik.json`): sunrise within 0.6 min, every
+   tithi/nakshatra/yoga/karana end within 1.1 min, all names equal; and with USNO for
+   2024-03-15 (rise/set within 0.5 min). Plan §17 is ticked. `SE_BIT_GEOCTR_NO_ECL_LAT` stays
+   unset; nothing in the comparison calls for it.
 2. **The Vashya scheme differs from MC 6.23.** match.py's 5-group table (Chatushpada / Manava /
    Jalachara / Vanachara / Keeta, with the Sagittarius/Capricorn half signs) was ported exactly,
    as instructed. MC 6.23 gives a sign-to-sign subjection scheme instead: everything subject to
