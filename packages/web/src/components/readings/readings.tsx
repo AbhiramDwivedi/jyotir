@@ -96,6 +96,7 @@ function Periods({
                 <p className="text-sm text-muted-foreground">
                   <GlossaryText segments={seg[3 + 2 * i] ?? []} />
                 </p>
+                <Why ruleKey={l.ruleKey} locator={l.locator} />
               </li>
             ))}
           </ul>

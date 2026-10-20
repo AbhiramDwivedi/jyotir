@@ -30,7 +30,7 @@ import type { PopularMangal } from '../popular/mangal.js';
 import { popularMangal } from '../popular/mangal.js';
 import { RULES } from '../rules/catalog.js';
 import type { TimingReading } from '../timing/marriage.js';
-import { marriageTiming } from '../timing/marriage.js';
+import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage.js';
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
 import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
@@ -96,6 +96,10 @@ export interface TimingLine {
   readonly window: TimingReading;
   readonly text: Text;
   readonly why: Text;
+  /** The timing rule the period is read by (the 7th-lord rule first when both apply), for Why?. */
+  readonly ruleKey: string;
+  /** Data and Why panels only, as FindingLine.locator; the reader-facing text never prints it. */
+  readonly locator: string;
 }
 
 export interface TimingReport {
@@ -455,8 +459,11 @@ function timingReport(
   const lines = current.map((w) => {
     const gloss = glossed.has(w.functional) ? 'no' : 'yes';
     glossed.add(w.functional);
+    const key = w.ruleIds[0] ?? DASHA_OF_VENUS;
     return {
       window: w,
+      ruleKey: key,
+      locator: TIMING_RULES.find((r) => r.key === key)?.provenanceRef.locator ?? '',
       text: render(cat, 'timing.marriage.window', timingArgs(w)),
       why: render(cat, 'timing.marriage.why', {
         Lord: capitalise(grahaName(w.period.lord)),

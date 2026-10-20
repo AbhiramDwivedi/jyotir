@@ -78,6 +78,25 @@ describe('buildReport: contract', () => {
     expect(r.domains[1]?.timing).toEqual([]);
   });
 
+  it('each period line names its timing rule and locator, for a Why? (M4b section 7 item 4)', () => {
+    const lines = [SAMPLE_A, SAMPLE_C].flatMap((c) => report(c).timing[0]?.lines ?? []);
+    expect(lines.length).toBeGreaterThan(0);
+    for (const l of lines) {
+      // the rule that activates the period: the 7th lord's (owns or occupies) before Venus's
+      expect(l.ruleKey).toBe(
+        l.window.activates.some((a) => a !== 'karaka')
+          ? 'marriage.bhava.dasha-of-7th-lord-or-occupant@1'
+          : 'marriage.karaka.dasha-of-venus@1',
+      );
+      // BPHS 48.1 for the 7th lord's periods, 32.34 (Venus the karaka of the 7th) for Venus's
+      expect(l.locator).toMatch(
+        l.ruleKey.startsWith('marriage.bhava') ? /^BPHS 48\.1 \(etext:/ : /^BPHS 32\.34 \(etext:/,
+      );
+      // never in the reader's text
+      expect(`${l.text.text} ${l.why.text}`).not.toMatch(/etext:|@1/);
+    }
+  });
+
   it('popular block: labelled, and outside the decision tables', () => {
     const r = report(SAMPLE_A);
     expect(r.popularBlock.label.text).toBe('Popular tradition, not in classical texts');

@@ -195,6 +195,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     const lines = within(periods).getAllByTestId('period');
     expect(lines.length).toBeGreaterThan(0);
     expect(seen(need(lines[0]))).toMatch(/^Mahadasha of Saturn, 1989 to 2008/);
+    // each period has its own Why? with the timing rule's source
+    for (const l of lines)
+      expect(within(l).getByTestId('why-source').textContent).toMatch(/^Parashara, BPHS \d+\.\d+$/);
     expect(periods.querySelector('time')).toBeNull();
   });
 

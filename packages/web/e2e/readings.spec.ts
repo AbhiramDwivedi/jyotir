@@ -81,6 +81,20 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
     expect(errors).toEqual([]);
   });
 
+  test('a period line has a Why? that opens to the verse in Devanagari', async ({ page }) => {
+    const errors = watchConsole(page);
+    await generateNehru(page);
+    const why = page.getByTestId('periods').getByTestId('period').first().getByTestId('why');
+    await expect(why.getByTestId('why-source')).toHaveText(/^Parashara, BPHS \d+\.\d+/);
+    await why.locator('summary').click();
+    const verse = why.getByTestId('why-verse').first();
+    await expect(verse).toBeVisible();
+    await expect(verse).toHaveText(/[ऀ-ॿ]/);
+    await expect(verse).toHaveAttribute('lang', 'sa');
+    await expect(why.getByTestId('why-note')).toContainText('Our note:');
+    expect(errors).toEqual([]);
+  });
+
   test('a glossary term opens its note by keyboard and closes with Escape', async ({ page }) => {
     const errors = watchConsole(page);
     await generateNehru(page);
