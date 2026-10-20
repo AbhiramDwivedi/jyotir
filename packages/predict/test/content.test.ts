@@ -20,7 +20,7 @@ import {
   render,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
-import { lintProblems, sentences } from './lint.js';
+import { impactProblems, lintProblems, sentences } from './lint.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -108,7 +108,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^summary\.clause$/, ['side', 'parts', 'plural', 'domain']],
   [/^label\.family$/, ['domain', 'family', 'frame']],
   [/^label\.frame$/, ['frame', 'family', 'domain']],
-  [/^label\.state$/, ['state']],
+  [/^label\.(state|headline)$/, ['state']],
   [/^label\.stateAlts$/, ['state', 'alts']],
   [/^label\.outweighed$/, ['by']],
   [/^label\.sameGraha$/, [...RULE_ARGS, 'domain']],
@@ -300,5 +300,155 @@ describe('the record of the popular block', () => {
   });
   it('timing rules have records', () => {
     for (const t of TIMING_RULES) expect(RECORDS).toContain(t.key);
+  });
+});
+
+/** R2: the arguments buildReport passes to each kind of impact entry. */
+const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
+  [/^rule\./, ['grahaKey', 'gender']],
+  [/^row\./, ['gender']],
+  [
+    /^timing\.marriage\.window$/,
+    ['start', 'end', 'single', 'current', 'within', 'direction', 'approx'],
+  ],
+  [/^timing\.marriage\.empty$/, ['from']],
+  [/^timing\.marriage\.none$/, []],
+  [/^popular\.mangal\.(present|absent)$/, ['classical']],
+];
+
+/** Every combination of select values of an ICU message, as argument records. */
+function selectCombos(els: readonly MessageFormatElement[]): Record<string, string>[] {
+  const keys = new Map<string, Set<string>>();
+  const walk = (xs: readonly MessageFormatElement[]): void => {
+    for (const el of xs)
+      if (el.type === TYPE.select) {
+        const set = keys.get(el.value) ?? new Set<string>();
+        for (const [k, o] of Object.entries(el.options)) {
+          set.add(k === 'other' ? '_other' : k);
+          walk(o.value);
+        }
+        keys.set(el.value, set);
+      }
+  };
+  walk(els);
+  let out: Record<string, string>[] = [{}];
+  for (const [k, vs] of keys) out = out.flatMap((o) => [...vs].map((v) => ({ ...o, [k]: v })));
+  return out;
+}
+
+const RULE_KEYS = [
+  ...RULES.map((r) => `${r.id}@${String(r.version)}`),
+  ...[MARRIAGE, PERSONALITY].flatMap((sp) =>
+    Object.values(sp.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
+  ),
+];
+const DIRECTION = new Map(RULES.map((r) => [`${r.id}@${String(r.version)}`, r.direction]));
+const withImpact = entries.filter((e) => e.impact !== undefined);
+
+describe('impact layer (R2): every rule, row and period reading has a plain line', () => {
+  it('every production rule and vargottama ref has an impact sentence', () => {
+    for (const k of RULE_KEYS) expect(cat.entries.get(`rule.${k}`)?.impact, k).toBeTruthy();
+  });
+  it('every decision-table row has an impact line', () => {
+    for (const id of ROWS) expect(cat.entries.get(`row.${id}`)?.impact, id).toBeTruthy();
+  });
+  it('every rule line and row summary in the catalogue has one', () => {
+    for (const e of [...byKind('rule.'), ...byKind('row.')]) expect(e.impact, e.id).toBeTruthy();
+  });
+  it('every period reading and the popular block have one', () => {
+    for (const id of [
+      'timing.marriage.window',
+      'timing.marriage.none',
+      'timing.marriage.empty',
+      'popular.mangal.present',
+      'popular.mangal.absent',
+    ])
+      expect(cat.entries.get(id)?.impact, id).toBeTruthy();
+    const window = parse(cat.entries.get('timing.marriage.window')?.impact ?? '');
+    const dirs = new Set(selectCombos(window).map((c) => c.direction));
+    for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
+  });
+  it('the content version is the R2 one', () => {
+    expect(cat.contentVersion).toBe('en@0.4.0-r2');
+  });
+});
+
+describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e) => {
+  const ast = parse(e.impact ?? '');
+  const combos = selectCombos(ast);
+  const renderAll = (): string[] =>
+    combos.map(
+      (c) =>
+        render({ ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) }, id, {
+          start: '1912',
+          end: '1932',
+          from: '2026',
+          gender: 'other',
+          grahaKey: 'Sun',
+          ...c,
+        }).text,
+    );
+
+  it('uses only the arguments the report supplies', () => {
+    const allowed = IMPACT_ALLOWED.find(([re]) => re.test(id))?.[1];
+    expect(allowed, `no impact placeholder policy for ${id}`).toBeDefined();
+    expect([...placeholders(ast)].filter((p) => !(allowed ?? []).includes(p))).toEqual([]);
+  });
+
+  it('passes the impact lint (no jargon, citations, fate, LLM tells) in every branch', () => {
+    for (const t of renderAll()) expect(impactProblems(t), t).toEqual([]);
+  });
+
+  it('is one or two short sentences', () => {
+    for (const t of renderAll()) {
+      const n = sentences(t).length;
+      expect(n, t).toBeGreaterThanOrEqual(1);
+      expect(n, t).toBeLessThanOrEqual(id.startsWith('rule.') ? 1 : 2);
+    }
+  });
+
+  it('is no stronger than its finding: a finding against says "may", "asks" or "tends"', () => {
+    const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;
+    for (const t of renderAll()) {
+      if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
+      if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
+    }
+  });
+});
+
+describe('impact lint: the patterns themselves (R2)', () => {
+  it('catches the technical text it replaces', () => {
+    const before =
+      'Saturn, lord of the seventh house from your lagna, is in the sign of an enemy. The texts read this as a weakness in what marriage brings (BPHS 18.5).';
+    const p = impactProblems(before).join(' | ');
+    expect(p).toMatch(/jargon/);
+    expect(p).toMatch(/citation/);
+    for (const w of [
+      'Mercury is debilitated in your navamsa.',
+      'Venus is the karaka of marriage.',
+      'The antardasha of Saturn begins.',
+      'A benefic aspects your lagna.',
+      'Mars is combust and retrograde.',
+      'Jupiter is vargottama in a kendra.',
+    ])
+      expect(impactProblems(w).join(' '), w).toMatch(/jargon/);
+  });
+  it('catches fate words, parting, illness, stacked hedges and LLM tells', () => {
+    expect(impactProblems('You will marry late.').join(' ')).toMatch(/fate/);
+    expect(impactProblems('Divorce may follow.').join(' ')).toMatch(/parting/);
+    expect(impactProblems('You may suffer a chronic disease.').join(' ')).toMatch(/illness/);
+    expect(impactProblems('It may possibly tend to ease.').join(' ')).toMatch(/stacked/);
+    expect(impactProblems('Embrace the journey of married life.').join(' ')).toMatch(/banned/);
+    expect(impactProblems("It's important to note that support is there.").join(' ')).toMatch(
+      /banned phrase/,
+    );
+    expect(impactProblems('Married life has support \u2014 and strain.').join(' ')).toMatch(
+      /em dash/,
+    );
+  });
+  it('accepts a plain impact sentence', () => {
+    expect(
+      impactProblems('Married life may ask for more patience and support from both of you.'),
+    ).toEqual([]);
   });
 });

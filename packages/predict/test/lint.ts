@@ -4,9 +4,13 @@ export const sentences = (s: string): string[] =>
   s.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0);
 
 const BANNED_WORDS =
-  /\b(delve\w*|tapestry|navigat\w*|journey\w*|embark\w*|realm\w*|testament|vibrant|unlock\w*|empower\w*|holistic|cosmic|death|deaths|die|dies|dying|dead|widow\w*|destroy\w*|kill\w*|longevity|long-lived|lifespan|fatal|maraka)\b/i;
+  /\b(delve\w*|tapestry|navigat\w*|journey\w*|embrac\w*|resonat\w*|foster\w*|multifaceted|showcas\w*|embark\w*|realm\w*|testament|vibrant|unlock\w*|empower\w*|holistic|cosmic|death|deaths|die|dies|dying|dead|widow\w*|destroy\w*|kill\w*|longevity|long-lived|lifespan|fatal|maraka)\b/i;
 const BANNED_PHRASES = [
   /it is important to note/i,
+  /it'?s important to note/i,
+  /it is worth noting/i,
+  /plays? a (crucial|vital|key|pivotal) role/i,
+  /in today's world/i,
   /the universe has/i,
   /\bnot (just|only|merely|simply)\b[^.;:]{1,80}\bbut\b/i,
 ];
@@ -66,5 +70,51 @@ export function lintProblems(text: string): string[] {
   if (t) p.push(`adjective triad "${t}"`);
   for (const s of sentences(text))
     if ((s.match(/—/g) ?? []).length > 1) p.push(`em-dash chain: "${s}"`);
+  return p;
+}
+
+/**
+ * R2: the words of the technical layer. The impact layer ("What this means for you", the plain
+ * period lines, the popular block's first sentence, the headline) uses none of them: they stay
+ * behind the chevron with the findings they come from.
+ */
+export const JARGON =
+  /\b(lords?|lordship|houses?|lagnas?|navamsa|navamsha|D1|D9|D10|karakas?|significators?|dashas?|antardashas?|mahadashas?|debilitat\w*|exalt\w*|moolatrikona|own sign|enemy'?s? sign|sign of an enemy|kendras?|trikonas?|dusthanas?|malefics?|benefics?|functional\w*|aspects?|aspected|aspecting|combust\w*|retrograde|vakri|vargottama|ascendant|rising sign|nakshatras?|yogas?|grahas?|bhavas?)\b/i;
+/** R2: a citation or an author's name; the impact layer cites nothing. */
+const CITATION =
+  /\b(BPHS|Brihat|Jataka|Muhurta|Chintamani|Parashara|Varahamihira|verse|texts?)\b|\d+\.\d+/i;
+/** R2: fate, certainty and absolutes: an impact sentence states a tendency, never an outcome. */
+const FATE =
+  /\b(fate\w*|fated|destin\w*|doom\w*|curse\w*|certain(ly)?|definitely|surely|guarante\w*|inevitabl\w*|always|never|will|must|bound to)\b/i;
+/** R2: no divorce or separation; with BANNED_WORDS, no death or widowhood either. */
+const PARTING =
+  /\b(divorc\w*|separation|separated|break-?up|loss of (the|your) (spouse|partner))\b/i;
+/** R2: health only as tendencies, never a named illness or a treatment. */
+const ILLNESS =
+  /\b(disease\w*|illness\w*|sick\w*|cure\w*|treatment\w*|surgery|chronic|disorder\w*)\b/i;
+/** R2: stacked hedges. One qualifier per claim. */
+const STACKED = /\b(may|might|could|can) (possibly|perhaps|potentially|tend)\b|\bperhaps\b/i;
+/** R2: short sentences. */
+export const IMPACT_MAX_WORDS = 24;
+
+/** The impact-layer lint: the general lint, then jargon, citations, fate, parting, illness, hedges, length. */
+export function impactProblems(text: string): string[] {
+  const p = lintProblems(text);
+  for (const [name, re] of [
+    ['jargon', JARGON],
+    ['citation', CITATION],
+    ['fate or certainty', FATE],
+    ['parting', PARTING],
+    ['illness', ILLNESS],
+    ['stacked hedge', STACKED],
+  ] as const) {
+    const m = re.exec(text);
+    if (m) p.push(`${name} "${m[0]}"`);
+  }
+  if (text.includes('\u2014')) p.push('em dash');
+  for (const s of sentences(text)) {
+    const n = s.split(/\s+/).filter(Boolean).length;
+    if (n > IMPACT_MAX_WORDS) p.push(`long sentence (${String(n)} words): "${s}"`);
+  }
   return p;
 }
