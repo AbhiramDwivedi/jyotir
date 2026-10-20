@@ -28,11 +28,22 @@ import type { Role } from '../frames/dedupe.js';
 import { applyVargottama, moonMergesIntoLagna } from '../frames/dedupe.js';
 import { combineVarga, mergeD1 } from '../frames/merge.js';
 import type { FactsView, Rule } from '../types.js';
-import { isInsufficient } from '../types.js';
+import { isInsufficient, ruleKey } from '../types.js';
 import type { DomainSpec } from './spec.js';
 
 const FAMILY_ORDER: readonly FamilyId[] = ['bhava', 'bhavesh', 'karaka', 'yoga', 'strength'];
 const FRAME_ORDER: readonly Frame[] = ['lagna', 'moon', 'D9', 'D10'];
+
+/**
+ * Why a match was dropped from its family and listed in `countedUnder`:
+ * section 3.3 (a D9 finding counted once in D1, the graha being vargottama) or
+ * section 2.2 (the same graha is both lord and karaka; it counts under bhavesh).
+ */
+export type CountedUnderReason = 'vargottama' | 'same-graha';
+
+/** Identifies a match within one segment: its family, frame, rule and base facts. */
+export const countedUnderKey = (m: RuleMatch): string =>
+  [m.family, m.frame, ruleKey(m), ...m.baseFacts.map((b) => `${b.graha}/${b.varga}`)].join('|');
 
 /** Everything decided for one elementary segment. */
 export interface SegmentEvaluation {
@@ -42,6 +53,8 @@ export interface SegmentEvaluation {
   readonly families: readonly FamilyVerdict[];
   readonly state: DomainState;
   readonly decisionRow: string;
+  /** The reason behind every match in a family's `countedUnder`, by countedUnderKey. */
+  readonly countedUnderReasons: ReadonlyMap<string, CountedUnderReason>;
 }
 
 export interface DomainEvaluation {
@@ -135,6 +148,7 @@ export function evaluateSegment(
 
   // Section 2.2: same graha as lord and karaka counts under bhavesh.
   const countedUnder = new Map<string, readonly RuleMatch[]>();
+  const countedUnderReasons = new Map<string, CountedUnderReason>();
   for (const frame of frames) {
     const k = buckets.get(key('karaka', frame));
     const b = buckets.get(key('bhavesh', frame));
@@ -142,9 +156,12 @@ export function evaluateSegment(
     const split = splitSameGraha(k.matches, b.matches);
     k.matches = [...split.kept];
     if (split.countedUnder.length > 0) countedUnder.set(key('karaka', frame), split.countedUnder);
+    for (const m of split.countedUnder) countedUnderReasons.set(countedUnderKey(m), 'same-graha');
   }
-  for (const [f, dropped] of d9Dropped)
+  for (const [f, dropped] of d9Dropped) {
     countedUnder.set(key(f, 'D9'), [...(countedUnder.get(key(f, 'D9')) ?? []), ...dropped]);
+    for (const m of dropped) countedUnderReasons.set(countedUnderKey(m), 'vargottama');
+  }
 
   // Family verdicts for every family the table reads, plus any family with output.
   const familiesNeeded = new Set<FamilyId>();
@@ -204,6 +221,7 @@ export function evaluateSegment(
       families,
       state: decision.value.state,
       decisionRow: decision.value.row.id,
+      countedUnderReasons,
     },
     diagnostics,
   };
