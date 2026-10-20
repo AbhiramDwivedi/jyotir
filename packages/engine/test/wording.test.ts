@@ -76,3 +76,45 @@ describe('neutral wording', () => {
     expect(offending(texts)).toEqual([]);
   });
 });
+
+// R1b B2/S9: the reader-facing match strings (koota details, dosha definitions, exception
+// conditions and reasons) carry no code notation or source-file locators; the locators stay
+// in the data fields (source.locator, source.etext).
+const DEVELOPER = /match\.py|\.md\b|raw_etexts|@|->|\b\d\/\d\/\d\b|\bMC \d|\(M\d\)|Vadha|\bL\d/;
+
+describe('reader text of the Ashtakoota result (R1b)', () => {
+  it('the scan catches the notation it is meant to catch', () => {
+    for (const s of [
+      'same nadi (MC 6.34; match.py)',
+      'bride->groom 7 (Vadha); 3/5/7 inauspicious',
+      'sanskrit/raw_etexts@1ee0342b jyotiSham/muhurta_chintamani.md L786-787',
+      'not computed before Shadbala (M5)',
+    ])
+      expect(DEVELOPER.test(s), s).toBe(true);
+  });
+
+  it('details are plain sentences; dosha rules cite the work by name', () => {
+    const texts = new Set<string>(Object.values(engine.DOSHA_RULES));
+    const details = new Set<string>();
+    for (let gl = 1; gl < 360; gl += 7)
+      for (let bl = 2; bl < 360; bl += 11) {
+        const r = ashtakoota(avakhada(gl), avakhada(bl), P);
+        for (const k of r.kootas) {
+          details.add(k.detail);
+          for (const e of k.exceptions) {
+            texts.add(e.condition);
+            if (e.reading) texts.add(e.reading.note);
+          }
+          for (const u of k.unevaluated) texts.add(u.reason);
+        }
+      }
+    expect(details.size).toBeGreaterThan(100);
+    for (const d of details) {
+      expect(d, d).toMatch(/^[A-Z].*\.$/);
+      expect(DEVELOPER.test(d), d).toBe(false);
+    }
+    for (const s of texts) expect(DEVELOPER.test(s), s).toBe(false);
+    for (const rule of Object.values(engine.DOSHA_RULES))
+      if (/\d\.\d/.test(rule)) expect(rule).toMatch(/Muhurta Chintamani \d+\.\d+/);
+  });
+});
