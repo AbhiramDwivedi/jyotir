@@ -44,6 +44,20 @@ export interface ConventionProfile {
   readonly timeSensitiveMinutes: number;
   /** |speed| below this (deg/day) flags a planet as stationary (V1-SPD: 1 arc-minute/day). */
   readonly stationDegPerDay: number;
+  /**
+   * Sunrise definition for the vara (sunrise-to-sunrise day) and Panchang.sunriseUtc.
+   * Sea level, no local horizon; refraction uses standard pressure and temperature.
+   * The default (upper limb, refracted) is the common modern drik convention and the USNO
+   * definition; it is NOT yet validated against a published North Indian panchang (plan 17).
+   */
+  readonly sunrise: { readonly disc: 'upper-limb' | 'centre'; readonly refraction: boolean };
+  /**
+   * When the Moon counts as kshina (waning), hence malefic (BPHS 3.11). Editorial: the verse
+   * says only "kshinendu"; we read it as the krishna paksha (tithi 16..30).
+   */
+  readonly waningMoon: 'krishna-paksha';
+  /** Ashtakoota exceptions applied (ids in match/exceptions.ts); each is a cited finding. */
+  readonly kootaExceptions: readonly string[];
 }
 
 export const NORTH_INDIAN_V1: ConventionProfile = {
@@ -78,4 +92,19 @@ export const NORTH_INDIAN_V1: ConventionProfile = {
   },
   timeSensitiveMinutes: 5,
   stationDegPerDay: 1 / 60,
+  sunrise: { disc: 'upper-limb', refraction: true },
+  waningMoon: 'krishna-paksha',
+  // Muhurta Chintamani 6.32-35 (docs/handoff/M2b.md section 3).
+  kootaExceptions: [
+    'mc6.32-bhakoot-same-lord',
+    'mc6.32-bhakoot-friendly-lords',
+    'mc6.32-bhakoot-navamsa-lords', // located; reported as unevaluated until M5
+    'mc6.32-vashya-tara',
+    'mc6.33-gana-friendly-lords',
+    'mc6.33-gana-friendly-navamsa-lords',
+    'mc6.33-maitri-good-bhakoot',
+    'mc6.35-same-rashi-different-nakshatra',
+    'mc6.35-same-nakshatra-different-rashi',
+    'mc6.35-same-nakshatra-different-pada',
+  ],
 };

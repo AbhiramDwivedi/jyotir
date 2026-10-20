@@ -314,7 +314,11 @@ export interface Panchang {
   readonly yoga: { readonly index: number; readonly endsUtc: IsoUtc }; // index 0..26
   readonly karana: Karana & { readonly endsUtc: IsoUtc };
   readonly sunriseUtc: IsoUtc;
-  readonly sunriseDefinition: 'upper-limb-refracted' | 'centre-refracted' | 'centre-geometric';
+  readonly sunriseDefinition:
+    | 'upper-limb-refracted'
+    | 'upper-limb-geometric' // M2b: completes the profile's {disc, refraction} product
+    | 'centre-refracted'
+    | 'centre-geometric';
 }
 
 /** Moon-based summary; also the koota (Ashtakoota) input of one partner. */
