@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "marriage.bhavesh.7th-lord-own-or-exalted@1",
+  "family": "bhavesh",
+  "domain": "marriage",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1063-1065",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": { "scheme": "etext:sanskrit/raw_etexts@1ee0342b", "chapter": 18, "verse": "1" },
+      "verseSa": "जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम । जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥",
+      "normalisation": "e-text 'स्रृणु' read as 'शृणु'",
+      "uncertainReadings": [],
+      "translationEn": "I shall tell the results of the house of the wife; listen, best of the twice-born. When the lord of the wife's house is in its own sign or exaltation, declare full happiness from the wife."
+    }
+  ],
+  "interpretation": "Fires when the 7th lord of the frame occupies its own sign or exaltation sign (Facts.planets[g].dignity in {own, moolatrikona, exalted}). Moolatrikona is treated as own sign (choice: moolatrikona lies within an own sign for every graha except the Moon, whose moolatrikona is in its exaltation sign). The Moon frame is applied by BPHS 12.11 ('evameva phalam vacyam candrad api'). A combust 7th lord makes the match 'modifies', not 'supports' (plan section 6.2).",
+  "exceptions": ["marriage.bhavesh.7th-lord-combust@1"],
+  "crossChecks": [],
+  "tests": ["V3/rules/marriage/7th-lord-own-or-exalted/positive-1", "V3/rules/marriage/7th-lord-own-or-exalted/negative-1", "V3/rules/marriage/7th-lord-own-or-exalted/boundary-1"],
+  "review": { "status": "draft", "by": ["claude (M0b spec example)"], "date": "2026-10-20" }
+}
