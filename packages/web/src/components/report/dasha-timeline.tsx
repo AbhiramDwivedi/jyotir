@@ -19,6 +19,7 @@ const isCurrent = (p: Period, current: readonly Period[], asOfIso: string): bool
 function startText(s: PeriodStart, balance: string, md: boolean): string {
   if (s.kind === 'date') return s.text;
   if (s.kind === 'before-birth') return t('dasha.beforeBirth');
+  if (s.kind === 'from-birth-until') return t('dasha.fromBirthUntil', { date: s.latest });
   return md ? t('dasha.fromBirth', { balance }) : t('dasha.adFromBirth');
 }
 
@@ -61,6 +62,7 @@ export function DashaTimeline({
               <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 px-4 py-2.5">
                 <span className="font-semibold">
                   {t('dasha.md', { lord: md.lord })}
+                  {now ? ' ' : null}
                   {now ? (
                     <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
                       {several

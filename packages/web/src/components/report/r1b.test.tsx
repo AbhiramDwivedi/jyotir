@@ -187,6 +187,9 @@ describe('S7: unknown birth time', () => {
     expect(years.length).toBeGreaterThan(20);
     expect(Math.min(...years)).toBeGreaterThanOrEqual(2024);
     expect(screen.getByTestId('dasha-periods-for').textContent).toMatch(/between 15 Mar 2024/);
+    // an antardasha already running for a late birth but starting later for an early one
+    expect(tl.textContent).toMatch(/Sun\/Jupiterbirth – \d+ \w+ 202\d/);
+    expect(tl.textContent).toContain('Sun/Sunbefore birth');
   });
 
   it('exact time: the first mahadasha and the antardasha at birth read "from birth"', () => {

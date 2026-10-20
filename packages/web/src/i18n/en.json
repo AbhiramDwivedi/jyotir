@@ -138,6 +138,7 @@
   "dasha.asOfPossible": "as of {date}, for some birth times",
   "dasha.fromBirth": "from birth ({balance} left at birth)",
   "dasha.adFromBirth": "from birth",
+  "dasha.fromBirthUntil": "birth – {date}",
   "dasha.beforeBirth": "before birth",
   "planets.planet": "Planet",
   "planets.sign": "Sign",

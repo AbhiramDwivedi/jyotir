@@ -456,13 +456,18 @@ export function currentOptions(f: FullFacts): { md: Graha[]; mdAd: string[] } {
 export type PeriodStart =
   | { readonly kind: 'date'; readonly text: string }
   | { readonly kind: 'from-birth' }
+  /** Began before the birth for some birth times, on this date at the latest for others. */
+  | { readonly kind: 'from-birth-until'; readonly latest: string }
   | { readonly kind: 'before-birth' };
 
 /** A period that began before the earliest possible birth is shown 'from birth' (or 'before birth' when it also ended before it). */
 export function periodStart(p: Period, birthWindow: readonly [string, string]): PeriodStart {
   const w0 = ms(birthWindow[0]);
   if (ms(p.end.latest) <= w0) return { kind: 'before-birth' };
-  if (ms(p.start.earliest) < w0) return { kind: 'from-birth' };
+  if (ms(p.start.earliest) < w0)
+    return ms(p.start.latest) <= w0
+      ? { kind: 'from-birth' }
+      : { kind: 'from-birth-until', latest: fmtDate(p.start.latest) };
   return { kind: 'date', text: fmtBounds(p.start) };
 }
 
