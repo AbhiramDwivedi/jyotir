@@ -442,7 +442,7 @@ export function segmentChartFacts(
     if (d === undefined) {
       throw new ChartError([
         {
-          code: 'DATE_OUT_OF_RANGE',
+          code: 'ASOF_BEYOND_DASHA',
           severity: 'error',
           message: 'asOf is beyond the computed dasha periods',
           path: '/asOf',
@@ -497,11 +497,23 @@ export function segmentChartFacts(
       PointKey,
       NonNullable<(typeof m)[PointKey]>,
     ][]) {
+      // Same paths as the BOUNDARY_NEAR diagnostics of computeChartFacts.
       for (const margin of Object.values(detail)) {
         if (margin.minutes < profile.timeSensitiveMinutes) {
+          const varga =
+            margin.boundary === 'navamsa'
+              ? 'D9'
+              : margin.boundary === 'dasamsa'
+                ? 'D10'
+                : undefined;
           timeSensitive.push({
             point,
-            path: point === 'Lagna' ? '/lagnaFrame/lagna' : `/planets/${point}`,
+            path:
+              varga !== undefined
+                ? `/vargas/${varga}/margins/${point}`
+                : point === 'Lagna'
+                  ? '/lagnaFrame/lagna'
+                  : `/planets/${point}`,
             margin,
           });
         }

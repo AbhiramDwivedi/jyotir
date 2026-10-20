@@ -114,6 +114,7 @@ export type DiagnosticCode =
   | 'MOSHIER_NOT_USED' // returned flags lack SEFLG_MOSEPH: hard error, never a silent fallback
   | 'SE_VERSION_MISMATCH' // WASM/oracle SE version differs from the pinned one
   | 'DATE_OUT_OF_RANGE' // outside the Moshier range (3000 BCE - 3000 CE) or the tested range
+  | 'ASOF_BEYOND_DASHA' // asOf lies beyond the computed Vimshottari periods (hard error)
   | 'HIGH_LATITUDE' // ascendant numerically unstable near the polar circles
   | 'SE_ERROR' // Swiss Ephemeris returned an error (swe-wasm SweDiagnosticCode)
   | 'SE_WARNING' // Swiss Ephemeris returned a warning string (swe-wasm SweDiagnosticCode)

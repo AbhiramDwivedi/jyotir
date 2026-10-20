@@ -226,7 +226,7 @@ describe('computeChartFacts diagnostics', () => {
     [{ lon: -181 }, 'INVALID_INPUT'],
     [{ asOf: '2001-1-1' }, 'INVALID_INPUT'],
     [{ asOf: '1999-12-31' }, 'ASOF_BEFORE_BIRTH'],
-    [{ asOf: '2200-01-01' }, 'DATE_OUT_OF_RANGE'],
+    [{ asOf: '2200-01-01' }, 'ASOF_BEYOND_DASHA'],
   ] as const)('%o fails with %s', (i, code) => {
     const r = run(i);
     expect(r.ok).toBe(false);
@@ -241,6 +241,35 @@ describe('computeChartFacts diagnostics', () => {
     expect(codes(run({ jdUt: 2378496.0, asOf: '1900-01-01' }))).toContain('DATE_OUT_OF_RANGE');
     expect(codes(run({ lat: 65 }))).toContain('HIGH_LATITUDE');
     expect(codes(run({ lat: 65, timeKnown: false }))).not.toContain('HIGH_LATITUDE');
+  });
+
+  it('flags D9 and D10 margins under the threshold, at /vargas/<id>/margins/<key>', () => {
+    // The lagna crosses a dasamsa (3 deg) boundary about every 12 minutes: a 2-hour scan must hit.
+    let d9 = 0;
+    let d10 = 0;
+    for (let k = 0; k < 120; k++) {
+      const r = run({ jdUt: J2000 + k / 1440 });
+      const f = unwrap(r);
+      const d9m = only(f.vargas.D9).margins;
+      const d10m = only(f.vargas.D10).margins;
+      const want = new Set<string>();
+      for (const [id, m] of [
+        ['D9', d9m],
+        ['D10', d10m],
+      ] as const)
+        for (const [key, margin] of Object.entries(m))
+          if (margin.minutes < P.timeSensitiveMinutes) want.add(`/vargas/${id}/margins/${key}`);
+      const got = new Set(
+        r.diagnostics
+          .filter((x) => x.code === 'BOUNDARY_NEAR' && x.path?.startsWith('/vargas/'))
+          .map((x) => x.path),
+      );
+      expect(got).toEqual(want);
+      d9 += [...got].filter((x) => x?.startsWith('/vargas/D9/')).length;
+      d10 += [...got].filter((x) => x?.startsWith('/vargas/D10/')).length;
+    }
+    expect(d9).toBeGreaterThan(0);
+    expect(d10).toBeGreaterThan(0);
   });
 
   it('flags a fact within the profile time-sensitive threshold of a boundary', () => {

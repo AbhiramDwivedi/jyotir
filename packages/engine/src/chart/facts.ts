@@ -79,6 +79,8 @@ export interface ChartFacts {
   readonly ascendantRate?: number;
 }
 
+const only = <T>(seg: Segmented<T>): T => (seg[0] as { value: T }).value;
+
 const one = <T>(utc: IsoUtc, value: T): Segmented<T> => [{ fromUtc: utc, toUtc: utc, value }];
 
 const fail = <T>(d: Diagnostic, ...more: Diagnostic[]): Result<T> => ({
@@ -155,6 +157,28 @@ function boundaryWarnings(
       path: key === 'Lagna' ? '/lagnaFrame/lagna/margin' : `/planets/${key}/margin`,
       data: { point: key, boundary: m.boundary, minutes: m.minutes },
     });
+  }
+}
+
+/** Varga margins (D9, D10; lagna and every graha) through the same time-sensitive threshold. */
+function vargaBoundaryWarnings(
+  vargas: Readonly<Record<'D9' | 'D10', VargaChart>>,
+  profile: ConventionProfile,
+  out: Diagnostic[],
+): void {
+  for (const id of ['D9', 'D10'] as const) {
+    const margins = vargas[id].margins;
+    for (const key of ['Lagna', ...GRAHAS] as const) {
+      const m = margins[key];
+      if (m === undefined || !(m.minutes < profile.timeSensitiveMinutes)) continue;
+      out.push({
+        code: 'BOUNDARY_NEAR',
+        severity: 'warning',
+        message: `${key} is ${m.minutes.toFixed(2)} birth-time minutes from a ${id} (${m.boundary}) boundary`,
+        path: `/vargas/${id}/margins/${key}`,
+        data: { point: key, varga: id, boundary: m.boundary, minutes: m.minutes },
+      });
+    }
   }
 }
 
@@ -253,12 +277,13 @@ export function computeChartFacts(
     D9: one(utc, vargaChart('D9', points, lagnaPoint)),
     D10: one(utc, vargaChart('D10', points, lagnaPoint)),
   };
+  vargaBoundaryWarnings({ D9: only(vargas.D9), D10: only(vargas.D10) }, profile, warnings);
 
   // ---- dasha
   const v = vimshottari(pos.Moon.lon, jdUt, profile);
   const current = currentAt(v.spans, asOfJd);
   if (current === undefined)
-    return fail(err('DATE_OUT_OF_RANGE', 'asOf is beyond the computed dasha periods', '/asOf'));
+    return fail(err('ASOF_BEYOND_DASHA', 'asOf is beyond the computed dasha periods', '/asOf'));
   const dasha: DashaFacts = {
     balance: one(utc, {
       lord: v.balance.lord,

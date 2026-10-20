@@ -563,6 +563,14 @@ describe('[fixture] +-N window around a lagna change', () => {
           (d) => d.code === 'BOUNDARY_NEAR' && d.path === '/lagnaFrame/lagna/margin',
         ),
     ).toBe(true);
+    // A lagna sign boundary is also a D9 and D10 boundary; same paths as the BOUNDARY_NEAR diagnostics.
+    const paths = f.uncertainty.timeSensitive.map((x) => x.path);
+    for (const p of ['/vargas/D9/margins/Lagna', '/vargas/D10/margins/Lagna']) {
+      expect(paths).toContain(p);
+      expect(r.ok && r.diagnostics.some((d) => d.code === 'BOUNDARY_NEAR' && d.path === p)).toBe(
+        true,
+      );
+    }
     expect(f.uncertainty.dashaBalance.yearsMin).toBe(f.uncertainty.dashaBalance.yearsMax);
   });
 });
