@@ -350,8 +350,13 @@ export type BoundaryKind =
   | 'moon-pada'
   | 'navamsa-sign'
   | 'dasamsa-sign'
-  | 'dasha-lord'
+  | 'dasha-lord' // MD/AD lord at birth
+  | 'dasha-current' // MD/AD/PD lords covering BirthInput.asOf (DashaFacts.currentAsOf)
   | 'planet-sign'
+  | 'planet-nakshatra' // nakshatra or pada of a graha other than the Moon
+  | 'retrograde' // PlanetFact.retro (a station inside the window)
+  | 'combustion' // PlanetFact.combust
+  | 'dignity' // PlanetFact.dignity.state
   | 'tithi'
   | 'karana'
   | 'yoga'

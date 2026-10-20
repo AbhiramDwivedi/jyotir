@@ -121,3 +121,37 @@ export function currentAt(
   if (md === undefined || ad === undefined || pd === undefined) return undefined;
   return [md, ad, pd];
 }
+
+/**
+ * The MD, AD and PD containing `jd`, with exactly the arithmetic of
+ * vimshottari() followed by currentAt() (same accumulation order, same
+ * half-open tests), but without generating the ~900 spans: the uncertainty
+ * scan evaluates this thousands of times per window.
+ */
+export function dashaAt(
+  moonLon: number,
+  birthJdUt: number,
+  jd: number,
+  profile: ConventionProfile,
+): readonly [DashaSpan, DashaSpan, DashaSpan] | undefined {
+  const yd = profile.dasha.yearDays;
+  const balance = vimshottariBalance(moonLon);
+  const windowEnd = birthJdUt + TOTAL_YEARS * yd;
+  const order = lordsFrom(balance.lord);
+  let t = birthJdUt - DASHA_YEARS[balance.lord] * balance.elapsedFraction * yd;
+  for (let k = 0; t < windowEnd; k++) {
+    const lord = order[k % 9] ?? balance.lord;
+    const end = t + DASHA_YEARS[lord] * yd;
+    if (t <= jd && jd < end) {
+      const md: DashaSpan = { level: 'MD', lord, startJd: t, endJd: end, parentLords: [] };
+      const ad = children('AD', lord, t, end, [lord]).find((s) => s.startJd <= jd && jd < s.endJd);
+      if (ad === undefined) return undefined;
+      const pd = children('PD', ad.lord, ad.startJd, ad.endJd, [lord, ad.lord]).find(
+        (s) => s.startJd <= jd && jd < s.endJd,
+      );
+      return pd === undefined ? undefined : [md, ad, pd];
+    }
+    t = end;
+  }
+  return undefined;
+}
