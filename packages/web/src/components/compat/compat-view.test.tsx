@@ -68,7 +68,19 @@ describe('compatibility result text (R1b)', () => {
       expect(text).toContain('Tara counts the nakshatras from one Moon to the other');
       for (const cite of text.match(/\(Muhurta Chintamani [^)]*\)/g) ?? [])
         expect(cite).toMatch(/^\(Muhurta Chintamani \d+\.\d+\)$/);
-      if (/Dosha/.test(text)) expect(text).toMatch(/Dosha Dosha before any exception: /);
+      // R2: the badge and its sentence no longer say "Dosha" twice
+      expect(text).not.toMatch(/Dosha\s*Dosha/);
+      for (const raw of screen.queryAllByTestId('raw-dosha'))
+        expect(raw.textContent).toMatch(/^Dosha Before any exception: /);
+      // R2: the plain summary first, the table and citations behind a closed chevron
+      const impact = screen.getByTestId('compat-impact');
+      expect(impact.closest('details')).toBeNull();
+      expect(impact.textContent).not.toMatch(/Muhurta Chintamani|BPHS|\d+\.\d+ \(/);
+      const detail = screen.getByTestId('compat-detail');
+      if (!(detail instanceof HTMLDetailsElement)) throw new Error('not a details');
+      expect(detail.open).toBe(false);
+      for (const tid of ['koota-list', 'exceptions', 'mangal-classical', 'mangal-popular'])
+        expect(detail.contains(screen.getAllByTestId(tid)[0] ?? null), tid).toBe(true);
       const note = screen.getByTestId('compat-verdict-note').textContent;
       const isLow = Math.min(...model.totals) < 18;
       expect(isLow).toBe(low);
@@ -82,6 +94,19 @@ describe('compatibility result text (R1b)', () => {
       );
     });
   }
+
+  it('the plain summary says which dosha an exception sets aside, and mangal by both counts', () => {
+    render(<CompatView model={compatModel(groom, bride)} names={['A', 'B']} />);
+    const dosha = screen.getByTestId('compat-dosha-plain').textContent;
+    const r = compatModel(groom, bride).pairs[0]?.result;
+    const aside = r?.kootas.filter((k) => k.doshaCancelled).map((k) => k.koota) ?? [];
+    expect(aside.length).toBeGreaterThan(0);
+    for (const k of aside) expect(dosha).toContain(k);
+    expect(dosha).toMatch(/set(s)? (it|them) aside|set aside by/);
+    expect(screen.getByTestId('compat-mangal-plain').textContent).toMatch(
+      /^By the classical rule, .*Counted the popular way, from three points, /,
+    );
+  });
 
   it('an exception is cited as "Muhurta Chintamani 6.33", without its e-text', () => {
     render(<CompatView model={compatModel(groom, bride)} names={['A', 'B']} />);
