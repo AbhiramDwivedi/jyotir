@@ -7,7 +7,13 @@
       "clause": "BPHS 11.14 'bhāvo vā patidṛṣṭayuk' with 7.3a 'navāṃśe kalatrāṇāṃ'",
       "expected": "D9 frame: the 7th lord aspecting the D9 7th (Saturn in the D9 1st) supports",
       "actual": "no match: the record limits the aspect half to the lagna and Moon frames",
-      "fix": "keep, but state in the record that graha drishti is not read in vargas as a policy (it is not in the verse), or read the lord's aspect in D9 too"
+      "fix": "keep, but state in the record that graha drishti is not read in vargas as a policy (it is not in the verse), or read the lord's aspect in D9 too",
+      "resolution": {
+        "status": "kept (editorial)",
+        "by": "M3d",
+        "date": "2026-10-20",
+        "reading": "Re-read BPHS 11.14 'yo yo śubhair yuto dṛṣṭo bhāvo vā patidṛṣṭayuk' and 7.3a 'navāṃśe kalatrāṇāṃ': the verse does not limit the lord's aspect to D1. Kept as policy: graha drishti is not read in vargas (engine aspects are D1 only; one aspect convention for all rules). The record's interpretation now says so explicitly. The case stays expectedFailure."
+      }
     },
     "F02": {
       "class": "b",
@@ -15,7 +21,13 @@
       "clause": "BJ 1.14a 'vargottamāḥ … śubha-phalāḥ'",
       "expected": "a debilitated vargottama graha still gets the auspicious vargottama match",
       "actual": "no match (decision-tables.md 3.3, OQ-DT-6); the graha is listed only",
-      "fix": "none needed: OQ-DT-6 already says the choice is editorial. Keep it on the open-questions list for the human reviewer"
+      "fix": "none needed: OQ-DT-6 already says the choice is editorial. Keep it on the open-questions list for the human reviewer",
+      "resolution": {
+        "status": "kept (editorial)",
+        "by": "M3d",
+        "date": "2026-10-20",
+        "reading": "Re-read BJ 1.14a (GRETIL brhajj_u.htm line 183): 'varga.uttamāś.cara.gṛha.ādiṣu.pūrva.madhya.paryantataḥ.śubha.phalā.nava.bhāga.saṃjñāḥ' (normalised 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ'): the navamshas called vargottama (first, middle, last in movable, fixed, dual signs) give auspicious results. The verse states no exception for a debilitated graha, so the finding's reading is open; kept per decision-tables.md section 3.3 / OQ-DT-6 (a debilitated or enemy-sign vargottama graha is listed only, the D1 affliction decides). The four records' interpretation and dispute now state the choice explicitly as editorial and open for the human reviewer. The cases stay expectedFailure."
+      }
     },
     "F03": {
       "class": "b",
@@ -23,7 +35,14 @@
       "clause": "BPHS 48.18b-19 'triṣaḍāyagatānāṃ … śubhānām api kheṭānāṃ daśā pāpaphalapradā'",
       "expected": "Venus (functionally benefic for Capricorn) in the 6th: afflicts, since 'api' says the placement prevails even for benefics",
       "actual": "mixed (functional benefic and 6th-house placement disagree)",
-      "fix": "let a 3rd/6th/8th/11th placement win over a functional-benefic lean (as 'śubhānām api' says) instead of giving mixed; or record why mixed is preferred"
+      "fix": "let a 3rd/6th/8th/11th placement win over a functional-benefic lean (as 'śubhānām api' says) instead of giving mixed; or record why mixed is preferred",
+      "resolution": {
+        "status": "fixed",
+        "by": "M3d",
+        "date": "2026-10-20",
+        "reading": "BPHS 48.18b-19 (e-text lines 4680-4682): 'त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् … शुभानामपि खेटानां दशा पापफलप्रदा' (normalised 'triṣaḍāyagatānāṃ ca triṣaḍāyādhipair yujām … śubhānām api kheṭānāṃ daśā pāpaphalapradā'): of grahas gone to the 3rd, 6th or 11th, or joined with their lords, even of benefics, the period gives evil results. Agreed: 'api' makes the placement prevail. A 3rd/6th/8th/11th placement (8th from 48.20, same sentence group; not the 11th for Venus, 60.1 'lābhe vā') now cancels a functional-benefic lean; the 2nd and 12th, which 48.18b-20 do not name, stay an ordinary lean. 48.8a's '[of a malefic]' is supplied, so a good place does not likewise override a functional malefic.",
+        "change": "packages/predict/src/timing/marriage.ts combineLeans; both timing records' interpretation."
+      }
     },
     "F04": {
       "class": "a",
@@ -31,7 +50,14 @@
       "clause": "BPHS 60.1 'kendratrikoṇage lābhe vā balasaṃyukte … śubhaṃ phalam'",
       "expected": "a debilitated Venus in the 9th: mixed (place qualifies, strength does not)",
       "actual": "supports; the record's own interpretation says 'in a kendra, trikona or the 11th and strong', but the direction ignores strength",
-      "fix": "apply the OQ-DT-5 strength proxy (own, moolatrikona, exaltation; at least not debilitated/enemy/combust) before 60.1 lets the place support"
+      "fix": "apply the OQ-DT-5 strength proxy (own, moolatrikona, exaltation; at least not debilitated/enemy/combust) before 60.1 lets the place support",
+      "resolution": {
+        "status": "fixed",
+        "by": "M3d",
+        "date": "2026-10-20",
+        "reading": "BPHS 60.1 (e-text lines 6447-6449): 'अथ स्वान्तर्गते श्क्रुए\\! लग्नात्केन्द्रत्रिकोणगे लाभे वा बलसंयुक्ते तद्भुक्तौ च श्भुं फलम्' (normalised 'atha svāntargate śukre lagnāt kendratrikoṇage | lābhe vā balasaṃyukte tadbhuktau ca śubhaṃ phalam'): Venus in a kendra, trikona or the 11th and endowed with strength gives good results in its sub-period. Agreed: strength is a condition. Before M5, a lack of strength is read as debilitated, an enemy's sign or combust (18.5's markers beside 'nirbale'; the proxy the 18.18 yoga rule already uses), so a weak Venus leans afflicting and a weak Venus in a good place gives mixed. The positive OQ-DT-5 proxy (own/moolatrikona/exaltation) was not used because it would also deny 'lābhe vā' to a neutral-sign Venus (case boundary-1 of this set expects supports).",
+        "change": "marriage.ts strength lean; dasha-of-venus record; two older fixtures with Venus in Leo (an enemy's sign) amended from supports to mixed."
+      }
     },
     "F05": {
       "class": "a",
@@ -39,7 +65,24 @@
       "clause": "BPHS 48.18b 'triṣaḍāyādhipair yujām … śubhānām api … daśā pāpaphalapradā'",
       "expected": "Mars (yogakaraka, in the 7th, a kendra) joined by Mercury, lord of the 3rd: mixed",
       "actual": "supports; only the placement half of 48.18b-20 is used, the association half (joined with lords of 3, 6, 11) is dropped without a stated reason",
-      "fix": "add association with a 3rd/6th/11th lord as an afflicting lean in the direction combination, or record the omission and its reason in the interpretation"
+      "fix": "add association with a 3rd/6th/11th lord as an afflicting lean in the direction combination, or record the omission and its reason in the interpretation",
+      "resolution": {
+        "status": "fixed",
+        "by": "M3d",
+        "date": "2026-10-20",
+        "reading": "BPHS 48.18b (line 4680) 'त्रिषडायाधिपैर्युजम्' (read 'triṣaḍāyādhipair yujām', joined with the lords of the 3rd, 6th and 11th) with 48.19 'śubhānām api'. Agreed. Company (same D1 sign) of a lord of the 3rd, 6th or 11th, other than the period lord itself, is an afflicting lean that also cancels a functional-benefic lean; a good place still counts against it (48.12; 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet'), so the case gives mixed.",
+        "change": "marriage.ts trishadayaCompany and the joined lean, for both timing rules; the why-line names the companion."
+      }
+    }
+  },
+  "observations": {
+    "O1": {
+      "clause": "BPHS 48.5 'सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम्' (saptameśasya pāke tu strīpīḍā mṛtyuto bhayam)",
+      "resolution": "honoured as a caution: every 7th-lord window carries caution = true and the why-line adds 'Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5)'. The direction still comes from 34 / 48.8 / 48.12 / 48.18b-20; 'mṛtyuto bhayam' is never used (plan section 2). Dispute M3B-T1 updated."
+    },
+    "O2": {
+      "clause": "BPHS 60.1 'svāntargate śukre' (Venus's own sub-period within its period)",
+      "resolution": "recorded as an editorial generalisation in the dasha-of-venus record: activation comes from 32.34 and 70.3, which are not limited to that sub-period, and 60.1's place and strength conditions are read for every Venus MD and AD. Narrowing would leave the 11th afflicting for other Venus periods. Flagged for the human reviewer."
     }
   }
 }
