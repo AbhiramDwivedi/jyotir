@@ -1,0 +1,82 @@
+{
+  "rule": "personality.bhavesh.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Aries lagna, Mars at Aries 2° (movable, first navamsha) is vargottama.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Aries 2",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Mars at Aries 5° is in the Taurus navamsha. Not vargottama.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Aries 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a without a dignity condition: Mars at Cancer 2° is vargottama and debilitated. Verse reading: auspicious finding.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Cancer 2",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      },
+      "expectedFailure": true,
+      "finding": "F02"
+    }
+  ]
+}

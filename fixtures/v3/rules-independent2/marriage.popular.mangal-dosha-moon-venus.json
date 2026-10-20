@@ -1,0 +1,113 @@
+{
+  "rule": "marriage.popular.mangal-dosha-moon-venus@1",
+  "verse": "BPHS 80.47",
+  "runner": "popular",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.popular.mangal-dosha-moon-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Popular reckoning (record: adds the Moon and Venus, drops 80.47's benefic condition) over 80.47's houses 'lagne vyaye sukhe saptame aṣṭame': Mars in Gemini is the 3rd from an Aries lagna but the 4th from a Pisces Moon. Present (Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.popular.mangal-dosha-moon-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "80.47's houses (1, 12, 4, 7, 8) exclude the 2nd: Mars in Taurus is the 2nd from the lagna, the Moon and Venus (all Aries). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Aries 20",
+          "Mars": "Taurus 5",
+          "Mercury": "Pisces 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.popular.mangal-dosha-moon-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "80.47 'śubhadṛgyogahīne' voids the classical dosha, but the popular reckoning drops that condition: Mars in Libra (7th from Aries) aspected by Jupiter from Aquarius is still present popularly.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Libra 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.popular.mangal-dosha-moon-venus/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Popular reckoning from the Moon needs no lagna: birth time unknown, Mars in Scorpio is the 8th from a Gemini Moon.",
+      "chart": {
+        "planets": {
+          "Sun": "Aries 25",
+          "Moon": "Gemini 20",
+          "Mars": "Scorpio 5",
+          "Mercury": "Aries 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

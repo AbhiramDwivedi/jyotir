@@ -1,0 +1,108 @@
+{
+  "rule": "marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1; BPHS 7.3a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.d9-7th-lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "18.1 'svocce' read in the navamsha (7.3a): D9 lagna Leo, 7th Aquarius, lord Saturn; Saturn at Sagittarius 22° is in the Libra navamsha, its exaltation. Supports (Saturn, D9).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.d9-7th-lord-own-or-exalted/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "18.1 'svabhe' in the navamsha: Saturn at Cancer 25° is in the Aquarius navamsha, its own sign. Supports (Saturn, D9).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Cancer 25",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.d9-7th-lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "D9",
+      "derivedFrom": "18.1 in D9: Saturn at Cancer 5° is in the Leo navamsha (the Sun's, an enemy). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Cancer 5",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.d9-7th-lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "D9",
+      "derivedFrom": "7.3a: only the navamsha sign counts here. Saturn is exalted in D1 (Libra 25°) but its navamsha is Taurus (a friend's sign): no D9 dignity match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Libra 25",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

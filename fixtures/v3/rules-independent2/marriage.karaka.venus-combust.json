@@ -1,0 +1,86 @@
+{
+  "rule": "marriage.karaka.venus-combust@1",
+  "verse": "BJ 20.11; BPHS 32.34",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'arkagaiḥ' (gone to the Sun) gives nothing: Venus 5° from the Sun in Sagittarius is combust. Afflicts (Venus).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Sagittarius 15",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'arkaga': Venus 20° from the Sun is not with the Sun. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 5",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Sagittarius 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 grades own sign 'half' but 'arkaga' 'fruitless': Venus in Taurus (own) and 5° from the Sun. The combustion rule still fires (Venus).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 28",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

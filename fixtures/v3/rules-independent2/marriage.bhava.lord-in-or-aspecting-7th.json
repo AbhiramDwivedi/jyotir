@@ -1,0 +1,144 @@
+{
+  "rule": "marriage.bhava.lord-in-or-aspecting-7th@1",
+  "verse": "BPHS 11.14; BPHS 11.15; BPHS 7.3a; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhava.lord-in-or-aspecting-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'bhāvo vā patidṛṣṭayuk' (joined with its lord): Aries lagna, the 7th lord Venus sits in Libra, the 7th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.lord-in-or-aspecting-7th/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'patidṛṣṭa' (aspected by its lord): Venus, lord of Libra, is in Aries and casts its 7th-sign drishti on Libra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.lord-in-or-aspecting-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "11.14: the lord neither joins nor aspects its house. Venus in Taurus (2nd) aspects Scorpio only.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.lord-in-or-aspecting-7th/positive-3",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a + 11.14 in the navamsha: D9 lagna Leo, D9 7th Aquarius, lord Saturn; Saturn at Cancer 25° has its navamsha in Aquarius: the lord joins its house in D9.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Cancer 25",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.lord-in-or-aspecting-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "D9",
+      "derivedFrom": "7.3a says wives are judged in the navamsha and 11.14 counts the lord's aspect ('patidṛṣṭa') exactly like its joining; nothing in either verse limits the aspect half to D1. Saturn at Cancer 5° is in the Leo navamsha (D9 1st) and casts its 7th drishti on Aquarius, the D9 7th. Verse reading: match (Saturn, D9).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Cancer 5",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D9"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F01"
+    }
+  ]
+}

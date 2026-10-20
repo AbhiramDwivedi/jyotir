@@ -1,0 +1,86 @@
+{
+  "rule": "personality.bhavesh.lord-with-malefic@1",
+  "verse": "BPHS 12.1; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.1 'sapāpo dehapaḥ': Aries lagna, Mars joined by Saturn in Sagittarius. Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Sagittarius 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Sagittarius 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.1 'sapāpaḥ' (with a malefic): Saturn in Gemini aspects Mars in Sagittarius without joining it. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Sagittarius 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Gemini 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.1: Gemini lagna, Mercury joined by Saturn in Scorpio. Saturn's company makes Mercury malefic, but Mercury is the lord itself, not its own company. Afflicts (Saturn) only.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Scorpio 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

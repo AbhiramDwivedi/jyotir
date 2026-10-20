@@ -1,0 +1,114 @@
+{
+  "rule": "personality.bhava.benefic-aspects-1st@1",
+  "verse": "BPHS 12.4; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-aspects-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'saumyakhetair … dṛṣṭe lagne': Aries lagna, Jupiter in Sagittarius (9th) casts its 5th-sign drishti on Aries. Supports (Jupiter).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 20",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-aspects-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.4 separates 'yute' and 'dṛṣṭe'; this rule is the aspect half. Jupiter in Aries joins but does not aspect the lagna; no other benefic aspects Aries.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Aries 20",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-aspects-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'saumya' only: Venus and Mercury both in Libra aspect Aries, but Saturn there makes Mercury malefic. Supports (Venus) only.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Virgo 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Libra 5",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-aspects-1st/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a with 12.4: the waning Moon in Cancer is aspected by Jupiter from Scorpio (5th-sign drishti). Supports (Jupiter).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 10",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Leo 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

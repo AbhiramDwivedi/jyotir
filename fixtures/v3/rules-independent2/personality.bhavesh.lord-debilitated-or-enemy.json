@@ -1,0 +1,108 @@
+{
+  "rule": "personality.bhavesh.lord-debilitated-or-enemy@1",
+  "verse": "BPHS 12.2; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'nīce': Aries lagna, Mars debilitated in Cancer. Afflicts (Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-debilitated-or-enemy/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'śatrubhe': Mars in Gemini, Mercury's sign (Mercury is Mars's enemy). Afflicts (Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.2: Mars in Leo (the Sun, a friend). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Leo 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'śatrubhe': Cancer lagna, the Moon in Capricorn; the Moon has no natural enemies (Saturn is neutral to it). No match.",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

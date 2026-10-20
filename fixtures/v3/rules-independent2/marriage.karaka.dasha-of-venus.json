@@ -1,0 +1,145 @@
+{
+  "rule": "marriage.karaka.dasha-of-venus@1",
+  "verse": "BPHS 32.34; BPHS 70.3; BPHS 60.1; BPHS 60.4; BPHS 48.8; BPHS 32.35-37; BPHS 34.2",
+  "runner": "timing",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "60.1 'svāntargate śukre lagnāt kendratrikoṇage … śubhaṃ phalam' and 70.3 'bhṛgor vivāhakarmāṇi': Capricorn lagna (Venus, lord of 5 and 10, a functional benefic), Venus in Libra (10th, own). A Venus AD window, supporting.",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "direction": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "60.1 'lābhe vā': Venus in Scorpio, the 11th from a Capricorn lagna. A Venus AD window, supporting.",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "direction": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.18b-19 'triṣaḍāyagatānāṃ … śubhānām api kheṭānāṃ daśā pāpaphalapradā': in the 6th even a benefic's period gives evil. Venus in Gemini, the 6th from Capricorn, functionally benefic: the verse's 'api' says the placement prevails. Afflicting.",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Gemini 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "direction": "afflicts"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F03"
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "60.1 counts Venus's place 'lagnāt' (from the lagna): with the birth time unknown nothing can be judged. No window.",
+      "chart": {
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "none": true
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "60.1 grants Venus's period good results with Venus in a kendra, trikona or the 11th 'and endowed with strength' ('balasaṃyukte'). Capricorn lagna, Venus debilitated in Virgo (the 9th): the place qualifies, the strength does not, while 48.8 (good place, good result) pulls the other way. Mixed.",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Virgo 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "direction": "mixed"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F04"
+    }
+  ]
+}

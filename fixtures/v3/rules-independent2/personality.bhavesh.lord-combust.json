@@ -1,0 +1,86 @@
+{
+  "rule": "personality.bhavesh.lord-combust@1",
+  "verse": "BPHS 12.2; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'lagnapo 'staṅgataḥ': Libra lagna, Venus 4° from the Sun in Leo. Afflicts (Venus).",
+      "chart": {
+        "lagna": "Libra 15",
+        "planets": {
+          "Sun": "Leo 14",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Leo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.2: Leo lagna, the lagna lord is the Sun, which cannot set in itself. No match.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhavesh.lord-combust/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a with 12.2: from a Gemini Moon the lord is Mercury, 5° from the Sun. Afflicts (Mercury).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Gemini 15",
+          "Moon": "Gemini 25",
+          "Mars": "Gemini 5",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

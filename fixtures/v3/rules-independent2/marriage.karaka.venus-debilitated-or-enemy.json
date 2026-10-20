@@ -1,0 +1,136 @@
+{
+  "rule": "marriage.karaka.venus-debilitated-or-enemy@1",
+  "verse": "BJ 20.11; BPHS 18.18; BPHS 32.34",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'nīca … niṣphalam' and 18.18 'kārako balahīnaḥ': Venus debilitated in Virgo. Afflicts (Venus, D1).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-debilitated-or-enemy/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'śatru … alpa': Venus in Cancer, the Moon's sign, a natural enemy of Venus. Afflicts (Venus, D1).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 enemy/debilitation only: Venus in Aries (Mars is neutral to Venus). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-debilitated-or-enemy/positive-3",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "BJ 20.11 on the navamsha sign: Venus at Aries 18° falls in the Virgo navamsha (debilitation). Afflicts (Venus, D9).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 18",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.venus-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "D9",
+      "derivedFrom": "D9 reads the navamsha sign only: Venus debilitated in D1 (Virgo 10°) is in the Aries navamsha (neutral). No D9 match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

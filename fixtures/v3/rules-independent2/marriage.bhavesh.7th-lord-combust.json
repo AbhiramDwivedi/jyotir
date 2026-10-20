@@ -1,0 +1,108 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-combust@1",
+  "verse": "BPHS 18.5; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.5 'aste … kalatrape': Aries lagna, the 7th lord Venus is 4° from the Sun in Capricorn: set (combust). Afflicts (Venus, D1).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Capricorn 8",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 12",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.5 'aste': Venus 17° from the Sun is well outside any combustion orb; not set.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Capricorn 8",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.5 'aste': Aquarius lagna, the 7th lord is the Sun itself, which cannot be 'set' by the Sun. No match.",
+      "chart": {
+        "lagna": "Aquarius 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-combust/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.5 'aste' applies to whichever graha lords the 7th: Capricorn lagna, the 7th lord Moon is 5° from the Sun (new Moon, within the Moon's 12° orb). Afflicts (Moon).",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Scorpio 5",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

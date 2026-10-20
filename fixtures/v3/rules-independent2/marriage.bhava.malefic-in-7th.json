@@ -1,0 +1,114 @@
+{
+  "rule": "marriage.bhava.malefic-in-7th@1",
+  "verse": "BPHS 18.16; BPHS 7.3a; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhava.malefic-in-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'kalatre … pāpagrahasamanvite': Saturn occupies Libra, the 7th from Aries. One afflicts match for Saturn.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.malefic-in-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'samanvite' (joined): Saturn in Aries casts its 7th drishti on Libra but does not join the 7th; the verse says nothing of aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aries 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.malefic-in-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.16 with BPHS 3.11: the waning Moon is a malefic. Moon in Libra 35° behind the Sun (krishna paksha) occupies the 7th: afflicts (Moon).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 25",
+          "Moon": "Libra 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.malefic-in-7th/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a with 18.16: from a Taurus Moon the 7th is Scorpio; Mars occupies Scorpio. Afflicts (Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

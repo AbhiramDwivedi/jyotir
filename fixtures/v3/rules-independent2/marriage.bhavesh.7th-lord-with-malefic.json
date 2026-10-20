@@ -1,0 +1,119 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-malefic@1",
+  "verse": "BPHS 18.16; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'tatpatau vāpi pāpagrahasamanvite': Aries lagna, the 7th lord Venus joined by Saturn in Sagittarius. Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Sagittarius 2",
+          "Saturn": "Sagittarius 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.16 'samanvite' (joined): Saturn in Gemini aspects Venus in Sagittarius but does not join it. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Sagittarius 2",
+          "Saturn": "Gemini 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.16 with BPHS 3.11: Venus in Leo is joined by the Sun (15° away, not combust) and by Mercury, who is malefic in the Sun's company. Two afflicts matches (Sun, Mercury).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 5",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Leo 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-malefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.16: the lord is itself a malefic. Libra lagna, the 7th lord Mars is joined by Saturn in Gemini. Afflicts (Saturn); Mars is not its own company.",
+      "chart": {
+        "lagna": "Libra 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Gemini 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

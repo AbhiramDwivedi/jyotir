@@ -44,6 +44,10 @@ export interface FixtureCase {
     readonly planets?: PositionSpec['planets'];
   };
   readonly expect: Expectation;
+  /** A known disagreement between the verse reading and the rule (second independent set only). */
+  readonly expectedFailure?: boolean;
+  /** Finding id for an expected failure (see the file's findings). */
+  readonly finding?: string;
 }
 
 export interface FixtureFile {
@@ -82,6 +86,10 @@ const readDir = (dir: string): FixtureFile[] =>
 
 export const FIXTURE_FILES: readonly FixtureFile[] = readDir(FIXTURE_DIR);
 export const INDEPENDENT_FILES: readonly FixtureFile[] = readDir(INDEPENDENT_DIR);
+
+/** A second independent set, written from the verse only; may mark known findings as expected failures. */
+export const INDEPENDENT2_DIR = repoFile('fixtures/v3/rules-independent2/');
+export const INDEPENDENT2_FILES: readonly FixtureFile[] = readDir(INDEPENDENT2_DIR);
 
 /** id -> (file, case) over every fixture file. */
 export const FIXTURE_CASES: ReadonlyMap<string, { file: FixtureFile; case: FixtureCase }> = new Map(

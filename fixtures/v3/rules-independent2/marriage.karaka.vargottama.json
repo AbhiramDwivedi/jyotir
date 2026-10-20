@@ -1,0 +1,82 @@
+{
+  "rule": "marriage.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'sthira … madhya': Gemini lagna (7th lord Jupiter), Venus at Taurus 15° (fixed sign, middle navamsha = Taurus) is vargottama.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Venus at Taurus 10° is in the Aries navamsha, not vargottama.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a without a dignity condition: Venus at Virgo 28° (vargottama, debilitated). Verse reading: auspicious finding.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 28",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      },
+      "expectedFailure": true,
+      "finding": "F02"
+    }
+  ]
+}

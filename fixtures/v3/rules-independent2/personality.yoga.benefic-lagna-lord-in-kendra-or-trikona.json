@@ -1,0 +1,108 @@
+{
+  "rule": "personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
+  "verse": "BPHS 12.5; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.5 'lagneśo jñaḥ … kendrakoṇagaḥ': Gemini lagna, Mercury in Pisces (10th), debilitated, which the verse does not ask about. Supports (Mercury).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Aquarius 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.5 names Mercury, Jupiter or Venus: Aries lagna, Mars in Capricorn (10th). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Capricorn 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aquarius 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.5 kendra or kona: Gemini lagna, Mercury in Aries (11th). No match.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Aries 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.5 names the graha 'jñaḥ', not its nature: Mercury in Virgo (4th) joined by Saturn (malefic Mercury by BPHS 3.11) still qualifies. Supports (Mercury).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Virgo 25",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 10",
+          "Saturn": "Virgo 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-benefic@1",
+  "verse": "BPHS 18.4; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.4 'jāyādhīśaḥ śubhair yukto … balasaṃyutaḥ': Aries lagna, Venus in Libra (own sign, strong) joined by Jupiter. One supports match listing Venus and Jupiter.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Libra 20",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-benefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.4 'dṛṣṭo vā': Venus exalted in Pisces (strong) aspected by Jupiter from Scorpio (5th-sign drishti). Supports (Venus + Jupiter).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Pisces 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.4 'balasaṃyutaḥ' (endowed with strength) is a further condition: Venus joined by Jupiter in Capricorn, a friend's sign, has no dignity-based strength. No match (strength proxy: own/moolatrikona/exaltation).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Capricorn 20",
+          "Venus": "Capricorn 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-benefic/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.4 needs benefic company or aspect: Venus in Libra (own) is joined only by Saturn (malefic) and nothing benefic aspects Libra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Libra 10",
+          "Saturn": "Libra 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-with-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.4 'śubhair yukto … balasaṃyutaḥ': Venus in Libra 10° (moolatrikona, strong) joined by Mercury, who has no malefic company and so is benefic. Supports (Venus + Mercury).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

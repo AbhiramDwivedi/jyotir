@@ -1,0 +1,95 @@
+{
+  "rule": "personality.karaka.sun-or-moon-dignified@1",
+  "verse": "BJ 20.11; BPHS 32.34; BJ 2.1a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'ucca … sampūrṇa': the Sun exalted in Aries and the Moon exalted in Taurus (2°). Two supports matches.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 2",
+          "Mars": "Gemini 5",
+          "Mercury": "Aries 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun in Gemini and the Moon in Virgo: neither own, moolatrikona nor exaltation. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 grades dignity by sign only; the Moon's waning does not enter it. Birth time unknown, waning Moon in Cancer (own) and the Sun in Leo 20° (own). Two supports matches.",
+      "chart": {
+        "planets": {
+          "Sun": "Leo 20",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

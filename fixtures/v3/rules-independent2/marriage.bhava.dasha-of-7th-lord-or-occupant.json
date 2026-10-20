@@ -1,0 +1,186 @@
+{
+  "rule": "marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+  "verse": "BPHS 48.1; BPHS 48.5; BPHS 48.8; BPHS 48.12; BPHS 48.18b-20; BPHS 32.35-37; BPHS 34.2; BPHS 34.3-4",
+  "runner": "timing",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.1 (period results by placement and by house lords) with 48.12 'kendrasthānāṃ … daśāḥ śubhāḥ' and 34 (Mars, lord of 5 and 10, yogakaraka for Cancer): Cancer lagna, Mars occupies Capricorn, the 7th (a kendra). A Mars AD window supporting.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Aries 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "direction": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.5 'saptameśasya pāke' with 48.20 'randhrasthānagatānāṃ ca daśā 'niṣṭaphalapradā': the 7th lord Saturn (functionally malefic for Cancer) sits in Aquarius, the 8th. A Saturn AD window, afflicting.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Aries 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "direction": "afflicts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "48.1/48.5 tie the period to the 7th by lordship or placement: Jupiter in Pisces (9th) neither owns nor occupies the 7th; Saturn in Leo aspects Libra but aspect is not placement. No Jupiter or Saturn window; the 7th lord Venus has one.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Libra 10",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Venus"
+          }
+        ],
+        "absent": [
+          {
+            "level": "AD",
+            "lord": "Jupiter"
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.1 placement; 34.16 'yadbhāvasamāgatau … pradiśetāṃ tamograhau' (the nodes give the results of the house they occupy): Rahu in Libra, the 7th from Aries, activates marriage. A Rahu AD window (direction not asserted).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Rahu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.18b 'triṣaḍāyagatānāṃ … daśā pāpaphalapradā': Taurus lagna, the 7th lord Mars (functionally neutral) sits in Cancer, the 3rd. A Mars AD window, afflicting.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "direction": "afflicts"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.dasha-of-7th-lord-or-occupant/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "48.18b 'triṣaḍāyādhipair yujām … śubhānām api … daśā pāpaphalapradā' against 48.12 (a trikona lord in a kendra is good): Cancer lagna, Mars (lord of 5 and 10) in Capricorn, the 7th, is joined there by Mercury, lord of the 3rd. The verses pull both ways: mixed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Aries 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Capricorn 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "direction": "mixed"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F05"
+    }
+  ]
+}

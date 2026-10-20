@@ -1,0 +1,142 @@
+{
+  "rule": "personality.bhava.malefic-in-1st@1",
+  "verse": "BPHS 12.4; BPHS 12.3; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-in-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'krūre rūpavivarjitaḥ': Saturn in Aries, the lagna. Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aries 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-in-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'lagne … krūre': Saturn in Taurus is the 2nd, not the lagna. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-in-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.4's clause has no benefic condition: Saturn in Aries while Jupiter in Leo aspects Aries. Afflicts (Saturn) still.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aries 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-in-1st/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.3 'candre … krūragrahair … yute': Saturn joins the waning Moon in Gemini. Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Gemini 10",
+          "Mars": "Leo 5",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 2",
+          "Saturn": "Gemini 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-in-1st/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'krūre' with BPHS 3.11 (the nodes are malefic): Rahu in Aries, the lagna. Afflicts (Rahu).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

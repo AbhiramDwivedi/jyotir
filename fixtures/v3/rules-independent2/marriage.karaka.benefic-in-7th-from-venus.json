@@ -1,0 +1,107 @@
+{
+  "rule": "marriage.karaka.benefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23; BPHS 11.14",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.benefic-in-7th-from-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.23 'dārāḥ śukrāc ca saptame' with 11.14 'śubhair yuto': Venus in Aries, Jupiter in Libra (the 7th from Venus). Supports (Jupiter).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Libra 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.benefic-in-7th-from-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "32.23: Jupiter in Scorpio is the 8th from Venus in Aries, not the 7th. No match.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.benefic-in-7th-from-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "32.23 counts from Venus, not from the lagna: with the birth time unknown (no lagna) Jupiter in the 7th from Venus still supports.",
+      "chart": {
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Libra 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.benefic-in-7th-from-venus/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "11.14 benefic: Mercury in the 7th from Venus (Libra) is joined by the Sun there, so it is malefic (BPHS 3.11). No benefic: no match.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

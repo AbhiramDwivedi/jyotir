@@ -1,0 +1,45 @@
+{
+  "note": "Findings from the second independent fixture set (written from the verse, translation and record only; no rule code, no existing fixtures). Cases marked expectedFailure keep the verse reading; the runner uses it.fails so the suite stays green while each disagreement stays visible. Class a: the rule ignores an explicit clause of a verse the record cites. Class b: the record makes an editorial choice the verse permits.",
+  "findings": {
+    "F01": {
+      "class": "b",
+      "rule": "marriage.bhava.lord-in-or-aspecting-7th@1",
+      "clause": "BPHS 11.14 'bhāvo vā patidṛṣṭayuk' with 7.3a 'navāṃśe kalatrāṇāṃ'",
+      "expected": "D9 frame: the 7th lord aspecting the D9 7th (Saturn in the D9 1st) supports",
+      "actual": "no match: the record limits the aspect half to the lagna and Moon frames",
+      "fix": "keep, but state in the record that graha drishti is not read in vargas as a policy (it is not in the verse), or read the lord's aspect in D9 too"
+    },
+    "F02": {
+      "class": "b",
+      "rule": "marriage.bhavesh.vargottama@1, marriage.karaka.vargottama@1, personality.bhavesh.vargottama@1, personality.karaka.vargottama@1",
+      "clause": "BJ 1.14a 'vargottamāḥ … śubha-phalāḥ'",
+      "expected": "a debilitated vargottama graha still gets the auspicious vargottama match",
+      "actual": "no match (decision-tables.md 3.3, OQ-DT-6); the graha is listed only",
+      "fix": "none needed: OQ-DT-6 already says the choice is editorial. Keep it on the open-questions list for the human reviewer"
+    },
+    "F03": {
+      "class": "b",
+      "rule": "marriage.karaka.dasha-of-venus@1",
+      "clause": "BPHS 48.18b-19 'triṣaḍāyagatānāṃ … śubhānām api kheṭānāṃ daśā pāpaphalapradā'",
+      "expected": "Venus (functionally benefic for Capricorn) in the 6th: afflicts, since 'api' says the placement prevails even for benefics",
+      "actual": "mixed (functional benefic and 6th-house placement disagree)",
+      "fix": "let a 3rd/6th/8th/11th placement win over a functional-benefic lean (as 'śubhānām api' says) instead of giving mixed; or record why mixed is preferred"
+    },
+    "F04": {
+      "class": "a",
+      "rule": "marriage.karaka.dasha-of-venus@1",
+      "clause": "BPHS 60.1 'kendratrikoṇage lābhe vā balasaṃyukte … śubhaṃ phalam'",
+      "expected": "a debilitated Venus in the 9th: mixed (place qualifies, strength does not)",
+      "actual": "supports; the record's own interpretation says 'in a kendra, trikona or the 11th and strong', but the direction ignores strength",
+      "fix": "apply the OQ-DT-5 strength proxy (own, moolatrikona, exaltation; at least not debilitated/enemy/combust) before 60.1 lets the place support"
+    },
+    "F05": {
+      "class": "a",
+      "rule": "marriage.bhava.dasha-of-7th-lord-or-occupant@1 (and dasha-of-venus, same combination)",
+      "clause": "BPHS 48.18b 'triṣaḍāyādhipair yujām … śubhānām api … daśā pāpaphalapradā'",
+      "expected": "Mars (yogakaraka, in the 7th, a kendra) joined by Mercury, lord of the 3rd: mixed",
+      "actual": "supports; only the placement half of 48.18b-20 is used, the association half (joined with lords of 3, 6, 11) is dropped without a stated reason",
+      "fix": "add association with a 3rd/6th/11th lord as an afflicting lean in the direction combination, or record the omission and its reason in the interpretation"
+    }
+  }
+}

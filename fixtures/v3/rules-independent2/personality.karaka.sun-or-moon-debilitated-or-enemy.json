@@ -1,0 +1,91 @@
+{
+  "rule": "personality.karaka.sun-or-moon-debilitated-or-enemy@1",
+  "verse": "BJ 20.11; BPHS 32.34; BJ 2.1a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'nīca … niṣphala': the Sun debilitated in Libra. Afflicts (Sun).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Gemini 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-debilitated-or-enemy/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 'śatru … alpa' and 'nīca': the Sun in Taurus (Venus, its enemy) and the Moon debilitated in Scorpio. Two afflicts matches.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Scorpio 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.sun-or-moon-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun in Gemini (Mercury, neutral to the Sun) and the Moon in Capricorn (the Moon has no natural enemy). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Capricorn 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

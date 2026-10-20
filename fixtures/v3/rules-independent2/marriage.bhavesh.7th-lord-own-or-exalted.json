@@ -1,0 +1,142 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-own-or-exalted@1",
+  "verse": "BPHS 18.1",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.1 'jāyādhipe svabhe': Aries lagna, Venus in Libra at 20° (own sign). Supports (Venus).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 20",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-own-or-exalted/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "18.1 'svocce': Venus exalted in Pisces. Supports (Venus).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Pisces 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.1 own sign or exaltation only: Venus in Capricorn (a friend's sign). No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 20",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "18.1's condition holds (Venus in Taurus, own sign) while Venus is also combust (Sun 4° away). 18.1 itself is unconditional; combustion is 18.5's separate clause. At the rule level this rule still states its finding (the combustion exception acts in the family).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 14",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 28",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhavesh.7th-lord-own-or-exalted/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a with 18.1: from an Aries Moon the 7th is Libra, lord Venus, in Libra (own). Supports (Venus).",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Aries 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 20",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

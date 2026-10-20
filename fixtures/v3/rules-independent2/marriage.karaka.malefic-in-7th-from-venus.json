@@ -1,0 +1,86 @@
+{
+  "rule": "marriage.karaka.malefic-in-7th-from-venus@1",
+  "verse": "BPHS 32.23; BPHS 18.16",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.karaka.malefic-in-7th-from-venus/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.23 with 18.16 'pāpagrahasamanvite': Venus in Aries, Saturn in Libra (7th from Venus). Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.malefic-in-7th-from-venus/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "18.16 joining only: Saturn in Cancer aspects Aries (its 10th) i.e. Venus itself, but nothing malefic occupies Libra.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.karaka.malefic-in-7th-from-venus/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "32.23 + BPHS 3.11 (Ketu malefic): Rahu joins Venus in Aries, so Ketu stands in Libra, the 7th from Venus. Afflicts (Ketu).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Aries 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

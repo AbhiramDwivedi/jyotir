@@ -1,0 +1,164 @@
+{
+  "rule": "marriage.bhava.benefic-in-7th@1",
+  "verse": "BPHS 11.14; BPHS 11.15; BPHS 7.3a; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'śubhair yuto … bhāvo' with 11.15 'bhāvasaukhyaṃ': Jupiter occupies Libra, the 7th from an Aries lagna. One supports match for Jupiter (D1).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Libra 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "11.14 needs a benefic occupant. Mercury is in Libra (7th) but joined by Saturn there, which makes Mercury malefic (BPHS 3.11): no benefic joins the 7th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Libra 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "11.14 benefic joining the 7th: the waxing Moon (Moon 55° ahead of the Sun, shukla paksha) is a benefic by BPHS 3.11 and occupies Libra, the 7th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 5",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/positive-2",
+      "kind": "positive",
+      "frame": "D9",
+      "derivedFrom": "7.3a 'navāṃśe kalatrāṇāṃ' with 11.14: in the navamsha chart (D9 lagna Leo from Aries 15°) the 7th is Aquarius; Jupiter at Taurus 5° falls in the Aquarius navamsha. One supports match (Jupiter, D9).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Taurus 5",
+          "Venus": "Capricorn 12",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D9"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/negative-2",
+      "kind": "negative",
+      "frame": "D9",
+      "derivedFrom": "7.3a: the D9 frame reads the navamsha chart, not D1. Jupiter is in the D1 7th (Libra 10°) but its navamsha is Capricorn, the D9 6th; no benefic in the D9 7th (Aquarius).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Libra 10",
+          "Venus": "Capricorn 12",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-in-7th/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a with 11.14: from a waning Aries Moon the 7th is Libra; Venus occupies it. Supports (Venus).",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Aries 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

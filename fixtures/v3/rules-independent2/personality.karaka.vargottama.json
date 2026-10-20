@@ -1,0 +1,82 @@
+{
+  "rule": "personality.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: the Sun at Aries 2° (first navamsha of a movable sign) is vargottama; Aries lagna, so the Sun is karaka only.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Gemini 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: the Sun at Aries 5° is in the Taurus navamsha.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Pisces 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a without a dignity condition: the Sun at Libra 2° (vargottama, debilitated). Verse reading: auspicious finding.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 2",
+          "Moon": "Gemini 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      },
+      "expectedFailure": true,
+      "finding": "F02"
+    }
+  ]
+}

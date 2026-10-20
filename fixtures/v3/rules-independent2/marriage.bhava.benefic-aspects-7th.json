@@ -1,0 +1,130 @@
+{
+  "rule": "marriage.bhava.benefic-aspects-7th@1",
+  "verse": "BPHS 11.14; BPHS 11.15; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-aspects-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'śubhair … dṛṣṭo bhāvo': Aries lagna, Jupiter in the 3rd casts its 5th-sign drishti on Libra, the 7th; no other benefic aspects Libra. One supports match for Jupiter.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Leo 5",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Gemini 10",
+          "Venus": "Sagittarius 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-aspects-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "11.14 names joining and aspect separately ('yuto dṛṣṭo'); this rule is the aspect half. Venus occupies Libra (the 7th) but casts its 7th drishti on Aries, and Jupiter in Cancer aspects Scorpio, Capricorn, Pisces: nothing benefic aspects the 7th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Leo 5",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Libra 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-aspects-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "11.14 requires śubha (benefic) aspect. Mars in Aries aspects Libra (malefic), and Mercury beside Mars in Aries also aspects Libra but is malefic by that company (BPHS 3.11). No benefic aspect: no match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Sagittarius 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-aspects-7th/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11a 'evam eva … candrād api': the 7th from a Cancer Moon is Capricorn; Jupiter in Taurus casts its 9th-sign drishti on Capricorn. The Moon is waning (malefic) so its own drishti on Capricorn is not a benefic one.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Leo 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Leo 2",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/marriage.bhava.benefic-aspects-7th/boundary-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11a makes the Moon the reference point of this frame, as the lagna is of the lagna frame. A waxing Moon always casts its 7th drishti on the 7th from itself; that is the anchor looking at its own 7th, not 'a benefic aspecting the house' (11.14), or every waxing Moon would give this finding. No other benefic aspects Capricorn: no match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

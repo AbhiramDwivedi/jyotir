@@ -1,0 +1,114 @@
+{
+  "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
+  "verse": "BPHS 12.3; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-aspects-1st-without-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne': Aries lagna, Saturn in Aquarius casts its 3rd-sign drishti on Aries; no benefic aspects Aries. Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Gemini 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-aspects-1st-without-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'śubhadṛṣṭivihīne': Saturn aspects Aries but Jupiter in Leo casts its 9th-sign drishti on Aries: a benefic aspect, the verse's own condition fails. No match.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-aspects-1st-without-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.3 voids the affliction only by a benefic aspect ('śubhadṛṣṭi'), not by benefic company: Saturn aspects Aries and Jupiter sits in Aries (joins, does not aspect). Afflicts (Saturn).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Aries 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.malefic-aspects-1st-without-benefic/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.3 'lagne candre 'thavā': the waning Moon in Cancer is aspected by Mars from Aries (4th-sign drishti) and by no benefic. Afflicts (Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Cancer 10",
+          "Mars": "Aries 10",
+          "Mercury": "Leo 10",
+          "Jupiter": "Gemini 10",
+          "Venus": "Leo 2",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

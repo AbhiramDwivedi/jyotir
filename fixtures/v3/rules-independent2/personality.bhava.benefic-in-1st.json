@@ -1,0 +1,86 @@
+{
+  "rule": "personality.bhava.benefic-in-1st@1",
+  "verse": "BPHS 12.4; BPHS 12.11a",
+  "runner": "rule",
+  "author": "independent (second agent: verse, translation and record only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-in-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'lagne saumye surūpaḥ': Venus in Aries, the lagna. Supports (Venus).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-in-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'saumya': Mercury in Aries is joined there by Mars, so it is malefic (BPHS 3.11). No benefic in the lagna.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Pisces 25",
+          "Moon": "Pisces 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent2/personality.bhava.benefic-in-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11a: from the Moon, the Moon is the reference point ('lagna'), not a graha in it; a waxing Moon alone in Cancer gives no match, but Jupiter beside it does. Supports (Jupiter).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Gemini 2",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
