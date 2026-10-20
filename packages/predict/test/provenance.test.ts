@@ -13,6 +13,7 @@ import { RULES, formatLocator } from '../src/index.js';
 import { execFileSync } from 'node:child_process';
 import { MANGAL_POPULAR, MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
 import { FIXTURE_CASES } from './fixtures/load.js';
+import { lintProblems, sentences } from './lint.js';
 import { repoFile } from './spec-text.js';
 
 const dir = (rel: string) => fileURLToPath(new URL(rel, import.meta.url));
@@ -29,7 +30,12 @@ interface Record_ {
   domain: string;
   frames: string[];
   direction: string;
-  sources: { text: string; locator: { scheme: string; chapter: number; verse: string } }[];
+  sources: {
+    text: string;
+    locator: { scheme: string; chapter: number; verse: string };
+    translationEn: string | null;
+  }[];
+  noteEn: string;
   exceptions: string[];
   tests: string[];
   review: { status: string };
@@ -205,5 +211,75 @@ describe('every production rule has a valid provenance record', () => {
     const broken = new Map(records);
     broken.set(key, { ...rec, tests: [] });
     expect(provenanceProblems(first, broken)[0]).toMatch(/^schema: /);
+  });
+});
+
+/**
+ * Reader text of the Why? panel: noteEn and translationEn are shown verbatim, so they carry no
+ * software or process terms (M4b section 7 items 1 and 2) and no translators' "the native".
+ */
+const PROCESS_TERMS: readonly RegExp[] = [
+  /FactsView/i,
+  /\bprofiles?\b/i,
+  /\brungs?\b/i,
+  /\bmatch(es|ed)?\b/i,
+  /\bOQ-/,
+  /decision-tables/i,
+  /\bengine\b/i,
+  /\b[\w-]+\.(md|ts|mjs|json|py)\b/i,
+  /\bframes?\b/i,
+  /\b(D1|D9|D10)\b/,
+  /\bvarga\b/i,
+  /\bexceptionOf\b|\boverriddenBy\b/,
+  /\bbase facts?\b/i,
+  /\bfixtures?\b/i,
+  /\bschema\b/i,
+  /\bhandoff\b/i,
+  /\bplan section\b|\bsection \d/i,
+  /\bfinding F\d/i,
+  /\bM\d[a-z]?\b/,
+  /@\d/,
+  /\b(computed?|algorithm\w*|software|code)\b/i,
+];
+const NATIVE = /\bthe natives?\b/i;
+
+/** Process terms and the translators' "the native" found in a piece of Why? panel text. */
+export function whyTextProblems(text: string): string[] {
+  const out = PROCESS_TERMS.filter((re) => re.test(text)).map((re) => `process term ${String(re)}`);
+  if (NATIVE.test(text)) out.push('"the native"');
+  return out;
+}
+
+describe('reader text of the Why? panel', () => {
+  it.each([...records.entries()])('%s: noteEn is one to three plain sentences', (_f, rec) => {
+    expect(rec.noteEn.trim().length).toBeGreaterThan(0);
+    const n = sentences(rec.noteEn).length;
+    expect(n).toBeGreaterThanOrEqual(1);
+    expect(n).toBeLessThanOrEqual(3);
+    expect(whyTextProblems(rec.noteEn)).toEqual([]);
+    expect(lintProblems(rec.noteEn)).toEqual([]);
+  });
+
+  it.each([...records.entries()])(
+    '%s: translations carry no "the native" or process terms',
+    (_f, rec) => {
+      for (const s of rec.sources)
+        if (s.translationEn !== null) expect(whyTextProblems(s.translationEn)).toEqual([]);
+    },
+  );
+
+  it('the lint catches what it bans', () => {
+    expect(whyTextProblems('the native is wealthy')).toEqual(['"the native"']);
+    for (const bad of [
+      'FactsView.nature reads it',
+      'profile north-indian@1',
+      "a placement-rung 'afflicts' match",
+      'decision-tables.md section 7.2',
+      'OQ-DT-5 is open',
+      'the engine computes aspects',
+      'the D9 frame',
+    ])
+      expect(whyTextProblems(bad), bad).not.toEqual([]);
+    expect(whyTextProblems('The verse can be read two ways; we follow the first.')).toEqual([]);
   });
 });

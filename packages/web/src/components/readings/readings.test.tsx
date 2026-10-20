@@ -120,7 +120,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     expect(within(lower).getByTestId('role-label').textContent).toMatch(/^Counted for less/);
   });
 
-  it('Why? shows the source line, and when opened the Sanskrit verse and our translation', async () => {
+  it('Why? shows the source line, and when opened the Sanskrit verse, our translation and our note', async () => {
     show(cases.exact);
     const m = screen.getByTestId('domain-marriage');
     const why = need(within(m).getAllByTestId('why')[0]);
@@ -136,6 +136,11 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     expect(need(within(why).getAllByTestId('why-translation')[0]).textContent).toMatch(
       /^Our translation: \S/,
     );
+    // the reader's note, never the developers' interpretation
+    const note = within(why).getByTestId('why-note').textContent;
+    expect(note).toMatch(/^Our note: \S/);
+    expect(note).not.toMatch(/FactsView|rung|\bmatch\b|OQ-|decision-tables|\.md\b|profile/);
+    expect(why.textContent).not.toMatch(/How the verse becomes a rule|Uncertain readings/);
     // e-text locators never reach the reader-facing text
     expect(screen.getByTestId('readings').textContent).not.toMatch(/etext:|raw_etexts|GRETIL/);
   });

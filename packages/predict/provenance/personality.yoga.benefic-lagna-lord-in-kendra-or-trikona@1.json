@@ -24,7 +24,7 @@
       "verseSa": "लग्नेशो ज्ञो गुरुर्वाऽपि शुक्रो वा केन्द्रकोणगः । दीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः ॥",
       "normalisation": "E-text verbatim (lines 801-803): «लग्नेशो ज्ञा गुरुर्वाऽपि श्क्रुओ\\! वा केन्द्रकोणगः दीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः ५». e-text 'ज्ञा' read as 'ज्ञो'; 'श्क्रुओ\\!' as 'शुक्रो'",
       "uncertainReadings": [],
-      "translationEn": "If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, the native is long-lived, wealthy, intelligent and dear to the king."
+      "translationEn": "If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, one born with this placement is long-lived, wealthy, intelligent and dear to the king."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -48,6 +48,7 @@
     }
   ],
   "interpretation": "Placement-rung 'supports' when the 1st lord of the frame is Mercury, Jupiter or Venus and occupies house 1, 4, 5, 7, 9 or 10 of the frame (12.5). The verse names the grahas, so their natural nature (Mercury's company, BPHS 3.11) is not consulted. The yoga family is not an input of personality@0.2.0-draft, so this is shown, not tabled. The verse's 'dīrghāyuḥ' (long-lived) is never rendered (plan section 2); the product says intelligent, prosperous and well regarded. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "The verse names Mercury, Jupiter and Venus outright, so they count here whatever company Mercury keeps. One promise of the verse is left out on principle; we keep the rest of what it promises: a sharp mind, prosperity and good standing.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

@@ -64,6 +64,7 @@ export function buildRecord(r) {
     ...(r.popularTradition ? { popularTradition: true, definition: r.definition } : {}),
     sources: r.sources.map(source),
     interpretation: r.interpretation,
+    noteEn: r.noteEn,
     exceptions: r.exceptions ?? [],
     crossChecks: [],
     tests: [...fixtureIds(id), ...(independentId(id) ? [independentId(id)] : [])],

@@ -75,7 +75,7 @@ export const VERSES = {
     sa: 'जायामध्वप्रयाणं च वाणिज्यं नष्टवीक्षणम् । मरणं च स्वदेहस्य जायाभावान्निरीक्षयेत् ॥',
     normalisation: 'daṇḍas added; no letters changed',
     uncertain: [],
-    en: 'Wife, journeys, trade, the finding of lost things, and the death of one’s own body: let one examine these from the house of the wife. (Only the marriage sense is used; plan section 2.)',
+    en: 'Wife, journeys, trade, the finding of lost things, and the death of one’s own body: let one examine these from the house of the wife.',
   },
   'BPHS 11.16': {
     src: BPHS,
@@ -98,7 +98,7 @@ export const VERSES = {
     sa: 'लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे । शुभदृग्योगहीने च पतिं हन्ति न संशयः ॥',
     normalisation: "e-text 'श्भुदृग्योगहीने' read as 'शुभदृग्योगहीने'",
     uncertain: [],
-    en: 'With Mars in the lagna, the 12th, the 4th, the 7th or the 8th, and without the aspect or company of a benefic, [the girl] kills the husband, no doubt. (Translated literally for the record; only the definition is used, and the product never renders the result, plan section 2.)',
+    en: 'With Mars in the lagna, the 12th, the 4th, the 7th or the 8th, and without the aspect or company of a benefic, [the girl] kills the husband, no doubt.',
   },
   'BPHS 11.14': {
     src: BPHS,
@@ -164,7 +164,7 @@ export const VERSES = {
     sa: 'लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥',
     normalisation: "e-text 'चन्द्रेऽथव' read as 'चन्द्रेऽथवा'; 'श्भुदृष्टि' as 'शुभदृष्टि'",
     uncertain: [],
-    en: 'When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the native has no bodily happiness.',
+    en: 'When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the person has no bodily happiness.',
   },
   'BPHS 12.4': {
     src: BPHS,
@@ -188,7 +188,7 @@ export const VERSES = {
     sa: 'लग्नेशो ज्ञो गुरुर्वाऽपि शुक्रो वा केन्द्रकोणगः । दीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः ॥',
     normalisation: "e-text 'ज्ञा' read as 'ज्ञो'; 'श्क्रुओ\\!' as 'शुक्रो'",
     uncertain: [],
-    en: 'If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, the native is long-lived, wealthy, intelligent and dear to the king.',
+    en: 'If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, one born with this placement is long-lived, wealthy, intelligent and dear to the king.',
   },
   'BPHS 12.11': {
     src: BPHS,
@@ -236,7 +236,7 @@ export const VERSES = {
     uncertain: [
       "whether 'बलसंयुतः' (endowed with strength) is a further condition ('and strong') or a third alternative after 'वा' ('or strong'); the verse does not settle it, so the translation keeps 'or'. The rule reads it as a further condition (decision-tables.md OQ-DT-5)",
     ],
-    en: 'If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the native is wealthy, honoured, and endowed with happiness and good fortune.',
+    en: 'If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the person is wealthy, honoured, and endowed with happiness and good fortune.',
   },
   'BPHS 18.5': {
     src: BPHS,

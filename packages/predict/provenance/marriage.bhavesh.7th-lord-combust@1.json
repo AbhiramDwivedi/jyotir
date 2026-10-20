@@ -48,6 +48,7 @@
     }
   ],
   "interpretation": "Fires when the 7th lord is combust (18.5 'aste', set). Encoded once, as decision-tables.md section 2 requires: one exception-rung 'afflicts' match with exceptionOf = marriage.bhavesh.7th-lord-own-or-exalted@1, which removes that rule's match if it fired (listed in overriddenBy) and otherwise still decides the family on the exception rung (OQ-DT-2). Combustion is a D1 fact, so no D9 frame. Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "The verse names combustion as a weakness of the seventh lord but does not say what happens when the lord is also in its own sign or exalted. We let the combustion decide, so a combust lord is not also counted as well placed.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

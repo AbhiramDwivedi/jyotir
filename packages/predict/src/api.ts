@@ -139,6 +139,7 @@ export interface ProvenanceSource {
   };
   readonly verseSa: string;
   readonly translationEn: string;
+  /** Developer notes on the reading of the verse; the reader's version is in noteEn. */
   readonly uncertainReadings: readonly string[];
 }
 
@@ -146,7 +147,10 @@ export interface ProvenanceSource {
 export interface ProvenanceRecord {
   readonly rule: string;
   readonly sources: readonly ProvenanceSource[];
+  /** How the verse becomes logic, for developers (rule ids, rungs, open questions). */
   readonly interpretation: string;
+  /** The reader's note on any editorial choice or uncertain reading, in plain English. */
+  readonly noteEn: string;
   readonly popularTradition?: boolean;
   readonly review: { readonly status: string };
 }

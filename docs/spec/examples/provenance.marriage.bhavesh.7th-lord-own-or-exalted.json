@@ -3,7 +3,10 @@
   "rule": "marriage.bhavesh.7th-lord-own-or-exalted@1",
   "family": "bhavesh",
   "domain": "marriage",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -16,7 +19,11 @@
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
       },
-      "locator": { "scheme": "etext:sanskrit/raw_etexts@1ee0342b", "chapter": 18, "verse": "1" },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "1"
+      },
       "verseSa": "जायाभावफलं वक्ष्ये शृणु त्वं द्विजसत्तम । जायाधिपे स्वभे स्वोच्चे स्त्रीसुखं पूर्णमादिशेत् ॥",
       "normalisation": "e-text 'स्रृणु' read as 'शृणु'",
       "uncertainReadings": [],
@@ -24,8 +31,21 @@
     }
   ],
   "interpretation": "Fires when the 7th lord of the frame occupies its own sign or exaltation sign (Facts.planets[g].dignity in {own, moolatrikona, exalted}). Moolatrikona is treated as own sign (choice: moolatrikona lies within an own sign for every graha except the Moon, whose moolatrikona is in its exaltation sign). The Moon frame is applied by BPHS 12.11 ('evameva phalam vacyam candrad api'). Combustion is encoded once (decision-tables.md section 2): when the 7th lord is combust, marriage.bhavesh.7th-lord-combust@1 emits an exception-rung 'afflicts' match with exceptionOf = this rule, which removes this rule's match (listed in overriddenBy) and stays as the deciding finding; this rule itself never changes direction.",
-  "exceptions": ["marriage.bhavesh.7th-lord-combust@1"],
+  "noteEn": "Own sign, moolatrikona and exaltation of your seventh lord count in favour; moolatrikona is treated as own sign. If the lord is combust, the combustion decides instead. The same reading is also made counting from the Moon.",
+  "exceptions": [
+    "marriage.bhavesh.7th-lord-combust@1"
+  ],
   "crossChecks": [],
-  "tests": ["V3/rules/marriage/7th-lord-own-or-exalted/positive-1", "V3/rules/marriage/7th-lord-own-or-exalted/negative-1", "V3/rules/marriage/7th-lord-own-or-exalted/boundary-1"],
-  "review": { "status": "draft", "by": ["claude (M0b spec example)"], "date": "2026-10-20" }
+  "tests": [
+    "V3/rules/marriage/7th-lord-own-or-exalted/positive-1",
+    "V3/rules/marriage/7th-lord-own-or-exalted/negative-1",
+    "V3/rules/marriage/7th-lord-own-or-exalted/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M0b spec example)"
+    ],
+    "date": "2026-10-20"
+  }
 }

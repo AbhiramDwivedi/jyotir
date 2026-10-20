@@ -1,6 +1,6 @@
 # Per-rule provenance record (spec v1.1.0-draft)
 
-Status: **draft, M0b**. Refines plan §9. Schema: [`provenance.schema.json`](provenance.schema.json) (JSON Schema 2020-12). Example: [`examples/provenance.marriage.bhavesh.7th-lord-own-or-exalted.json`](examples/provenance.marriage.bhavesh.7th-lord-own-or-exalted.json). Check: `uv run --no-project --with jsonschema python docs/spec/tools/validate_provenance.py <record.json>`. This validates the schema itself, the example, eighteen negative cases that must be rejected and one positive variant (a draft NOT LOCATED source). It reads files as UTF-8, finds the schema relative to the script, and exits non-zero if the example fails or any negative case is accepted.
+Status: **draft, M0b**. Refines plan §9. Schema: [`provenance.schema.json`](provenance.schema.json) (JSON Schema 2020-12). Example: [`examples/provenance.marriage.bhavesh.7th-lord-own-or-exalted.json`](examples/provenance.marriage.bhavesh.7th-lord-own-or-exalted.json). Check: `uv run --no-project --with jsonschema python docs/spec/tools/validate_provenance.py <record.json>`. This validates the schema itself, the example, twenty negative cases that must be rejected and one positive variant (a draft NOT LOCATED source). It reads files as UTF-8, finds the schema relative to the script, and exits non-zero if the example fails or any negative case is accepted.
 
 ## 1. Purpose
 
@@ -22,6 +22,7 @@ Every prediction rule, at every version, has exactly one record. The record lets
 | `popularTradition`, `definition` | conditional | For "Popular tradition, not in classical texts" items (plan §2). The family must be `popular`, `definition` is required, and `sources` may be empty. These rules never enter decision tables |
 | `sources[]` | yes; ≥ 1 for classical rules | See §3 |
 | `interpretation` | yes | How the verse becomes logic: thresholds, which dignities count, what was chosen where the verse is ambiguous |
+| `noteEn` | yes | The reader's note (shown in the Why? panel): one to three plain English sentences on any editorial choice or uncertain reading, with no software or process terms (no rule ids, file names, open-question ids) |
 | `exceptions[]` | yes (may be empty) | Rule ids that cancel or modify this one (e.g. neecha bhanga). Must not contain the record's own id (checked by the validator script: JSON Schema cannot compare two instance values) |
 | `crossChecks[]` | yes (may be empty) | `{work, locator, agrees: true\|false\|"partly", note≤200 chars}`. For copyrighted works the note holds **facts only or a one-line paraphrase; never a quotation** |
 | `tests[]` | yes; ≥ 1 | Fixture ids `V1/…`, `V2/…` or `V3/…`. CI checks that each exists |

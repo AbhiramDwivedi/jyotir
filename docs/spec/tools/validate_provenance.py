@@ -53,6 +53,8 @@ def main():
     negatives = {
         "no tests": lambda d: d.update(tests=[]),
         "no direction": lambda d: d.pop("direction"),
+        "no noteEn": lambda d: d.pop("noteEn"),
+        "empty noteEn": lambda d: d.update(noteEn=""),
         "notlocated without searched": lambda d: (not_located(d), src(d)["locator"].pop("searched")),
         "notlocated with empty searched": lambda d: not_located(d, searched=""),
         "notlocated with verseSa": lambda d: (not_located(d), src(d).update(verseSa="x")),

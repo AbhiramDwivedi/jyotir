@@ -24,7 +24,7 @@
       "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
       "normalisation": "E-text verbatim (lines 796-797): «लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते श्भुदृष्टिविहीने च जन्तोर्देहसुखं न हि ३». e-text 'चन्द्रेऽथव' read as 'चन्द्रेऽथवा'; 'श्भुदृष्टि' as 'शुभदृष्टि'",
       "uncertainReadings": [],
-      "translationEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the native has no bodily happiness."
+      "translationEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the person has no bodily happiness."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -48,6 +48,7 @@
     }
   ],
   "interpretation": "Aspect-rung 'afflicts', one match per natural malefic casting graha drishti on the 1st house of the frame, only when no benefic aspects it (12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'). With a benefic aspect present this rule is silent, by the verse's own condition. 12.3 names 'the lagna or the Moon', so both frames are classical here. Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic.",
+  "noteEn": "A malefic's glance on the first house counts against only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

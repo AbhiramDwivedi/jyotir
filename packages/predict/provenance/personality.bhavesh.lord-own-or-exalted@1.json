@@ -50,6 +50,7 @@
     }
   ],
   "interpretation": "Dignity-rung 'supports' when the 1st lord of the frame is exalted, in moolatrikona or in its own sign: BJ 20.11 grades these complete, three-quarters and half; a friend's sign (a quarter) does not fire. Mirrors decision-tables.md worked example P1 ('own sign: supports (dignity)'). Base fact: (lord, D1). Combustion overrides it (personality.bhavesh.lord-combust@1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "Varahamihira grades a planet's good as complete when exalted, three-quarters in moolatrikona and half in its own sign; we count those three, and not a friend's sign. If the lord is combust, the combustion decides instead.",
   "exceptions": ["personality.bhavesh.lord-combust@1"],
   "crossChecks": [],
   "tests": [

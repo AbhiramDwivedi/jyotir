@@ -14,6 +14,7 @@
     "direction",
     "sources",
     "interpretation",
+    "noteEn",
     "exceptions",
     "crossChecks",
     "tests",
@@ -81,6 +82,11 @@
     },
     "interpretation": {
       "description": "How the verse becomes logic, including choices made where it is ambiguous.",
+      "type": "string",
+      "minLength": 1
+    },
+    "noteEn": {
+      "description": "Reader-facing editorial note (CC BY-SA 4.0): one to three plain English sentences on any editorial choice or uncertain reading, with no software or process terms. The Why? panel shows it; `interpretation` stays the developers' account.",
       "type": "string",
       "minLength": 1
     },

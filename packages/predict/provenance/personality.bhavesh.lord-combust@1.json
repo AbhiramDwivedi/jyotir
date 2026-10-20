@@ -48,6 +48,7 @@
     }
   ],
   "interpretation": "Exception-rung 'afflicts' with exceptionOf = personality.bhavesh.lord-own-or-exalted@1 when the 1st lord is combust (12.2 'astaṅgata'), the single combustion encoding of decision-tables.md section 2 (OQ-DT-2). The Sun as lagna lord (Leo) is never combust. Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "The verse names combustion as a weakness of the lagna lord but does not say what happens when the lord is also in its own sign or exalted; we let the combustion decide. The Sun, as lord of a Leo lagna, is never combust.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

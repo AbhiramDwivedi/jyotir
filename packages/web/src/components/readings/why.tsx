@@ -14,7 +14,8 @@ type Loaded =
 /**
  * "Why?" for one finding: the source line is always visible (and printed); opening it loads
  * the rule's provenance record on demand and shows each verse in Sanskrit, our translation
- * and the editorial notes. Stays closed when printing (data-print="closed").
+ * and the reader's note on any editorial choice (noteEn; the developers' interpretation
+ * and uncertain-reading notes stay in the record). Stays closed when printing (data-print="closed").
  */
 export function Why({ ruleKey, locator }: { ruleKey: string; locator: string }) {
   const [state, setState] = useState<Loaded>({ kind: 'idle' });
@@ -55,7 +56,6 @@ export function Why({ ruleKey, locator }: { ruleKey: string; locator: string }) 
 }
 
 function WhyRecord({ record }: { record: ProvenanceRecord }) {
-  const uncertain = record.sources.flatMap((s) => s.uncertainReadings);
   return (
     <>
       {record.sources.map((s, i) => (
@@ -73,19 +73,9 @@ function WhyRecord({ record }: { record: ProvenanceRecord }) {
           </p>
         </figure>
       ))}
-      {uncertain.length > 0 ? (
-        <div>
-          <p className="font-medium">{t('why.uncertain')}</p>
-          <ul className="list-disc pl-5">
-            {[...new Set(uncertain)].map((u) => (
-              <li key={u}>{u}</li>
-            ))}
-          </ul>
-        </div>
-      ) : null}
-      {record.interpretation ? (
-        <p>
-          <span className="font-medium">{t('why.interpretation')}</span> {record.interpretation}
+      {record.noteEn ? (
+        <p data-testid="why-note">
+          <span className="font-medium">{t('why.note')}</span> {record.noteEn}
         </p>
       ) : null}
       {record.review.status !== 'reviewed' ? (

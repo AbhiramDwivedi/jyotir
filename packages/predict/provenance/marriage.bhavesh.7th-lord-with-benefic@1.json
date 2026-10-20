@@ -26,7 +26,7 @@
       "uncertainReadings": [
         "whether 'बलसंयुतः' (endowed with strength) is a further condition ('and strong') or a third alternative after 'वा' ('or strong'); the verse does not settle it, so the translation keeps 'or'. The rule reads it as a further condition (decision-tables.md OQ-DT-5)"
       ],
-      "translationEn": "If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the native is wealthy, honoured, and endowed with happiness and good fortune."
+      "translationEn": "If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the person is wealthy, honoured, and endowed with happiness and good fortune."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -50,6 +50,7 @@
     }
   ],
   "interpretation": "Aspect-rung 'supports' when the 7th lord shares a sign with a natural benefic or receives a benefic's graha drishti, and is strong (18.4 'śubhair yukto dṛṣṭo vā balasaṃyutaḥ'). Strength (bala) is not computed before M5; until then 'strong' is satisfied only by own sign, moolatrikona or exaltation (decision-tables.md OQ-DT-5). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. One match listing the lord and every associating benefic. Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19). Association is on the aspect rung (editorial, OQ-DT-1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "The verse can be read two ways: the lord joined or aspected by benefics, or else strong; or joined or aspected by benefics and also strong. We follow the second reading, and since planetary strength is not yet weighed, we count the lord as strong only in its own sign, moolatrikona or exaltation.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

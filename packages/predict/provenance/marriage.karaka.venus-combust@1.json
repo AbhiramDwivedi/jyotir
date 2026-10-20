@@ -52,6 +52,7 @@
     }
   ],
   "interpretation": "Exception-rung 'afflicts' with exceptionOf = marriage.karaka.venus-dignified@1 when Venus is combust: BJ 20.11 'arkagaiḥ' (gone to the Sun) gives fruitless results, so a combust Venus's own-sign or exalted match is removed and the combustion decides. Same encoding as the 7th-lord combustion rule (decision-tables.md section 2, OQ-DT-2). Base fact: (Venus, D1).",
+  "noteEn": "Varahamihira says a planet too close to the Sun gives nothing. He does not say how that meets Venus in its own sign or exalted, so we let the combustion decide, as for the seventh lord.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
