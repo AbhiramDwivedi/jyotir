@@ -15,7 +15,7 @@ Independent-review fixes to the M2 engine. `pnpm verify` passes: 24 vitest files
 ## Measured numbers
 
 - Fix 2: max |balance years - oracle unrounded| over 300 cases = **0.00e+0** (bit-identical; the TS port and chart.py perform the same double operations on the same input). 1e-9 is attainable, so no ADR 0013 was written. Elapsed fraction is also gated at 1e-9. Other V2 deviations unchanged: lon 1.48e-11 deg, true-node 7.07e-9 deg, lagna 2.27e-13 deg, speed 3.76e-8 deg/day.
-- Raman vs Lahiri, 2024-02-01 0h UT: shift = ayanamsa difference to < 1e-9 deg (planets via `calcUt`).
+- Raman vs Lahiri, 2024-01-01 0h UT (JD 2460310.5): shift = ayanamsa difference to < 1e-9 deg (planets via `calcUt`).
 
 ## Notes
 
