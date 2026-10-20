@@ -17,3 +17,6 @@ fixtures/v2/
 .claude/
 # Generated tz tables (written by tools/tzdata/build.mjs)
 packages/tzdata/data/
+# Generated place data (written by tools/places/build.py)
+packages/places/data/
+tools/places/cache/

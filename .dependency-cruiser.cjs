@@ -20,6 +20,8 @@ module.exports = {
     forbid('web-no-skip-level', 'web', '^packages/(engine|swe-wasm)/'),
     // tzdata is a build-step data package: it imports no other workspace package
     forbid('tzdata-isolated', 'tzdata', '^packages/(swe-wasm|engine|predict|web)/'),
+    // places is a build-step data package: it imports no other workspace package (web may import it)
+    forbid('places-isolated', 'places', '^packages/(swe-wasm|engine|predict|web|tzdata)/'),
     {
       name: 'no-ui-in-core',
       comment: 'engine, predict and swe-wasm must not import react/next',
