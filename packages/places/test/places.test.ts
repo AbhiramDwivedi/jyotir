@@ -215,7 +215,8 @@ describe('data integrity', () => {
     expect(tzUsed.size).toBe(manifest.tz.length);
   });
 
-  it('budgets: manifest <= 20 KB gz, every file <= 40 KB gz', () => {
+  // Gzips all ~290 data files; under full-suite parallel load this exceeds vitest's 5 s default.
+  it('budgets: manifest <= 20 KB gz, every file <= 40 KB gz', { timeout: 30_000 }, () => {
     const gz = (rel: string) => gzipSync(readFileSync(new URL(rel, dataDir))).length;
     expect(gz('manifest.json')).toBeLessThanOrEqual(20 * 1024);
     for (const sub of ['s', 'g'])
