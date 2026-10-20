@@ -1,0 +1,133 @@
+/**
+ * Predict-side types. The match, verdict and report shapes still live in
+ * @jyotir/engine contracts.ts (spec v1.1.0-draft) and are re-exported here;
+ * they move into this package once the engine's parallel work has landed
+ * (see docs/handoff/M3a.md). The Rule interface and FactsView are new here.
+ */
+import type {
+  Aspect,
+  DignityState,
+  Domain,
+  FamilyId,
+  Frame,
+  Graha,
+  HouseNumber,
+  NonEmpty,
+  Paksha,
+  Precedence,
+  ProvenanceRef,
+  RuleMatch,
+  SignIndex,
+} from '@jyotir/engine';
+
+export type {
+  BaseFact,
+  Diagnostic,
+  Domain,
+  DomainState,
+  DomainVerdict,
+  FactRef,
+  FamilyId,
+  FamilyState,
+  FamilyVerdict,
+  Frame,
+  Precedence,
+  ProvenanceRef,
+  Report,
+  ReviewStatus,
+  RuleMatch,
+  TimingWindow,
+  UnevaluatedRule,
+} from '@jyotir/engine';
+
+/** Rungs of the within-family ladder, highest first (decision-tables.md section 2 step 3). */
+export const RUNGS = [
+  'exception',
+  'dignity',
+  'placement',
+  'aspect',
+] as const satisfies readonly Precedence[];
+
+/** 0 = highest rung. */
+export const rungRank = (p: Precedence): number => RUNGS.indexOf(p);
+
+/** One graha's lagna-independent condition in D1, as rules may read it. */
+export interface PlanetView {
+  readonly graha: Graha;
+  readonly sign: SignIndex;
+  readonly degInSign: number;
+  readonly dignity: DignityState;
+  readonly combust: boolean;
+  readonly retro: boolean;
+}
+
+/**
+ * The narrow, read-only view of Facts that rules may read, for ONE time
+ * segment (segmentation is handled by the domain evaluator, so rules never see
+ * Segmented values). Anything a rule needs and cannot get here is a missing
+ * dependency to be added deliberately. `undefined` means the fact is absent
+ * (time unknown, or the varga was not computed).
+ */
+export interface FactsView {
+  readonly timeKnown: boolean;
+  lagnaSign(): SignIndex | undefined;
+  planet(g: Graha): PlanetView;
+  vargaSign(varga: 'D9' | 'D10', g: Graha): SignIndex | undefined;
+  vargaLagnaSign(varga: 'D9' | 'D10'): SignIndex | undefined;
+  /** Grahas whose D9 sign equals their D1 sign. */
+  vargottama(): readonly Graha[];
+  aspects(): readonly Aspect[];
+  conjunctions(): readonly (readonly Graha[])[];
+  paksha(): Paksha;
+  /** The sign houses are counted from in a frame: lagna, Moon sign, D9/D10 lagna. */
+  anchorSign(frame: Frame): SignIndex | undefined;
+  houseSign(frame: Frame, house: HouseNumber): SignIndex | undefined;
+  houseLord(frame: Frame, house: HouseNumber): Graha | undefined;
+  /** Whole-sign house of a graha in a frame (D9/D10 frames use the graha's varga sign). */
+  houseOf(frame: Frame, g: Graha): HouseNumber | undefined;
+  occupants(frame: Frame, house: HouseNumber): readonly Graha[] | undefined;
+}
+
+/** A rule could not be evaluated because a fact it needs is absent (decision-tables.md section 2 step 1). */
+export interface Insufficient {
+  readonly kind: 'insufficient';
+  readonly missing: NonEmpty<string>;
+  readonly code: 'FACT_NOT_COMPUTED' | 'TIME_UNKNOWN';
+}
+
+export const insufficient = (
+  code: Insufficient['code'],
+  missing: NonEmpty<string>,
+): Insufficient => ({ kind: 'insufficient', code, missing });
+
+export const isInsufficient = (x: readonly RuleMatch[] | Insufficient): x is Insufficient =>
+  !Array.isArray(x);
+
+interface RuleBase {
+  /** `<domain>.<family>.<slug>`, without the version. */
+  readonly id: string;
+  readonly version: number;
+  readonly domain: Domain;
+  readonly family: FamilyId;
+  readonly frames: NonEmpty<Frame>;
+  readonly direction: 'supports' | 'afflicts' | 'modifies';
+  /** Static pointer to the rule's provenance record (`packages/predict/provenance/<id>@<version>.json`). */
+  readonly provenanceRef: ProvenanceRef;
+  /** Pure. Returns [] when the rule does not fire, Insufficient when it cannot tell. */
+  evaluate(facts: FactsView, frame: Frame): readonly RuleMatch[] | Insufficient;
+}
+
+/**
+ * A prediction rule. The precedence rung is declared statically so an
+ * unevaluated rule still knows the rung it would have matched on. Exception
+ * rules name the rule key (`<id>@<version>`) they cancel or modify.
+ */
+export type Rule = RuleBase &
+  (
+    | { readonly precedence: 'exception'; readonly exceptionOf: string }
+    | { readonly precedence: Exclude<Precedence, 'exception'>; readonly exceptionOf?: never }
+  );
+
+/** `<id>@<version>`: the key used by provenance records and by `exceptionOf`. */
+export const ruleKey = (r: { readonly ruleId: string; readonly ruleVersion: number }): string =>
+  `${r.ruleId}@${String(r.ruleVersion)}`;

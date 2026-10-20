@@ -1,0 +1,99 @@
+/**
+ * FactsView over one time segment of Facts. Only the fields in FactsSource
+ * are reachable from rules; segmentation lives in segments.ts.
+ */
+import { GRAHAS, SIGN_LORDS } from '@jyotir/engine';
+import type {
+  Aspect,
+  Facts,
+  Frame,
+  Graha,
+  HouseNumber,
+  LagnaFrame,
+  Paksha,
+  PlanetFact,
+  SignIndex,
+  VargaChart,
+} from '@jyotir/engine';
+import type { FactsView, PlanetView } from '../types.js';
+
+/** The part of Facts the predict layer reads at all. */
+export type FactsSource = Pick<
+  Facts,
+  'resolved' | 'lagnaFrame' | 'planets' | 'vargas' | 'aspects' | 'conjunctions' | 'paksha'
+>;
+
+/** The values of FactsSource at one instant of the window. */
+export interface FactsSnapshot {
+  readonly lagnaFrame: LagnaFrame | undefined;
+  readonly planets: Readonly<Record<Graha, PlanetFact>>;
+  readonly vargas: Readonly<Partial<Record<'D9' | 'D10', VargaChart>>>;
+  readonly aspects: readonly Aspect[];
+  readonly conjunctions: readonly (readonly Graha[])[];
+  readonly paksha: Paksha;
+}
+
+const mod12 = (n: number): SignIndex => (((n % 12) + 12) % 12) as SignIndex;
+
+export function factsView(s: FactsSnapshot): FactsView {
+  const vargaSign = (varga: 'D9' | 'D10', g: Graha): SignIndex | undefined =>
+    s.vargas[varga]?.signs[g];
+  const anchorSign = (frame: Frame): SignIndex | undefined => {
+    switch (frame) {
+      case 'lagna':
+        return s.lagnaFrame?.lagna.sign;
+      case 'moon':
+        return s.planets.Moon.sign;
+      case 'D9':
+      case 'D10':
+        return s.vargas[frame]?.lagnaSign;
+    }
+  };
+  const signIn = (frame: Frame, g: Graha): SignIndex | undefined =>
+    frame === 'D9' || frame === 'D10' ? vargaSign(frame, g) : s.planets[g].sign;
+  const houseSign = (frame: Frame, house: HouseNumber): SignIndex | undefined => {
+    const a = anchorSign(frame);
+    return a === undefined ? undefined : mod12(a + house - 1);
+  };
+  const houseOf = (frame: Frame, g: Graha): HouseNumber | undefined => {
+    if (frame === 'lagna' && s.lagnaFrame) return s.lagnaFrame.planetHouses[g];
+    const a = anchorSign(frame);
+    const sign = signIn(frame, g);
+    return a === undefined || sign === undefined
+      ? undefined
+      : ((mod12(sign - a) + 1) as HouseNumber);
+  };
+  return {
+    timeKnown: s.lagnaFrame !== undefined,
+    lagnaSign: () => s.lagnaFrame?.lagna.sign,
+    planet: (g): PlanetView => {
+      const p = s.planets[g];
+      return {
+        graha: g,
+        sign: p.sign,
+        degInSign: p.degInSign,
+        dignity: p.dignity.state,
+        combust: p.combust,
+        retro: p.retro,
+      };
+    },
+    vargaSign,
+    vargaLagnaSign: (varga) => s.vargas[varga]?.lagnaSign,
+    vargottama: () => s.vargas.D9?.vargottama ?? [],
+    aspects: () => s.aspects,
+    conjunctions: () => s.conjunctions,
+    paksha: () => s.paksha,
+    anchorSign,
+    houseSign,
+    houseLord: (frame, house) => {
+      if (frame === 'lagna' && s.lagnaFrame) return s.lagnaFrame.houses[house - 1]?.lord;
+      const sign = houseSign(frame, house);
+      return sign === undefined ? undefined : SIGN_LORDS[sign];
+    },
+    houseOf,
+    occupants: (frame, house) =>
+      anchorSign(frame) === undefined
+        ? undefined
+        : GRAHAS.filter((g) => houseOf(frame, g) === house),
+  };
+}
