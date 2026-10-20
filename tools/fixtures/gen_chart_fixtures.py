@@ -14,7 +14,8 @@ true node):
   dignity, combustion, retrograde, house, navamsa sign; lagna sign/nakshatra/pada/navamsa;
 - dasha: chart.vimshottari() evaluated with local birth == UTC birth (naive UTC datetime). Only
   then does chart.py's naive-local timedelta arithmetic coincide with UTC arithmetic. The Moon
-  longitude it was fed (chart.py passes the 6-decimal rounded value) is stored with it.
+  longitude it was fed (chart.py passes the 6-decimal rounded value) is stored with it, together
+  with the unrounded balance (balanceExact) computed from it by chart.py's own formula (V2-DASHA, 1e-9 y).
 """
 
 from __future__ import annotations
@@ -50,6 +51,14 @@ def raw_positions(jd: float, true_node: bool) -> dict:
     out["Rahu"] = {"lon": chart.norm(xx[0]), "speed": xx[3]}
     out["Ketu"] = {"lon": chart.norm(xx[0] + 180), "speed": xx[3]}
     return out
+
+
+def exact_balance(moon_lon: float) -> dict:
+    """chart.vimshottari()'s balance formula, unrounded (the function itself only returns round(..., 4))."""
+    idx, _ = chart.nakshatra(moon_lon)
+    first = chart.nakshatra_lord(idx)
+    elapsed = min(max((chart.norm(moon_lon) - idx * chart.NAK_SPAN) / chart.NAK_SPAN, 0.0), 1.0)
+    return {"lord": first, "years": chart.DASHA_YEARS[first] * (1 - elapsed), "elapsedFraction": elapsed}
 
 
 def case(rng: random.Random, i: int) -> dict:
@@ -98,6 +107,7 @@ def case(rng: random.Random, i: int) -> dict:
         "dasha": {
             "moonLonUsed": moon_rounded,
             "balance": c.dasha_balance,
+            "balanceExact": exact_balance(moon_rounded),
             "mahadashas": [
                 {
                     "lord": m.lord,

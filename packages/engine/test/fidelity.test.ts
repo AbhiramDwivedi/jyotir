@@ -45,6 +45,8 @@ interface FxCase {
   dasha: {
     moonLonUsed: number;
     balance: { lord: string; years: number; elapsed_fraction: number };
+    /** chart.py's own formula, unrounded (generator exact_balance). */
+    balanceExact: { lord: string; years: number; elapsedFraction: number };
     mahadashas: {
       lord: string;
       start: string;
@@ -142,12 +144,16 @@ describe('V2 fidelity: chart facts vs reference/python (not correctness)', () =>
     for (const c of fx.cases) {
       const v = vimshottari(c.dasha.moonLonUsed, c.jdUt, NORTH_INDIAN_V1);
       expect(v.balance.lord).toBe(c.dasha.balance.lord);
-      // chart.py rounds the balance to 4 decimals and the fraction to 6.
-      max.balance = Math.max(max.balance, Math.abs(v.balance.years - c.dasha.balance.years));
-      expect(Math.abs(v.balance.years - c.dasha.balance.years)).toBeLessThanOrEqual(5e-5 + 1e-12);
+      expect(v.balance.lord).toBe(c.dasha.balanceExact.lord);
+      // V2-DASHA: balance within 1e-9 years of chart.py's unrounded formula, fed the same Moon longitude.
+      const dev = Math.abs(v.balance.years - c.dasha.balanceExact.years);
+      max.balance = Math.max(max.balance, dev);
+      expect(dev).toBeLessThanOrEqual(1e-9);
       expect(
-        Math.abs(v.balance.elapsedFraction - c.dasha.balance.elapsed_fraction),
-      ).toBeLessThanOrEqual(5e-7 + 1e-12);
+        Math.abs(v.balance.elapsedFraction - c.dasha.balanceExact.elapsedFraction),
+      ).toBeLessThanOrEqual(1e-9);
+      // The rounded values chart.py returns (4 and 6 decimals) are also consistent.
+      expect(Math.abs(v.balance.years - c.dasha.balance.years)).toBeLessThanOrEqual(5e-5 + 1e-12);
       // Clip to [birth, birth + 120 y) exactly as chart.py does, then compare calendar dates.
       const lo = c.jdUt;
       const hi = c.jdUt + 120 * NORTH_INDIAN_V1.dasha.yearDays;
@@ -176,7 +182,7 @@ describe('V2 fidelity: chart facts vs reference/python (not correctness)', () =>
     console.info(
       `V2 chart max deviations: lon ${max.lon.toExponential(2)} deg, true-node lon ${max.trueNodeLon.toExponential(2)} deg, ` +
         `lagna ${max.lagnaLon.toExponential(2)} deg, speed ${max.speed.toExponential(2)} deg/day, ` +
-        `balance ${max.balance.toExponential(2)} y (vs 4-decimal rounding); ` +
+        `balance ${max.balance.toExponential(2)} y (vs chart.py's unrounded formula); ` +
         `${String(compared.discrete)} discrete facts and ${String(compared.dashaDates)} dasha dates exact`,
     );
   });
