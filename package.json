@@ -1,0 +1,28 @@
+{
+  "name": "jyotir",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.18.3",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r --workspace-concurrency=1 run typecheck",
+    "depcruise": "depcruise packages --config .dependency-cruiser.cjs",
+    "test": "vitest run",
+    "test:py": "uv run --project reference/python pytest -q reference/python/tests",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm depcruise && pnpm test && pnpm test:py"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.36.0",
+    "dependency-cruiser": "^17.0.0",
+    "eslint": "^9.36.0",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "typescript-eslint": "^8.44.0",
+    "vitest": "^3.2.4"
+  }
+}
