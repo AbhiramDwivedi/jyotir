@@ -139,22 +139,28 @@ export interface ProvenanceSource {
     readonly verse: string;
   };
   readonly verseSa: string;
-  readonly translationEn: string;
-  /** Developer notes on the reading of the verse; the reader's version is in noteEn. */
-  readonly uncertainReadings: readonly string[];
+  /** A faithful translation of only the clause the rule uses (the full one stays in the record). */
+  readonly translationShownEn: string;
+  /** True when the verse says more than the shown clause: show PROVENANCE_OMITTED_EN after it. */
+  readonly omitted?: true;
 }
 
-/** The reader-facing part of a provenance record: the Why? panel's data. */
+/**
+ * The reader-facing part of a provenance record: the Why? panel's data. It is generated
+ * (scripts/provenance/gen-provenance.mjs) into provenance-reader/, so the full translations,
+ * the developers' interpretation and the uncertain-reading notes never reach the web bundle.
+ */
 export interface ProvenanceRecord {
   readonly rule: string;
   readonly sources: readonly ProvenanceSource[];
-  /** How the verse becomes logic, for developers (rule ids, rungs, open questions). */
-  readonly interpretation: string;
   /** The reader's note on any editorial choice or uncertain reading, in plain English. */
   readonly noteEn: string;
   readonly popularTradition?: boolean;
   readonly review: { readonly status: string };
 }
+
+/** Said after a shown translation whose verse has other clauses (ProvenanceSource.omitted). */
+export const PROVENANCE_OMITTED_EN = '(The rest of the verse is not used here.)';
 
 const RULE_KEY = /^[a-z0-9-]+(\.[a-z0-9-]+)+@\d+$/;
 
@@ -166,7 +172,9 @@ const RULE_KEY = /^[a-z0-9-]+(\.[a-z0-9-]+)+@\d+$/;
 export async function loadProvenance(ruleKey: string): Promise<ProvenanceRecord | undefined> {
   if (!RULE_KEY.test(ruleKey)) return undefined;
   try {
-    const mod = (await import(`../provenance/${ruleKey}.json`)) as { default: ProvenanceRecord };
+    const mod = (await import(`../provenance-reader/${ruleKey}.json`)) as {
+      default: ProvenanceRecord;
+    };
     return mod.default;
   } catch {
     return undefined;

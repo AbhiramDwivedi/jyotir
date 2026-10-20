@@ -1,6 +1,10 @@
 'use client';
 
-import { loadProvenance, type ProvenanceRecord } from '@jyotir/predict/src/api';
+import {
+  PROVENANCE_OMITTED_EN,
+  loadProvenance,
+  type ProvenanceRecord,
+} from '@jyotir/predict/src/api';
 import { useState } from 'react';
 import { sourceLabel, verseCite } from '../../lib/readings-model';
 import { t } from '../../i18n';
@@ -13,9 +17,10 @@ type Loaded =
 
 /**
  * "Why?" for one finding: the source line is always visible (and printed); opening it loads
- * the rule's provenance record on demand and shows each verse in Sanskrit, our translation
- * and the reader's note on any editorial choice (noteEn; the developers' interpretation
- * and uncertain-reading notes stay in the record). Stays closed when printing (data-print="closed").
+ * the reader part of the rule's provenance record on demand and shows each verse in Sanskrit,
+ * our translation of only the clause the rule uses (and, when the verse says more, that the
+ * rest is not used here; the full translation is never shipped), and the reader's note on any
+ * editorial choice (noteEn). Stays closed when printing (data-print="closed").
  */
 export function Why({ ruleKey, locator }: { ruleKey: string; locator: string }) {
   const [state, setState] = useState<Loaded>({ kind: 'idle' });
@@ -69,7 +74,15 @@ function WhyRecord({ record }: { record: ProvenanceRecord }) {
             {s.verseSa}
           </blockquote>
           <p data-testid="why-translation">
-            <span className="font-medium">{t('why.translation')}</span> {s.translationEn}
+            <span className="font-medium">{t('why.translation')}</span> {s.translationShownEn}
+            {s.omitted ? (
+              <>
+                {' '}
+                <span className="text-muted-foreground" data-testid="why-omitted">
+                  {PROVENANCE_OMITTED_EN}
+                </span>
+              </>
+            ) : null}
           </p>
         </figure>
       ))}

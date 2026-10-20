@@ -28,7 +28,9 @@
         "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
         "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
       ],
-      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —"
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -48,7 +50,9 @@
       "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
       "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
       "uncertainReadings": [],
-      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —"
+      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -70,7 +74,9 @@
       "uncertainReadings": [
         "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
       ],
-      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results."
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results.",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -90,7 +96,8 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 7th house of the frame (11.14 'śubhair yuto … bhāvo'; 11.15 declares the house's well-being). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. The nature is always judged in D1 (paksha and D1 company), also in the D9 frame. Base fact: (occupant, varga of the frame). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.",

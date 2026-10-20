@@ -58,6 +58,9 @@ const RULE_ARGS = [
   'how',
   'nature',
   'associate',
+  'bj',
+  'hasBridge',
+  'bridge',
 ];
 const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^row\./, ['gender', 'clauses']],
@@ -75,17 +78,29 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'Lord',
       'why',
       'fn',
-      'gloss',
       'house',
       'inSeventh',
-      'hasJoined',
-      'joined',
-      'joinedPlural',
-      'weak',
+      'hasRule',
+      'ruleText',
+      'again',
+      'reasons',
       'caution',
     ],
   ],
-  [/^popular\.mangal\.present$/, ['houses', 'frames', 'classical', 'reason', 'both']],
+  [/^timing\.marriage\.rule$/, ['rule', 'houses', 'others', 'hasOthers', 'plural']],
+  [/^timing\.marriage\.reasons$/, ['direction', 'side', 'pos', 'neg']],
+  [
+    /^timing\.marriage\.reason$/,
+    ['kind', 'fn', 'house', 'good', 'houseKind', 'api', 'benefic', 'joined', 'weak', 'cite'],
+  ],
+  [/^timing\.marriage\.joined$/, ['Graha', 'houses']],
+  [/^label\.houses$/, ['plural', 'list']],
+  [
+    /^popular\.mangal\.present$/,
+    ['houses', 'frames', 'classical', 'reason', 'both', 'hasWeak', 'weak'],
+  ],
+  [/^popular\.mangal\.weak$/, ['Graha', 'why']],
+  [/^bridge\.role$/, ['rule', 'domain', 'frame', 'dignity', 'grahaKey']],
   [/^popular\.mangal\.absent$/, ['classical']],
   [/^popular\.mangal\.from$/, ['first', 'house', 'frame']],
   [/^popular\.mangal\.reason$/, ['conj', 'hasConj', 'asp', 'hasAsp', 'both']],
@@ -94,7 +109,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.family$/, ['domain', 'family', 'frame']],
   [/^label\.frame$/, ['frame', 'family', 'domain']],
   [/^label\.state$/, ['state']],
-  [/^label\.stateAlt$/, ['state', 'alts']],
+  [/^label\.stateAlts$/, ['state', 'alts']],
   [/^label\.outweighed$/, ['by']],
   [/^label\.sameGraha$/, [...RULE_ARGS, 'domain']],
   [/^label\.timeSensitive$/, ['alts']],
@@ -145,6 +160,9 @@ const SAMPLE_RULE_ARGS = {
   how: 'joins',
   nature: 'mercury',
   associate: 'the Sun and Mars',
+  bj: 'first',
+  hasBridge: 'yes',
+  bridge: 'lord of your lagna in its own sign',
 };
 /** The longest clause list a summary can carry (every input on some side). */
 const SAMPLE_CLAUSES =
@@ -262,7 +280,8 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
     if (id.startsWith('row.')) {
       const n = words(render(cat, id, { gender: 'other', clauses: SAMPLE_CLAUSES }).text);
       // M10: the mixed summaries stay near 70 words even with the longest clause list.
-      const [min, max] = /-99$/.test(id) ? [40, 75] : TEMPLATED.test(id) ? [50, 100] : [60, 120];
+      // R1a S11: the mixed summaries lost their stock BPHS 11.14 / 12.1 sentence.
+      const [min, max] = /-99$/.test(id) ? [25, 75] : TEMPLATED.test(id) ? [50, 100] : [60, 120];
       expect(n, `${id}: ${String(n)} words`).toBeGreaterThanOrEqual(min);
       expect(n, `${id}: ${String(n)} words`).toBeLessThanOrEqual(max);
     }

@@ -1,0 +1,21 @@
+{
+  "rule": "marriage.popular.mangal-dosha-moon-venus@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 80,
+        "verse": "47"
+      },
+      "verseSa": "लग्ने व्यये सुखे वापि सप्तमे चाऽष्टमे कुजे । शुभदृग्योगहीने च पतिं हन्ति न संशयः ॥",
+      "translationShownEn": "With Mars in the lagna, the 12th, the 4th, the 7th or the 8th, and without the aspect or company of a benefic, …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "This is popular tradition, not a classical teaching. Parashara counts Mars from the lagna only and sets the dosha aside when a benefic joins or aspects Mars; the popular reckoning also counts from the Moon and Venus and drops that condition.",
+  "popularTradition": true,
+  "review": {
+    "status": "draft"
+  }
+}

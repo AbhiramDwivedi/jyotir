@@ -24,7 +24,9 @@
       "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
       "normalisation": "E-text verbatim (lines 1074-1076): «नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ५». daṇḍas added; no letters changed",
       "uncertainReadings": [],
-      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives."
+      "translationEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, his wife too is sickly, and the man may have several wives.",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -44,7 +46,8 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "Fires when the 7th lord is combust (18.5 'aste', set). Encoded once, as decision-tables.md section 2 requires: one exception-rung 'afflicts' match with exceptionOf = marriage.bhavesh.7th-lord-own-or-exalted@1, which removes that rule's match if it fired (listed in overriddenBy) and otherwise still decides the family on the exception rung (OQ-DT-2). Combustion is a D1 fact, so no D9 frame. Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",

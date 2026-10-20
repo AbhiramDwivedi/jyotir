@@ -20,7 +20,17 @@ const STRONG =
 const ASSOC =
   "Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19).";
 
-/** @typedef {{rule:string,family:string,frames:string[],direction:string,noteEn:string,sources:string[],interpretation:string,exceptions?:string[],disputes?:{id:string,choice:string,why:string}[],tests?:string[]}} Rec */
+/** BPHS 12.1 is two rules; each record shows only its own half (R1a B1). */
+const AFFLICT_12_1 = {
+  en: 'The lord of the body (the lagna lord) with a malefic, or gone to the 8th, 6th or 12th, takes away bodily happiness.',
+  omitted: true,
+};
+const KENDRA_12_1 = {
+  en: 'The lagna lord placed in a kendra or a trikona always gives bodily happiness.',
+  omitted: true,
+};
+
+/** @typedef {{rule:string,family:string,frames:string[],direction:string,noteEn:string,sources:string[],shown?:Record<string,{en:string,omitted:boolean}>,interpretation:string,exceptions?:string[],disputes?:{id:string,choice:string,why:string}[],tests?:string[]}} Rec */
 
 /** @type {Rec[]} */
 export const RECORDS = [
@@ -61,7 +71,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon', 'D9'],
     direction: 'afflicts',
     noteEn:
-      "Only a malefic actually sitting in the seventh house counts; the verse says nothing of a malefic's glance, so that is not counted. Where the verse speaks of harm to the wife, we say only that married life may meet strain.",
+      "Only a malefic actually sitting in the seventh house counts; the verse says nothing of a malefic's glance, so that is not counted.",
     sources: ['BPHS 18.16', 'BPHS 7.3', 'BPHS 12.11'],
     interpretation: `One placement-rung 'afflicts' match per natural malefic occupying the 7th house of the frame (18.16 'kalatre … pāpagrahasamanvite'). ${MALEFIC_BPHS} Conjunction (occupation) only: 18.16 does not mention aspect, and malefic aspect on the 7th has no located verse (OQ-DT-7), so it is not a rule. The product renders 18.16's 'bhāryāhāni' only as strain in married life, never as loss of the spouse (plan section 2). ${MOON_FRAME} ${D9_FRAME}`,
   },
@@ -119,7 +129,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it. Where the verse speaks of harm to the wife, we say only that married life may meet strain.",
+      "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it.",
     sources: ['BPHS 18.16', 'BPHS 12.11'],
     interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} ${ASSOC} Base fact: (malefic, D1). When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
   },
@@ -181,7 +191,7 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      'Parashara says the wife is also read from the seventh sign counted from Venus. We judge that sign as a house is judged: each benefic in it counts in favour.',
+      'Parashara says the spouse is also read from the seventh sign counted from Venus. We judge that sign as a house is judged: each benefic in it counts in favour.',
     sources: ['BPHS 32.23', 'BPHS 11.14'],
     interpretation: `Placement-rung 'supports', one match per natural benefic occupying the 7th sign counted from Venus (32.23 'dārāḥ śukrāc ca saptame': the wife from the 7th from Venus), judged as a house is by 11.14 (joined by benefics). ${MALEFIC_BPHS} Lagna-independent (counted from Venus's D1 sign). Base fact: the occupant only, as decision-tables.md section 2.2 names for this rule; Venus is the reference point, like a frame anchor.`,
   },
@@ -191,7 +201,7 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'afflicts',
     noteEn:
-      'Parashara says the wife is also read from the seventh sign counted from Venus. We judge that sign as the seventh house is judged: each malefic in it counts against.',
+      'Parashara says the spouse is also read from the seventh sign counted from Venus. We judge that sign as the seventh house is judged: each malefic in it counts against.',
     sources: ['BPHS 32.23', 'BPHS 18.16'],
     interpretation: `Placement-rung 'afflicts', one match per natural malefic occupying the 7th sign from Venus (32.23), judged as the 7th house is by 18.16 (joined with malefics). ${MALEFIC_BPHS} Base fact: the occupant only.`,
   },
@@ -251,7 +261,7 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods. Where the verses speak of harsher outcomes, we say only that the period asks for care in married life.",
+      "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods.",
     sources: [
       'BPHS 48.1',
       'BPHS 48.5',
@@ -261,9 +271,12 @@ export const RECORDS = [
       'BPHS 32.35-37',
       'BPHS 34.2',
       'BPHS 34.3-4',
+      'BPHS 18.5',
+      'BPHS 18.16',
+      'BJ 20.11',
     ],
     interpretation:
-      "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here), from four leans: (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic +, malefic -, neutral, mixed or the nodes' conditional 0; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) +, the 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -; (c) joined in its D1 sign by a lord of the 3rd, 6th or 11th from the lagna, other than itself (48.18b 'triṣaḍāyādhipair yujām') -, else 0 (M3d, finding F05; conjunction only, as 'yuj' says; the lord's own rulership of those houses is already in (a) by 34.4); (d) Venus-only strength lean of marriage.karaka.dasha-of-venus@1, 0 here. 48.19 'śubhānām api kheṭānāṃ daśā pāpaphalapradā' (even of benefics the period gives evil): when (b) is the 3rd, 6th, 8th or 11th, or (c) leans -, a functional-benefic (a) is set to 0, so the placement or the company prevails over the benefic (M3d, finding F03). The 2nd and 12th are not in 48.18b-20, so they stay an ordinary lean; 48.8a's '[even of a malefic]' is supplied, not in the text, so a good place does not likewise override a functional malefic (that reading would leave functional nature no part, against 34.2 and 48.12). Combination: any + with any - gives 'mixed'; only + gives 'supports', only - 'afflicts'; all 0 'mixed'. A good place (b +) with an afflicting company (c -) is 'mixed': 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet' lets the kendra or kona count against it. 'supports' is the record's nominal default; each window carries its own direction. 48.5 (see dispute M3B-T1): every period of the 7th lord carries a caution, worded only as care in married life. NOT used: 48.5's 'mṛtyuto bhayam' (fear of death) and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates.",
+      "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates marriage when its lord owns the 7th from the lagna or occupies it (48.1: results of periods by placement and by the house lords' relations; 48.5 ties the 7th lord's period to the wife). Direction (editorial combination, recorded here), from four leans: (a) the lord's functional nature for the lagna (BPHS 34, functional-nature.json; 34.2-4): benefic +, malefic -, neutral, mixed or the nodes' conditional 0; (b) its natal house from the lagna: kendra or trikona (32.37 bhadra houses; 48.12) +, the 3rd, 6th, 8th or 11th (48.18b-20) and the 2nd or 12th (32.35-36 'cruel' houses) -; (c) joined in its D1 sign by a lord of the 3rd, 6th or 11th from the lagna, other than itself (48.18b 'triṣaḍāyādhipair yujām') -, else 0 (M3d, finding F05; conjunction only, as 'yuj' says; the lord's own rulership of those houses is already in (a) by 34.4); (d) Venus-only strength lean of marriage.karaka.dasha-of-venus@1, 0 here. 48.19 'śubhānām api kheṭānāṃ daśā pāpaphalapradā' (even of benefics the period gives evil): when (b) is the 3rd, 6th, 8th or 11th, or (c) leans -, a functional-benefic (a) is set to 0, so the placement or the company prevails over the benefic (M3d, finding F03). The 2nd and 12th are not in 48.18b-20, so they stay an ordinary lean; 48.8a's '[even of a malefic]' is supplied, not in the text, so a good place does not likewise override a functional malefic (that reading would leave functional nature no part, against 34.2 and 48.12). Combination: any + with any - gives 'mixed'; only + gives 'supports', only - 'afflicts'; all 0 'mixed'. A good place (b +) with an afflicting company (c -) is 'mixed': 32.37 'saṃyogamātreṇa hy aśubho 'pi śubho bhavet' lets the kendra or kona count against it. 'supports' is the record's nominal default; each window carries its own direction. 48.5 (see dispute M3B-T1): every period of the 7th lord carries a caution, worded only as care in married life. NOT used: 48.5's 'mṛtyuto bhayam' (fear of death) and the maraka clauses of 48.19 (plan section 2: no death timing). Periods are reported as windows with direction, never as events or certain dates. R1a (S1): two more leans for every period lord: (e) strength: debilitated, in an enemy's sign or combust leans - (18.5 names these for the 7th lord; BJ 20.11 grades them little or fruitless for any graha); (f) a natural malefic (3.11) occupying the 7th leans - (18.16, as the malefic-in-7th finding). R1a (S2): a lagna lord the functional table classes other than benefic (Taurus: Venus, also 6th lord) leans 0 and is called mixed, never a functional malefic (34.3).",
     disputes: [
       {
         id: 'M3B-T1',
@@ -290,6 +303,7 @@ export const RECORDS = [
       'BPHS 18.5',
       'BPHS 32.35-37',
       'BPHS 34.2',
+      'BJ 20.11',
     ],
     interpretation:
       "Timing, not a table input. A Venus MD or AD activates marriage: Venus is the 7th-house karaka (32.34) and the significator of marriage affairs (70.3 'bhṛgor vivāhakarmāṇi'); 60.1/60.4 give the Venus-Venus period good results, including the prosperity of wife and children, when Venus is in a kendra, trikona or the 11th and strong. Direction: the four-lean combination of marriage.bhava.dasha-of-7th-lord-or-occupant@1 (functional nature; natal house; company of a 3rd/6th/11th lord, 48.18b; 'śubhānām api', 48.19), with two Venus changes from 60.1: (1) the 11th counts as a good place (+) for Venus ('lābhe vā'), so it is not one of the 48.18b places that override a functional benefic; (2) strength lean (M3d, finding F04): 'balasaṃyukte' (endowed with strength) is a condition of 60.1's good result, so a Venus lacking strength leans - . Before M5 (no Shadbala) a lack of strength is read as debilitated, in an enemy's sign or combust: the markers 18.5 lists beside 'nirbale' and the proxy marriage.yoga.moon-7th-lord-12th-weak-karaka@1 already uses for 18.18's 'balahīna'; a Venus with none of them is not counted weak. The decision tables' positive proxy (own, moolatrikona, exaltation; decision-tables.md OQ-DT-5) is not used here: it gates an extra 'supports' match there, while here strength gates a support the place already gives. So a weak Venus in a good place is 'mixed', not 'supports'. A 3rd/6th/8th placement prevails over Venus's functional-benefic lean and gives 'afflicts' (48.19 'śubhānām api'; M3d, finding F03). Editorial generalisation (M3d): 60.1 speaks of Venus's own sub-period within its own period ('svāntargate śukre'); the rule reads its place and strength conditions for every Venus MD and AD, because activation comes from 32.34 and 70.3, which are not limited to that sub-period, and 60.1 is the only verse that states Venus-specific period conditions. Flagged for the human reviewer. Needs the lagna (functional nature and houses), so with an unknown time no window is given.",
@@ -301,7 +315,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'This is popular tradition, not a classical teaching. Parashara counts Mars from the lagna only and sets the dosha aside when a benefic joins or aspects Mars; the popular reckoning also counts from the Moon and Venus and drops that condition. The verse is quoted for its definition only; what it says of the husband is not taken up here.',
+      'This is popular tradition, not a classical teaching. Parashara counts Mars from the lagna only and sets the dosha aside when a benefic joins or aspects Mars; the popular reckoning also counts from the Moon and Venus and drops that condition.',
     popularTradition: true,
     definition:
       'Mars in house 1, 4, 7, 8 or 12 counted separately from the lagna, from the Moon and from Venus, with no benefic condition (engine match/mangal.ts, popular block). Shown under "Popular tradition, not in classical texts"; never a decision-table input.',
@@ -397,6 +411,7 @@ export const RECORDS = [
     noteEn:
       'The lord of your first house in an angle or a house of fortune (the first, fourth, fifth, seventh, ninth or tenth) counts in favour, read from the lagna and from the Moon.',
     sources: ['BPHS 12.1', 'BPHS 12.11'],
+    shown: { 'BPHS 12.1': KENDRA_12_1 },
     interpretation: `Placement-rung 'supports' when the 1st lord of the frame occupies house 1, 4, 5, 7, 9 or 10 of that frame (12.1b 'kendre koṇe sthito 'ṅgeśaḥ'). Base fact: (lord, D1). ${MOON_FRAME}`,
   },
   {
@@ -407,6 +422,7 @@ export const RECORDS = [
     noteEn:
       "The verse can be read two ways: the lagna lord with a malefic or in the sixth, eighth or twelfth house, as two separate conditions, or as one joint condition. We read them as separate. Unlike the verse on the seventh lord, this one makes no exception for the lord's own sign.",
     sources: ['BPHS 12.1', 'BPHS 12.11'],
+    shown: { 'BPHS 12.1': AFFLICT_12_1 },
     interpretation: `Placement-rung 'afflicts' when the 1st lord occupies house 6, 8 or 12 of the frame (12.1a 'aṣṭārivyayago'). 12.1a's 'sapāpaḥ' is read as a separate alternative (personality.bhavesh.lord-with-malefic@1). Unlike 18.2 the verse has no own-sign exception, so none is applied; dignity decides on its higher rung anyway. Base fact: (lord, D1). ${MOON_FRAME}`,
   },
   {
@@ -417,6 +433,7 @@ export const RECORDS = [
     noteEn:
       'Each malefic sharing a sign with the lagna lord counts against; this is the first of the two conditions the verse names, read on its own. When counting from the Moon, the Moon itself is not counted as company.',
     sources: ['BPHS 12.1', 'BPHS 12.11'],
+    shown: { 'BPHS 12.1': AFFLICT_12_1 },
     interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} In the Moon frame the Moon itself (the anchor) is not counted as company. ${ASSOC} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ personality: yoga
@@ -426,7 +443,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'supports',
     noteEn:
-      'The verse names Mercury, Jupiter and Venus outright, so they count here whatever company Mercury keeps. One promise of the verse is left out on principle; we keep the rest of what it promises: a sharp mind, prosperity and good standing.',
+      'The verse names Mercury, Jupiter and Venus outright, so they count here whatever company Mercury keeps.',
     sources: ['BPHS 12.5', 'BPHS 12.11'],
     interpretation: `Placement-rung 'supports' when the 1st lord of the frame is Mercury, Jupiter or Venus and occupies house 1, 4, 5, 7, 9 or 10 of the frame (12.5). The verse names the grahas, so their natural nature (Mercury's company, BPHS 3.11) is not consulted. The yoga family is not an input of personality@0.2.0-draft, so this is shown, not tabled. The verse's 'dīrghāyuḥ' (long-lived) is never rendered (plan section 2); the product says intelligent, prosperous and well regarded. ${MOON_FRAME}`,
   },

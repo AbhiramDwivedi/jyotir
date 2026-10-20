@@ -1,0 +1,30 @@
+{
+  "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "3"
+      },
+      "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
+      "translationShownEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "A malefic's glance on the first house counts against only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
+  "review": {
+    "status": "draft"
+  }
+}

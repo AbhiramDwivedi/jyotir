@@ -4,19 +4,19 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Marriage: Mixed
 
-Your chart gives a mixed picture of marriage. Venus speaks well for marriage; the lord of your seventh house is under strain; your seventh house and your navamsa pull both ways. Parashara weighs each factor on its own (BPHS 11.14): expect support where the favourable findings lie and patience where the others do. The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of marriage. Venus speaks well for marriage; the lord of your seventh house is under strain; your seventh house and your navamsa pull both ways. The findings below give the reasons, and the periods show which side is more active when.
 
 ### Seventh house, from the lagna: Favourable
 - Jupiter occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
 - Mars, lord of the seventh house from your lagna, aspects its own house. Parashara reads a house watched over by its own lord as well kept (BPHS 11.14).
-- Venus aspects the seventh house from your lagna. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15). (counted for less: a stronger finding above settles this group)
+- Venus aspects the seventh house from your lagna. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15). (already outweighed by the finding above)
 
 ### Lord of the seventh, from the lagna: Challenging
 - Mercury shares a sign with Mars, lord of the seventh house from your lagna; Mercury, in the company of Mars, takes on its nature and counts as a malefic here (BPHS 3.11). A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).
 
 ### Venus, karaka of marriage, in the birth chart: Favourable
-- Venus, the karaka (significator) of marriage, is in its own sign. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).
-- Jupiter occupies the seventh sign from Venus. Parashara also reads the wife from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage. (counted for less: a stronger finding above settles this group)
+- Venus, the karaka (significator) of marriage, is in its own sign. Varahamihira grades a planet so placed as giving half of its good (Brihat Jataka 20.11).
+- Jupiter occupies the seventh sign from Venus. Parashara also reads the wife from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage. (already outweighed by the finding above)
 
 ### Seventh house, from the Moon: Mixed
 - Saturn, lord of the seventh house counted from your Moon, aspects its own house. Parashara reads a house watched over by its own lord as well kept (BPHS 11.14).
@@ -26,7 +26,6 @@ Your chart gives a mixed picture of marriage. Venus speaks well for marriage; th
 - Saturn, lord of the seventh house counted from your Moon, is in the sign of an enemy. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
 
 ### Seventh house, in the navamsa: Mixed
-- Venus occupies the seventh house of your navamsa. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
 - Venus, lord of the seventh house of your navamsa, occupies its own house in the navamsa. Parashara reads a house watched over by its own lord as well kept (BPHS 11.14).
 - Mars occupies the seventh house of your navamsa. Parashara reads a malefic in the house of marriage as a source of strain in married life (BPHS 18.16).
 
@@ -38,43 +37,43 @@ Your chart gives a mixed picture of marriage. Venus speaks well for marriage; th
 
 ### Periods
 The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, within the thirty years from 1890. Parashara reads matters of marriage as more active in them (BPHS 48.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.
-- Mahadasha of Venus, 1879 to 1899: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house; it is neither benefic nor malefic by rulership for your rising sign.
-- Antardasha of Jupiter within the mahadasha of Venus, 1889 to 1892: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house; it is a functional malefic for your rising sign: it rules difficult houses whatever its nature.
-- Antardasha of Mars within the mahadasha of the Sun, in 1900: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house; it is a functional malefic for your rising sign. Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5).
-- Antardasha of Jupiter within the mahadasha of the Sun, 1901 to 1902: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house; it is a functional malefic for your rising sign.
-- Antardasha of Venus within the mahadasha of the Sun, 1904 to 1905: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house; it is neither benefic nor malefic by rulership for your rising sign.
-- Antardasha of Mars within the mahadasha of the Moon, in 1906: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house; it is a functional malefic for your rising sign. Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5).
-- Antardasha of Jupiter within the mahadasha of the Moon, 1908 to 1909: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house; it is a functional malefic for your rising sign.
-- Antardasha of Venus within the mahadasha of the Moon, 1913 to 1914: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house; it is neither benefic nor malefic by rulership for your rising sign.
-- Mahadasha of Mars, 1915 to 1922: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house; it is a functional malefic for your rising sign. Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5).
-- Antardasha of Mars within the mahadasha of Mars, in 1915: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house; it is a functional malefic for your rising sign. Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5).
-- Antardasha of Jupiter within the mahadasha of Mars, 1916 to 1917: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house; it is a functional malefic for your rising sign.
+- Mahadasha of Venus, 1879 to 1899: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house. For your rising sign it is mixed by rulership: it rules your lagna, which Parashara counts as especially good, but also your eighth house. In the period's favour: its place in your first house, both a kendra and a trikona.
+- Antardasha of Jupiter within the mahadasha of Venus, 1889 to 1892: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house. For your rising sign it is a functional malefic: it rules your third and sixth houses, and Parashara holds the rulers of the third, sixth and eleventh to give difficult results. In its favour: its place in your seventh house, a kendra. Against it: its role as a functional malefic.
+- Antardasha of Mars within the mahadasha of the Sun, in 1900: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house. For your rising sign it is a functional malefic: it rules your second and seventh houses, and Parashara names it a malefic for your rising sign. In its favour: its place in your first house, both a kendra and a trikona. Against it: its role as a functional malefic. Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).
+- Antardasha of Jupiter within the mahadasha of the Sun, 1901 to 1902: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your seventh house, a kendra. Against it: its role as a functional malefic.
+- Antardasha of Venus within the mahadasha of the Sun, 1904 to 1905: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house. For your rising sign it is mixed by rulership, as said above. In the period's favour: its place in your first house, both a kendra and a trikona.
+- Antardasha of Mars within the mahadasha of the Moon, in 1906: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your first house, both a kendra and a trikona. Against it: its role as a functional malefic. Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).
+- Antardasha of Jupiter within the mahadasha of the Moon, 1908 to 1909: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your seventh house, a kendra. Against it: its role as a functional malefic.
+- Antardasha of Venus within the mahadasha of the Moon, 1913 to 1914: a period in which marriage matters are read as more supported. Venus is the karaka of marriage and sits in your first house. For your rising sign it is mixed by rulership, as said above. In the period's favour: its place in your first house, both a kendra and a trikona.
+- Mahadasha of Mars, 1915 to 1922: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your first house, both a kendra and a trikona. Against it: its role as a functional malefic. Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).
+- Antardasha of Mars within the mahadasha of Mars, in 1915: a period in which marriage matters are read as both supported and asking more patience. Mars rules your seventh house and sits in your first house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your first house, both a kendra and a trikona. Against it: its role as a functional malefic. Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).
+- Antardasha of Jupiter within the mahadasha of Mars, 1916 to 1917: a period in which marriage matters are read as both supported and asking more patience. Jupiter sits in your seventh house. For your rising sign it is a functional malefic, as said above. In its favour: its place in your seventh house, a kendra. Against it: its role as a functional malefic.
 
 ## Personality and constitution: Mixed
 
-Your lagna gives a mixed picture. Your lagna lord and the two karakas (the Sun and the Moon) speak well of your constitution; your lagna pulls both ways. Parashara weighs each factor on its own (BPHS 12.1), so expect ease where the favourable findings lie and a need for care where the others do. The findings below give the reason for each.
+Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mind) speak well of your constitution; your lagna pulls both ways. The findings below give the reason for each.
 
 ### Lagna (rising sign), in the birth chart: Mixed
 - Venus occupies your lagna. Parashara links a benefic there with good looks and bodily comfort (BPHS 12.4).
 - Mars occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
 - Mercury occupies your lagna; Mercury, in the company of Mars, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
-- Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (counted for less: a stronger finding above settles this group)
+- Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (already outweighed by the finding above)
 
 ### Lagna lord, in the birth chart: Favourable
-- Venus, lord of your lagna, is in its own sign. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11), here to your constitution and bearing.
-- Venus, lord of your lagna, sits in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara says this always gives bodily comfort (BPHS 12.1). (counted for less: a stronger finding above settles this group)
-- Mars shares a sign with Venus, lord of your lagna. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (counted for less: a stronger finding above settles this group)
-- Mercury shares a sign with Venus, lord of your lagna; Mercury, in the company of Mars, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (counted for less: a stronger finding above settles this group)
+- Venus, lord of your lagna, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your constitution and bearing.
+- Venus, lord of your lagna, sits in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Mars shares a sign with Venus, lord of your lagna. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Mercury shares a sign with Venus, lord of your lagna; Mercury, in the company of Mars, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 ### Sun and Moon, in the birth chart: Favourable
-- The Moon, karaka (significator) of the mind, is in its own sign. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).
+- The Moon, karaka (significator) of the mind, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11).
 
 ### Combinations, in the birth chart: Favourable
 - Venus, a natural benefic, rules your lagna and stands in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).
 
 ### Moon sign, read as a second lagna: Challenging
 - Rahu occupies your Moon sign. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
-- Ketu aspects your Moon sign, and no benefic aspects it. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3). (counted for less: a stronger finding above settles this group)
+- Ketu aspects your Moon sign, and no benefic aspects it. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3). (already outweighed by the finding above)
 
 ### Lord of the Moon sign, read as a second lagna: Favourable
 - The Moon rules your Moon sign, so this reading would repeat the Moon's own condition, which is given under Sun and Moon.
@@ -82,4 +81,4 @@ Your lagna gives a mixed picture. Your lagna lord and the two karakas (the Sun a
 ## Popular tradition, not in classical texts
 Mars is in the first house from your lagna, the fourth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna, the Moon and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it and the aspect of Jupiter set it aside (BPHS 80.47).
 
-Content en@0.2.0-m3c; as of 1890-01-01.
+Content en@0.3.0-r1a; as of 1890-01-01.

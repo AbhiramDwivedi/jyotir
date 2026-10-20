@@ -26,7 +26,9 @@
       "uncertainReadings": [
         "'हानि' may mean harm or loss; the product renders it only as strain in married life (plan section 2)"
       ],
-      "translationEn": "When the 7th house or its lord is joined with malefic grahas, declare harm to his wife, especially when [the lord is] weak."
+      "translationEn": "When the 7th house or its lord is joined with malefic grahas, declare harm to his wife, especially when [the lord is] weak.",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -46,11 +48,12 @@
       "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
       "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
       "uncertainReadings": [],
-      "translationEn": "In the same way the wise should always declare results from the Moon too."
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
   "interpretation": "Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19). Base fact: (malefic, D1). When the lord is a malefic itself it is not its own company. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
-  "noteEn": "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it. Where the verse speaks of harm to the wife, we say only that married life may meet strain.",
+  "noteEn": "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

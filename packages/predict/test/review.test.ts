@@ -411,6 +411,9 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   houseKind: 'none',
   frame: 'lagna',
   gender: 'other',
+  bj: 'first',
+  hasBridge: 'no',
+  bridge: '',
   how: 'joins',
   nature: 'natural',
   associate: '',
@@ -680,9 +683,7 @@ const LORD_WITH_TWO_MALEFICS: PositionSpec = {
 
 describe('S1: lower-rung and outweighed lines', () => {
   it('lower rung reads "Counted for less"', () => {
-    expect(render(cat, 'label.lowerRung').text).toBe(
-      'Counted for less: a stronger finding above settles this group',
-    );
+    expect(render(cat, 'label.lowerRung').text).toBe('Already outweighed by the finding above.');
   });
   it('an outweighed line names what outweighs it', () => {
     const f = domain(fromPositions(COMBUST_LORD), 'marriage').families.find(
@@ -709,8 +710,16 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
   const timingText = g.timing
     .flatMap((t) => t.lines.map((l) => `${l.text.text} ${l.why.text}`))
     .join('\n');
-  it('S2: "functional" is glossed once, and the intro says a period depends on its ruler’s role', () => {
-    expect(timingText.match(/it rules difficult houses whatever its nature/g)?.length).toBe(1);
+  it("S2: each ruler's functional rule is said once, and the intro says a period depends on its ruler’s role", () => {
+    // R1a S11: the rule is said the first time a planet rules a period, then referred back
+    for (const lord of new Set(g.timing[0]?.lines.map((l) => l.window.period.lord))) {
+      const whys = (g.timing[0]?.lines ?? [])
+        .filter((l) => l.window.period.lord === lord)
+        .map((l) => l.why.text);
+      expect(whys.filter((t) => /For your rising sign it is [^.]*: /.test(t)).length).toBe(1);
+      expect(whys.slice(1).every((t) => /, as said above\./.test(t))).toBe(true);
+    }
+    expect(timingText).not.toMatch(/whatever its nature/);
     expect(g.timing[0]?.intro?.text).toMatch(/depends on its ruler's role for your rising sign/);
   });
   it('S3: headings per domain; karaka families "in the birth chart"; merge note once per domain', () => {
@@ -865,8 +874,12 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     expect(na.length).toBeGreaterThan(0);
     for (const [id, d, f] of na) {
       const elsewhere = f.notes.length > 0 || f.lines.some((l) => l.role === 'counted-under');
-      expect(f.stateLabel.text.split(', or ')[0], `${id} ${d} ${f.family} ${f.frame}`).toBe(
-        elsewhere ? 'Counted elsewhere' : 'No deciding finding',
+      // R1a S10: a state that depends on the birth time is said under the label
+      const own = f.stateNote
+        ? (/^At the time you gave: ([^.]+)\./.exec(f.stateNote.text)?.[1] ?? '')
+        : f.stateLabel.text.toLowerCase();
+      expect(own, `${id} ${d} ${f.family} ${f.frame}`).toBe(
+        elsewhere ? 'counted elsewhere' : 'no deciding finding',
       );
     }
     for (const [, , f] of families) expect(f.stateLabel.text).not.toMatch(/Silent/);
@@ -967,7 +980,9 @@ describe('M3e item 6: glossary terms marked by predict at their first use', () =
     const lord = byId.get('glossary.lord');
     const hit = (e: GlossaryEntry | undefined, s: string) =>
       e?.match.some((m) => new RegExp(m, 'i').test(s)) ?? false;
-    expect(hit(house, 'Saturn sits in your seventh house')).toBe(true);
+    // R1a S14: a numbered house is glossed by its own entry; the general entry marks nothing
+    expect(hit(byId.get('glossary.house-7'), 'Saturn sits in your seventh house')).toBe(true);
+    expect(hit(house, 'Saturn sits in your seventh house')).toBe(false);
     expect(hit(house, 'it rules good houses whatever its nature')).toBe(false);
     expect(hit(house, 'Mars is in such a house from it')).toBe(false);
     expect(hit(lord, 'the lord of your seventh house is under strain')).toBe(true);

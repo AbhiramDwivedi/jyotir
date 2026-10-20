@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.2.0-m3c",
+  "contentVersion": "0.3.0-r1a",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -26,20 +26,63 @@
     },
     {
       "id": "timing.marriage.why",
-      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the karaka of marriage}}{why, select, occupies {} other {{inSeventh, select, yes { and sits in it} other { and sits in your {house} house}}}}; it is {fn, select, benefic {a functional benefic for your rising sign{gloss, select, yes {: it rules good houses whatever its nature} other {}}} malefic {a functional malefic for your rising sign{gloss, select, yes {: it rules difficult houses whatever its nature} other {}}} mixed {mixed by rulership for your rising sign, ruling both a good and a difficult house} conditional {a node, whose role for your rising sign follows the planets it sits with} other {neither benefic nor malefic by rulership for your rising sign}}.{hasJoined, select, yes { It shares a sign with {joined}, {joinedPlural, select, yes {rulers} other {ruler}} of your third, sixth or eleventh house, which Parashara counts against the period, even for a benefic.} other {}}{weak, select, debilitated { Venus is debilitated here, so it lacks the strength Parashara asks of it (BPHS 60.1).} enemy { Venus is in an enemy's sign here, so it lacks the strength Parashara asks of it (BPHS 60.1).} combust { Venus is combust here, too close to the Sun, so it lacks the strength Parashara asks of it (BPHS 60.1).} other {}}{caution, select, yes { Parashara also asks for care in married life in the period of the seventh lord (BPHS 48.5).} other {}}",
+      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the karaka of marriage}}{why, select, occupies {} other {{inSeventh, select, yes { and sits in it} other { and sits in your {house} house}}}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}{caution, select, yes { Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
         "rule:marriage.karaka.dasha-of-venus@1",
-        "verse:BPHS 48.8",
-        "verse:BPHS 48.18-20",
-        "verse:BPHS 60.1",
+        "verse:BPHS 34.2",
         "verse:BPHS 48.5"
       ]
     },
     {
+      "id": "timing.marriage.rule",
+      "text": "{rule, select, lagna {it rules your lagna{hasOthers, select, yes { and your {others}} other {}}, and Parashara counts the lagna as especially good} lagnamixed {it rules your lagna, which Parashara counts as especially good, but also your {others}} yogakaraka {it rules both an angle and a house of fortune, your {houses}, which makes it a yogakaraka} trikona {it rules your {houses}, and Parashara says the rulers of the houses of fortune give good} kendrabenefic {a natural benefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a benefic ruling an angle does not give good results} kendramalefic {a natural malefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a malefic ruling an angle does no harm} trishadaya {it rules your {houses}, and Parashara holds the rulers of the third, sixth and eleventh to give difficult results} eighth {it rules your {houses}, and Parashara counts the ruler of the eighth as not auspicious} eighthexempt {it rules your {houses}, but Parashara frees the Sun and the Moon from the fault of ruling the eighth} association {it rules your {houses}, whose ruler gives results by the company it keeps} mixed {it rules both a good and a difficult house, your {houses}} named {it rules your {houses}, and Parashara names it a malefic for your rising sign} other {it rules your {houses}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 34.3-4"
+      ]
+    },
+    {
+      "id": "timing.marriage.reasons",
+      "text": "{direction, select, supports {In the period's favour: {pos}.} afflicts {Against it: {neg}.} other {{side, select, both {In its favour: {pos}. Against it: {neg}.} pos {In its favour: {pos}.} neg {Against it: {neg}.} other {Nothing in its place or company tips it either way.}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1"
+      ]
+    },
+    {
+      "id": "timing.marriage.reason",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} venus11 {its place in your eleventh house, which Parashara names as good for Venus} malefic7 {a natural malefic in your seventh house, which the texts read as strain in marriage matters} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, {cite, select, venus {which leaves it without the strength Parashara asks of Venus (BPHS 60.1)} lord {which Parashara counts as a weakness of the seventh lord (BPHS 18.5)} other {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "verse:BPHS 48.18-20",
+        "verse:BPHS 60.1",
+        "verse:BPHS 18.5",
+        "verse:BJ 20.11",
+        "verse:BPHS 18.16"
+      ]
+    },
+    {
+      "id": "timing.marriage.joined",
+      "text": "{Graha}, ruler of your {houses}",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1"]
+    },
+    {
+      "id": "label.houses",
+      "text": "{plural, select, yes {{list} houses} other {{list} house}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
       "id": "timing.marriage.none",
-      "text": "No marriage periods are read without the birth time: the seventh house and its lord are counted from the lagna.",
+      "text": "No periods for marriage matters are read without the birth time: the seventh house and its lord are counted from the lagna.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1"]
     },
@@ -60,7 +103,7 @@
     },
     {
       "id": "popular.mangal.present",
-      "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
+      "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -83,8 +126,20 @@
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
     },
     {
+      "id": "popular.mangal.weak",
+      "text": "{Graha} is {why, select, combust {combust} other {debilitated}}",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
+    },
+    {
+      "id": "bridge.role",
+      "text": "{rule, select, lordown {lord of {domain, select, personality {{frame, select, moon {your Moon sign} other {your lagna}}} other {{frame, select, D9 {the seventh house of your navamsa} other {your seventh house}}}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} lordin7 {lord of the seventh house watching over its own house} lordstrong {a strong lord of your seventh house with a benefic beside it} karaka {{grahaKey, select, Sun {karaka of the self} Moon {karaka of the mind} other {karaka of marriage}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {a lagna lord the verse names in a kendra or a trikona} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
       "id": "summary.part",
-      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} other {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} other {}}}}",
+      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} other {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -138,7 +193,13 @@
     },
     {
       "id": "label.stateAlt",
-      "text": "{state}, or {alts}, depending on your exact birth time",
+      "text": "Depends on your exact birth time",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.stateAlts",
+      "text": "At the time you gave: {state}. At another time within your birth-time range: {alts}.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -204,7 +265,7 @@
     },
     {
       "id": "label.lowerRung",
-      "text": "Counted for less: a stronger finding above settles this group",
+      "text": "Already outweighed by the finding above.",
       "status": "draft",
       "sourceRefs": []
     },

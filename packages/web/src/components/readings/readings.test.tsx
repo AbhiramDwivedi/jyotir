@@ -118,7 +118,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     );
     const lower = within(more).getByTestId('finding');
     expect(lower.dataset.role).toBe('lower-rung');
-    expect(within(lower).getByTestId('role-label').textContent).toMatch(/^Counted for less/);
+    expect(within(lower).getByTestId('role-label').textContent).toMatch(
+      /^Already outweighed by the finding above/,
+    );
   });
 
   it('Why? shows the source line, and when opened the Sanskrit verse, our translation and our note', async () => {
@@ -249,7 +251,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       expect(within(card).getByTestId('verdict').dataset.tone).toBe('unknown');
     }
     expect(screen.getByTestId('periods').textContent).toMatch(
-      /No marriage periods are read without the birth time/,
+      /No periods for marriage matters are read without the birth time/,
     );
   });
 

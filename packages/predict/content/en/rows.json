@@ -58,9 +58,9 @@
     },
     {
       "id": "row.MAR-99",
-      "text": "Your chart gives a mixed picture of marriage. {clauses}. Parashara weighs each factor on its own (BPHS 11.14): expect support where the favourable findings lie and patience where the others do. The findings below give the reasons, and the periods show which side is more active when.",
+      "text": "Your chart gives a mixed picture of marriage. {clauses}. The findings below give the reasons, and the periods show which side is more active when.",
       "status": "draft",
-      "sourceRefs": ["row:MAR-99", "verse:BPHS 11.14"]
+      "sourceRefs": ["row:MAR-99"]
     },
     {
       "id": "row.PER-00",
@@ -106,9 +106,9 @@
     },
     {
       "id": "row.PER-99",
-      "text": "Your lagna gives a mixed picture. {clauses}. Parashara weighs each factor on its own (BPHS 12.1), so expect ease where the favourable findings lie and a need for care where the others do. The findings below give the reason for each.",
+      "text": "Your lagna gives a mixed picture. {clauses}. The findings below give the reason for each.",
       "status": "draft",
-      "sourceRefs": ["row:PER-99", "verse:BPHS 12.1"]
+      "sourceRefs": ["row:PER-99"]
     }
   ]
 }

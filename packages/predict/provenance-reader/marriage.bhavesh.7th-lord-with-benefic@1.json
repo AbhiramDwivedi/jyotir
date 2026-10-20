@@ -1,0 +1,29 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-with-benefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "4"
+      },
+      "verseSa": "जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः । तदा जातो धनी मानी सुखसौभाग्यसंयुतः ॥",
+      "translationShownEn": "If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength, then the person is wealthy, honoured, and endowed with happiness and good fortune."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The verse can be read two ways: the lord joined or aspected by benefics, or else strong; or joined or aspected by benefics and also strong. We follow the second reading, and since planetary strength is not yet weighed, we count the lord as strong only in its own sign, moolatrikona or exaltation.",
+  "review": {
+    "status": "draft"
+  }
+}
