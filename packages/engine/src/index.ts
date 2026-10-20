@@ -8,3 +8,4 @@ export * from './varga/varga.js';
 export * from './panchang/index.js';
 export * from './avakhada/index.js';
 export * from './match/index.js';
+export * from './uncertainty/index.js';
