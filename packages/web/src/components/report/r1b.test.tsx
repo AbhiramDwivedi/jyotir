@@ -6,7 +6,6 @@
  * Independent facts: Swiss Ephemeris positions at the stated instant (housesEx / calcUt), the
  * calendar, and the 120-year length of the Vimshottari cycle.
  */
-import { Body } from '@jyotir/swe-wasm';
 import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
@@ -23,7 +22,10 @@ import {
 import type { ShareV1 } from '../../lib/share-link';
 import { omit } from '../../lib/utils';
 import { computeFixture, computeResult, NEHRU_SHARE, testSwe } from '../../test/nehru-facts';
+import type { LoadedSwe } from '../../worker/load-swe';
 import { asOfNotices } from './report-page';
+
+type BodyId = Parameters<LoadedSwe['calcUt']>[1];
 import { ReportView } from './report-view';
 
 afterEach(cleanup);
@@ -76,7 +78,8 @@ describe('B3: a ±30 min chart shows the stated instant', () => {
     expect(row?.degree).toBe(fmtDeg(asc % 30));
     expect(row?.degree).toBe('3°43′');
     for (const p of planetRows(win, displayInstant(win))) {
-      const body = { Sun: Body.SUN, Moon: Body.MOON, Mars: Body.MARS }[p.graha as string];
+      // Swiss Ephemeris body ids SE_SUN 0, SE_MOON 1, SE_MARS 4 (web may not import swe-wasm)
+      const body = ({ Sun: 0, Moon: 1, Mars: 4 } as Record<string, BodyId | undefined>)[p.graha];
       if (body === undefined) continue;
       const c = swe.calcUt(t, body, { sidereal: true });
       if (!c.ok) throw new Error('calcUt');
