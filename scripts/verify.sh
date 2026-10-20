@@ -8,5 +8,6 @@ step lint;      pnpm lint
 step typecheck; pnpm typecheck
 step depcruise; pnpm depcruise
 step vitest;    pnpm test
+step budget;    pnpm web:budget
 step pytest;    uv run --project reference/python pytest -q reference/python/tests
 echo; echo "verify: OK"

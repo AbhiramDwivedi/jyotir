@@ -14,7 +14,8 @@
     "depcruise": "depcruise packages --config .dependency-cruiser.cjs",
     "test": "vitest run",
     "test:py": "uv run --project reference/python pytest -q reference/python/tests",
-    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm depcruise && pnpm test && pnpm test:py"
+    "web:budget": "pnpm --filter @jyotir/web build && pnpm --filter @jyotir/web budget",
+    "verify": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm depcruise && pnpm test && pnpm web:budget && pnpm test:py"
   },
   "devDependencies": {
     "@eslint/js": "^9.36.0",
