@@ -6,6 +6,6 @@
   "emsdkVersion": "3.1.74",
   "sources": ["swedate.c", "swehouse.c", "swejpl.c", "swemmoon.c", "swemplan.c", "sweph.c", "swephlib.c", "swecl.c"],
   "flags": ["-O2", "-g0", "-sMODULARIZE=1", "-sEXPORT_ES6=1", "-sEXPORT_NAME=createSweModule", "-sENVIRONMENT=web,worker,node", "-sALLOW_MEMORY_GROWTH=1", "-sFILESYSTEM=0", "-sINCOMING_MODULE_JS_API=locateFile,wasmBinary", "-sEXPORTED_FUNCTIONS=_swe_version,_swe_julday,_swe_revjul,_swe_deltat,_swe_calc_ut,_swe_houses_ex,_swe_set_sid_mode,_swe_get_ayanamsa_ex_ut,_swe_rise_trans,_swe_solcross_ut,_swe_mooncross_ut,_swe_get_planet_name,_swe_close,_malloc,_free", "-sEXPORTED_RUNTIME_METHODS=HEAPF64,HEAP32,UTF8ToString", "--js-library=scripts/no_fs.js", "-ffile-prefix-map=<src>=swisseph", "-ffile-prefix-map=<pkg>=swe-wasm"],
-  "artifactSha256": { "swe.wasm": "bf0018c54534b9cbee770c99e4e6cdab3a2c5f61e1261e421e008210164c086a", "swe.mjs": "2adbaa8f856b985c9ea0de876250a27ec6cce94d27ddcfe6a3dffab0edc7bf90" },
-  "gzipBytes": { "swe.wasm": 192665, "swe.mjs": 4516, "total": 197181 }
+  "artifactSha256": { "swe.wasm": "bf0018c54534b9cbee770c99e4e6cdab3a2c5f61e1261e421e008210164c086a", "swe.mjs": "48ff8e5aae1fc0d9c12f1586f5326c36fcda4f7bee4f6c734910b3e87b3f9c9a" },
+  "gzipBytes": { "swe.wasm": 192665, "swe.mjs": 4499, "total": 197164 }
 }

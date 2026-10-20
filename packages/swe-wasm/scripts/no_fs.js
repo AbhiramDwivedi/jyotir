@@ -4,5 +4,6 @@
 // damaged ephemeris file instead of a missing one. Make every open fail with ENOENT (44).
 /* global addToLibrary */
 addToLibrary({
-  __syscall_openat: (_dirfd, _path, _flags, _varargs) => -44,
+  // (dirfd, path, flags, varargs) => -ENOENT
+  __syscall_openat: () => -44,
 });
