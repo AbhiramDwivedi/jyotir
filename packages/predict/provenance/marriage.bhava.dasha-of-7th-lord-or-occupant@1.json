@@ -66,9 +66,10 @@
       "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
       "normalisation": "E-text verbatim (lines 4655-4656): «दशारम्भे श्भुस्थाने स्थितस्यापि श्भुं फलम् अश्भुस्थानगस्यैवं श्भुस्यापि न शोभनम् ८». e-text 'श्भु' read as 'शुभ' (three times)",
       "uncertainReadings": [
-        "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement"
+        "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement",
+        "'स्थितस्यापि': the text has only 'even' (अपि); '[of a malefic]' is supplied from the parallel 'शुभस्यापि' (even of a benefic) in the second half"
       ],
-      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
     },
     {
       "text": "Brihat Parashara Hora Shastra",

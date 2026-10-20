@@ -45,9 +45,10 @@
       "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
       "uncertainReadings": [
         "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
-        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'"
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
       ],
-      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, \"in kingship\" or adolescent —"
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —"
     }
   ],
   "interpretation": "Placement-rung 'supports', one match per natural benefic occupying the 7th sign counted from Venus (32.23 'dārāḥ śukrāc ca saptame': the wife from the 7th from Venus), judged as a house is by 11.14 (joined by benefics). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Lagna-independent (counted from Venus's D1 sign). Base fact: the occupant only, as decision-tables.md section 2.2 names for this rule; Venus is the reference point, like a frame anchor.",

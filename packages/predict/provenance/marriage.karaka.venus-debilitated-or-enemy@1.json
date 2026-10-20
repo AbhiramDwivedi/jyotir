@@ -45,8 +45,10 @@
       },
       "verseSa": "कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे । कारको बलहीनश्च दारसौख्यं न विद्यते ॥",
       "normalisation": "E-text verbatim (lines 1104-1106): «कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे कारको बलहीनश्च दारसौख्यं न विद्यते १८». daṇḍas added; no letters changed",
-      "uncertainReadings": [],
-      "translationEn": "When the Moon is in the 7th, its lord in the sign of the 12th, and the karaka is devoid of strength, there is no happiness from the wife."
+      "uncertainReadings": [
+        "'व्ययराशिगे' (gone to the sign of loss, the 12th) does not say from where: the 12th from the lagna, or the 12th from the 7th (its own house, i.e. the 6th from the lagna). The rule reads the 12th from the lagna"
+      ],
+      "translationEn": "When the Moon is in the 7th, its lord in the sign of the 12th [from the lagna, or from the 7th: the verse does not say], and the karaka is devoid of strength, there is no happiness from the wife."
     },
     {
       "text": "Brihat Parashara Hora Shastra",

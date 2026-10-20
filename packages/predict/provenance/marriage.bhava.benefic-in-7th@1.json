@@ -25,9 +25,10 @@
       "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
       "uncertainReadings": [
         "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
-        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'"
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
       ],
-      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, \"in kingship\" or adolescent —"
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —"
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -69,7 +70,7 @@
       "uncertainReadings": [
         "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
       ],
-      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great deeds."
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results."
     },
     {
       "text": "Brihat Parashara Hora Shastra",

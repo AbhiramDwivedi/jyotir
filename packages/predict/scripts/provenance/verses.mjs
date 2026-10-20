@@ -53,7 +53,7 @@ export const VERSES = {
     uncertain: [
       "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'",
     ],
-    en: 'In the navamsha [is the consideration] of wives; in the dashamsha, of great deeds.',
+    en: 'In the navamsha [is the consideration] of wives; in the dashamsha, of great results.',
   },
   'BPHS 11.2': {
     src: BPHS,
@@ -112,8 +112,9 @@ export const VERSES = {
     uncertain: [
       "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
       "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+      "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them",
     ],
-    en: 'Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, "in kingship" or adolescent —',
+    en: 'Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —',
   },
   'BPHS 11.15': {
     src: BPHS,
@@ -233,9 +234,9 @@ export const VERSES = {
     sa: 'जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः । तदा जातो धनी मानी सुखसौभाग्यसंयुतः ॥',
     normalisation: "e-text 'श्भुऐ\\!र्युक्तो' read as 'शुभैर्युक्तो'",
     uncertain: [
-      "whether 'बलसंयुतः' (endowed with strength) is a further condition or a third alternative; read as a further condition (decision-tables.md OQ-DT-5)",
+      "whether 'बलसंयुतः' (endowed with strength) is a further condition ('and strong') or a third alternative after 'वा' ('or strong'); the verse does not settle it, so the translation keeps 'or'. The rule reads it as a further condition (decision-tables.md OQ-DT-5)",
     ],
-    en: 'If the lord of the 7th is joined with benefics or aspected by them, and is endowed with strength, then the native is wealthy, honoured, and endowed with happiness and good fortune.',
+    en: 'If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the native is wealthy, honoured, and endowed with happiness and good fortune.',
   },
   'BPHS 18.5': {
     src: BPHS,
@@ -270,8 +271,10 @@ export const VERSES = {
     verbatim: 'कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे कारको बलहीनश्च दारसौख्यं न विद्यते १८',
     sa: 'कलत्रस्थानगे चन्द्रे तदीशे व्ययराशिगे । कारको बलहीनश्च दारसौख्यं न विद्यते ॥',
     normalisation: 'daṇḍas added; no letters changed',
-    uncertain: [],
-    en: 'When the Moon is in the 7th, its lord in the sign of the 12th, and the karaka is devoid of strength, there is no happiness from the wife.',
+    uncertain: [
+      "'व्ययराशिगे' (gone to the sign of loss, the 12th) does not say from where: the 12th from the lagna, or the 12th from the 7th (its own house, i.e. the 6th from the lagna). The rule reads the 12th from the lagna",
+    ],
+    en: 'When the Moon is in the 7th, its lord in the sign of the 12th [from the lagna, or from the 7th: the verse does not say], and the karaka is devoid of strength, there is no happiness from the wife.',
   },
   'BPHS 32.23': {
     src: BPHS,
@@ -371,8 +374,9 @@ export const VERSES = {
     normalisation: "e-text 'श्भु' read as 'शुभ' (three times)",
     uncertain: [
       "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement",
+      "'स्थितस्यापि': the text has only 'even' (अपि); '[of a malefic]' is supplied from the parallel 'शुभस्यापि' (even of a benefic) in the second half",
     ],
-    en: 'At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic]; likewise for one gone to an inauspicious place, even of a benefic, it is not good.',
+    en: 'At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good.',
   },
   'BPHS 48.12': {
     src: BPHS,

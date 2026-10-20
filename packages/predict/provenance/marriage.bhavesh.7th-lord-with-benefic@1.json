@@ -24,9 +24,9 @@
       "verseSa": "जायाधीशः शुभैर्युक्तो दृष्टो वा बलसंयुतः । तदा जातो धनी मानी सुखसौभाग्यसंयुतः ॥",
       "normalisation": "E-text verbatim (lines 1071-1073): «जायाधीशः श्भुऐ\\!र्युक्तो दृष्टो वा बलसंयुतः तदा जातो धनी मानी सुखसौभाग्यसंयुतः ४». e-text 'श्भुऐ\\!र्युक्तो' read as 'शुभैर्युक्तो'",
       "uncertainReadings": [
-        "whether 'बलसंयुतः' (endowed with strength) is a further condition or a third alternative; read as a further condition (decision-tables.md OQ-DT-5)"
+        "whether 'बलसंयुतः' (endowed with strength) is a further condition ('and strong') or a third alternative after 'वा' ('or strong'); the verse does not settle it, so the translation keeps 'or'. The rule reads it as a further condition (decision-tables.md OQ-DT-5)"
       ],
-      "translationEn": "If the lord of the 7th is joined with benefics or aspected by them, and is endowed with strength, then the native is wealthy, honoured, and endowed with happiness and good fortune."
+      "translationEn": "If the lord of the 7th is joined with benefics, or aspected [by them], or [is] endowed with strength [the connective is ambiguous: see uncertain readings], then the native is wealthy, honoured, and endowed with happiness and good fortune."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
