@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { createZoneLoader, nodeFsFetcher, parseZoneFile, RANGE_UTC, zonePath } from './index.js';
+import { createZoneLoader, parseZoneFile, RANGE_UTC, zonePath } from './index.js';
+import { nodeFsFetcher } from './node.js';
 
 const loader = createZoneLoader(nodeFsFetcher());
 

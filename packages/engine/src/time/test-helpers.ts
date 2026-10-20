@@ -1,5 +1,6 @@
 /** Shared helpers for the time tests (not exported from the package). */
-import { createZoneLoader, nodeFsFetcher, type ZoneTable } from '@jyotir/tzdata';
+import { createZoneLoader, type ZoneTable } from '@jyotir/tzdata';
+import { nodeFsFetcher } from '@jyotir/tzdata/node';
 import type { BirthInput, Degrees, IsoDate, LocalClock, Resolved, Result } from '../contracts.js';
 
 export const loader = createZoneLoader(nodeFsFetcher());
