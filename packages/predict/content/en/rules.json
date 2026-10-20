@@ -22,7 +22,7 @@
     },
     {
       "id": "rule.marriage.bhava.malefic-in-7th@1",
-      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. {nature, select, waningmoon {As a malefic in the house of marriage, Parashara reads it} mercury {As a malefic in the house of marriage, Parashara reads it} other {Parashara reads a malefic in the house of marriage}} as a source of strain in married life (BPHS 18.16).",
+      "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. {nature, select, waningmoon {As a malefic in the house of marriage, Parashara reads it} mercury {As a malefic in the house of marriage, Parashara reads it} other {Parashara reads a malefic in the house of marriage}} as a source of strain in married life (BPHS 18.16).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 3.11", "verse:BPHS 18.16"]
     },
@@ -58,7 +58,7 @@
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
+      "text": "{Graha} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhavesh.7th-lord-with-malefic@1",
@@ -78,13 +78,13 @@
     },
     {
       "id": "rule.marriage.karaka.venus-dignified@1",
-      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D9 { in your navamsa} other {}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).",
+      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D9 { in your navamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-dignified@1", "verse:BJ 20.11", "verse:BPHS 32.34"]
     },
     {
       "id": "rule.marriage.karaka.venus-debilitated-or-enemy@1",
-      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D9 { in your navamsa} other {}}. Varahamihira gives little good from a planet so placed (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.",
+      "text": "Venus, the karaka (significator) of marriage, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D9 { in your navamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.venus-debilitated-or-enemy@1",
@@ -106,7 +106,7 @@
     },
     {
       "id": "rule.marriage.karaka.malefic-in-7th-from-venus@1",
-      "text": "{Graha} occupies the seventh sign from Venus{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
+      "text": "{Graha} occupies the seventh sign from Venus{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.malefic-in-7th-from-venus@1",
@@ -140,7 +140,7 @@
     },
     {
       "id": "rule.personality.bhava.malefic-in-1st@1",
-      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).",
+      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhava.malefic-in-1st@1",
@@ -156,7 +156,7 @@
     },
     {
       "id": "rule.personality.bhava.malefic-aspects-1st-without-benefic@1",
-      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
+      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhava.malefic-aspects-1st-without-benefic@1",
@@ -166,7 +166,7 @@
     },
     {
       "id": "rule.personality.bhavesh.lord-own-or-exalted@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11), here to your constitution and bearing.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your constitution and bearing.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-own-or-exalted@1", "verse:BJ 20.11"]
     },
@@ -196,7 +196,7 @@
     },
     {
       "id": "rule.personality.bhavesh.lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
+      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhavesh.lord-with-malefic@1",
@@ -206,7 +206,7 @@
     },
     {
       "id": "rule.personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
-      "text": "{Lord}, a natural benefic, rules {frame, select, lagna {your lagna} other {your Moon sign}} and stands in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).",
+      "text": "{Lord}, {nature, select, mercury {which the verse names whatever company it keeps} other {a natural benefic}}, rules {frame, select, lagna {your lagna} other {your Moon sign}} and stands in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
@@ -215,7 +215,7 @@
     },
     {
       "id": "rule.personality.karaka.sun-or-moon-dignified@1",
-      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).",
+      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-dignified@1",
@@ -225,7 +225,7 @@
     },
     {
       "id": "rule.personality.karaka.sun-or-moon-debilitated-or-enemy@1",
-      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Varahamihira gives little good from a planet so placed (Brihat Jataka 20.11).",
+      "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-debilitated-or-enemy@1",

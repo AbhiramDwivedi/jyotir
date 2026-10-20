@@ -64,6 +64,8 @@ export interface FindingLine {
   readonly text: Text;
   /** Set unless the finding decided: lower rung, outweighed, or counted once elsewhere. */
   readonly roleLabel?: Text;
+  /** Set when several alternative matches of one rule are said in one sentence (match is the first). */
+  readonly alternatives?: readonly RuleMatch[];
   /** 'time-sensitive': the match holds in only part of the birth-time window. */
   readonly certainty: 'stable' | 'time-sensitive';
   /** Data and Why panels only; the reader-facing text never prints it. */
@@ -74,6 +76,11 @@ export interface FamilyReport extends FamilyVerdict {
   readonly title: Text;
   readonly frameLabel: Text;
   readonly stateLabel: Text;
+  /**
+   * Set when the state depends on the exact birth time (stateLabel then says so): the state at
+   * the time given and the others within the birth-time range, shown under the label.
+   */
+  readonly stateNote?: Text;
   readonly lines: readonly FindingLine[];
   /** Notes shown in place of lines that would only repeat another heading. */
   readonly notes: readonly Text[];
@@ -211,9 +218,12 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
   const lordFact = m.facts.find((f) => f.path.endsWith('.lord'))?.value;
   const graha = m.baseFacts[0].graha;
   const lord = String(lordFact ?? graha);
-  const dignity = m.facts.find(
+  const rawDignity = m.facts.find(
     (f) => f.path.startsWith('dignity.') || f.path.endsWith('.dignity'),
   )?.value;
+  // R1a S5: moolatrikona is a degree range of the birth chart; in a varga it is the own sign.
+  const dignity =
+    rawDignity === 'moolatrikona' && (m.frame === 'D9' || m.frame === 'D10') ? 'own' : rawDignity;
   const house = m.facts.find((f) => f.path.includes('planetHouses'))?.value;
   const joins = m.facts.some((f) => f.path.endsWith('.occupants') && f.value === lord);
   const nature = graha === 'Lagna' ? 'benefic' : natureReason(graha, view);
@@ -233,6 +243,10 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     nature,
     associate:
       nature === 'mercury' && view ? listOf(mercuryAssociates(view).map(grahaName), and) : '',
+    // R1a S11: Varahamihira's grading is said in full once per report, then referred back.
+    bj: 'first',
+    hasBridge: 'no',
+    bridge: '',
   };
 }
 
@@ -286,10 +300,11 @@ function familyReport(
   const line = (m: RuleMatch, role: FindingRole, at: FactsView | undefined = view): FindingLine => {
     const certainty = role === 'alternative' ? 'time-sensitive' : certaintyOf(m);
     const reason = role === 'counted-under' ? reasons.get(countedUnderKey(m)) : undefined;
+    const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, 'label.sameGraha', { ...argsOf(m, at), domain: spec.domain })
-        : render(cat, `rule.${ruleKey(m)}`, argsOf(m, at));
+        ? render(cat, 'label.sameGraha', { ...args, domain: spec.domain })
+        : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
         ? render(cat, 'label.lowerRung')
@@ -298,7 +313,7 @@ function familyReport(
           : role === 'counted-under' && reason !== 'same-graha'
             ? render(cat, 'label.countedUnder')
             : undefined;
-    return {
+    const out: FindingLine = {
       ruleKey: ruleKey(m),
       role,
       match: m,
@@ -307,6 +322,13 @@ function familyReport(
       certainty,
       locator: m.provenance.locator,
     };
+    if (reason !== 'same-graha')
+      LATER.set(out, {
+        args,
+        render: (extra) =>
+          wrap(render(cat, `rule.${ruleKey(m)}`, { ...args, ...extra }), role, certainty),
+      });
+    return out;
   };
 
   // The rung that decided (decision-tables.md section 2 step 3); lower rungs are display only.
@@ -324,8 +346,9 @@ function familyReport(
     ...v.because.map((m) => line(m, rungRank(m.precedence) > top ? 'lower-rung' : 'counted')),
     ...(v.overriddenBy ?? []).map((m) => line(m, 'outweighed')),
     ...(v.countedUnder ?? []).map((m) => line(m, 'counted-under')),
-    ...alternatives.values(),
+    ...collapseAlternatives(cat, [...alternatives.values()]),
   ].filter((l) => wanted(l.ruleKey));
+  lines = dropLordAsOccupant(lines);
   lines = collapseLowerRung(cat, lines, argsOf, and);
 
   // S4: the Moon ruling its own sign makes the Moon-frame lord lines repeat the Moon's own condition.
@@ -364,19 +387,112 @@ function familyReport(
     stateLabel:
       otherStates.length === 0
         ? render(cat, 'label.state', { state: ownState })
-        : render(cat, 'label.stateAlt', {
-            state: render(cat, 'label.state', { state: ownState }).text,
+        : render(cat, 'label.stateAlt'),
+    ...(otherStates.length > 0
+      ? {
+          stateNote: render(cat, 'label.stateAlts', {
+            state: render(cat, 'label.state', { state: ownState }).text.toLowerCase(),
             alts: listOf(
               otherStates.map((s) => stateText(s).toLowerCase()),
               'or',
             ),
           }),
+        }
+      : {}),
     lines,
     notes,
     unevaluatedLabels: [...codes].map(([code, count]) =>
       render(cat, 'label.unevaluated', { code, count }),
     ),
   };
+}
+
+/** What a later pass needs to render a finding line again: its arguments and the renderer. */
+interface Later {
+  readonly args: Args;
+  readonly render: (extra: Args) => Text;
+}
+/** Per finding line, until the report is assembled (never part of the report data). */
+const LATER = new WeakMap<FindingLine, Later>();
+
+const MARRIAGE_BENEFIC_IN_7TH = 'marriage.bhava.benefic-in-7th@1';
+const MARRIAGE_LORD_IN_7TH = 'marriage.bhava.lord-in-or-aspecting-7th@1';
+
+/**
+ * R1a S5: a seventh lord sitting in its own house is one placement, so it is not also counted
+ * as a benefic occupant of that house (BPHS 11.14 names the two separately): the lord's line
+ * stays, the occupant's line of the same graha in the same frame goes.
+ */
+function dropLordAsOccupant(lines: readonly FindingLine[]): FindingLine[] {
+  const lordIn = new Set(
+    lines
+      .filter((l) => l.ruleKey === MARRIAGE_LORD_IN_7TH && LATER.get(l)?.args.how === 'joins')
+      .map((l) => `${l.match.frame}|${String(LATER.get(l)?.args.lordKey)}|${l.role}`),
+  );
+  return lines.filter(
+    (l) =>
+      !(
+        l.ruleKey === MARRIAGE_BENEFIC_IN_7TH &&
+        lordIn.has(`${l.match.frame}|${l.match.baseFacts[0].graha}|${l.role}`)
+      ),
+  );
+}
+
+/**
+ * R1a S11: findings of one rule that hold only at another time within the birth-time window,
+ * differing only in the planet, are brought together and said once: "At another time within your birth-time
+ * range, the Sun, Rahu or Mars occupies ...". Lines with a BPHS 3.11 nature reason, or whose text
+ * selects on the planet itself, stay separate.
+ */
+function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): FindingLine[] {
+  // Findings of one rule are brought together, in the order each rule first appears.
+  const firstAt = new Map<string, number>();
+  unsorted.forEach((l, i) => {
+    if (!firstAt.has(l.ruleKey)) firstAt.set(l.ruleKey, i);
+  });
+  const lines = [...unsorted].sort(
+    (a, b) => (firstAt.get(a.ruleKey) ?? 0) - (firstAt.get(b.ruleKey) ?? 0),
+  );
+  const same = (a: FindingLine, b: FindingLine): boolean => {
+    const x = LATER.get(a)?.args;
+    const y = LATER.get(b)?.args;
+    if (!x || !y || a.ruleKey !== b.ruleKey) return false;
+    if (cat.entries.get(`rule.${a.ruleKey}`)?.text.includes('{grahaKey')) return false;
+    const plain = (n: unknown) => n === 'natural' || n === 'benefic';
+    if (!plain(x.nature) || !plain(y.nature)) return false;
+    const skip = new Set(['graha', 'Graha', 'grahaKey', 'nature']);
+    // Rules without a lord fact name the planet itself as 'lord'.
+    if (x.lordKey === x.grahaKey && y.lordKey === y.grahaKey)
+      ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
+    return Object.keys(x).every((k) => skip.has(k) || x[k] === y[k]);
+  };
+  const out: FindingLine[] = [];
+  for (let i = 0; i < lines.length;) {
+    const first = lines[i];
+    if (!first) break;
+    let j = i + 1;
+    while (j < lines.length && same(first, lines[j] as FindingLine)) j++;
+    const run = lines.slice(i, j);
+    const later = LATER.get(first);
+    if (run.length > 1 && later) {
+      const names = listOf(
+        run.map((l) => grahaName(l.match.baseFacts[0].graha)),
+        'or',
+      );
+      const merged: FindingLine = {
+        ...first,
+        alternatives: run.map((l) => l.match),
+        text: later.render({ graha: names, Graha: capitalise(names) }),
+      };
+      LATER.set(merged, {
+        args: later.args,
+        render: (extra) => later.render({ graha: names, Graha: capitalise(names), ...extra }),
+      });
+      out.push(merged);
+    } else out.push(...run);
+    i = j;
+  }
+  return out;
 }
 
 /**
@@ -609,7 +725,7 @@ function frameList(frames: readonly string[], and: string): string {
  * The popular-tradition block (M9): the houses counted, and the classical state with its reason;
  * when no point has it, the neutral popular.mangal.absent ('absent', or the lagna not known).
  */
-export function popularText(cat: Catalog, mangal: PopularMangal): Text {
+export function popularText(cat: Catalog, mangal: PopularMangal, view?: FactsView): Text {
   if (!mangal.present)
     return render(cat, 'popular.mangal.absent', {
       classical: mangal.classical === 'absent' ? 'absent' : 'unknown',
@@ -637,13 +753,146 @@ export function popularText(cat: Catalog, mangal: PopularMangal): Text {
   }).text;
   const classical =
     mangal.classical === 'absent' && mangal.inMangalHouse ? 'cancelled' : mangal.classical;
+  // R1a S4: a combust or debilitated benefic still sets it aside; the line says so.
+  const weak = [...mangal.beneficConjunct, ...asp].flatMap((g) => {
+    const p = view?.planet(g);
+    if (!p) return [];
+    const why = p.combust ? 'combust' : p.dignity === 'debilitated' ? 'debilitated' : undefined;
+    return why
+      ? [render(cat, 'popular.mangal.weak', { Graha: capitalise(grahaName(g)), why }).text]
+      : [];
+  });
   return render(cat, 'popular.mangal.present', {
+    hasWeak: classical === 'cancelled' && weak.length > 0 ? 'yes' : 'no',
+    weak: listOf(weak, and),
     both: conj.length + asp.length > 1 ? 'yes' : 'no',
     houses,
     frames: frameList(mangal.frames, and),
     classical,
     reason,
   });
+}
+
+/**
+ * R1a S3: the summary's parts as the reader will see them, from the deciding lines shown (role
+ * 'counted'): a part speaks well only when its shown findings are all in favour, is under
+ * strain when all are against, and pulls both ways only when it shows both. Personality's
+ * karakas are named by planet (KSun, KMoon), and as 'the two karakas' only when both agree.
+ * A part with no shown finding is left out; with none at all, the table's inputs are used.
+ */
+export function shownInputs(
+  spec: DomainSpec,
+  families: readonly FamilyReport[],
+  inputs: Readonly<Record<string, FamilyState>>,
+): Record<string, FamilyState> {
+  const dirs = new Map<string, Set<string>>();
+  for (const f of families) {
+    const base =
+      f.frame === 'D9' || f.frame === 'D10'
+        ? 'N'
+        : f.family === 'bhava'
+          ? 'B'
+          : f.family === 'bhavesh'
+            ? 'L'
+            : f.family === 'karaka'
+              ? 'K'
+              : undefined;
+    if (!base || !(base in inputs)) continue;
+    for (const l of f.lines) {
+      if (l.role !== 'counted' || l.match.direction === 'modifies') continue;
+      const sym =
+        base === 'K' && spec.domain === 'personality' ? `K${l.match.baseFacts[0].graha}` : base;
+      const set = dirs.get(sym) ?? new Set<string>();
+      set.add(l.match.direction);
+      dirs.set(sym, set);
+    }
+  }
+  if (dirs.size === 0) return { ...inputs };
+  const out: Record<string, FamilyState> = {};
+  for (const [sym, d] of dirs)
+    out[sym] = d.size > 1 ? 'mixed' : d.has('supports') ? 'favourable' : 'challenging';
+  if (out.KSun !== undefined && out.KSun === out.KMoon) {
+    out.K = out.KSun;
+    delete out.KSun;
+    delete out.KMoon;
+  }
+  const order = ['B', 'L', 'K', 'KSun', 'KMoon', 'N'];
+  return Object.fromEntries(order.filter((k) => k in out).map((k) => [k, out[k] as FamilyState]));
+}
+
+/** Rule key -> how a supporting finding names the planet's role, for a bridging clause (S4). */
+const BRIDGE_ROLE: Readonly<Record<string, string>> = {
+  'personality.bhavesh.lord-own-or-exalted@1': 'lordown',
+  'marriage.bhavesh.7th-lord-own-or-exalted@1': 'lordown',
+  'marriage.bhavesh.d9-7th-lord-own-or-exalted@1': 'lordown',
+  'personality.bhavesh.lord-in-kendra-or-trikona@1': 'lordkendra',
+  'marriage.bhava.lord-in-or-aspecting-7th@1': 'lordin7',
+  'marriage.bhavesh.7th-lord-with-benefic@1': 'lordstrong',
+  'personality.karaka.sun-or-moon-dignified@1': 'karaka',
+  'marriage.karaka.venus-dignified@1': 'karaka',
+  'personality.bhavesh.vargottama@1': 'vargottama',
+  'marriage.bhavesh.vargottama@1': 'vargottama',
+  'personality.karaka.vargottama@1': 'vargottama',
+  'marriage.karaka.vargottama@1': 'vargottama',
+  'personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1': 'yoga',
+};
+
+/**
+ * The finding lines' last pass, in reading order (R1a):
+ * - S11: Varahamihira's grading (BJ 20.11) is said in full once per report, then referred back;
+ * - S4: a line that counts a planet as a malefic for a reason of the chart (the waning Moon,
+ *   Mercury in a malefic's company) says, in one clause, that the planet also counts in favour
+ *   when a deciding line of the same domain says so (as lord in dignity, as karaka, ...).
+ */
+function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainReport[] {
+  const extra = new Map<FindingLine, Record<string, string>>();
+  const add = (l: FindingLine, x: Record<string, string>) =>
+    extra.set(l, { ...(extra.get(l) ?? {}), ...x });
+  let bjSaid = false;
+  for (const d of domains) {
+    const ordered = d.families.flatMap((f) => {
+      const o = familyLineOrder(f);
+      return [...o.deciding, ...o.more];
+    });
+    for (const l of ordered) {
+      if (!cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{bj,')) continue;
+      if (bjSaid) add(l, { bj: 'again' });
+      bjSaid = true;
+    }
+    const support = ordered.filter(
+      (l) =>
+        (l.role === 'counted' || l.role === 'lower-rung') &&
+        l.match.direction === 'supports' &&
+        BRIDGE_ROLE[l.ruleKey] !== undefined,
+    );
+    for (const l of ordered) {
+      const a = LATER.get(l)?.args;
+      if (!a || l.role === 'alternative') continue;
+      if (a.nature !== 'waningmoon' && a.nature !== 'mercury') continue;
+      const s = support.find((x) => LATER.get(x)?.args.lordKey === a.grahaKey);
+      const sa = s && LATER.get(s)?.args;
+      if (!s || !sa) continue;
+      add(l, {
+        hasBridge: 'yes',
+        bridge: render(cat, 'bridge.role', {
+          rule: BRIDGE_ROLE[s.ruleKey] ?? 'other',
+          domain: d.domain,
+          frame: String(sa.frame),
+          dignity: String(sa.dignity),
+          grahaKey: String(sa.grahaKey),
+        }).text,
+      });
+    }
+  }
+  const redo = (l: FindingLine): FindingLine => {
+    const x = extra.get(l);
+    const later = LATER.get(l);
+    return x && later ? { ...l, text: later.render(x) } : l;
+  };
+  return domains.map((d) => ({
+    ...d,
+    families: d.families.map((f) => ({ ...f, lines: f.lines.map(redo) })),
+  }));
 }
 
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
@@ -841,7 +1090,11 @@ export function buildReport(
       title: render(cat, `label.domain.${spec.domain}`),
       summary: render(cat, `row.${v.decisionRow}`, {
         gender,
-        clauses: summaryClauses(cat, spec.domain, r.value.stated.inputs),
+        clauses: summaryClauses(
+          cat,
+          spec.domain,
+          shownInputs(spec, families, r.value.stated.inputs),
+        ),
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
       ...(altStates.length > 0
@@ -866,7 +1119,7 @@ export function buildReport(
 
   const snapshot = snapshotAt(facts, statedMs);
   const mangal = popularMangal(snapshot, profile);
-  const popular = popularText(cat, mangal);
+  const popular = popularText(cat, mangal, factsView(snapshot));
   const popularBlock: PopularBlock = {
     label: render(cat, 'popular.label'),
     mangal,
@@ -875,7 +1128,7 @@ export function buildReport(
   const timingReports = [
     timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),
   ].map((t) => glossTiming(contentLocale, t));
-  const glossedDomains = domains.map((d) => glossDomain(contentLocale, d));
+  const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
 
   return {
     ok: true,

@@ -254,3 +254,287 @@ describe('N5: period lines do not assume the reader is unmarried', () => {
       }
   });
 });
+
+// ------------------------------------------------------------ S3: summaries from what is shown
+
+const dom = (r: AssembledReport, d: string) => {
+  const x = r.domains.find((y) => y.domain === d);
+  if (!x) throw new Error(d);
+  return x;
+};
+type Fam = AssembledReport['domains'][number]['families'][number];
+/** The directions of a summary part's shown deciding lines. */
+function partDirs(r: AssembledReport, d: string, phrase: string): Set<string> {
+  const fams = dom(r, d).families;
+  const pick = (f: Fam): boolean => {
+    const d1 = f.frame === 'lagna' || f.frame === 'moon';
+    if (phrase === 'your navamsa') return f.frame === 'D9';
+    if (phrase === 'your seventh house' || phrase === 'your lagna')
+      return d1 && f.family === 'bhava';
+    if (phrase === 'the lord of your seventh house' || phrase === 'your lagna lord')
+      return d1 && f.family === 'bhavesh';
+    return d1 && f.family === 'karaka';
+  };
+  const graha = /^the (Sun|Moon) \(/.exec(phrase)?.[1];
+  const dirs = new Set<string>();
+  for (const f of fams.filter(pick))
+    for (const l of f.lines)
+      if (l.role === 'counted' && (!graha || l.match.baseFacts[0].graha === graha))
+        dirs.add(l.match.direction);
+  return dirs;
+}
+const PARTS =
+  /your seventh house|the lord of your seventh house|Venus|your navamsa|your lagna lord|your lagna|the two karakas \(the Sun and the Moon\)|the Sun \(karaka of the self\)|the Moon \(karaka of the mind\)/g;
+
+describe('S3: summaries are built from the findings shown', () => {
+  it('Tendulkar: only the Sun is named as speaking well, not both karakas', () => {
+    const s = dom(rev('tendulkar'), 'personality').summary.text;
+    expect(s).not.toMatch(/the two karakas/);
+    expect(s).toMatch(/The Sun \(karaka of the self\) speaks well of your constitution/);
+  });
+
+  it('over every chart: each part is on the side its shown findings are', () => {
+    let n = 0;
+    for (const r of ALL)
+      for (const d of r.domains) {
+        const m = /\. (.*)\. The findings below/.exec(d.summary.text);
+        if (!m || !/(speaks?|speak) well|under strain|pulls? both ways/.test(m[1] ?? '')) continue;
+        for (const clause of (m[1] ?? '').split('; ')) {
+          const side = /speaks? well/.test(clause)
+            ? 'good'
+            : /under strain/.test(clause)
+              ? 'strain'
+              : 'mixed';
+          // a part may itself be the subject of a capitalised clause start
+          const parts = (clause.charAt(0).toLowerCase() + clause.slice(1)).match(PARTS) ?? [];
+          for (const p of parts.filter(
+            (x, i, a) => !(x === 'your lagna' && a[i + 1] === 'your lagna lord'),
+          )) {
+            const dirs = partDirs(r, d.domain, p === 'your lagna lord' ? p : p);
+            n++;
+            const want =
+              side === 'good'
+                ? ['supports']
+                : side === 'strain'
+                  ? ['afflicts']
+                  : ['afflicts', 'supports'];
+            expect([...dirs].sort(), `${d.domain}: ${clause} / ${p}`).toEqual(want);
+          }
+        }
+      }
+    expect(n).toBeGreaterThan(50);
+  });
+});
+
+// ------------------------------------------------------------ S4: one bridging clause
+
+describe('S4: a planet malefic for a reason of the chart, and also in favour, says so in the line', () => {
+  it('Nehru: the waning Moon in the lagna is also the lagna lord in its own sign', () => {
+    const lines = dom(rev('nehru'), 'personality').families.flatMap((f) => f.lines);
+    const moon = lines.find((l) => l.ruleKey === 'personality.bhava.malefic-in-1st@1');
+    expect(moon?.text.text).toMatch(
+      /counts as a malefic here \(BPHS 3\.11\), though, as lord of your lagna in its own sign, it also counts in favour\./,
+    );
+  });
+
+  it('over every chart: such a line always carries the clause', () => {
+    for (const r of ALL)
+      for (const d of r.domains) {
+        const lines = d.families.flatMap((f) => f.lines);
+        for (const l of lines) {
+          if (l.role === 'alternative') continue;
+          const m =
+            /^(?:Depending on your exact birth time, )?(?:the |The )?(Moon|Mercury)\b[^;]*; (?:the Moon, waning|Mercury, in the company)/.exec(
+              l.text.text,
+            );
+          if (!m) continue;
+          const g = m[1];
+          const favour = lines.some(
+            (x) =>
+              x !== l &&
+              (x.role === 'counted' || x.role === 'lower-rung') &&
+              x.match.direction === 'supports' &&
+              /lord-own|lord-in-kendra|lord-in-or-aspecting|with-benefic|dignified|vargottama|yoga\./.test(
+                x.ruleKey,
+              ) &&
+              (x.match.facts.find((f) => f.path.endsWith('.lord'))?.value ??
+                x.match.baseFacts[0].graha) === g,
+          );
+          if (favour)
+            expect(l.text.text, l.text.text).toMatch(/, though, as .*, it also counts in favour/);
+        }
+      }
+  });
+
+  it('a combust Venus that sets the classical mangal dosha aside says so', () => {
+    expect(rev('synthetic-b').popularBlock.text.text).toMatch(
+      /Venus beside it sets it aside \(BPHS 80\.47\)\. The rule asks only for a benefic's company or aspect, so this holds though Venus is combust\./,
+    );
+  });
+
+  it('the BPHS 12.5 line does not call a Mercury in malefic company "a natural benefic"', () => {
+    for (const r of ALL)
+      for (const l of dom(r, 'personality').families.flatMap((f) => f.lines))
+        if (
+          l.ruleKey.startsWith('personality.yoga.') &&
+          /Mercury, in the company/.test(JSON.stringify(r))
+        )
+          expect(l.text.text).not.toMatch(/^Mercury, a natural benefic/);
+  });
+});
+
+// ------------------------------------------------------------ S5: dignity wording
+
+const GRADED =
+  /^(marriage\.karaka\.venus-dignified|personality\.bhavesh\.lord-own-or-exalted|personality\.karaka\.sun-or-moon-dignified)@1$/;
+describe('S5: dignity wording follows BJ 20.11, once per placement', () => {
+  it('BJ 20.11 grades, as read in the GRETIL file: full, three-quarters, half', () => {
+    const verses = readFileSync(
+      fileURLToPath(new URL('../scripts/provenance/verses.mjs', import.meta.url)),
+      'utf8',
+    );
+    expect(verses).toContain('BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//');
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const l of d.families.flatMap((f) => f.lines))
+          if (GRADED.test(l.ruleKey) && l.role !== 'outweighed' && l.role !== 'counted-under') {
+            const dig = String(
+              l.match.facts.find(
+                (f) => f.path.startsWith('dignity.') || f.path.endsWith('.dignity'),
+              )?.value,
+            );
+            const varga = l.match.frame === 'D9';
+            const want =
+              dig === 'exalted'
+                ? /its full good/
+                : dig === 'moolatrikona' && !varga
+                  ? /three-quarters of its good/
+                  : /half of its good/;
+            if (!l.collapsed) expect(l.text.text, `${dig} ${l.text.text}`).toMatch(want);
+            expect(l.text.text).not.toMatch(/much of its good/);
+          }
+  });
+
+  it('no "moolatrikona" in the navamsa: Indira Gandhi’s Venus is in its own sign there', () => {
+    const k = dom(rev('indira-gandhi'), 'marriage').families.find(
+      (f) => f.family === 'karaka' && f.frame === 'D9',
+    );
+    expect(k?.lines[0]?.text.text).toMatch(
+      /is in its own sign in your navamsa\..*half of its good/,
+    );
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const f of d.families.filter((x) => x.frame === 'D9'))
+          for (const l of f.lines) expect(l.text.text).not.toMatch(/moolatrikona/);
+  });
+
+  it('M. Gandhi: Venus in the navamsa’s seventh is counted once there, as its lord, not again as an occupant', () => {
+    const b = dom(rev('m-gandhi'), 'marriage').families.find(
+      (f) => f.family === 'bhava' && f.frame === 'D9',
+    );
+    const venus = b?.lines.filter((l) => /^Venus/.test(l.text.text)) ?? [];
+    expect(venus.map((l) => l.ruleKey)).toEqual(['marriage.bhava.lord-in-or-aspecting-7th@1']);
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const f of d.families) {
+          const lordIn = f.lines.filter(
+            (l) =>
+              l.ruleKey === 'marriage.bhava.lord-in-or-aspecting-7th@1' &&
+              /occupies its own house/.test(l.text.text),
+          );
+          for (const l of lordIn) {
+            const g = l.match.facts.find((x) => x.path.endsWith('.lord'))?.value;
+            expect(
+              f.lines.some(
+                (x) =>
+                  x.ruleKey === 'marriage.bhava.benefic-in-7th@1' &&
+                  x.role === l.role &&
+                  x.match.baseFacts[0].graha === g,
+              ),
+            ).toBe(false);
+          }
+        }
+  });
+});
+
+// ------------------------------------------------------------ S10, S11: labels and boilerplate
+
+describe('S10: labels', () => {
+  it('a lower-rung line reads "Already outweighed by the finding above."', () => {
+    let n = 0;
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const l of d.families.flatMap((f) => f.lines))
+          if (l.role === 'lower-rung') {
+            n++;
+            expect(l.roleLabel?.text).toBe('Already outweighed by the finding above.');
+          }
+    expect(n).toBeGreaterThan(0);
+  });
+
+  it('a state that depends on the birth time says so, with the alternatives below it', () => {
+    const fams = dom(rev('synthetic-a-window'), 'marriage').families;
+    const alt = fams.filter((f) => f.stateNote);
+    expect(alt.length).toBeGreaterThan(0);
+    for (const f of alt) {
+      expect(f.stateLabel.text).toBe('Depends on your exact birth time');
+      expect(f.stateNote?.text).toMatch(
+        /^At the time you gave: [a-z ]+\. At another time within your birth-time range: [a-z ]+\.$/,
+      );
+    }
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const f of d.families)
+          expect(f.stateLabel.text).not.toMatch(/, depending on your exact birth time/);
+  });
+});
+
+describe('S11: no stock sentences', () => {
+  it('no summary carries "Parashara weighs each factor on its own"', () => {
+    for (const r of ALL)
+      for (const d of r.domains) expect(d.summary.text).not.toMatch(/weighs each factor/);
+  });
+
+  it('Varahamihira’s grading is said in full at most once per report', () => {
+    for (const r of ALL) {
+      const t = r.domains
+        .flatMap((d) => d.families.flatMap((f) => f.lines.map((l) => l.text.text)))
+        .join('\n');
+      expect(t.match(/Varahamihira grades a planet/g)?.length ?? 0).toBeLessThanOrEqual(1);
+    }
+  });
+
+  it('findings at another birth time that differ only in the planet are said once', () => {
+    const b = dom(rev('synthetic-a-window'), 'marriage').families.find(
+      (f) => f.family === 'bhava' && f.frame === 'D9',
+    );
+    const alts =
+      b?.lines.filter(
+        (l) => l.role === 'alternative' && l.ruleKey === 'marriage.bhava.malefic-in-7th@1',
+      ) ?? [];
+    expect(alts.map((l) => l.text.text)).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^At another time within your birth-time range, the Sun, Rahu, Mars, Saturn or Ketu occupies the seventh house of your navamsa\./,
+        ),
+      ]),
+    );
+    for (const r of ALL)
+      for (const d of r.domains)
+        for (const f of d.families) {
+          const plain = f.lines.filter(
+            (l) =>
+              l.role === 'alternative' &&
+              !l.alternatives &&
+              !/; (the Moon, waning|Mercury, in the company)/.test(l.text.text),
+          );
+          const seen = new Set<string>();
+          for (const l of plain) {
+            const k = `${l.ruleKey}|${l.text.text.replace(/^At another time within your birth-time range, [^ ]+( [A-Z][a-z]+)?/, '')}`;
+            if (/grahaKey/.test(l.ruleKey)) continue;
+            expect(seen.has(k), l.text.text).toBe(false);
+            seen.add(k);
+          }
+        }
+  });
+});

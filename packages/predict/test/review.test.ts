@@ -411,6 +411,9 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   houseKind: 'none',
   frame: 'lagna',
   gender: 'other',
+  bj: 'first',
+  hasBridge: 'no',
+  bridge: '',
   how: 'joins',
   nature: 'natural',
   associate: '',
@@ -680,9 +683,7 @@ const LORD_WITH_TWO_MALEFICS: PositionSpec = {
 
 describe('S1: lower-rung and outweighed lines', () => {
   it('lower rung reads "Counted for less"', () => {
-    expect(render(cat, 'label.lowerRung').text).toBe(
-      'Counted for less: a stronger finding above settles this group',
-    );
+    expect(render(cat, 'label.lowerRung').text).toBe('Already outweighed by the finding above.');
   });
   it('an outweighed line names what outweighs it', () => {
     const f = domain(fromPositions(COMBUST_LORD), 'marriage').families.find(
@@ -873,8 +874,12 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     expect(na.length).toBeGreaterThan(0);
     for (const [id, d, f] of na) {
       const elsewhere = f.notes.length > 0 || f.lines.some((l) => l.role === 'counted-under');
-      expect(f.stateLabel.text.split(', or ')[0], `${id} ${d} ${f.family} ${f.frame}`).toBe(
-        elsewhere ? 'Counted elsewhere' : 'No deciding finding',
+      // R1a S10: a state that depends on the birth time is said under the label
+      const own = f.stateNote
+        ? (/^At the time you gave: ([^.]+)\./.exec(f.stateNote.text)?.[1] ?? '')
+        : f.stateLabel.text.toLowerCase();
+      expect(own, `${id} ${d} ${f.family} ${f.frame}`).toBe(
+        elsewhere ? 'counted elsewhere' : 'no deciding finding',
       );
     }
     for (const [, , f] of families) expect(f.stateLabel.text).not.toMatch(/Silent/);

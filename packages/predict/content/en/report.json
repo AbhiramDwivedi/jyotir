@@ -103,7 +103,7 @@
     },
     {
       "id": "popular.mangal.present",
-      "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
+      "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -126,8 +126,20 @@
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
     },
     {
+      "id": "popular.mangal.weak",
+      "text": "{Graha} is {why, select, combust {combust} other {debilitated}}",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
+    },
+    {
+      "id": "bridge.role",
+      "text": "{rule, select, lordown {lord of {domain, select, personality {{frame, select, moon {your Moon sign} other {your lagna}}} other {{frame, select, D9 {the seventh house of your navamsa} other {your seventh house}}}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} lordin7 {lord of the seventh house watching over its own house} lordstrong {a strong lord of your seventh house with a benefic beside it} karaka {{grahaKey, select, Sun {karaka of the self} Moon {karaka of the mind} other {karaka of marriage}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {a lagna lord the verse names in a kendra or a trikona} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
       "id": "summary.part",
-      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} other {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} other {}}}}",
+      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} other {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -181,7 +193,13 @@
     },
     {
       "id": "label.stateAlt",
-      "text": "{state}, or {alts}, depending on your exact birth time",
+      "text": "Depends on your exact birth time",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.stateAlts",
+      "text": "At the time you gave: {state}. At another time within your birth-time range: {alts}.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -247,7 +265,7 @@
     },
     {
       "id": "label.lowerRung",
-      "text": "Counted for less: a stronger finding above settles this group",
+      "text": "Already outweighed by the finding above.",
       "status": "draft",
       "sourceRefs": []
     },

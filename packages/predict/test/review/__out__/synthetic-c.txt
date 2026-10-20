@@ -9,11 +9,11 @@ Without a birth time the lagna cannot be fixed, and Parashara counts the house o
 The findings counted from the lagna or read in the navamsa need the birth time, so they are not shown.
 
 ### Venus, karaka of marriage, in the birth chart: Challenging
-- Venus, the karaka (significator) of marriage, is debilitated. Varahamihira gives little good from a planet so placed (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.
+- Venus, the karaka (significator) of marriage, is debilitated. Varahamihira grades a planet in debilitation as giving none of its good (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.
 
 ### Lord of the seventh, from the Moon: Challenging
 - Depending on your exact birth time, Mars, lord of the seventh house counted from your Moon, is in its sign of debilitation. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
-- Depending on your exact birth time, Rahu shares a sign with Mars, lord of the seventh house counted from your Moon. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16). (counted for less: a stronger finding above settles this group)
+- Depending on your exact birth time, Rahu shares a sign with Mars, lord of the seventh house counted from your Moon. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16). (already outweighed by the finding above.)
 - At another time within your birth-time range, Mars, lord of the seventh house counted from your Moon, is in the sign of an enemy. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
 
 ### Periods
@@ -26,8 +26,8 @@ Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara 
 The findings counted from the lagna need the birth time, so they are not shown.
 
 ### Sun and Moon, in the birth chart: Favourable
-- The Moon, karaka (significator) of the mind, is in its moolatrikona. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).
-- The Sun, karaka (significator) of the self, is in its moolatrikona. Varahamihira grades a planet so placed as giving much of its good (Brihat Jataka 20.11).
+- The Moon, karaka (significator) of the mind, is in its moolatrikona. By the same grading of Varahamihira, it gives three-quarters of its good (Brihat Jataka 20.11).
+- The Sun, karaka (significator) of the self, is in its moolatrikona. By the same grading of Varahamihira, it gives three-quarters of its good (Brihat Jataka 20.11).
 - Depending on your exact birth time, the Moon holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).
 
 ### Moon sign, read as a second lagna: Favourable
@@ -35,8 +35,8 @@ The findings counted from the lagna need the birth time, so they are not shown.
 
 ### Lord of the Moon sign, read as a second lagna: Challenging
 - Venus, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.
-- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (counted for less: a stronger finding above settles this group)
-- Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (counted for less: a stronger finding above settles this group)
+- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above.)
+- Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above.)
 
 ### Combinations, read as a second lagna: Favourable
 - Venus, a natural benefic, rules your Moon sign and stands in the fifth house from it, a trikona, one of the houses of fortune. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).

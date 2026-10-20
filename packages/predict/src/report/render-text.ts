@@ -19,6 +19,7 @@ export function renderReportText(r: AssembledReport): string {
       if (f.lines.length === 0 && f.notes.length === 0 && f.unevaluatedLabels.length === 0)
         continue;
       out.push(`### ${f.title.text}, ${f.frameLabel.text}: ${f.stateLabel.text}`);
+      if (f.stateNote) out.push(f.stateNote.text);
       for (const l of f.lines) {
         const label = l.roleLabel?.text ?? '';
         const role = label ? ` (${label.charAt(0).toLowerCase()}${label.slice(1)})` : '';
