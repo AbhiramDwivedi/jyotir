@@ -98,8 +98,8 @@ describe('D9 navamsa', () => {
       for (let n = 0; n < 9; n++) {
         const start = sign * 30 + (n * 10) / 3;
         const want = D9_TABLE[sign]?.[n];
-        expect(abbr(navamsaSign(start + 1e-9)), `${sign}/${n} start`).toBe(want);
-        expect(abbr(navamsaSign(start + 5 / 3)), `${sign}/${n} middle`).toBe(want);
+        expect(abbr(navamsaSign(start + 1e-9)), `${String(sign)}/${String(n)} start`).toBe(want);
+        expect(abbr(navamsaSign(start + 5 / 3)), `${String(sign)}/${String(n)} middle`).toBe(want);
       }
   });
 });
@@ -126,8 +126,14 @@ describe('D10 dashamsha (BPHS 6.13)', () => {
     for (let sign = 0; sign < 12; sign++)
       for (let d = 0; d < 10; d++) {
         const want = D10_TABLE[sign]?.[d];
-        expect(abbr(dasamsaSign(sign * 30 + d * 3 + 0.001)), `${sign}/${d} start`).toBe(want);
-        expect(abbr(dasamsaSign(sign * 30 + d * 3 + 1.5)), `${sign}/${d} middle`).toBe(want);
+        expect(
+          abbr(dasamsaSign(sign * 30 + d * 3 + 0.001)),
+          `${String(sign)}/${String(d)} start`,
+        ).toBe(want);
+        expect(
+          abbr(dasamsaSign(sign * 30 + d * 3 + 1.5)),
+          `${String(sign)}/${String(d)} middle`,
+        ).toBe(want);
       }
   });
 
@@ -135,10 +141,10 @@ describe('D10 dashamsha (BPHS 6.13)', () => {
     for (let k = 0; k < 120; k++) {
       const sign = Math.floor(k / 10);
       const d = k % 10;
-      expect(abbr(dasamsaSign(k * 3)), `${k * 3} exact`).toBe(D10_TABLE[sign]?.[d]);
+      expect(abbr(dasamsaSign(k * 3)), `${String(k * 3)} exact`).toBe(D10_TABLE[sign]?.[d]);
       if (k === 0) continue;
       const prev = D10_TABLE[Math.floor((k - 1) / 10)]?.[(k - 1) % 10];
-      expect(abbr(dasamsaSign(ulpBelow(k * 3))), `${k * 3} - 1ulp`).toBe(prev);
+      expect(abbr(dasamsaSign(ulpBelow(k * 3))), `${String(k * 3)} - 1ulp`).toBe(prev);
     }
   });
 
