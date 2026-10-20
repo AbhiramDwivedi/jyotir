@@ -12,6 +12,7 @@ import type {
   Graha,
   MangalDosha,
   MangalFrame,
+  MangalFrameResult,
   RuleMatch,
   SignIndex,
 } from '@jyotir/engine';
@@ -25,6 +26,13 @@ export interface PopularMangal {
   readonly present: boolean;
   readonly frames: readonly MangalFrame[];
   readonly classical: MangalDosha['classical']['state'];
+  /** Mars's house from each point counted (the lagna is absent when the time is unknown). */
+  readonly raw: readonly MangalFrameResult[];
+  /** Classical: Mars in one of the BPHS 80.47 houses from the lagna (set aside or not). */
+  readonly inMangalHouse: boolean;
+  /** Classical: the benefics whose company or aspect sets it aside (BPHS 80.47). */
+  readonly beneficConjunct: readonly Graha[];
+  readonly beneficAspect: readonly Graha[];
   readonly definition: string;
   readonly label: string;
 }
@@ -52,6 +60,10 @@ export function popularMangal(
     present: m.popular.present,
     frames: m.popular.frames,
     classical: m.classical.state,
+    raw: m.raw,
+    inMangalHouse: m.classical.inMangalHouse ?? false,
+    beneficConjunct: m.classical.beneficConjunct,
+    beneficAspect: m.classical.beneficAspect,
     definition: m.popular.definition,
     label: m.popular.label,
   };
