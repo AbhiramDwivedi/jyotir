@@ -85,7 +85,7 @@ describe('[fixture] window chart: values at the stated instant (R1b B3)', () => 
       // to 1 arcsecond: the lagna moves about 15 arcmin per minute of time here
       expect(angleDiff(lagna.lon, ascAt(t))).toBeLessThan(1 / 3600);
       expect(angleDiff(at(f.planets.Moon, utc).lon, moonAt(t))).toBeLessThan(1 / 3600);
-      expect(at(f.vargas.D1, utc).lagnaSign).toBe(lagna.sign);
+      expect(at(f.vargas.D1 ?? [], utc).lagnaSign).toBe(lagna.sign);
     });
   }
 
