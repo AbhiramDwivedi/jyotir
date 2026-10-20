@@ -4,11 +4,38 @@
  * Results are memoised per canonical input, so the form's ambiguity check and the report
  * page share one computation across a client-side navigation.
  */
-import type { BirthInput, FullFacts, Result } from '@jyotir/predict/src/api';
+import type {
+  AssembledReport,
+  BirthInput,
+  FullFacts,
+  GlossaryEntry,
+  Result,
+} from '@jyotir/predict/src/api';
+
+/** The readings for a chart (built in the worker), or why they could not be built. */
+export type ReadingResult =
+  | {
+      readonly ok: true;
+      readonly report: AssembledReport;
+      /** The glossary entries the report's text uses (AssembledReport.glossary), in glossary order. */
+      readonly glossary: readonly GlossaryEntry[];
+    }
+  | { readonly ok: false; readonly error: string };
+
+/** Facts for one birth and, when they computed, the readings built from them. */
+export interface Computed {
+  readonly result: Result<FullFacts>;
+  readonly reading?: ReadingResult;
+}
 
 export type WorkerRequest = { readonly id: number; readonly input: BirthInput };
 export type WorkerResponse =
-  | { readonly id: number; readonly ok: true; readonly result: Result<FullFacts> }
+  | {
+      readonly id: number;
+      readonly ok: true;
+      readonly result: Result<FullFacts>;
+      readonly reading?: ReadingResult;
+    }
   | { readonly id: number; readonly ok: false; readonly error: string };
 
 /** A crash of the worker itself (WASM failed to load, a tzdata fetch threw...), not a diagnostic. */
@@ -18,6 +45,8 @@ export class EngineCrash extends Error {
 
 export interface EngineClient {
   facts(input: BirthInput): Promise<Result<FullFacts>>;
+  /** The same computation (memoised together), with the readings. */
+  compute(input: BirthInput): Promise<Computed>;
 }
 
 interface WorkerLike {
@@ -29,11 +58,8 @@ interface WorkerLike {
 export function createEngineClient(makeWorker: () => WorkerLike): EngineClient {
   let worker: WorkerLike | undefined;
   let nextId = 1;
-  const pending = new Map<
-    number,
-    { resolve: (r: Result<FullFacts>) => void; reject: (e: Error) => void }
-  >();
-  const memo = new Map<string, Promise<Result<FullFacts>>>();
+  const pending = new Map<number, { resolve: (r: Computed) => void; reject: (e: Error) => void }>();
+  const memo = new Map<string, Promise<Computed>>();
 
   const get = (): WorkerLike => {
     if (worker) return worker;
@@ -43,7 +69,10 @@ export function createEngineClient(makeWorker: () => WorkerLike): EngineClient {
       const p = pending.get(msg.id);
       if (!p) return;
       pending.delete(msg.id);
-      if (msg.ok) p.resolve(msg.result);
+      if (msg.ok)
+        p.resolve(
+          msg.reading ? { result: msg.result, reading: msg.reading } : { result: msg.result },
+        );
       else p.reject(new EngineCrash(msg.error));
     });
     w.addEventListener('error', (e) => {
@@ -57,20 +86,23 @@ export function createEngineClient(makeWorker: () => WorkerLike): EngineClient {
     return w;
   };
 
+  const compute = (input: BirthInput): Promise<Computed> => {
+    const key = JSON.stringify(input);
+    const hit = memo.get(key);
+    if (hit) return hit;
+    const id = nextId++;
+    const p = new Promise<Computed>((resolve, reject) => {
+      pending.set(id, { resolve, reject });
+      get().postMessage({ id, input });
+    });
+    p.catch(() => memo.delete(key));
+    memo.set(key, p);
+    return p;
+  };
+
   return {
-    facts(input) {
-      const key = JSON.stringify(input);
-      const hit = memo.get(key);
-      if (hit) return hit;
-      const id = nextId++;
-      const p = new Promise<Result<FullFacts>>((resolve, reject) => {
-        pending.set(id, { resolve, reject });
-        get().postMessage({ id, input });
-      });
-      p.catch(() => memo.delete(key));
-      memo.set(key, p);
-      return p;
-    },
+    facts: (input) => compute(input).then((c) => c.result),
+    compute,
   };
 }
 

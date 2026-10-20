@@ -1,11 +1,13 @@
 /**
- * Engine worker: BirthInput in, Result<FullFacts> out. Loads the swe-wasm artifact and
- * fetches tzdata per-zone JSON from the site's own static files; no other network access.
+ * Engine worker: BirthInput in, Result<FullFacts> and the assembled reading out. Loads the
+ * swe-wasm artifact and fetches tzdata per-zone JSON from the site's own static files; no
+ * other network access. The only place that runs the engine and the report rules.
  */
 import { createJyotishWorkerApi, type JyotishWorkerApi } from '@jyotir/predict/src/api';
 import { createZoneLoader } from '@jyotir/tzdata';
 import type { WorkerRequest, WorkerResponse } from '../lib/engine-client';
 import { loadSweFrom } from './load-swe';
+import { readingFor } from './reading';
 import { siteBase } from './site-base';
 
 interface WorkerScope {
@@ -35,7 +37,13 @@ scope.addEventListener('message', (e: MessageEvent<WorkerRequest>) => {
     .then((a) => a.facts(input))
     .then(
       (result) => {
-        scope.postMessage({ id, ok: true, result } satisfies WorkerResponse);
+        const reading = result.ok ? readingFor(result.value, input) : undefined;
+        scope.postMessage({
+          id,
+          ok: true,
+          result,
+          ...(reading ? { reading } : {}),
+        } satisfies WorkerResponse);
       },
       (err: unknown) => {
         api = undefined; // allow a retry after a failed load
