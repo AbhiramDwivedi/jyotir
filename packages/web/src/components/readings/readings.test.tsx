@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { ReadingResult } from '../../lib/engine-client';
 import type { ShareV1 } from '../../lib/share-link';
+import { keepParenWithWord } from '../../lib/readings-model';
 import { omit } from '../../lib/utils';
 import { computeFixture, NEHRU_SHARE } from '../../test/nehru-facts';
 import { readingFor } from '../../worker/reading';
@@ -208,8 +209,26 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       if (!c.reading.ok) throw new Error('no reading');
       const want = c.reading.report.popularBlock.text;
       expect(want.id).toMatch(/^popular\.mangal\.(present|absent)$/);
-      expect(seen(screen.getByTestId('popular-text'))).toBe(want.text);
+      expect(seen(screen.getByTestId('popular-text'))).toBe(keepParenWithWord(want.text));
     }
+  });
+
+  it('R1b N3: a citation in parentheses never starts a line apart from its word', () => {
+    show(cases.exact);
+    // the reading paragraphs (summaries, finding lines, the popular block), glossary notes left out
+    const paras = [
+      ...screen.getAllByTestId('domain-summary'),
+      ...screen.getAllByTestId('finding').map((li) => li.querySelector('p')),
+      screen.getByTestId('popular-text'),
+    ].map((el) => {
+      const copy = el?.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('.toggletip-note').forEach((n) => {
+        n.remove();
+      });
+      return copy.textContent;
+    });
+    expect(paras.join('\n')).toMatch(/\u00a0\(BPHS/);
+    expect(paras.filter((x) => x.includes(' ('))).toEqual([]);
   });
 
   it('uncertain time: the card links the uncertainty panel', () => {
