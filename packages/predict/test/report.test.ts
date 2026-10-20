@@ -100,6 +100,43 @@ describe('buildReport: contract', () => {
     expect(r.diagnostics.some((d) => d.code === 'INVALID_INPUT')).toBe(true);
   });
 
+  it('timing why-lines carry 48.18b company, 60.1 strength and the 48.5 caution, in neutral words', () => {
+    const from = { asOf: '2000-01-02' as IsoDate, gender: 'female' } as const;
+    // Cancer lagna: Saturn rules the 7th (48.5 caution); Mars in the 7th is joined by
+    // Mercury, lord of the 3rd (48.18b); Venus is debilitated in Virgo (60.1 'balasaṃyukte').
+    const r = report(
+      {
+        lagna: 'Cancer 10',
+        planets: {
+          Sun: 'Sagittarius 10',
+          Moon: 'Aries 20',
+          Mars: 'Capricorn 10',
+          Mercury: 'Capricorn 20',
+          Jupiter: 'Pisces 10',
+          Venus: 'Virgo 10',
+          Saturn: 'Aquarius 10',
+          Rahu: 'Gemini 10',
+        },
+      },
+      from,
+    );
+    const lines = r.timing[0]?.lines ?? [];
+    const why = (lord: string) =>
+      lines.filter((l) => l.window.period.lord === lord).map((l) => l.why.text);
+    expect(why('Mars').length).toBeGreaterThan(0);
+    for (const t of why('Mars'))
+      expect(t).toMatch(/shares a sign with Mercury, ruler of your third/);
+    for (const t of why('Venus'))
+      expect(t).toMatch(/Venus is debilitated here, so it lacks the strength .*\(BPHS 60\.1\)/);
+    for (const t of why('Saturn')) expect(t).toMatch(/care in married life .*\(BPHS 48\.5\)/);
+    expect(why('Venus').length + why('Saturn').length).toBeGreaterThan(0);
+    for (const l of lines) {
+      if (l.window.period.lord !== 'Saturn') expect(l.why.text).not.toMatch(/BPHS 48\.5/);
+      expect(l.why.text).not.toMatch(/death|health|illness|sick/i);
+      expect(lintProblems(l.why.text)).toEqual([]);
+    }
+  });
+
   it('rejects facts computed under another profile', () => {
     const f = positionsChart(SAMPLE_A);
     const r = buildReport(f, { ...NORTH_INDIAN_V1, id: 'south-indian@1' as 'north-indian@1' });

@@ -444,6 +444,7 @@ function timingReport(
     (w) => Date.parse(w.endUtc) > asOfMs && Date.parse(w.startUtc) < horizon,
   );
   const from = year(new Date(asOfMs).toISOString());
+  const and = render(cat, 'label.and').text;
   // S2: 'functional' is glossed the first time each class is named.
   const glossed = new Set<string>();
   const lines = current.map((w) => {
@@ -459,6 +460,11 @@ function timingReport(
         gloss,
         house: ordinal(w.house),
         inSeventh: w.house === 7 ? 'yes' : 'no',
+        hasJoined: w.joinedBy.length > 0 ? 'yes' : 'no',
+        joined: listOf(w.joinedBy.map(grahaName), and),
+        joinedPlural: w.joinedBy.length > 1 ? 'yes' : 'no',
+        weak: w.weakKaraka || 'no',
+        caution: w.caution ? 'yes' : 'no',
       }),
     };
   });

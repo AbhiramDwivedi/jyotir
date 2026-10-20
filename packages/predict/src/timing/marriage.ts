@@ -38,7 +38,7 @@ import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import { snapshotAt, valueAt } from '../facts/segments.js';
 import type { FunctionalClass } from '../functional-nature/types.js';
-import { draftRef, ILL_PLACED } from '../rules/common.js';
+import { draftRef } from '../rules/common.js';
 import type { FactsView } from '../types.js';
 
 export const DASHA_OF_7TH_LORD = 'marriage.bhava.dasha-of-7th-lord-or-occupant@1';
@@ -76,8 +76,8 @@ export interface TimingReading extends TimingWindow {
   readonly house: HouseNumber;
   /** Lords of the 3rd, 6th or 11th sharing the lord's D1 sign (BPHS 48.18b). */
   readonly joinedBy: readonly Graha[];
-  /** Venus as karaka is debilitated, in an enemy's sign or combust (BPHS 60.1). */
-  readonly weakKaraka: boolean;
+  /** Why Venus as karaka lacks strength (BPHS 60.1), or false. */
+  readonly weakKaraka: Weakness | false;
   /** The lord owns the 7th: BPHS 48.5 asks for care in married life in its period. */
   readonly caution: boolean;
   /** True when the birth-time window makes the start or end uncertain. */
@@ -115,10 +115,13 @@ export function trishadayaCompany(view: FactsView, g: Graha): readonly Graha[] {
   return view.conjunctWith(g).filter((x) => lords.has(x));
 }
 
+export type Weakness = 'debilitated' | 'enemy' | 'combust';
+
 /** Pre-M5 proxy for a lack of strength (as for BPHS 18.18): debilitated, an enemy's sign, combust. */
-export function lacksStrength(view: FactsView, g: Graha): boolean {
+export function lacksStrength(view: FactsView, g: Graha): Weakness | false {
   const p = view.planet(g);
-  return p.combust || ILL_PLACED.has(p.dignity);
+  if (p.dignity === 'debilitated' || p.dignity === 'enemy') return p.dignity;
+  return p.combust ? 'combust' : false;
 }
 
 export interface Leans {
@@ -146,7 +149,7 @@ function leansFor(view: FactsView, g: Graha, house: number, venusAsKaraka: boole
     placement,
     apiPlace: placement < 0 && API_HOUSES.includes(house),
     joined: trishadayaCompany(view, g).length > 0 ? -1 : 0,
-    strength: venusAsKaraka && lacksStrength(view, g) ? -1 : 0,
+    strength: venusAsKaraka && lacksStrength(view, g) !== false ? -1 : 0,
   };
 }
 
