@@ -111,6 +111,17 @@
   display: none;
 }
 
+/* R2: the technical layer behind a chevron that turns when open. */
+details.chevron > summary {
+  list-style: none;
+}
+details.chevron > summary::-webkit-details-marker {
+  display: none;
+}
+details.chevron[open] > summary .chevron-icon {
+  transform: rotate(90deg);
+}
+
 /* Readings (M4b): disclosure summaries show their own marker. */
 details.why > summary,
 details.more-detail > summary {
@@ -177,6 +188,14 @@ details.more-detail > summary {
     list-style: none;
     font-weight: 600;
     color: inherit;
+  }
+  /* R2: a chevron prints open, its summary as a plain heading over the technical text. */
+  details.chevron > summary {
+    font-weight: 600;
+    color: inherit;
+  }
+  details.chevron > summary .chevron-icon {
+    display: none;
   }
   .print-section {
     break-inside: auto;

@@ -4,6 +4,7 @@ import type { AssembledReport, GlossaryEntry } from '@jyotir/predict/src/api';
 import Link from 'next/link';
 import { segmentsOf } from '../../lib/readings-model';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { Chevron } from '../ui/chevron';
 import { DomainCard } from './domain-card';
 import { GlossaryText } from './glossary-text';
 import { Why } from './why';
@@ -11,7 +12,8 @@ import { t } from '../../i18n';
 
 /**
  * The readings, predictions first (plan section 2): the page-level disclaimer, one card per
- * domain, the periods, then the popular-tradition block.
+ * domain (marriage holds its periods), then the popular-tradition block. Impact first (R2):
+ * each card and the popular block open in plain words, the technical text behind chevrons.
  */
 export function Readings({
   report,
@@ -38,61 +40,17 @@ export function Readings({
           </Link>
         </p>
         {report.domains.map((d) => (
-          <DomainCard key={d.domain} domain={d} glossary={glossary} timeExact={timeExact} />
+          <DomainCard
+            key={d.domain}
+            domain={d}
+            glossary={glossary}
+            timeExact={timeExact}
+            timing={report.timing.find((tr) => tr.domain === d.domain)}
+          />
         ))}
       </section>
-      {report.timing.map((tr) => (
-        <Periods key={tr.domain} timing={tr} glossary={glossary} />
-      ))}
       <Popular report={report} glossary={glossary} />
     </div>
-  );
-}
-
-function Periods({
-  timing,
-  glossary,
-}: {
-  timing: AssembledReport['timing'][number];
-  glossary: readonly GlossaryEntry[];
-}) {
-  return (
-    <Card aria-labelledby="periods-heading" data-testid="periods" className="print-section">
-      <CardHeader>
-        <CardTitle id="periods-heading">{t('readings.periods')}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-3">
-        {timing.intro ? (
-          <p className="text-base leading-relaxed" data-testid="periods-intro">
-            <GlossaryText segments={segmentsOf(timing.intro, glossary)} />
-          </p>
-        ) : null}
-        {timing.none ? (
-          <p className="text-base">
-            <GlossaryText segments={segmentsOf(timing.none, glossary)} />
-          </p>
-        ) : null}
-        {timing.lines.length > 0 ? (
-          <ul className="flex flex-col gap-3">
-            {timing.lines.map((l, i) => (
-              <li
-                key={i}
-                className="print-avoid border-l-2 border-border pl-3"
-                data-testid="period"
-              >
-                <p className="text-base leading-relaxed">
-                  <GlossaryText segments={segmentsOf(l.text, glossary)} />
-                </p>
-                <p className="text-sm text-muted-foreground">
-                  <GlossaryText segments={segmentsOf(l.why, glossary)} />
-                </p>
-                <Why ruleKey={l.ruleKey} locator={l.locator} />
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </CardContent>
-    </Card>
   );
 }
 
@@ -115,15 +73,20 @@ function Popular({
         <CardTitle id="popular-heading">{p.label.text}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
-        <p className="text-base leading-relaxed" data-testid="popular-text">
-          <GlossaryText segments={segmentsOf(p.text, glossary)} />
+        <p className="text-base leading-relaxed" data-testid="popular-impact">
+          {p.impact.text}
         </p>
-        {match ? (
-          <Why
-            ruleKey={`${match.ruleId}@${String(match.ruleVersion)}`}
-            locator={match.provenance.locator}
-          />
-        ) : null}
+        <Chevron summary={t('readings.popularChevron')} testId="popular-detail">
+          <p className="text-base leading-relaxed" data-testid="popular-text">
+            <GlossaryText segments={segmentsOf(p.text, glossary)} />
+          </p>
+          {match ? (
+            <Why
+              ruleKey={`${match.ruleId}@${String(match.ruleVersion)}`}
+              locator={match.provenance.locator}
+            />
+          ) : null}
+        </Chevron>
       </CardContent>
     </Card>
   );

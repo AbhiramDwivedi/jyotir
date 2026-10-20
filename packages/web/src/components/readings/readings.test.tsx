@@ -250,7 +250,17 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       expect(within(card).getByTestId('verdict').textContent).toBe('Not enough data');
       expect(within(card).getByTestId('verdict').dataset.tone).toBe('unknown');
     }
-    expect(screen.getByTestId('periods').textContent).toMatch(
+    const marriage = screen.getByTestId('domain-marriage');
+    expect(within(marriage).getByTestId('when-none').textContent).toBe(
+      'Times for marriage matters need your birth time, so none are listed.',
+    );
+    // the technical reason is behind the chevron
+    expect(
+      within(marriage)
+        .getByTestId('why-we-say')
+        .contains(within(marriage).getByTestId('periods-none')),
+    ).toBe(true);
+    expect(within(marriage).getByTestId('periods-none').textContent).toMatch(
       /No periods for marriage matters are read without the birth time/,
     );
   });
