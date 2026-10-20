@@ -8,16 +8,16 @@ All three main indicators of marriage in your chart, the seventh house, its lord
 
 ### Seventh house, from the lagna: Challenging
 - Saturn occupies the seventh house from your lagna. Parashara reads a malefic in the house of marriage as a source of strain in married life (BPHS 18.16).
-- Jupiter aspects the seventh house from your lagna. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15). (already outweighed by the finding above.)
+- Jupiter aspects the seventh house from your lagna. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15). (already outweighed by the finding above)
 
 ### Lord of the seventh, from the lagna: Challenging
 - Mercury, lord of the seventh house from your lagna, is combust, too close to the Sun. Parashara counts combustion as an affliction of the seventh lord (BPHS 18.5), and here it outweighs any dignity the lord has.
-- Mercury, lord of the seventh house from your lagna, sits in the twelfth house counted from your lagna, and is not in its own sign or exaltation. The texts read this as strain in married life, often from circumstances outside the home (BPHS 18.2). (already outweighed by the finding above.)
-- Mars, Rahu and the Sun also share a sign with Mercury, lord of the seventh house from your lagna (BPHS 18.16). (already outweighed by the finding above.)
+- Mercury, lord of the seventh house from your lagna, sits in the twelfth house counted from your lagna, and is not in its own sign or exaltation. The texts read this as strain in married life, often from circumstances outside the home (BPHS 18.2). (already outweighed by the finding above)
+- Mars, Rahu and the Sun also share a sign with Mercury, lord of the seventh house from your lagna (BPHS 18.16). (already outweighed by the finding above)
 
 ### Venus, karaka of marriage, in the birth chart: Challenging
 - Venus is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Venus holds.
-- Ketu occupies the seventh sign from Venus. Parashara reads the spouse from this sign too (BPHS 32.23), and a malefic there adds strain. (already outweighed by the finding above.)
+- Ketu occupies the seventh sign from Venus. Parashara reads the spouse from this sign too (BPHS 32.23), and a malefic there adds strain. (already outweighed by the finding above)
 
 ### Lord of the seventh, from the Moon: Challenging
 - Saturn, lord of the seventh house counted from your Moon, sits in the twelfth house counted from your Moon, and is not in its own sign or exaltation. The texts read this as strain in married life, often from circumstances outside the home (BPHS 18.2).
@@ -54,4 +54,4 @@ Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mi
 ## Popular tradition, not in classical texts
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47). The rule asks only for a benefic's company or aspect, so this holds though Venus is combust.
 
-Content en@0.2.0-m3c; as of 2026-10-20.
+Content en@0.3.0-r1a; as of 2026-10-20.

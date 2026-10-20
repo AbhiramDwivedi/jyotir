@@ -572,9 +572,9 @@ function housesPhrase(cat: Catalog, houses: readonly number[], and: string): str
   }).text;
 }
 
-/** Reasons as a list; items that hold commas themselves are set off with semicolons. */
+/** Reasons as a list; when an item before the last holds a comma, items are set off with semicolons. */
 function reasonList(items: readonly string[], and: string): string {
-  if (!items.some((x) => x.includes(','))) return listOf(items, and);
+  if (!items.slice(0, -1).some((x) => x.includes(','))) return listOf(items, and);
   return items.length <= 1
     ? items.join('')
     : `${items.slice(0, -1).join('; ')}; ${and} ${items[items.length - 1] ?? ''}`;

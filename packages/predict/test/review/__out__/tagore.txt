@@ -40,11 +40,11 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 ### Lagna (rising sign), in the birth chart: Challenging
 - The Moon occupies your lagna; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11). Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
-- Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (already outweighed by the finding above.)
+- Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (already outweighed by the finding above)
 
 ### Lagna lord, in the birth chart: Favourable
 - Jupiter, lord of your lagna, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11), here to your constitution and bearing.
-- Jupiter, lord of your lagna, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above.)
+- Jupiter, lord of your lagna, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 ### Sun and Moon, in the birth chart: Favourable
 - The Sun, karaka (significator) of the self, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
@@ -55,4 +55,4 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 ## Popular tradition, not in classical texts
 Mars is in the fourth house from your lagna, the fourth from your Moon and the third from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and the Moon. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).
 
-Content en@0.2.0-m3c; as of 1880-01-01.
+Content en@0.3.0-r1a; as of 1880-01-01.

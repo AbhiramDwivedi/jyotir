@@ -22,7 +22,9 @@ export function renderReportText(r: AssembledReport): string {
       if (f.stateNote) out.push(f.stateNote.text);
       for (const l of f.lines) {
         const label = l.roleLabel?.text ?? '';
-        const role = label ? ` (${label.charAt(0).toLowerCase()}${label.slice(1)})` : '';
+        const role = label
+          ? ` (${label.charAt(0).toLowerCase()}${label.slice(1).replace(/\.$/, '')})`
+          : '';
         out.push(`- ${l.text.text}${role}`);
       }
       for (const n of f.notes) out.push(`- ${n.text}`);

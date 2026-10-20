@@ -13,7 +13,7 @@ The findings counted from the lagna or read in the navamsa need the birth time, 
 
 ### Lord of the seventh, from the Moon: Challenging
 - Depending on your exact birth time, Mars, lord of the seventh house counted from your Moon, is in its sign of debilitation. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
-- Depending on your exact birth time, Rahu shares a sign with Mars, lord of the seventh house counted from your Moon. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16). (already outweighed by the finding above.)
+- Depending on your exact birth time, Rahu shares a sign with Mars, lord of the seventh house counted from your Moon. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16). (already outweighed by the finding above)
 - At another time within your birth-time range, Mars, lord of the seventh house counted from your Moon, is in the sign of an enemy. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
 
 ### Periods
@@ -35,8 +35,8 @@ The findings counted from the lagna need the birth time, so they are not shown.
 
 ### Lord of the Moon sign, read as a second lagna: Challenging
 - Venus, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.
-- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above.)
-- Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above.)
+- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 ### Combinations, read as a second lagna: Favourable
 - Venus, a natural benefic, rules your Moon sign and stands in the fifth house from it, a trikona, one of the houses of fortune. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).
@@ -44,4 +44,4 @@ The findings counted from the lagna need the birth time, so they are not shown.
 ## Popular tradition, not in classical texts
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).
 
-Content en@0.2.0-m3c; as of 2026-10-20.
+Content en@0.3.0-r1a; as of 2026-10-20.
