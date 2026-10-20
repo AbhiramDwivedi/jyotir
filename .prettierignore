@@ -15,3 +15,5 @@ packages/swe-wasm/artifact/
 # Generated V2 fixtures (written by tools/fixtures/*.py)
 fixtures/v2/
 .claude/
+# Generated tz tables (written by tools/tzdata/build.mjs)
+packages/tzdata/data/
