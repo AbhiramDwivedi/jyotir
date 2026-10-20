@@ -201,6 +201,17 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     expect(periods.querySelector('time')).toBeNull();
   });
 
+  it("popular block: predict's own text, present or absent, with no web fallback", () => {
+    for (const c of [cases.exact, cases.unknown]) {
+      cleanup();
+      show(c);
+      if (!c.reading.ok) throw new Error('no reading');
+      const want = c.reading.report.popularBlock.text;
+      expect(want.id).toMatch(/^popular\.mangal\.(present|absent)$/);
+      expect(seen(screen.getByTestId('popular-text'))).toBe(want.text);
+    }
+  });
+
   it('uncertain time: the card links the uncertainty panel', () => {
     show(cases.window);
     const card = screen.getByTestId('domain-marriage');

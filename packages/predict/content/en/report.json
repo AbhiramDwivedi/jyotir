@@ -65,6 +65,12 @@
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
     {
+      "id": "popular.mangal.absent",
+      "text": "{classical, select, absent {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.} other {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
+    },
+    {
       "id": "popular.mangal.from",
       "text": "{first, select, yes {the {house} house} other {the {house}}} {frame, select, lagna {from your lagna} Moon {from your Moon} other {from Venus}}",
       "status": "draft",

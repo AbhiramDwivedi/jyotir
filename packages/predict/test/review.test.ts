@@ -571,7 +571,7 @@ describe('M8: no statement about a spouse’s health', () => {
 
 describe('M9: the popular mangal block states the houses and the classical reason', () => {
   it('M. Gandhi: the three houses, the cancellation and its reason, the calm sentence', () => {
-    const t = review('m-gandhi').popularBlock.text?.text ?? '';
+    const t = review('m-gandhi').popularBlock.text.text;
     expect(t).toMatch(
       /^Mars is in the first house from your lagna, the fourth from your Moon and the first from Venus\./,
     );
@@ -582,19 +582,36 @@ describe('M9: the popular mangal block states the houses and the classical reaso
     const r = [
       review('synthetic-c'),
       ...SWEEP.filter((x) => x.domains[0]?.decisionRow === 'MAR-00'),
-    ].find((x) => x.popularBlock.text);
-    const t = r?.popularBlock.text?.text ?? '';
+    ].find((x) => x.popularBlock.mangal.present);
+    const t = r?.popularBlock.text.text ?? '';
     expect(t).not.toMatch(/from your lagna/);
     expect(t).toMatch(/which needs the birth time/);
   });
   it('"present" wording is neutral: popular tradition is never said to be classical', () => {
     for (const r of SWEEP) {
-      const t = r.popularBlock.text?.text;
-      if (!t) continue;
+      if (!r.popularBlock.mangal.present) continue;
+      const t = r.popularBlock.text.text;
       expect(t).toMatch(/^Mars is in the /);
       expect(t).toMatch(/Popular tradition counts mangal dosha/);
       if (r.popularBlock.mangal.classical === 'absent' && !r.popularBlock.mangal.inMangalHouse)
         expect(t).toMatch(/does not have it/);
+    }
+  });
+  it('absent from every point: the neutral catalogue line, never an empty block (M4b section 7 item 5)', () => {
+    const absent = SWEEP.filter((r) => !r.popularBlock.mangal.present);
+    expect(absent.length).toBeGreaterThan(0);
+    for (const r of absent) {
+      const t = r.popularBlock.text;
+      expect(t.id).toBe('popular.mangal.absent');
+      expect(t.text).toMatch(
+        /^Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your /,
+      );
+      if (r.popularBlock.mangal.raw.some((x) => x.frame === 'lagna'))
+        expect(t.text).toMatch(
+          /neither Parashara's classical rule \(BPHS 80\.47\) nor the popular/,
+        );
+      else expect(t.text).toMatch(/which needs the birth time/);
+      expect(lintProblems(t.text)).toEqual([]);
     }
   });
 });

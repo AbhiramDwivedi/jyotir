@@ -114,7 +114,8 @@ export interface TimingReport {
 export interface PopularBlock {
   readonly label: Text;
   readonly mangal: PopularMangal;
-  readonly text?: Text;
+  /** popular.mangal.present, or popular.mangal.absent when no point counted has it. */
+  readonly text: Text;
 }
 
 export interface AssembledReport extends Report {
@@ -499,9 +500,15 @@ function frameList(frames: readonly string[], and: string): string {
   );
 }
 
-/** The popular-tradition block (M9): the houses counted, and the classical state with its reason. */
-export function popularText(cat: Catalog, mangal: PopularMangal): Text | undefined {
-  if (!mangal.present) return undefined;
+/**
+ * The popular-tradition block (M9): the houses counted, and the classical state with its reason;
+ * when no point has it, the neutral popular.mangal.absent ('absent', or the lagna not known).
+ */
+export function popularText(cat: Catalog, mangal: PopularMangal): Text {
+  if (!mangal.present)
+    return render(cat, 'popular.mangal.absent', {
+      classical: mangal.classical === 'absent' ? 'absent' : 'unknown',
+    });
   const and = render(cat, 'label.and').text;
   const houses = listOf(
     mangal.raw.map(
@@ -569,7 +576,7 @@ function allTexts(d: readonly DomainReport[], t: readonly TimingReport[], p: Pop
   }
   for (const x of t)
     out.push(x.intro?.text ?? '', ...x.lines.map((l) => `${l.text.text} ${l.why.text}`));
-  if (p.text) out.push(p.text.text);
+  out.push(p.text.text);
   return out;
 }
 
@@ -678,11 +685,10 @@ export function buildReport(
 
   const snapshot = snapshotAt(facts, statedMs);
   const mangal = popularMangal(snapshot, profile);
-  const text = popularText(cat, mangal);
   const popularBlock: PopularBlock = {
     label: render(cat, 'popular.label'),
     mangal,
-    ...(text ? { text } : {}),
+    text: popularText(cat, mangal),
   };
   const timingReports = [
     timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),

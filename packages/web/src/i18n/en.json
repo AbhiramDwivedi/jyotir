@@ -157,7 +157,6 @@
   "readings.moreDetail.one": "More detail: {n} finding counted for less",
   "readings.moreDetail.other": "More detail: {n} findings counted for less",
   "readings.periods": "Periods",
-  "readings.popularAbsent": "Counted from the lagna, the Moon or Venus, Mars is not in the first, fourth, seventh, eighth or twelfth house, so popular tradition does not find mangal dosha in this chart.",
   "readings.failed": "The readings could not be prepared for this chart. The chart details below are complete.",
   "readings.appendix": "Chart details",
   "readings.appendixNote": "The positions, divisional charts, periods and calendar facts the readings rest on.",

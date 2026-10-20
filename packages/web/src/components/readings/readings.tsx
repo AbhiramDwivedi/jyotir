@@ -114,11 +114,8 @@ function Popular({
   glossary: readonly GlossaryEntry[];
 }) {
   const p = report.popularBlock;
-  const text = p.text?.text;
-  const seg = useMemo(
-    () => (text ? (markTerms([text], glossary)[0] ?? [text]) : []),
-    [text, glossary],
-  );
+  const text = p.text.text;
+  const seg = useMemo(() => markTerms([text], glossary)[0] ?? [text], [text, glossary]);
   const match = p.mangal.match;
   return (
     <Card
@@ -130,13 +127,9 @@ function Popular({
         <CardTitle id="popular-heading">{p.label.text}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
-        {text ? (
-          <p className="text-base leading-relaxed">
-            <GlossaryText segments={seg} />
-          </p>
-        ) : (
-          <p className="text-base">{t('readings.popularAbsent')}</p>
-        )}
+        <p className="text-base leading-relaxed" data-testid="popular-text">
+          <GlossaryText segments={seg} />
+        </p>
         {match ? (
           <Why
             ruleKey={`${match.ruleId}@${String(match.ruleVersion)}`}

@@ -86,6 +86,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
     ],
   ],
   [/^popular\.mangal\.present$/, ['houses', 'frames', 'classical', 'reason', 'both']],
+  [/^popular\.mangal\.absent$/, ['classical']],
   [/^popular\.mangal\.from$/, ['first', 'house', 'frame']],
   [/^popular\.mangal\.reason$/, ['conj', 'hasConj', 'asp', 'hasAsp', 'both']],
   [/^summary\.part$/, ['domain', 'part']],
@@ -209,6 +210,7 @@ describe('content coverage (en)', () => {
       'timing.marriage.none',
       'popular.label',
       'popular.mangal.present',
+      'popular.mangal.absent',
     ])
       expect(cat.entries.has(id), id).toBe(true);
   });

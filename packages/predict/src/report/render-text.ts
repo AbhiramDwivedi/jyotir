@@ -37,8 +37,7 @@ export function renderReportText(r: AssembledReport): string {
         out.push('');
       }
   }
-  if (r.popularBlock.text)
-    out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.text.text, '');
+  out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.text.text, '');
   out.push(`Content ${r.contentVersion}; as of ${r.asOf}.`);
   return out.join('\n');
 }
