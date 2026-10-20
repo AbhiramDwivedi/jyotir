@@ -17,7 +17,7 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
   const segs = lagnaSegments(facts);
   const bal = u.dashaBalance;
   return (
-    <Card data-testid="uncertainty">
+    <Card id="uncertainty" className="scroll-mt-4" data-testid="uncertainty">
       <CardHeader>
         <CardTitle>{t('unc.title')}</CardTitle>
         <CardDescription>

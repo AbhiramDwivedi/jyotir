@@ -72,6 +72,8 @@
   --radius-xl: calc(var(--radius) + 4px);
   --font-sans: var(--font-geist-sans), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-lora), var(--font-devanagari), ui-serif, Georgia, serif;
+  /* Sanskrit verses (Why? panels): Noto Sans Devanagari first. */
+  --font-deva: var(--font-devanagari), var(--font-geist-sans), ui-sans-serif, sans-serif;
 
   /* Type scale: body 16px, labels 14px, nothing below 13px (text-xs is raised to 13px). */
   --text-xs: 0.8125rem;
@@ -104,8 +106,15 @@
 }
 
 /* Print / Save as PDF (ADR 0007). Elements marked .print-only exist only on paper. */
-.print-only {
+.print-only,
+.print-only-inline {
   display: none;
+}
+
+/* Readings (M4b): disclosure summaries show their own marker. */
+details.why > summary,
+details.more-detail > summary {
+  list-style-position: inside;
 }
 
 @media print {
@@ -142,6 +151,46 @@
   }
   .print-only {
     display: block !important;
+  }
+  .print-only-inline {
+    display: inline !important;
+  }
+  /* Glossary terms are buttons on screen and plain words on paper; their notes stay closed. */
+  button.glossary-term {
+    display: inline !important;
+    text-decoration: none;
+    font: inherit;
+    color: inherit;
+  }
+  .toggletip-note {
+    display: none !important;
+  }
+  /* Readings print expanded; a Why? panel prints as its source line only. */
+  details.why > summary {
+    list-style: none;
+    color: #444;
+  }
+  details.why[open] > :not(summary) {
+    display: none !important;
+  }
+  details.more-detail > summary {
+    list-style: none;
+    font-weight: 600;
+    color: inherit;
+  }
+  .print-section {
+    break-inside: auto;
+  }
+  .print-appendix {
+    break-before: page;
+  }
+  /*
+   * Print media without the beforeprint hook (emulated print, some PDF converters): closed
+   * <details> still print expanded where ::details-content is supported (Why? panels excepted).
+   */
+  details:not([data-print='closed'])::details-content {
+    content-visibility: visible;
+    display: block;
   }
   main {
     max-width: none !important;

@@ -25,13 +25,14 @@ beforeAll(async () => {
 }, 60_000);
 
 describe('ReportView', () => {
-  it('exact time: header, charts, planets, dasha, panchang; readings placeholder; no uncertainty panel', async () => {
+  it('exact time: header, charts, planets, dasha, panchang; no readings without a reading; no uncertainty panel', async () => {
     render(<ReportView share={NEHRU_SHARE} facts={exact} diagnostics={[]} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Jawaharlal Nehru');
     expect(screen.getByText('Exact time')).toBeTruthy();
     expect(screen.getByText('Lagna Cancer')).toBeTruthy();
     expect(screen.getByText('Moon Cancer')).toBeTruthy();
-    expect(screen.getByText('Readings arrive in the next update.')).toBeTruthy();
+    expect(screen.queryByTestId('readings')).toBeNull();
+    expect(screen.getByRole('heading', { level: 2, name: 'Chart details' })).toBeTruthy();
     expect(screen.queryByTestId('uncertainty')).toBeNull();
     expect(
       screen.getAllByRole('img').map((i) => i.getAttribute('aria-label')?.split(' chart')[0]),

@@ -1,4 +1,6 @@
+import { glossary } from '@jyotir/predict/src/api';
 import type { Metadata } from 'next';
+import { GlossaryList } from '../../components/readings/glossary-list';
 import type { ReactNode } from 'react';
 import { t } from '../../i18n';
 import { SOURCE_URL } from '../../lib/site';
@@ -35,6 +37,12 @@ export default function AboutPage() {
 
       <Section title={t('about.disclaimer')}>
         <p>{t('about.disclaimer.1')}</p>
+      </Section>
+
+      <Section title={t('about.glossary')}>
+        <p>{t('glossary.intro')}</p>
+        {/* Rendered at build time from predict's glossary: no glossary data in the page's JS. */}
+        <GlossaryList entries={glossary('en')} />
       </Section>
 
       <Section title={t('about.privacy')}>

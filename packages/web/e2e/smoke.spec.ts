@@ -42,9 +42,8 @@ test('Nehru 1889-11-14 23:30 LMT, Allahabad: Cancer lagna, Moon in Cancer', asyn
   const house1 = page.getByTestId('chart-D1').locator('g[data-house="1"]');
   await expect(house1).toHaveAttribute('data-sign', '3');
   await expect(house1).toContainText('Mo');
-  await expect(page.getByTestId('readings-placeholder')).toContainText(
-    'Readings arrive in the next update',
-  );
+  await expect(page.getByTestId('domain-marriage').getByTestId('verdict')).toBeVisible();
+  await expect(page.getByTestId('domain-personality').getByTestId('verdict')).toBeVisible();
   // South style toggle
   await page.getByRole('button', { name: 'South Indian' }).click();
   await expect(page.getByTestId('chart-D1').locator('svg[data-chart-style="south"]')).toBeVisible();

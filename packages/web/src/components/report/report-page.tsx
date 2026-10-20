@@ -3,7 +3,7 @@
 import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useState } from 'react';
-import { EngineCrash, engineClient } from '../../lib/engine-client';
+import { EngineCrash, engineClient, type ReadingResult } from '../../lib/engine-client';
 import { friendlyError } from '../../lib/friendly';
 import { decodeShare, encodeShare, toBirthInput, type ShareV1 } from '../../lib/share-link';
 import { Alert } from '../ui/alert';
@@ -19,7 +19,13 @@ type State =
   | { kind: 'bad-link'; error: string }
   | { kind: 'ambiguous'; share: ShareV1; diagnostic: Diagnostic }
   | { kind: 'failed'; message: string; debug: unknown }
-  | { kind: 'ready'; share: ShareV1; facts: FullFacts; diagnostics: readonly Diagnostic[] };
+  | {
+      kind: 'ready';
+      share: ShareV1;
+      facts: FullFacts;
+      diagnostics: readonly Diagnostic[];
+      reading: ReadingResult | undefined;
+    };
 
 /** /report: reads the `#v1:` fragment, computes the facts in the worker, renders the report. */
 export function ReportPage() {
@@ -28,9 +34,9 @@ export function ReportPage() {
   const compute = useCallback(async (share: ShareV1): Promise<void> => {
     setState({ kind: 'loading' });
     try {
-      const r = await engineClient().facts(toBirthInput(share));
+      const { result: r, reading } = await engineClient().compute(toBirthInput(share));
       if (r.ok) {
-        setState({ kind: 'ready', share, facts: r.value, diagnostics: r.diagnostics });
+        setState({ kind: 'ready', share, facts: r.value, diagnostics: r.diagnostics, reading });
         return;
       }
       const amb = ambiguityOf(r.diagnostics);
@@ -119,6 +125,13 @@ export function ReportPage() {
         </div>
       );
     case 'ready':
-      return <ReportView share={state.share} facts={state.facts} diagnostics={state.diagnostics} />;
+      return (
+        <ReportView
+          share={state.share}
+          facts={state.facts}
+          diagnostics={state.diagnostics}
+          reading={state.reading}
+        />
+      );
   }
 }

@@ -25,11 +25,14 @@ import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
 import { PlanetTable } from './planet-table';
-import { ReadingsPlaceholder } from './readings-placeholder';
 import { ShareCard } from './share-card';
 import { UncertaintyPanel } from './uncertainty-panel';
 import { SavePerson } from '../people/save-person';
 import { PrintButton, PrintHeader } from '../print/print-button';
+import type { ReadingResult } from '../../lib/engine-client';
+import { GlossaryList } from '../readings/glossary-list';
+import { Readings } from '../readings/readings';
+import { Alert } from '../ui/alert';
 import { t } from '../../i18n';
 
 export function accuracyBadge(s: ShareV1): string {
@@ -68,10 +71,13 @@ export function ReportView({
   share,
   facts,
   diagnostics,
+  reading,
 }: {
   share: ShareV1;
   facts: FullFacts;
   diagnostics: readonly Diagnostic[];
+  /** The readings built in the worker; absent while a caller has only facts. */
+  reading?: ReadingResult | undefined;
 }) {
   const [style, setStyle] = useState<ChartStyle>('north');
   const at = displayInstant(facts);
@@ -115,135 +121,178 @@ export function ReportView({
         </div>
       </header>
 
-      <ReadingsPlaceholder />
-
       <Notices items={notices(diagnostics)} />
 
-      {share.timeAccuracy !== 'exact' ? (
-        <UncertaintyPanel facts={facts} birthDate={share.localDate} />
+      {reading?.ok ? (
+        <Readings
+          report={reading.report}
+          glossary={reading.glossary}
+          timeExact={share.timeAccuracy === 'exact'}
+        />
+      ) : reading ? (
+        <Alert tone="warning" data-testid="readings-failed">
+          {t('readings.failed')}
+        </Alert>
       ) : null}
 
-      <Card>
-        <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
-          <div>
-            <CardTitle>{t('report.charts')}</CardTitle>
-            <CardDescription>
-              {timeKnown
-                ? share.timeAccuracy === 'exact'
-                  ? t('report.charts.exact')
-                  : t('report.charts.window')
-                : t('report.charts.unknown')}
-            </CardDescription>
-          </div>
-          <div role="group" aria-label={t('report.chartStyle')} className="no-print flex gap-1">
-            {(['north', 'south'] as const).map((s) => (
-              <Button
-                key={s}
-                size="sm"
-                variant={style === s ? 'default' : 'outline'}
-                aria-pressed={style === s}
-                onClick={() => {
-                  setStyle(s);
-                }}
-              >
-                {s === 'north' ? t('chart.north') : t('chart.south')}
-              </Button>
-            ))}
-          </div>
-        </CardHeader>
-        <CardContent className="grid gap-6 md:grid-cols-2">
-          <div className="md:col-span-2 md:mx-auto md:w-1/2" data-testid="chart-D1">
-            <ChartView model={chartModel(facts, 'D1', at)} style={style} moonSign={moonSign} />
-          </div>
-          <div data-testid="chart-D9">
-            <ChartView model={chartModel(facts, 'D9', at)} style={style} moonSign={moonSign} />
-          </div>
-          <div data-testid="chart-D10">
-            <ChartView model={chartModel(facts, 'D10', at)} style={style} moonSign={moonSign} />
-          </div>
-        </CardContent>
-      </Card>
+      <section
+        aria-labelledby="appendix-heading"
+        className="print-section print-appendix flex flex-col gap-6"
+        data-testid="chart-details"
+      >
+        <div className="flex flex-col gap-1">
+          <h2 id="appendix-heading" className="font-serif text-2xl font-semibold sm:text-3xl">
+            {t('readings.appendix')}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t('readings.appendixNote')}</p>
+        </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('report.planets')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
-        </CardContent>
-      </Card>
+        {share.timeAccuracy !== 'exact' ? (
+          <UncertaintyPanel facts={facts} birthDate={share.localDate} />
+        ) : null}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('report.dasha')}</CardTitle>
-          <CardDescription>{t('report.dasha.note')}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <DashaTimeline
-            tree={dashaTree(facts, at)}
-            current={current}
-            asOf={fmtDate(share.asOf)}
-            asOfIso={share.asOf}
-          />
-        </CardContent>
-      </Card>
+        <Card>
+          <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
+            <div>
+              <CardTitle>{t('report.charts')}</CardTitle>
+              <CardDescription>
+                {timeKnown
+                  ? share.timeAccuracy === 'exact'
+                    ? t('report.charts.exact')
+                    : t('report.charts.window')
+                  : t('report.charts.unknown')}
+              </CardDescription>
+            </div>
+            <div role="group" aria-label={t('report.chartStyle')} className="no-print flex gap-1">
+              {(['north', 'south'] as const).map((s) => (
+                <Button
+                  key={s}
+                  size="sm"
+                  variant={style === s ? 'default' : 'outline'}
+                  aria-pressed={style === s}
+                  onClick={() => {
+                    setStyle(s);
+                  }}
+                >
+                  {s === 'north' ? t('chart.north') : t('chart.south')}
+                </Button>
+              ))}
+            </div>
+          </CardHeader>
+          <CardContent className="grid gap-6 md:grid-cols-2">
+            <div className="md:col-span-2 md:mx-auto md:w-1/2" data-testid="chart-D1">
+              <ChartView model={chartModel(facts, 'D1', at)} style={style} moonSign={moonSign} />
+            </div>
+            <div data-testid="chart-D9">
+              <ChartView model={chartModel(facts, 'D9', at)} style={style} moonSign={moonSign} />
+            </div>
+            <div data-testid="chart-D10">
+              <ChartView model={chartModel(facts, 'D10', at)} style={style} moonSign={moonSign} />
+            </div>
+          </CardContent>
+        </Card>
 
-      <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>{t('report.panchang')}</CardTitle>
+            <CardTitle>{t('report.planets')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <KeyValue
-              caption={t('report.panchang')}
-              rows={[
-                [
-                  t('report.tithi'),
-                  t('report.tithiValue', {
-                    tithi: panchang.tithiName,
-                    paksha:
-                      panchang.tithi.paksha === 'shukla' ? t('report.shukla') : t('report.krishna'),
-                  }),
-                ],
-                [t('report.vara'), panchang.vara],
-                [t('report.nakshatra'), NAKSHATRAS[panchang.nakshatra.index]],
-                [t('report.yoga'), panchang.yogaName],
-                [t('report.karana'), panchang.karana.name],
-                [t('report.sunrise'), fmtLocal(localSunrise)],
-              ]}
+            <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('report.dasha')}</CardTitle>
+            <CardDescription>{t('report.dasha.note')}</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <DashaTimeline
+              tree={dashaTree(facts, at)}
+              current={current}
+              asOf={fmtDate(share.asOf)}
+              asOfIso={share.asOf}
             />
           </CardContent>
         </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>{t('report.avakhada')}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <KeyValue
-              caption={t('report.avakhada.caption')}
-              rows={[
-                [
-                  t('report.rashi'),
-                  t('report.rashiValue', { sign: SIGNS[avakhada.rashi], lord: avakhada.rashiLord }),
-                ],
-                [
-                  t('report.nakshatra'),
-                  t('report.nakshatraValue', {
-                    nakshatra: NAKSHATRAS[avakhada.nakshatra],
-                    pada: avakhada.pada,
-                    lord: avakhada.nakshatraLord,
-                  }),
-                ],
-                [t('report.varna'), avakhada.varna],
-                [t('report.vashya'), avakhada.vashya],
-                [t('report.yoni'), avakhada.yoni],
-                [t('report.gana'), avakhada.gana],
-                [t('report.nadi'), avakhada.nadi],
-              ]}
-            />
-          </CardContent>
-        </Card>
-      </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('report.panchang')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <KeyValue
+                caption={t('report.panchang')}
+                rows={[
+                  [
+                    t('report.tithi'),
+                    t('report.tithiValue', {
+                      tithi: panchang.tithiName,
+                      paksha:
+                        panchang.tithi.paksha === 'shukla'
+                          ? t('report.shukla')
+                          : t('report.krishna'),
+                    }),
+                  ],
+                  [t('report.vara'), panchang.vara],
+                  [t('report.nakshatra'), NAKSHATRAS[panchang.nakshatra.index]],
+                  [t('report.yoga'), panchang.yogaName],
+                  [t('report.karana'), panchang.karana.name],
+                  [t('report.sunrise'), fmtLocal(localSunrise)],
+                ]}
+              />
+            </CardContent>
+          </Card>
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('report.avakhada')}</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <KeyValue
+                caption={t('report.avakhada.caption')}
+                rows={[
+                  [
+                    t('report.rashi'),
+                    t('report.rashiValue', {
+                      sign: SIGNS[avakhada.rashi],
+                      lord: avakhada.rashiLord,
+                    }),
+                  ],
+                  [
+                    t('report.nakshatra'),
+                    t('report.nakshatraValue', {
+                      nakshatra: NAKSHATRAS[avakhada.nakshatra],
+                      pada: avakhada.pada,
+                      lord: avakhada.nakshatraLord,
+                    }),
+                  ],
+                  [t('report.varna'), avakhada.varna],
+                  [t('report.vashya'), avakhada.vashya],
+                  [t('report.yoni'), avakhada.yoni],
+                  [t('report.gana'), avakhada.gana],
+                  [t('report.nadi'), avakhada.nadi],
+                ]}
+              />
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {reading?.ok && reading.glossary.length > 0 ? (
+        <section
+          id="glossary"
+          aria-labelledby="glossary-heading"
+          className="print-section flex flex-col gap-3"
+          data-testid="glossary"
+        >
+          <h2 id="glossary-heading" className="font-serif text-2xl font-semibold sm:text-3xl">
+            {t('glossary.heading')}
+          </h2>
+          <p className="text-sm text-muted-foreground">{t('glossary.intro')}</p>
+          <GlossaryList entries={reading.glossary} />
+        </section>
+      ) : null}
 
       <ShareCard share={share} />
 

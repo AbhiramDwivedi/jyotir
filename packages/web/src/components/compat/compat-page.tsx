@@ -16,6 +16,7 @@ import { birthLine, provenanceLine } from '../report/report-view';
 import { Alert } from '../ui/alert';
 import { CompatView } from './compat-view';
 import { PairShareCard } from './pair-share-card';
+import { PersonReadings } from './person-readings';
 import { PartnerPicker } from './partner-picker';
 
 type Role = 'groom' | 'bride';
@@ -174,6 +175,7 @@ export function CompatibilityPage() {
             <PrintButton />
           </div>
           <CompatView model={model} names={names} />
+          <PersonReadings pair={calc.pair} names={names} />
           <PairShareCard pair={calc.pair} />
           <p className="text-sm text-muted-foreground" data-testid="provenance">
             {provenanceLine(calc.groom)}
