@@ -1,0 +1,1562 @@
+{
+  "provenance": {
+    "fingerprint": "979918ff2c156e00",
+    "engineVersion": "0.1.0-m2a",
+    "seVersion": "2.10.03",
+    "ephemeris": "moshier",
+    "ayanamsa": "lahiri",
+    "node": "mean",
+    "tzdbVersion": "none",
+    "profile": "north-indian@1"
+  },
+  "resolved": {
+    "utc": "1861-05-06T20:57:34Z",
+    "jdUt": 2400902.373310185,
+    "offsetSec": 21206,
+    "offsetSource": "lmt",
+    "tzdbVersion": "none",
+    "window": ["1861-05-06T20:57:34Z", "1861-05-06T20:57:34Z"],
+    "warnings": [
+      {
+        "code": "LMT_USED",
+        "severity": "info",
+        "message": "Local mean time for longitude 88.36: +05:53:26",
+        "path": "/place/lmt",
+        "data": { "offsetSec": 21206, "offset": "+05:53:26" }
+      }
+    ]
+  },
+  "lagnaFrame": [
+    {
+      "fromUtc": "1861-05-06T20:57:34Z",
+      "toUtc": "1861-05-06T20:57:34Z",
+      "value": {
+        "lagna": {
+          "lon": 334.6783137492192,
+          "sign": 11,
+          "degInSign": 4.678313749219228,
+          "nakshatra": 25,
+          "pada": 1,
+          "margin": {
+            "deg": 1.344980415885857,
+            "minutes": 4.037603267661549,
+            "boundary": "nakshatra"
+          }
+        },
+        "houses": [
+          { "num": 1, "sign": 11, "lord": "Jupiter", "occupants": ["Moon"] },
+          { "num": 2, "sign": 0, "lord": "Mars", "occupants": ["Sun", "Mercury", "Venus"] },
+          { "num": 3, "sign": 1, "lord": "Venus", "occupants": [] },
+          { "num": 4, "sign": 2, "lord": "Mercury", "occupants": ["Mars", "Ketu"] },
+          { "num": 5, "sign": 3, "lord": "Moon", "occupants": ["Jupiter"] },
+          { "num": 6, "sign": 4, "lord": "Sun", "occupants": ["Saturn"] },
+          { "num": 7, "sign": 5, "lord": "Mercury", "occupants": [] },
+          { "num": 8, "sign": 6, "lord": "Venus", "occupants": [] },
+          { "num": 9, "sign": 7, "lord": "Mars", "occupants": [] },
+          { "num": 10, "sign": 8, "lord": "Jupiter", "occupants": ["Rahu"] },
+          { "num": 11, "sign": 9, "lord": "Saturn", "occupants": [] },
+          { "num": 12, "sign": 10, "lord": "Saturn", "occupants": [] }
+        ],
+        "lordship": {
+          "Sun": [6],
+          "Moon": [5],
+          "Mars": [2, 9],
+          "Mercury": [4, 7],
+          "Jupiter": [1, 10],
+          "Venus": [3, 8],
+          "Saturn": [11, 12],
+          "Rahu": [],
+          "Ketu": []
+        },
+        "planetHouses": {
+          "Sun": 2,
+          "Moon": 1,
+          "Mars": 4,
+          "Mercury": 2,
+          "Jupiter": 5,
+          "Venus": 2,
+          "Saturn": 6,
+          "Rahu": 10,
+          "Ketu": 4
+        }
+      }
+    }
+  ],
+  "planets": {
+    "Sun": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 24.336635130354026,
+          "sign": 0,
+          "degInSign": 24.336635130354026,
+          "nakshatra": 1,
+          "pada": 4,
+          "graha": "Sun",
+          "speed": 0.967061620108673,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "exalted", "basis": "naisargika" },
+          "margin": { "deg": 1.0033017970206912, "minutes": 1493.9633190565892, "boundary": "pada" }
+        }
+      }
+    ],
+    "Moon": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 350.53607965852717,
+          "sign": 11,
+          "degInSign": 20.53607965852717,
+          "nakshatra": 26,
+          "pada": 2,
+          "graha": "Moon",
+          "speed": 11.849146823898701,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "neutral", "basis": "naisargika" },
+          "margin": { "deg": 0.5360796585271526, "minutes": 65.14854780279488, "boundary": "pada" }
+        }
+      }
+    ],
+    "Mars": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 60.14679857167286,
+          "sign": 2,
+          "degInSign": 0.1467985716728606,
+          "nakshatra": 4,
+          "pada": 3,
+          "graha": "Mars",
+          "speed": 0.6508576643417323,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "enemy", "basis": "naisargika" },
+          "margin": { "deg": 0.14679857167286592, "minutes": 324.7867464581884, "boundary": "sign" }
+        }
+      }
+    ],
+    "Mercury": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 7.83854750744748,
+          "sign": 0,
+          "degInSign": 7.83854750744748,
+          "nakshatra": 0,
+          "pada": 3,
+          "graha": "Mercury",
+          "speed": 1.8244120994726503,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "neutral", "basis": "naisargika" },
+          "margin": { "deg": 1.1718808407808132, "minutes": 924.9601069912595, "boundary": "pada" }
+        }
+      }
+    ],
+    "Jupiter": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 115.9462008395395,
+          "sign": 3,
+          "degInSign": 25.9462008395395,
+          "nakshatra": 8,
+          "pada": 3,
+          "graha": "Jupiter",
+          "speed": 0.07073724919631448,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "exalted", "basis": "naisargika" },
+          "margin": { "deg": 0.7204658271271807, "minutes": 14666.541360463221, "boundary": "pada" }
+        }
+      }
+    ],
+    "Venus": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 23.057444687659757,
+          "sign": 0,
+          "degInSign": 23.057444687659757,
+          "nakshatra": 1,
+          "pada": 3,
+          "graha": "Venus",
+          "speed": 1.2322933281465007,
+          "retro": false,
+          "combust": true,
+          "dignity": { "state": "neutral", "basis": "naisargika" },
+          "margin": {
+            "deg": 0.27588864567357874,
+            "minutes": 322.39048990673666,
+            "boundary": "pada"
+          }
+        }
+      }
+    ],
+    "Saturn": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 130.74307109350153,
+          "sign": 4,
+          "degInSign": 10.743071093501527,
+          "nakshatra": 9,
+          "pada": 4,
+          "graha": "Saturn",
+          "speed": 0.0041018873345278605,
+          "retro": false,
+          "combust": false,
+          "dignity": { "state": "enemy", "basis": "naisargika" },
+          "margin": { "deg": 0.7430710935015128, "minutes": 260860.98602348406, "boundary": "pada" }
+        }
+      }
+    ],
+    "Rahu": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 264.84547717505416,
+          "sign": 8,
+          "degInSign": 24.845477175054157,
+          "nakshatra": 19,
+          "pada": 4,
+          "graha": "Rahu",
+          "speed": -0.052992171322820344,
+          "retro": true,
+          "combust": false,
+          "dignity": { "state": "none", "basis": "naisargika" },
+          "margin": { "deg": 1.512143841720833, "minutes": 41090.732418059924, "boundary": "pada" }
+        }
+      }
+    ],
+    "Ketu": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "lon": 84.84547717505416,
+          "sign": 2,
+          "degInSign": 24.845477175054157,
+          "nakshatra": 6,
+          "pada": 2,
+          "graha": "Ketu",
+          "speed": -0.052992171322820344,
+          "retro": true,
+          "combust": false,
+          "dignity": { "state": "none", "basis": "naisargika" },
+          "margin": { "deg": 1.512143841720821, "minutes": 41090.732418059604, "boundary": "pada" }
+        }
+      }
+    ]
+  },
+  "vargas": {
+    "D1": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "varga": "D1",
+          "lagnaSign": 11,
+          "signs": {
+            "Sun": 0,
+            "Moon": 11,
+            "Mars": 2,
+            "Mercury": 0,
+            "Jupiter": 3,
+            "Venus": 0,
+            "Saturn": 4,
+            "Rahu": 8,
+            "Ketu": 2
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": { "deg": 5.663364869645976, "minutes": 8433.015272981016, "boundary": "sign" },
+            "Moon": { "deg": 9.463920341472836, "minutes": 1150.1288231347003, "boundary": "sign" },
+            "Mars": {
+              "deg": 0.14679857167286592,
+              "minutes": 324.7867464581884,
+              "boundary": "sign"
+            },
+            "Mercury": {
+              "deg": 7.838547507447481,
+              "minutes": 6186.9291559659405,
+              "boundary": "sign"
+            },
+            "Jupiter": {
+              "deg": 4.053799160460501,
+              "minutes": 82523.29370149245,
+              "boundary": "sign"
+            },
+            "Venus": { "deg": 6.942555312340243, "minutes": 8112.743468965229, "boundary": "sign" },
+            "Saturn": {
+              "deg": 10.743071093501522,
+              "minutes": 3771440.0989082353,
+              "boundary": "sign"
+            },
+            "Rahu": { "deg": 5.154522824945822, "minutes": 140068.10218636165, "boundary": "sign" },
+            "Ketu": { "deg": 5.154522824945849, "minutes": 140068.10218636238, "boundary": "sign" },
+            "Lagna": {
+              "deg": 4.6783137492192495,
+              "minutes": 14.044200687154571,
+              "boundary": "sign"
+            }
+          }
+        }
+      }
+    ],
+    "D9": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "varga": "D9",
+          "lagnaSign": 4,
+          "signs": {
+            "Sun": 7,
+            "Moon": 9,
+            "Mars": 6,
+            "Mercury": 2,
+            "Jupiter": 10,
+            "Venus": 6,
+            "Saturn": 3,
+            "Rahu": 7,
+            "Ketu": 1
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.0033017970206912,
+              "minutes": 1493.9633190565892,
+              "boundary": "navamsa"
+            },
+            "Moon": {
+              "deg": 0.5360796585271526,
+              "minutes": 65.14854780279488,
+              "boundary": "navamsa"
+            },
+            "Mars": {
+              "deg": 0.14679857167286298,
+              "minutes": 324.7867464581819,
+              "boundary": "navamsa"
+            },
+            "Mercury": {
+              "deg": 1.1718808407808132,
+              "minutes": 924.9601069912595,
+              "boundary": "navamsa"
+            },
+            "Jupiter": {
+              "deg": 0.7204658271271807,
+              "minutes": 14666.541360463221,
+              "boundary": "navamsa"
+            },
+            "Venus": {
+              "deg": 0.27588864567357874,
+              "minutes": 322.39048990673666,
+              "boundary": "navamsa"
+            },
+            "Saturn": {
+              "deg": 0.7430710935015128,
+              "minutes": 260860.98602348406,
+              "boundary": "navamsa"
+            },
+            "Rahu": {
+              "deg": 1.512143841720833,
+              "minutes": 41090.732418059924,
+              "boundary": "navamsa"
+            },
+            "Ketu": {
+              "deg": 1.512143841720821,
+              "minutes": 41090.732418059604,
+              "boundary": "navamsa"
+            },
+            "Lagna": {
+              "deg": 1.344980415885857,
+              "minutes": 4.037603267661549,
+              "boundary": "navamsa"
+            }
+          }
+        }
+      }
+    ],
+    "D10": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": {
+          "varga": "D10",
+          "lagnaSign": 8,
+          "signs": {
+            "Sun": 8,
+            "Moon": 1,
+            "Mars": 2,
+            "Mercury": 2,
+            "Jupiter": 7,
+            "Venus": 7,
+            "Saturn": 7,
+            "Rahu": 4,
+            "Ketu": 10
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 0.33663513035402737,
+              "minutes": 501.26545985283275,
+              "boundary": "dasamsa"
+            },
+            "Moon": {
+              "deg": 0.46392034147281436,
+              "minutes": 56.37918929095074,
+              "boundary": "dasamsa"
+            },
+            "Mars": {
+              "deg": 0.1467985716728606,
+              "minutes": 324.78674645817665,
+              "boundary": "dasamsa"
+            },
+            "Mercury": {
+              "deg": 1.1614524925525207,
+              "minutes": 916.7290601498788,
+              "boundary": "dasamsa"
+            },
+            "Jupiter": {
+              "deg": 1.0537991604604926,
+              "minutes": 21452.216594565736,
+              "boundary": "dasamsa"
+            },
+            "Venus": {
+              "deg": 0.9425553123402421,
+              "minutes": 1101.4257878125825,
+              "boundary": "dasamsa"
+            },
+            "Saturn": {
+              "deg": 1.256928906498473,
+              "minutes": 441254.8365534605,
+              "boundary": "dasamsa"
+            },
+            "Rahu": {
+              "deg": 0.8454771750541568,
+              "minutes": 22974.848957617476,
+              "boundary": "dasamsa"
+            },
+            "Ketu": {
+              "deg": 0.8454771750541568,
+              "minutes": 22974.848957617476,
+              "boundary": "dasamsa"
+            },
+            "Lagna": {
+              "deg": 1.3216862507807718,
+              "minutes": 3.9676746679326134,
+              "boundary": "dasamsa"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "aspects": [
+    {
+      "fromUtc": "1861-05-06T20:57:34Z",
+      "toUtc": "1861-05-06T20:57:34Z",
+      "value": [
+        { "from": "Sun", "target": { "kind": "sign", "sign": 6 }, "kind": 7 },
+        { "from": "Moon", "target": { "kind": "sign", "sign": 5 }, "kind": 7 },
+        { "from": "Mars", "target": { "kind": "sign", "sign": 5 }, "kind": 4 },
+        { "from": "Mars", "target": { "kind": "sign", "sign": 8 }, "kind": 7 },
+        { "from": "Mars", "target": { "kind": "graha", "graha": "Rahu" }, "kind": 7 },
+        { "from": "Mars", "target": { "kind": "sign", "sign": 9 }, "kind": 8 },
+        { "from": "Mercury", "target": { "kind": "sign", "sign": 6 }, "kind": 7 },
+        { "from": "Jupiter", "target": { "kind": "sign", "sign": 7 }, "kind": 5 },
+        { "from": "Jupiter", "target": { "kind": "sign", "sign": 9 }, "kind": 7 },
+        { "from": "Jupiter", "target": { "kind": "sign", "sign": 11 }, "kind": 9 },
+        { "from": "Jupiter", "target": { "kind": "graha", "graha": "Moon" }, "kind": 9 },
+        { "from": "Venus", "target": { "kind": "sign", "sign": 6 }, "kind": 7 },
+        { "from": "Saturn", "target": { "kind": "sign", "sign": 6 }, "kind": 3 },
+        { "from": "Saturn", "target": { "kind": "sign", "sign": 10 }, "kind": 7 },
+        { "from": "Saturn", "target": { "kind": "sign", "sign": 1 }, "kind": 10 },
+        { "from": "Rahu", "target": { "kind": "sign", "sign": 2 }, "kind": 7 },
+        { "from": "Rahu", "target": { "kind": "graha", "graha": "Mars" }, "kind": 7 },
+        { "from": "Rahu", "target": { "kind": "graha", "graha": "Ketu" }, "kind": 7 },
+        { "from": "Ketu", "target": { "kind": "sign", "sign": 8 }, "kind": 7 },
+        { "from": "Ketu", "target": { "kind": "graha", "graha": "Rahu" }, "kind": 7 }
+      ]
+    }
+  ],
+  "conjunctions": [
+    {
+      "fromUtc": "1861-05-06T20:57:34Z",
+      "toUtc": "1861-05-06T20:57:34Z",
+      "value": [
+        ["Sun", "Mercury", "Venus"],
+        ["Mars", "Ketu"]
+      ]
+    }
+  ],
+  "paksha": [
+    { "fromUtc": "1861-05-06T20:57:34Z", "toUtc": "1861-05-06T20:57:34Z", "value": "krishna" }
+  ],
+  "dasha": {
+    "balance": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": { "lord": "Mercury", "yearsMin": 12.06649843537788, "yearsMax": 12.06649843537788 }
+      }
+    ],
+    "periods": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": [
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1856-05-30T21:53:05.024Z",
+              "latest": "1856-05-30T21:53:05.024Z"
+            },
+            "end": { "earliest": "1873-05-31T03:53:05.024Z", "latest": "1873-05-31T03:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1856-05-30T21:53:05.024Z",
+              "latest": "1856-05-30T21:53:05.024Z"
+            },
+            "end": { "earliest": "1858-10-27T13:20:05.024Z", "latest": "1858-10-27T13:20:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1858-10-27T13:20:05.024Z",
+              "latest": "1858-10-27T13:20:05.024Z"
+            },
+            "end": { "earliest": "1859-10-24T18:17:05.024Z", "latest": "1859-10-24T18:17:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1859-10-24T18:17:05.024Z",
+              "latest": "1859-10-24T18:17:05.024Z"
+            },
+            "end": { "earliest": "1862-08-24T15:17:05.024Z", "latest": "1862-08-24T15:17:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1862-08-24T15:17:05.024Z",
+              "latest": "1862-08-24T15:17:05.024Z"
+            },
+            "end": { "earliest": "1863-07-01T02:23:05.024Z", "latest": "1863-07-01T02:23:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1863-07-01T02:23:05.024Z",
+              "latest": "1863-07-01T02:23:05.024Z"
+            },
+            "end": { "earliest": "1864-11-29T12:53:05.024Z", "latest": "1864-11-29T12:53:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1864-11-29T12:53:05.024Z",
+              "latest": "1864-11-29T12:53:05.024Z"
+            },
+            "end": { "earliest": "1865-11-26T17:50:05.024Z", "latest": "1865-11-26T17:50:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1865-11-26T17:50:05.024Z",
+              "latest": "1865-11-26T17:50:05.024Z"
+            },
+            "end": { "earliest": "1868-06-15T03:08:05.024Z", "latest": "1868-06-15T03:08:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1868-06-15T03:08:05.024Z",
+              "latest": "1868-06-15T03:08:05.024Z"
+            },
+            "end": { "earliest": "1870-09-21T00:44:05.024Z", "latest": "1870-09-21T00:44:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1870-09-21T00:44:05.024Z",
+              "latest": "1870-09-21T00:44:05.024Z"
+            },
+            "end": { "earliest": "1873-05-31T03:53:05.024Z", "latest": "1873-05-31T03:53:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1873-05-31T03:53:05.024Z",
+              "latest": "1873-05-31T03:53:05.024Z"
+            },
+            "end": { "earliest": "1880-05-30T21:53:05.024Z", "latest": "1880-05-30T21:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1873-05-31T03:53:05.024Z",
+              "latest": "1873-05-31T03:53:05.024Z"
+            },
+            "end": { "earliest": "1873-10-27T07:20:05.024Z", "latest": "1873-10-27T07:20:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1873-10-27T07:20:05.024Z",
+              "latest": "1873-10-27T07:20:05.024Z"
+            },
+            "end": { "earliest": "1874-12-27T10:20:05.024Z", "latest": "1874-12-27T10:20:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1874-12-27T10:20:05.024Z",
+              "latest": "1874-12-27T10:20:05.024Z"
+            },
+            "end": { "earliest": "1875-05-04T06:26:05.024Z", "latest": "1875-05-04T06:26:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1875-05-04T06:26:05.024Z",
+              "latest": "1875-05-04T06:26:05.024Z"
+            },
+            "end": { "earliest": "1875-12-03T07:56:05.024Z", "latest": "1875-12-03T07:56:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1875-12-03T07:56:05.024Z",
+              "latest": "1875-12-03T07:56:05.024Z"
+            },
+            "end": { "earliest": "1876-04-30T11:23:05.024Z", "latest": "1876-04-30T11:23:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1876-04-30T11:23:05.024Z",
+              "latest": "1876-04-30T11:23:05.024Z"
+            },
+            "end": { "earliest": "1877-05-18T23:41:05.024Z", "latest": "1877-05-18T23:41:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1877-05-18T23:41:05.024Z",
+              "latest": "1877-05-18T23:41:05.024Z"
+            },
+            "end": { "earliest": "1878-04-24T21:17:05.024Z", "latest": "1878-04-24T21:17:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1878-04-24T21:17:05.024Z",
+              "latest": "1878-04-24T21:17:05.024Z"
+            },
+            "end": { "earliest": "1879-06-03T16:56:05.024Z", "latest": "1879-06-03T16:56:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1879-06-03T16:56:05.024Z",
+              "latest": "1879-06-03T16:56:05.024Z"
+            },
+            "end": { "earliest": "1880-05-30T21:53:05.024Z", "latest": "1880-05-30T21:53:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1880-05-30T21:53:05.024Z",
+              "latest": "1880-05-30T21:53:05.024Z"
+            },
+            "end": { "earliest": "1900-05-31T21:53:05.024Z", "latest": "1900-05-31T21:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1880-05-30T21:53:05.024Z",
+              "latest": "1880-05-30T21:53:05.024Z"
+            },
+            "end": { "earliest": "1883-09-30T09:53:05.024Z", "latest": "1883-09-30T09:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1883-09-30T09:53:05.024Z",
+              "latest": "1883-09-30T09:53:05.024Z"
+            },
+            "end": { "earliest": "1884-09-29T15:53:05.024Z", "latest": "1884-09-29T15:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1884-09-29T15:53:05.024Z",
+              "latest": "1884-09-29T15:53:05.024Z"
+            },
+            "end": { "earliest": "1886-05-31T09:53:05.024Z", "latest": "1886-05-31T09:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1886-05-31T09:53:05.024Z",
+              "latest": "1886-05-31T09:53:05.024Z"
+            },
+            "end": { "earliest": "1887-07-31T12:53:05.024Z", "latest": "1887-07-31T12:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1887-07-31T12:53:05.024Z",
+              "latest": "1887-07-31T12:53:05.024Z"
+            },
+            "end": { "earliest": "1890-07-31T06:53:05.024Z", "latest": "1890-07-31T06:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1890-07-31T06:53:05.024Z",
+              "latest": "1890-07-31T06:53:05.024Z"
+            },
+            "end": { "earliest": "1893-03-31T06:53:05.024Z", "latest": "1893-03-31T06:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1893-03-31T06:53:05.024Z",
+              "latest": "1893-03-31T06:53:05.024Z"
+            },
+            "end": { "earliest": "1896-05-30T21:53:05.024Z", "latest": "1896-05-30T21:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1896-05-30T21:53:05.024Z",
+              "latest": "1896-05-30T21:53:05.024Z"
+            },
+            "end": { "earliest": "1899-03-31T18:53:05.024Z", "latest": "1899-03-31T18:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1899-03-31T18:53:05.024Z",
+              "latest": "1899-03-31T18:53:05.024Z"
+            },
+            "end": { "earliest": "1900-05-31T21:53:05.024Z", "latest": "1900-05-31T21:53:05.024Z" },
+            "parentLords": ["Venus"]
+          },
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1900-05-31T21:53:05.024Z",
+              "latest": "1900-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1906-06-01T09:53:05.024Z", "latest": "1906-06-01T09:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1900-05-31T21:53:05.024Z",
+              "latest": "1900-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1900-09-18T11:41:05.024Z", "latest": "1900-09-18T11:41:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1900-09-18T11:41:05.024Z",
+              "latest": "1900-09-18T11:41:05.024Z"
+            },
+            "end": { "earliest": "1901-03-20T02:41:05.024Z", "latest": "1901-03-20T02:41:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1901-03-20T02:41:05.024Z",
+              "latest": "1901-03-20T02:41:05.024Z"
+            },
+            "end": { "earliest": "1901-07-25T22:47:05.024Z", "latest": "1901-07-25T22:47:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1901-07-25T22:47:05.024Z",
+              "latest": "1901-07-25T22:47:05.024Z"
+            },
+            "end": { "earliest": "1902-06-19T16:11:05.024Z", "latest": "1902-06-19T16:11:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1902-06-19T16:11:05.024Z",
+              "latest": "1902-06-19T16:11:05.024Z"
+            },
+            "end": { "earliest": "1903-04-07T20:59:05.024Z", "latest": "1903-04-07T20:59:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1903-04-07T20:59:05.024Z",
+              "latest": "1903-04-07T20:59:05.024Z"
+            },
+            "end": { "earliest": "1904-03-19T20:41:05.024Z", "latest": "1904-03-19T20:41:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1904-03-19T20:41:05.024Z",
+              "latest": "1904-03-19T20:41:05.024Z"
+            },
+            "end": { "earliest": "1905-01-24T07:47:05.024Z", "latest": "1905-01-24T07:47:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1905-01-24T07:47:05.024Z",
+              "latest": "1905-01-24T07:47:05.024Z"
+            },
+            "end": { "earliest": "1905-06-01T03:53:05.024Z", "latest": "1905-06-01T03:53:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1905-06-01T03:53:05.024Z",
+              "latest": "1905-06-01T03:53:05.024Z"
+            },
+            "end": { "earliest": "1906-06-01T09:53:05.024Z", "latest": "1906-06-01T09:53:05.024Z" },
+            "parentLords": ["Sun"]
+          },
+          {
+            "level": "MD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1906-06-01T09:53:05.024Z",
+              "latest": "1906-06-01T09:53:05.024Z"
+            },
+            "end": { "earliest": "1916-05-31T21:53:05.024Z", "latest": "1916-05-31T21:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1906-06-01T09:53:05.024Z",
+              "latest": "1906-06-01T09:53:05.024Z"
+            },
+            "end": { "earliest": "1907-04-01T18:53:05.024Z", "latest": "1907-04-01T18:53:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1907-04-01T18:53:05.024Z",
+              "latest": "1907-04-01T18:53:05.024Z"
+            },
+            "end": { "earliest": "1907-10-31T20:23:05.024Z", "latest": "1907-10-31T20:23:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1907-10-31T20:23:05.024Z",
+              "latest": "1907-10-31T20:23:05.024Z"
+            },
+            "end": { "earliest": "1909-05-01T17:23:05.024Z", "latest": "1909-05-01T17:23:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1909-05-01T17:23:05.024Z",
+              "latest": "1909-05-01T17:23:05.024Z"
+            },
+            "end": { "earliest": "1910-08-31T17:23:05.024Z", "latest": "1910-08-31T17:23:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1910-08-31T17:23:05.024Z",
+              "latest": "1910-08-31T17:23:05.024Z"
+            },
+            "end": { "earliest": "1912-04-01T00:53:05.024Z", "latest": "1912-04-01T00:53:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1912-04-01T00:53:05.024Z",
+              "latest": "1912-04-01T00:53:05.024Z"
+            },
+            "end": { "earliest": "1913-08-31T11:23:05.024Z", "latest": "1913-08-31T11:23:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1913-08-31T11:23:05.024Z",
+              "latest": "1913-08-31T11:23:05.024Z"
+            },
+            "end": { "earliest": "1914-04-01T12:53:05.024Z", "latest": "1914-04-01T12:53:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1914-04-01T12:53:05.024Z",
+              "latest": "1914-04-01T12:53:05.024Z"
+            },
+            "end": { "earliest": "1915-12-01T06:53:05.024Z", "latest": "1915-12-01T06:53:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1915-12-01T06:53:05.024Z",
+              "latest": "1915-12-01T06:53:05.024Z"
+            },
+            "end": { "earliest": "1916-05-31T21:53:05.024Z", "latest": "1916-05-31T21:53:05.024Z" },
+            "parentLords": ["Moon"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1916-05-31T21:53:05.024Z",
+              "latest": "1916-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1923-06-01T15:53:05.024Z", "latest": "1923-06-01T15:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1916-05-31T21:53:05.024Z",
+              "latest": "1916-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1916-10-28T01:20:05.024Z", "latest": "1916-10-28T01:20:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1916-10-28T01:20:05.024Z",
+              "latest": "1916-10-28T01:20:05.024Z"
+            },
+            "end": { "earliest": "1917-11-15T13:38:05.024Z", "latest": "1917-11-15T13:38:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1917-11-15T13:38:05.024Z",
+              "latest": "1917-11-15T13:38:05.024Z"
+            },
+            "end": { "earliest": "1918-10-22T11:14:05.024Z", "latest": "1918-10-22T11:14:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1918-10-22T11:14:05.024Z",
+              "latest": "1918-10-22T11:14:05.024Z"
+            },
+            "end": { "earliest": "1919-12-01T06:53:05.024Z", "latest": "1919-12-01T06:53:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1919-12-01T06:53:05.024Z",
+              "latest": "1919-12-01T06:53:05.024Z"
+            },
+            "end": { "earliest": "1920-11-27T11:50:05.024Z", "latest": "1920-11-27T11:50:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1920-11-27T11:50:05.024Z",
+              "latest": "1920-11-27T11:50:05.024Z"
+            },
+            "end": { "earliest": "1921-04-25T15:17:05.024Z", "latest": "1921-04-25T15:17:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1921-04-25T15:17:05.024Z",
+              "latest": "1921-04-25T15:17:05.024Z"
+            },
+            "end": { "earliest": "1922-06-25T18:17:05.024Z", "latest": "1922-06-25T18:17:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1922-06-25T18:17:05.024Z",
+              "latest": "1922-06-25T18:17:05.024Z"
+            },
+            "end": { "earliest": "1922-10-31T14:23:05.024Z", "latest": "1922-10-31T14:23:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1922-10-31T14:23:05.024Z",
+              "latest": "1922-10-31T14:23:05.024Z"
+            },
+            "end": { "earliest": "1923-06-01T15:53:05.024Z", "latest": "1923-06-01T15:53:05.024Z" },
+            "parentLords": ["Mars"]
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1923-06-01T15:53:05.024Z",
+              "latest": "1923-06-01T15:53:05.024Z"
+            },
+            "end": { "earliest": "1941-06-01T03:53:05.024Z", "latest": "1941-06-01T03:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1923-06-01T15:53:05.024Z",
+              "latest": "1923-06-01T15:53:05.024Z"
+            },
+            "end": { "earliest": "1926-02-11T20:05:05.024Z", "latest": "1926-02-11T20:05:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1926-02-11T20:05:05.024Z",
+              "latest": "1926-02-11T20:05:05.024Z"
+            },
+            "end": { "earliest": "1928-07-07T10:29:05.024Z", "latest": "1928-07-07T10:29:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1928-07-07T10:29:05.024Z",
+              "latest": "1928-07-07T10:29:05.024Z"
+            },
+            "end": { "earliest": "1931-05-14T09:35:05.024Z", "latest": "1931-05-14T09:35:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1931-05-14T09:35:05.024Z",
+              "latest": "1931-05-14T09:35:05.024Z"
+            },
+            "end": { "earliest": "1933-11-30T18:53:05.024Z", "latest": "1933-11-30T18:53:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1933-11-30T18:53:05.024Z",
+              "latest": "1933-11-30T18:53:05.024Z"
+            },
+            "end": { "earliest": "1934-12-19T07:11:05.024Z", "latest": "1934-12-19T07:11:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1934-12-19T07:11:05.024Z",
+              "latest": "1934-12-19T07:11:05.024Z"
+            },
+            "end": { "earliest": "1937-12-19T01:11:05.024Z", "latest": "1937-12-19T01:11:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1937-12-19T01:11:05.024Z",
+              "latest": "1937-12-19T01:11:05.024Z"
+            },
+            "end": { "earliest": "1938-11-12T18:35:05.024Z", "latest": "1938-11-12T18:35:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1938-11-12T18:35:05.024Z",
+              "latest": "1938-11-12T18:35:05.024Z"
+            },
+            "end": { "earliest": "1940-05-13T15:35:05.024Z", "latest": "1940-05-13T15:35:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1940-05-13T15:35:05.024Z",
+              "latest": "1940-05-13T15:35:05.024Z"
+            },
+            "end": { "earliest": "1941-06-01T03:53:05.024Z", "latest": "1941-06-01T03:53:05.024Z" },
+            "parentLords": ["Rahu"]
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1941-06-01T03:53:05.024Z",
+              "latest": "1941-06-01T03:53:05.024Z"
+            },
+            "end": { "earliest": "1957-06-01T03:53:05.024Z", "latest": "1957-06-01T03:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1941-06-01T03:53:05.024Z",
+              "latest": "1941-06-01T03:53:05.024Z"
+            },
+            "end": { "earliest": "1943-07-20T08:41:05.024Z", "latest": "1943-07-20T08:41:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1943-07-20T08:41:05.024Z",
+              "latest": "1943-07-20T08:41:05.024Z"
+            },
+            "end": { "earliest": "1946-01-30T15:53:05.024Z", "latest": "1946-01-30T15:53:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1946-01-30T15:53:05.024Z",
+              "latest": "1946-01-30T15:53:05.024Z"
+            },
+            "end": { "earliest": "1948-05-07T13:29:05.024Z", "latest": "1948-05-07T13:29:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1948-05-07T13:29:05.024Z",
+              "latest": "1948-05-07T13:29:05.024Z"
+            },
+            "end": { "earliest": "1949-04-13T11:05:05.024Z", "latest": "1949-04-13T11:05:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1949-04-13T11:05:05.024Z",
+              "latest": "1949-04-13T11:05:05.024Z"
+            },
+            "end": { "earliest": "1951-12-13T11:05:05.024Z", "latest": "1951-12-13T11:05:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1951-12-13T11:05:05.024Z",
+              "latest": "1951-12-13T11:05:05.024Z"
+            },
+            "end": { "earliest": "1952-09-30T15:53:05.024Z", "latest": "1952-09-30T15:53:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1952-09-30T15:53:05.024Z",
+              "latest": "1952-09-30T15:53:05.024Z"
+            },
+            "end": { "earliest": "1954-01-30T15:53:05.024Z", "latest": "1954-01-30T15:53:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1954-01-30T15:53:05.024Z",
+              "latest": "1954-01-30T15:53:05.024Z"
+            },
+            "end": { "earliest": "1955-01-06T13:29:05.024Z", "latest": "1955-01-06T13:29:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1955-01-06T13:29:05.024Z",
+              "latest": "1955-01-06T13:29:05.024Z"
+            },
+            "end": { "earliest": "1957-06-01T03:53:05.024Z", "latest": "1957-06-01T03:53:05.024Z" },
+            "parentLords": ["Jupiter"]
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1957-06-01T03:53:05.024Z",
+              "latest": "1957-06-01T03:53:05.024Z"
+            },
+            "end": { "earliest": "1976-05-31T21:53:05.024Z", "latest": "1976-05-31T21:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1957-06-01T03:53:05.024Z",
+              "latest": "1957-06-01T03:53:05.024Z"
+            },
+            "end": { "earliest": "1960-06-03T22:56:05.024Z", "latest": "1960-06-03T22:56:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1960-06-03T22:56:05.024Z",
+              "latest": "1960-06-03T22:56:05.024Z"
+            },
+            "end": { "earliest": "1963-02-12T02:05:05.024Z", "latest": "1963-02-12T02:05:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1963-02-12T02:05:05.024Z",
+              "latest": "1963-02-12T02:05:05.024Z"
+            },
+            "end": { "earliest": "1964-03-22T21:44:05.024Z", "latest": "1964-03-22T21:44:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1964-03-22T21:44:05.024Z",
+              "latest": "1964-03-22T21:44:05.024Z"
+            },
+            "end": { "earliest": "1967-05-23T12:44:05.024Z", "latest": "1967-05-23T12:44:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1967-05-23T12:44:05.024Z",
+              "latest": "1967-05-23T12:44:05.024Z"
+            },
+            "end": { "earliest": "1968-05-04T12:26:05.024Z", "latest": "1968-05-04T12:26:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1968-05-04T12:26:05.024Z",
+              "latest": "1968-05-04T12:26:05.024Z"
+            },
+            "end": { "earliest": "1969-12-03T19:56:05.024Z", "latest": "1969-12-03T19:56:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1969-12-03T19:56:05.024Z",
+              "latest": "1969-12-03T19:56:05.024Z"
+            },
+            "end": { "earliest": "1971-01-12T15:35:05.024Z", "latest": "1971-01-12T15:35:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1971-01-12T15:35:05.024Z",
+              "latest": "1971-01-12T15:35:05.024Z"
+            },
+            "end": { "earliest": "1973-11-18T14:41:05.024Z", "latest": "1973-11-18T14:41:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1973-11-18T14:41:05.024Z",
+              "latest": "1973-11-18T14:41:05.024Z"
+            },
+            "end": { "earliest": "1976-05-31T21:53:05.024Z", "latest": "1976-05-31T21:53:05.024Z" },
+            "parentLords": ["Saturn"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1976-05-31T21:53:05.024Z",
+              "latest": "1976-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1993-06-01T03:53:05.024Z", "latest": "1993-06-01T03:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1976-05-31T21:53:05.024Z",
+              "latest": "1976-05-31T21:53:05.024Z"
+            },
+            "end": { "earliest": "1978-10-28T13:20:05.024Z", "latest": "1978-10-28T13:20:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1978-10-28T13:20:05.024Z",
+              "latest": "1978-10-28T13:20:05.024Z"
+            },
+            "end": { "earliest": "1979-10-25T18:17:05.024Z", "latest": "1979-10-25T18:17:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Venus",
+            "start": {
+              "earliest": "1979-10-25T18:17:05.024Z",
+              "latest": "1979-10-25T18:17:05.024Z"
+            },
+            "end": { "earliest": "1982-08-25T15:17:05.024Z", "latest": "1982-08-25T15:17:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Sun",
+            "start": {
+              "earliest": "1982-08-25T15:17:05.024Z",
+              "latest": "1982-08-25T15:17:05.024Z"
+            },
+            "end": { "earliest": "1983-07-02T02:23:05.024Z", "latest": "1983-07-02T02:23:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Moon",
+            "start": {
+              "earliest": "1983-07-02T02:23:05.024Z",
+              "latest": "1983-07-02T02:23:05.024Z"
+            },
+            "end": { "earliest": "1984-11-30T12:53:05.024Z", "latest": "1984-11-30T12:53:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Mars",
+            "start": {
+              "earliest": "1984-11-30T12:53:05.024Z",
+              "latest": "1984-11-30T12:53:05.024Z"
+            },
+            "end": { "earliest": "1985-11-27T17:50:05.024Z", "latest": "1985-11-27T17:50:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1985-11-27T17:50:05.024Z",
+              "latest": "1985-11-27T17:50:05.024Z"
+            },
+            "end": { "earliest": "1988-06-16T03:08:05.024Z", "latest": "1988-06-16T03:08:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Jupiter",
+            "start": {
+              "earliest": "1988-06-16T03:08:05.024Z",
+              "latest": "1988-06-16T03:08:05.024Z"
+            },
+            "end": { "earliest": "1990-09-22T00:44:05.024Z", "latest": "1990-09-22T00:44:05.024Z" },
+            "parentLords": ["Mercury"]
+          },
+          {
+            "level": "AD",
+            "lord": "Saturn",
+            "start": {
+              "earliest": "1990-09-22T00:44:05.024Z",
+              "latest": "1990-09-22T00:44:05.024Z"
+            },
+            "end": { "earliest": "1993-06-01T03:53:05.024Z", "latest": "1993-06-01T03:53:05.024Z" },
+            "parentLords": ["Mercury"]
+          }
+        ]
+      }
+    ],
+    "currentAsOf": [
+      {
+        "fromUtc": "1861-05-06T20:57:34Z",
+        "toUtc": "1861-05-06T20:57:34Z",
+        "value": [
+          {
+            "level": "MD",
+            "lord": "Ketu",
+            "start": {
+              "earliest": "1873-05-31T03:53:05.024Z",
+              "latest": "1873-05-31T03:53:05.024Z"
+            },
+            "end": { "earliest": "1880-05-30T21:53:05.024Z", "latest": "1880-05-30T21:53:05.024Z" },
+            "parentLords": []
+          },
+          {
+            "level": "AD",
+            "lord": "Mercury",
+            "start": {
+              "earliest": "1879-06-03T16:56:05.024Z",
+              "latest": "1879-06-03T16:56:05.024Z"
+            },
+            "end": { "earliest": "1880-05-30T21:53:05.024Z", "latest": "1880-05-30T21:53:05.024Z" },
+            "parentLords": ["Ketu"]
+          },
+          {
+            "level": "PD",
+            "lord": "Rahu",
+            "start": {
+              "earliest": "1879-12-22T22:29:54.524Z",
+              "latest": "1879-12-22T22:29:54.524Z"
+            },
+            "end": { "earliest": "1880-02-15T06:26:27.524Z", "latest": "1880-02-15T06:26:27.524Z" },
+            "parentLords": ["Ketu", "Mercury"]
+          }
+        ]
+      }
+    ]
+  }
+}
