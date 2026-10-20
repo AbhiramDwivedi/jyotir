@@ -11,6 +11,7 @@ import { Button } from '../ui/button';
 import { AmbiguityDialog, ambiguityOf } from './ambiguity-dialog';
 import { EngineError } from './engine-error';
 import { ReportView } from './report-view';
+import { t } from '../../i18n';
 
 type State =
   | { kind: 'loading' }
@@ -45,10 +46,7 @@ export function ReportPage() {
     } catch (e) {
       setState({
         kind: 'failed',
-        message:
-          e instanceof EngineCrash
-            ? 'The calculation engine could not run in this browser. Please reload the page; if it keeps failing, copy the debug info into a bug report.'
-            : 'Something went wrong while calculating.',
+        message: e instanceof EngineCrash ? t('engine.crash') : t('engine.unexpected'),
         debug: { input: share, error: String(e) },
       });
     }
@@ -74,21 +72,19 @@ export function ReportPage() {
       return (
         <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 py-24">
           <div className="size-10 animate-spin rounded-full border-4 border-secondary border-t-primary" />
-          <p className="text-base">Calculating the chart…</p>
+          <p className="text-base">{t('report.loading')}</p>
         </div>
       );
     case 'no-link':
     case 'bad-link':
       return (
         <div className="mx-auto flex max-w-xl flex-col gap-4 py-12">
-          <h1 className="font-serif text-3xl font-semibold">No chart to show</h1>
+          <h1 className="font-serif text-3xl font-semibold">{t('report.noChart')}</h1>
           <Alert tone={state.kind === 'bad-link' ? 'error' : 'info'}>
-            {state.kind === 'bad-link'
-              ? state.error
-              : 'This page shows a chart from a share link. Enter birth details to make one.'}
+            {state.kind === 'bad-link' ? state.error : t('report.noLink')}
           </Alert>
           <Button asChild className="self-start">
-            <Link href="/generate/">Enter birth details</Link>
+            <Link href="/generate/">{t('report.enterDetails')}</Link>
           </Button>
         </div>
       );
@@ -111,10 +107,14 @@ export function ReportPage() {
     case 'failed':
       return (
         <div className="mx-auto flex max-w-xl flex-col gap-4 py-12">
-          <h1 className="font-serif text-3xl font-semibold">We could not calculate this chart</h1>
-          <EngineError title="What went wrong" message={state.message} debug={state.debug} />
+          <h1 className="font-serif text-3xl font-semibold">{t('engine.failedTitle')}</h1>
+          <EngineError
+            title={t('engine.whatWentWrong')}
+            message={state.message}
+            debug={state.debug}
+          />
           <Button asChild variant="outline" className="self-start">
-            <Link href="/generate/">Check the birth details</Link>
+            <Link href="/generate/">{t('report.checkDetails')}</Link>
           </Button>
         </div>
       );

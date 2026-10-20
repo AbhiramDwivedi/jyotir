@@ -4,6 +4,7 @@ import type { Diagnostic } from '@jyotir/predict/src/api';
 import { fmtLocal, fmtOffset } from '../../lib/report-model';
 import { Button } from '../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '../ui/dialog';
+import { t } from '../../i18n';
 
 export type AmbiguityCode = 'TZ_AMBIGUOUS' | 'TZ_GAP';
 
@@ -47,10 +48,10 @@ export function AmbiguityDialog({
         }}
       >
         <span className="font-semibold">
-          {which === 'earlier' ? 'The earlier instant' : 'The later instant'}
+          {which === 'earlier' ? t('amb.earlier') : t('amb.later')}
         </span>
         <span className="text-sm font-normal">
-          {local ? fmtLocal(local) : ''} {abbr} (UTC{off})
+          {t('amb.instant', { local: local ? fmtLocal(local) : '', abbr, off })}
         </span>
       </Button>
     );
@@ -63,16 +64,12 @@ export function AmbiguityDialog({
       }}
     >
       <DialogContent>
-        <DialogTitle>{fold ? 'This time happened twice' : 'This time did not exist'}</DialogTitle>
-        <DialogDescription>
-          {fold
-            ? 'Clocks were set back at this place on this date, so the birth time occurred twice. Which one was it?'
-            : 'Clocks were set forward at this place on this date, so this local time was skipped. The record may use the old or the new offset; which one should we use?'}
-        </DialogDescription>
+        <DialogTitle>{fold ? t('amb.foldTitle') : t('amb.gapTitle')}</DialogTitle>
+        <DialogDescription>{fold ? t('amb.foldText') : t('amb.gapText')}</DialogDescription>
         <p className="text-sm">{diagnostic.message}</p>
         <div className="grid gap-3 sm:grid-cols-2">{[option('earlier'), option('later')]}</div>
         <Button variant="ghost" onClick={onCancel}>
-          Go back and check the time
+          {t('amb.back')}
         </Button>
       </DialogContent>
     </Dialog>

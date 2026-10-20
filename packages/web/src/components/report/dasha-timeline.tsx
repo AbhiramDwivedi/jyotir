@@ -1,5 +1,6 @@
 import type { Period } from '@jyotir/predict/src/api';
 import { fmtBounds, type MahaDasha } from '../../lib/report-model';
+import { t } from '../../i18n';
 
 /**
  * The period covering the as-of date. Matched by level, lord and parent lords plus the as-of date
@@ -39,10 +40,10 @@ export function DashaTimeline({
             >
               <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 px-4 py-2.5">
                 <span className="font-semibold">
-                  {md.lord} mahadasha
+                  {t('dasha.md', { lord: md.lord })}
                   {now ? (
                     <span className="ml-2 rounded-full bg-primary px-2 py-0.5 text-xs font-medium text-primary-foreground">
-                      as of {asOf}
+                      {t('dasha.asOf', { date: asOf })}
                     </span>
                   ) : null}
                 </span>

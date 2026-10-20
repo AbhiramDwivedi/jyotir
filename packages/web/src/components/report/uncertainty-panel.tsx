@@ -7,6 +7,7 @@ import {
   listedEvents,
 } from '../../lib/report-model';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { t } from '../../i18n';
 
 /** What changes inside the possible birth-time window, and when (plan section 7). */
 export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birthDate: string }) {
@@ -18,16 +19,15 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
   return (
     <Card data-testid="uncertainty">
       <CardHeader>
-        <CardTitle>Birth-time uncertainty</CardTitle>
+        <CardTitle>{t('unc.title')}</CardTitle>
         <CardDescription>
-          Possible birth times: {fmtLocal(u.windowLocal[0])} to {fmtLocal(u.windowLocal[1])} (local
-          time). Facts that change inside this window are listed below; nothing is assumed.
+          {t('unc.window', { from: fmtLocal(u.windowLocal[0]), to: fmtLocal(u.windowLocal[1]) })}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {segs.length > 1 ? (
           <div>
-            <h3 className="mb-1 text-base font-semibold">Lagna by birth time</h3>
+            <h3 className="mb-1 text-base font-semibold">{t('unc.lagnaByTime')}</h3>
             <ul className="text-sm">
               {segs.map((s) => (
                 <li key={s.fromLocal}>
@@ -38,9 +38,9 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
           </div>
         ) : null}
         <div>
-          <h3 className="mb-1 text-base font-semibold">Changes within the window</h3>
+          <h3 className="mb-1 text-base font-semibold">{t('unc.changes')}</h3>
           {events.length === 0 ? (
-            <p className="text-sm">No chart fact changes inside the window.</p>
+            <p className="text-sm">{t('unc.noChanges')}</p>
           ) : (
             <ul className="list-disc pl-5 text-sm" data-testid="boundary-events">
               {events.map((e) => (
@@ -50,13 +50,16 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
           )}
           {dashaCurrent > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
-              The current dasha sub-period also shifts {dashaCurrent} times across the window.
+              {t('unc.dashaShifts', { n: dashaCurrent })}
             </p>
           ) : null}
         </div>
         <p className="text-sm">
-          Dasha balance at birth: {bal.yearsMin.toFixed(2)}–{bal.yearsMax.toFixed(2)} years of{' '}
-          {bal.lords.join(' / ')} mahadasha.
+          {t('unc.balance', {
+            min: bal.yearsMin.toFixed(2),
+            max: bal.yearsMax.toFixed(2),
+            lords: bal.lords.join(' / '),
+          })}
         </p>
       </CardContent>
     </Card>

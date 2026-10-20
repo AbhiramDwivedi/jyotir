@@ -5,10 +5,11 @@ import type { SignIndex } from '@jyotir/predict/src/api';
 import { northHouseSign } from './geometry';
 import { NorthChart } from './north-chart';
 import { SouthChart } from './south-chart';
+import { t } from '../../i18n';
 
 export type ChartStyle = 'north' | 'south';
 
-const VARGA_TITLE = { D1: 'D1 Rasi', D9: 'D9 Navamsa', D10: 'D10 Dasamsa' } as const;
+const VARGA_TITLE = { D1: 'chart.D1', D9: 'chart.D9', D10: 'chart.D10' } as const;
 
 /**
  * One divisional chart as an accessible figure: the SVG (role=img with a summary label) and a
@@ -25,22 +26,25 @@ export function ChartView({
   moonSign: SignIndex;
 }) {
   const id = useId();
-  const title = VARGA_TITLE[model.varga];
+  const title = t(VARGA_TITLE[model.varga]);
   const hasLagna = model.lagnaSign !== undefined;
   const firstSign = model.lagnaSign ?? moonSign;
-  const marker = hasLagna ? 'Asc' : undefined;
+  const marker = hasLagna ? t('chart.asc') : undefined;
   const rows = Array.from({ length: 12 }, (_, i) => {
     const sign = northHouseSign(firstSign, i + 1) as SignIndex;
     return { house: i + 1, sign, grahas: model.grahasBySign[sign] ?? [] };
   });
-  const summary =
-    `${title} chart, ${style === 'north' ? 'North' : 'South'} Indian style. ` +
-    (hasLagna ? `Lagna ${signName(firstSign)}. ` : 'Lagna unknown. ') +
-    rows
+  const summary = t('chart.summary', {
+    title,
+    style: style === 'north' ? t('chart.north') : t('chart.south'),
+    lagna: hasLagna
+      ? t('chart.summaryLagna', { sign: signName(firstSign) })
+      : t('chart.lagnaUnknown'),
+    placements: rows
       .filter((r) => r.grahas.length > 0)
       .map((r) => `${signName(r.sign)}: ${r.grahas.join(', ')}`)
-      .join('; ') +
-    '.';
+      .join('; '),
+  });
   const Chart = style === 'north' ? NorthChart : SouthChart;
   return (
     <figure className="flex flex-col gap-2" aria-labelledby={`${id}-cap`}>
@@ -48,7 +52,7 @@ export function ChartView({
         {title}
         {!hasLagna && style === 'north' ? (
           <span className="block text-sm font-normal text-muted-foreground">
-            Houses counted from the Moon (birth time unknown)
+            {t('chart.fromMoon')}
           </span>
         ) : null}
       </figcaption>
@@ -61,18 +65,18 @@ export function ChartView({
         />
       </div>
       <table className="sr-only">
-        <caption>{title} placements</caption>
+        <caption>{t('chart.placements', { title })}</caption>
         <thead>
           <tr>
-            <th scope="col">{hasLagna ? 'House' : 'From Moon'}</th>
-            <th scope="col">Sign</th>
-            <th scope="col">Planets</th>
+            <th scope="col">{hasLagna ? t('chart.house') : t('chart.fromMoonCol')}</th>
+            <th scope="col">{t('chart.sign')}</th>
+            <th scope="col">{t('chart.planets')}</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.house}>
-              <td>{r.house === 1 && hasLagna ? '1 (Lagna)' : r.house}</td>
+              <td>{r.house === 1 && hasLagna ? t('chart.house1') : r.house}</td>
               <td>{signName(r.sign)}</td>
               <td>{r.grahas.join(', ') || '—'}</td>
             </tr>

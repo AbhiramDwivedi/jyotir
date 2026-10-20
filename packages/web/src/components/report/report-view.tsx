@@ -28,18 +28,40 @@ import { PlanetTable } from './planet-table';
 import { ReadingsPlaceholder } from './readings-placeholder';
 import { ShareCard } from './share-card';
 import { UncertaintyPanel } from './uncertainty-panel';
+import { SavePerson } from '../people/save-person';
+import { PrintButton, PrintHeader } from '../print/print-button';
+import { t } from '../../i18n';
 
-function accuracyBadge(s: ShareV1): string {
-  if (s.timeAccuracy === 'exact') return 'Exact time';
-  if (s.timeAccuracy === 'unknown') return 'Time unknown';
-  return `Time ± ${String(s.timeAccuracy.plusMinusMin)} min`;
+export function accuracyBadge(s: ShareV1): string {
+  if (s.timeAccuracy === 'exact') return t('report.exact');
+  if (s.timeAccuracy === 'unknown') return t('report.unknownTime');
+  return t('report.window', { n: s.timeAccuracy.plusMinusMin });
 }
 
 function zoneText(s: ShareV1, f: FullFacts): string {
   const off = `UTC${fmtOffset(f.resolved.offsetSec)}`;
-  if (s.offsetOverride !== undefined) return `${off} (offset entered)`;
-  if (s.tz === LMT) return `${off} (local mean time)`;
-  return `${s.tz}, ${off} (tzdata ${f.resolved.tzdbVersion})`;
+  if (s.offsetOverride !== undefined) return t('report.zone.offset', { off });
+  if (s.tz === LMT) return t('report.zone.lmt', { off });
+  return t('report.zone.tz', { tz: s.tz, off, version: f.resolved.tzdbVersion });
+}
+
+/** "14 Nov 1889, 23:30 · Prayagraj, Uttar Pradesh, India" */
+export function birthLine(share: ShareV1): string {
+  const place = share.place ?? `${share.lat.toFixed(4)}, ${share.lon.toFixed(4)}`;
+  return `${fmtDate(share.localDate)}${share.localTime !== undefined ? `, ${share.localTime}` : ''} · ${place}`;
+}
+
+export function provenanceLine(facts: FullFacts): string {
+  return t('report.provenance', {
+    engine: facts.provenance.engineVersion,
+    se: facts.provenance.seVersion,
+    tzdb:
+      facts.resolved.offsetSource === 'tzdb'
+        ? facts.provenance.tzdbVersion
+        : t('report.tzdbNotUsed'),
+    profile: facts.provenance.profile,
+    fingerprint: facts.provenance.fingerprint,
+  });
 }
 
 export function ReportView({
@@ -61,30 +83,36 @@ export function ReportView({
   const off = facts.resolved.offsetSec;
   const localSunrise = utcToLocalIso(panchang.sunriseUtc, off);
   const timeKnown = share.timeAccuracy !== 'unknown';
-  const place = share.place ?? `${share.lat.toFixed(4)}, ${share.lon.toFixed(4)}`;
 
   return (
     <article className="flex flex-col gap-6" data-testid="report">
-      <header className="flex flex-col gap-2">
+      <PrintHeader
+        title={share.name ?? t('report.birthChart')}
+        details={`${birthLine(share)} · ${accuracyBadge(share)} · ${zoneText(share, facts)}`}
+        provenance={provenanceLine(facts)}
+      />
+      <header className="screen-only flex flex-col gap-2">
         <h1 className="font-serif text-3xl font-semibold sm:text-4xl">
-          {share.name ?? 'Birth chart'}
+          {share.name ?? t('report.birthChart')}
         </h1>
-        <p className="text-base">
-          {fmtDate(share.localDate)}
-          {share.localTime !== undefined ? `, ${share.localTime}` : ''} · {place}
-        </p>
+        <p className="text-base">{birthLine(share)}</p>
         <div className="flex flex-wrap items-center gap-2">
           <Badge variant={share.timeAccuracy === 'exact' ? 'secondary' : 'warning'}>
             {accuracyBadge(share)}
           </Badge>
-          <Badge variant="outline">Dasha as of {fmtDate(share.asOf)}</Badge>
-          {lagna ? <Badge variant="outline">Lagna {lagna.sign}</Badge> : null}
-          <Badge variant="outline">Moon {SIGNS[moonSign]}</Badge>
+          <Badge variant="outline">{t('report.dashaAsOf', { date: fmtDate(share.asOf) })}</Badge>
+          {lagna ? (
+            <Badge variant="outline">{t('report.lagnaBadge', { sign: lagna.sign })}</Badge>
+          ) : null}
+          <Badge variant="outline">{t('report.moonBadge', { sign: SIGNS[moonSign] })}</Badge>
         </div>
         <p className="text-sm text-muted-foreground">
-          {zoneText(share, facts)} · UTC {facts.resolved.utc} · sidereal, Lahiri ayanamsa,
-          whole-sign houses, mean node
+          {t('report.method', { zone: zoneText(share, facts), utc: facts.resolved.utc })}
         </p>
+        <div className="no-print flex flex-wrap items-start gap-3 pt-1">
+          <SavePerson share={share} />
+          <PrintButton />
+        </div>
       </header>
 
       <ReadingsPlaceholder />
@@ -98,16 +126,16 @@ export function ReportView({
       <Card>
         <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
           <div>
-            <CardTitle>Charts</CardTitle>
+            <CardTitle>{t('report.charts')}</CardTitle>
             <CardDescription>
               {timeKnown
                 ? share.timeAccuracy === 'exact'
-                  ? 'At the stated birth time.'
-                  : 'At the stated birth time; see the uncertainty panel for changes.'
-                : 'Without a birth time there is no lagna; planets are shown by sign.'}
+                  ? t('report.charts.exact')
+                  : t('report.charts.window')
+                : t('report.charts.unknown')}
             </CardDescription>
           </div>
-          <div role="group" aria-label="Chart style" className="no-print flex gap-1">
+          <div role="group" aria-label={t('report.chartStyle')} className="no-print flex gap-1">
             {(['north', 'south'] as const).map((s) => (
               <Button
                 key={s}
@@ -118,7 +146,7 @@ export function ReportView({
                   setStyle(s);
                 }}
               >
-                {s === 'north' ? 'North Indian' : 'South Indian'}
+                {s === 'north' ? t('chart.north') : t('chart.south')}
               </Button>
             ))}
           </div>
@@ -138,7 +166,7 @@ export function ReportView({
 
       <Card>
         <CardHeader>
-          <CardTitle>Planets</CardTitle>
+          <CardTitle>{t('report.planets')}</CardTitle>
         </CardHeader>
         <CardContent>
           <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
@@ -147,10 +175,8 @@ export function ReportView({
 
       <Card>
         <CardHeader>
-          <CardTitle>Vimshottari dasha</CardTitle>
-          <CardDescription>
-            Mahadashas from birth; open one to see its antardashas. Years of 365.25 days.
-          </CardDescription>
+          <CardTitle>{t('report.dasha')}</CardTitle>
+          <CardDescription>{t('report.dasha.note')}</CardDescription>
         </CardHeader>
         <CardContent>
           <DashaTimeline
@@ -165,43 +191,54 @@ export function ReportView({
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Panchang at birth</CardTitle>
+            <CardTitle>{t('report.panchang')}</CardTitle>
           </CardHeader>
           <CardContent>
             <KeyValue
-              caption="Panchang at birth"
+              caption={t('report.panchang')}
               rows={[
                 [
-                  'Tithi',
-                  `${panchang.tithiName} (${panchang.tithi.paksha === 'shukla' ? 'Shukla' : 'Krishna'} paksha)`,
+                  t('report.tithi'),
+                  t('report.tithiValue', {
+                    tithi: panchang.tithiName,
+                    paksha:
+                      panchang.tithi.paksha === 'shukla' ? t('report.shukla') : t('report.krishna'),
+                  }),
                 ],
-                ['Vara', panchang.vara],
-                ['Nakshatra', NAKSHATRAS[panchang.nakshatra.index]],
-                ['Yoga', panchang.yogaName],
-                ['Karana', panchang.karana.name],
-                ['Sunrise', fmtLocal(localSunrise)],
+                [t('report.vara'), panchang.vara],
+                [t('report.nakshatra'), NAKSHATRAS[panchang.nakshatra.index]],
+                [t('report.yoga'), panchang.yogaName],
+                [t('report.karana'), panchang.karana.name],
+                [t('report.sunrise'), fmtLocal(localSunrise)],
               ]}
             />
           </CardContent>
         </Card>
         <Card>
           <CardHeader>
-            <CardTitle>Avakhada</CardTitle>
+            <CardTitle>{t('report.avakhada')}</CardTitle>
           </CardHeader>
           <CardContent>
             <KeyValue
-              caption="Avakhada chakra"
+              caption={t('report.avakhada.caption')}
               rows={[
-                ['Rashi (Moon sign)', `${SIGNS[avakhada.rashi]} (lord ${avakhada.rashiLord})`],
                 [
-                  'Nakshatra',
-                  `${NAKSHATRAS[avakhada.nakshatra]} pada ${String(avakhada.pada)} (lord ${avakhada.nakshatraLord})`,
+                  t('report.rashi'),
+                  t('report.rashiValue', { sign: SIGNS[avakhada.rashi], lord: avakhada.rashiLord }),
                 ],
-                ['Varna', avakhada.varna],
-                ['Vashya', avakhada.vashya],
-                ['Yoni', avakhada.yoni],
-                ['Gana', avakhada.gana],
-                ['Nadi', avakhada.nadi],
+                [
+                  t('report.nakshatra'),
+                  t('report.nakshatraValue', {
+                    nakshatra: NAKSHATRAS[avakhada.nakshatra],
+                    pada: avakhada.pada,
+                    lord: avakhada.nakshatraLord,
+                  }),
+                ],
+                [t('report.varna'), avakhada.varna],
+                [t('report.vashya'), avakhada.vashya],
+                [t('report.yoni'), avakhada.yoni],
+                [t('report.gana'), avakhada.gana],
+                [t('report.nadi'), avakhada.nadi],
               ]}
             />
           </CardContent>
@@ -210,11 +247,8 @@ export function ReportView({
 
       <ShareCard share={share} />
 
-      <p className="text-sm text-muted-foreground">
-        Engine {facts.provenance.engineVersion} · Swiss Ephemeris {facts.provenance.seVersion}{' '}
-        (Moshier) · tzdata{' '}
-        {facts.resolved.offsetSource === 'tzdb' ? facts.provenance.tzdbVersion : 'not used'} ·
-        profile {facts.provenance.profile} · fingerprint {facts.provenance.fingerprint}
+      <p className="text-sm text-muted-foreground" data-testid="provenance">
+        {provenanceLine(facts)}
       </p>
     </article>
   );

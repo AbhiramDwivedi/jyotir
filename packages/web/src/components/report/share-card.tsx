@@ -5,6 +5,7 @@ import { disclosedFields, encodeShare, type ShareV1 } from '../../lib/share-link
 import { omit } from '../../lib/utils';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { t } from '../../i18n';
 
 /** Share link with its disclosure (plan section 10): exactly which fields go in, name-free option. */
 export function ShareCard({ share }: { share: ShareV1 }) {
@@ -26,11 +27,9 @@ export function ShareCard({ share }: { share: ShareV1 }) {
   return (
     <Card className="no-print">
       <CardHeader>
-        <CardTitle>Share this chart</CardTitle>
+        <CardTitle>{t('share.title')}</CardTitle>
         <CardDescription>
-          Links reveal birth date, time and place. The link carries:{' '}
-          {disclosedFields(payload).join(', ')}. Nothing is stored on a server; opening a link saves
-          nothing.
+          {t('share.disclosure', { fields: disclosedFields(payload).join(', ') })}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
@@ -45,14 +44,14 @@ export function ShareCard({ share }: { share: ShareV1 }) {
               }}
               className="size-4 accent-primary"
             />
-            Include the name
+            {t('share.includeName')}
           </label>
         ) : null}
         <div className="flex flex-col gap-2 sm:flex-row">
           <input
             readOnly
             value={url}
-            aria-label="Share link"
+            aria-label={t('share.linkLabel')}
             className="h-10 w-full rounded-md border border-input bg-muted px-3 text-sm"
           />
           <Button
@@ -63,7 +62,7 @@ export function ShareCard({ share }: { share: ShareV1 }) {
               });
             }}
           >
-            {copied ? 'Copied' : 'Copy link'}
+            {copied ? t('share.copied') : t('share.copy')}
           </Button>
         </div>
       </CardContent>

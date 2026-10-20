@@ -2,6 +2,7 @@ import { SIGN_ABBR } from '../../lib/report-model';
 import { ChartLabels } from './chart-labels';
 import { SOUTH_CELLS } from './geometry';
 import type { SvgChartProps } from './north-chart';
+import { t } from '../../i18n';
 
 const S = 300;
 const W = S / 4;
@@ -77,7 +78,7 @@ export function SouthChart({ firstSign, marker, placements, label }: SvgChartPro
         fontSize={13}
         fill="var(--muted-foreground)"
       >
-        South Indian
+        {t('chart.south')}
       </text>
     </svg>
   );

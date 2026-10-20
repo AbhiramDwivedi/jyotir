@@ -1,4 +1,5 @@
 import type { LagnaRow, PlanetRow } from '../../lib/report-model';
+import { t } from '../../i18n';
 
 /** Planet positions: sign, degree, nakshatra-pada, dignity, retrograde, combust, house. */
 export function PlanetTable({
@@ -12,33 +13,33 @@ export function PlanetTable({
   return (
     <div className="overflow-x-auto">
       <table className="w-full min-w-[640px] border-collapse text-sm" data-testid="planet-table">
-        <caption className="sr-only">Planet positions (sidereal, Lahiri)</caption>
+        <caption className="sr-only">{t('planets.caption')}</caption>
         <thead>
           <tr className="border-b border-border text-left text-muted-foreground">
             <th scope="col" className="py-2 pr-3 font-medium">
-              Planet
+              {t('planets.planet')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Sign
+              {t('planets.sign')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Degree
+              {t('planets.degree')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Nakshatra-pada
+              {t('planets.nakshatra')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Dignity
+              {t('planets.dignity')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Retro
+              {t('planets.retro')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
-              Combust
+              {t('planets.combust')}
             </th>
             {showHouse ? (
               <th scope="col" className="py-2 font-medium">
-                House
+                {t('planets.house')}
               </th>
             ) : null}
           </tr>
@@ -47,7 +48,7 @@ export function PlanetTable({
           {lagna ? (
             <tr className="border-b border-border bg-secondary/50" data-graha="Lagna">
               <th scope="row" className="py-2 pr-3 text-left font-semibold">
-                Lagna
+                {t('planets.lagna')}
               </th>
               <td className="py-2 pr-3">{lagna.sign}</td>
               <td className="py-2 pr-3 tabular-nums">{lagna.degree}</td>
@@ -67,8 +68,8 @@ export function PlanetTable({
               <td className="py-2 pr-3 tabular-nums">{r.degree}</td>
               <td className="py-2 pr-3">{r.nakshatra}</td>
               <td className="py-2 pr-3">{r.dignity}</td>
-              <td className="py-2 pr-3">{r.retro ? 'R' : ''}</td>
-              <td className="py-2 pr-3">{r.combust ? 'Combust' : ''}</td>
+              <td className="py-2 pr-3">{r.retro ? t('planets.retroMark') : ''}</td>
+              <td className="py-2 pr-3">{r.combust ? t('planets.combust') : ''}</td>
               {showHouse ? <td className="py-2">{r.house}</td> : null}
             </tr>
           ))}

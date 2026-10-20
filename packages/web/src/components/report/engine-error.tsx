@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { Alert } from '../ui/alert';
 import { Button } from '../ui/button';
+import { t } from '../../i18n';
 
 /**
  * A friendly error with a "copy debug info" button. Nothing is sent anywhere (no telemetry):
@@ -38,11 +39,11 @@ export function EngineError({
             );
           }}
         >
-          {copied ? 'Copied' : 'Copy debug info'}
+          {copied ? t('engine.copied') : t('engine.copyDebug')}
         </Button>
       </div>
       <details className="text-xs">
-        <summary className="cursor-pointer text-sm">Show debug info</summary>
+        <summary className="cursor-pointer text-sm">{t('engine.showDebug')}</summary>
         <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-all">{text}</pre>
       </details>
     </Alert>
