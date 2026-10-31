@@ -300,7 +300,7 @@ export function evaluateSegment(
   const levels = [...lordLevels, 'karaka', 'yoga', ...bhavaLevels];
   const noRoleLevels = [...lordLevels, ...bhavaLevels, 'karaka', 'yoga'];
   for (const frame of frames) {
-    const roleHolders = new Set<Graha>(spec.karakas);
+    const roleHolders = new Set<Graha | 'Lagna'>(spec.karakas);
     for (const { house } of lordSlots) {
       const lord = view.houseLord(frame, house);
       if (lord !== undefined) roleHolders.add(lord);
