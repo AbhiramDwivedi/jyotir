@@ -1,0 +1,194 @@
+{
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+  "verse": "BPHS 12.3, 12.11a, BJ 2.5b",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.3 'the lagna ... aspected or joined by cruel grahas, with no benefic aspect: no bodily ease'. Gemini lagna. Mars joins the lagna (Gemini 20, same sign) and Saturn in Sagittarius aspects it by the 7th. Nothing else malefic touches Gemini: the Sun (Pisces) aspects Virgo, Rahu (Libra) and Ketu (Aries) aspect each other's signs. Jupiter (Cancer, aspects Scorpio/Capricorn/Pisces), Venus (Taurus), Mercury (Virgo) and the waxing Moon (Aries) do not aspect Gemini, so there is no benefic aspect: one match per malefic.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 25",
+          "Mars": "Gemini 20",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Same malefics as the positive case (Mars joins Gemini, Saturn aspects it), but Jupiter has moved to Libra, whose 9th aspect falls on Gemini (Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces, Aries, Taurus, Gemini = 9th). BPHS 12.3 needs the lagna to be 'without benefic aspect' (śubhadṛṣṭivihīna); a benefic aspect is present, so nothing fires. Rahu is moved to Leo so that it does not sit with Jupiter.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 25",
+          "Mars": "Gemini 20",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Libra 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near miss for 12.3: malefics stand beside Gemini but none joins or aspects it. Mars (Cancer) aspects Libra, Capricorn, Aquarius; Saturn (Capricorn) aspects Pisces, Cancer, Libra; the Sun (Taurus) aspects Scorpio; Rahu (Virgo) and Ketu (Pisces) aspect each other's signs. Mars and Jupiter sharing Cancer and the Sun in the neighbouring Taurus change nothing: no cruel graha joins or aspects the lagna, so there is no match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Cancer 20",
+          "Venus": "Leo 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 2.5b makes the waning Moon cruel (kṣīṇa-indu), which 12.3 uses. Libra lagna. The Moon at Aries 5 is 235 deg ahead of the Sun at Leo 10 (past full: waning, so malefic) and casts its 7th aspect on Libra. No other cruel graha touches Libra (Mars in Capricorn aspects Aries, Cancer, Leo; Saturn in Taurus aspects Cancer, Scorpio, Aquarius; Rahu Gemini and Ketu Sagittarius aspect Sagittarius and Gemini; the Sun aspects Aquarius) and no benefic aspects it (Jupiter in Cancer aspects Scorpio, Capricorn, Pisces; Venus and Mercury in Virgo aspect Pisces). One match, the Moon.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Cancer 10",
+          "Venus": "Virgo 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.3 'the lagna or the Moon (lagne candre 'thavā)': the Moon's sign is read as a lagna. The Moon is in Cancer (waxing, 85 deg ahead of the Sun). Mars in Capricorn aspects Cancer by the 7th, Saturn in Libra by its 10th. The Sun (Aries) aspects Libra, the nodes (Taurus, Scorpio) aspect each other. No benefic aspects Cancer: Jupiter in Aries aspects Leo, Libra, Sagittarius; Venus and Mercury in Gemini aspect Sagittarius. Two matches, Mars and Saturn.",
+      "chart": {
+        "lagna": "Virgo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Aries 25",
+          "Venus": "Gemini 5",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Decided from the verse: 12.3 requires the absence of a benefic ASPECT (śubhadṛṣṭi); a benefic standing in the same sign is a conjunction, not an aspect (graha drishti never falls on the graha's own sign). Leo lagna: Saturn joins it (Leo 20). Jupiter also stands in Leo (Leo 5), but a benefic in the lagna does not aspect it; the other benefics (Moon and Mercury in Virgo, Venus in Libra) aspect Pisces and Aries, and Mars (Cancer) aspects Libra, Capricorn, Aquarius. So no benefic aspect reaches Leo and Saturn's match stands. The spec leaves this reading open.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 5",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Leo 5",
+          "Venus": "Libra 10",
+          "Saturn": "Leo 20",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: the lagna sign is not available, so the 1st house (the lagna frame) cannot be judged (HLT-00, BPHS 11.2: judged from the lagna). The rule returns insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 25",
+          "Mars": "Gemini 20",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

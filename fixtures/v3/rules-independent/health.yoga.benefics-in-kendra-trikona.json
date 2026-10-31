@@ -1,0 +1,128 @@
+{
+  "rule": "health.yoga.benefics-in-kendra-trikona@1",
+  "verse": "BPHS 12.2b",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.2b 'benefics in kendras and trikoṇas give bodily ease' (BPHS wording softened). Aries lagna. Jupiter in Leo is the 5th (trikoṇa), Venus in Libra the 7th (kendra), Mercury in Capricorn the 10th (kendra) and, alone in its sign, benefic. All three are in a kendra or trikoṇa. The Moon in Virgo (6th) is excluded by the spec, so it does not matter. One combination match with the three grahas.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Capricorn 15",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "One off: Venus is in Scorpio, a difficult house for Aries lagna (not a kendra or trikoṇa); Jupiter (5th) and Mercury (10th) are fine. 12.2b needs every one of the three; no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Capricorn 15",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "All three benefics in the lagna sign, the 1st, which is both a kendra and a trikoṇa. Mercury shares Aries with only benefics (the nodes are in Pisces and Virgo), so it is benefic. Fires once.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Aries 5",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Whole-sign houses: the lagna is Aries 29.5, and Mercury at Taurus 0.5 is one degree away, but it is in the 2nd house (Taurus), not the 1st. Jupiter (5th) and Venus (7th) qualify; Mercury (benefic, alone in Taurus) does not, so the yoga fails.",
+      "chart": {
+        "lagna": "Aries 29.5",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Virgo 20",
+          "Mars": "Gemini 10",
+          "Mercury": "Taurus 0.5",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: kendras and trikoṇas are counted from the lagna, which is not available. The yoga is lagna frame only; insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Capricorn 15",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
