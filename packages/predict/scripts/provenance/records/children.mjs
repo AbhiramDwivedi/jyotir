@@ -1,0 +1,168 @@
+/** The children provenance records (M6a, decision-tables.md section 14; see ../records.mjs). */
+import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
+
+const SHOWN_32_23 = {
+  'BPHS 32.23': { en: '… the child from the 5th from Jupiter …', omitted: true },
+};
+const D7 =
+  'Also read in the D7 frame (BPHS 7.2, rule 6.10; owner O10): the D7 5th is the varga input N, by analogy with the D9 for marriage (editorial).';
+const NO_16_3 =
+  'No dusthana rule (owner O16: its trigger would be 16.2b) and no combustion rule for the 5th lord (16.3 is must-not-use, OQ-DT-17).';
+
+/** @type {import('./personality.mjs').RECORDS} */
+export const RECORDS = [
+  {
+    rule: 'children.bhava.benefic-in-5th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon', 'D7'],
+    direction: 'supports',
+    noteEn:
+      'Each natural benefic in your fifth house counts in favour for children’s matters, read from the lagna, from the Moon and in the saptamsa.',
+    sources: ['BPHS 11.14', 'BPHS 11.6', 'BPHS 24.53', 'BPHS 7.2'],
+    interpretation: `One placement-rung 'supports' match per natural benefic in the 5th house of the frame (11.14; 24.53a joins the 5th lord in the 5th with a benefic). B is supports-only (D6): the malefic-in-the-5th verses (24.53b, 16.17) are not used. ${MALEFIC_BPHS} ${MOON_FRAME} ${D7}`,
+  },
+  {
+    rule: 'children.bhava.benefic-aspects-5th@1',
+    family: 'bhava',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    noteEn:
+      'Each natural benefic whose glance falls on your fifth house counts in favour for children’s matters.',
+    sources: ['BPHS 11.14', 'BPHS 16.12', 'BPHS 11.6'],
+    interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the 5th house of the frame. 16.12 (the 5th aspected by strong Mercury, Jupiter and Venus) is read for 'any benefic aspect' by analogy (editorial, owner O11); no number or sex is ever stated. ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
+  },
+  {
+    rule: 'children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    noteEn:
+      'The lord of your fifth house sits in the fifth, or in an angle or a house of fortune. Parashara reads this as happiness from children.',
+    sources: ['BPHS 16.1', 'BPHS 24.53', 'BPHS 24.55', 'BPHS 24.57'],
+    interpretation: `One placement-rung 'supports' match when the 5th lord is in houses 1, 4, 5, 7, 9 or 10 of the frame. 16.1b-2a's 'vā' is read as 'in the 5th, or in a kendra or trikona' (editorial, section 14.6). 16.1b's lagna-lord clause and 16.2b (aputratā) are not encoded. The 5th lord in its own house is a placement of the lord input, so the occupant match of the same graha moves under it (section 2.2 item 5, owner O1). 24.55 and 24.57 (the 7th, 9th) fall inside the set.`,
+  },
+  {
+    rule: 'children.bhavesh.5th-lord-in-2nd@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    noteEn:
+      'The lord of your fifth house sits in your second house, which the texts connect with a family that grows.',
+    sources: ['BPHS 24.50'],
+    interpretation: `One placement-rung 'supports' match when the 5th lord is in the 2nd. Editorial: 24.50 gives only a count ('many sons'), and the children reading is an inference from it (review V7, V8); the text never states a number or a sex.`,
+  },
+  {
+    rule: 'children.bhavesh.5th-lord-own-or-exalted@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon', 'D7'],
+    direction: 'supports',
+    noteEn:
+      'The lord of your fifth house is in its own sign or exalted, which counts in favour for children’s matters.',
+    sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 7.2'],
+    interpretation: `A dignity-rung 'supports' match when the 5th lord is in own sign, moolatrikona or exaltation (11.14-15 by analogy, editorial; 16.16's svocce is not cited without its Jupiter clause). ${D7}`,
+  },
+  {
+    rule: 'children.bhavesh.5th-lord-debilitated@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon', 'D7'],
+    direction: 'afflicts',
+    noteEn:
+      'The lord of your fifth house is debilitated. The texts word this only as children’s matters coming with delay or needing effort.',
+    sources: ['BPHS 16.7', 'BPHS 16.8', 'BPHS 7.2'],
+    interpretation: `A dignity-rung 'afflicts' match when the 5th lord is debilitated. 16.7 'suteśo nīcago' is one of three joint conditions; this clause is an editorial split, and 'kaṣṭāt' gives the wording (delay or effort). 16.8 is cited by analogy only (its first-half subject is uncertain). The enemy-sign clause is dropped (owner O3). ${NO_16_3} ${D7}`,
+  },
+  {
+    rule: 'children.bhavesh.5th-lord-with-malefic@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    noteEn:
+      'A natural malefic shares a sign with the lord of your fifth house, which counts against ease in children’s matters.',
+    sources: ['BPHS 11.15', 'BPHS 11.16'],
+    interpretation: `One aspect-rung 'afflicts' association match per malefic in the same D1 sign as the 5th lord (11.15-16 by analogy, editorial). Base facts [lord, malefic]: the lord is the subject (Rule.kind). ${MALEFIC_BPHS} ${MOON_FRAME}`,
+  },
+  {
+    rule: 'children.karaka.jupiter-dignified@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon', 'D7'],
+    direction: 'supports',
+    noteEn:
+      'Jupiter, the significator of children, is in its own sign or exalted. Varahamihira grades such a planet as giving half or more of its good.',
+    sources: ['BPHS 32.34', 'BJ 20.11', 'BPHS 7.2'],
+    interpretation: `A dignity-rung 'supports' match when Jupiter is in own sign, moolatrikona or exaltation. Jupiter alone is the kāraka (32.34, 32.23); 32.20 (Saturn) and 32.14 (chara putrakāraka) are recorded in section 14 and not used. ${D7}`,
+  },
+  {
+    rule: 'children.karaka.jupiter-debilitated-or-enemy@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon', 'D7'],
+    direction: 'afflicts',
+    noteEn:
+      'Jupiter, the significator of children, is debilitated or in an enemy’s sign. Varahamihira grades such a planet as giving little or none of its good.',
+    sources: ['BPHS 11.15', 'BPHS 11.16', 'BJ 20.11'],
+    interpretation: `A dignity-rung 'afflicts' match when Jupiter is debilitated or in an enemy's sign (11.15-16, editorial; BJ 20.11 grades). ${D7}`,
+  },
+  {
+    rule: 'children.karaka.jupiter-combust@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    direction: 'afflicts',
+    noteEn:
+      'Jupiter is too close to the Sun. Varahamihira treats the good of a combust planet as lost.',
+    sources: ['BJ 20.11'],
+    interpretation: `The section 2 combustion encoding: one exception-rung 'afflicts' match, exceptionOf children.karaka.jupiter-dignified@1. Base facts [Jupiter, Sun]. It does not rest on 16.3 (must-not-use).`,
+  },
+  {
+    rule: 'children.karaka.benefic-in-5th-from-jupiter@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn:
+      'A benefic sits in the fifth sign from Jupiter. Parashara also reads children from the fifth from Jupiter.',
+    sources: ['BPHS 32.23', 'BPHS 11.14'],
+    shown: SHOWN_32_23,
+    interpretation: `One placement-rung 'supports' match per natural benefic in the 5th sign from Jupiter (32.23 with 11.14). Base facts are the occupants only, not Jupiter (owner O9). Lagna frame only. ${MALEFIC_BPHS}`,
+  },
+  {
+    rule: 'children.karaka.malefic-in-5th-from-jupiter@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    noteEn:
+      'A malefic sits in the fifth sign from Jupiter. Parashara also reads children from the fifth from Jupiter.',
+    sources: ['BPHS 32.23', 'BPHS 11.15'],
+    shown: SHOWN_32_23,
+    interpretation: `One placement-rung 'afflicts' match per natural malefic in the 5th sign from Jupiter (32.23 with 11.15). Occupants only (owner O9). Lagna frame only. ${MALEFIC_BPHS}`,
+  },
+  {
+    rule: 'children.strength.5th-lord-strong@1',
+    family: 'strength',
+    frames: ['lagna', 'moon'],
+    direction: 'supports',
+    noteEn: 'Parashara asks that the lord of the fifth house be strong for children to flourish.',
+    sources: ['BPHS 16.12'],
+    interpretation: `Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5).`,
+  },
+  {
+    rule: 'children.bhava.dasha-of-5th-lord-or-occupant@1',
+    family: 'bhava',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn:
+      'The period of the planet that rules or occupies your fifth house is when children’s matters come to the fore. Whether it reads as supported or as asking more patience depends on that planet’s place in your chart.',
+    sources: ['BPHS 48.4', 'BPHS 48.8', 'BPHS 48.18-20', 'BJ 20.11'],
+    interpretation: `Timing, not a table input. A Vimshottari MD or AD activates children when its lord owns the 5th from the lagna (48.4a 'putrajaṃ sukham') or occupies it (editorial, section 10.2). Direction: the leans of timing/period-lines.ts (section 10.2, owner O4: functional nature, natal house, company of a 3rd/6th/11th lord, lack of strength, 48.19 'śubhānām api'); children adds none and carries no caution. Wording (D5): children's matters come to the fore; never an event, an age or a date. Needs the lagna.`,
+  },
+  {
+    rule: 'children.karaka.dasha-of-jupiter@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn:
+      'A Jupiter period is when children’s matters come to the fore, since Jupiter is their significator.',
+    sources: ['BPHS 32.34', 'BPHS 70.3', 'BPHS 48.18-20', 'BJ 20.11'],
+    shown: {
+      'BPHS 70.3': { en: 'By Jupiter: … learning, children, wealth and prosperity.', omitted: true },
+    },
+    interpretation: `Timing, not a table input. A Jupiter MD or AD activates children (32.34; 70.3a 'putra'). Direction from the same leans as children.bhava.dasha-of-5th-lord-or-occupant@1. A Jupiter period that neither owns nor occupies the 5th is labelled 'kāraka period only'.`,
+  },
+];

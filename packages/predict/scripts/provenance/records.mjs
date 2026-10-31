@@ -10,8 +10,9 @@
  */
 import { RECORDS as MARRIAGE } from './records/marriage.mjs';
 import { RECORDS as PERSONALITY } from './records/personality.mjs';
+import { RECORDS as CHILDREN } from './records/children.mjs';
 
-const PARTS = [MARRIAGE, PERSONALITY];
+const PARTS = [MARRIAGE, PERSONALITY, CHILDREN];
 
 /** @type {import('./records/marriage.mjs').RECORDS} */
 export const RECORDS = PARTS.flat();
