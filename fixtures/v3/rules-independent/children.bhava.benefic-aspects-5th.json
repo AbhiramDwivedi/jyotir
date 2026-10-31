@@ -1,0 +1,91 @@
+{
+  "rule": "children.bhava.benefic-aspects-5th@1",
+  "verse": "BPHS 11.14; 16.12 by analogy",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhava.benefic-aspects-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 16.12 (by analogy, owner O11): the 5th aspected by benefics. Aries lagna, 5th = Leo. Jupiter in Aries (house 1) casts the 5th aspect on the 5th sign from itself = Leo (graha drishti 5, 7, 9). Venus in Aquarius (house 11) casts its 7th on Leo. Moon (Cancer) aspects Capricorn and Mercury (Pisces) Virgo, so neither. Two supports matches. Mars (Capricorn, 8th aspect on Leo) is malefic and not counted.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 5",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Aries 15",
+          "Venus": "Aquarius 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-aspects-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aspect, not occupation or company. Aries lagna, 5th = Leo. Jupiter sits in Leo: it occupies the 5th but its drishti falls on Sagittarius, Aquarius and Aries, never its own sign. Venus in Capricorn (house 10) aspects Cancer; Mercury in Taurus aspects Scorpio; the waxing Moon in Gemini aspects Sagittarius. No benefic aspects Leo (Saturn's 7th from Aquarius does, but Saturn is malefic).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Pisces 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Leo 12",
+          "Venus": "Capricorn 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-aspects-5th/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Cancer, so the 5th from the Moon is Scorpio. Venus in Taurus casts its 7th on Scorpio: one match. Jupiter in Aries aspects Leo, Libra and Sagittarius (the lagna-frame 5th is Leo) but not Scorpio, so it must not appear in the Moon frame.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Cancer 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Aries 15",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

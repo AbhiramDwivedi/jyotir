@@ -1,0 +1,169 @@
+{
+  "rule": "children.karaka.malefic-in-5th-from-jupiter@1",
+  "verse": "BPHS 32.23 with 11.15",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Aries, 5th from it = Leo, Saturn (malefic) there: one afflicts match with base fact Saturn only (O9).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Leo 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Virgo, the 6th from Jupiter: one sign past the 5th. Leo is empty.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Virgo 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 counts Rahu and Ketu as cruel. Rahu in Leo (the 5th from Jupiter in Aries): afflicts on Rahu. (Ketu is then in Aquarius.) Decided from BPHS 3.11, the located definition.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The waning Moon is cruel (BPHS 3.11): Sun Aquarius 0 (300), Moon Leo 10 (130): 190 degrees ahead, krishna paksha. The Moon is in Leo, the 5th from Jupiter in Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 0",
+          "Moon": "Leo 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury joined with Mars is cruel: both stand in Leo, the 5th from Jupiter: two matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Leo 5",
+          "Mercury": "Leo 15",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.malefic-in-5th-from-jupiter/independent-6",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury alone in Leo is benefic (no cruel graha in its sign), so the malefic rule does not fire.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

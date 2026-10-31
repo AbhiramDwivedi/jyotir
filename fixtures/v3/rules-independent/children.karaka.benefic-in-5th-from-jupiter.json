@@ -1,0 +1,135 @@
+{
+  "rule": "children.karaka.benefic-in-5th-from-jupiter@1",
+  "verse": "BPHS 32.23 with 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.23 'the son from the 5th from Jupiter'. Jupiter in Aries, the 5th from it is Leo, where Venus (benefic) stands: one match, base fact the benefic only (O9).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Virgo is the 6th from Jupiter in Aries, one sign past the 5th; Rahu is in Virgo too. Leo is empty: no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two benefics in the 5th from Jupiter (Leo): the Moon at Leo 10 is 50 degrees ahead of the Sun at Gemini 20 (waxing, benefic) and Venus at Leo 20; one match each.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Leo 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Only malefics in Leo, the 5th from Jupiter: Mars, Saturn, and Mercury (joined with them, so malefic by BPHS 3.11). Supports-rule: nothing.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Leo 5",
+          "Mercury": "Leo 15",
+          "Jupiter": "Aries 14",
+          "Venus": "Virgo 20",
+          "Saturn": "Leo 25",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "O9: the rule counts only occupants of the 5th from Jupiter, never Jupiter itself or its sign-mates. Jupiter in Leo, so the 5th from Jupiter is Sagittarius, which is empty. Venus shares Jupiter's sign (the 1st from Jupiter): no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Cancer 5",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

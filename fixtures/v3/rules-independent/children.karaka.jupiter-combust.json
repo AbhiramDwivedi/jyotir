@@ -1,0 +1,86 @@
+{
+  "rule": "children.karaka.jupiter-combust@1",
+  "verse": "the spec section 2 encoding (BPHS 12.2 for combustion as an affliction)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.jupiter-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter's combustion orb is 11 degrees. Sun Aries 5, Jupiter Aries 14: 9 degrees apart: combust. Base facts {Jupiter, Sun}.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 14",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-combust/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Across a sign boundary and behind the Sun: Sun Aries 10 (10 deg), Jupiter Pisces 29.5 (359.5 deg): 10.5 degrees apart, under 11: combust although in a different sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 29.5",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-combust/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "11.5 degrees from the Sun (Aries 10 to Aries 21.5), just over the orb of 11: not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 21.5",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}
