@@ -1,0 +1,42 @@
+{
+  "rule": "children.bhavesh.5th-lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "2"
+      },
+      "verseSa": "द्रेष्काणे भ्रातृजं सौख्यं तुर्यांशे भाग्यचिन्तनम् । पुत्रपौत्रादिकानां वै चिन्तनं सप्तमांशके ॥",
+      "translationShownEn": "… in the saptamāṃśa, consideration of sons, grandsons and the like.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "The lord of your fifth house is in its own sign or exalted, which counts in favour for children’s matters.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -78,7 +78,7 @@ export const RECORDS = [
     direction: 'afflicts',
     noteEn:
       'A natural malefic shares a sign with the lord of your fifth house, which counts against ease in children’s matters.',
-    sources: ['BPHS 11.15', 'BPHS 11.16'],
+    sources: ['BPHS 11.15'],
     interpretation: `One aspect-rung 'afflicts' association match per malefic in the same D1 sign as the 5th lord (11.15-16 by analogy, editorial). Base facts [lord, malefic]: the lord is the subject (Rule.kind). ${MALEFIC_BPHS} ${MOON_FRAME}`,
   },
   {
@@ -98,7 +98,7 @@ export const RECORDS = [
     direction: 'afflicts',
     noteEn:
       'Jupiter, the significator of children, is debilitated or in an enemy’s sign. Varahamihira grades such a planet as giving little or none of its good.',
-    sources: ['BPHS 11.15', 'BPHS 11.16', 'BJ 20.11'],
+    sources: ['BPHS 11.15', 'BJ 20.11'],
     interpretation: `A dignity-rung 'afflicts' match when Jupiter is debilitated or in an enemy's sign (11.15-16, editorial; BJ 20.11 grades). ${D7}`,
   },
   {

@@ -19,7 +19,7 @@ export const CHILDREN_TIMING_RULES: readonly TimingRule[] = [
   {
     key: DASHA_OF_5TH_LORD,
     family: 'bhava',
-    provenanceRef: draftRef('children.bhava.dasha-of-5th-lord-or-occupant', 'BPHS', '48.4'),
+    provenanceRef: draftRef('children.bhava.dasha-of-5th-lord-or-occupant', 'BPHS', '48.4a'),
     cites: ['BPHS 48.4', 'BPHS 48.8', 'BPHS 48.18-20', 'BJ 20.11'],
   },
   {

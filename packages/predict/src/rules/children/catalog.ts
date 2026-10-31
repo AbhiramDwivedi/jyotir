@@ -72,7 +72,7 @@ export const LORD_IN_5TH_KENDRA_OR_TRIKONA: Rule = {
   kind: 'placement',
   precedence: 'placement',
   direction: 'supports',
-  provenanceRef: draftRef('children.bhavesh.5th-lord-in-5th-kendra-or-trikona', 'BPHS', '16.1'),
+  provenanceRef: draftRef('children.bhavesh.5th-lord-in-5th-kendra-or-trikona', 'BPHS', '16.1b-2a'),
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 5);
     if (isInsufficientLord(l)) return l;

@@ -1,0 +1,20 @@
+{
+  "rule": "children.bhavesh.5th-lord-in-2nd@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "50"
+      },
+      "verseSa": "सुतेशे धनगे जातो बहुपुत्रो धनान्वितः । कुटुम्बपोषको मानी स्त्रीप्रियः सुयशा भुवि ॥",
+      "translationShownEn": "With the 5th lord in the 2nd …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "The lord of your fifth house sits in your second house, which the texts connect with a family that grows.",
+  "review": {
+    "status": "draft"
+  }
+}
