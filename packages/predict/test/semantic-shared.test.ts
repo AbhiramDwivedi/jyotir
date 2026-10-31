@@ -149,6 +149,204 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
   },
 };
 
+// Fired rule ids, read from the evaluator once at 069c70a when this pin was added (not computed
+// at test time): per chart and domain, per family/frame[/house], the sorted ruleId@version
+// of the matches judged there (because) and of those counted under another input (countedUnder),
+// unioned over the birth-time segments. Regression pin, not correctness evidence.
+const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
+  nehru: {
+    marriage: [
+      'bhava/lagna | judged:  | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: ',
+      'bhava/D9 | judged:  | under: ',
+      'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/D9 | judged:  | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 | under: ',
+      'karaka/lagna | judged:  | under: personality.karaka.sun-or-moon-dignified@1',
+    ],
+  },
+  'indira-gandhi': {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.malefic-in-7th-from-venus@1 | under: ',
+      'bhava/moon | judged: marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/moon | judged:  | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged:  | under: ',
+      'bhavesh/D9 | judged:  | under: ',
+      'karaka/D9 | judged: marriage.karaka.venus-dignified@1 | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 | under: ',
+      'karaka/lagna | judged:  | under: ',
+      'bhava/moon | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+    ],
+  },
+  'm-gandhi': {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.benefic-in-7th-from-venus@1 marriage.karaka.venus-dignified@1 | under: ',
+      'bhava/moon | judged: marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/D9 | judged: marriage.bhavesh.d9-7th-lord-own-or-exalted@1 | under: ',
+      'karaka/D9 | judged:  | under: marriage.karaka.venus-dignified@1',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.benefic-in-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
+      'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+      'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
+    ],
+  },
+  tagore: {
+    marriage: [
+      'bhava/lagna | judged:  | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-combust@1 | under: ',
+      'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 | under: ',
+      'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/D9 | judged: marriage.karaka.venus-dignified@1 | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 | under: ',
+      'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
+      'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+    ],
+  },
+  tendulkar: {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-in-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-combust@1 | under: ',
+      'bhava/moon | judged: marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/D9 | judged:  | under: ',
+      'karaka/D9 | judged: marriage.karaka.venus-debilitated-or-enemy@1 | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 | under: ',
+      'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
+      'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+      'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
+    ],
+  },
+  'synthetic-a': {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-own-or-exalted@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged:  | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/D9 | judged:  | under: ',
+      'karaka/D9 | judged:  | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged:  | under: ',
+      'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
+    ],
+  },
+  'synthetic-b': {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-combust@1 marriage.bhavesh.7th-lord-in-dusthana@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.malefic-in-7th-from-venus@1 marriage.karaka.venus-combust@1 | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-in-dusthana@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged:  | under: ',
+      'bhavesh/D9 | judged:  | under: ',
+      'karaka/D9 | judged:  | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.vargottama@1 | under: ',
+      'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+    ],
+  },
+  'synthetic-c': {
+    marriage: [
+      'bhava/lagna | judged:  | under: ',
+      'bhavesh/lagna | judged:  | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-debilitated-or-enemy@1 | under: ',
+      'yoga/lagna | judged:  | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
+      'bhava/D9 | judged:  | under: ',
+      'bhavesh/D9 | judged:  | under: ',
+      'karaka/D9 | judged:  | under: ',
+      'yoga/D9 | judged:  | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged:  | under: ',
+      'bhavesh/lagna | judged:  | under: ',
+      'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 personality.karaka.vargottama@1 | under: ',
+      'yoga/lagna | judged:  | under: ',
+      'bhava/moon | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+    ],
+  },
+  'synthetic-a-window': {
+    marriage: [
+      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-own-or-exalted@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: ',
+      'bhava/moon | judged: marriage.bhava.benefic-aspects-7th@1 | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
+      'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
+      'karaka/D9 | judged:  | under: ',
+    ],
+    personality: [
+      'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.benefic-in-1st@1 personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-dusthana@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/lagna | judged:  | under: ',
+      'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
+      'bhava/moon | judged:  | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@1 | under: ',
+      'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
+    ],
+  },
+};
+
 describe('V3/semantic/counting/marriage-unchanged-1 (section 2.2, OQ-DT-20)', () => {
   it('pins all nine M3 review charts', () => {
     expect(REVIEW_CHARTS).toHaveLength(9);
@@ -167,4 +365,27 @@ describe('V3/semantic/counting/marriage-unchanged-1 (section 2.2, OQ-DT-20)', ()
       }
     },
   );
+  it.each(REVIEW_CHARTS.map((c) => c.id))('%s: fired rule ids per family and frame', (id) => {
+    const got: Record<string, string[]> = {};
+    for (const spec of [MARRIAGE, PERSONALITY]) {
+      const r = evaluateDomain(spec, RULES, reviewFacts(id));
+      if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+      const acc = new Map<string, [Set<string>, Set<string>]>();
+      for (const { value: v } of r.value.segments) {
+        for (const f of v.families) {
+          const h = (f as { house?: number }).house;
+          const at = `${f.family}/${f.frame}${h === undefined ? '' : `/${String(h)}`}`;
+          const e = acc.get(at) ?? [new Set<string>(), new Set<string>()];
+          acc.set(at, e);
+          for (const m of f.because) e[0].add(`${m.ruleId}@${String(m.ruleVersion)}`);
+          for (const m of f.countedUnder ?? []) e[1].add(`${m.ruleId}@${String(m.ruleVersion)}`);
+        }
+      }
+      got[spec.domain] = [...acc].map(
+        ([at, [b, u]]) =>
+          `${at} | judged: ${[...b].sort().join(' ')} | under: ${[...u].sort().join(' ')}`,
+      );
+    }
+    expect(got).toEqual(RULE_IDS[id]);
+  });
 });
