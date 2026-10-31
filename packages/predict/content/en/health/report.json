@@ -52,12 +52,13 @@
     },
     {
       "id": "timing.health.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara reads the results of a period by the houses its ruler owns and sits in (BPHS 48.2), and the Sun as the planet of bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods to look after bodily ease, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara links the period of the lagna lord with good fame and happiness (BPHS 48.2); reading it as a time for bodily ease is ours, since the lagna is the body (BPHS 12.1). He gives the Sun self and strength, which we read as bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods to look after bodily ease, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
         "rule:health.karaka.dasha-of-sun@1",
         "verse:BPHS 48.2",
+        "verse:BPHS 12.1",
         "verse:BPHS 70.1",
         "verse:BPHS 34.2"
       ]

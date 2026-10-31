@@ -19,7 +19,7 @@ export const HEALTH_TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_LAGNA_LORD,
     family: 'bhava',
     provenanceRef: draftRef('health.bhava.dasha-of-lagna-lord-or-occupant', 'BPHS', '48.2a'),
-    cites: ['BPHS 48.2a', 'BPHS 48.18b-20', 'BPHS 12.3', 'BJ 20.11'],
+    cites: ['BPHS 48.2a', 'BPHS 12.1', 'BPHS 48.18b-20', 'BPHS 12.3', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_SUN,

@@ -62,7 +62,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       ),
       state: 'favourable',
       spec: 'L2 = L11 = favourable **and** B2 ∈ {favourable, n/a} **and** B11 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a}',
-      principle: ['BPHS 13.1', 'BPHS 13.4', 'BPHS 13.10', 'BPHS 22.2'],
+      principle: ['BPHS 13.1', 'BPHS 13.2', 'BPHS 13.4', 'BPHS 13.10', 'BPHS 22.2'],
       basis: 'classical',
       principleText:
         'Both lords well disposed: 13.1b, 13.4, 13.10, 22.2; the houses not afflicted (13.2b). The ch. 13 and 22 rules are lord-led, so the lords decide here, not the occupants',
@@ -102,7 +102,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       ),
       state: 'favourable',
       spec: 'one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K} = favourable, **and** none of B2, B11, K is challenging or mixed',
-      principle: ['BPHS 13.1', 'BPHS 22.2'],
+      principle: ['BPHS 13.1', 'BPHS 13.2', 'BPHS 22.2'],
       basis: 'editorial',
       principleText:
         '13.1-2, 22.2. **Editorial**: the silent lord is not counted against (it is n/a in the §2.3(a) cases, Leo and Aquarius), but a second family must agree',

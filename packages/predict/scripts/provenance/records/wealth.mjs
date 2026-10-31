@@ -19,6 +19,12 @@ const KENDRA_13_2 = {
   omitted: true,
 };
 const TRIKA_13_2 = { en: '[The 2nd lord] in a trika causes loss of wealth.', omitted: true };
+const JUPITER_70_3A = {
+  en: 'By Jupiter [consider] nourishment of the body, learning, children and wealth; …',
+  omitted: true,
+};
+const HOUSE_MAP =
+  "The house mapping is editorial (decision-tables.md section 10.2): 48.8 says a graha in a good house gives good results and defines no house; 48.18b-20a supports the - for the 3rd, 6th, 8th and 11th. The + for a kendra or trikona, and reading 32.35-36's 'cruel' 2nd and 12th as a - for a period, are ours.";
 
 /** @typedef {{rule:string,family:string,frames:string[],direction:string,noteEn:string,sources:string[],shown?:Record<string,{en:string,omitted:boolean}>,interpretation:string,exceptions?:string[],disputes?:{id:string,choice:string,why:string}[],tests?:string[]}} Rec */
 
@@ -274,6 +280,7 @@ export const RECORDS = [
     noteEn:
       'Jupiter signifies wealth, and a Jupiter in its own sign, its moolatrikona or its exaltation sign counts in favour. The grading of one half, three-quarters or the full good is Varahamihira’s.',
     sources: ['BPHS 32.34', 'BPHS 70.3', 'BJ 20.11'],
+    shown: { 'BPHS 70.3': JUPITER_70_3A },
     interpretation: `Dignity-rung 'supports' when Jupiter, the karaka of the 2nd and 11th houses (32.34) and the significator of wealth (70.3a 'gurunā … arthasampadaḥ'), is exalted, in moolatrikona or in its own sign (BJ 20.11 grades these as complete, three-quarters and half). The kāraka is judged in D1 only and needs no lagna, so it is evaluated with an unknown time too. Base fact: (Jupiter, D1). Per-karaka mode (section 2.4) with one karaka. Same graha as a house lord: counted under the lord (section 2.2). ${SUBJECT}`,
   },
   {
@@ -309,14 +316,13 @@ export const RECORDS = [
     sources: [
       'BPHS 48.18-20',
       'BPHS 48.8',
-      'BPHS 48.12',
       'BPHS 11.16',
       'BPHS 32.35-37',
       'BPHS 34.2',
       'BPHS 34.3-4',
       'BJ 20.11',
     ],
-    interpretation: `Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates wealth when its lord owns the 2nd from the lagna or occupies it. The 2nd lord's line is editorial: 48.2b, the verse for the 2nd lord's period, is cut for bodily-harm content and is not used; 48.20b ('evaṃ bhāveśasambandhād ūhanīyaṃ daśāphalam') gives the method of inferring a period from the house lords, which is what is applied. Occupant activation is editorial (as marriage timing). Direction: the leans of timing/period-lines.ts, which hold for every domain (owner O4): functional nature (BPHS 34), natal house (kendra or trikona +; 2, 3, 6, 8, 11, 12 -; no own-house exception, 48.18b-19a), company of a 3rd, 6th or 11th lord -, lacking strength -, and a natural malefic other than the nodes in the 2nd - (13.2b, section 10.2 change 1; the wealth bhava input has a malefic-occupant rule). 48.19 'śubhānām api' cancels a functional-benefic lean for a 3rd/6th/8th/11th placement or such company. Any + with any - gives mixed. One line per period lord lists every role (section 10.3). Periods are windows with a direction, never events.`,
+    interpretation: `Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates wealth when its lord owns the 2nd from the lagna or occupies it. The 2nd lord's line is editorial: 48.2b, the verse for the 2nd lord's period, is cut for bodily-harm content and is not used; 48.20b ('evaṃ bhāveśasambandhād ūhanīyaṃ daśāphalam') gives the method of inferring a period from the house lords, which is what is applied. Occupant activation is editorial (as marriage timing). Direction: the leans of timing/period-lines.ts, which hold for every domain (owner O4): functional nature (BPHS 34), natal house (kendra or trikona +; 2, 3, 6, 8, 11, 12 -; no own-house exception), company of a 3rd, 6th or 11th lord -, lacking strength -, and a natural malefic other than the nodes in the 2nd - (13.2b, section 10.2 change 1; the wealth bhava input has a malefic-occupant rule). 48.19 'śubhānām api' cancels a functional-benefic lean for a 3rd/6th/8th/11th placement or such company. Any + with any - gives mixed. One line per period lord lists every role (section 10.3). ${HOUSE_MAP} 48.12 (trikona lords in kendras) is not used: section 12.5 does not list it. Periods are windows with a direction, never events.`,
   },
   {
     rule: 'wealth.bhava.dasha-of-11th-lord-or-occupant@1',
@@ -329,7 +335,6 @@ export const RECORDS = [
     sources: [
       'BPHS 48.7',
       'BPHS 48.8',
-      'BPHS 48.12',
       'BPHS 11.16',
       'BPHS 48.18-20',
       'BPHS 32.35-37',
@@ -337,7 +342,7 @@ export const RECORDS = [
       'BPHS 34.3-4',
       'BJ 20.11',
     ],
-    interpretation: `Timing, not a table input. A Vimshottari MD/AD activates wealth when its lord owns the 11th from the lagna or occupies it. 48.7a 'lābheśasya daśākāle lābhe bādhā' (obstruction in gain) is carried as a caution on every 11th-lord period, worded as 'gains may meet obstruction' and draft-flagged (owner O5); the rest of the line is cut for bodily-harm content and never used. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts, no own-house exception: a lord in the 11th leans - by 48.18b-19a, which gives the 3rd, 6th and 11th evil results even for benefics). Occupant activation is editorial.`,
+    interpretation: `Timing, not a table input. A Vimshottari MD/AD activates wealth when its lord owns the 11th from the lagna or occupies it. 48.7a 'lābheśasya daśākāle lābhe bādhā' (obstruction in gain) is carried as a caution on every 11th-lord period, worded as 'gains may meet obstruction' and draft-flagged (owner O5); the rest of the line is cut for bodily-harm content and never used. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts, no own-house exception: a lord in the 11th leans - by 48.18b-19a, which gives the 3rd, 6th and 11th evil results even for benefics). ${HOUSE_MAP} Occupant activation is editorial.`,
     disputes: [
       {
         id: 'M6A-T1',
@@ -354,7 +359,8 @@ export const RECORDS = [
     noteEn:
       'Jupiter signifies wealth, so its periods bring money matters forward. Whether a Jupiter period reads as supported or as asking patience weighs its role for your rising sign, its house and its company.',
     sources: ['BPHS 32.34', 'BPHS 70.3', 'BPHS 48.8', 'BPHS 48.18-20', 'BPHS 34.2', 'BJ 20.11'],
-    interpretation: `Timing, not a table input. A Jupiter MD/AD activates wealth: Jupiter is the karaka of the 2nd and 11th houses (32.34) and signifies wealth (70.3a). Ch. 70 is the ashtakavarga chapter and is cited only for what each graha signifies, as marriage cites 70.3 for Venus. A period of Jupiter that neither owns nor occupies the 2nd or 11th is labelled 'karaka period only'. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts).`,
+    shown: { 'BPHS 70.3': JUPITER_70_3A },
+    interpretation: `Timing, not a table input. A Jupiter MD/AD activates wealth: Jupiter is the karaka of the 2nd and 11th houses (32.34) and signifies wealth (70.3a). Ch. 70 is the ashtakavarga chapter and is cited only for what each graha signifies, as marriage cites 70.3 for Venus. A period of Jupiter that neither owns nor occupies the 2nd or 11th is labelled 'karaka period only'. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts). ${HOUSE_MAP} Only 70.3a, the Jupiter half, is shown; 70.3b is about Venus.`,
   },
   // ------------------------------------------------------------------ wealth: vargottama (section 2.3(b), 3.3)
   {

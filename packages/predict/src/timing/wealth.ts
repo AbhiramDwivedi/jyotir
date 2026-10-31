@@ -5,7 +5,12 @@
  * (48.2b is cut; 48.20b's method); the 11th lord's rests on 48.7a and carries the caution
  * 'gains may meet obstruction' (draft-flagged). A natural malefic other than the nodes in the
  * 2nd leans - (13.2b). There is no own-house exception (owner O4): a lord of the 2nd or 11th
- * in that house leans - like any other period lord there.
+ * in that house leans - like any other period lord there. The house mapping of the leans
+ * (kendra or trikona +; 2, 3, 6, 8, 11, 12 -) is editorial: 48.8 says a period lord in a good
+ * house gives good results and defines no good or bad house; 48.18b-20a supports the - for the
+ * 3rd, 6th, 8th and 11th, and the - for the 2nd and 12th reads 32.35-36's 'cruel'. 48.12 is not
+ * cited (section 12.5 does not list it). The Jupiter cite is the registry key 'BPHS 70.3', whose
+ * records show the 70.3a half only.
  */
 import { draftRef } from '../rules/common.js';
 import type { PeriodLineSpec, PeriodLines, TimingRule, TimingSource } from './period-lines.js';
@@ -20,13 +25,13 @@ export const TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_2ND_LORD,
     family: 'bhava',
     provenanceRef: draftRef('wealth.bhava.dasha-of-2nd-lord-or-occupant', 'BPHS', '48.18b-20'),
-    cites: ['BPHS 48.8', 'BPHS 48.12', 'BPHS 11.16', 'BPHS 48.18b-20', 'BJ 20.11'],
+    cites: ['BPHS 48.18b-20', 'BPHS 48.8', 'BPHS 11.16', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_11TH_LORD,
     family: 'bhava',
     provenanceRef: draftRef('wealth.bhava.dasha-of-11th-lord-or-occupant', 'BPHS', '48.7a'),
-    cites: ['BPHS 48.7a', 'BPHS 48.8', 'BPHS 48.12', 'BPHS 11.16', 'BPHS 48.18b-20', 'BJ 20.11'],
+    cites: ['BPHS 48.7a', 'BPHS 48.8', 'BPHS 11.16', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_JUPITER,

@@ -25,7 +25,7 @@
       "normalisation": "E-text verbatim (lines 794-795): «लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् श्भुआः\\! केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः २». e-text 'श्भुआः\\!' read as 'शुभाः'",
       "uncertainReadings": [],
       "translationEn": "The lagna lord combust, in debilitation, or in an enemy’s sign causes illness. Benefics placed in kendras and trikonas are held to remove all illness.",
-      "translationShownEn": "The lagna lord combust, in debilitation, or in an enemy’s sign causes illness.",
+      "translationShownEn": "The lagna lord combust, in debilitation, or in an enemy’s sign …",
       "omitted": true
     },
     {
@@ -51,7 +51,7 @@
     }
   ],
   "interpretation": "Health twin of personality.bhavesh.lord-debilitated-or-enemy@1 (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. Dignity-rung 'afflicts' when the 1st lord of the frame is debilitated or in an enemy's sign (12.2 'nīce śatrubhe'). The verse's result ('rogakṛd', causes illness) is rendered only as a tendency (plan section 2). Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
-  "noteEn": "Where the verse says such a lord causes illness, we speak only of a tendency to minor ailments, never of a diagnosis.",
+  "noteEn": "Parashara counts a lagna lord so placed against the body. We read it only as a tendency to need more care, never as a diagnosis.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

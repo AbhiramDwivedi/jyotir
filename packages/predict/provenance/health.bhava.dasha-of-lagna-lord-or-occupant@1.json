@@ -36,6 +36,30 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "791-793",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "1"
+      },
+      "verseSa": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् । केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 791-793): «सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् १». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "whether 'सपापः' (with a malefic) and 'अष्टारिव्ययगः' (in the 8th, 6th or 12th) are alternatives or one joint condition; read as alternatives"
+      ],
+      "translationEn": "The lord of the body (the lagna lord) with a malefic, or gone to the 8th, 6th or 12th, takes away bodily happiness. The lagna lord placed in a kendra or a trikona always gives bodily happiness.",
+      "translationShownEn": "The lord of the body (the lagna lord) …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "4655-4656",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -60,27 +84,6 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "4664-4665",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
-      "uncertainReadings": [],
-      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "4680-4684",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -94,7 +97,7 @@
       "normalisation": "E-text verbatim (lines 4680-4684): «त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् १८ श्भुआ\\!नामपि खेटानां दशा पापफलप्रदा मारकस्थानगानां च मारकेशयुजामपि १९ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा एवं भावेशसम्बन्धादूरनीयं दशाफलम् २०». e-text 'युजम्' read as 'युजाम्'; 'श्भुआ\\!नामपि' as 'शुभानामपि'; 'दूरनीयं' as 'दूहनीयं' (र for ह)",
       "uncertainReadings": ["'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"],
       "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
-      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives malefic results [pāpaphala]; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.",
       "omitted": true
     },
     {

@@ -323,6 +323,10 @@ describe('V3/semantic/supports-only/validator-1 (section 5, D6)', () => {
     expect(report.unreachable).toEqual([]);
     expect(report.insufficientLeaks).toEqual([]);
   });
+  it('the restricted B11 leaves no asymmetry and no mixed row without a contradiction', () => {
+    expect(report.asymmetric).toEqual([]);
+    expect(report.mixedWithoutContradiction).toEqual([]);
+  });
   it('B11 is restricted to favourable, n/a and insufficient', () => {
     expect([...reachableStates(WEALTH_TABLE.inputs.B11)].sort()).toEqual(
       ['favourable', 'insufficient', 'n/a'].sort(),

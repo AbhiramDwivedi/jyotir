@@ -60,7 +60,7 @@ export const SHOWN = {
     omitted: true,
   },
   'BPHS 17.13-14': {
-    en: 'With a malefic in the sixth house, its lord joined with a malefic, and Saturn joined with Rahu, one is prone to ill health.',
+    en: 'With a malefic in the sixth house, its lord joined with a malefic, and Saturn joined with Rahu, …',
     omitted: true,
   },
   'BPHS 48.2': {

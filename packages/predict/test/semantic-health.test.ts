@@ -19,6 +19,7 @@ import {
   ruleKey,
   validateTable,
 } from '../src/index.js';
+import { forbiddenIn } from './health-forbidden.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 
@@ -76,9 +77,35 @@ function health(lagna: string | null, planets: Planets): DomainEvaluation {
   if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
   return r.value;
 }
-const fam = (e: DomainEvaluation, family: string) =>
-  e.stated.families.find((f) => f.family === family && f.frame === 'lagna');
+const fam = (e: DomainEvaluation, family: string, frame = 'lagna') =>
+  e.stated.families.find((f) => f.family === family && f.frame === frame);
 const keys = (ms: readonly RuleMatch[] | undefined): string[] => (ms ?? []).map(ruleKey);
+
+/** Every string in a value, depth first. */
+const strings = (v: unknown, out: string[] = []): string[] => {
+  if (typeof v === 'string') out.push(v);
+  else if (Array.isArray(v)) for (const x of v) strings(x, out);
+  else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out);
+  return out;
+};
+
+/** The health domain section and health period lines of the English report for one chart. */
+function healthText(
+  lagna: string | null,
+  planets: Planets,
+): { domain: string[]; timing: string[] } {
+  const r = buildReport(positionsChart({ lagna, planets }), NORTH_INDIAN_V1, 'en', {
+    asOf: '2026-10-20' as never,
+    gender: 'female',
+  });
+  if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+  const hd = r.value.domains.filter((d) => d.domain === 'health');
+  expect(hd.length).toBe(1);
+  return {
+    domain: strings(hd),
+    timing: strings(r.value.timing.filter((d) => d.domain === 'health')),
+  };
+}
 
 describe('table-level fixtures (16.3)', () => {
   it('V3/semantic/health/unknown-time-1', () => {
@@ -88,7 +115,8 @@ describe('table-level fixtures (16.3)', () => {
     expect(row('nnnn')).toBe('HLT-97');
   });
   it('V3/semantic/health/unknown-time-insufficient-1', () => {
-    expect(row('ifnf', false)).toBe('HLT-00');
+    // Section 16.3: lagna frame unavailable, B insufficient.
+    expect(row('innn', false)).toBe('HLT-00');
   });
   it('V3/semantic/health/insufficient-1', () => {
     expect(row('ifnf')).toBe('HLT-01');
@@ -157,6 +185,16 @@ describe('chart fixtures (16.3)', () => {
       Y: 'favourable',
     });
     expect(e.stated.decisionRow).toBe('HLT-02');
+    // Section 13.4: in the lagna frame Jupiter in the 1st is L's kendra match (Jupiter is the
+    // lagna lord), so B's placement match moves to countedUnder and nothing aspects Sagittarius.
+    const b = fam(e, 'bhava');
+    expect(keys(b?.countedUnder)).toContain('health.bhava.benefic-in-1st@1');
+    expect(keys(b?.because)).toEqual([]);
+    // In the Moon frame Jupiter aspects Leo; the Sun is the Moon-frame lord, so K moves under L.
+    expect(keys(fam(e, 'bhava', 'moon')?.because)).toContain('health.bhava.benefic-aspects-1st@1');
+    expect(keys(fam(e, 'karaka', 'moon')?.countedUnder)).toContain('health.karaka.sun-dignified@1');
+    // Wording "bodily ease" (section 16.3).
+    expect(healthText('Sagittarius 10', H1).domain.join('\n')).toContain('bodily ease');
   });
 
   it('V3/semantic/health/example-h1-contrast', () => {
@@ -183,6 +221,8 @@ describe('chart fixtures (16.3)', () => {
     expect(e.stated.decisionRow).toBe('HLT-03');
     expect(e.stated.inputs).toMatchObject({ L: 'challenging', K: 'n/a', Y: 'challenging' });
     expect(keys(fam(e, 'yoga')?.because)).toContain('health.yoga.malefic-6th-lord-saturn-rahu@1');
+    // Wording "needs care" (section 13.3, 16.3).
+    expect(healthText('Libra 10', YOGA).domain.join('\n')).toContain('needs care');
   });
 
   it('V3/semantic/health/yoga-partial-1', () => {
@@ -244,50 +284,85 @@ describe('unknown birth time and row coverage', () => {
 });
 
 describe('V3/semantic/health/no-forbidden-text-1', () => {
-  const FORBIDDEN =
-    /\b(8th|eighth|death|die|dies|dying|dead|longevity|lifespan|life span|fatal|maraka)\b/i;
-  const strings = (v: unknown, out: string[] = []): string[] => {
-    if (typeof v === 'string') out.push(v);
-    else if (Array.isArray(v)) for (const x of v) strings(x, out);
-    else if (v && typeof v === 'object') for (const x of Object.values(v)) strings(x, out);
-    return out;
+  const SIGNS = [
+    'Aries',
+    'Taurus',
+    'Gemini',
+    'Cancer',
+    'Leo',
+    'Virgo',
+    'Libra',
+    'Scorpio',
+    'Sagittarius',
+    'Capricorn',
+    'Aquarius',
+    'Pisces',
+  ];
+  // Planet sets chosen so that, across the 12 lagnas, the afflicting rules fire too: the Sun,
+  // Mars, Jupiter and Venus debilitated with Mercury close to the Sun, and a set with exalted
+  // and own-sign grahas and malefics aspecting many signs.
+  const LOW: Planets = {
+    Sun: 'Libra 10',
+    Moon: 'Scorpio 5',
+    Mars: 'Cancer 10',
+    Mercury: 'Libra 15',
+    Jupiter: 'Capricorn 10',
+    Venus: 'Virgo 10',
+    Saturn: 'Aries 10',
+    Rahu: 'Taurus 10',
   };
+  const HIGH: Planets = {
+    Sun: 'Leo 10',
+    Moon: 'Taurus 10',
+    Mars: 'Capricorn 20',
+    Mercury: 'Virgo 10',
+    Jupiter: 'Cancer 5',
+    Venus: 'Pisces 10',
+    Saturn: 'Libra 20',
+    Rahu: 'Aries 10',
+  };
+  const SETS: readonly (readonly [string, Planets])[] = [
+    ['LIBRA', LIBRA],
+    ['H1', H1],
+    ['YOGA', YOGA],
+    ['LOW', LOW],
+    ['HIGH', HIGH],
+  ];
 
-  it('no health string in any of the 12 lagna reports', () => {
-    const signs = [
-      'Aries',
-      'Taurus',
-      'Gemini',
-      'Cancer',
-      'Leo',
-      'Virgo',
-      'Libra',
-      'Scorpio',
-      'Sagittarius',
-      'Capricorn',
-      'Aquarius',
-      'Pisces',
-    ];
-    let seen = 0;
-    for (const s of signs) {
-      const r = buildReport(
-        positionsChart({ lagna: `${s} 10`, planets: LIBRA }),
-        NORTH_INDIAN_V1,
-        'en',
-        {
-          asOf: '2026-10-20' as never,
-          gender: 'female',
-        },
-      );
-      if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
-      const hd = r.value.domains.filter((d) => d.domain === 'health');
-      const ht = r.value.timing.filter((d) => d.domain === 'health');
-      expect(hd.length, s).toBe(1);
-      for (const t of strings([hd, ht])) {
-        seen++;
-        expect(FORBIDDEN.exec(t), `${s}: ${t}`).toBeNull();
-      }
+  // One test per chart, so each report stays well inside the default timeout.
+  const CHARTS = SETS.flatMap(([name, planets]) =>
+    [...SIGNS.map((x) => `${x} 10`), null].map(
+      (s) => [`${name} ${String(s)}`, s, planets] as const,
+    ),
+  );
+  let seen = 0;
+  let timing = 0;
+
+  it.each(CHARTS)('no health string in the report of %s', (label, s, planets) => {
+    const t = healthText(s, planets);
+    for (const x of [...t.domain, ...t.timing]) {
+      seen++;
+      expect(forbiddenIn(x), `${label}: ${x}`).toBeNull();
     }
-    expect(seen).toBeGreaterThan(100);
+    timing += t.timing.length;
+  });
+
+  it('those reports gave the lint enough text to read', () => {
+    expect(seen).toBeGreaterThan(1000);
+    expect(timing).toBeGreaterThan(100);
+  });
+
+  it('those charts fire every health rule, so the lint reads every rule text', () => {
+    const fired = new Set<string>();
+    for (const [, planets] of SETS)
+      for (const s of SIGNS) {
+        const e = health(`${s} 10`, planets);
+        for (const f of e.stated.families)
+          for (const m of [...f.because, ...(f.countedUnder ?? [])]) fired.add(ruleKey(m));
+      }
+    const all = RULES.filter((r) => r.domain === 'health').map(
+      (r) => `${r.id}@${String(r.version)}`,
+    );
+    expect(all.filter((k) => !fired.has(k))).toEqual([]);
   });
 });

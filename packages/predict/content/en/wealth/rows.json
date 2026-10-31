@@ -18,31 +18,37 @@
     },
     {
       "id": "row.WLT-02",
-      "text": "Your chart speaks well for wealth. The lords of your second house (savings and family wealth) and your eleventh house (income and gains) are both well disposed, and the houses themselves do not speak against them. Parashara says a house prospers when benefics support it (BPHS 11.14). In practice this tends to show as money that comes steadily and is well kept. The findings below give the reason for each part, and the periods show when these indications are most active.",
+      "text": "Your chart speaks well for wealth. The lords of your second house (savings and family wealth) and your eleventh house (income and gains) are both well disposed, and the houses themselves do not speak against them. Parashara calls a person wealthy when these two lords stand well placed (BPHS 13.4), speaks well of a second lord in its own or exaltation sign (BPHS 13.10), and links a well-placed or exalted eleventh lord with much gain (BPHS 22.2). In practice this tends to show as money that comes steadily and is well kept. The findings below give the reason for each part, and the periods show when these indications are most active.",
       "impact": "Taken together, money matters look supported, with income and savings tending to be steady.",
       "status": "draft",
-      "sourceRefs": ["row:WLT-02", "verse:BPHS 11.14"]
+      "sourceRefs": [
+        "row:WLT-02",
+        "verse:BPHS 13.1-2",
+        "verse:BPHS 13.4",
+        "verse:BPHS 13.10",
+        "verse:BPHS 22.2"
+      ]
     },
     {
       "id": "row.WLT-03",
-      "text": "Your chart shows wealth as an area that asks for care. The lords of your second and eleventh houses are both under strain, and the houses themselves offer no support. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and the findings below show which kind of strain applies here. This describes a tendency, not a fixed outcome. The periods show when it is most likely to be felt.",
+      "text": "Your chart shows wealth as an area that asks for care. The lords of your second and eleventh houses are both under strain, and the houses themselves offer no support. Parashara reads these two lords joined or aspected by malefics as a strain on wealth (BPHS 13.6), and an afflicted eleventh lord as a check on gains (BPHS 22.11). The findings below show which kind of strain applies here. This describes a tendency, not a fixed outcome. The periods show when it is most likely to be felt.",
       "impact": "Taken together, money matters may ask for care, and income may come slowly; this is a tendency, not a fixed outcome.",
       "status": "draft",
-      "sourceRefs": ["row:WLT-03", "verse:BPHS 11.16"]
+      "sourceRefs": ["row:WLT-03", "verse:BPHS 13.1-2", "verse:BPHS 13.6", "verse:BPHS 22.11"]
     },
     {
       "id": "row.WLT-04",
-      "text": "Your chart is favourable for wealth. One of the two lords, of your second or eleventh house, is well disposed, the other is silent, and a house or Jupiter adds support, while none of the deciding findings speaks against it. Parashara says a house prospers when benefics support it (BPHS 11.14). In practice, money matters tend to run on a steady footing, in the ways the findings below describe. The periods listed show when these indications are most active.",
+      "text": "Your chart is favourable for wealth. One of the two lords, of your second or eleventh house, is well disposed, the other is silent, and a house or Jupiter adds support, while none of the deciding findings speaks against it. Parashara links a well-placed second lord and a benefic in the second house with wealth, and a well-placed or exalted eleventh lord with much gain (BPHS 22.2). In practice, money matters tend to run on a steady footing, in the ways the findings below describe. The periods listed show when these indications are most active.",
       "impact": "Taken together, money matters tend to rest on a steady footing.",
       "status": "draft",
-      "sourceRefs": ["row:WLT-04", "verse:BPHS 11.14"]
+      "sourceRefs": ["row:WLT-04", "verse:BPHS 13.1-2", "verse:BPHS 22.2"]
     },
     {
       "id": "row.WLT-05",
-      "text": "Your chart leans towards strain on wealth. One of the two lords, of your second or eleventh house, is under strain, the other is silent, and the second house or Jupiter adds to it, while none of the deciding findings speaks in favour. Parashara says the results of a house suffer when its lord is afflicted (BPHS 11.16). Such a placement is more a point of strain than a general obstacle, and the findings below show where it lies. With care in that area, money matters can run steadily.",
-      "impact": "Money matters may need extra care in one area; this is a tendency, not a fixed outcome.",
+      "text": "Your chart shows strain on wealth. One of the two lords, of your second or eleventh house, is under strain, the other is silent, and the second house or Jupiter adds to it, while none of the deciding findings speaks in favour. Parashara counts a second lord in a difficult house, or a malefic in the second house, against wealth, and reads an afflicted eleventh lord as a check on gains (BPHS 22.11). This describes a tendency, not a fixed outcome. The findings below show where the strain lies, and the periods show when it is most likely to be felt.",
+      "impact": "Money matters may need extra care; this is a tendency, not a fixed outcome.",
       "status": "draft",
-      "sourceRefs": ["row:WLT-05", "verse:BPHS 11.16"]
+      "sourceRefs": ["row:WLT-05", "verse:BPHS 13.1-2", "verse:BPHS 22.11"]
     },
     {
       "id": "row.WLT-97",

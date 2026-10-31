@@ -17,6 +17,17 @@
       "sourceRefs": ["rule:health.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
     },
     {
+      "id": "rule.health.bhava.malefic-aspects-1st-without-benefic@1",
+      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's glance on the first house, with no benefic's, as less bodily ease, and we read it only as a tendency (BPHS 12.3).",
+      "impact": "Bodily ease may take a little more looking after, so rest and routine help.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.malefic-aspects-1st-without-benefic@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 12.3"
+      ]
+    },
+    {
       "id": "rule.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
       "text": "{Graha} {how, select, joins {joins} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
       "impact": "Rest and routine matter for you, as bodily comfort may be harder to keep.",
@@ -36,8 +47,8 @@
     },
     {
       "id": "rule.health.bhavesh.lord-debilitated-or-enemy@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.",
-      "impact": "You may be prone to minor ailments, so regular care and steady habits help.",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency to need more care, not a diagnosis.",
+      "impact": "Your constitution may need more care, so regular rest and steady habits help.",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-debilitated-or-enemy@1", "verse:BPHS 12.2"]
     },
@@ -134,6 +145,12 @@
       "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
       "status": "draft",
       "sourceRefs": ["rule:health.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.health.bhava.malefic-aspects-1st-without-benefic@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.3).",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.malefic-aspects-1st-without-benefic@1", "verse:BPHS 12.3"]
     },
     {
       "id": "collapse.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",

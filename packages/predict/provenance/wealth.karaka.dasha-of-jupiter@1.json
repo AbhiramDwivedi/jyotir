@@ -50,7 +50,8 @@
         "the verb ('निरीक्षयेत्', consider) comes in 70.4; the chapter is the ashtakavarga-phala chapter, where each graha's significations are listed"
       ],
       "translationEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; from Venus, the affairs of marriage, places of enjoyment and vehicles.",
-      "translationShownEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; from Venus, the affairs of marriage, places of enjoyment and vehicles."
+      "translationShownEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; …",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -143,7 +144,7 @@
       "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Jupiter MD/AD activates wealth: Jupiter is the karaka of the 2nd and 11th houses (32.34) and signifies wealth (70.3a). Ch. 70 is the ashtakavarga chapter and is cited only for what each graha signifies, as marriage cites 70.3 for Venus. A period of Jupiter that neither owns nor occupies the 2nd or 11th is labelled 'karaka period only'. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts).",
+  "interpretation": "Timing, not a table input. A Jupiter MD/AD activates wealth: Jupiter is the karaka of the 2nd and 11th houses (32.34) and signifies wealth (70.3a). Ch. 70 is the ashtakavarga chapter and is cited only for what each graha signifies, as marriage cites 70.3 for Venus. A period of Jupiter that neither owns nor occupies the 2nd or 11th is labelled 'karaka period only'. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts). The house mapping is editorial (decision-tables.md section 10.2): 48.8 says a graha in a good house gives good results and defines no house; 48.18b-20a supports the - for the 3rd, 6th, 8th and 11th. The + for a kendra or trikona, and reading 32.35-36's 'cruel' 2nd and 12th as a - for a period, are ours. Only 70.3a, the Jupiter half, is shown; 70.3b is about Venus.",
   "noteEn": "Jupiter signifies wealth, so its periods bring money matters forward. Whether a Jupiter period reads as supported or as asking patience weighs its role for your rising sign, its house and its company.",
   "exceptions": [],
   "crossChecks": [],

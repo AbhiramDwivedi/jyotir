@@ -6,10 +6,12 @@
  * Section 13 says health reuses personality's inputs "by reference". Rule ids are unique and
  * the evaluator reads a rule only for its own domain, so each reused rule is a `health.*` twin
  * of the personality rule, with the same clause, rung and direction (the twin's record cites
- * the same verse). The twins are `health.bhava.benefic-in-1st`, `health.bhava.benefic-aspects-1st`
- * and the seven `health.bhavesh.*` rules below. Not reused: `personality.bhava.malefic-in-1st`
- * (12.4a, looks), `personality.bhava.malefic-aspects-1st-without-benefic` (replaced by the 12.3
- * rule here), every `personality.yoga.*` and personality's kāraka rules.
+ * the same verse). The twins are `health.bhava.benefic-in-1st`, `health.bhava.benefic-aspects-1st`,
+ * `health.bhava.malefic-aspects-1st-without-benefic` (section 13.2) and the seven
+ * `health.bhavesh.*` rules below. The 12.3 rule here sits beside the malefic-aspect twin: both
+ * are on the aspect rung and afflict, so a malefic matched by both gives one family state.
+ * Not reused: `personality.bhava.malefic-in-1st` (12.4a, looks), every `personality.yoga.*` and
+ * personality's kāraka rules.
  */
 import type { BaseFact, DignityState, Graha, NonEmpty } from '@jyotir/engine';
 import type { Rule } from '../../types.js';
@@ -51,7 +53,10 @@ export const BENEFIC_IN_1ST = occupantRule({
   ref: draftRef('health.bhava.benefic-in-1st', 'BPHS', '12.4'),
 });
 
-/** BPHS 12.4b 'saumyakhetair … dṛṣṭe lagne': a benefic aspects the 1st. */
+/**
+ * BPHS 11.14 (section 13.2's lead cite) and 12.4b 'saumyakhetair … dṛṣṭe lagne': a benefic
+ * aspects the 1st.
+ */
 export const BENEFIC_ASPECTS_1ST = aspectRule({
   id: 'health.bhava.benefic-aspects-1st',
   domain: 'health',
@@ -59,7 +64,22 @@ export const BENEFIC_ASPECTS_1ST = aspectRule({
   nature: 'benefic',
   direction: 'supports',
   frames: ['lagna', 'moon'],
-  ref: draftRef('health.bhava.benefic-aspects-1st', 'BPHS', '12.4'),
+  ref: draftRef('health.bhava.benefic-aspects-1st', 'BPHS', '11.14'),
+});
+
+/**
+ * Twin of personality's 12.3 aspect rule (section 13.2): a malefic aspects the 1st and no
+ * benefic aspects it.
+ */
+export const MALEFIC_ASPECTS_1ST = aspectRule({
+  id: 'health.bhava.malefic-aspects-1st-without-benefic',
+  domain: 'health',
+  house: 1,
+  nature: 'malefic',
+  direction: 'afflicts',
+  frames: ['lagna', 'moon'],
+  unlessNature: 'benefic',
+  ref: draftRef('health.bhava.malefic-aspects-1st-without-benefic', 'BPHS', '12.3'),
 });
 
 /**
@@ -325,7 +345,7 @@ export const SUN_DEBILITATED_OR_ENEMY: Rule = {
   kind: 'dignity',
   precedence: 'dignity',
   direction: 'afflicts',
-  provenanceRef: draftRef('health.karaka.sun-debilitated-or-enemy', 'BJ', '20.11'),
+  provenanceRef: draftRef('health.karaka.sun-debilitated-or-enemy', 'BPHS', '11.15'),
   evaluate: (facts, frame) => {
     const d = facts.planet('Sun').dignity;
     if (!ILL_PLACED.has(d)) return [];
@@ -426,6 +446,7 @@ export const MALEFIC_6TH_LORD_SATURN_RAHU: Rule = {
 export const HEALTH_RULES: readonly Rule[] = [
   BENEFIC_IN_1ST,
   BENEFIC_ASPECTS_1ST,
+  MALEFIC_ASPECTS_1ST,
   MALEFIC_JOINS_OR_ASPECTS_1ST,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED_OR_ENEMY,

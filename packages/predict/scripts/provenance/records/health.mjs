@@ -14,10 +14,35 @@ const AFFLICT_12_1 = {
   omitted: true,
 };
 
+/** BPHS 12.1 for the period line: the lagna lord is the lord of the body (section 10.2). */
+const BODY_12_1 = { en: 'The lord of the body (the lagna lord) …', omitted: true };
+/** BPHS 12.2a without its result: health text never names an illness (scope, section 13). */
+const WEAK_12_2A = {
+  en: 'The lagna lord combust, in debilitation, or in an enemy’s sign …',
+  omitted: true,
+};
+/** BPHS 12.2b without its result. */
+const YOGA_12_2B = { en: 'Benefics placed in kendras and trikonas are held to …', omitted: true };
+/** BPHS 12.4b, the health clause only (section 13.2); 12.4a is about looks. */
+const EASE_12_4B = {
+  en: '… With the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness.',
+  omitted: true,
+};
+/** BPHS 11.15b and 11.16 for the Sun as kāraka (section 13.2: 11.15-16, editorial), no house number. */
+const AFFLICT_11_15 = {
+  en: '… Whatever house lord is ruined [naṣṭa], or joined with the lords of the trika houses and the like —',
+  omitted: true,
+};
+const AFFLICT_11_16 = {
+  en: '— declare surely that the results of that house are lost when [its lord] is afflicted.',
+  omitted: true,
+};
+
 const asHealth = (id) => id.replace(/^personality\./, 'health.');
 const TWINS = [
   'personality.bhava.benefic-in-1st@1',
   'personality.bhava.benefic-aspects-1st@1',
+  'personality.bhava.malefic-aspects-1st-without-benefic@1',
   'personality.bhavesh.lord-own-or-exalted@1',
   'personality.bhavesh.lord-debilitated-or-enemy@1',
   'personality.bhavesh.lord-combust@1',
@@ -26,8 +51,31 @@ const TWINS = [
   'personality.bhavesh.lord-with-malefic@1',
   'personality.bhavesh.vargottama@1',
 ];
-/** Records the twin must word differently: no house number in any reader text. */
+/**
+ * Records the twin must word or cite differently: no house number, illness or looks in any
+ * reader text, and section 13.2's cite where it differs from section 7.2's. `extra` is
+ * appended to the interpretation.
+ */
 const TWIN_OVERRIDES = {
+  'personality.bhava.benefic-in-1st@1': { shown: { 'BPHS 12.4': EASE_12_4B } },
+  'personality.bhava.benefic-aspects-1st@1': {
+    sources: ['BPHS 11.14', 'BPHS 12.4', 'BPHS 12.11'],
+    shown: { 'BPHS 12.4': EASE_12_4B },
+    extra:
+      "Section 13.2 cites 11.14 ('yo yo śubhair yuto dṛṣṭo bhāvaḥ': a house joined or aspected by benefics prospers) for this rule, so the health twin leads with 11.14; 12.4b ('saumyakhetair … dṛṣṭe lagne … dehasukhānvitaḥ') is the health clause and stays as the second source.",
+  },
+  'personality.bhava.malefic-aspects-1st-without-benefic@1': {
+    noteEn:
+      "A malefic's glance on your first house counts against bodily ease only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
+    extra:
+      "Kept beside health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1 (section 13 item 1): where both match one malefic, the two matches sit in one family on one rung and agree, so the family's state is the same as with one. Cite: 12.3 ('krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'), as section 7.2. Section 13.2 lists 11.15 for this rule, but 11.15 ('tadīkṣaṇavaśāt … yad yad bhāvapatir naṣṭaḥ') has no clause on a malefic's aspect, so 11.15 is not used here.",
+  },
+  'personality.bhavesh.lord-debilitated-or-enemy@1': {
+    noteEn:
+      'Parashara counts a lagna lord so placed against the body. We read it only as a tendency to need more care, never as a diagnosis.',
+    shown: { 'BPHS 12.2': WEAK_12_2A },
+  },
+  'personality.bhavesh.lord-combust@1': { shown: { 'BPHS 12.2': WEAK_12_2A } },
   'personality.bhavesh.lord-in-dusthana@1': {
     noteEn:
       'The verse can be read two ways: the lagna lord with a malefic, or in one of the difficult houses, as two separate conditions, or as one joint condition. We read them as separate. Unlike the lagna lord with a malefic, a lord placed in a difficult house is not softened by a benefic that joins it.',
@@ -37,13 +85,13 @@ const TWIN_OVERRIDES = {
 };
 
 const twin = (r) => {
-  const own = TWIN_OVERRIDES[r.rule] ?? {};
+  const { extra, ...own } = TWIN_OVERRIDES[r.rule] ?? {};
   const out = {
     ...r,
     ...own,
     rule: asHealth(r.rule),
     exceptions: (r.exceptions ?? []).map(asHealth),
-    interpretation: `Health twin of ${r.rule} (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. ${r.interpretation}`,
+    interpretation: `Health twin of ${r.rule} (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. ${r.interpretation}${extra ? ` ${extra}` : ''}`,
   };
   if (r.rule === 'personality.bhavesh.lord-combust@1')
     out.disputes = [{ ...r.disputes[0], choice: r.disputes[0].choice }];
@@ -57,9 +105,12 @@ const TWIN_RECORDS = TWINS.map((id) => {
   return twin(r);
 });
 
-/** BPHS 48.18-20 as a health period line may show it: no house number beyond the 3rd, 6th and 11th. */
+/**
+ * BPHS 48.18-20 as a health period line may show it: no house number beyond the 3rd, 6th and
+ * 11th, and 'pāpaphala' rendered literally as 'malefic results', not 'evil'.
+ */
 const PERIOD_18_20 = {
-  en: 'Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.',
+  en: 'Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives malefic results [pāpaphala]; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.',
   omitted: true,
 };
 
@@ -75,7 +126,7 @@ export const RECORDS = [
     noteEn:
       'A malefic that joins or looks at your first house counts against bodily ease, but only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.',
     sources: ['BPHS 12.3', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic that occupies or casts graha drishti on the 1st house of the frame (12.3 'krūragrahair dṛṣṭe'thavā yute'), only when no benefic aspects it (12.3 'śubhadṛṣṭivihīne'). The verse's condition is the missing benefic aspect, so the rule sits on the aspect rung (decision-tables.md section 13.2). A benefic that only joins the 1st is not an aspect and does not cancel (the verse says dṛṣṭi). 12.3 names 'the lagna or the Moon', so both frames are classical here; in the Moon frame the Moon is the anchor, never its own joiner. This replaces personality.bhava.malefic-in-1st@1 (12.4a, looks) and personality.bhava.malefic-aspects-1st-without-benefic@1 for health; where both would fire on one malefic the family state is the same (section 2 decides by the deciding rung). ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic that occupies or casts graha drishti on the 1st house of the frame (12.3 'krūragrahair dṛṣṭe'thavā yute'), only when no benefic aspects it (12.3 'śubhadṛṣṭivihīne'). The verse's condition is the missing benefic aspect, so the rule sits on the aspect rung (decision-tables.md section 13.2). A benefic that only joins the 1st is not an aspect and does not cancel (the verse says dṛṣṭi). 12.3 names 'the lagna or the Moon', so both frames are classical here; in the Moon frame the Moon is the anchor, never its own joiner. This replaces personality.bhava.malefic-in-1st@1 (12.4a, looks) for health. It sits beside health.bhava.malefic-aspects-1st-without-benefic@1, the twin of personality's 12.3 aspect rule (section 13.2); where both fire on one malefic the two matches are on one rung and agree, so the family state is the same (section 13 item 1; section 2 decides by the deciding rung). ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ bhavesh (L)
   {
@@ -106,9 +157,10 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'Varahamihira grades a planet that is debilitated as giving none of its good and one in an enemy’s sign as giving little. For the Sun, the planet of bodily vigour, we read that as a tendency to need more care.',
-    sources: ['BJ 20.11', 'BPHS 32.34', 'BPHS 70.1', 'BPHS 11.15'],
-    interpretation: `Dignity-rung 'afflicts' when the Sun is debilitated or in an enemy's sign (BJ 20.11 'little', 'fruitless'; 11.15-16 by analogy, editorial, decision-tables.md section 13.2). Mirror of health.karaka.sun-dignified@1. Base fact (Sun, D1).`,
+      'Parashara says a house’s results are lost when its lord is weakened or afflicted, and Varahamihira grades a debilitated planet as giving none of its good and one in an enemy’s sign as giving little. Applying this to the Sun, the planet of bodily vigour, is our reading, and we take it only as a tendency to need more care.',
+    sources: ['BPHS 11.15', 'BPHS 11.16', 'BJ 20.11', 'BPHS 32.34', 'BPHS 70.1'],
+    shown: { 'BPHS 11.15': AFFLICT_11_15, 'BPHS 11.16': AFFLICT_11_16 },
+    interpretation: `Dignity-rung 'afflicts' when the Sun is debilitated or in an enemy's sign (decision-tables.md section 13.2 cites 11.15-16, editorial: 11.15b 'yad yad bhāvapatir naṣṭaḥ' and 11.16 'pīḍitaḥ … tadbhāvaphalaṃ naśyet', a weakened or afflicted lord, read as lacking dignity and applied to the kāraka by analogy; BJ 20.11 'little', 'fruitless' grades the two signs). Mirror of health.karaka.sun-dignified@1. Base fact (Sun, D1).`,
   },
   // ------------------------------------------------------------------ yoga (Y, lagna frame only)
   {
@@ -117,14 +169,9 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      'Parashara says benefics in the angles and the houses of fortune remove illness. We ask for all of Jupiter, Venus and Mercury, Mercury only when it counts as a benefic, to be so placed, and read it as a tendency to bodily ease.',
+      'Parashara speaks well of benefics in the angles and the houses of fortune. We ask for all of Jupiter, Venus and Mercury, Mercury only when it counts as a benefic, to be so placed, and read it as a tendency to bodily ease.',
     sources: ['BPHS 12.2', 'BPHS 3.11'],
-    shown: {
-      'BPHS 12.2': {
-        en: 'Benefics placed in kendras and trikonas are held to remove all illness.',
-        omitted: true,
-      },
-    },
+    shown: { 'BPHS 12.2': YOGA_12_2B },
     disputes: [
       {
         id: 'OQ-DT-15',
@@ -154,14 +201,14 @@ export const RECORDS = [
       'The period of the planet that rules or occupies your lagna is read as a time to look after bodily ease. Whether it reads as supported or as asking more care weighs the planet’s role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara’s chapters on periods.',
     sources: [
       'BPHS 48.2',
+      'BPHS 12.1',
       'BPHS 48.8',
-      'BPHS 48.12',
       'BPHS 48.18-20',
       'BPHS 12.3',
       'BPHS 34.2',
       'BJ 20.11',
     ],
-    shown: { 'BPHS 48.18-20': PERIOD_18_20 },
+    shown: { 'BPHS 12.1': BODY_12_1, 'BPHS 48.18-20': PERIOD_18_20 },
     interpretation: `Timing, not a table input. A Vimshottari MD or AD activates health when its lord owns or occupies the lagna (48.2a 'lagneśasya daśākāle satkīrtir dehajaṃ sukham': good fame and happiness; 'dehaja' is 'of the body' or 'of a son', uncertain, so the health sense is editorial, by 48.20b's method and 11.2/12.1: the lagna is the body). Occupant activation is editorial. Direction: the leans of timing/period-lines.ts (decision-tables.md section 10.2, owner O4: functional nature; natal house, with the reason code 'dusthana' for the 6th, 8th and 12th so the wording never names the house, decision D4; company of a 3rd/6th/11th lord; lacking strength; 48.19 'shubhanam api'), plus health's own lean: a natural malefic other than the nodes in the 1st leans - (12.3). No own-house exception. No caution. The 6th lord's period (48.4b, cut) is not activated (OQ-DT-15). The window is a period with a direction, never an event; wording is 'a period to look after bodily ease'. Needs the lagna, so with an unknown time no window is given.`,
   },
   {

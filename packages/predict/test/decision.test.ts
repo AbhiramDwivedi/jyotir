@@ -5,8 +5,10 @@ import type { FamilyState, TableContext } from '../src/index.js';
 import { tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
+  HEALTH_TABLE,
   MARRIAGE_TABLE,
   PERSONALITY_TABLE,
+  WEALTH_TABLE,
   allContexts,
   decide,
   validateTable,
@@ -109,6 +111,55 @@ describe('transcription against the spec text', () => {
     );
     for (const r of table.rows)
       for (const f of r.fixtures) expect(section8, `${r.id} ${f}`).toContain(f);
+  });
+});
+
+/**
+ * The M6a tables (sections 12.3 and 13.3). A state cell may add the wording ('challenging,
+ * worded "needs care"'); the verdict is the part before the comma. A row whose principle cell
+ * is only 'Mirror of X' cites no verse of its own, and a range such as '13.1-2' or '11.15-16'
+ * covers every verse in it. The basis-label check above is marriage and personality only: the
+ * M6a rows mark editorial choices in other words ('softened', 'Mirror of').
+ */
+describe('transcription against the spec text (M6a)', () => {
+  const cases = [
+    ['### 12.3 Rows', '### 16.2 Wealth', WEALTH_TABLE],
+    ['### 13.3 Rows', '### 16.3 Health', HEALTH_TABLE],
+  ] as const;
+  const covers = (text: string, num: string): boolean => {
+    if (text.includes(num)) return true;
+    const [ch, v] = num.split('.').map(Number);
+    return [...text.matchAll(/(\d+)\.(\d+)[a-z]?-(\d+)/g)].some(
+      ([, c, a, b]) => Number(c) === ch && Number(a) <= (v ?? 0) && (v ?? 0) <= Number(b),
+    );
+  };
+
+  it.each(cases)(
+    '%s: ids, states, condition and principle cells verbatim',
+    (heading, _f, table) => {
+      const rows = tableAfter(heading);
+      expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
+        rows.map(([id, cond, state, principle]) => [id, cond, state?.split(',')[0], principle]),
+      );
+    },
+  );
+
+  it.each(cases)('%s: every cited verse appears in the row text', (_h, _f, table) => {
+    for (const r of table.rows) {
+      if (!/\d+\.\d+/.test(r.principleText)) continue;
+      for (const ref of r.principle) {
+        const num = ref.replace(/^(BPHS|BJ) /, '');
+        expect(covers(r.principleText, num), `${r.id} ${ref}`).toBe(true);
+      }
+    }
+  });
+
+  it.each(cases)('%s: every fixture id is listed for its row in section 16', (_h, f, table) => {
+    const listed = new Set(
+      tableAfter(f).map(([row, id]) => `${row ?? ''} ${(id ?? '').replace(/`/g, '')}`),
+    );
+    for (const r of table.rows)
+      for (const fx of r.fixtures) expect(listed, `${r.id} ${fx}`).toContain(`${r.id} ${fx}`);
   });
 });
 
