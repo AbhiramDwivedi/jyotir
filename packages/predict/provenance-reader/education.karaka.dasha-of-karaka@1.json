@@ -59,16 +59,6 @@
       "text": "Brihat Parashara Hora Shastra",
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 34,
         "verse": "2"
       },

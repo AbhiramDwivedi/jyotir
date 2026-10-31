@@ -27,7 +27,7 @@ const OQ6 = {
 };
 /** The direction of every education period line (decision-tables.md sections 10.2, 10.3). */
 const TIMING_DIRECTION =
-  "Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + (48.12) and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.";
+  "Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. 48.12 is not cited (section 15.5 does not list it; it speaks only of trikona lords in kendras and kendra lords in konas). No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.";
 
 /** What Why? shows of the verses this domain shares with children: only the clauses on learning. */
 const LEARNING_11_6 = {
@@ -275,15 +275,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.',
-    sources: [
-      'BPHS 48.4',
-      'BPHS 48.8',
-      'BPHS 48.18-20',
-      'BPHS 48.12',
-      'BPHS 34.2',
-      'BPHS 34.3-4',
-      'BJ 20.11',
-    ],
+    sources: ['BPHS 48.4', 'BPHS 48.8', 'BPHS 48.18-20', 'BPHS 34.2', 'BPHS 34.3-4', 'BJ 20.11'],
     interpretation: `Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, decision-tables.md section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. ${TIMING_DIRECTION}`,
   },
   {
@@ -299,7 +291,6 @@ export const RECORDS = [
       'PD 15.15',
       'BPHS 48.8',
       'BPHS 48.18-20',
-      'BPHS 48.12',
       'BPHS 34.2',
       'BJ 20.11',
     ],

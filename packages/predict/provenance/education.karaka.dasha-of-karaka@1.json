@@ -131,27 +131,6 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "4664-4665",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
-      "uncertainReadings": [],
-      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "2638-2640",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -191,7 +170,7 @@
       "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Jupiter or Mercury MD or AD activates education: Jupiter as the giver of knowledge (70.3a 'guruṇā … vidyā', only the first half of the verse; 3.13), Mercury on PD 15.15 (vidyā; owner decision), the cites of decision-tables.md section 15.5. A lord that activates only as a kāraka is labelled 'kāraka period only' (section 10.2). Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + (48.12) and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.",
+  "interpretation": "Timing, not a table input. A Jupiter or Mercury MD or AD activates education: Jupiter as the giver of knowledge (70.3a 'guruṇā … vidyā', only the first half of the verse; 3.13), Mercury on PD 15.15 (vidyā; owner decision), the cites of decision-tables.md section 15.5. A lord that activates only as a kāraka is labelled 'kāraka period only' (section 10.2). Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. 48.12 is not cited (section 15.5 does not list it; it speaks only of trikona lords in kendras and kendra lords in konas). No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.",
   "noteEn": "Jupiter and Mercury are the planets of learning, so their periods bring education matters forward. A period of one of them that neither rules nor sits in the fifth house is marked as a significator period only.",
   "exceptions": [],
   "crossChecks": [],
