@@ -1,0 +1,215 @@
+{
+  "rule": "education.karaka.combust@1",
+  "verse": "spec section 2 encoding (BPHS 12.2 by analogy); OQ-DT-11 for Mercury",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury's orb is 14 degrees. Sun Leo 10, Mercury Leo 20: 10 degrees apart, combust. Jupiter at Aquarius 10 is far from the Sun. One match (Mercury, Sun).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter's orb is 11 degrees. Sun Aries 10, Jupiter Aries 20: 10 degrees, combust. Mercury at Libra 10 is 180 degrees away. One match (Jupiter, Sun).",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Libra 10",
+          "Jupiter": "Aries 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter 12 degrees from the Sun (Sun Aries 10, Jupiter Aries 22): outside the 11 degree orb. Mercury at Libra 10 far away. No match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Libra 10",
+          "Jupiter": "Aries 22",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury 13.9 degrees from the Sun (Sun Leo 25, Mercury Virgo 8.9), inside the 14 degree orb across a sign boundary. Combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 8.9",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury 14.1 degrees from the Sun (Sun Leo 25, Mercury Virgo 9.1), just outside 14. Not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 9.1",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Both karakas combust: Sun Aries 10, Jupiter Aries 15 (5 degrees), Mercury Aries 20 (10 degrees, inside 14). Two matches, (Jupiter, Sun) and (Mercury, Sun).",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Aries 15",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Sun"
+            ],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.combust/independent-7",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame, and the separation is taken across a sign boundary the short way: Sun Taurus 2, Mercury Aries 22, 10 degrees behind the Sun, combust. Jupiter at Aquarius 10 not.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 2",
+          "Moon": "Taurus 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Aries 22",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

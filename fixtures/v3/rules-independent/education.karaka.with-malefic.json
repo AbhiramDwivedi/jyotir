@@ -1,0 +1,198 @@
+{
+  "rule": "education.karaka.with-malefic@1",
+  "verse": "11.15 by analogy (editorial); BJ 2.5b for Mercury",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter Leo 10 with Saturn (malefic) Leo 20: one match (Jupiter, Saturn). Mercury at Scorpio 20 alone; Mars in Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Leo 20",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury Gemini 10 with Mars (malefic) Gemini 20: one match (Mars, Mercury). Jupiter at Sagittarius 10 alone.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Gemini 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mars",
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter with Venus only (both benefic), Mercury alone: nothing afflicts by company. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aspects are not association: Jupiter Sagittarius 10 and Saturn Gemini 10 are opposite, not in one sign. Mercury at Scorpio 20 alone. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Gemini 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Company with a malefic that is not combust: Mercury Leo 10 and Sun Leo 25 are 15 degrees apart, outside Mercury's 14 degree orb, but they are in the same sign. Match (Mercury, Sun). Jupiter at Sagittarius 10 alone.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Leo 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Waning Moon is malefic: Sun Aries 10, Moon Pisces 25 (345 degrees ahead, krishna paksha). Jupiter Pisces 5 with it: match (Jupiter, Moon). Mercury at Gemini 10 alone.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 25",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Pisces 5",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-malefic/independent-7",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Waxing Moon is benefic, not malefic: Sun Aries 10, Moon Taurus 10, Jupiter Taurus 20. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Taurus 20",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

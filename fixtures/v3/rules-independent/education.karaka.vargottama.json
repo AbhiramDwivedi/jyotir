@@ -1,0 +1,152 @@
+{
+  "rule": "education.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter (karaka) at Sagittarius 28: dual fire sign, last navamsha = Aries+8 = Sagittarius. Vargottama in own sign: match and listed. Mercury at Taurus 10 is not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Sagittarius 28",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Gemini 28: dual air sign, last navamsha = Libra+8 = Gemini. Vargottama in own sign; match and listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 28",
+          "Jupiter": "Taurus 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mercury"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge, outside: Jupiter at Sagittarius 26.66 (26.66/3.3333 = 7.998, index 7 = Scorpio). Not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Sagittarius 26.66",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge, inside: Jupiter at Sagittarius 26.67 (index 8.001 = Sagittarius). Vargottama, own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Sagittarius 26.67",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Debilitated vargottama: Jupiter at Capricorn 1 (movable, first navamsha = Capricorn). No match, listed (spec 3.3).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 1",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Enemy-sign vargottama: Mercury at Cancer 1 (movable water sign, first navamsha = Cancer) is in the Moon's sign, Mercury's enemy; no match, listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Cancer 1",
+          "Jupiter": "Taurus 25",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Mercury"
+      }
+    }
+  ]
+}

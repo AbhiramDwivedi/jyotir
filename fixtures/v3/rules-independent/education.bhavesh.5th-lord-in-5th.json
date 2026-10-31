@@ -1,0 +1,120 @@
+{
+  "rule": "education.bhavesh.5th-lord-in-5th@1",
+  "verse": "BPHS 11.14 (patidrstayuk); editorial, spec section 2.2 item 5, 15.2",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 a house joined by its lord prospers (spec 15.2, section 2.2 item 5). Taurus lagna: the 5th is Virgo, lord Mercury. Mercury at Virgo 10 is the 5th lord in its own 5th house; it fires.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury (5th lord) at Libra 10 is the 6th house, one sign past the 5th. No match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Libra 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-5th/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Cancer, so the 5th from it is Scorpio (lord Mars). Mars at Scorpio 10 is the 5th lord in the 5th from the Moon. The lagna-frame 5th lord Mercury is in Gemini (the 2nd), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mars"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-5th/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The rule reads only the placement. Gemini lagna: the 5th is Libra, lord Venus. Venus at Libra 10 with the Sun at Libra 15 (5 degrees apart, inside Venus's 10 degree orb) is combust, but combustion is its own rule (an exception on the own-sign rule); the placement still counts. Fires on Venus.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 15",
+          "Moon": "Cancer 10",
+          "Mars": "Aries 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

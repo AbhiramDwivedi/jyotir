@@ -1,0 +1,237 @@
+{
+  "rule": "education.karaka.with-benefic@1",
+  "verse": "11.14 by analogy (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "With = same sign. Jupiter Leo 10 with Venus (a benefic) Leo 20: one match (Jupiter, Venus). Mercury at Scorpio 20 alone; Mars in Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus one sign off Jupiter (Jupiter Leo 10, Venus Virgo 5): not in the same sign. Mercury alone at Scorpio. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aspects are not association: Jupiter Sagittarius 10 and Venus Gemini 10 are opposite (7th aspect) but in different signs. Mercury at Scorpio 20 alone. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 25",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Both karakas in one sign: Jupiter Gemini 20 and Mercury Gemini 10, nothing else there. For the Jupiter slot Mercury is a benefic (not joined with a malefic); for the Mercury slot Jupiter is a benefic. Spec section 2.4: a match per karaka that satisfies the rule, so two matches, each (Jupiter, Mercury). [Decision: the spec does not say whether the other karaka counts as an associate; the base-facts column 'kappa, the benefic' says any benefic.]",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Gemini 20",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Mercury"
+            ],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Waning Moon is malefic (BPHS 3.11, krishna paksha): Sun Aries 10, Moon Pisces 25 is 345 degrees ahead, i.e. waning. Moon with Jupiter (Pisces 5) is not a benefic company. Mercury Gemini 10 alone. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 25",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Pisces 5",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Waxing Moon is benefic: Sun Aries 10, Moon Taurus 10 is 30 degrees ahead (shukla paksha). Moon with Jupiter (Taurus 20) is benefic company. One match (Jupiter, Moon). Mercury at Gemini 10 alone.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Taurus 20",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury's company: Mercury Libra 10 with Venus Libra 20 (benefic) and Mars Libra 5 (malefic). The rule only needs one benefic: match (Mercury, Venus). Mars does not count here. Jupiter at Aries 25 with the Sun is not with a benefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Libra 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Aries 25",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mercury",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.with-benefic/independent-8",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury joined with a malefic is itself malefic (BPHS 3.11, BJ 2.5b). Jupiter 5, Mercury 10 and Saturn 15, all in Capricorn. Jupiter's slot: its associates Mercury (cruel here) and Saturn are not benefics: none. Mercury's slot: Jupiter is a benefic: match (Jupiter, Mercury). One match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Capricorn 5",
+          "Venus": "Taurus 10",
+          "Saturn": "Capricorn 15",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
