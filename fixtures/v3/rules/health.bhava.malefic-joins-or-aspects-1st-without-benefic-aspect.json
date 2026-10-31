@@ -1,5 +1,5 @@
 {
-  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
   "verse": "BPHS 12.3",
   "runner": "rule",
   "cases": [
@@ -78,7 +78,7 @@
       "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-2",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "Aspect without conjunction: Saturn in Aries casts its 7th on Libra.",
+      "derivedFrom": "Aspect without conjunction: Saturn in Aries casts its 7th on Libra and no benefic aspects it. 12.3's aspect clause is stated by health.bhava.malefic-aspects-1st-without-benefic@1, which fires on exactly this condition, so @2 is silent (one line per malefic).",
       "chart": {
         "base": "libra",
         "set": {
@@ -86,13 +86,7 @@
         }
       },
       "expect": {
-        "matches": [
-          {
-            "direction": "afflicts",
-            "grahas": ["Saturn"],
-            "varga": "D1"
-          }
-        ]
+        "matches": []
       }
     },
     {
@@ -104,6 +98,28 @@
         "base": "libra",
         "set": {
           "Mars": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars joins Libra and Saturn in Aries aspects it, no benefic aspect: only the joining malefic matches here; Saturn's aspect is health.bhava.malefic-aspects-1st-without-benefic@1's match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5",
+          "Saturn": "Aries 10"
         }
       },
       "expect": {

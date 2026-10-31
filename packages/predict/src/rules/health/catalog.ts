@@ -8,8 +8,9 @@
  * of the personality rule, with the same clause, rung and direction (the twin's record cites
  * the same verse). The twins are `health.bhava.benefic-in-1st`, `health.bhava.benefic-aspects-1st`,
  * `health.bhava.malefic-aspects-1st-without-benefic` (section 13.2) and the seven
- * `health.bhavesh.*` rules below. The 12.3 rule here sits beside the malefic-aspect twin: both
- * are on the aspect rung and afflict, so a malefic matched by both gives one family state.
+ * `health.bhavesh.*` rules below. The 12.3 rule here (@2) sits beside the malefic-aspect twin
+ * and states only a malefic joining the 1st; the twin states the aspecting one, so each malefic
+ * gives one line. Both are on the aspect rung and afflict.
  * Not reused: `personality.bhava.malefic-in-1st` (12.4a, looks), every `personality.yoga.*` and
  * personality's kāraka rules.
  */
@@ -83,45 +84,47 @@ export const MALEFIC_ASPECTS_1ST = aspectRule({
 });
 
 /**
- * BPHS 12.3 'lagne candre'thavā krūragrahair dṛṣṭe'thavā yute śubhadṛṣṭivihīne': a malefic
- * joins or aspects the 1st, and no benefic aspects it. One match per malefic. A benefic that
- * only joins the 1st is not an aspect and does not cancel (the verse says 'dṛṣṭi'). The Moon is
- * the anchor of the Moon frame, never its own joiner. 'The lagna or the Moon' is the two frames.
+ * BPHS 12.3 'lagne candre'thavā krūragrahair dṛṣṭe'thavā yute śubhadṛṣṭivihīne', @2: a malefic
+ * joins the 1st and no benefic aspects it. One match per joining malefic. The verse's other
+ * clause, a malefic aspecting the 1st with no benefic aspect ('dṛṣṭe'), is stated by the twin
+ * `MALEFIC_ASPECTS_1ST` above, which fires on exactly that condition; @1 stated it here as well,
+ * so one aspecting malefic gave two lines for one finding. @2 leaves it to the twin, and as the
+ * twin fires whenever this rule would, @2 never states an aspecting malefic. Still on the
+ * aspect rung (the verse's condition is the missing benefic aspect), so the family state is
+ * unchanged. A benefic that only joins the 1st is not an aspect and does not cancel (the verse
+ * says 'dṛṣṭi'). The Moon is the anchor of the Moon frame, never its own joiner. 'The lagna or
+ * the Moon' is the two frames.
  */
 export const MALEFIC_JOINS_OR_ASPECTS_1ST: Rule = {
   id: 'health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect',
-  version: 1,
+  version: 2,
   domain: 'health',
   family: 'bhava',
   frames: ['lagna', 'moon'],
   kind: 'placement',
   precedence: 'aspect',
   direction: 'afflicts',
-  provenanceRef: draftRef(
-    'health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect',
-    'BPHS',
-    '12.3',
-  ),
+  provenanceRef: {
+    ...draftRef('health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect', 'BPHS', '12.3'),
+    ruleVersion: 2,
+  },
   evaluate: (facts, frame) => {
     const missing = frameMissing(facts, frame);
     if (missing) return missing;
-    const asp = aspectorsOfHouse(facts, frame, 1);
-    if (asp.some((g) => facts.nature(g) === 'benefic')) return [];
-    const occ = occupantsOf(facts, frame, 1);
-    const malefics = [...new Set([...occ, ...asp])].filter((g) => facts.nature(g) === 'malefic');
-    return malefics.map((g) =>
-      matchOf(
-        MALEFIC_JOINS_OR_ASPECTS_1ST,
-        frame,
-        [
-          occ.includes(g)
-            ? { path: `frames.${frame}.houses.1.occupants`, value: g }
-            : { path: `frames.${frame}.houses.1.aspectedBy`, value: g },
-          { path: `nature.${g}`, value: 'malefic' },
-        ],
-        [{ graha: g, varga: 'D1' }],
-      ),
-    );
+    if (aspectorsOfHouse(facts, frame, 1).some((g) => facts.nature(g) === 'benefic')) return [];
+    return occupantsOf(facts, frame, 1)
+      .filter((g) => facts.nature(g) === 'malefic')
+      .map((g) =>
+        matchOf(
+          MALEFIC_JOINS_OR_ASPECTS_1ST,
+          frame,
+          [
+            { path: `frames.${frame}.houses.1.occupants`, value: g },
+            { path: `nature.${g}`, value: 'malefic' },
+          ],
+          [{ graha: g, varga: 'D1' }],
+        ),
+      );
   },
 };
 

@@ -28,12 +28,12 @@
       ]
     },
     {
-      "id": "rule.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
-      "text": "{Graha} {how, select, joins {joins} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
+      "id": "rule.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
+      "text": "{Graha} joins {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
       "impact": "Rest and routine matter for you, as bodily comfort may be harder to keep.",
       "status": "draft",
       "sourceRefs": [
-        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
         "verse:BPHS 3.11",
         "verse:BPHS 12.3"
       ]
@@ -153,11 +153,11 @@
       "sourceRefs": ["rule:health.bhava.malefic-aspects-1st-without-benefic@1", "verse:BPHS 12.3"]
     },
     {
-      "id": "collapse.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
-      "text": "{Grahas} {plural, select, yes {join or aspect} other {joins or aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.3).",
+      "id": "collapse.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
+      "text": "{Grahas} {plural, select, yes {join} other {joins}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.3).",
       "status": "draft",
       "sourceRefs": [
-        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
         "verse:BPHS 12.3"
       ]
     },
