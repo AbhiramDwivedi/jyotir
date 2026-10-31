@@ -46,7 +46,7 @@
     },
     {
       "id": "rule.children.bhavesh.5th-lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).",
+      "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).",
       "impact": "Children's matters may carry some weight that asks for patience.",
       "status": "draft",
       "sourceRefs": [
@@ -104,7 +104,7 @@
     },
     {
       "id": "rule.children.strength.5th-lord-strong@1",
-      "text": "Parashara asks that the lord of the fifth house be strong for children's matters to flourish (BPHS 16.12). How strong it is has not been assessed yet.",
+      "text": "Parashara ties a strong lord of the fifth house to a count of children (BPHS 16.12); this report takes from it only that a strong fifth lord supports children's matters, which is our inference. How strong it is has not been assessed yet.",
       "impact": "How strong this part of your chart is has not been looked at yet.",
       "status": "draft",
       "sourceRefs": ["rule:children.strength.5th-lord-strong@1", "verse:BPHS 16.12"]
@@ -123,7 +123,7 @@
     },
     {
       "id": "collapse.children.bhavesh.5th-lord-with-malefic@1",
-      "text": "{Grahas} also {plural, select, yes {share} other {shares}} a sign with {lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}} (BPHS 11.15).",
+      "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares its sign with more than one malefic, each read as a weight on children's matters (BPHS 11.15).",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-with-malefic@1", "verse:BPHS 11.15"]
     },

@@ -70,7 +70,7 @@
     },
     {
       "id": "timing.children.window",
-      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which children's matters come to the fore, read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because the time you were born is not exact)} other {}}.",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which children's matters come to the fore, read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because the recorded time of day is not exact)} other {}}.",
       "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for children's matters} afflicts {a stretch that asks for more patience in children's matters} other {a stretch with both support and strain for children's matters}}{approx, select, yes {; the years are approximate} other {}}.",
       "status": "draft",
       "sourceRefs": [
@@ -126,8 +126,8 @@
     },
     {
       "id": "timing.children.none",
-      "text": "No periods for children's matters are read without the time you were born: the fifth house and its lord are counted from the lagna.",
-      "impact": "Times for children's matters need the time you were born, so none are listed.",
+      "text": "No periods for children's matters are read without the recorded time of day: the fifth house and its lord are counted from the lagna.",
+      "impact": "Times for children's matters need the recorded time of day, so none are listed.",
       "status": "draft",
       "sourceRefs": [
         "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",

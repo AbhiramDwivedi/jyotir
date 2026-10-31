@@ -1,9 +1,13 @@
 /** The children provenance records (M6a, decision-tables.md section 14; see ../records.mjs). */
 import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
 
-/** What Why? shows of BPHS 11.6, which education shares: only the clause on children. */
+/**
+ * What Why? shows of BPHS 11.6, which education shares: only the clause on children. 'putra' is
+ * read as "children" (OQ-DT-17, review V8), so the shown text names no sex; the full translation
+ * stays in translationEn.
+ */
 const SONS_11_6 = {
-  'BPHS 11.6': { en: '… sons … the wise see from the 5th house.', omitted: true },
+  'BPHS 11.6': { en: '… children … the wise see from the 5th house.', omitted: true },
 };
 const SHOWN_32_23 = {
   'BPHS 32.23': { en: '… the child from the 5th from Jupiter …', omitted: true },
@@ -45,8 +49,9 @@ export const RECORDS = [
     noteEn:
       'The lord of your fifth house sits in the fifth, or in an angle or a house of fortune. Parashara reads this as happiness from children.',
     shown: {
+      // Review V8: the rest of the verse is about a son (a sex), so only the condition is shown.
       'BPHS 24.57': {
-        en: 'With the 5th lord in the 9th, the son becomes a king or like one …',
+        en: 'With the 5th lord in the 9th …',
         omitted: true,
       },
     },
@@ -150,9 +155,10 @@ export const RECORDS = [
     family: 'strength',
     frames: ['lagna', 'moon'],
     direction: 'supports',
-    noteEn: 'Parashara asks that the lord of the fifth house be strong for children to flourish.',
+    noteEn:
+      'Parashara’s verse ties a strong lord of the fifth house to a count of children. This report takes from it only that a strong fifth lord supports children’s matters, which is our inference, and never a count.',
     sources: ['BPHS 16.12'],
-    interpretation: `Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5).`,
+    interpretation: `Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5). Editorial: 16.12 gives only a count ('bahavaḥ putrāḥ'), and the children reading of a strong 5th lord is an inference from it (review V7, V8, as 24.50); the text never states a number or a sex.`,
   },
   {
     rule: 'children.bhava.dasha-of-5th-lord-or-occupant@1',
