@@ -1,0 +1,150 @@
+{
+  "locale": "en",
+  "kind": "rule",
+  "entries": [
+    {
+      "id": "rule.health.bhava.benefic-in-1st@1",
+      "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. Parashara links a benefic there with bodily comfort (BPHS 12.4).",
+      "impact": "You tend to enjoy bodily ease.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "rule.health.bhava.benefic-aspects-1st@1",
+      "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).",
+      "impact": "You tend to enjoy bodily comfort and good health.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "rule.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+      "text": "{Graha} {how, select, joins {joins} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
+      "impact": "Rest and routine matter for you, as bodily comfort may be harder to keep.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+        "verse:BPHS 3.11",
+        "verse:BPHS 12.3"
+      ]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-own-or-exalted@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your constitution and bearing.",
+      "impact": "You tend to have a sound constitution and to carry yourself well.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-own-or-exalted@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-debilitated-or-enemy@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.",
+      "impact": "You may be prone to minor ailments, so regular care and steady habits help.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-debilitated-or-enemy@1", "verse:BPHS 12.2"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-combust@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. Parashara counts this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
+      "impact": "Your constitution may need more looking after than most.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-combust@1", "verse:BPHS 12.2"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-in-kendra-or-trikona@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara says this always gives bodily comfort (BPHS 12.1).",
+      "impact": "Life tends to give you physical comfort without much struggle.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-in-kendra-or-trikona@1", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-in-dusthana@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in one of the difficult houses from it. Parashara reads this as taking away some bodily comfort (BPHS 12.1).",
+      "impact": "Physical comfort may sometimes be harder to come by.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-in-dusthana@1", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-with-malefic@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, shares a sign with a malefic{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
+      "impact": "Your well-being may feel some pressure at times, and calm habits help.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-with-malefic@1", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "rule.health.bhavesh.lagna-lord-movable-benefic-aspect@1",
+      "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, stands in a movable sign and a benefic looks at it{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara links this with bodily ease (BPHS 12.6).",
+      "impact": "You tend to enjoy bodily ease and a well-supported constitution.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lagna-lord-movable-benefic-aspect@1", "verse:BPHS 12.6"]
+    },
+    {
+      "id": "rule.health.karaka.sun-dignified@1",
+      "text": "The Sun, karaka (significator) of the self and of bodily vigour, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
+      "impact": "Your vigour and sense of self have good support.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.karaka.sun-dignified@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "rule.health.karaka.sun-debilitated-or-enemy@1",
+      "text": "The Sun, karaka (significator) of the self and of bodily vigour, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
+      "impact": "Your energy may dip at times and need care.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.karaka.sun-debilitated-or-enemy@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "rule.health.yoga.benefics-in-kendra-trikona@1",
+      "text": "Jupiter and Venus, with Mercury when it counts as a benefic, all stand in an angle or a house of fortune from your lagna. Parashara says benefics so placed bring bodily ease (BPHS 12.2).",
+      "impact": "Your constitution tends to have good support.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.yoga.benefics-in-kendra-trikona@1",
+        "verse:BPHS 12.2",
+        "verse:BPHS 3.11"
+      ]
+    },
+    {
+      "id": "rule.health.yoga.malefic-6th-lord-saturn-rahu@1",
+      "text": "A malefic stands in your sixth house, the lord of the sixth shares a sign with a malefic, and Saturn shares a sign with Rahu. Parashara links this combination with a tendency to need care of the body, and we read it only as a tendency.",
+      "impact": "Your constitution may need steady care, so regular habits help.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.yoga.malefic-6th-lord-saturn-rahu@1",
+        "verse:BPHS 17.13-14",
+        "verse:BPHS 3.11"
+      ]
+    },
+    {
+      "id": "rule.health.bhavesh.vargottama@1",
+      "text": "{Graha}, lord of your lagna, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
+      "impact": "Your constitution and bearing have steady, auspicious support.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "collapse.health.bhava.benefic-in-1st@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.health.bhava.benefic-aspects-1st@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.4).",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
+    },
+    {
+      "id": "collapse.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+      "text": "{Grahas} {plural, select, yes {join or aspect} other {joins or aspects}} {frame, select, lagna {your lagna} other {your Moon sign}} as well (BPHS 12.3).",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+        "verse:BPHS 12.3"
+      ]
+    },
+    {
+      "id": "cause.health.bhavesh.lord-combust@1",
+      "text": "{lord}'s combustion",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-combust@1"]
+    }
+  ]
+}

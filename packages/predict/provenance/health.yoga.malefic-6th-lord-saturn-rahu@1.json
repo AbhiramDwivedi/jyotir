@@ -62,8 +62,10 @@
     "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-3",
     "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/negative-1",
     "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-1",
-    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-2"
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-2",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-1"
   ],
+  "independentFixture": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

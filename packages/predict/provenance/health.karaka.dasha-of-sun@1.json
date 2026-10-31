@@ -105,6 +105,28 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "796-797",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "3"
+      },
+      "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
+      "normalisation": "E-text verbatim (lines 796-797): «लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते श्भुदृष्टिविहीने च जन्तोर्देहसुखं न हि ३». e-text 'चन्द्रेऽथव' read as 'चन्द्रेऽथवा'; 'श्भुदृष्टि' as 'शुभदृष्टि'",
+      "uncertainReadings": [],
+      "translationEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the person has no bodily happiness.",
+      "translationShownEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "2638-2640",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -152,8 +174,10 @@
     "V3/rules/health.karaka.dasha-of-sun/positive-1",
     "V3/rules/health.karaka.dasha-of-sun/positive-2",
     "V3/rules/health.karaka.dasha-of-sun/negative-1",
-    "V3/rules/health.karaka.dasha-of-sun/boundary-1"
+    "V3/rules/health.karaka.dasha-of-sun/boundary-1",
+    "V3/rules/health.karaka.dasha-of-sun/independent-1"
   ],
+  "independentFixture": "V3/rules/health.karaka.dasha-of-sun/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

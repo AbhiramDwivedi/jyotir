@@ -59,8 +59,10 @@
     "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-1",
     "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-2",
     "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-1",
-    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-2"
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-2",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-1"
   ],
+  "independentFixture": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

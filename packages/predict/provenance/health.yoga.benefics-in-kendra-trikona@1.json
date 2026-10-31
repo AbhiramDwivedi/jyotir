@@ -59,8 +59,10 @@
     "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-1",
     "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-2",
     "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-1",
-    "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-2"
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-2",
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-1"
   ],
+  "independentFixture": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

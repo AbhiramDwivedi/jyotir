@@ -80,7 +80,7 @@
       "id": "V3/rules/health.karaka.dasha-of-sun/independent-3",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "Aries lagna: the Sun is functionally benefic (5th lord, +) but stands in Virgo, the 6th (a difficult house, -). The spec: any + with any - gives mixed. Mixed.",
+      "derivedFrom": "Aries lagna: the Sun is functionally benefic (5th lord, +) but stands in Virgo, the 6th (a difficult house, -). The spec: any + with any - gives mixed. Mixed. CORRECTED by the health builder: spec section 10.2 lists BPHS 48.19a (shubhanam api) among the leans, so a placement in the 3rd, 6th, 8th or 11th cancels a functional-benefic lean; only the - remains: afflicts.",
       "chart": {
         "lagna": "Aries 10",
         "planets": {
@@ -99,7 +99,7 @@
           {
             "level": "MD",
             "lord": "Sun",
-            "direction": "mixed",
+            "direction": "afflicts",
             "reasons": ["karaka"]
           }
         ]

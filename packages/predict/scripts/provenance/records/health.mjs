@@ -152,7 +152,15 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The period of the planet that rules or occupies your lagna is read as a time to look after bodily ease. Whether it reads as supported or as asking more care weighs the planet’s role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara’s chapters on periods.',
-    sources: ['BPHS 48.2', 'BPHS 48.8', 'BPHS 48.12', 'BPHS 48.18-20', 'BPHS 34.2', 'BJ 20.11'],
+    sources: [
+      'BPHS 48.2',
+      'BPHS 48.8',
+      'BPHS 48.12',
+      'BPHS 48.18-20',
+      'BPHS 12.3',
+      'BPHS 34.2',
+      'BJ 20.11',
+    ],
     shown: { 'BPHS 48.18-20': PERIOD_18_20 },
     interpretation: `Timing, not a table input. A Vimshottari MD or AD activates health when its lord owns or occupies the lagna (48.2a 'lagneśasya daśākāle satkīrtir dehajaṃ sukham': good fame and happiness; 'dehaja' is 'of the body' or 'of a son', uncertain, so the health sense is editorial, by 48.20b's method and 11.2/12.1: the lagna is the body). Occupant activation is editorial. Direction: the leans of timing/period-lines.ts (decision-tables.md section 10.2, owner O4: functional nature; natal house, with the reason code 'dusthana' for the 6th, 8th and 12th so the wording never names the house, decision D4; company of a 3rd/6th/11th lord; lacking strength; 48.19 'shubhanam api'), plus health's own lean: a natural malefic other than the nodes in the 1st leans - (12.3). No own-house exception. No caution. The 6th lord's period (48.4b, cut) is not activated (OQ-DT-15). The window is a period with a direction, never an event; wording is 'a period to look after bodily ease'. Needs the lagna, so with an unknown time no window is given.`,
   },
@@ -163,7 +171,15 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The Sun signifies the self and bodily vigour, so its periods are read as times to look after bodily ease. Which way a Sun period leans weighs the Sun’s role for your rising sign, the house it sits in and the planets it sits with.',
-    sources: ['BPHS 32.34', 'BPHS 70.1', 'BPHS 48.8', 'BPHS 48.18-20', 'BPHS 34.2', 'BJ 20.11'],
+    sources: [
+      'BPHS 32.34',
+      'BPHS 70.1',
+      'BPHS 48.8',
+      'BPHS 48.18-20',
+      'BPHS 12.3',
+      'BPHS 34.2',
+      'BJ 20.11',
+    ],
     shown: { 'BPHS 48.18-20': PERIOD_18_20 },
     interpretation: `Timing, not a table input. A Sun MD or AD activates health: the Sun is the karaka of the 1st (32.34) and 70.1 gives it self, nature and strength ('shakti', read as bodily vigour, editorial, OQ-DT-15). A period whose lord activates only as the Sun is labelled 'karaka period only' (decision-tables.md section 10.2). Direction: the same leans as health.bhava.dasha-of-lagna-lord-or-occupant@1, with no karaka-specific change. Needs the lagna for the functional nature and houses, so with an unknown time no window is given.`,
   },

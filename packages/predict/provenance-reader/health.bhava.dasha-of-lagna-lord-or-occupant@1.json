@@ -47,6 +47,17 @@
       "text": "Brihat Parashara Hora Shastra",
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "3"
+      },
+      "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
+      "translationShownEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 34,
         "verse": "2"
       },

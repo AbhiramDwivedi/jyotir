@@ -85,8 +85,10 @@
     "V3/rules/health.karaka.sun-dignified/positive-1",
     "V3/rules/health.karaka.sun-dignified/positive-2",
     "V3/rules/health.karaka.sun-dignified/negative-1",
-    "V3/rules/health.karaka.sun-dignified/boundary-1"
+    "V3/rules/health.karaka.sun-dignified/boundary-1",
+    "V3/rules/health.karaka.sun-dignified/independent-1"
   ],
+  "independentFixture": "V3/rules/health.karaka.sun-dignified/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],
