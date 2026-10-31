@@ -108,7 +108,7 @@ export function occupantRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,
@@ -154,7 +154,7 @@ export function aspectRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,

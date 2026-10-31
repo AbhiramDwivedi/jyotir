@@ -8,19 +8,17 @@
  * of the personality rule, with the same clause, rung and direction (the twin's record cites
  * the same verse). The twins are `health.bhava.benefic-in-1st`, `health.bhava.benefic-aspects-1st`,
  * `health.bhava.malefic-aspects-1st-without-benefic` (section 13.2) and the seven
- * `health.bhavesh.*` rules below. The 12.3 rule here sits beside the malefic-aspect twin: both
+ * `health.bhavesh.*` rules below, each built with its personality original by ../twins.ts. The 12.3 rule here sits beside the malefic-aspect twin: both
  * are on the aspect rung and afflict, so a malefic matched by both gives one family state.
  * Not reused: `personality.bhava.malefic-in-1st` (12.4a, looks), every `personality.yoga.*` and
  * personality's kāraka rules.
  */
-import type { BaseFact, DignityState, Graha, NonEmpty } from '@jyotir/engine';
+import type { BaseFact, Graha, NonEmpty } from '@jyotir/engine';
 import type { Rule } from '../../types.js';
 import {
   DIGNIFIED,
-  DUSTHANA,
   ILL_PLACED,
   KENDRA_TRIKONA,
-  aspectRule,
   aspectorsOfHouse,
   aspectorsOfLord,
   companyOf,
@@ -28,11 +26,21 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
-  occupantRule,
   occupantsOf,
   single,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import {
+  beneficAspects1st,
+  beneficIn1st,
+  lagnaLordCombust,
+  lagnaLordDebilitatedOrEnemy,
+  lagnaLordInDusthana,
+  lagnaLordInKendraOrTrikona,
+  lagnaLordOwnOrExalted,
+  lagnaLordWithMalefic,
+  maleficAspects1stWithoutBenefic,
+} from '../twins.js';
 
 /** D1 base facts of `first` then `rest`; the first is the match's subject. */
 const bases = (first: Graha, rest: readonly Graha[]): NonEmpty<BaseFact> => [
@@ -43,43 +51,30 @@ const bases = (first: Graha, rest: readonly Graha[]): NonEmpty<BaseFact> => [
 // ------------------------------------------------------------------ bhava (B)
 
 /** BPHS 12.4b 'saumyakhetair yute … dehasukhānvitaḥ': a benefic in the 1st (the health clause only). */
-export const BENEFIC_IN_1ST = occupantRule({
+export const BENEFIC_IN_1ST = beneficIn1st({
   id: 'health.bhava.benefic-in-1st',
   domain: 'health',
-  house: 1,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon'],
-  ref: draftRef('health.bhava.benefic-in-1st', 'BPHS', '12.4'),
+  provenanceRef: draftRef('health.bhava.benefic-in-1st', 'BPHS', '12.4'),
 });
 
 /**
  * BPHS 11.14 (section 13.2's lead cite) and 12.4b 'saumyakhetair … dṛṣṭe lagne': a benefic
  * aspects the 1st.
  */
-export const BENEFIC_ASPECTS_1ST = aspectRule({
+export const BENEFIC_ASPECTS_1ST = beneficAspects1st({
   id: 'health.bhava.benefic-aspects-1st',
   domain: 'health',
-  house: 1,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon'],
-  ref: draftRef('health.bhava.benefic-aspects-1st', 'BPHS', '11.14'),
+  provenanceRef: draftRef('health.bhava.benefic-aspects-1st', 'BPHS', '11.14'),
 });
 
 /**
  * Twin of personality's 12.3 aspect rule (section 13.2): a malefic aspects the 1st and no
  * benefic aspects it.
  */
-export const MALEFIC_ASPECTS_1ST = aspectRule({
+export const MALEFIC_ASPECTS_1ST = maleficAspects1stWithoutBenefic({
   id: 'health.bhava.malefic-aspects-1st-without-benefic',
   domain: 'health',
-  house: 1,
-  nature: 'malefic',
-  direction: 'afflicts',
-  frames: ['lagna', 'moon'],
-  unlessNature: 'benefic',
-  ref: draftRef('health.bhava.malefic-aspects-1st-without-benefic', 'BPHS', '12.3'),
+  provenanceRef: draftRef('health.bhava.malefic-aspects-1st-without-benefic', 'BPHS', '12.3'),
 });
 
 /**
@@ -127,146 +122,50 @@ export const MALEFIC_JOINS_OR_ASPECTS_1ST: Rule = {
 
 // ------------------------------------------------------------------ bhavesh (L)
 
-function lordDignity(rule: Rule, set: ReadonlySet<DignityState>): Rule['evaluate'] {
-  return (facts, frame) => {
-    const l = lordOf(facts, frame, 1);
-    if (isInsufficientLord(l)) return l;
-    const d = facts.planet(l.lord).dignity;
-    if (!set.has(d)) return [];
-    return single(
-      rule,
-      frame,
-      [...l.refs, { path: `planets.${l.lord}.dignity`, value: d }],
-      [{ graha: l.lord, varga: 'D1' }],
-    );
-  };
-}
-
-function lordInHouses(rule: Rule, houses: readonly number[]): Rule['evaluate'] {
-  return (facts, frame) => {
-    const l = lordOf(facts, frame, 1);
-    if (isInsufficientLord(l)) return l;
-    const h = facts.houseOf(frame, l.lord);
-    if (h === undefined || !houses.includes(h)) return [];
-    return single(
-      rule,
-      frame,
-      [...l.refs, { path: `frames.${frame}.planetHouses.${l.lord}`, value: h }],
-      [{ graha: l.lord, varga: 'D1' }],
-    );
-  };
-}
-
 /** BJ 20.11 (twin of personality.bhavesh.lord-own-or-exalted): the lagna lord exalted, in moolatrikona or own sign. */
-export const LORD_OWN_OR_EXALTED: Rule = {
+export const LORD_OWN_OR_EXALTED = lagnaLordOwnOrExalted({
   id: 'health.bhavesh.lord-own-or-exalted',
-  version: 1,
   domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'dignity',
-  precedence: 'dignity',
-  direction: 'supports',
   provenanceRef: draftRef('health.bhavesh.lord-own-or-exalted', 'BJ', '20.11'),
-  evaluate: (facts, frame) => lordDignity(LORD_OWN_OR_EXALTED, DIGNIFIED)(facts, frame),
-};
+});
 
 /** BPHS 12.2 'nīce śatrubhe rogakṛd': the lagna lord debilitated or in an enemy's sign. */
-export const LORD_DEBILITATED_OR_ENEMY: Rule = {
+export const LORD_DEBILITATED_OR_ENEMY = lagnaLordDebilitatedOrEnemy({
   id: 'health.bhavesh.lord-debilitated-or-enemy',
-  version: 1,
   domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'dignity',
-  precedence: 'dignity',
-  direction: 'afflicts',
   provenanceRef: draftRef('health.bhavesh.lord-debilitated-or-enemy', 'BPHS', '12.2'),
-  evaluate: (facts, frame) => lordDignity(LORD_DEBILITATED_OR_ENEMY, ILL_PLACED)(facts, frame),
-};
+});
 
 /** BPHS 12.2 'lagnapo 'staṅgataḥ': the lagna lord combust; exception over lord-own-or-exalted. */
-export const LORD_COMBUST: Rule = {
-  id: 'health.bhavesh.lord-combust',
-  version: 1,
-  domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'combustion',
-  precedence: 'exception',
-  exceptionOf: 'health.bhavesh.lord-own-or-exalted@1',
-  direction: 'afflicts',
-  provenanceRef: draftRef('health.bhavesh.lord-combust', 'BPHS', '12.2'),
-  evaluate: (facts, frame) => {
-    const l = lordOf(facts, frame, 1);
-    if (isInsufficientLord(l)) return l;
-    if (!facts.planet(l.lord).combust) return [];
-    return single(
-      LORD_COMBUST,
-      frame,
-      [...l.refs, { path: `planets.${l.lord}.combust`, value: true }],
-      [{ graha: l.lord, varga: 'D1' }],
-    );
+export const LORD_COMBUST = lagnaLordCombust(
+  {
+    id: 'health.bhavesh.lord-combust',
+    domain: 'health',
+    provenanceRef: draftRef('health.bhavesh.lord-combust', 'BPHS', '12.2'),
   },
-};
+  LORD_OWN_OR_EXALTED,
+);
 
 /** BPHS 12.1b 'kendre koṇe sthito 'ṅgeśaḥ': the lagna lord in a kendra or trikona. */
-export const LORD_IN_KENDRA_OR_TRIKONA: Rule = {
+export const LORD_IN_KENDRA_OR_TRIKONA = lagnaLordInKendraOrTrikona({
   id: 'health.bhavesh.lord-in-kendra-or-trikona',
-  version: 1,
   domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'placement',
-  precedence: 'placement',
-  direction: 'supports',
   provenanceRef: draftRef('health.bhavesh.lord-in-kendra-or-trikona', 'BPHS', '12.1'),
-  evaluate: (facts, frame) => lordInHouses(LORD_IN_KENDRA_OR_TRIKONA, KENDRA_TRIKONA)(facts, frame),
-};
+});
 
 /** BPHS 12.1a 'aṣṭārivyayago': the lagna lord in the 6th, 8th or 12th (worded as a difficult house). */
-export const LORD_IN_DUSTHANA: Rule = {
+export const LORD_IN_DUSTHANA = lagnaLordInDusthana({
   id: 'health.bhavesh.lord-in-dusthana',
-  version: 1,
   domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'placement',
-  precedence: 'placement',
-  direction: 'afflicts',
   provenanceRef: draftRef('health.bhavesh.lord-in-dusthana', 'BPHS', '12.1'),
-  evaluate: (facts, frame) => lordInHouses(LORD_IN_DUSTHANA, DUSTHANA)(facts, frame),
-};
+});
 
 /** BPHS 12.1a 'sapāpo dehapaḥ': malefics join the lagna lord. */
-export const LORD_WITH_MALEFIC: Rule = {
+export const LORD_WITH_MALEFIC = lagnaLordWithMalefic({
   id: 'health.bhavesh.lord-with-malefic',
-  version: 1,
   domain: 'health',
-  family: 'bhavesh',
-  frames: ['lagna', 'moon'],
-  kind: 'association',
-  precedence: 'aspect',
-  direction: 'afflicts',
   provenanceRef: draftRef('health.bhavesh.lord-with-malefic', 'BPHS', '12.1'),
-  evaluate: (facts, frame) => {
-    const l = lordOf(facts, frame, 1);
-    if (isInsufficientLord(l)) return l;
-    return companyOf(facts, frame, l.lord)
-      .filter((g) => facts.nature(g) === 'malefic')
-      .map((g) =>
-        matchOf(
-          LORD_WITH_MALEFIC,
-          frame,
-          [...l.refs, { path: `association.${l.lord}`, value: g }],
-          [
-            { graha: l.lord, varga: 'D1' },
-            { graha: g, varga: 'D1' },
-          ],
-        ),
-      );
-  },
-};
+});
 
 /** The movable signs (Aries, Cancer, Libra, Capricorn): sign index 0, 3, 6, 9. */
 const isMovable = (sign: number): boolean => sign % 3 === 0;
