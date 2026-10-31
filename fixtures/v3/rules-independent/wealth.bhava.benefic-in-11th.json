@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhava.benefic-in-11th@1",
+  "verse": "BPHS 11.14, 11.12",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-11th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 (a house joined by benefics prospers) with 11.12 (income and gain are read from the 11th). Aries lagna, so the 11th is Aquarius; Jupiter (a benefic) at Aquarius 10 is its only occupant.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-11th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "A malefic in the 11th has no rule (the table is supports-only for the 11th). Saturn alone occupies Aquarius. The benefics are one sign off: Jupiter in Pisces (the 12th), Venus in Capricorn (the 10th). No benefic in the 11th.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Pisces 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-11th/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The waxing Moon is a benefic (BPHS 3.11). Sun Capricorn 20, Moon Aquarius 10: the Moon is 20 deg ahead of the Sun, waxing, and the only occupant of Aquarius (the 11th).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Capricorn 20",
+          "Moon": "Aquarius 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Cancer 25",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-11th/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with a malefic is malefic. Mercury (Aquarius 15) shares Aquarius with Mars (Aquarius 5), so it is a malefic and the 11th holds no benefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Aquarius 5",
+          "Mercury": "Aquarius 15",
+          "Jupiter": "Gemini 10",
+          "Venus": "Libra 10",
+          "Saturn": "Cancer 25",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-11th/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the 11th house is unknown (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

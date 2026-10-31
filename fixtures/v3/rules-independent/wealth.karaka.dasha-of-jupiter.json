@@ -1,0 +1,134 @@
+{
+  "rule": "wealth.karaka.dasha-of-jupiter@1",
+  "verse": "BPHS 32.34, 70.3a, 48.8",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.34 and 70.3a: Jupiter signifies wealth, so Jupiter's period activates wealth as the karaka. Aries lagna: Jupiter (benefic, lord of the 9th and 12th) at Sagittarius 10 is in the 9th (trikona +), in its own sign: supports. It owns and occupies no wealth house (Taurus, Aquarius), so the only reason is the karaka.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Libra 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "This rule gives a window to Jupiter only. Aries lagna: Venus (2nd lord, Libra 20) and Saturn (11th lord, Capricorn 10) own wealth houses but are not the karaka, so no window here. Jupiter at Aries 10 is in the 1st (kendra +, benefic +): supports.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Aries 10",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Lacking strength is a - (spec 10.2). Aries lagna: Jupiter at Capricorn 10 is in the 10th (kendra +) and benefic nature +, but it is in its debilitation sign (lacking strength -): mixed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 20",
+          "Saturn": "Cancer 25",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "mixed",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Roles do not add up and the house lean applies: Aries lagna, Jupiter (benefic +) at Scorpio 10 is in the 8th house (-): mixed. Reason only the karaka (it owns and occupies no wealth house).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "mixed",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    }
+  ]
+}
