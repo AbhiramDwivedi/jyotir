@@ -9,6 +9,9 @@ import enGlossary from '../../content/en/glossary.json';
 import enReport from '../../content/en/report.json';
 import enMarriageReport from '../../content/en/marriage/report.json';
 import enPersonalityReport from '../../content/en/personality/report.json';
+import enChildrenReport from '../../content/en/children/report.json';
+import enChildrenRows from '../../content/en/children/rows.json';
+import enChildrenRules from '../../content/en/children/rules.json';
 import enRows from '../../content/en/rows.json';
 import enRules from '../../content/en/rules.json';
 
@@ -41,7 +44,16 @@ export interface GlossaryFile {
 }
 
 export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[]>> = {
-  en: [enRows, enRules, enReport, enMarriageReport, enPersonalityReport],
+  en: [
+    enRows,
+    enRules,
+    enReport,
+    enMarriageReport,
+    enPersonalityReport,
+    enChildrenRows,
+    enChildrenRules,
+    enChildrenReport,
+  ],
 };
 
 export const GLOSSARY_FILES: Readonly<Record<ContentLocale, readonly GlossaryFile[]>> = {
