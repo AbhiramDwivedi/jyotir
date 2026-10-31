@@ -51,7 +51,7 @@ The findings counted from the lagna need the birth time, so they are not shown.
 - Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 #### Combinations, read as a second lagna: Counted elsewhere
-- Venus is also the lord of your Moon sign, so its condition is counted once, under that heading.
+- Venus also rules your Moon sign, so it is read under "Lord of the Moon sign, read as a second lagna" and not counted again here.
 
 ## Career and standing: Too little to judge yet
 The reading from the dashamsa (the tenth-division chart) is only a few minutes of birth time wide, so a small change in your birth time could change it. Take it as less settled than the rest.
@@ -95,8 +95,8 @@ The findings counted from the lagna or read in the dashamsa need the birth time,
 - Jupiter, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - Mercury, a karaka (significator) of work, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Saturn is also the lord of the tenth house counted from your Moon, so its condition is counted once, under that heading.
-- Saturn is also the lord of the tenth house counted from your Moon, so its condition is counted once, under that heading.
+- Saturn also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
+- Saturn also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
 
 #### Strength, from the Moon: Not enough data
 - 2 findings here could not be read: they need a condition this report does not yet read.
@@ -130,7 +130,7 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 
 #### Houses of wealth and gains, from the Moon: Favourable
 - Venus aspects your eleventh house, counted from your Moon. A benefic's aspect, Parashara says, protects the affairs of the house it falls on, here income and gains (BPHS 11.14).
-- Jupiter is also the lord of your eleventh house counted from your Moon, so its condition is counted once, under that heading.
+- Jupiter also rules the eleventh house, so it is read under "Lords of the houses of wealth and gains, from the Moon" and not counted again here.
 
 #### Lords of the houses of wealth and gains, from the Moon: Challenging
 - Mercury, lord of your second house counted from your Moon, is combust, too close to the Sun. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and here this outweighs any dignity the lord has.
@@ -250,7 +250,7 @@ The findings counted from the lagna need the birth time, so they are not shown.
 - Jupiter, the planet of knowledge, shares a sign with a benefic. Parashara counts a house joined by benefics as doing well (BPHS 11.14), and a planet is read the same way. (already outweighed by the finding above)
 - Jupiter, the planet of knowledge, shares a sign with a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
 - Mercury, the planet of learning, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
-- Mercury is also the lord of your fifth house counted from your Moon sign, so its condition is counted once, under that heading.
+- Mercury also rules the fifth house, so it is read under "Lords of the fifth and fourth houses, counted from your Moon sign" and not counted again here.
 
 No periods for learning are read without the birth time: the fifth house and its lord are counted from the lagna.
 

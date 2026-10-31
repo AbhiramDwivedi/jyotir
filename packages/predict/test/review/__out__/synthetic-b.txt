@@ -127,11 +127,11 @@ Your chart gives a mixed picture of work and standing. Jupiter (a karaka) and yo
 - The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Not enough data
 - 2 findings here could not be read: they need a condition this report does not yet read.
@@ -162,7 +162,7 @@ Your chart gives a mixed picture of work and standing. Jupiter (a karaka) and yo
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the dashamsa (the tenth-division chart), an interpretation of BPHS 7.3, "daśāṃśe mahat phalam" (in the dashamsa, a great result), and not a classical rule set: Favourable
 - Jupiter, a karaka (significator) of work (Phaladeepika 15.17), is exalted in your dashamsa. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - Mercury, a karaka (significator) of work (Phaladeepika 15.17), is exalted in your dashamsa. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
-- Saturn is also the lord of the tenth house of your dashamsa, so its condition is counted once, under that heading.
+- Saturn also rules the tenth house, so it is read under "Lord of the tenth, in the dashamsa" and not counted again here.
 
 ## Wealth and income: Some real support, some strain
 
@@ -222,7 +222,7 @@ Your chart gives a mixed picture of wealth. Your second house, the lord of your 
 - Jupiter aspects your second house, counted from your Moon. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).
 
 #### Houses of wealth and gains, from the Moon: Counted elsewhere
-- Venus is also the lord of your eleventh house counted from your Moon, so its condition is counted once, under that heading.
+- Venus also rules the eleventh house, so it is read under "Lords of the houses of wealth and gains, from the Moon" and not counted again here.
 
 #### Lords of the houses of wealth and gains, from the Moon: Favourable
 - The Sun, lord of your second house, sits in the fifth house counted from your Moon, which is the second house itself, a kendra or a trikona. Parashara says a second lord there increases wealth.
@@ -382,7 +382,7 @@ Your reading for learning gives a mixed picture. Your fifth house and the lord o
 
 #### Fifth house, from the Moon sign, counted from your Moon sign: Favourable
 - Venus occupies the fifth house counted from your Moon sign. Parashara counts a benefic joining a house as a good sign for it (BPHS 11.14), and the fifth is the house of learning.
-- Mars is also the lord of your fifth house counted from your Moon sign, so its condition is counted once, under that heading.
+- Mars also rules the fifth house, so it is read under "Lords of the fifth and fourth houses, counted from your Moon sign" and not counted again here.
 
 #### Lords of the fifth and fourth houses, counted from your Moon sign: Challenging
 - Mars, lord of the fifth house counted from your Moon sign, is combust, too close to the Sun. Varahamihira says a planet so close to the Sun gives none of its good (Brihat Jataka 20.11), and it outweighs the sign the lord holds.

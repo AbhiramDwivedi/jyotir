@@ -119,7 +119,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.(state|headline)$/, ['state']],
   [/^label\.stateAlts$/, ['state', 'alts']],
   [/^label\.outweighed$/, ['by']],
-  [/^label\.sameGraha\.[a-z]+$/, [...RULE_ARGS, 'by', 'byFamily', 'byHouse']],
+  [/^label\.sameGraha\.[a-z]+$/, [...RULE_ARGS, 'by', 'byFamily', 'byHouse', 'heading', 'byHow']],
   [/^label\.timeSensitive$/, ['alts']],
   [/^label\.timeNeeded\.[a-z]+$/, []],
   [/^label\.timeSensitiveInput\.[a-z]+$/, ['input', 'varga']],

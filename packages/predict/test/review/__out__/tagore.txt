@@ -54,7 +54,7 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 #### Lagna (rising sign), in the birth chart: Challenging
 - The Moon occupies your lagna; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11). Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
-- Jupiter is also the lord of your lagna, so its condition is counted once, under that heading.
+- Jupiter also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Lagna lord, in the birth chart: Favourable
 - Jupiter, lord of your lagna, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11), here to your constitution and bearing.
@@ -64,7 +64,7 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 - The Sun, karaka (significator) of the self, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 
 #### Combinations, in the birth chart: Counted elsewhere
-- Jupiter is also the lord of your lagna, so its condition is counted once, under that heading.
+- Jupiter also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 ## Career and standing: Some real support, some strain
 
@@ -116,7 +116,7 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
 - Mercury, a karaka (significator) of work, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as lord of the tenth house of your dashamsa in its own sign, it also counts in favour. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Jupiter is also the lord of the tenth house, so its condition is counted once, under that heading.
+- Jupiter also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Not enough data
 - 2 findings here could not be read: they need a condition this report does not yet read.
@@ -126,7 +126,7 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the dashamsa (the tenth-division chart), an interpretation of BPHS 7.3, "daśāṃśe mahat phalam" (in the dashamsa, a great result), and not a classical rule set: Challenging
 - Saturn, a karaka (significator) of work, is in the sign of an enemy in your dashamsa. By the same grading of Varahamihira, it gives little of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.
-- Mercury is also the lord of the tenth house of your dashamsa, so its condition is counted once, under that heading.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, in the dashamsa" and not counted again here.
 
 ## Wealth and income: Some real support, some strain
 
@@ -223,7 +223,7 @@ Your chart leans towards bodily ease. Your lagna lord and the Sun (karaka of bod
 Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are one, shown under the lagna.
 
 #### Lagna (rising sign), in the birth chart: Counted elsewhere
-- Jupiter is also the lord of your lagna, so its condition is counted once, under that heading.
+- Jupiter also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Lagna lord, in the birth chart: Favourable
 - Jupiter, lord of your lagna, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11), here to your constitution and bearing.

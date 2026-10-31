@@ -195,6 +195,7 @@ const DISPLAY_ARGS = new Set([
   'frames',
   'reason',
   'by',
+  'heading',
   'text',
   'alts',
   'clauses',
@@ -313,7 +314,9 @@ describe('M3: the counted-once label follows the reason the match was dropped', 
     const f = karakaD9(fromPositions(D9_SAME_GRAHA));
     const l = f?.lines.find((x) => x.role === 'counted-under');
     expect(l, 'a counted-under line').toBeDefined();
-    expect(l?.text.text).toMatch(/Venus is also the lord of the seventh house of your navamsa/);
+    expect(l?.text.text).toMatch(
+      /Venus also rules the seventh house, so it is read under "Lord of the seventh, in the navamsa"/,
+    );
     expect(l?.roleLabel).toBeUndefined();
     expect(JSON.stringify(f?.lines)).not.toMatch(/vargottama/);
   });
@@ -898,7 +901,9 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     )?.[2];
     expect(f?.state).toBe('n/a');
     expect(f?.stateLabel.text).toBe('Counted elsewhere');
-    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
+    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(
+      /read under "Lagna lord, in the birth chart" and not counted again here/,
+    );
   });
 
   it('Mahatma Gandhi: Jupiter in the seventh is stated by the house and counted once, not called its lord', () => {
@@ -915,7 +920,7 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     );
     const moved = of('karaka')?.lines.find((l) => l.role === 'counted-under');
     expect(moved?.text.text).toBe(
-      'Jupiter is also read in the seventh house itself, so its condition is counted once, under that heading.',
+      'Jupiter also occupies the seventh house, so it is read under "Seventh house, from the lagna" and not counted again here.',
     );
   });
 

@@ -63,7 +63,7 @@ Your lagna gives a mixed picture. The Sun (karaka of the self) speaks well of yo
 
 #### Lagna (rising sign), in the birth chart: Favourable
 - Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
-- Mercury is also the lord of your lagna, so its condition is counted once, under that heading.
+- Mercury also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Lagna lord, in the birth chart: Challenging
 - Mercury, lord of your lagna, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.
@@ -73,7 +73,7 @@ Your lagna gives a mixed picture. The Sun (karaka of the self) speaks well of yo
 - The Sun, karaka (significator) of the self, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 
 #### Combinations, in the birth chart: Counted elsewhere
-- Mercury is also the lord of your lagna, so its condition is counted once, under that heading.
+- Mercury also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Moon sign, read as a second lagna: Challenging
 - Rahu occupies your Moon sign. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
@@ -126,14 +126,14 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
 - Jupiter, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Mercury is also the lord of the tenth house, so its condition is counted once, under that heading.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Not enough data
 - 2 findings here could not be read: they need a condition this report does not yet read.
 
 #### Tenth house, from the Moon: Favourable
 - Jupiter aspects the tenth house counted from your Moon. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).
-- Mercury is also the lord of the tenth house counted from your Moon, so its condition is counted once, under that heading.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
 
 #### Lord of the tenth, from the Moon: Challenging
 - Mercury, lord of the tenth house counted from your Moon, is in its sign of debilitation. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and we read debilitation as that lack of strength.
@@ -144,7 +144,7 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
 - Jupiter, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Mercury is also the lord of the tenth house counted from your Moon, so its condition is counted once, under that heading.
+- Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
 
 #### Strength, from the Moon: Not enough data
 - 2 findings here could not be read: they need a condition this report does not yet read.
@@ -176,7 +176,7 @@ Overall: Mixed.
 Your chart gives a mixed picture of wealth. Your eleventh house speaks well for wealth; the lord of your second house and Jupiter are under strain; your second house and the lord of your eleventh house pull both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Houses of wealth and gains, from the lagna: Counted elsewhere
-- Venus is also the lord of your second house, so its condition is counted once, under that heading.
+- Venus also rules the second house, so it is read under "Lords of the houses of wealth and gains, from the lagna" and not counted again here.
 
 #### Houses of wealth and gains, from the lagna: Favourable
 - Jupiter aspects your eleventh house, from your lagna. A benefic's aspect, Parashara says, protects the affairs of the house it falls on, here income and gains (BPHS 11.14).
@@ -198,7 +198,7 @@ Your chart gives a mixed picture of wealth. Your eleventh house speaks well for 
 - Mars occupies your second house, counted from your Moon. Parashara says a malefic in the second house takes from wealth, which we read as strain on finances.
 
 #### Houses of wealth and gains, from the Moon: Counted elsewhere
-- Venus is also the lord of your eleventh house counted from your Moon, so its condition is counted once, under that heading.
+- Venus also rules the eleventh house, so it is read under "Lords of the houses of wealth and gains, from the Moon" and not counted again here.
 
 #### Lords of the houses of wealth and gains, from the Moon: Challenging
 - Saturn, lord of your second house, sits in the sixth house counted from your Moon. Parashara says a second lord in the sixth, eighth or twelfth loses wealth, which we read as strain on finances.
@@ -237,7 +237,7 @@ Your chart gives a mixed picture for bodily ease. The Sun (karaka of bodily vigo
 
 #### Lagna (rising sign), in the birth chart: Favourable
 - Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
-- Mercury is also the lord of your lagna, so its condition is counted once, under that heading.
+- Mercury also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Lagna lord, in the birth chart: Challenging
 - Mercury, lord of your lagna, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency to need more care, not a diagnosis.
@@ -290,7 +290,7 @@ Your chart gives a mixed picture of children's matters. Your fifth house and the
 
 #### Jupiter, karaka of children, in the birth chart: Challenging
 - Jupiter, the karaka (significator) of children, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on.
-- Saturn is also the lord of the fifth house, so its condition is counted once, under that heading.
+- Saturn also rules the fifth house, so it is read under "Lord of the fifth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Not enough data
 - One finding here could not be read: it needs a condition this report does not yet read.

@@ -378,7 +378,34 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
     const moon = lines.find((l) => l.ruleKey === 'personality.bhava.malefic-in-1st@1');
     expect(moon?.role).toBe('counted-under');
     expect(moon?.text.text).toBe(
-      'The Moon is also the lord of your lagna, so its condition is counted once, under that heading.',
+      'The Moon also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.',
+    );
+  });
+
+  it('a planet counted under a house it only aspects says so, and names that heading', () => {
+    // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Leo aspects Aries by its ninth
+    // aspect and stands in the 7th from Venus in Aquarius. Jupiter is neither the 7th lord nor the
+    // karaka, so its karaka match is counted under the house (section 2.2), which it aspects.
+    const r = fromPositions({
+      lagna: 'Libra 10',
+      planets: {
+        Sun: 'Aquarius 20',
+        Moon: 'Taurus 10',
+        Mars: 'Capricorn 10',
+        Mercury: 'Capricorn 20',
+        Jupiter: 'Leo 10',
+        Venus: 'Aquarius 10',
+        Saturn: 'Gemini 10',
+        Rahu: 'Cancer 10',
+      },
+    });
+    const moved = dom(r, 'marriage')
+      .families.filter((f) => f.family === 'karaka')
+      .flatMap((f) => f.lines)
+      .filter((l) => l.role === 'counted-under')
+      .map((l) => l.text.text);
+    expect(moved).toContain(
+      'Jupiter also aspects the seventh house, so it is read under "Seventh house, from the lagna" and not counted again here.',
     );
   });
 

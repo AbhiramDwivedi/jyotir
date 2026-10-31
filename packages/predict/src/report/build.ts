@@ -378,15 +378,25 @@ function familyReport(
       : render(cat, 'label.outweighedFallback').text;
   };
   // Section 2.2 item 3: a moved match names the higher match: its rule text (by), its family
-  // (byFamily) and, in a several-house domain, the house of its input (byHouse, else 'none').
-  const byArgs = (m: RuleMatch): Args => {
+  // (byFamily), in a several-house domain the house of its input (byHouse, else 'none'), the
+  // heading it is printed under (heading; a frame label is cut before its first parenthesis, as
+  // the dashamsa's carries a whole note) and, for a house input, whether the planet occupies or
+  // aspects the house (byHow).
+  const byArgs = (m: RuleMatch, at: FactsView | undefined): Args => {
     const by = counted.countedUnderBy.get(countedUnderKey(m));
-    if (!by) return { by: '', byFamily: 'none', byHouse: 'none' };
+    if (!by) return { by: '', byFamily: 'none', byHouse: 'none', heading: '', byHow: 'none' };
     const id = `rule.${ruleKey(by.match)}`;
+    const where = { family: by.family, frame: by.match.frame };
+    const frameLabel = render(cat, `label.frame.${spec.domain}`, where).text;
+    const subject = by.match.baseFacts[0].graha;
+    const inHouse =
+      subject !== 'Lagna' && at?.houseOf(by.match.frame, subject) === (by.house ?? spec.houses[0]);
     return {
       by: cat.entries.has(id) ? render(cat, id, argsOf(by.match)).text : '',
       byFamily: by.family,
       byHouse: by.house !== undefined ? String(by.house) : 'none',
+      heading: `${render(cat, `label.family.${spec.domain}`, where).text}, ${frameLabel.split(' (')[0] ?? frameLabel}`,
+      byHow: inHouse ? 'in' : 'aspects',
     };
   };
   const line = (m: RuleMatch, role: FindingRole, at: FactsView | undefined = view): FindingLine => {
@@ -395,7 +405,7 @@ function familyReport(
     const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m) })
+        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m, at) })
         : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
