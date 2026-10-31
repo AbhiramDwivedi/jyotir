@@ -27,16 +27,12 @@
           {
             "level": "MD",
             "lord": "Jupiter",
-            "reasons": [
-              "karaka"
-            ]
+            "reasons": ["karaka"]
           },
           {
             "level": "MD",
             "lord": "Mercury",
-            "reasons": [
-              "karaka"
-            ]
+            "reasons": ["karaka"]
           }
         ],
         "absent": [
@@ -94,17 +90,12 @@
           {
             "level": "MD",
             "lord": "Jupiter",
-            "reasons": [
-              "owns",
-              "karaka"
-            ]
+            "reasons": ["owns", "karaka"]
           },
           {
             "level": "MD",
             "lord": "Mercury",
-            "reasons": [
-              "karaka"
-            ]
+            "reasons": ["karaka"]
           }
         ],
         "absent": [
@@ -150,17 +141,12 @@
           {
             "level": "MD",
             "lord": "Mercury",
-            "reasons": [
-              "occupies",
-              "karaka"
-            ]
+            "reasons": ["occupies", "karaka"]
           },
           {
             "level": "MD",
             "lord": "Jupiter",
-            "reasons": [
-              "karaka"
-            ]
+            "reasons": ["karaka"]
           }
         ],
         "absent": [

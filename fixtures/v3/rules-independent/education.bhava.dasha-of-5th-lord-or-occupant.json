@@ -27,16 +27,12 @@
           {
             "level": "MD",
             "lord": "Sun",
-            "reasons": [
-              "owns"
-            ]
+            "reasons": ["owns"]
           },
           {
             "level": "MD",
             "lord": "Ketu",
-            "reasons": [
-              "occupies"
-            ]
+            "reasons": ["occupies"]
           }
         ],
         "absent": [
@@ -94,10 +90,7 @@
           {
             "level": "MD",
             "lord": "Saturn",
-            "reasons": [
-              "owns",
-              "occupies"
-            ]
+            "reasons": ["owns", "occupies"]
           }
         ],
         "absent": [
@@ -159,9 +152,7 @@
           {
             "level": "MD",
             "lord": "Sun",
-            "reasons": [
-              "owns"
-            ]
+            "reasons": ["owns"]
           }
         ],
         "absent": [
