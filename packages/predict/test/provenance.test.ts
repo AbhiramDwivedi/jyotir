@@ -81,6 +81,26 @@ describe('provenance records', () => {
     expect([...records.keys()]).toContain('marriage.bhavesh.7th-lord-own-or-exalted@1');
   });
 
+  it('V18: a record citing BPHS 24.109-120 stays draft and says the e-text was not checked in print', () => {
+    const cites = [...records.values()].filter((r) =>
+      r.sources.some((s) => {
+        const v = Number.parseInt(s.locator.verse, 10);
+        return (
+          s.text.startsWith('Brihat Parashara') && s.locator.chapter === 24 && v >= 109 && v <= 120
+        );
+      }),
+    );
+    expect(cites.map((r) => r.rule).sort()).toEqual([
+      'career.bhavesh.10th-lord-in-dusthana@1',
+      'career.bhavesh.10th-lord-in-good-house@1',
+      'education.bhava.10th-lord-in-5th@1',
+    ]);
+    for (const r of cites) {
+      expect(r.review.status, r.rule).toBe('draft');
+      expect(r.noteEn, r.rule).toContain('e-text only; printed edition not checked');
+    }
+  });
+
   it.each([...records.entries()])('%s validates against provenance.schema.json', (_f, rec) => {
     const ok = validate(rec);
     expect(ok, ajv.errorsText(validate.errors)).toBe(true);

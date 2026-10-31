@@ -1,5 +1,5 @@
 {
-  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
   "sources": [
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -23,7 +23,7 @@
       "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
-  "noteEn": "A malefic that joins or looks at your first house counts against bodily ease, but only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
+  "noteEn": "A malefic that joins your first house counts against bodily ease, but only when no benefic looks at it, as the verse itself says. A malefic that only looks at the first house is the verse’s other case and is given as its own finding. The verse names both the lagna and the Moon, so both are read.",
   "review": {
     "status": "draft"
   }

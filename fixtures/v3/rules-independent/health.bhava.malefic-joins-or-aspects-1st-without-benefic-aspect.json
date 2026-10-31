@@ -1,5 +1,5 @@
 {
-  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
   "verse": "BPHS 12.3, 12.11a, BJ 2.5b",
   "runner": "rule",
   "author": "independent agent (did not see rule code)",
@@ -8,7 +8,7 @@
       "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 12.3 'the lagna ... aspected or joined by cruel grahas, with no benefic aspect: no bodily ease'. Gemini lagna. Mars joins the lagna (Gemini 20, same sign) and Saturn in Sagittarius aspects it by the 7th. Nothing else malefic touches Gemini: the Sun (Pisces) aspects Virgo, Rahu (Libra) and Ketu (Aries) aspect each other's signs. Jupiter (Cancer, aspects Scorpio/Capricorn/Pisces), Venus (Taurus), Mercury (Virgo) and the waxing Moon (Aries) do not aspect Gemini, so there is no benefic aspect: one match per malefic.",
+      "derivedFrom": "BPHS 12.3 'the lagna ... aspected or joined by cruel grahas, with no benefic aspect: no bodily ease'. Gemini lagna. Mars joins the lagna (Gemini 20, same sign) and Saturn in Sagittarius aspects it by the 7th. Nothing else malefic touches Gemini: the Sun (Pisces) aspects Virgo, Rahu (Libra) and Ketu (Aries) aspect each other's signs. Jupiter (Cancer, aspects Scorpio/Capricorn/Pisces), Venus (Taurus), Mercury (Virgo) and the waxing Moon (Aries) do not aspect Gemini, so there is no benefic aspect: one match per malefic. Version 2 (not the independent agent's): 12.3's aspect clause is stated by health.bhava.malefic-aspects-1st-without-benefic@1, which fires on the same condition, so this rule matches only the joining malefics. Saturn's aspect is the twin's; Mars remains.",
       "chart": {
         "lagna": "Gemini 10",
         "planets": {
@@ -27,11 +27,6 @@
           {
             "direction": "afflicts",
             "grahas": ["Mars"],
-            "varga": "D1"
-          },
-          {
-            "direction": "afflicts",
-            "grahas": ["Saturn"],
             "varga": "D1"
           }
         ]
@@ -85,7 +80,7 @@
       "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-4",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "BJ 2.5b makes the waning Moon cruel (kṣīṇa-indu), which 12.3 uses. Libra lagna. The Moon at Aries 5 is 235 deg ahead of the Sun at Leo 10 (past full: waning, so malefic) and casts its 7th aspect on Libra. No other cruel graha touches Libra (Mars in Capricorn aspects Aries, Cancer, Leo; Saturn in Taurus aspects Cancer, Scorpio, Aquarius; Rahu Gemini and Ketu Sagittarius aspect Sagittarius and Gemini; the Sun aspects Aquarius) and no benefic aspects it (Jupiter in Cancer aspects Scorpio, Capricorn, Pisces; Venus and Mercury in Virgo aspect Pisces). One match, the Moon.",
+      "derivedFrom": "BJ 2.5b makes the waning Moon cruel (kṣīṇa-indu), which 12.3 uses. Libra lagna. The Moon at Aries 5 is 235 deg ahead of the Sun at Leo 10 (past full: waning, so malefic) and casts its 7th aspect on Libra. No other cruel graha touches Libra (Mars in Capricorn aspects Aries, Cancer, Leo; Saturn in Taurus aspects Cancer, Scorpio, Aquarius; Rahu Gemini and Ketu Sagittarius aspect Sagittarius and Gemini; the Sun aspects Aquarius) and no benefic aspects it (Jupiter in Cancer aspects Scorpio, Capricorn, Pisces; Venus and Mercury in Virgo aspect Pisces). One match, the Moon. Version 2 (not the independent agent's): 12.3's aspect clause is stated by health.bhava.malefic-aspects-1st-without-benefic@1, which fires on the same condition, so this rule matches only the joining malefics. Every malefic here only aspects, so no match.",
       "chart": {
         "lagna": "Libra 10",
         "planets": {
@@ -100,20 +95,14 @@
         }
       },
       "expect": {
-        "matches": [
-          {
-            "direction": "afflicts",
-            "grahas": ["Moon"],
-            "varga": "D1"
-          }
-        ]
+        "matches": []
       }
     },
     {
       "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-5",
       "kind": "boundary",
       "frame": "moon",
-      "derivedFrom": "BPHS 12.3 'the lagna or the Moon (lagne candre 'thavā)': the Moon's sign is read as a lagna. The Moon is in Cancer (waxing, 85 deg ahead of the Sun). Mars in Capricorn aspects Cancer by the 7th, Saturn in Libra by its 10th. The Sun (Aries) aspects Libra, the nodes (Taurus, Scorpio) aspect each other. No benefic aspects Cancer: Jupiter in Aries aspects Leo, Libra, Sagittarius; Venus and Mercury in Gemini aspect Sagittarius. Two matches, Mars and Saturn.",
+      "derivedFrom": "BPHS 12.3 'the lagna or the Moon (lagne candre 'thavā)': the Moon's sign is read as a lagna. The Moon is in Cancer (waxing, 85 deg ahead of the Sun). Mars in Capricorn aspects Cancer by the 7th, Saturn in Libra by its 10th. The Sun (Aries) aspects Libra, the nodes (Taurus, Scorpio) aspect each other. No benefic aspects Cancer: Jupiter in Aries aspects Leo, Libra, Sagittarius; Venus and Mercury in Gemini aspect Sagittarius. Two matches, Mars and Saturn. Version 2 (not the independent agent's): 12.3's aspect clause is stated by health.bhava.malefic-aspects-1st-without-benefic@1, which fires on the same condition, so this rule matches only the joining malefics. Every malefic here only aspects, so no match.",
       "chart": {
         "lagna": "Virgo 10",
         "planets": {
@@ -128,18 +117,7 @@
         }
       },
       "expect": {
-        "matches": [
-          {
-            "direction": "afflicts",
-            "grahas": ["Mars"],
-            "varga": "D1"
-          },
-          {
-            "direction": "afflicts",
-            "grahas": ["Saturn"],
-            "varga": "D1"
-          }
-        ]
+        "matches": []
       }
     },
     {

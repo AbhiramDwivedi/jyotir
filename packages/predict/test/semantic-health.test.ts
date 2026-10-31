@@ -4,7 +4,15 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { RuleMatch } from '@jyotir/engine';
-import type { DomainEvaluation, FamilyState, TableContext } from '../src/index.js';
+import type {
+  DomainEvaluation,
+  DomainFamilyVerdict,
+  FamilyState,
+  ReportFacts,
+  ReportOptions,
+  Rule,
+  TableContext,
+} from '../src/index.js';
 import {
   DOMAIN_SPECS,
   HEALTH,
@@ -19,9 +27,14 @@ import {
   ruleKey,
   validateTable,
 } from '../src/index.js';
+import { aspectorsOfHouse, frameMissing, occupantsOf } from '../src/rules/common.js';
+import { MALEFIC_JOINS_OR_ASPECTS_1ST } from '../src/rules/health/catalog.js';
+import { matchOf } from '../src/rules/match.js';
 import { forbiddenIn } from './health-forbidden.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
+import { REVIEW_CHARTS } from './review/charts.js';
+import { reviewFacts, reviewOptions } from './review/facts.js';
 
 const S = (s: string): FamilyState =>
   ({ f: 'favourable', c: 'challenging', m: 'mixed', n: 'n/a', i: 'insufficient' })[
@@ -283,61 +296,61 @@ describe('unknown birth time and row coverage', () => {
   });
 });
 
-describe('V3/semantic/health/no-forbidden-text-1', () => {
-  const SIGNS = [
-    'Aries',
-    'Taurus',
-    'Gemini',
-    'Cancer',
-    'Leo',
-    'Virgo',
-    'Libra',
-    'Scorpio',
-    'Sagittarius',
-    'Capricorn',
-    'Aquarius',
-    'Pisces',
-  ];
-  // Planet sets chosen so that, across the 12 lagnas, the afflicting rules fire too: the Sun,
-  // Mars, Jupiter and Venus debilitated with Mercury close to the Sun, and a set with exalted
-  // and own-sign grahas and malefics aspecting many signs.
-  const LOW: Planets = {
-    Sun: 'Libra 10',
-    Moon: 'Scorpio 5',
-    Mars: 'Cancer 10',
-    Mercury: 'Libra 15',
-    Jupiter: 'Capricorn 10',
-    Venus: 'Virgo 10',
-    Saturn: 'Aries 10',
-    Rahu: 'Taurus 10',
-  };
-  const HIGH: Planets = {
-    Sun: 'Leo 10',
-    Moon: 'Taurus 10',
-    Mars: 'Capricorn 20',
-    Mercury: 'Virgo 10',
-    Jupiter: 'Cancer 5',
-    Venus: 'Pisces 10',
-    Saturn: 'Libra 20',
-    Rahu: 'Aries 10',
-  };
-  const SETS: readonly (readonly [string, Planets])[] = [
-    ['LIBRA', LIBRA],
-    ['H1', H1],
-    ['YOGA', YOGA],
-    ['LOW', LOW],
-    ['HIGH', HIGH],
-  ];
+const SIGNS = [
+  'Aries',
+  'Taurus',
+  'Gemini',
+  'Cancer',
+  'Leo',
+  'Virgo',
+  'Libra',
+  'Scorpio',
+  'Sagittarius',
+  'Capricorn',
+  'Aquarius',
+  'Pisces',
+];
+// Planet sets chosen so that, across the 12 lagnas, the afflicting rules fire too: the Sun,
+// Mars, Jupiter and Venus debilitated with Mercury close to the Sun, and a set with exalted
+// and own-sign grahas and malefics aspecting many signs.
+const LOW: Planets = {
+  Sun: 'Libra 10',
+  Moon: 'Scorpio 5',
+  Mars: 'Cancer 10',
+  Mercury: 'Libra 15',
+  Jupiter: 'Capricorn 10',
+  Venus: 'Virgo 10',
+  Saturn: 'Aries 10',
+  Rahu: 'Taurus 10',
+};
+const HIGH: Planets = {
+  Sun: 'Leo 10',
+  Moon: 'Taurus 10',
+  Mars: 'Capricorn 20',
+  Mercury: 'Virgo 10',
+  Jupiter: 'Cancer 5',
+  Venus: 'Pisces 10',
+  Saturn: 'Libra 20',
+  Rahu: 'Aries 10',
+};
+const SETS: readonly (readonly [string, Planets])[] = [
+  ['LIBRA', LIBRA],
+  ['H1', H1],
+  ['YOGA', YOGA],
+  ['LOW', LOW],
+  ['HIGH', HIGH],
+];
 
-  // One test per chart, so each report stays well inside the default timeout.
-  const CHARTS = SETS.flatMap(([name, planets]) =>
-    [...SIGNS.map((x) => `${x} 10`), null].map(
-      (s) => [`${name} ${String(s)}`, s, planets] as const,
-    ),
-  );
+/** The 65-chart health set: five planet sets on each of the 12 lagnas, and an unknown time. */
+const CHARTS = SETS.flatMap(([name, planets]) =>
+  [...SIGNS.map((x) => `${x} 10`), null].map((s) => [`${name} ${String(s)}`, s, planets] as const),
+);
+
+describe('V3/semantic/health/no-forbidden-text-1', () => {
   let seen = 0;
   let timing = 0;
 
+  // One test per chart, so each report stays well inside the default timeout.
   it.each(CHARTS)('no health string in the report of %s', (label, s, planets) => {
     const t = healthText(s, planets);
     for (const x of [...t.domain, ...t.timing]) {
@@ -364,5 +377,152 @@ describe('V3/semantic/health/no-forbidden-text-1', () => {
       (r) => `${r.id}@${String(r.version)}`,
     );
     expect(all.filter((k) => !fired.has(k))).toEqual([]);
+  });
+});
+
+// ------------------------------------------------------------ BPHS 12.3 @2: one line per malefic
+
+const ID_12_3 = 'health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect';
+const TWIN = 'health.bhava.malefic-aspects-1st-without-benefic@1';
+
+/** The 12.3 rule as @1 had it (joins or aspects), frozen here to compare @2 against. */
+const V1_12_3: Rule = {
+  ...MALEFIC_JOINS_OR_ASPECTS_1ST,
+  version: 1,
+  provenanceRef: { ...MALEFIC_JOINS_OR_ASPECTS_1ST.provenanceRef, ruleVersion: 1 },
+  evaluate: (facts, frame) => {
+    const missing = frameMissing(facts, frame);
+    if (missing) return missing;
+    const asp = aspectorsOfHouse(facts, frame, 1);
+    if (asp.some((g) => facts.nature(g) === 'benefic')) return [];
+    const occ = occupantsOf(facts, frame, 1);
+    const malefics = [...new Set([...occ, ...asp])].filter((g) => facts.nature(g) === 'malefic');
+    return malefics.map((g) =>
+      matchOf(
+        V1_12_3,
+        frame,
+        [
+          occ.includes(g)
+            ? { path: `frames.${frame}.houses.1.occupants`, value: g }
+            : { path: `frames.${frame}.houses.1.aspectedBy`, value: g },
+          { path: `nature.${g}`, value: 'malefic' },
+        ],
+        [{ graha: g, varga: 'D1' }],
+      ),
+    );
+  },
+};
+const RULES_V1 = RULES.map((r) => (r.id === ID_12_3 ? V1_12_3 : r));
+
+/** The 65-chart set and the nine review charts, as facts with their report options. */
+const ALL_CHARTS: readonly (readonly [string, ReportFacts, ReportOptions])[] = [
+  ...CHARTS.map(
+    ([label, lagna, planets]) =>
+      [
+        label,
+        positionsChart({ lagna, planets }),
+        { asOf: '2026-10-20' as never, gender: 'female' },
+      ] as const,
+  ),
+  ...REVIEW_CHARTS.map((c) => [c.id, reviewFacts(c.id), reviewOptions(c.id)] as const),
+];
+
+const subject = (m: RuleMatch): string => m.baseFacts[0].graha;
+const isAspectV1 = (m: RuleMatch): boolean =>
+  ruleKey(m) === `${ID_12_3}@1` && m.facts[0]?.path.endsWith('.aspectedBy') === true;
+/** A match without its rule version, so 12.3 @1 and @2 compare equal where they agree. */
+const sig = (m: RuleMatch): string =>
+  JSON.stringify([m.ruleId, m.frame, m.direction, m.precedence, m.facts, m.baseFacts]);
+const allOf = (f: DomainFamilyVerdict): RuleMatch[] => [
+  ...f.because,
+  ...(f.countedUnder ?? []),
+  ...(f.overriddenBy ?? []),
+];
+
+describe('BPHS 12.3 @2 leaves the aspect clause to the twin', () => {
+  let dropped = 0;
+  let joins = 0;
+
+  it.each(ALL_CHARTS)('%s: same health row, state and family verdicts as @1', (_l, facts) => {
+    const before = evaluateDomain(HEALTH, RULES_V1, facts);
+    const after = evaluateDomain(HEALTH, RULES, facts);
+    if (!before.ok || !after.ok) throw new Error('evaluation failed');
+    expect(after.value.verdict.state).toBe(before.value.verdict.state);
+    expect(after.value.timeSensitiveInputs).toEqual(before.value.timeSensitiveInputs);
+    expect(after.value.segments.length).toBe(before.value.segments.length);
+    after.value.segments.forEach((seg, i) => {
+      const b = before.value.segments[i]?.value;
+      const a = seg.value;
+      if (!b) throw new Error('segment missing');
+      expect(a.decisionRow).toBe(b.decisionRow);
+      expect(a.state).toBe(b.state);
+      expect(a.inputs).toEqual(b.inputs);
+      expect(a.families.length).toBe(b.families.length);
+      a.families.forEach((fa, j) => {
+        const fb = b.families[j];
+        if (!fb) throw new Error('family missing');
+        expect([fa.family, fa.frame, fa.house, fa.mergedFrames]).toEqual([
+          fb.family,
+          fb.frame,
+          fb.house,
+          fb.mergedFrames,
+        ]);
+        expect(fa.state).toBe(fb.state);
+        // Each @1 aspect match that @2 drops is a malefic the twin states in the same family.
+        for (const m of allOf(fb).filter(isAspectV1)) {
+          dropped++;
+          expect(
+            allOf(fb).some(
+              (t) => ruleKey(t) === TWIN && t.frame === m.frame && subject(t) === subject(m),
+            ),
+            `${subject(m)} in ${m.frame}`,
+          ).toBe(true);
+        }
+        joins += allOf(fa).filter((m) => m.ruleId === ID_12_3).length;
+        // Otherwise the verdict is @1's, match for match.
+        const keep = (ms: readonly RuleMatch[] | undefined): string[] =>
+          (ms ?? []).filter((m) => !isAspectV1(m)).map(sig);
+        expect(fa.because.map(sig)).toEqual(keep(fb.because));
+        expect((fa.countedUnder ?? []).map(sig)).toEqual(keep(fb.countedUnder));
+        expect((fa.overriddenBy ?? []).map(sig)).toEqual(keep(fb.overriddenBy));
+        expect(fa.unevaluated).toEqual(fb.unevaluated);
+      });
+    });
+  });
+
+  it('the charts exercise both the dropped aspect and the kept joining', () => {
+    expect(dropped).toBeGreaterThan(10);
+    expect(joins).toBeGreaterThan(10);
+  });
+});
+
+describe('the rendered health section has one line per malefic on the 1st', () => {
+  const KEYS = [TWIN, `${ID_12_3}@2`];
+  let lines = 0;
+
+  it.each(ALL_CHARTS)('%s', (label, facts, opts) => {
+    const r = buildReport(facts, NORTH_INDIAN_V1, 'en', opts);
+    if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+    const hd = r.value.domains.find((d) => d.domain === 'health');
+    if (!hd) throw new Error('no health section');
+    for (const f of hd.families) {
+      const named: string[] = [];
+      for (const l of f.lines.filter((x) => KEYS.includes(x.ruleKey))) {
+        lines++;
+        const ms = new Set([l.match, ...(l.collapsed ?? []), ...(l.alternatives ?? [])]);
+        const when = l.role === 'alternative' ? 'other time' : 'stated';
+        for (const m of ms) named.push(`${m.frame} ${subject(m)} ${when}`);
+      }
+      expect(named, `${label} ${f.family} ${f.frame}`).toEqual([...new Set(named)]);
+      // Every malefic the two rules match in the family has its line.
+      for (const m of f.because.filter((x) => KEYS.includes(ruleKey(x))))
+        expect(named, `${label}: ${subject(m)} in ${m.frame}`).toContain(
+          `${m.frame} ${subject(m)} stated`,
+        );
+    }
+  });
+
+  it('those reports render lines of both rules', () => {
+    expect(lines).toBeGreaterThan(20);
   });
 });

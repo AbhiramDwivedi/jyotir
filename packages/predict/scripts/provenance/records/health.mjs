@@ -68,7 +68,7 @@ const TWIN_OVERRIDES = {
     noteEn:
       "A malefic's glance on your first house counts against bodily ease only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
     extra:
-      "Kept beside health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1 (section 13 item 1): where both match one malefic, the two matches sit in one family on one rung and agree, so the family's state is the same as with one. Cite: 12.3 ('krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'), as section 7.2. Section 13.2 lists 11.15 for this rule, but 11.15 ('tadīkṣaṇavaśāt … yad yad bhāvapatir naṣṭaḥ') has no clause on a malefic's aspect, so 11.15 is not used here.",
+      "Kept beside health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2 (section 13 item 1), which states only a malefic joining the 1st; this rule states the aspecting one, so each malefic gives one line. Cite: 12.3 ('krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'), as section 7.2. Section 13.2 lists 11.15 for this rule, but 11.15 ('tadīkṣaṇavaśāt … yad yad bhāvapatir naṣṭaḥ') has no clause on a malefic's aspect, so 11.15 is not used here.",
   },
   'personality.bhavesh.lord-debilitated-or-enemy@1': {
     noteEn:
@@ -119,14 +119,14 @@ export const RECORDS = [
   ...TWIN_RECORDS,
   // ------------------------------------------------------------------ bhava (B)
   {
-    rule: 'health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1',
+    rule: 'health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2',
     family: 'bhava',
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'A malefic that joins or looks at your first house counts against bodily ease, but only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.',
+      'A malefic that joins your first house counts against bodily ease, but only when no benefic looks at it, as the verse itself says. A malefic that only looks at the first house is the verse’s other case and is given as its own finding. The verse names both the lagna and the Moon, so both are read.',
     sources: ['BPHS 12.3', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic that occupies or casts graha drishti on the 1st house of the frame (12.3 'krūragrahair dṛṣṭe'thavā yute'), only when no benefic aspects it (12.3 'śubhadṛṣṭivihīne'). The verse's condition is the missing benefic aspect, so the rule sits on the aspect rung (decision-tables.md section 13.2). A benefic that only joins the 1st is not an aspect and does not cancel (the verse says dṛṣṭi). 12.3 names 'the lagna or the Moon', so both frames are classical here; in the Moon frame the Moon is the anchor, never its own joiner. This replaces personality.bhava.malefic-in-1st@1 (12.4a, looks) for health. It sits beside health.bhava.malefic-aspects-1st-without-benefic@1, the twin of personality's 12.3 aspect rule (section 13.2); where both fire on one malefic the two matches are on one rung and agree, so the family state is the same (section 13 item 1; section 2 decides by the deciding rung). ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic that occupies the 1st house of the frame (12.3 'krūragrahair … yute'), only when no benefic aspects it (12.3 'śubhadṛṣṭivihīne'). The verse's condition is the missing benefic aspect, so the rule sits on the aspect rung (decision-tables.md section 13.2). A benefic that only joins the 1st is not an aspect and does not cancel (the verse says dṛṣṭi). 12.3 names 'the lagna or the Moon', so both frames are classical here; in the Moon frame the Moon is the anchor, never its own joiner. This replaces personality.bhava.malefic-in-1st@1 (12.4a, looks) for health. Version 2: @1 also matched a malefic casting graha drishti on the 1st (12.3 'dṛṣṭe'), the very match of health.bhava.malefic-aspects-1st-without-benefic@1, the twin of personality's 12.3 aspect rule (section 13.2), which fires on the same condition (a malefic aspects the 1st, no benefic aspects it). One malefic so gave two reader lines for one finding. @2 leaves the aspect clause to the twin; the two matches were on one rung with one direction, so every family state is the same as under @1 (section 2 decides by the deciding rung). ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ bhavesh (L)
   {

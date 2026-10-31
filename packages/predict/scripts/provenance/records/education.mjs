@@ -78,7 +78,7 @@ export const RECORDS = [
     frames: LAGNA_MOON,
     direction: 'supports',
     noteEn:
-      'Parashara says the lord of the tenth house placed in the fifth gives a person all learning. We count it in favour, read from the lagna and from the Moon.',
+      'Parashara says the lord of the tenth house placed in the fifth gives a person all learning. We count it in favour, read from the lagna and from the Moon. Read from the e-text only; printed edition not checked.',
     shown: { ...LEARNING_11_6, 'BPHS 24.113': LEARNING_24_113 },
     sources: ['BPHS 24.113', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One placement-rung 'supports' match when the 10th lord of the frame occupies the 5th (24.113 'karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ'; the other clauses of the verse, joy, wealth and sons, are not used). Base fact: (10th lord, D1), the occupant being the subject (section 2.2 item 1). The rule is a bhava input because the 5th is the house read; it shares the base fact (10th lord, D1) with career's lord rules only across domains. ${SUPPORTS_ONLY} ${MOON_FRAME}`,
