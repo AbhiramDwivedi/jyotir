@@ -5,7 +5,8 @@
  *
  * R2: impact first. Each domain opens with its plain headline, "What this means for you" and,
  * for marriage, "When"; what the web keeps behind a chevron (closed <details>) follows a
- * "▸" line: the full period list, then "Why we say this" with the technical findings.
+ * "▸" line: the full period list, then "Why we say this" with the technical findings (and, when
+ * no period is listed, the technical reason why).
  */
 import type { AssembledReport, DomainReport, FamilyReport, TimingReport } from './build.js';
 
@@ -59,6 +60,8 @@ function domain(out: string[], d: DomainReport, timing: readonly TimingReport[])
   if (d.mergeNote) out.push(d.mergeNote.text, '');
   if (d.timeNeeded) out.push(d.timeNeeded.text, '');
   families(out, d.families);
+  // No periods: the plain line stands under "When", the technical reason here (as the web).
+  if (d.domain === 'marriage') for (const t of timing) if (t.none) out.push(t.none.text, '');
 }
 
 export function renderReportText(r: AssembledReport): string {

@@ -724,7 +724,7 @@ export const WHEN_SHOWN = 3;
 /**
  * R2: the plain 'When' lines. A period nested in a listed one that reads the same is part of it;
  * a period of the same reading that starts by the year the previous line ends (the precision the
- * lines are given in) extends it, unless it sits inside a line that reads otherwise. The current lines
+ * lines are given in) extends it, unless either sits inside a line that reads otherwise. The current lines
  * and the next ones show (at most WHEN_SHOWN); the rest wait behind the chevron.
  */
 export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: number): WhenLine[] {
@@ -755,9 +755,12 @@ export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: nu
       continue;
     }
     const last = items[items.length - 1];
+    // A line inside another ends with the stretch it sits in: a period running past it starts
+    // its own line rather than stretching one marked "inside the stretch above".
     if (
       last &&
       outer.length === 0 &&
+      !last.within &&
       last.direction === direction &&
       new Date(start).getUTCFullYear() <= new Date(last.end).getUTCFullYear()
     ) {
@@ -983,7 +986,8 @@ const BRIDGE_ROLE: Readonly<Record<string, string>> = {
  * - S11: Varahamihira's grading (BJ 20.11) is said in full once per report, then referred back;
  * - S4: a line that counts a planet as a malefic for a reason of the chart (the waning Moon,
  *   Mercury in a malefic's company) says, in one clause, that the planet also counts in favour
- *   when a deciding line of the same domain says so (as lord in dignity, as karaka, ...).
+ *   when a counted line of the same domain says so (as lord in dignity, as karaka, ...); only a
+ *   counted line, as only those give "What this means for you" its sentences (domainImpact).
  */
 function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainReport[] {
   const extra = new Map<FindingLine, Record<string, string>>();
@@ -1002,7 +1006,7 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
     }
     const support = ordered.filter(
       (l) =>
-        (l.role === 'counted' || l.role === 'lower-rung') &&
+        l.role === 'counted' &&
         l.match.direction === 'supports' &&
         BRIDGE_ROLE[l.ruleKey] !== undefined,
     );
@@ -1079,11 +1083,13 @@ export function domainImpact(
   type Picked = ImpactLine & { readonly stable: boolean };
   const pickFor = (room: number): Picked[] => {
     const [s, a] = [sides.supports, sides.afflicts];
+    if (room <= 0) return [];
+    // Never more than the room: with one place and both sides, what helps is said.
     let nS = Math.min(s.length, room);
-    let nA = Math.min(a.length, room);
-    if (s.length > 0 && a.length > 0) {
+    let nA = Math.min(a.length, room - nS);
+    if (s.length > 0 && a.length > 0 && room >= 2) {
       // Both sides: one of each, and any place left to the side with more to say.
-      const spare = Math.max(0, room - 2);
+      const spare = room - 2;
       const toA = a.length > s.length;
       nS = Math.min(s.length, 1 + (toA ? 0 : spare));
       nA = Math.min(a.length, 1 + (toA ? spare : 0));
@@ -1098,8 +1104,12 @@ export function domainImpact(
   const room = Math.min(3, IMPACT_MAX_SENTENCES - sentenceCount(overall.text));
   let picked = pickFor(room);
   let lead = false;
-  if (allUnsure(picked) && allUnsure(pickFor(room - 1))) {
-    picked = pickFor(room - 1);
+  // The lead takes a place of its own, so it is used only when the sentences left still say
+  // every side the room would (IMPACT_MAX_SENTENCES holds either way).
+  const fewer = pickFor(room - 1);
+  const sidesOf = (xs: readonly Picked[]) => new Set(xs.map((x) => x.side)).size;
+  if (allUnsure(picked) && allUnsure(fewer) && sidesOf(fewer) === sidesOf(picked)) {
+    picked = fewer;
     lead = true;
   }
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({

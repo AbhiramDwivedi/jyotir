@@ -10,14 +10,23 @@ import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
 import type { IsoDate } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import {
+  CHEVRON,
   IMPACT_MAX_SENTENCES,
   WHEN_SHOWN,
   buildReport,
   catalog,
+  domainImpact,
   familyLineOrder,
   renderReportText,
+  whenLines,
 } from '../src/index.js';
-import type { AssembledReport, ReportFacts, ReportOptions } from '../src/index.js';
+import type {
+  AssembledReport,
+  FamilyReport,
+  ReportFacts,
+  ReportOptions,
+  TimingLine,
+} from '../src/index.js';
 import { JARGON, impactProblems, sentences } from './lint.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
@@ -184,6 +193,50 @@ describe('R2 "What this means for you"', () => {
   });
 });
 
+describe('R2 review fixes: the impact cap and the bridge', () => {
+  const line = (ruleKey: string, direction: 'supports' | 'afflicts') => ({
+    ruleKey,
+    role: 'counted',
+    certainty: 'time-sensitive',
+    match: { direction },
+    text: { id: `rule.${ruleKey}`, text: '' },
+  });
+  it('findings on both sides, all time-sensitive, under a two-sentence row: at most four sentences', () => {
+    const fam = {
+      lines: [
+        line('marriage.bhava.benefic-in-7th@1', 'supports'),
+        line('marriage.bhavesh.7th-lord-with-benefic@1', 'supports'),
+        line('marriage.bhava.malefic-in-7th@1', 'afflicts'),
+        line('marriage.bhavesh.7th-lord-in-dusthana@1', 'afflicts'),
+      ],
+    } as unknown as FamilyReport;
+    const impact = domainImpact(cat, 'MAR-97', [fam], 'unspecified');
+    const text = impact.map((i) => i.text.text).join(' ');
+    expect(sentences(text).length, text).toBeLessThanOrEqual(IMPACT_MAX_SENTENCES);
+    expect(impact.map((i) => i.side)).toEqual(['supports', 'afflicts', 'overall']);
+  });
+
+  it('a line that says "it also counts in favour" has that favour in the plain layer', () => {
+    let bridged = 0;
+    for (const r of ALL)
+      for (const d of r.domains) {
+        const lines = d.families.flatMap((f) => f.lines);
+        if (
+          !lines.some(
+            (l) => l.role !== 'alternative' && /it also counts in favour/.test(l.text.text),
+          )
+        )
+          continue;
+        bridged++;
+        expect(
+          d.impact.some((i) => i.side === 'supports'),
+          `${d.domain}: ${d.impact.map((i) => i.text.text).join(' ')}`,
+        ).toBe(true);
+      }
+    expect(bridged).toBeGreaterThan(0);
+  });
+});
+
 describe('R2 "When": the periods in plain words', () => {
   it('every period is in exactly one plain line, and a merged line reads one way', () => {
     for (const r of ALL)
@@ -253,6 +306,36 @@ describe('R2 "When": the periods in plain words', () => {
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
   });
 
+  it('a line inside another is not stretched past the stretch it sits in', () => {
+    const period = (startUtc: string, endUtc: string, direction: string) =>
+      ({
+        window: { startUtc, endUtc, direction, approximate: false },
+      }) as unknown as TimingLine;
+    // a mixed mahadasha 2000-2010; inside it a strained antardasha 2008-2010; then a strained
+    // mahadasha 2010-2020 that starts the year the antardasha ends
+    const w = whenLines(
+      cat,
+      [
+        period('2000-01-01T00:00:00Z', '2010-06-01T00:00:00Z', 'mixed'),
+        period('2008-01-01T00:00:00Z', '2010-06-01T00:00:00Z', 'afflicts'),
+        period('2010-06-01T00:00:00Z', '2020-01-01T00:00:00Z', 'afflicts'),
+      ],
+      Date.parse('1990-01-01T00:00:00Z'),
+    );
+    expect(w.map((x) => [x.text.text, x.periods])).toEqual([
+      ['2000 to 2010: a stretch with both support and strain for marriage matters.', [0]],
+      [
+        '2008 to 2010 (inside the stretch above): a stretch that asks for more patience in marriage matters.',
+        [1],
+      ],
+      ['2010 to 2020: a stretch that asks for more patience in marriage matters.', [2]],
+    ]);
+    for (const x of w.filter((y) => y.within))
+      expect(w.some((o) => !o.within && o.startUtc <= x.startUtc && x.endUtc <= o.endUtc)).toBe(
+        true,
+      );
+  });
+
   it('no birth time: one plain line says the times need it', () => {
     const none = ALL.flatMap((r) => r.timing).filter((t) => t.none);
     expect(none.length).toBeGreaterThan(0);
@@ -298,9 +381,22 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
       const text = renderReportText(r);
       for (const d of r.domains) {
         expect(text).toContain(d.summary.text);
-        for (const f of d.families) for (const l of f.lines) expect(text).toContain(l.text.text);
+        for (const f of d.families) {
+          for (const l of f.lines) expect(text).toContain(l.text.text);
+          if (f.stateNote && (f.lines.length > 0 || f.notes.length > 0))
+            expect(text).toContain(f.stateNote.text);
+        }
       }
-      for (const t of r.timing) for (const l of t.lines) expect(text).toContain(l.why.text);
+      for (const t of r.timing) {
+        for (const l of t.lines) expect(text).toContain(l.why.text);
+        if (t.none && t.whenNone) {
+          // the plain line under "When", then the technical reason behind the chevron
+          const plain = text.indexOf(t.whenNone.text);
+          const tech = text.indexOf(t.none.text, plain);
+          expect(plain).toBeGreaterThan(-1);
+          expect(tech, t.none.text).toBeGreaterThan(text.indexOf(`▸ ${CHEVRON.why}`, plain));
+        }
+      }
       expect(text).toContain(r.popularBlock.text.text);
       expect(text.indexOf(r.popularBlock.impact.text)).toBeLessThan(
         text.indexOf(r.popularBlock.text.text),
