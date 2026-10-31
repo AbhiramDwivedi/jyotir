@@ -29,7 +29,7 @@
     },
     {
       "id": "rule.education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara names learning for the fifth lord in the first house (BPHS 24.49), the fourth (BPHS 24.52), the ninth (BPHS 24.57) and the eleventh (BPHS 24.59).",
+      "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara calls one born with the fifth lord in the first house learned (BPHS 24.49), in the fourth of good intellect (BPHS 24.52), in the ninth an author (BPHS 24.57), and in the eleventh learned and an author (BPHS 24.59).",
       "impact": "You tend to take to learning, and your studies are well placed.",
       "status": "draft",
       "sourceRefs": [
@@ -83,7 +83,6 @@
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-combust@1",
         "verse:BJ 20.11",
-        "verse:BPHS 11.15",
         "verse:BPHS 11.6"
       ]
     },

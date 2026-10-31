@@ -86,13 +86,14 @@ export const VERSES = {
   'BPHS 24.49': {
     src: BPHS,
     chapter: 24,
-    verse: '49',
+    verse: '49a',
     lines: '1498-1499',
-    verbatim: 'सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः कदर्यो वक्रचित्तश्च परद्रव्यापहारकः',
-    sa: 'सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः । कदर्यो वक्रचित्तश्च परद्रव्यापहारकः ॥',
-    normalisation: "daṇḍas added; e-text 'विद्यान्' read as 'विद्वान्'",
+    verbatim: 'सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः',
+    sa: 'सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः ।',
+    normalisation:
+      "daṇḍa added; e-text 'विद्यान्' read as 'विद्वान्'; only the first half, 24.49a, is quoted; 24.49b is never used",
     uncertain: ["'विद्यान्' read as 'विद्वान्' (learned)"],
-    en: 'The 5th lord in the lagna: one born so is learned and happy with sons; miserly, crooked in mind, and takes the property of others.',
+    en: 'The 5th lord in the lagna: one born so is learned and happy with sons.',
   },
   'BPHS 24.52': {
     src: BPHS,
@@ -116,6 +117,21 @@ export const VERSES = {
     normalisation: DANDA,
     uncertain: [],
     en: 'The 5th lord in the 11th: one born so is learned and liked by people, an author, very skilful, with many sons and wealth.',
+  },
+  'BPHS 70.3a': {
+    src: BPHS,
+    chapter: 70,
+    verse: '3a',
+    lines: '7602-7603',
+    verbatim: 'गुरुणा देहपुष्टिञ्च विद्या पुत्रार्थसम्पदः',
+    sa: 'गुरुणा देहपुष्टिश्च विद्यापुत्रार्थसम्पदः ।',
+    normalisation:
+      "daṇḍa added; 'विद्या पुत्रार्थसम्पदः' joined as one compound; 'देहपुष्टिञ्च' read as 'देहपुष्टिश्च' (decision-tables.md section 10.1); only the first half, 70.3a (Jupiter), is quoted: 70.3b is Venus",
+    uncertain: [
+      "'देहपुष्टिञ्च' read as 'देहपुष्टिश्च' (nourishment of the body); draft-flagged (owner O5)",
+      "the verb ('निरीक्षयेत्', consider) comes in 70.4; the chapter is the ashtakavarga-phala chapter, cited only for what each graha signifies",
+    ],
+    en: 'By Jupiter, nourishment of the body, learning, children, wealth and prosperity.',
   },
   'PD 15.15': {
     src: PD,
@@ -163,6 +179,10 @@ export const SHOWN = {
   },
   'BPHS 24.59': {
     en: 'The 5th lord in the 11th: one born so is learned and liked by people, an author, …',
+    omitted: true,
+  },
+  'BPHS 70.3a': {
+    en: 'By Jupiter, … learning, …',
     omitted: true,
   },
   'PD 15.15': {

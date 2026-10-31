@@ -33,53 +33,6 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "784-786",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 11,
-        "verse": "15"
-      },
-      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
-      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
-      "uncertainReadings": [],
-      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
-      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
-      "omitted": true
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "764-766",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 11,
-        "verse": "6"
-      },
-      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
-      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः ६». e-text 'भ्रांश' read as 'भ्रंश'; daṇḍas added",
-      "uncertainReadings": [
-        "'भ्रंश' (loss of kingdom): the e-text reading 'भ्रांश' is emended",
-        "'प्रबन्धकम्' (the working of the intellect): sense uncertain"
-      ],
-      "translationEn": "Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.",
-      "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",
-      "omitted": true
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "4655-4656",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -97,6 +50,28 @@
       ],
       "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good.",
       "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4680-4684",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "18b-20"
+      },
+      "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
+      "normalisation": "E-text verbatim (lines 4680-4684): «त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् १८ श्भुआ\\!नामपि खेटानां दशा पापफलप्रदा मारकस्थानगानां च मारकेशयुजामपि १९ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा एवं भावेशसम्बन्धादूरनीयं दशाफलम् २०». e-text 'युजम्' read as 'युजाम्'; 'श्भुआ\\!नामपि' as 'शुभानामपि'; 'दूरनीयं' as 'दूहनीयं' (र for ह)",
+      "uncertainReadings": ["'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"],
+      "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "omitted": true
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -185,7 +160,7 @@
       "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. Direction is as for every period line (section 10.2: functional nature, house placement and the leans). No malefic-occupant lean and no caution house for education. One line per lord lists every role (section 10.3).",
+  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, decision-tables.md section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + (48.12) and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.",
   "noteEn": "Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.",
   "exceptions": [],
   "crossChecks": [],

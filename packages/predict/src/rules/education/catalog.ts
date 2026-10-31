@@ -3,10 +3,13 @@
  * and the 4th (secondary, supports-only); karakas Jupiter (BPHS 3.13, 3.27) and Mercury (PD 15.15).
  * Each rule names its verse clause; the reading is in packages/predict/provenance/<id>@1.json.
  *
- * Reused rules (section 15.2): the children benefic-in-5th and benefic-aspects-5th rules are
- * reused under education's own ids (`education.bhava.benefic-in-5th`, `education.bhava.
- * benefic-aspects-5th`): the catalogue holds one rule per id and a rule belongs to one domain, so
- * a rule firing in two domains is two rules, one per domain (section 15.2, last bullets).
+ * The B5 occupant and aspect rules (deviation from section 15.2): section 15.2 names the children
+ * rules `children.bhava.benefic-in-5th@1` and `children.bhava.benefic-aspects-5th@1` for reuse
+ * under their own ids. They are not reused here. src/domain/evaluate.ts evaluates only the rules
+ * of the domain being judged, so a children rule would never fire for education, and reusing the
+ * id would also reuse the children reader text. Education has twins with the same logic and the
+ * same verse (BPHS 11.14) under its own ids, `education.bhava.benefic-in-5th@1` and
+ * `education.bhava.benefic-aspects-5th@1`. Coordinator decision; recorded as a spec deviation.
  */
 import type { DignityState, Graha, HouseNumber } from '@jyotir/engine';
 import type { Rule } from '../../types.js';
@@ -25,7 +28,7 @@ import { matchOf } from '../match.js';
 
 // ------------------------------------------------------------------ bhava (5th, supports-only)
 
-/** BPHS 11.14 (reused from children): a benefic in the 5th. */
+/** BPHS 11.14: a benefic in the 5th (twin of children.bhava.benefic-in-5th, see the header). */
 export const BENEFIC_IN_5TH = occupantRule({
   id: 'education.bhava.benefic-in-5th',
   domain: 'education',
@@ -36,7 +39,7 @@ export const BENEFIC_IN_5TH = occupantRule({
   ref: draftRef('education.bhava.benefic-in-5th', 'BPHS', '11.14'),
 });
 
-/** BPHS 11.14 (reused from children): a benefic aspects the 5th. */
+/** BPHS 11.14: a benefic aspects the 5th (twin of children.bhava.benefic-aspects-5th). */
 export const BENEFIC_ASPECTS_5TH = aspectRule({
   id: 'education.bhava.benefic-aspects-5th',
   domain: 'education',
@@ -120,7 +123,7 @@ export const FIFTH_LORD_IN_1_4_9_11: Rule = {
   kind: 'placement',
   precedence: 'placement',
   direction: 'supports',
-  provenanceRef: draftRef('education.bhavesh.5th-lord-in-1st-4th-9th-11th', 'BPHS', '24.49'),
+  provenanceRef: draftRef('education.bhavesh.5th-lord-in-1st-4th-9th-11th', 'BPHS', '24.49a'),
   evaluate: (facts, frame) => lordInHouses(FIFTH_LORD_IN_1_4_9_11, 5, [1, 4, 9, 11])(facts, frame),
 };
 
@@ -167,7 +170,10 @@ export const FIFTH_LORD_DEBILITATED_OR_ENEMY: Rule = {
     fifthLordDignity(FIFTH_LORD_DEBILITATED_OR_ENEMY, ILL_PLACED)(facts, frame),
 };
 
-/** Section 2 'one encoding' of combustion: the 5th lord combust; exception over own-or-exalted. */
+/**
+ * The section 2 encoding of combustion (as career and children: BJ 20.11 'arkagaiḥ … niṣphalam'):
+ * the 5th lord combust; exception over own-or-exalted.
+ */
 export const FIFTH_LORD_COMBUST: Rule = {
   id: 'education.bhavesh.5th-lord-combust',
   version: 1,
@@ -178,7 +184,7 @@ export const FIFTH_LORD_COMBUST: Rule = {
   precedence: 'exception',
   exceptionOf: 'education.bhavesh.5th-lord-own-or-exalted@1',
   direction: 'afflicts',
-  provenanceRef: draftRef('education.bhavesh.5th-lord-combust', 'BPHS', '11.15'),
+  provenanceRef: draftRef('education.bhavesh.5th-lord-combust', 'BJ', '20.11'),
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 5);
     if (isInsufficientLord(l)) return l;
@@ -227,7 +233,7 @@ function karakaDignity(rule: Rule, set: ReadonlySet<DignityState>): Rule['evalua
     );
 }
 
-/** BJ 20.11 for Jupiter (BPHS 3.13, 3.27) and Mercury (PD 15.15): own sign, moolatrikona, exaltation. */
+/** Jupiter (BPHS 3.13, 3.27) and Mercury (PD 15.15) in own sign, moolatrikona or exaltation (BJ 20.11 grades). */
 export const KARAKA_DIGNIFIED: Rule = {
   id: 'education.karaka.dignified',
   version: 1,
@@ -237,11 +243,11 @@ export const KARAKA_DIGNIFIED: Rule = {
   kind: 'dignity',
   precedence: 'dignity',
   direction: 'supports',
-  provenanceRef: draftRef('education.karaka.dignified', 'BJ', '20.11'),
+  provenanceRef: draftRef('education.karaka.dignified', 'BPHS', '3.13'),
   evaluate: (facts, frame) => karakaDignity(KARAKA_DIGNIFIED, DIGNIFIED)(facts, frame),
 };
 
-/** BPHS 11.15-16 (editorial), BJ 20.11: a kāraka debilitated or in an enemy's sign. */
+/** BPHS 11.15-16 by analogy (editorial): a kāraka debilitated or in an enemy's sign. */
 export const KARAKA_DEBILITATED_OR_ENEMY: Rule = {
   id: 'education.karaka.debilitated-or-enemy',
   version: 1,
@@ -251,11 +257,14 @@ export const KARAKA_DEBILITATED_OR_ENEMY: Rule = {
   kind: 'dignity',
   precedence: 'dignity',
   direction: 'afflicts',
-  provenanceRef: draftRef('education.karaka.debilitated-or-enemy', 'BJ', '20.11'),
+  provenanceRef: draftRef('education.karaka.debilitated-or-enemy', 'BPHS', '11.15'),
   evaluate: (facts, frame) => karakaDignity(KARAKA_DEBILITATED_OR_ENEMY, ILL_PLACED)(facts, frame),
 };
 
-/** Section 2 combustion encoding: a kāraka combust; exception over karaka.dignified (OQ-DT-11 for Mercury). */
+/**
+ * The section 2 encoding of combustion (BJ 20.11, as career and children): a kāraka combust;
+ * exception over karaka.dignified (OQ-DT-11 for Mercury).
+ */
 export const KARAKA_COMBUST: Rule = {
   id: 'education.karaka.combust',
   version: 1,

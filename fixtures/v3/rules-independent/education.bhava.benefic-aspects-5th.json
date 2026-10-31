@@ -1,0 +1,188 @@
+{
+  "rule": "education.bhava.benefic-aspects-5th@1",
+  "verse": "BPHS 11.14, 11.6",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 'drsto': the 5th house seen by benefics. Gemini lagna, 5th = Libra. Jupiter in Gemini casts its 5th-from-itself aspect on Libra (Gemini+4); Venus in Aries casts its 7th on Libra. Mercury (Pisces, with the Sun) is malefic and aspects Virgo; the waxing Moon in Taurus aspects Scorpio. Mars in Cancer aspects Libra with its 4th aspect but is malefic and not counted.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Pisces 25",
+          "Moon": "Taurus 5",
+          "Mars": "Cancer 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 20",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Occupying is not aspecting. Gemini lagna, 5th = Libra. Jupiter sits in Libra; its drishti falls on Aries, Gemini and Aquarius, never its own sign. Venus (Taurus) aspects Scorpio, Mercury (Gemini) aspects Sagittarius, the waxing Moon (Cancer) aspects Capricorn. No benefic aspects Libra.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Cancer 5",
+          "Mars": "Pisces 10",
+          "Mercury": "Gemini 5",
+          "Jupiter": "Libra 10",
+          "Venus": "Taurus 5",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury with a malefic in the same sign is malefic. Gemini lagna, 5th = Libra. Mercury (Aries 10) would aspect Libra by its 7th, but Mars shares Aries (20), so Mercury is malefic and does not count. Mars aspects Libra too but is malefic. Jupiter (Cancer) aspects Capricorn, Scorpio and Pisces; Venus (Pisces) aspects Virgo; the Moon (Taurus) aspects Scorpio. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Pisces 25",
+          "Moon": "Taurus 5",
+          "Mars": "Aries 20",
+          "Mercury": "Aries 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Pisces 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Spec 3.2: Moon frame. Moon in Taurus, so the 5th from the Moon is Virgo. Venus in Pisces aspects Virgo by its 7th; Jupiter in Taurus aspects Virgo by its 5th (Taurus+4). Mercury (Capricorn) aspects Cancer and misses. In the lagna frame (Gemini lagna, 5th = Libra) no benefic aspects Libra, so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Aquarius 20",
+          "Moon": "Taurus 5",
+          "Mars": "Leo 10",
+          "Mercury": "Capricorn 25",
+          "Jupiter": "Taurus 20",
+          "Venus": "Pisces 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is benefic only when waxing. Gemini lagna, 5th = Libra. The Moon in Aries 10 aspects Libra by its 7th, but it is 340 degrees from the Sun (Taurus 5), so waning and malefic: no support. Other benefics do not reach Libra (Jupiter in Leo aspects Sagittarius, Aquarius, Aries; Venus in Gemini aspects Sagittarius; Mercury in Taurus aspects Scorpio).",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 5",
+          "Moon": "Aries 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 5",
+          "Saturn": "Cancer 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-6",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Same layout as the previous case, but the Sun is in Pisces 20 and the Moon in Aries 10 is 20 degrees ahead of it: waxing, benefic. Gemini lagna, 5th = Libra, aspected by the Moon's 7th. Mercury (Pisces, with the Sun) is malefic. Jupiter in Leo, Venus in Aquarius (aspects Leo) and the malefics do not count. One match: the Moon.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Aries 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aquarius 25",
+          "Saturn": "Cancer 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "With no birth time the lagna frame is unavailable (spec 15.3 EDU-00), so the result is insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Pisces 25",
+          "Moon": "Taurus 5",
+          "Mars": "Cancer 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 20",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

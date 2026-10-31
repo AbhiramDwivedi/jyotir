@@ -32,10 +32,16 @@
     },
     {
       "id": "row.EDU-04",
-      "text": "The lord of your fourth house is well placed, and the two planets of learning (Jupiter and Mercury) bear it out. Parashara links a fourth lord in the first, fourth or seventh house with learning (BPHS 24.40). This rests on the fourth house, because the fifth lord shows nothing marked, so it is a good indication and not a full one. You are likely to find study comes with some ease. The findings below give the reasons.",
+      "text": "The lord of your fourth house is well placed, and Jupiter and Mercury, the planets of learning, bear it out: at least one of them is well disposed and neither is under strain. Parashara links a fourth lord in the first, fourth or seventh house with learning (BPHS 24.37, 24.40, 24.43) and calls Jupiter the giver of knowledge (BPHS 3.13). This rests on the fourth house, because the fifth lord shows nothing marked, so it is a good indication and not a full one. You are likely to find study comes with some ease. The findings below give the reasons.",
       "impact": "On balance you are likely to find study comes with some ease.",
       "status": "draft",
-      "sourceRefs": ["row:EDU-04", "verse:BPHS 24.40", "verse:BPHS 24.37", "verse:BPHS 24.43"]
+      "sourceRefs": [
+        "row:EDU-04",
+        "verse:BPHS 24.37",
+        "verse:BPHS 24.40",
+        "verse:BPHS 24.43",
+        "verse:BPHS 3.13"
+      ]
     },
     {
       "id": "row.EDU-97",

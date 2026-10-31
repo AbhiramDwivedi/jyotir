@@ -25,6 +25,9 @@ const OQ6 = {
   choice: 'no vargottama match for a debilitated or enemy-sign graha',
   why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6): BJ 1.14a calls vargottama navamshas auspicious without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
 };
+/** The direction of every education period line (decision-tables.md sections 10.2, 10.3). */
+const TIMING_DIRECTION =
+  "Direction, from the leans every domain shares (section 10.2): functional nature (34.2, 34.3-4); natal house, a kendra or trikona + (48.12) and the 2nd, 3rd, 6th, 8th, 11th and 12th -; the company of a 3rd, 6th or 11th lord - (48.18b-20, 'śubhānām api'); lacking strength (debilitated, in an enemy's sign or combust) -, graded in the reader text by BJ 20.11 as in career and children. The house mapping is editorial: 48.8 says a graha in a good house gives good results but defines no good or bad house; 48.18b-20a supports the - for the 3rd, 6th and 11th. No malefic-occupant lean and no caution house for education (section 10.2). One line per lord lists every role (section 10.3). Periods are windows with a direction, never events or dates.";
 
 /** What Why? shows of the verses this domain shares with children: only the clauses on learning. */
 const LEARNING_11_6 = {
@@ -56,7 +59,7 @@ export const RECORDS = [
       'Each natural benefic in your fifth house, the house of learning, counts in favour, read from the lagna and from the Moon. Whether a planet is a benefic is judged in the birth chart.',
     shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.6', 'BPHS 12.11'],
-    interpretation: `One placement-rung 'supports' match per natural benefic occupying the 5th house of the frame (11.14 'śubhair yuto … bhāvo'), the 5th being the house of learning (11.6). ${MALEFIC_BPHS} Reused from the children domain (decision-tables.md section 15.2) under education's own id: the catalogue holds one rule per id and a rule belongs to one domain. The malefic-in-the-5th verses are excluded (section 14.2). ${SUPPORTS_ONLY} Base fact: (occupant, D1). ${MOON_FRAME}`,
+    interpretation: `One placement-rung 'supports' match per natural benefic occupying the 5th house of the frame (11.14 'śubhair yuto … bhāvo'), the 5th being the house of learning (11.6). ${MALEFIC_BPHS} A twin of children.bhava.benefic-in-5th@1 under education's own id, a deviation from decision-tables.md section 15.2, which names the children rule for reuse: the domain evaluator reads only the rules of the domain being judged, so the children rule would never fire for education, and reusing its id would also reuse the children reader text (coordinator decision). Same logic and verse. The malefic-in-the-5th verses are excluded (section 14.2). ${SUPPORTS_ONLY} Base fact: (occupant, D1). ${MOON_FRAME}`,
   },
   {
     rule: 'education.bhava.benefic-aspects-5th@1',
@@ -67,7 +70,7 @@ export const RECORDS = [
       'Each natural benefic whose glance falls on your fifth house, the house of learning, counts in favour, read from the lagna and from the Moon.',
     shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 11.6', 'BPHS 12.11'],
-    interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the sign of the 5th house (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt'). ${ASPECT} ${MALEFIC_BPHS} Reused from the children domain under education's own id (section 15.2). ${SUPPORTS_ONLY} Base fact: (aspecting graha, D1). ${MOON_FRAME}`,
+    interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the sign of the 5th house (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt'). ${ASPECT} ${MALEFIC_BPHS} A twin of children.bhava.benefic-aspects-5th@1 under education's own id, a deviation from decision-tables.md section 15.2, which names the children rule for reuse: the domain evaluator reads only the rules of the domain being judged, so the children rule would never fire for education, and reusing its id would also reuse the children reader text (coordinator decision). Same logic and verse. ${SUPPORTS_ONLY} Base fact: (aspecting graha, D1). ${MOON_FRAME}`,
   },
   {
     rule: 'education.bhava.10th-lord-in-5th@1',
@@ -147,13 +150,13 @@ export const RECORDS = [
     noteEn:
       'A planet very close to the Sun gives little of its own, so a fifth lord that close counts against learning. We let the closeness decide, so such a lord is not also counted as well placed.',
     shown: LEARNING_11_6,
-    sources: ['BPHS 11.15', 'BJ 20.11', 'BPHS 11.6', 'BPHS 12.11'],
-    interpretation: `Fires when the 5th lord is combust (BJ 20.11 'arkagaiḥ … niṣphalam'; the general house rule 11.15, editorial for learning). ${COMBUST} Exception-rung 'afflicts' with exceptionOf = ${FIFTH_OWN}. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. ${MOON_FRAME}`,
+    sources: ['BJ 20.11', 'BPHS 11.6', 'BPHS 12.11'],
+    interpretation: `Fires when the 5th lord is combust. Decision-tables.md section 15.2 cites the section 2 encoding, which career and children ground in BJ 20.11 'arkagaiḥ … niṣphalam' (a planet with the Sun gives nothing); the reading for learning is editorial. ${COMBUST} Exception-rung 'afflicts' with exceptionOf = ${FIFTH_OWN}. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. ${MOON_FRAME}`,
     disputes: [
       {
         id: 'OQ-DT-2',
         choice: 'combustion on the exception rung, overriding own-sign or exalted dignity',
-        why: 'BPHS 11.15 and BJ 20.11 name closeness to the Sun as a weakness but say nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding',
+        why: 'BJ 20.11 names closeness to the Sun as a weakness but says nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding',
       },
     ],
   },
@@ -177,8 +180,8 @@ export const RECORDS = [
     exceptions: ['education.karaka.combust@1'],
     noteEn:
       'Parashara makes Jupiter the giver of knowledge and Phaladeepika makes Mercury the giver of learning. We count each in favour when it stands in its own sign, moolatrikona or exaltation.',
-    sources: ['BJ 20.11', 'BPHS 3.13', 'BPHS 3.27', 'PD 15.15'],
-    interpretation: `One dignity-rung 'supports' match per kāraka (Jupiter, Mercury) in own sign, moolatrikona or exaltation (BJ 20.11 grades; 3.13 Jupiter jñānasukhada, 3.27 sarvaśāstraviśārada; PD 15.15 Mercury vidyā). ${KARAKA_BASIS} ${NO_MAX} Base fact: (kāraka, D1). A kāraka needs no lagna, so the rule is read with an unknown birth time too. A kāraka that is also the 5th or 4th lord is counted under the lord when the subject and kind coincide (section 2.2 item 4; example C1 of 2.4). Strength (bala) is not computed before M5 (OQ-DT-5).`,
+    sources: ['BPHS 3.13', 'BPHS 3.27', 'PD 15.15', 'BJ 20.11'],
+    interpretation: `One dignity-rung 'supports' match per kāraka (Jupiter, Mercury) in own sign, moolatrikona or exaltation. The kāraka basis is the one decision-tables.md section 15.2 cites: 3.13 Jupiter jñānasukhada, 3.27 sarvaśāstraviśārada, PD 15.15 Mercury vidyā. BJ 20.11 supplies only the grades the reader text gives (exaltation full, moolatrikona three-quarters, own sign half). ${KARAKA_BASIS} ${NO_MAX} Base fact: (kāraka, D1). A kāraka needs no lagna, so the rule is read with an unknown birth time too. A kāraka that is also the 5th or 4th lord is counted under the lord when the subject and kind coincide (section 2.2 item 4; example C1 of 2.4). Strength (bala) is not computed before M5 (OQ-DT-5).`,
   },
   {
     rule: 'education.karaka.debilitated-or-enemy@1',
@@ -193,8 +196,8 @@ export const RECORDS = [
         omitted: true,
       },
     },
-    sources: ['BJ 20.11', 'BPHS 11.15', 'BPHS 11.16', 'BPHS 3.13', 'PD 15.15'],
-    interpretation: `One dignity-rung 'afflicts' match per kāraka (Jupiter, Mercury) debilitated or in an enemy's sign (BJ 20.11 'little', 'fruitless'; 11.15-16 by analogy, editorial). ${KARAKA_BASIS} Base fact: (kāraka, D1). Needs no lagna.`,
+    sources: ['BPHS 11.15', 'BPHS 11.16', 'BJ 20.11', 'BPHS 3.13', 'PD 15.15'],
+    interpretation: `One dignity-rung 'afflicts' match per kāraka (Jupiter, Mercury) debilitated or in an enemy's sign (11.15-16 'pīḍito', the cite of decision-tables.md section 15.2, read for a kāraka by analogy, editorial; BJ 20.11 'little', 'fruitless' supplies the grades the reader text gives). ${KARAKA_BASIS} Base fact: (kāraka, D1). Needs no lagna.`,
   },
   {
     rule: 'education.karaka.combust@1',
@@ -204,7 +207,7 @@ export const RECORDS = [
     noteEn:
       'Varahamihira says a planet too close to the Sun gives nothing. We count a combust Jupiter or Mercury against learning, and let the closeness decide over its own sign or exaltation.',
     sources: ['BJ 20.11', 'BPHS 3.13', 'PD 15.15'],
-    interpretation: `One exception-rung 'afflicts' match per combust kāraka (BJ 20.11 'arkagaiḥ … niṣphalam'), with exceptionOf = ${K_DIGN}. ${COMBUST} Mercury is within its combustion range in a large share of charts, so its slot is often challenging (OQ-DT-11 asks whether to narrow the orb). Base facts: (kāraka, D1) then (Sun, D1). Needs no lagna. ${KARAKA_BASIS}`,
+    interpretation: `One exception-rung 'afflicts' match per combust kāraka, with exceptionOf = ${K_DIGN}. ${COMBUST} Decision-tables.md section 15.2 cites the section 2 encoding, grounded as in career and children in BJ 20.11 'arkagaiḥ … niṣphalam'. Mercury is within its combustion range in a large share of charts, so its slot is often challenging (OQ-DT-11 asks whether to narrow the orb). Base facts: (kāraka, D1) then (Sun, D1). Needs no lagna. ${KARAKA_BASIS}`,
     disputes: [
       {
         id: 'OQ-DT-11',
@@ -272,19 +275,16 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.',
-    shown: LEARNING_11_6,
     sources: [
       'BPHS 48.4',
-      'BPHS 11.15',
-      'BPHS 11.6',
       'BPHS 48.8',
+      'BPHS 48.18-20',
       'BPHS 48.12',
       'BPHS 34.2',
       'BPHS 34.3-4',
       'BJ 20.11',
     ],
-    interpretation:
-      "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. Direction is as for every period line (section 10.2: functional nature, house placement and the leans). No malefic-occupant lean and no caution house for education. One line per lord lists every role (section 10.3).",
+    interpretation: `Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, decision-tables.md section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. ${TIMING_DIRECTION}`,
   },
   {
     rule: 'education.karaka.dasha-of-karaka@1',
@@ -294,15 +294,15 @@ export const RECORDS = [
     noteEn:
       'Jupiter and Mercury are the planets of learning, so their periods bring education matters forward. A period of one of them that neither rules nor sits in the fifth house is marked as a significator period only.',
     sources: [
-      'BPHS 70.3',
+      'BPHS 70.3a',
       'BPHS 3.13',
       'PD 15.15',
       'BPHS 48.8',
+      'BPHS 48.18-20',
       'BPHS 48.12',
       'BPHS 34.2',
       'BJ 20.11',
     ],
-    interpretation:
-      "Timing, not a table input. A Jupiter or Mercury MD or AD activates education: Jupiter as the giver of knowledge (70.3a vidyā; 3.13), Mercury on PD 15.15 (vidyā; owner decision). A lord that activates only as a kāraka is labelled 'kāraka period only' (section 10.2). One line per lord (section 10.3). Direction as for every period line (section 10.2).",
+    interpretation: `Timing, not a table input. A Jupiter or Mercury MD or AD activates education: Jupiter as the giver of knowledge (70.3a 'guruṇā … vidyā', only the first half of the verse; 3.13), Mercury on PD 15.15 (vidyā; owner decision), the cites of decision-tables.md section 15.5. A lord that activates only as a kāraka is labelled 'kāraka period only' (section 10.2). ${TIMING_DIRECTION}`,
   },
 ];

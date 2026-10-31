@@ -49,7 +49,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: ['BPHS 11.6'],
       basis: 'classical',
       principleText: '11.6',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/unknown-time-1',
+        'V3/semantic/education/known-time-silent-1',
+        'V3/semantic/education/unknown-time-insufficient-1',
+      ],
     },
     {
       id: 'EDU-01',
@@ -59,7 +63,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: [],
       basis: 'structural',
       principleText: 'plan §6.4',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/insufficient-1',
+        'V3/semantic/education/karaka-favourable-1',
+        'V3/semantic/education/insufficient-b5-1',
+      ],
     },
     {
       id: 'EDU-02',
@@ -76,7 +84,12 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       basis: 'classical',
       principleText:
         '11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-99). L5 alone gives EDU-98',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/example-e1',
+        'V3/semantic/education/example-e1-contrast',
+        'V3/semantic/education/lord-and-fourth-1',
+        'V3/semantic/education/own-house-lord-1',
+      ],
     },
     {
       id: 'EDU-03',
@@ -88,11 +101,15 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       ),
       state: 'challenging',
       spec: 'L5 = challenging **and** B5 = n/a **and** L4 = n/a **and** K = challenging',
-      principle: ['BPHS 11.15', 'BPHS 11.16'],
+      principle: ['BPHS 11.15-16'],
       basis: 'editorial',
       principleText:
         'Mirror of EDU-02, 11.15-16. **Editorial asymmetry**: B5 and L4 are supports-only, so only K can confirm, and a favourable B5 or L4 blocks the row. K confirms the lord here; it does not decide',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/lord-challenging-1',
+        'V3/semantic/education/lord-challenging-b5-1',
+        'V3/semantic/education/lord-alone-challenging-1',
+      ],
     },
     {
       id: 'EDU-04',
@@ -104,11 +121,15 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       ),
       state: 'favourable',
       spec: 'L5 = n/a **and** L4 = favourable **and** K = favourable **and** B5 ∈ {favourable, n/a}',
-      principle: ['BPHS 24.37', 'BPHS 24.40', 'BPHS 24.43', 'BPHS 3.13'],
+      principle: ['BPHS 24.37', 'BPHS 24.40', 'BPHS 24.43', 'BPHS 3.13', 'PD 15.15'],
       basis: 'editorial',
       principleText:
         '24.37, 24.40, 24.43 with 3.13 (or PD 15.15). The 4th lord supplies the house evidence and K confirms it. **Editorial asymmetry**: no mirror row, because L4 is supports-only',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/fourth-lord-1',
+        'V3/semantic/education/fourth-lord-mixed-karaka-1',
+        'V3/semantic/education/fourth-lord-b5-1',
+      ],
     },
     {
       id: 'EDU-97',
@@ -118,7 +139,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: [],
       basis: 'structural',
       principleText: '§1.1',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/all-silent-1',
+        'V3/semantic/education/karaka-only-1',
+        'V3/semantic/education/karaka-only-challenging-1',
+      ],
     },
     {
       id: 'EDU-98',
@@ -132,7 +157,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: [],
       basis: 'structural',
       principleText: '§1.1. K alone may give a lean (D2); a mixed K does not stop it (O7)',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/lean-1',
+        'V3/semantic/education/lean-against-1',
+        'V3/semantic/education/lord-alone-1',
+      ],
     },
     {
       id: 'EDU-98c',
@@ -146,7 +175,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: [],
       basis: 'structural',
       principleText: 'Mirror of EDU-98. Only L5 and K can be challenging',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/lean-challenging-1',
+        'V3/semantic/education/lean-challenging-b5-1',
+        'V3/semantic/education/lean-challenging-mixed-karaka-1',
+      ],
     },
     {
       id: 'EDU-99',
@@ -156,7 +189,11 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: [],
       basis: 'structural',
       principleText: 'plan §6.4. Includes K challenging against a favourable house side',
-      fixtures: [],
+      fixtures: [
+        'V3/semantic/education/karaka-against-1',
+        'V3/semantic/education/mixed-karaka-not-contradiction-1',
+        'V3/semantic/education/lords-disagree-1',
+      ],
     },
   ],
 };

@@ -7,28 +7,6 @@
   "direction": "afflicts",
   "sources": [
     {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "784-786",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 11,
-        "verse": "15"
-      },
-      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
-      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
-      "uncertainReadings": [],
-      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
-      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
-      "omitted": true
-    },
-    {
       "text": "Brihat Jataka",
       "edition": null,
       "etext": {
@@ -98,7 +76,7 @@
       "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
-  "interpretation": "Fires when the 5th lord is combust (BJ 20.11 'arkagaiḥ … niṣphalam'; the general house rule 11.15, editorial for learning). Combustion is encoded once (decision-tables.md section 2): an exception-rung afflicts match that removes the dignified rule’s supports match for the same graha. Exception-rung 'afflicts' with exceptionOf = education.bhavesh.5th-lord-own-or-exalted@1. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "interpretation": "Fires when the 5th lord is combust. Decision-tables.md section 15.2 cites the section 2 encoding, which career and children ground in BJ 20.11 'arkagaiḥ … niṣphalam' (a planet with the Sun gives nothing); the reading for learning is editorial. Combustion is encoded once (decision-tables.md section 2): an exception-rung afflicts match that removes the dignified rule’s supports match for the same graha. Exception-rung 'afflicts' with exceptionOf = education.bhavesh.5th-lord-own-or-exalted@1. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "A planet very close to the Sun gives little of its own, so a fifth lord that close counts against learning. We let the closeness decide, so such a lord is not also counted as well placed.",
   "exceptions": [],
   "crossChecks": [],
@@ -120,7 +98,7 @@
     {
       "id": "OQ-DT-2",
       "choice": "combustion on the exception rung, overriding own-sign or exalted dignity",
-      "why": "BPHS 11.15 and BJ 20.11 name closeness to the Sun as a weakness but say nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding"
+      "why": "BJ 20.11 names closeness to the Sun as a weakness but says nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding"
     }
   ]
 }
