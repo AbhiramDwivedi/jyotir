@@ -139,14 +139,14 @@
       "uncertainReadings": [
         "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
         "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
-        "the file is unproofed in places and its licence does not allow redistribution; cited as a cross-check, not as a primary source (research-M6a-verses.md section 7)"
+        "the file is unproofed in places and its licence does not allow redistribution; the four career kārakas are an owner decision on this verse (decision-tables.md section 11.6), at review status draft until checked against a printed public-domain edition (OQ-DT-16)"
       ],
       "translationEn": "The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.",
       "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
       "omitted": true
     }
   ],
-  "interpretation": "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. Phaladeepika is a cross-check, not a primary source (research-M6a-verses.md section 7).",
+  "interpretation": "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. The four kārakas are an owner decision on Phaladeepika 15.17 (decision-tables.md section 11.6), at review status draft (OQ-DT-16).",
   "noteEn": "A Vimshottari period of the Sun, Mercury, Jupiter or Saturn, the planets that signify work, brings work matters forward. When the planet neither rules nor sits in your tenth house, the line says it is a period of that planet only. No dates of events are given.",
   "exceptions": [],
   "crossChecks": [],

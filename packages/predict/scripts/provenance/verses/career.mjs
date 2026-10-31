@@ -6,8 +6,8 @@
  * 1 and 9, with the line numbers there) and, for Phaladipika, from the sanskritdocuments.org
  * `.itx` (research section 7). `verbatim` is the e-text with its line breaks joined by one space
  * and the verse number dropped. Phaladipika has no licence that allows redistribution and no
- * pinned commit (research section 7): it is cited as a cross-check only, quoted for the one
- * clause the 10th-house kāraka list needs.
+ * pinned commit (research section 7): it is quoted for the one clause the 10th-house kāraka list
+ * needs, which the owner adopted (decision-tables.md section 11.6), and stays draft (OQ-DT-16).
  */
 import { BPHS } from './sources.mjs';
 
@@ -292,7 +292,7 @@ export const VERSES = {
     en: 'The period of the 10th lord joined with the 5th lord is auspicious; that of the 10th lord joined with the 9th lord, very auspicious.',
     retrieved: '2026-10-31',
   },
-  'BPHS 48.17-18': {
+  'BPHS 48.17': {
     src: BPHS,
     chapter: 48,
     verse: '17b-18a',
@@ -330,7 +330,7 @@ export const VERSES = {
     uncertain: [
       "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
       "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
-      'the file is unproofed in places and its licence does not allow redistribution; cited as a cross-check, not as a primary source (research-M6a-verses.md section 7)',
+      'the file is unproofed in places and its licence does not allow redistribution; the four career kārakas are an owner decision on this verse (decision-tables.md section 11.6), at review status draft until checked against a printed public-domain edition (OQ-DT-16)',
     ],
     en: 'The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.',
     retrieved: '2026-10-31',
@@ -359,7 +359,7 @@ export const SHOWN = {
     omitted: true,
   },
   'BPHS 70.2': { en: 'Trade, work, livelihood and friends: by Mercury.', omitted: true },
-  'BPHS 48.17-18': {
+  'BPHS 48.17': {
     en: 'The 10th lord in the lagna sign and the lagna lord in the 10th house: in the ripening of their periods, surely a gain of position.',
     omitted: true,
   },

@@ -49,7 +49,7 @@
       "uncertainReadings": [
         "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
         "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
-        "the file is unproofed in places and its licence does not allow redistribution; cited as a cross-check, not as a primary source (research-M6a-verses.md section 7)"
+        "the file is unproofed in places and its licence does not allow redistribution; the four career kārakas are an owner decision on this verse (decision-tables.md section 11.6), at review status draft until checked against a printed public-domain edition (OQ-DT-16)"
       ],
       "translationEn": "The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.",
       "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
@@ -77,7 +77,7 @@
       "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
-  "interpretation": "Exception-rung 'afflicts' per career kāraka other than the Sun that is combust (D1). It overrides career.karaka.dignified@1 for the same graha (the section 2 encoding). Combustion is read as loss of the strength BJ 20.11 grades (editorial); whether Mercury, never far from the Sun, should be exempt is open (OQ-DT-11). The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4; Phaladeepika is a cross-check, not a primary source (research-M6a-verses.md section 7). Base facts: (kāraka, D1), (Sun, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "interpretation": "Exception-rung 'afflicts' per career kāraka other than the Sun that is combust (D1). It overrides career.karaka.dignified@1 for the same graha (the section 2 encoding). Combustion is read as loss of the strength BJ 20.11 grades (editorial); whether Mercury, never far from the Sun, should be exempt is open (OQ-DT-11). The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4. Taking Phaladeepika’s four is an owner decision (decision-tables.md section 11.6); BPHS stays primary for the house and lord rules. The Phaladeepika e-text is unproofed and its licence does not allow redistribution, so the reading stays at review status draft until checked against a printed public-domain edition (OQ-DT-16). Base facts: (kāraka, D1), (Sun, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "A planet that signifies work counts against when it is combust, too close to the Sun to show its strength. This is not applied to the Sun itself, and it outweighs the planet’s own-sign or exalted dignity.",
   "exceptions": ["career.karaka.dignified@1"],
   "crossChecks": [],

@@ -1,7 +1,8 @@
 /** Decision tables: transcription, validator findings, first-match semantics, properties. */
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import type { FamilyState, TableContext } from '../src/index.js';
+import type { DecisionTable, FamilyState, TableContext } from '../src/index.js';
+import { CAREER_TABLE } from '../src/decision/tables/career.js';
 import { SPEC, tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
@@ -70,7 +71,6 @@ describe('transcription against the spec text', () => {
   const cases = [
     ['### 6.3 Rows', MARRIAGE_TABLE],
     ['### 7.3 Rows', PERSONALITY_TABLE],
-    ['### 15.3 Rows', EDUCATION_TABLE],
   ] as const;
   it.each(cases)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
     const rows = tableAfter(heading);
@@ -119,6 +119,59 @@ describe('transcription against the spec text', () => {
     for (const m of section16.matchAll(/`(V3\/semantic\/[^`]+)`/g)) named.add(m[1] ?? '');
     for (const r of table.rows)
       for (const f of r.fixtures) expect(named, `${r.id} ${f}`).toContain(f);
+  });
+});
+
+/** The M6a tables: [rows heading, table, fixtures heading] (decision-tables.md sections 11-16). */
+const M6A: readonly (readonly [string, DecisionTable<string>, string])[] = [
+  ['### 11.3 Rows', CAREER_TABLE, '### 16.1 Career'],
+  ['### 15.3 Rows', EDUCATION_TABLE, '### 16.5 Education'],
+];
+
+describe('M6a tables against the spec text', () => {
+  it.each(M6A)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
+    const rows = tableAfter(heading);
+    // A state cell may add the reader wording ('challenging, worded "..."'); the state is the word before it.
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
+      rows.map(([id, cond, state, principle]) => [
+        id,
+        cond,
+        state?.replace(/, worded ".*"$/, ''),
+        principle,
+      ]),
+    );
+  });
+
+  it.each(M6A)('%s: every cited verse appears in the row text', (_h, table) => {
+    for (const r of table.rows)
+      for (const ref of r.principle) {
+        const num = ref.replace(/^(BPHS|BJ|PD) /, '');
+        expect(r.principleText, `${r.id} ${ref}`).toContain(num);
+      }
+  });
+
+  it.each(M6A)('%s: basis label follows the row text', (_h, table) => {
+    const structuralStates = new Set([
+      'no-indication',
+      'leans-favourable',
+      'leans-challenging',
+      'mixed',
+    ]);
+    for (const r of table.rows) {
+      const expected = /editorial/i.test(r.principleText)
+        ? 'editorial'
+        : structuralStates.has(r.state) || r.principleText.startsWith('plan §6.4')
+          ? 'structural'
+          : 'classical';
+      expect(r.basis, r.id).toBe(expected);
+      if (r.basis === 'classical') expect(r.principle.length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(M6A)('%s: each row names exactly the fixtures section 16 gives it', (_h, table, fx) => {
+    const named = tableAfter(fx).map(([row, id]) => [row, (id ?? '').replace(/`/g, '')] as const);
+    for (const r of table.rows)
+      expect(r.fixtures, r.id).toEqual(named.filter(([row]) => row === r.id).map(([, id]) => id));
   });
 });
 
