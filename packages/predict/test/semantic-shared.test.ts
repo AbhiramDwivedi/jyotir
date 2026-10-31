@@ -448,3 +448,35 @@ describe('V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2)', () => {
     expect(k.because.map((m) => m.ruleId)).toContain('marriage.karaka.venus-dignified');
   });
 });
+
+describe('V3/semantic/counting/venus-companion-1 (section 2.2: identity is the subject)', () => {
+  // Leo lagna: the 7th is Aquarius, ruled by Saturn. Saturn exalted in Libra with Venus in its
+  // own sign: the 7th lord, strong, has a benefic beside it (BPHS 18.4), and that benefic is
+  // Venus, the karaka. No other benefic joins or aspects Libra.
+  const e = evaluateMarriage({
+    lagna: 'Leo 10',
+    planets: {
+      Sun: 'Virgo 20',
+      Moon: 'Taurus 10',
+      Mars: 'Capricorn 10',
+      Mercury: 'Virgo 5',
+      Jupiter: 'Cancer 10',
+      Venus: 'Libra 15',
+      Saturn: 'Libra 25',
+      Rahu: 'Gemini 10',
+    },
+  });
+  it("L's with-benefic match has Saturn as subject and records Venus as its companion", () => {
+    const l = lagnaVerdict(e, 'bhavesh');
+    const m = l.because.filter((x) => x.ruleId === 'marriage.bhavesh.7th-lord-with-benefic');
+    expect(m.map((x) => x.baseFacts.map((b) => b.graha))).toEqual([['Saturn', 'Venus']]);
+    expect(
+      m[0]?.facts.filter((f) => f.path.startsWith('association.')).map((f) => [f.path, f.value]),
+    ).toEqual([['association.Saturn', 'Venus']]);
+  });
+  it("K keeps Venus's own dignity: a companion is not a subject, so nothing is counted under L", () => {
+    const k = lagnaVerdict(e, 'karaka');
+    expect(k.because.map((m) => m.ruleId)).toContain('marriage.karaka.venus-dignified');
+    expect(k.countedUnder ?? []).toEqual([]);
+  });
+});
