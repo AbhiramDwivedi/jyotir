@@ -1,0 +1,19 @@
+{
+  "rule": "children.bhavesh.vargottama@1",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 1,
+        "verse": "14a"
+      },
+      "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+    }
+  ],
+  "noteEn": "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when the planet is debilitated or in an enemy's sign in the birth chart, because that would contradict the weakness already counted; this is our choice and is open to review.",
+  "review": {
+    "status": "draft"
+  }
+}

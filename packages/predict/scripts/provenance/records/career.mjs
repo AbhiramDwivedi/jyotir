@@ -91,7 +91,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'supports',
     noteEn:
-      'Parashara describes the lord of the tenth house in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th or 11th house as giving good results, for work and standing in some of these houses and in general in the others. This is read from the lagna and from the Moon.',
+      'Parashara describes the lord of the tenth house in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th or 11th house as giving good results, for work and standing in some of these houses and in general in the others. This is read from the lagna and from the Moon. Read from the e-text only; printed edition not checked.',
     sources: [...GOOD_HOUSE_VERSES, 'BPHS 21.14', 'BPHS 12.11'],
     interpretation: `Placement-rung 'supports' when the lord of the 10th stands in house 1, 2, 3, 4, 5, 7, 9, 10 or 11 of the frame (24.109-113, 115, 117-119; 21.14 for the kendra or trikona). Checked in the pinned e-text (lines 1638-1663): only 24.109 (khyāta, famous), 24.110 (rājamānya, honoured by the king), 24.117 (rājā … tatsamaḥ, a king or his equal) and 24.118 (sarvakarmapaṭu, skilled in all work) carry a work or status clause; 24.111 (3rd: brothers, servants, valour), 24.112 (4th: mother, vehicles, land, house), 24.113 (5th: learning, joy, wealth, sons), 24.115 (7th: wife, high-minded, truthful) and 24.119 (11th: wealth, sons, happiness) do not, and are read as general good results, not as career content. Section 11.1 names only 24.111, 24.114 and 24.119 as clause-free; the e-text adds 24.112, 24.113 and 24.115 (reported as a spec defect). Not used: '24.109 sickly in childhood'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
   },
@@ -101,7 +101,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'Parashara gives the lord of the tenth house in the 6th, 8th or 12th house poor results; we read them as difficulty in work, to be met with patience. This is read from the lagna and from the Moon.',
+      'Parashara gives the lord of the tenth house in the 6th, 8th or 12th house poor results; we read them as difficulty in work, to be met with patience. This is read from the lagna and from the Moon. Read from the e-text only; printed edition not checked.',
     sources: ['BPHS 24.114', 'BPHS 24.116', 'BPHS 24.120', 'BPHS 21.4', 'BPHS 12.11'],
     interpretation: `Placement-rung 'afflicts' when the lord of the 10th stands in house 6, 8 or 12 of the frame (24.114 the 6th, 24.116 the 8th, 24.120 the 12th; 21.4 'anyathā', otherwise). Tendencies only, and our reading: 24.114 (6th: no happiness from the father, without wealth, harassed by enemies) carries no work clause and is read as poor results in general; 24.116 (8th) 'karmahīna', without work, is softened to difficulty in work; 24.120 (12th) 'rājagṛhe vyayaḥ', spending at the royal house, is read as costs that come with working life. Checked in the pinned e-text (lines 1649-1663). Not used: '24.116 long-lived'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
   },

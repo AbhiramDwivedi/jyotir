@@ -1,0 +1,151 @@
+{
+  "rule": "children.karaka.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Sagittarius is dual, its last navamsha (26.67-30) is Sagittarius; Jupiter (kāraka; the 5th lord is Mars, Cancer lagna) at Sagittarius 28 is vargottama in its own sign.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 28",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.vargottama/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Aries is movable, its first navamsha is Aries; Jupiter at Aries 2 (a friend's sign) is vargottama.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Aries 2",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Sagittarius 10 is in the 4th navamsha (Cancer), not vargottama.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy (OQ-DT-6): Jupiter at Capricorn 2 is vargottama but debilitated: listed, no match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Capricorn 2",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.vargottama/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 item 2 with section 2.3(b): Leo lagna, Jupiter is also the 5th lord; vargottama at Sagittarius 28, it counts under bhavesh only: no kāraka match and not listed here.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 28",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.vargottama/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy with section 2.3(b): Scorpio lagna, Jupiter is also the 5th lord; vargottama at Capricorn 2 and debilitated, it is listed under bhavesh only: no kāraka match and not listed here.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Capricorn 2",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    }
+  ]
+}

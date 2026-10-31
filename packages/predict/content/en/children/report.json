@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "bridge.role.children",
-      "text": "{rule, select, lordown {lord of {frame, select, D7 {the fifth house of your saptamsa} other {your fifth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordplaced {a lord of your fifth house in a strong place} karaka {karaka of children {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} other {a planet}}",
+      "text": "{rule, select, lordown {lord of {frame, select, D7 {the fifth house of your saptamsa} other {your fifth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordplaced {a lord of your fifth house in a strong place} karaka {karaka of children {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a planet in the same sign in the navamsa as in the birth chart} other {a planet}}",
       "status": "draft",
       "sourceRefs": []
     },
