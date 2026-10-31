@@ -71,6 +71,8 @@ Research note, not a spec. Retrieved 2026-10-31.
 | 24.119 | 1660-1661 | राज्येशे लाभभावस्थे जातो धनसुतान्वितः हर्षवान् गुणवांश्चापि सत्यवक्ता सदा सुखी | "In the 11th: wealth and sons, joyful, virtuous, truthful, always happy." | Safe |
 | 24.120 | 1662-1663 | राज्येशे व्ययभावस्थे तस्य राजगृहे व्ययः शत्रुतोऽपि भयं नित्यं चतुरश्चापि चिन्तितः | "In the 12th: his spending is at the royal house; constant fear from enemies; clever but anxious." | Tendency only |
 
+These readings are e-text only; printed edition not checked (review V18; 24.114 and 24.115 in particular). Only 24.109, 24.110, 24.116, 24.117, 24.118 and 24.120 carry a work or status clause; 24.111-115 and 24.119 have none (spec v0.4.0-draft §11.1).
+
 ## 2. Wealth (2nd and 11th houses)
 
 ### 2.1 Significations and kāraka

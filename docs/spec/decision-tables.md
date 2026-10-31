@@ -186,7 +186,7 @@ The lagna is the primary frame, so an `insufficient` lagna makes `D1(F)` insuffi
 
 When a graha's D9 sign equals its D1 sign:
 1. The D9 frame's **dignity** match for that graha is dropped. It is the same sign, so it would repeat the D1 dignity finding.
-2. One `dignity`-rung match `…vargottama@1` is added in the D1 lagna frame, for each family in which that graha plays a role (lord or karaka), with direction `supports`, and `FamilyVerdict.vargottama` lists the graha. Its base facts are `{(graha, D1), (graha, D9)}`. §2.2 still applies: if the graha is both lord and kāraka the match counts under `bhavesh` only.
+2. One `dignity`-rung match `…vargottama@1` is added in the D1 lagna frame, for each family in which that graha plays a role (lord or karaka), with direction `supports`, and `FamilyVerdict.vargottama` lists the graha. Its base facts are `{(graha, D1), (graha, D9)}`. §2.3(b) limits this to one match per graha per domain, in its highest role, and never lets it fall through: if the graha is both lord and kāraka the match counts under `bhavesh` only.
    - **Vargottama in debilitation or an enemy sign (policy, editorial, OQ-DT-6).** If the graha's D1 dignity is `debilitated` or `enemy`, **no** vargottama match is added: it would contradict the D1 dignity match on the same rung while sharing its base fact `(graha, D1)` (§2.1). The graha is still listed in `FamilyVerdict.vargottama` for display, and the D1 dignity affliction decides. BJ 1.14 calls vargottama auspicious but says nothing about a debilitated vargottama graha, so the choice is ours.
 3. The D9 frame's other findings for that graha (its D9 house, aspects in D9) are kept.
 
@@ -499,7 +499,7 @@ The house is the 10th. BPHS 11.11 gives it rulership, *ākāśavṛtti* (livelih
 | BPHS 21.15 | कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते । केन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत् ॥ | "The 10th lord in the lagna, joined with the lagna lord, and the Moon in a kendra or trikoṇa: he is devoted to good work." Three joint conditions |
 | BPHS 21.18 | कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे । कर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत् ॥ | "The 10th lord in debilitation, a malefic in the 10th, a malefic in the 10th from the 10th: declare deficiency in work." One conjunctive verse (owner O12) |
 | BPHS 21.22 | इति कर्मफलं प्रोक्तं सङ्क्षेपेण द्विजोत्तम । लग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम् ॥ | "Thus the results of the 10th, told briefly; infer the rest yourself from the relation of the lagna lord and the 10th lord." |
-| BPHS 24.109-120 | `research-M6a-verses.md` §1.3 | The 10th lord in each house: good in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th and 11th (24.109-113, 115, 117-119); poor in the 6th, 8th and 12th (24.114, 116, 120). Only 24.109 (famous), 24.110 (honoured by the king), 24.116 (without work), 24.117 (a king), 24.118 (skilled in all work) and 24.120 (spending at the royal house) carry a work or status clause; 24.111, 24.112, 24.113, 24.114, 24.115 and 24.119 have none and are read as general good or poor results, not career content (corrected in v0.4.0-draft; v0.3.x named only 24.111, 24.114 and 24.119). The readings of 24.114 and 24.115 are e-text only; printed edition not checked (V18). Not used: "sickly in childhood" (24.109), "long-lived" (24.116) |
+| BPHS 24.109-120 | `research-M6a-verses.md` §1.3 | The 10th lord in each house: good in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th and 11th (24.109-113, 115, 117-119); poor in the 6th, 8th and 12th (24.114, 116, 120). Only 24.109 (famous), 24.110 (honoured by the king), 24.116 (without work), 24.117 (a king), 24.118 (skilled in all work) and 24.120 (spending at the royal house) carry a work or status clause; 24.111, 24.112, 24.113, 24.114, 24.115 and 24.119 have none and are read as general good or poor results, not career content (corrected in v0.4.0-draft; v0.3.x named only 24.111, 24.114 and 24.119). This range is read from the e-text only; printed edition not checked (V18; the readings at issue are 24.114 and 24.115). The note is carried by `career.bhavesh.10th-lord-in-good-house@1`, `career.bhavesh.10th-lord-in-dusthana@1` and, for 24.113, `education.bhava.10th-lord-in-5th@1` (§15.1). Not used: "sickly in childhood" (24.109), "long-lived" (24.116) |
 | BPHS 32.34 | (see §6.1) | Mercury is the 10th-house kāraka |
 | BPHS 70.2b | (see §10.1) | Mercury signifies trade, work and livelihood |
 | BPHS 48.17b-18a | (see §10.1) | The 10th lord in the lagna and the lagna lord in the 10th (joint) |
@@ -603,7 +603,7 @@ Disagreements recorded:
 
 | Ref | Sanskrit (normalised) | Translation |
 |---|---|---|
-| BPHS 11.3 | धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥ | "Wealth and grain, family, the net of death [uncertain], the unfriendly [uncertain], metals, gems and the like: examine all from the 2nd." Wealth clauses only |
+| BPHS 11.3 | धनधान्यं कुटुम्बांश्च … । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥ | "Wealth and grain, family, …, metals, gems and the like: examine all from the 2nd." Wealth clauses only; the unused clauses are cut (V12; the full verse is in `research-M6a-verses.md` §2.1) |
 | BPHS 11.12 | नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥ | "Of the arising of various things, of son, wife and the like, income, growth, and of cattle: examination from the 11th." |
 | BPHS 11.14-16 | (see §6.1) | General house rule |
 | BPHS 13.1-2 | धनभावफलं वच्मि शृणु त्वं द्विजसत्तम । धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा ॥ धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् । धनदश्च धने सौम्यः पापो धनविनाशकृत् ॥ | "I tell the results of the 2nd; listen, best of the twice-born. The 2nd lord in the 2nd, or in a kendra or koṇa, is known to increase wealth; in a trika it causes loss of wealth. A benefic in the 2nd gives wealth; a malefic destroys wealth." |
@@ -702,10 +702,10 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 
 **Scope (binding).** Tendencies only, worded as "bodily ease" or "needs care". No disease names, body parts, death, longevity or the 8th house; the `research-M6a-verses.md` §8 list is binding, and period lines never name the 8th (§10.2). The 6th house and lord are used only inside the 17.13b-14a yoga; Mars and Jupiter's 70.3a *dehapuṣṭi* are **not used** (OQ-DT-15).
 
-**How health differs from personality (§7).** Both judge the 1st, so health reuses the personality inputs **by reference** and does not restate them. The differences:
-1. B reuses `personality.bhava.benefic-in-1st@1` only for 12.4b's health clause, and adds `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1` for 12.3. `personality.bhava.malefic-in-1st@1` is **not** reused: it cites 12.4a (looks) and does not test 12.3's *śubhadṛṣṭivihīne*. Where both this rule and `personality.bhava.malefic-aspects-1st-without-benefic@1` match the same malefic, the two matches sit in one family on one rung and agree, so the family's state is the same as with one of them: §2 decides a family by its deciding rung, not by counting matches.
-2. L reuses the seven bhavesh rules of personality's catalogue (§7.2): `personality.bhavesh.lord-own-or-exalted@1`, `personality.bhavesh.lord-debilitated-or-enemy@1`, `personality.bhavesh.lord-combust@1`, `personality.bhavesh.lord-in-kendra-or-trikona@1`, `personality.bhavesh.lord-in-dusthana@1`, `personality.bhavesh.lord-with-malefic@1` and `personality.bhavesh.vargottama@1`; it adds one aspect rule (12.6). `personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1` and every other `personality.yoga.*` rule are excluded.
-3. K is the Sun alone; personality's K does not carry over.
+**How health differs from personality (§7).** Both judge the 1st, so health reads personality's lagna conditions through **twin rules** (§2.5): `health.*` rules built from the same factories as the personality rules, with their own ids and reader text. The differences:
+1. B has the twins `health.bhava.benefic-in-1st@1` (12.4b's health clause only), `health.bhava.benefic-aspects-1st@1` and `health.bhava.malefic-aspects-1st-without-benefic@1`, and adds `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2` for 12.3. `personality.bhava.malefic-in-1st@1` has **no** twin: it cites 12.4a (looks) and does not test 12.3's *śubhadṛṣṭivihīne*. One malefic gives one finding: the 12.3 rule states only a malefic **joining** the 1st with no benefic aspecting it, and a malefic **aspecting** the 1st is stated only by the twin `health.bhava.malefic-aspects-1st-without-benefic@1` (§13.2).
+2. L has the twins of personality's bhavesh rules (§2.5, §7.2): `health.bhavesh.lord-own-or-exalted@1`, `health.bhavesh.lord-debilitated-or-enemy@1`, `health.bhavesh.lord-combust@1`, `health.bhavesh.lord-in-kendra-or-trikona@1`, `health.bhavesh.lord-in-dusthana@1`, `health.bhavesh.lord-with-malefic@1` and the §3.3 match `health.bhavesh.vargottama@1`; it adds one aspect rule (12.6). Personality's 12.5 yoga and every other `personality.yoga.*` rule have no twin.
+3. K is the Sun alone; personality's K does not carry over. K has no vargottama rule (§2.3(b) item 4).
 4. Y is new: two health yogas from 12.2b and 17.13b-14a.
 5. The rows put Y and L first (HLT-02), where personality puts L and B first. So a chart can read PER-02 and HLT-98 (example H1).
 
@@ -714,9 +714,9 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 | Ref | Sanskrit (normalised) | Translation |
 |---|---|---|
 | BPHS 11.2 | (see §7.1) | The 1st: the body (*deha*) and its ease |
-| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the reused L rules for health; 12.2b is Y. Softened to "needs care" and "bodily ease" |
+| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the L twins for health (§2.5); 12.2b is Y. Softened to "needs care" and "bodily ease" |
 | BPHS 12.3 | लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥ | "The lagna or the Moon aspected or joined by cruel grahas, with no benefic aspect: the being has no bodily ease." |
-| BPHS 12.4b | (see §7.1) | A benefic in the lagna: health clause only |
+| BPHS 12.4b | (see §7.1) | The lagna joined or aspected by benefics: bodily ease. Health clause only; 12.4a (looks) is not used |
 | BPHS 12.6 | लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते । कीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः ॥ | "The lagna lord in a movable sign aspected by benefics: famous, prosperous, a great enjoyer, with bodily ease." Only the last clause is used |
 | BPHS 17.13b-14a | रोगस्थानगते पापे तदीशे पापसंयुते । राहुणा संयुते मन्दे सर्वदा रोगसंयुतः ॥ | "A malefic in the 6th, its lord with a malefic, Saturn with Rahu: always afflicted with illness." Softened; "always" not used. The 6th enters only through this yoga |
 | BPHS 32.34, 70.1 | (see §6.1, §10.1) | The Sun: kāraka of the 1st; 70.1 gives the Sun's result as self, nature and strength. No located verse makes the Sun the kāraka of health as such; the choice rests on 32.34 (editorial) |
@@ -725,11 +725,11 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 
 | Symbol | Rule id | Family | Rung | Direction | Frames | Base facts | Cites |
 |---|---|---|---|---|---|---|---|
-| B | `personality.bhava.benefic-in-1st@1` | bhava | placement | supports | L, M | the benefic | 12.4b (health clause) |
-| B | `personality.bhava.benefic-aspects-1st@1` | bhava | aspect | supports | L, M | the benefic | 11.14 |
-| B | `personality.bhava.malefic-aspects-1st-without-benefic@1` | bhava | aspect | afflicts | L, M | the malefic | 11.15 |
-| B | `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1` | bhava | aspect | afflicts | L, M | the malefic | 12.3 (*lagne candre 'thavā*: the Moon frame is the verse's own). On the aspect rung because the verse's condition is the missing benefic aspect |
-| L | the seven personality bhavesh rules listed above | bhavesh | as §7.2 | as §7.2 | L, M | lagna lord | as §7.1 |
+| B | `health.bhava.benefic-in-1st@1` (twin) | bhava | placement | supports | L, M | the benefic | 12.4b (*yute*; health clause) |
+| B | `health.bhava.benefic-aspects-1st@1` (twin) | bhava | aspect | supports | L, M | the benefic | 12.4b (*dṛṣṭe*; health clause), with 11.14 *dṛṣṭo*, as §7.2 |
+| B | `health.bhava.malefic-aspects-1st-without-benefic@1` (twin) | bhava | aspect | afflicts | L, M | the malefic | 12.3 (*krūragrahair dṛṣṭe … śubhadṛṣṭivihīne*), as §7.2 |
+| B | `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2` | bhava | aspect | afflicts | L, M | the malefic | 12.3 (*yute*, and *lagne candre 'thavā*: the Moon frame is the verse's own). At @2, only a malefic joining the 1st with no benefic aspecting it; an aspecting malefic is the twin's above. On the aspect rung because the verse's condition is the missing benefic aspect |
+| L | the six coded bhavesh twins listed above, and `health.bhavesh.vargottama@1` (§3.3) | bhavesh | as §7.2 | as §7.2 | L, M | lagna lord (first), then the malefic for `lord-with-malefic` | as §7.1 |
 | L | `health.bhavesh.lagna-lord-movable-benefic-aspect@1` | bhavesh | aspect | supports | L, M | lagna lord, the benefic | 12.6 (editorial reading) |
 | K | `health.karaka.sun-dignified@1` | karaka | dignity | supports | L, M | Sun | 32.34, 70.1 |
 | K | `health.karaka.sun-debilitated-or-enemy@1` | karaka | dignity | afflicts | L, M | Sun | 11.15-16 (editorial) |
@@ -740,7 +740,8 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 - Y 17.13b-14a needs all three parts: a malefic in the 6th, the 6th lord joined with a malefic, and Saturn joined with Rahu.
 - §2.2 order: L > K > Y > B. The Y matches are combinations and are never moved; a lagna lord in the 1st is not also counted as a benefic in the 1st (same subject, placement).
 - There is no combust rule for the Sun as kāraka.
-- Reused rules keep their personality ids, so a rule that fires in both domains shows once per domain, as §2 allows (no cross-domain de-duplication).
+- **The 12.3 rule at @2** (owner, M6a.1). At @1, `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect` matched every malefic joining or aspecting the 1st when no benefic aspects it. The twin `health.bhava.malefic-aspects-1st-without-benefic@1` reads the same condition for an aspecting malefic, and both rules sit on the aspect rung, afflict and have kind placement, so @1 never stated an aspecting malefic the twin did not already state: it only stated it twice. @2 covers only a malefic **joining** the 1st with no benefic aspecting it; a malefic aspecting the 1st is stated only by the twin. The id keeps its @1 wording. The health **state is unchanged on every chart**: the dropped matches sat in one family on one rung and agreed with the twin's, and §2 decides a family by its deciding rung, not by counting matches. A test checks this on the 65-chart set of `packages/predict/test/health-forbidden.ts` and the nine review charts. Only the listed findings change. **Classical** in substance (12.3); the split between the two rules is **editorial**.
+- Twins have their own ids (§2.5), so a condition that fires in both personality and health shows once per domain, under each domain's id and reader text, as §2 allows (no cross-domain de-duplication).
 
 ### 13.3 Rows (first match fires)
 
@@ -916,7 +917,7 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 | PD 15.15 (draft; our reading) | सूर्यादात्मपितृप्रभावनिविजां शक्तिं श्रियं चिन्तयेत् चेतोबुद्धिनृपप्रसादजननीसम्पत्करश्चन्द्रमाः । सत्त्वं रोगगुणानुजावनिरिपुज्ञातीन्धरासूनुना विद्याबन्धुविवेकमातुलसुहृद्वाक्कर्मकृद्बोधनः ॥ Our readings, **[uncertain]**: `nivijAM` kept as transmitted (sense unclear); `satvaM` read सत्त्वं | Mercury line only: "Mercury (*bodhana*) causes learning, relatives, discernment, the maternal uncle, friends, speech and work." Line source: the `.itx`, lines 1422-1425 (XML lb 1397-1400). Our own typesetting from the public-domain text; review status draft until checked against a printed public-domain edition (`sources.md` §1.2) |
 | BPHS 24.37, 24.40, 24.43 | `research-M6a-verses.md` §5 | The 4th lord in the 1st: adorned with learning; in the 4th: *jñānavān*; in the 7th: much learning. Learning clauses only |
 | BPHS 24.49a, 24.52, 24.57, 24.59 | `research-M6a-verses.md` §4.3, §5 | The 5th lord in the 1st: learned [uncertain: `विद्यान्`]; in the 4th: good intellect; in the 9th: an author; in the 11th: learned, an author. 24.49b is not used |
-| BPHS 24.113 | कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । … | "The 10th lord in the 5th: endowed with all learning." |
+| BPHS 24.113 | कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । … | "The 10th lord in the 5th: endowed with all learning." E-text only; printed edition not checked (V18, §11.1) |
 | BPHS 11.14-16 | (see §6.1) | General house rule |
 
 ### 15.2 Inputs
@@ -925,8 +926,8 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 
 | Symbol | Rule id | Family | Rung | Direction | Frames | Base facts | Cites |
 |---|---|---|---|---|---|---|---|
-| B5 | `children.bhava.benefic-in-5th@1` | bhava | placement | supports | L, M | the benefic | 11.14 (reused by reference) |
-| B5 | `children.bhava.benefic-aspects-5th@1` | bhava | aspect | supports | L, M | the benefic | 11.14 (reused) |
+| B5 | `education.bhava.benefic-in-5th@1` (twin of `children.bhava.benefic-in-5th@1`, §2.5) | bhava | placement | supports | L, M | the benefic | 11.14 |
+| B5 | `education.bhava.benefic-aspects-5th@1` (twin of `children.bhava.benefic-aspects-5th@1`, §2.5) | bhava | aspect | supports | L, M | the benefic | 11.14 |
 | B5 | `education.bhava.10th-lord-in-5th@1` | bhava | placement | supports | L, M | 10L | 24.113 |
 | L5 | `education.bhavesh.5th-lord-in-1st-4th-9th-11th@1` | bhavesh | placement | supports | L, M | 5L | 24.49a, 24.52, 24.57, 24.59 |
 | L5 | `education.bhavesh.5th-lord-in-5th@1` | bhavesh | placement | supports | L, M | 5L | 11.14 *patidṛṣṭayuk* (**editorial**: no learning verse; §2.2 item 5) |
@@ -941,7 +942,7 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 | K (per κ) | `education.karaka.with-malefic@1` | karaka | aspect | afflicts | L, M | κ, the malefic | 11.15 by analogy (editorial); BJ 2.5b for Mercury |
 
 - The association rules sit on the aspect rung, below placement (decided D3, as marriage). A κ with both a benefic and a malefic is `mixed` with a `RULE_CONFLICT` warning (§2.1), as in career.
-- The children B rules are reused under their own ids; as with health, a rule firing in two domains shows once in each (no cross-domain de-duplication).
+- The children B conditions are read through the twins `education.bhava.benefic-in-5th@1` and `education.bhava.benefic-aspects-5th@1` (§2.5; owner, M6a.1, replacing the reuse by id of v0.3.x). The education twins have no D7 frame: education has no varga input. As with health, a condition firing in two domains shows once in each, under each domain's id (no cross-domain de-duplication). **Editorial** (code structure).
 - §2.2: L5 > L4 > K > B5. Capricorn lagna, Venus alone in Taurus (owner O1): L5 has Venus in the 5th (placement) and in its own sign (dignity); B5's occupant match on Venus moves under L5, so B5 cannot confirm L5 with the same finding.
 - `education.bhava.10th-lord-in-5th@1` and the career L rules share the base fact `(10L, D1)` only across domains, which §2 allows.
 
@@ -993,7 +994,7 @@ The 5th lord (48.4a, *vidyāpti*), occupants of the 5th (**editorial**, §10.2),
 
 ## 16. Semantic fixtures for the M6a domain tables
 
-Every row has a **positive** fixture (the row fires), a **negative** one (a near miss, and the row it falls to) and a **boundary** one (the edge case nearest the row: a mixed K or N, a silent input, or the next row up). Schematic fixtures give family states; every input not listed is `n/a` and the lagna frame is available unless stated. Each asserts the row id and state, and the `countedUnder` lists where stated. The schematic states were checked against the rows by a throwaway enumeration kept outside the repository (review R18). Named chart fixtures follow each table.
+Every row has a **positive** fixture (the row fires), a **negative** one (a near miss, and the row it falls to) and a **boundary** one (the edge case nearest the row: a mixed K or N, a silent input, or the next row up). Schematic fixtures give family states; every input not listed is `n/a` and the lagna frame is available unless stated. Each asserts the row id and state, and the `countedUnder` lists where stated. The schematic states were checked against the rows by a throwaway enumeration kept outside the repository (review R18). Named chart fixtures follow each table. A Row value that is not a row id (`all`, `§3.3`) marks a domain-level fixture: it asserts matches or output text, not a row, and is attributed to no row (D9, M6a.1).
 
 ### 16.1 Career
 
@@ -1094,7 +1095,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | HLT-99 | `V3/semantic/health/mixed-karaka-not-contradiction-1` | negative | Y favourable, L favourable, K mixed | **HLT-02** |
 | HLT-99 | `V3/semantic/health/karaka-against-1` | boundary | Y favourable, L favourable, K challenging | **HLT-99** |
 | HLT-03 | `V3/semantic/health/yoga-partial-1` | boundary | 17.13b-14a with Saturn not joined to Rahu | no Y match (all three parts needed) |
-| all | `V3/semantic/health/no-forbidden-text-1` | lint | every health output string | free of the `research-M6a-verses.md` §8 terms, any disease or body-part name, and "8th" or "eighth" in period lines (D4) |
+| all | `V3/semantic/health/no-forbidden-text-1` | lint | every health output string, on the 65-chart set (five planet sets × 12 lagnas, plus unknown time) | `research-M6a-verses.md` §8 is binding for the verses it names: none is in a rule's sources or reader text. §8 names verses, not words, so the term list `HEALTH_FORBIDDEN` (`packages/predict/test/health-forbidden.ts`) is our **editorial** reading of it (death, longevity, disease and body-part names); no output string contains a listed term, and period lines contain neither "8th" nor "eighth" (D4; D10, M6a.1) |
 
 ### 16.4 Children
 
@@ -1130,6 +1131,10 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | CHI-99 | `V3/semantic/children/contradiction-1` | positive | L favourable, K challenging | **CHI-99** |
 | CHI-99 | `V3/semantic/children/d7-mixed-not-contradiction-1` | negative | L favourable, K favourable, N mixed | **CHI-02** |
 | CHI-99 | `V3/semantic/children/d7-against-1` | boundary | L favourable, K favourable, N challenging | **CHI-99** |
+| §3.3 | `V3/semantic/children/vargottama-lord-1` | positive | chart: Capricorn lagna, Venus (the 5th lord) at 15° Taurus (own sign, Taurus navāṃśa), the Sun at 20° Aries; no other graha vargottama | L has `children.bhavesh.vargottama@1` (Venus); K has no vargottama match |
+| §3.3 | `V3/semantic/children/vargottama-none-1` | negative | as `vargottama-lord-1` with Venus at 5° Taurus (Aquarius navāṃśa) | no `children.*.vargottama` match |
+| §3.3 | `V3/semantic/children/vargottama-jupiter-both-roles-1` | boundary | chart: Leo lagna 10°; the Sun at 20° Taurus, the Moon at 20° Libra, Mars at 20° Scorpio, Mercury at 5° Taurus, Jupiter at 28° Sagittarius (own sign, vargottama), Venus at 10° Aries, Saturn at 10° Libra, Rahu at 10° Taurus | Jupiter is 5th lord and kāraka: exactly one vargottama match, `children.bhavesh.vargottama@1` under L; none under K (§2.3(b) item 1) |
+| §3.3 | `V3/semantic/children/vargottama-debilitated-1` | boundary | chart: Scorpio lagna, Jupiter (the 5th lord and kāraka) at 2° Capricorn (debilitated, Capricorn navāṃśa) | no vargottama match (§3.3 debilitation policy); Jupiter is listed under L only, and no match is added under K (§2.3(b) item 3) |
 | all | `V3/semantic/children/no-forbidden-text-1` | lint | every children output string | names no child death, childlessness, sex of child, number of children or age; period lines free of "birth", "conceive", "conception", "pregnant", "pregnancy", "arrival" (D5) |
 
 ### 16.5 Education
@@ -1163,7 +1168,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | EDU-99 | `V3/semantic/education/karaka-against-1` | positive | L5 favourable, K challenging | **EDU-99** |
 | EDU-99 | `V3/semantic/education/mixed-karaka-not-contradiction-1` | negative | L5 favourable, B5 favourable, K mixed | **EDU-02** |
 | EDU-99 | `V3/semantic/education/lords-disagree-1` | boundary | L5 challenging, L4 favourable | **EDU-99** |
-| EDU-02 | `V3/semantic/education/own-house-lord-1` | boundary | chart: Taurus lagna, Mercury (the 5th lord) alone in Virgo, the Sun in Aries | L5 has `education.bhavesh.5th-lord-in-5th@1` (Mercury, placement); B5's benefic-in-5th match on Mercury is in `countedUnder` naming it; B5 = n/a (§2.2 item 5) |
+| EDU-02 | `V3/semantic/education/own-house-lord-1` | boundary | chart: Taurus lagna, the Sun at 20° Leo (the 4th), Mercury (the 5th lord) alone at 11° Virgo (exalted; 21° from the Sun, so not combust; Aries navāṃśa, so not vargottama); no benefic aspects Virgo. Corrected in v0.4.0-draft (D1): v0.3.x put the Sun in Aries, which is impossible, as Mercury is never more than about 28° from the Sun | L5 has `education.bhavesh.5th-lord-in-5th@1` (Mercury, placement); B5's benefic-in-5th match on Mercury is in `countedUnder` naming it; B5 = n/a (§2.2 item 5) |
 
 ### 16.6 Shared rules
 
@@ -1175,7 +1180,9 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | `V3/semantic/counting/lord-in-own-house-1` | §2.2 item 5 (owner O1): children, Capricorn lagna, Venus alone in Taurus. L has (Venus, placement) and (Venus, dignity); B's benefic-in-5th match is in `countedUnder` naming L; B = n/a |
 | `V3/semantic/counting/karaka-over-bhava-1` | §2.2 order (owner O2): children, Aquarius lagna, Jupiter in Aquarius, Venus in Gemini. B's benefic-in-5th match on Venus is in `countedUnder` naming K's benefic-in-5th-from-Jupiter match |
 | `V3/semantic/counting/yoga-not-moved-1` | §2.2 item 3: example H1; Y's 12.2b match stays although Jupiter's L placement match is present |
-| `V3/semantic/counting/marriage-unchanged-1` | §2.2: the nine M3 review charts give the same marriage and personality rows as v0.2.0 (the old rule, OQ-DT-20) |
+| `V3/semantic/counting/marriage-personality-pin-1` | §2.2 (OQ-DT-20, adopted M6a.1): on the nine review charts, the marriage and personality rows, states, family counts and fired rule ids per family and frame equal the committed baseline for `marriage@0.3.0-draft` and `personality@0.3.0-draft`. A post-change regression pin, not correctness evidence. Renamed from `marriage-unchanged-1`, which pinned the v0.2.0 rows under the old base-fact rule |
+| `V3/semantic/review/outputs-pinned-1` | the nine rendered review reports equal the committed `packages/predict/test/review/__out__/<id>.txt` (CRLF normalised; `review-output.test.ts`). A deliberate change regenerates them (`pnpm --filter @jyotir/predict review`) in the same commit. A regression pin |
+| `V3/semantic/twins/equivalence-1` | §2.5: both rules of every twin pair give the same fact refs and base facts, in every frame both declare, on the nine review charts and the 65-chart health set |
 | `V3/semantic/two-house/leo-mercury-1` | §2.3(a): Leo lagna, Mercury lords the 2nd and 11th; each L11 match with the subject and kind of an L2 match is in `countedUnder`; L11 = n/a when none is left |
 | `V3/semantic/two-house/libra-saturn-1` | §2.3(a): example E1; Saturn as 4th and 5th lord counts under L5; L4 = n/a |
 | `V3/semantic/two-house/aries-saturn-1` | §2.3(a): wealth, Aries lagna, Saturn alone in Taurus. L11's 11th-lord-in-2nd (supports) stays; B2's malefic-in-2nd (afflicts) is in `countedUnder` naming it (OQ-DT-19) |
@@ -1198,7 +1205,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 ## 17. Open questions on the M6a tables
 
 - **OQ-DT-8.** §2.3(a): the primary input for a graha that lords both houses is fixed per domain (L2 for wealth, L5 for education), on 11.3, 11.6, 11.12 and ch. 13. A moolatrikoṇa tie-break was rejected as unsupported. Open only if a located verse ranks the two houses differently.
-- **OQ-DT-9.** Closed in v0.3.1: §2.2 item 5 states a lord's occupancy of its own house once, under the lord input, for the five M6a domains. Marriage and personality are OQ-DT-20.
+- **OQ-DT-9.** Closed in v0.3.1: §2.2 item 5 states a lord's occupancy of its own house once, under the lord input, for the five M6a domains, and for marriage and personality since v0.4.0-draft (OQ-DT-20).
 - **OQ-DT-10.** Closed in v0.3.1 (owner O4): no own-house period exception; a period lord in the 2nd or 11th gets the − lean (§10.2).
 - **OQ-DT-11.** Mercury is within combustion range in a large share of charts, so its career and education kāraka slots are often challenging. Use a narrower orb for Mercury, or let combustion of a kāraka only block, never afflict?
 - **OQ-DT-12.** Activation only: four career kārakas activate career in four of nine periods; is the "kāraka period only" label enough, or should a kāraka-only period not activate at all? Time-sensitivity is settled (owner O8): the D10 part (3°, about 12 minutes) and the D7 part (about 4°17′, about 17 minutes) make N `time-sensitive`, never `insufficient`.
@@ -1209,4 +1216,4 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 - **OQ-DT-17.** Children: Saturn (32.20) and the chara putrakāraka (32.14) as alternative kārakas; 16.1b's lagna-lord clause; 24.125 (11th lord in the 5th) as a B rule; reading *putra* as "children" throughout; whether an editorial combust rule for the 5th lord is wanted (16.3 is not encoded, §14.6); the 16.7 split (*suteśo nīcago* encoded as the debilitation rule, the rest of the verse not), with 16.8 cited by analogy only.
 - **OQ-DT-18.** Education: the D24 (7.5); 41.20-21; PD 1.10 (learning in the 2nd); the Moon as kāraka of the 4th; whether L4 should ever be able to decide without L5 (EDU-04). The 5th lord in the 5th rests on 11.14 alone (§15.2), not on a learning verse.
 - **OQ-DT-19.** The §2.2 counting rule (coordinator decision, replacing the review's R6 proposal): a finding is identified by subject and kind, associates never trigger de-duplication, and there is no direction test. Consequences to confirm: Aries lagna, Saturn in Taurus, B2's malefic-in-2nd (afflicts) moves under L11's 11th-lord-in-2nd (supports), so the lord-led reading hides the occupant's affliction (§2.3(a)); in W1, Venus counts in L2 (as Jupiter's company) and in B2 (as an occupant), which turns WLT-98 into WLT-04 (§12.4). Should an opposite-direction match stay in place instead of moving?
-- **OQ-DT-20.** Move marriage and personality to the M6a counting rule (§2.2)? Not done: it would change eight of the nine M3 review charts. Personality's yoga input is emptied (its benefic-lagna-lord rule restates the lord's placement), and bhava occupant matches move under bhavesh. A new table version and regenerated review outputs would be needed.
+- **OQ-DT-20.** Closed in v0.4.0-draft (owner, M6a.1): marriage and personality use the §2.2 subject-kind rule (`marriage@0.3.0-draft`, `personality@0.3.0-draft`). The owner's reason and the effects are in §2.2; the review outputs were regenerated and are pinned (§16.6).
