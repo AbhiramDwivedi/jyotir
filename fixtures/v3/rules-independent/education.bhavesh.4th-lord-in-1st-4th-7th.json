@@ -1,0 +1,222 @@
+{
+  "rule": "education.bhavesh.4th-lord-in-1st-4th-7th@1",
+  "verse": "BPHS 24.37, 24.40, 24.43",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.43 the 4th lord in the 7th: much learning. Aries lagna: 4th Cancer, lord the Moon. Moon at Libra 10 is the 7th house; fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.40 the 4th lord in the 4th (jnanavan). Moon at Cancer 10 is the 4th house, its own; fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.37 the 4th lord in the 1st. Moon at Aries 20 is in the lagna sign; fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Moon (4th lord) at Leo 10 is the 5th house, between the listed 4th and 7th. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 10",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Moon at Scorpio 10 is the 8th house, one sign past the 7th. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Scorpio 10",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Gemini, so the 4th from it is Virgo (lord Mercury) and the 7th is Sagittarius. Mercury at Sagittarius 10 is the 4th lord in the 7th from the Moon. From the lagna the 4th lord (Moon) is in Gemini (the 3rd), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 20",
+          "Moon": "Gemini 10",
+          "Mars": "Aries 15",
+          "Mercury": "Sagittarius 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One graha as 4th and 5th lord: Libra lagna, Capricorn (4th) and Aquarius (5th) both Saturn's. Saturn at Capricorn 10 is the 4th lord in the 4th; fires on Saturn (the 5th-lord rule fires too, but this case tests only the 4th-lord rule).",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-8",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the 4th lord cannot be found; insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

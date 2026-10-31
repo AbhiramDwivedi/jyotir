@@ -1,0 +1,237 @@
+{
+  "rule": "education.bhava.dasha-of-5th-lord-or-occupant@1",
+  "verse": "BPHS 48.4a (vidyapti)",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.4a 'pancamesasya pake ca vidyaptih': the 5th lord's period gives learning; occupants of the 5th are editorial (spec 10.2, 15.5). Aries lagna: 5th Leo, lord the Sun (Sun at Libra, the 7th, so it owns but does not occupy). Ketu at Leo 10 occupies the 5th (Rahu is in Aquarius). Windows: MD Sun ['owns'], MD Ketu ['occupies']. The 4th lord Moon (Gemini), Mars, Saturn and Venus activate nothing; Jupiter and Mercury are karaka only, which is another rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Gemini 10",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "reasons": [
+              "owns"
+            ]
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu",
+            "reasons": [
+              "occupies"
+            ]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One line for a lord holding two roles (spec 10.3): Libra lagna, 5th Aquarius, lord Saturn. Saturn at Aquarius 10 owns and occupies the 5th: one window MD Saturn ['owns','occupies']. The 4th lord is also Saturn (Capricorn), which adds no role. Nobody else is in Aquarius; Rahu sits in Taurus, Ketu in Scorpio; Jupiter (Cancer) and Mercury (Leo) are karaka only.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Leo 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "reasons": [
+              "owns",
+              "occupies"
+            ]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 4th lord does not activate education (spec 15.5, 10.3; 48.3b is house and land). Aries lagna: the 4th lord is the Moon, placed in Virgo (6th), not in the 5th; the 5th Leo is empty (Rahu in Taurus, Ketu in Scorpio) and its lord the Sun is in Libra. MD Sun is present, MD Moon is absent.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Virgo 10",
+          "Mars": "Aries 20",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "reasons": [
+              "owns"
+            ]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A 5th lord that is also a karaka still gets a window from this rule (it owns the 5th): Leo lagna, 5th Sagittarius, lord Jupiter at Aries 10 (the 9th). MD Jupiter is a window of this rule. Mercury (Virgo) is only a karaka, so it has no window from this rule.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Sun"
+          }
+        ]
+      }
+    }
+  ]
+}

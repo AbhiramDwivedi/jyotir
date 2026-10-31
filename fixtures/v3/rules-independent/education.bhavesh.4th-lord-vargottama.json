@@ -1,0 +1,128 @@
+{
+  "rule": "education.bhavesh.4th-lord-vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: 4th Cancer, lord the Moon. Moon at Cancer 1 (movable, first navamsha = Cancer): vargottama, own sign. Match and listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 1",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Moon at Cancer 5: index 1 (3.33-6.67), water-sign navamshas start at Cancer, so the 2nd = Leo, not Cancer. Not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 5",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/independent-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Moon at Pisces 28 (dual water sign, last navamsha = Cancer+8 = Pisces): vargottama in Jupiter's sign (neutral for the Moon, which has no enemies). Match and listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Pisces 28",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Debilitated vargottama: Moon at Scorpio 15 (fixed water sign, 5th navamsha = Cancer+4 = Scorpio) is vargottama and debilitated; no match, listed (spec 3.3).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Scorpio 15",
+          "Mars": "Taurus 10",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Enemy-sign vargottama: Taurus lagna, 4th Leo, lord the Sun. Sun at Capricorn 1 (movable earth sign, first navamsha = Capricorn): vargottama in Saturn's sign, an enemy of the Sun; no match, listed.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Capricorn 1",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Aries 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}
