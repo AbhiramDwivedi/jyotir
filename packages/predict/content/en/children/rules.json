@@ -46,7 +46,7 @@
     },
     {
       "id": "rule.children.bhavesh.5th-lord-with-malefic@1",
-      "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).",
+      "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{companionNature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).",
       "impact": "Children's matters may carry some weight that asks for patience.",
       "status": "draft",
       "sourceRefs": [

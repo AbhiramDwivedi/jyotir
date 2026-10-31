@@ -352,11 +352,21 @@ describe('S3: summaries are built from the findings shown', () => {
 // ------------------------------------------------------------ S4: one bridging clause
 
 describe('S4: a planet malefic for a reason of the chart, and also in favour, says so in the line', () => {
-  it('Mahatma Gandhi: the waning Moon is the lord of the tenth in its own sign', () => {
-    // Libra lagna, Moon in Cancer: Cancer is the 10th from Libra and the Moon's own sign.
+  it('Mahatma Gandhi: Mercury, karaka of work, is a malefic by company and has a benefic beside it', () => {
+    // Libra lagna, Mercury, Mars and Venus in Libra: Mars makes Mercury a malefic (BPHS 3.11),
+    // and Venus beside it counts in favour.
     const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
     expect(lines.map((l) => l.text.text).join('\n')).toMatch(
-      /the Moon, waning at your birth, counts as a malefic here \(BPHS 3\.11\), though, as lord of your tenth house in its own sign, it also counts in favour\./,
+      /Mercury, in the company of Mars, takes on its nature and counts as a malefic here \(BPHS 3\.11\), though, as a karaka of work with a benefic beside it, it also counts in favour\./,
+    );
+  });
+
+  it('Mahatma Gandhi: the waning Moon, lord of the tenth, is the lord, not the malefic beside it', () => {
+    // Moon in Cancer, the 10th from Libra: the 3.11 clause explains the companion, never the lord.
+    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+    const moon = lines.find((l) => l.ruleKey === 'career.bhavesh.10th-lord-with-malefic@1');
+    expect(moon?.text.text).toMatch(
+      /^The Moon, lord of the tenth house from your lagna, shares a sign with a malefic\. /,
     );
   });
 
@@ -378,12 +388,11 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
         const lines = d.families.flatMap((f) => f.lines);
         for (const l of lines) {
           if (l.role === 'alternative') continue;
-          const m =
-            /^(?:Depending on your exact birth time, )?(?:the |The )?(Moon|Mercury)\b[^;]*; (?:the Moon, waning|Mercury, in the company)/.exec(
-              l.text.text,
-            );
+          // The planet the BPHS 3.11 clause explains: the subject, or the companion of a text
+          // that names it.
+          const m = /; (the Moon, waning|Mercury, in the company)/.exec(l.text.text);
           if (!m) continue;
-          const g = m[1];
+          const g = m[1]?.startsWith('the Moon') ? 'Moon' : 'Mercury';
           const favour = lines.some(
             (x) =>
               x !== l &&

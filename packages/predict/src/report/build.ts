@@ -533,9 +533,10 @@ function dropLordAsOccupant(spec: DomainSpec, lines: readonly FindingLine[]): Fi
  * R1a S11: findings of one rule that hold only at another time within the birth-time window,
  * differing only in the planet, are brought together and said once: "At another time within your birth-time
  * range, the Sun, Rahu or Mars occupies ...". Lines with a BPHS 3.11 nature reason, or whose text
- * selects on the planet itself, stay separate. Only one named planet may vary within a run: the
- * subject, or the companion of a text that names it; "Saturn or Rahu shares a sign with Venus"
- * would pair each companion with the wrong lord.
+ * selects on the planet itself, stay separate. Only one named planet may vary within a group: the
+ * subject, or the companion of a text that prints its name; "Saturn or Rahu shares a sign with
+ * Venus" would pair each companion with the wrong lord. A line that stays separate does not split
+ * the lines of its rule around it.
  */
 function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): FindingLine[] {
   // Findings of one rule are brought together, in the order each rule first appears.
@@ -573,29 +574,31 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
       ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
     return Object.keys(x).every((k) => skip.has(k) || x[k] === y[k]);
   };
-  // The named planet slots in which a line differs from the run's first line.
+  // The printed planet slots in which a line differs from its group's first line.
+  const printsCompanion = (ruleKey: string): boolean =>
+    /\{[Cc]ompanion\}/.test(cat.entries.get(`rule.${ruleKey}`)?.text ?? '');
   const varying = (a: FindingLine, b: FindingLine): string[] => {
     const slots: string[] = [];
     if (a.match.baseFacts[0].graha !== b.match.baseFacts[0].graha) slots.push('subject');
-    if (namesCompanion(cat, a.ruleKey) && companionOf(a.match) !== companionOf(b.match))
+    if (printsCompanion(a.ruleKey) && companionOf(a.match) !== companionOf(b.match))
       slots.push('companion');
     return slots;
   };
   const out: FindingLine[] = [];
-  for (let i = 0; i < lines.length;) {
-    const first = lines[i];
-    if (!first) break;
-    let j = i + 1;
+  const grouped = new Set<FindingLine>();
+  for (const [i, first] of lines.entries()) {
+    if (grouped.has(first)) continue;
+    const run = [first];
     const slots = new Set<string>();
-    while (j < lines.length) {
-      const next = lines[j] as FindingLine;
-      if (!same(first, next)) break;
+    for (const next of lines.slice(i + 1)) {
+      if (next.ruleKey !== first.ruleKey) break;
+      if (grouped.has(next) || !same(first, next)) continue;
       const more = new Set([...slots, ...varying(first, next)]);
-      if (more.size > 1) break;
+      if (more.size > 1) continue;
       more.forEach((v) => slots.add(v));
-      j++;
+      run.push(next);
     }
-    const run = lines.slice(i, j);
+    run.forEach((l) => grouped.add(l));
     const later = LATER.get(first);
     if (run.length > 1 && later) {
       // The slot that does not vary names one planet, once.
@@ -638,7 +641,6 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
       });
       out.push(merged);
     } else out.push(...run);
-    i = j;
   }
   return out;
 }
