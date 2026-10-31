@@ -1,0 +1,164 @@
+{
+  "rule": "children.bhavesh.5th-lord-own-or-exalted@1",
+  "verse": "11.14-15 by analogy (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Own sign (editorial, 11.14-15 by analogy). Aries lagna, 5th lord Sun; Leo 25 is the Sun's own sign beyond its moolatrikona range (0-20), so plain own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Exaltation: the Sun is exalted in Aries (peak at 10 degrees). Aries lagna, 5th lord Sun at Aries 10.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Moolatrikona: Leo 0-20 is the Sun's moolatrikona, and Leo is its own sign, so the 5th lord is in its own sign (decided: moolatrikona counts as own). Aries lagna, Sun at Leo 10.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun in Sagittarius is in a friend's sign (Jupiter): neither own nor exalted. Aries lagna.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna: 5th = Libra, lord Venus. Venus at Pisces 29 is still in its exaltation sign (the whole sign counts for Venus), the last degree before Aries.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Leo 5",
+          "Mars": "Aries 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Pisces 29",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-6",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna, 5th lord Venus. One degree further, Aries 1, is Mars's sign (neutral to Venus): not own, not exalted.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Leo 5",
+          "Mars": "Aries 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Aries 1",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

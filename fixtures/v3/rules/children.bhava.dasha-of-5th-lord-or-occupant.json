@@ -1,0 +1,209 @@
+{
+  "rule": "children.bhava.dasha-of-5th-lord-or-occupant@1",
+  "verse": "BPHS 48.4",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.4a: Mars, the 5th lord (Cancer lagna), owns the 5th, so its period brings children's matters to the fore.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "ruleIds": ["children.bhava.dasha-of-5th-lord-or-occupant@1"],
+            "roles": [
+              {
+                "activation": "owns",
+                "house": 5
+              }
+            ],
+            "karakaOnly": false
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.2 (editorial): Venus occupies the 5th, so its period activates; Mars still owns it.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "ruleIds": ["children.bhava.dasha-of-5th-lord-or-occupant@1"],
+            "roles": [
+              {
+                "activation": "occupies",
+                "house": 5
+              }
+            ]
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn and Venus neither own nor occupy the 5th; Jupiter is only the karaka (another rule).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 5th lord in its own house is one line (10.3).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Venus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Ketu (Rahu + 180) in the 5th is an occupant with its own period.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Ketu"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          }
+        ]
+      }
+    }
+  ]
+}

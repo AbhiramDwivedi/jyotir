@@ -18,6 +18,9 @@ import enCareerReport from '../../content/en/career/report.json';
 import enWealthReport from '../../content/en/wealth/report.json';
 import enWealthRows from '../../content/en/wealth/rows.json';
 import enWealthRules from '../../content/en/wealth/rules.json';
+import enChildrenReport from '../../content/en/children/report.json';
+import enChildrenRows from '../../content/en/children/rows.json';
+import enChildrenRules from '../../content/en/children/rules.json';
 import enRows from '../../content/en/rows.json';
 import enRules from '../../content/en/rules.json';
 
@@ -65,6 +68,9 @@ export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[
     enHealthRows,
     enHealthRules,
     enHealthReport,
+    enChildrenRows,
+    enChildrenRules,
+    enChildrenReport,
   ],
 };
 

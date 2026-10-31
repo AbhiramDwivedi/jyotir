@@ -1,0 +1,51 @@
+{
+  "rule": "children.bhava.dasha-of-5th-lord-or-occupant@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "4"
+      },
+      "verseSa": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्",
+      "translationShownEn": "In the ripening [period] of the 5th lord … happiness from children.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "8"
+      },
+      "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
+      "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "18b-20"
+      },
+      "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "noteEn": "The period of the planet that rules or occupies your fifth house is when children’s matters come to the fore. Whether it reads as supported or as asking more patience depends on that planet’s place in your chart.",
+  "review": {
+    "status": "draft"
+  }
+}

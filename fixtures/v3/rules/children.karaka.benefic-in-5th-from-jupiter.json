@@ -1,0 +1,101 @@
+{
+  "rule": "children.karaka.benefic-in-5th-from-jupiter@1",
+  "verse": "BPHS 32.23",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.23 with 11.14: Jupiter in Leo, so the 5th from it is Sagittarius; Venus there.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Nothing in Sagittarius: Cancer lagna 10 (5th Scorpio, lord Mars; D7 lagna Pisces, D7 5th Cancer, lord Moon), quiet: the 5th is empty and no benefic aspects it, Mars in Virgo (3rd), Jupiter in Leo, nothing in the 5th from Jupiter (Sagittarius), waxing Moon in Libra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A malefic (Saturn) in the 5th from Jupiter is not a benefic.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Owner O9: the base fact is the occupant only; Jupiter itself in Leo is not counted and Venus in the 4th from Jupiter (Scorpio) does not match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

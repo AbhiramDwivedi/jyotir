@@ -1,0 +1,31 @@
+{
+  "rule": "children.karaka.benefic-in-5th-from-jupiter@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "23"
+      },
+      "verseSa": "कुजात् तृतीयतो भ्राता बुधात् षष्ठे च मातुलः । देवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे ॥",
+      "translationShownEn": "… the child from the 5th from Jupiter …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    }
+  ],
+  "noteEn": "A benefic sits in the fifth sign from Jupiter. Parashara also reads children from the fifth from Jupiter.",
+  "review": {
+    "status": "draft"
+  }
+}

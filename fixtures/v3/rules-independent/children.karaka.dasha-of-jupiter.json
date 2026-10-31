@@ -1,0 +1,90 @@
+{
+  "rule": "children.karaka.dasha-of-jupiter@1",
+  "verse": "BPHS 32.34, 70.3a",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.dasha-of-jupiter/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 70.3a 'by Jupiter ... children' and 32.34: Jupiter is the karaka, so its period activates the domain. Aries lagna: Jupiter (Sagittarius) neither owns nor occupies the 5th (Leo); the 5th lord Sun and the occupant Mars are not karakas, so no window for them from this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 5",
+          "Mercury": "Aquarius 25",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 5",
+          "Saturn": "Libra 5",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.dasha-of-jupiter/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Leo lagna: the 5th is Sagittarius, ruled by Jupiter: the 5th lord is also the karaka. This rule still gives Jupiter a window (a single one). Sun (lagna lord) and Saturn have no role here.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 5",
+          "Mercury": "Aquarius 25",
+          "Jupiter": "Aries 20",
+          "Venus": "Taurus 5",
+          "Saturn": "Libra 5",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    }
+  ]
+}

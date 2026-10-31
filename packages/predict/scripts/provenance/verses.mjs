@@ -21,6 +21,8 @@ import * as personality from './verses/personality.mjs';
 import * as wealth from './verses/wealth.mjs';
 
 const MODULES = [common, marriage, personality, career, wealth, health];
+import * as children from './verses/children.mjs';
+const MODULES = [common, marriage, personality, children];
 
 export { BJ, BPHS, RETRIEVED } from './verses/sources.mjs';
 export const VERSES = mergeKeyed(
