@@ -78,6 +78,11 @@ export interface ChartSpec {
     readonly lagna: SignIndex;
     readonly signs?: Partial<Record<Graha, SignIndex>>;
   }>[];
+  /** D7 segments over the window (a time-sensitive varga, owner O8); absent: no D7. */
+  readonly d7?: readonly Seg<{
+    readonly lagna: SignIndex;
+    readonly signs?: Partial<Record<Graha, SignIndex>>;
+  }>[];
   readonly aspects?: readonly Aspect[];
   readonly paksha?: Paksha;
   readonly window?: readonly [string, string];
@@ -237,6 +242,15 @@ export function chart(spec: ChartSpec): FactsSource {
     planets,
     vargas: {
       D9: segmented(undefined, d9, window),
+      ...(spec.d7
+        ? {
+            D7: segmented(
+              spec.d7.map((s) => ({ ...s, value: d10Chart(s.value, base, 'D7') })),
+              d10Chart({ lagna: SIGN.Aries }, base, 'D7'),
+              window,
+            ),
+          }
+        : {}),
       ...(spec.d10
         ? {
             D10: segmented(
@@ -256,9 +270,10 @@ export function chart(spec: ChartSpec): FactsSource {
 function d10Chart(
   v: { readonly lagna: SignIndex; readonly signs?: Partial<Record<Graha, SignIndex>> },
   base: (g: Graha) => PlanetSpec,
+  varga: 'D7' | 'D10' = 'D10',
 ): VargaChart {
   return {
-    varga: 'D10',
+    varga,
     lagnaSign: v.lagna,
     signs: Object.fromEntries(GRAHAS.map((g) => [g, v.signs?.[g] ?? base(g).sign])) as Record<
       Graha,
