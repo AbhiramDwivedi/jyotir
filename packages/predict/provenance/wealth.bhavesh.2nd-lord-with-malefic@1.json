@@ -82,8 +82,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/positive-1",
     "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/negative-1",
-    "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/boundary-1"
+    "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

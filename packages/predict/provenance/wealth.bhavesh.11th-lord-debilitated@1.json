@@ -82,8 +82,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.11th-lord-debilitated/positive-1",
     "V3/rules/wealth.bhavesh.11th-lord-debilitated/negative-1",
-    "V3/rules/wealth.bhavesh.11th-lord-debilitated/boundary-1"
+    "V3/rules/wealth.bhavesh.11th-lord-debilitated/boundary-1",
+    "V3/rules/wealth.bhavesh.11th-lord-debilitated/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.11th-lord-debilitated/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

@@ -107,8 +107,10 @@
   "tests": [
     "V3/rules/wealth.bhava.benefic-aspects-2nd/positive-1",
     "V3/rules/wealth.bhava.benefic-aspects-2nd/negative-1",
-    "V3/rules/wealth.bhava.benefic-aspects-2nd/boundary-1"
+    "V3/rules/wealth.bhava.benefic-aspects-2nd/boundary-1",
+    "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

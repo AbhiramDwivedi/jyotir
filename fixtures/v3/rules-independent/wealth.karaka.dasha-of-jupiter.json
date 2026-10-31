@@ -105,7 +105,7 @@
       "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-4",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "Roles do not add up and the house lean applies: Aries lagna, Jupiter (benefic +) at Scorpio 10 is in the 8th house (-): mixed. Reason only the karaka (it owns and occupies no wealth house).",
+      "derivedFrom": "Roles do not add up and the house lean applies: Aries lagna, Jupiter (benefic +) at Scorpio 10 is in the 8th house (-): mixed. Reason only the karaka (it owns and occupies no wealth house). Note (M6a builder): BPHS 48.19a 'śubhānām api' (decision-tables.md 10.2) lets a placement in the 3rd, 6th, 8th or 11th cancel a functional-benefic lean, so the benefic + is 0 and the 8th house - stands alone: afflicts, not mixed.",
       "chart": {
         "lagna": "Aries 10",
         "planets": {
@@ -124,7 +124,7 @@
           {
             "level": "MD",
             "lord": "Jupiter",
-            "direction": "mixed",
+            "direction": "afflicts",
             "reasons": ["karaka"]
           }
         ]

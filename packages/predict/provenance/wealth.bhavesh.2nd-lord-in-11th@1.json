@@ -124,8 +124,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.2nd-lord-in-11th/positive-1",
     "V3/rules/wealth.bhavesh.2nd-lord-in-11th/negative-1",
-    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/boundary-1"
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-in-11th/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

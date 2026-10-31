@@ -103,8 +103,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/positive-1",
     "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/negative-1",
-    "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/boundary-1"
+    "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

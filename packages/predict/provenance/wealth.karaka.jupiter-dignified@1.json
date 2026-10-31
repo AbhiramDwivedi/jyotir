@@ -84,8 +84,10 @@
     "V3/rules/wealth.karaka.jupiter-dignified/positive-1",
     "V3/rules/wealth.karaka.jupiter-dignified/negative-1",
     "V3/rules/wealth.karaka.jupiter-dignified/boundary-1",
-    "V3/rules/wealth.karaka.jupiter-dignified/boundary-2"
+    "V3/rules/wealth.karaka.jupiter-dignified/boundary-2",
+    "V3/rules/wealth.karaka.jupiter-dignified/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.karaka.jupiter-dignified/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

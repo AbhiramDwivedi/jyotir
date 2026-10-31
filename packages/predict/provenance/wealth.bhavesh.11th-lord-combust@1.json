@@ -82,8 +82,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.11th-lord-combust/positive-1",
     "V3/rules/wealth.bhavesh.11th-lord-combust/negative-1",
-    "V3/rules/wealth.bhavesh.11th-lord-combust/boundary-1"
+    "V3/rules/wealth.bhavesh.11th-lord-combust/boundary-1",
+    "V3/rules/wealth.bhavesh.11th-lord-combust/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

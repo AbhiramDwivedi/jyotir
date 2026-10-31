@@ -127,8 +127,10 @@
   "tests": [
     "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/positive-1",
     "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/negative-1",
-    "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/boundary-1"
+    "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

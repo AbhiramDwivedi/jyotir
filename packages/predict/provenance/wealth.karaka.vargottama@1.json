@@ -35,8 +35,10 @@
   "tests": [
     "V3/rules/wealth.karaka.vargottama/positive-1",
     "V3/rules/wealth.karaka.vargottama/negative-1",
-    "V3/rules/wealth.karaka.vargottama/boundary-1"
+    "V3/rules/wealth.karaka.vargottama/boundary-1",
+    "V3/rules/wealth.karaka.vargottama/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.karaka.vargottama/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

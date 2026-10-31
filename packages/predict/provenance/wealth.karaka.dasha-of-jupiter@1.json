@@ -150,8 +150,10 @@
   "tests": [
     "V3/rules/wealth.karaka.dasha-of-jupiter/positive-1",
     "V3/rules/wealth.karaka.dasha-of-jupiter/negative-1",
-    "V3/rules/wealth.karaka.dasha-of-jupiter/boundary-1"
+    "V3/rules/wealth.karaka.dasha-of-jupiter/boundary-1",
+    "V3/rules/wealth.karaka.dasha-of-jupiter/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

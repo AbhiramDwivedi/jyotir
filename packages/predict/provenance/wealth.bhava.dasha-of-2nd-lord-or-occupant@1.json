@@ -167,8 +167,10 @@
   "tests": [
     "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/positive-1",
     "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/negative-1",
-    "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/boundary-1"
+    "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/boundary-1",
+    "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

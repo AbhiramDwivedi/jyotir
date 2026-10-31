@@ -60,8 +60,10 @@
   "tests": [
     "V3/rules/wealth.karaka.jupiter-combust/positive-1",
     "V3/rules/wealth.karaka.jupiter-combust/negative-1",
-    "V3/rules/wealth.karaka.jupiter-combust/boundary-1"
+    "V3/rules/wealth.karaka.jupiter-combust/boundary-1",
+    "V3/rules/wealth.karaka.jupiter-combust/independent-1"
   ],
+  "independentFixture": "V3/rules/wealth.karaka.jupiter-combust/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],
