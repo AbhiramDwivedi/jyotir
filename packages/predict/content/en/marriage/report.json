@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.marriage",
-      "text": "{Graha} is also {byFamily, select, karaka {read from Venus, karaka of marriage} other {the lord of the seventh house{frame, select, D9 { of your navamsa} moon { counted from your Moon} other {}}}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} is also {byFamily, select, karaka {read from Venus, karaka of marriage} bhava {read in the seventh house itself} other {the lord of the seventh house{frame, select, D9 { of your navamsa} moon { counted from your Moon} other {}}}}, so its condition is counted once, under that heading.",
       "status": "draft",
       "sourceRefs": []
     },

@@ -10,13 +10,19 @@
  * closed and are written here literally; nothing in them is computed at test time. A change
  * that moves a marriage or personality row on purpose must say so and update the pin by hand.
  *
+ * V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2): a graha with no lord or karaka
+ * role in the domain is stated by the bhava input, and the karaka input's reading of the same
+ * placement (the 7th from Venus in the lagna is the 7th) is counted under it.
+ *
  * One entry per run of consecutive birth-time segments with the same reading:
  * `<segments>x <row> <state> | <inputs> | <family>/<frame>=<state>:<counted>/<countedUnder>`,
  * states abbreviated f(avourable), c(hallenging), m(ixed), n(/a), i(nsufficient).
  */
 import { describe, expect, it } from 'vitest';
-import { MARRIAGE, PERSONALITY, RULES, evaluateDomain } from '../src/index.js';
+import { MARRIAGE, PERSONALITY, RULES, countedUnderKey, evaluateDomain } from '../src/index.js';
 import type { DomainEvaluation } from '../src/index.js';
+import { positionsChart } from './positions.js';
+import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts } from './review/facts.js';
 
@@ -74,7 +80,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
   },
   'm-gandhi': {
     marriage: [
-      '1x MAR-99 mixed | B=m L=c K=f N=m | bhava/lagna=f:2/1 bhavesh/lagna=c:1/0 karaka/lagna=f:2/0 bhava/moon=m:2/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:3/0 bhavesh/D9=f:1/0 karaka/D9=n:0/1',
+      '1x MAR-99 mixed | B=m L=c K=f N=m | bhava/lagna=f:3/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/1 bhava/moon=m:2/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:3/0 bhavesh/D9=f:1/0 karaka/D9=n:0/1',
     ],
     personality: [
       '1x PER-99 mixed | B=c L=f K=f | bhava/lagna=c:3/1 bhavesh/lagna=f:4/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1 bhava/moon=c:2/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
@@ -194,9 +200,9 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   },
   'm-gandhi': {
     marriage: [
-      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: marriage.bhava.benefic-in-7th@1',
+      'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
       'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
-      'karaka/lagna | judged: marriage.karaka.benefic-in-7th-from-venus@1 marriage.karaka.venus-dignified@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: marriage.karaka.benefic-in-7th-from-venus@1',
       'bhava/moon | judged: marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
       'karaka/moon | judged:  | under: ',
@@ -389,5 +395,56 @@ describe('V3/semantic/counting/marriage-personality-pin-1 (section 2.2, OQ-DT-20
       );
     }
     expect(got).toEqual(RULE_IDS[id]);
+  });
+});
+
+function evaluateMarriage(p: PositionSpec): DomainEvaluation {
+  const r = evaluateDomain(MARRIAGE, RULES, positionsChart(p));
+  if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+  return r.value;
+}
+
+const lagnaVerdict = (e: DomainEvaluation, family: string) => {
+  const v = e.stated.families.find((x) => x.family === family && x.frame === 'lagna');
+  if (!v) throw new Error(`no ${family} verdict`);
+  return v;
+};
+
+describe('V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2)', () => {
+  // Libra lagna, Venus in Libra: the 7th from Venus is the 7th, Aries. Jupiter there is neither
+  // the 7th lord (Mars) nor the karaka (Venus).
+  const e = evaluateMarriage({
+    lagna: 'Libra 10',
+    planets: {
+      Sun: 'Scorpio 5',
+      Moon: 'Gemini 20',
+      Mars: 'Capricorn 10',
+      Mercury: 'Sagittarius 20',
+      Jupiter: 'Aries 10',
+      Venus: 'Libra 15',
+      Saturn: 'Sagittarius 10',
+      Rahu: 'Virgo 5',
+    },
+  });
+  it('B states Jupiter in the 7th; nothing of B is counted elsewhere', () => {
+    const b = lagnaVerdict(e, 'bhava');
+    expect((b.countedUnder ?? []).map((m) => m.ruleId)).not.toContain(
+      'marriage.bhava.benefic-in-7th',
+    );
+    expect(b.state).toBe('favourable');
+  });
+  it("K's 7th-from-Venus match on Jupiter is counted under B's occupant match", () => {
+    const k = lagnaVerdict(e, 'karaka');
+    const moved = (k.countedUnder ?? []).filter(
+      (m) => m.ruleId === 'marriage.karaka.benefic-in-7th-from-venus',
+    );
+    expect(moved.map((m) => m.baseFacts[0].graha)).toEqual(['Jupiter']);
+    const by = e.stated.countedUnderBy.get(countedUnderKey(moved[0] as (typeof moved)[number]));
+    expect(by?.family).toBe('bhava');
+    expect(by?.match.ruleId).toBe('marriage.bhava.benefic-in-7th');
+  });
+  it("K keeps Venus's own condition: the karaka's own dignity is not moved", () => {
+    const k = lagnaVerdict(e, 'karaka');
+    expect(k.because.map((m) => m.ruleId)).toContain('marriage.karaka.venus-dignified');
   });
 });

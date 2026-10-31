@@ -901,17 +901,21 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
   });
 
-  it('Mahatma Gandhi: Jupiter in the seventh is counted under Venus, not called its lord', () => {
+  it('Mahatma Gandhi: Jupiter in the seventh is stated by the house and counted once, not called its lord', () => {
     // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Aries is a benefic in the 7th from
-    // the lagna and, with Venus in Libra, in the 7th from Venus; section 2.2 counts the bhava
-    // match once, under the karaka input, which ranks above it.
-    const f = families.find(
-      ([id, d, x]) =>
-        id === 'm-gandhi' && d === 'marriage' && x.family === 'bhava' && x.frame === 'lagna',
-    )?.[2];
-    const moved = f?.lines.find((l) => l.role === 'counted-under');
+    // the lagna and, with Venus in Libra, in the 7th from Venus. Jupiter is neither the 7th lord
+    // nor the karaka, so section 2.2 counts it under the bhava input, the house itself.
+    const of = (family: string) =>
+      families.find(
+        ([id, d, x]) =>
+          id === 'm-gandhi' && d === 'marriage' && x.family === family && x.frame === 'lagna',
+      )?.[2];
+    expect(of('bhava')?.lines.map((l) => l.text.text)).toContain(
+      'Jupiter occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).',
+    );
+    const moved = of('karaka')?.lines.find((l) => l.role === 'counted-under');
     expect(moved?.text.text).toBe(
-      'Jupiter is also read from Venus, karaka of marriage, so its condition is counted once, under that heading.',
+      'Jupiter is also read in the seventh house itself, so its condition is counted once, under that heading.',
     );
   });
 

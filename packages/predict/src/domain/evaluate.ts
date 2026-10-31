@@ -280,8 +280,14 @@ export function evaluateSegment(
   const listed = new Map<string, readonly Graha[]>();
 
   // Section 2.2 (all seven domains): identity is (subject, kind); compared against every match
-  // a higher input emitted in the frame, including ones an exception later overrides. Then
-  // section 2.3(b) adds the vargottama matches (section 2.4, order of steps).
+  // a higher input emitted in the frame, including ones an exception later overrides. The inputs
+  // rank lord (primary house, then each further house) > karaka > yoga > bhava (each house in
+  // `houses` order), for a subject that is a lord of a domain house in the frame or a karaka.
+  // A subject with neither role ranks the bhava inputs above karaka and yoga: its karaka match
+  // is a karaka-relative reading of the same placement (the 7th from Venus in the lagna is the
+  // 7th), which merges into the house itself, as a coinciding Moon frame merges into the lagna
+  // (plan section 6.3). Then section 2.3(b) adds the vargottama matches (section 2.4, order of
+  // steps).
   const kindOf = (m: RuleMatch): RuleKind | undefined =>
     ruleById.get(m.ruleId)?.kind ?? (vgIds.has(m.ruleId) ? 'dignity' : undefined);
   const identity = (m: RuleMatch): string | undefined => {
@@ -289,35 +295,45 @@ export function evaluateSegment(
     const subject = m.baseFacts[0].graha;
     return kind === undefined || kind === 'combination' ? undefined : `${subject}|${kind}`;
   };
-  const levels = [
-    ...lordSlots.map((l) => l.slot),
-    'karaka',
-    'yoga',
-    ...spec.houses.map((h) => slotOf(spec, 'bhava', h)),
-  ];
+  const lordLevels = lordSlots.map((l) => l.slot);
+  const bhavaLevels = spec.houses.map((h) => slotOf(spec, 'bhava', h));
+  const levels = [...lordLevels, 'karaka', 'yoga', ...bhavaLevels];
+  const noRoleLevels = [...lordLevels, ...bhavaLevels, 'karaka', 'yoga'];
   for (const frame of frames) {
-    const higher = new Map<string, CountedUnderBy>();
+    const roleHolders = new Set<Graha>(spec.karakas);
+    for (const { house } of lordSlots) {
+      const lord = view.houseLord(frame, house);
+      if (lord !== undefined) roleHolders.add(lord);
+    }
+    const rank = (slot: string, m: RuleMatch): number =>
+      (roleHolders.has(m.baseFacts[0].graha) ? levels : noRoleLevels).indexOf(slot);
+    // The first match of each identity in the subject's order states it.
+    const top = new Map<string, { rank: number; by: CountedUnderBy }>();
+    for (const slot of levels) {
+      for (const m of buckets.get(key(slot, frame))?.matches ?? []) {
+        const id = identity(m);
+        if (id === undefined) continue;
+        const r = rank(slot, m);
+        const held = top.get(id);
+        if (!held || r < held.rank) top.set(id, { rank: r, by: byOf(m, slot) });
+      }
+    }
     for (const slot of levels) {
       const b = buckets.get(key(slot, frame));
       if (!b) continue;
-      const emitted = b.matches;
       const kept: RuleMatch[] = [];
       const moved: RuleMatch[] = [];
-      for (const m of emitted) {
+      for (const m of b.matches) {
         const id = identity(m);
-        const by = id === undefined ? undefined : higher.get(id);
-        if (by) {
+        const held = id === undefined ? undefined : top.get(id);
+        if (held && held.rank < rank(slot, m)) {
           moved.push(m);
           countedUnderReasons.set(countedUnderKey(m), 'same-graha');
-          countedUnderBy.set(countedUnderKey(m), by);
+          countedUnderBy.set(countedUnderKey(m), held.by);
         } else kept.push(m);
       }
       b.matches = kept;
       moveUnder(slot, frame, moved);
-      for (const m of emitted) {
-        const id = identity(m);
-        if (id !== undefined && !higher.has(id)) higher.set(id, byOf(m, slot));
-      }
     }
   }
   vargottamaStep();

@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.children",
-      "text": "{Graha} is also the lord of the fifth house{frame, select, D7 { of your saptamsa} moon { counted from your Moon} other {}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} is also {byFamily, select, bhava {read in the fifth house itself} other {the lord of the fifth house{frame, select, D7 { of your saptamsa} moon { counted from your Moon} other {}}}}, so its condition is counted once, under that heading.",
       "status": "draft",
       "sourceRefs": []
     },
