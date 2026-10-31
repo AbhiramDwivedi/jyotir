@@ -1,0 +1,151 @@
+{
+  "rule": "children.bhavesh.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Scorpio is fixed, its middle navamsha (13.33-16.67) is Scorpio; Mars (5th lord, Cancer lagna) at Scorpio 15 is vargottama in its own sign.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 15",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars (5th lord, Cancer lagna) at Scorpio 20 is in the 7th navamsha (Capricorn), not vargottama.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy (OQ-DT-6): Cancer is movable, its first navamsha is Cancer; Mars (5th lord) at Cancer 2 is vargottama but debilitated: listed, no match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Cancer 2",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge: Mars at Scorpio 13 is in the 4th navamsha (Libra), not vargottama.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 13",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 item 2 with section 2.3(b): Leo lagna, Jupiter is both 5th lord (Sagittarius) and kāraka; vargottama at Sagittarius 28 (dual sign, last navamsha) in its own sign, the one match counts under bhavesh.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Sagittarius 28",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy with section 2.3(b): Scorpio lagna, Jupiter is both 5th lord (Pisces) and kāraka; vargottama at Capricorn 2 but debilitated: listed under bhavesh, no match.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Taurus 5",
+          "Jupiter": "Capricorn 2",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    }
+  ]
+}

@@ -110,6 +110,20 @@
       "sourceRefs": ["rule:children.strength.5th-lord-strong@1", "verse:BPHS 16.12"]
     },
     {
+      "id": "rule.children.bhavesh.vargottama@1",
+      "text": "{Graha}, lord of your fifth house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
+      "impact": "Children's matters have steady, auspicious support.",
+      "status": "draft",
+      "sourceRefs": ["rule:children.bhavesh.vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "rule.children.karaka.vargottama@1",
+      "text": "Jupiter, the karaka (significator) of children, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
+      "impact": "Support for children's matters is steady and auspicious.",
+      "status": "draft",
+      "sourceRefs": ["rule:children.karaka.vargottama@1", "verse:BJ 1.14"]
+    },
+    {
       "id": "collapse.children.bhava.benefic-in-5th@1",
       "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} the fifth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your saptamsa}} as well (BPHS 11.14).",
       "status": "draft",

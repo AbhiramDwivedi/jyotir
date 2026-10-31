@@ -266,6 +266,57 @@ describe('V3/semantic/counting (children share of section 16.6)', () => {
   });
 });
 
+describe('section 3.3 item 2 with 2.3(b): Jupiter as both 5th lord and kāraka', () => {
+  // Leo lagna: the 5th is Sagittarius, so Jupiter is the 5th lord as well as the kāraka.
+  const LEO: PositionSpec = {
+    lagna: 'Leo 10',
+    planets: {
+      Sun: 'Taurus 20',
+      Moon: 'Libra 20',
+      Mars: 'Scorpio 20',
+      Mercury: 'Taurus 5',
+      Jupiter: 'Sagittarius 28',
+      Venus: 'Aries 10',
+      Saturn: 'Libra 10',
+      Rahu: 'Taurus 10',
+    },
+  };
+  /** Every vargottama match (an object with a rule id and base facts) in the stated verdicts. */
+  const vargottamaIds = (e: DomainEvaluation): string[] => {
+    const out: string[] = [];
+    const walk = (x: unknown): void => {
+      if (Array.isArray(x)) x.forEach(walk);
+      else if (x !== null && typeof x === 'object') {
+        const o = x as { ruleId?: unknown; baseFacts?: unknown };
+        if (typeof o.ruleId === 'string' && o.baseFacts && o.ruleId.endsWith('.vargottama'))
+          out.push(o.ruleId);
+        Object.values(x).forEach(walk);
+      }
+    };
+    walk(e.stated.families);
+    return out;
+  };
+  const lagnaVerdict = (e: DomainEvaluation, family: string) =>
+    only(e.stated.families.filter((f) => f.family === family && f.frame === 'lagna'));
+
+  it('vargottama in its own sign (Sagittarius 28): exactly one match, under L', () => {
+    const e = evaluate(LEO);
+    expect(vargottamaIds(e)).toEqual(['children.bhavesh.vargottama']);
+    expect(lagnaVerdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
+    expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
+  });
+
+  it('Scorpio lagna, vargottama but debilitated (Capricorn 2): no match, listed under L only', () => {
+    const e = evaluate({
+      lagna: 'Scorpio 10',
+      planets: { ...LEO.planets, Jupiter: 'Capricorn 2' },
+    });
+    expect(vargottamaIds(e)).toEqual([]);
+    expect(lagnaVerdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
+    expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
+  });
+});
+
 describe('V3/semantic/periods/children-wording-1 (D5)', () => {
   it('the period lines say only that children matters come to the fore', async () => {
     const { catalog, render } = await import('../src/index.js');

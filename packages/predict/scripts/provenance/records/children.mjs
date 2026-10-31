@@ -17,6 +17,18 @@ const D7 =
 const NO_16_3 =
   'No dusthana rule (owner O16: its trigger would be 16.2b) and no combustion rule for the 5th lord (16.3 is must-not-use, OQ-DT-17).';
 
+const VARGOTTAMA_DISPUTE = [
+  {
+    id: 'OQ-DT-6',
+    choice: 'no vargottama match for a debilitated or enemy-sign graha',
+    why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
+  },
+];
+const VARGOTTAMA_NOTE =
+  "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when the planet is debilitated or in an enemy's sign in the birth chart, because that would contradict the weakness already counted; this is our choice and is open to review.";
+const VARGOTTAMA_EDITORIAL =
+  "Vargottama is read from the D9 (BJ 1.14a), not the D7; the match is added in the lagna frame only. Editorial choice (OQ-DT-6): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.";
+
 /** @type {import('./personality.mjs').RECORDS} */
 export const RECORDS = [
   {
@@ -159,6 +171,27 @@ export const RECORDS = [
       'Parashara’s verse ties a strong lord of the fifth house to a count of children. This report takes from it only that a strong fifth lord supports children’s matters, which is our inference, and never a count.',
     sources: ['BPHS 16.12'],
     interpretation: `Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5). Editorial: 16.12 gives only a count ('bahavaḥ putrāḥ'), and the children reading of a strong 5th lord is an inference from it (review V7, V8, as 24.50); the text never states a number or a sex.`,
+  },
+  // ------------------------------------------------------------------ children: vargottama (section 3.3)
+  {
+    rule: 'children.bhavesh.vargottama@1',
+    family: 'bhavesh',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn: VARGOTTAMA_NOTE,
+    sources: ['BJ 1.14'],
+    interpretation: `Emitted by the framework (frames/dedupe.ts applyVargottama, decision-tables.md section 3.3 item 2), not by a rule function: when the 5th lord (lagna frame) has the same sign in D9 and D1, one dignity-rung 'supports' match with base facts {(lord, D1), (lord, D9)} is added to the lagna frame. BJ 1.14a calls vargottama navamshas auspicious. No match when the D1 dignity is debilitated or enemy (OQ-DT-6); the graha is still listed. ${VARGOTTAMA_EDITORIAL}`,
+    disputes: VARGOTTAMA_DISPUTE,
+  },
+  {
+    rule: 'children.karaka.vargottama@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn: `${VARGOTTAMA_NOTE} When Jupiter, the significator of children, also rules your fifth house, it is counted once, as the fifth lord.`,
+    sources: ['BJ 1.14', 'BPHS 32.34'],
+    interpretation: `As children.bhavesh.vargottama@1, for Jupiter, the only kāraka (32.34). If Jupiter is also the 5th lord (Leo and Scorpio lagnas), the match counts under bhavesh only and Jupiter is listed there (section 2.3(b): once per graha, in its highest input). ${VARGOTTAMA_EDITORIAL}`,
+    disputes: VARGOTTAMA_DISPUTE,
   },
   {
     rule: 'children.bhava.dasha-of-5th-lord-or-occupant@1',

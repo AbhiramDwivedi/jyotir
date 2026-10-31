@@ -570,6 +570,43 @@ describe('section 2.3(b): vargottama refs are per input', () => {
   });
 });
 
+describe('section 2.3(b): a graha’s vargottama goes to its highest role only', () => {
+  // Leo lagna: Jupiter lords the 5th (Sagittarius) and is the karaka, vargottama in own sign.
+  const C: ChartSpec = {
+    lagna: SIGN.Leo,
+    planets: { Jupiter: { sign: SIGN.Sagittarius, dignity: 'own' } },
+    d9: { lagna: SIGN.Aries, signs: { Jupiter: SIGN.Sagittarius } },
+  };
+  const CH = (vargottama: DomainSpec['vargottama']) =>
+    spec({
+      domain: 'children',
+      houses: [5],
+      karakas: ['Jupiter'],
+      table: table('children', { L: d1('bhavesh'), K: d1('karaka') }),
+      vargottama,
+    });
+  const vgMatches = (e: DomainEvaluation) =>
+    e.stated.families
+      .flatMap((f) => [...f.because, ...(f.countedUnder ?? [])])
+      .filter((m) => m.ruleId.endsWith('vargottama'));
+
+  it('the highest input has a ref: one match, there', () => {
+    const e = run(CH(vargottamaRefs('children')), [], C);
+    expect(ids(vgMatches(e))).toEqual(['children.bhavesh.vargottama']);
+    expect(ids(verdict(e, 'bhavesh').because)).toEqual(['children.bhavesh.vargottama']);
+    expect(verdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
+    expect(verdict(e, 'karaka').vargottama).toBeUndefined();
+  });
+
+  it('the highest input has no ref: listed there, no match, no fall to a lower input', () => {
+    const e = run(CH({ K: vargottamaRefs('children').K }), [], C);
+    expect(vgMatches(e)).toEqual([]);
+    expect(verdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
+    expect(verdict(e, 'karaka').vargottama).toBeUndefined();
+    expect(verdict(e, 'karaka').because).toEqual([]);
+  });
+});
+
 describe('section 2.4: V3/semantic/karakas/per-karaka-1..3', () => {
   const CH = spec({
     domain: 'children',
