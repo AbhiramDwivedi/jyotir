@@ -153,7 +153,10 @@ describe('M6a tables against the spec text', () => {
     const rows = tableAfter(heading);
     // Id | Condition | State | Wording | Principle encoded (section 5): the reader wording has its
     // own column, so the state cell is the state alone. The wording is presentation, not compared.
-    expect(rows.every((r) => r.length === 5), heading).toBe(true);
+    expect(
+      rows.every((r) => r.length === 5),
+      heading,
+    ).toBe(true);
     expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
       rows.map(([id, cond, state, , principle]) => [id, cond, state, principle]),
     );
