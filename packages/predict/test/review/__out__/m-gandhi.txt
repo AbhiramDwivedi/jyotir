@@ -410,4 +410,4 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the first house from your lagna, the fourth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna, the Moon and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it and the aspect of Jupiter set it aside (BPHS 80.47).
 
-Content en@0.4.1-r3; as of 1890-01-01.
+Content en@0.4.1-r4; as of 1890-01-01.

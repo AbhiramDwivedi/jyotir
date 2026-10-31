@@ -369,4 +369,4 @@ Neither the classical rule nor the popular method finds mangal dosha in your cha
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.
 
-Content en@0.4.1-r3; as of 2026-10-20.
+Content en@0.4.1-r4; as of 2026-10-20.
