@@ -138,22 +138,20 @@ Left alone: `r2/review-fixes` (`agent-a3074357…`) and `C:\sw\horoscope-r1b`, w
 
 M6a.1 is the follow-up on the owner's decisions 1-10 on this report and on an independent review. It started from `069c70a`. The owner paused it while the Truss UI is fixed, and a new session resumes it from this section. Nothing is pushed.
 
-`m6a/domains` holds every merged item below. `pnpm verify` at 1696e46 (plus this section) is **not yet green**. Format, lint, typecheck, depcruise, the web build and budget, and pytest all pass. Vitest passed 8016 of 8018; the two failures were 5 s timeouts. In the last run they were `engine/test/facts.test.ts` "a point stays in its sign/nakshatra/pada…" and `places/test/places.test.ts` "shards are contiguous…". Run alone, these take about 1.0 s and 0.85 s and pass. Which tests time out changes from run to run under whole-suite load. Item 1 accepted the timeouts as they are, but the gate still needs one green run: run it on a quiet machine, or give those heavy tests explicit timeouts (that needs the owner to revisit item 1).
+Items 2 and 3 were merged into `m6a/domains` at `9631d68`. The review fixes F1-F8 follow, in "M6a.1 follow-up" at the end of this file. `pnpm verify` is green on `worktree-agent-a5d0b9477f3c3a269` at `203e539` (2026-10-31, 8056 vitest tests and 35 pytest tests, plus format, lint, typecheck, depcruise, the web build and budget).
 
-Items 2 and 3 are finished but **not merged**. They are on `wip/m6a1-items-2-3` (= `worktree-agent-a1651d978d62b36f2`, both at `29b7ee6`), in the worktree `.claude/worktrees/agent-a1651d978d62b36f2`. The branch is unreviewed and has not had a full `pnpm verify`. In its worktree these passed: predict vitest (7538 tests), the web tests (135), typecheck, lint and provenance `--check`.
-
-| #   | Item                                                     | Status                                       | Where                                                                                                         |
-| --- | -------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| 1   | Test timeouts accepted                                   | done (no change)                             | -                                                                                                             |
-| 2   | Twin factory and parity test                             | done on branch, **not merged, not reviewed** | `wip/m6a1-items-2-3`: `8e0b5fd`                                                                               |
-| 3   | OQ-DT-20: marriage and personality on subject-kind       | done on branch, **not merged, not reviewed** | `wip/m6a1-items-2-3`: `bbe201f` (subject first, @2), `30ad6e9` (merge of `612cbad`), `29b7ee6` (switch)       |
-| 4   | Review-output gate test, fired-id pin                    | done, merged                                 | `ecddc76`                                                                                                     |
-| 5   | Children vargottama L and K                              | done, merged                                 | `4eed6ee` and the §16.4 named tests `fb4e529`; merge `41d5404`                                                |
-| 6   | Health 12.3: one line per malefic                        | done, merged                                 | `b03199d`; merge `a354abf`                                                                                    |
-| 7   | §2.3(b) highest input                                    | done, merged                                 | `31509ea`; merge `41d5404`                                                                                    |
-| 8   | V18 e-text note                                          | done, merged                                 | `45b0e94`; merge `a354abf`                                                                                    |
-| 9   | Spec agent: defects, twins, OQ-DT-20, vargottama, 2.3(b) | done, merged                                 | `5ac014c`, `5c57108`; merge `612cbad`; prettier fix `1696e46`. Spec v0.4.0-draft, `docs/spec/review-M6a.1.md` |
-| 10  | Done criteria                                            | **in progress**                              | see "To finish M6a.1" below                                                                                   |
+| #   | Item                                                     | Status           | Where                                                                                                         |
+| --- | -------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1   | Test timeouts accepted                                   | done (no change) | -                                                                                                             |
+| 2   | Twin factory and parity test                             | done, merged     | `8e0b5fd`; in `m6a/domains` at `9631d68`                                                                      |
+| 3   | OQ-DT-20: marriage and personality on subject-kind       | done, merged     | `bbe201f`, `30ad6e9`, `29b7ee6`; in `m6a/domains` at `9631d68`                                                |
+| 4   | Review-output gate test, fired-id pin                    | done, merged     | `ecddc76`                                                                                                     |
+| 5   | Children vargottama L and K                              | done, merged     | `4eed6ee` and the §16.4 named tests `fb4e529`; merge `41d5404`                                                |
+| 6   | Health 12.3: one line per malefic                        | done, merged     | `b03199d`; merge `a354abf`                                                                                    |
+| 7   | §2.3(b) highest input                                    | done, merged     | `31509ea`; merge `41d5404`                                                                                    |
+| 8   | V18 e-text note                                          | done, merged     | `45b0e94`; merge `a354abf`                                                                                    |
+| 9   | Spec agent: defects, twins, OQ-DT-20, vargottama, 2.3(b) | done, merged     | `5ac014c`, `5c57108`; merge `612cbad`; prettier fix `1696e46`. Spec v0.4.0-draft, `docs/spec/review-M6a.1.md` |
+| 10  | Done criteria                                            | done             | see "M6a.1 follow-up" below                                                                                   |
 
 All other M6a.1 worktrees are merged and removed. `r2/review-fixes` and `C:\sw\horoscope-r1b` are not M6a's.
 
@@ -246,7 +244,7 @@ Two effects the owner expected did not appear on the nine charts, and no fixture
 - Venus's dignity is kept when Venus is only the 7th lord's companion.
 - Marriage occupant matches move under bhavesh.
 
-### To finish M6a.1 (resume here)
+### To finish M6a.1 (as planned; see the follow-up below for what was done)
 
 1. Get an independent review (`kit:reviewer`, opus) of `612cbad..29b7ee6` on `wip/m6a1-items-2-3`.
 2. Merge the branch into `m6a/domains`. It lacks only the test-only commits `fb4e529` and `1696e46`.
@@ -265,3 +263,28 @@ Owner decisions open:
 - Is item 8's education record in scope?
 - Should children K cite BPHS 32.34, not PD 15.17?
 - Independent fixtures for children vargottama.
+
+### M6a.1 follow-up (review fixes F1-F8)
+
+These are on `worktree-agent-a5d0b9477f3c3a269`, from `9631d68`. `pnpm verify` is green at `203e539`: 8056 vitest tests and 35 pytest tests, plus format, lint, typecheck, depcruise, the web build and budget. The content version is now `en@0.4.1-r4` (`203e539`).
+
+- **F8** (`834cdbd`): the root `vitest.config.ts` sets `testTimeout: 20_000`. The whole-suite 5 s timeouts of item 1 no longer fail the gate.
+- **F6** (`d4aee35`): the unused `'base-fact'` counting mode, `CountingMode` and `DomainSpec.counting` are removed. `splitSameGraha` stays exported, as `family.test.ts` and `mutation-gaps.test.ts` still test it. The stale `KarakaMode` comment in `src/domain/spec.ts` and `docs/spec/contracts.ts:432` are not touched.
+- **F2** (`4c73e09`, `d6f8d9d`): `src/domain/evaluate.ts` counts in two passes per frame. A subject that holds no role in the frame (not the lord of a domain house there, not a karaka) ranks the bhava input above karaka and yoga. New test `V3/semantic/counting/no-role-to-bhava-1`. The children test is now `no-role-to-bhava-2` and is inverted. Decision tables §2.2 and §16.6 and `review-M6a.1.md` decision 8 are updated; table versions are not bumped. **This reverses the direction of owner example O2** (K over B for a no-role planet).
+  - m-gandhi, marriage (MAR-99 mixed, unchanged): the house line "Jupiter occupies the seventh house from your lagna… (BPHS 11.14)" is back under "Seventh house, from the lagna". The K line "Jupiter is also read from Venus…" becomes the counted-under line. The summary loses "Affection and the pleasures of married life are well supported."
+  - No other chart or domain state changes.
+- **F1** (`31dc234`): in `collapseAlternatives`, an alternative group varies at most one named planet, and the lord slot lists every lord. Tests: `r1a.test.ts` 'R1a S11'.
+  - synthetic-a-window gains the dropped lord in three lines: marriage D9 "Saturn or Jupiter, lord of the seventh house of your navamsa…", career "Saturn or Mars, lord of the tenth house from your lagna…", wealth "Jupiter or Venus, lord of your eleventh house from your lagna…".
+- **F3** (`d2f32ba`): five malefic-companion texts (health lord, career 10th lord, children 5th lord, wealth 2nd lord and 11th lord in trika) explain the companion's nature, not the lord's. `collapseAlternatives` counts the companion slot only when the text prints it, and a separate line no longer splits its rule's group. Tests in `semantic-health.test.ts` and `r1a.test.ts` S4.
+  - m-gandhi: career, the Moon 10th-lord line loses the waning-Moon clause and its bridge. Wealth (Mars 2nd lord), health (Venus lagna lord) and children (Mars 5th lord from the Moon) gain the "Mercury, in the company of…" clause.
+  - indira-gandhi, wealth: the Sun 2nd-lord line gains the Mercury clause.
+  - synthetic-a-window: in wealth, the clause moves from the Mercury line to the Sun line, and a Moon-frame Jupiter alternative line with the clause is added. In health (Mercury lagna lord) and children (Mercury 5th lord, both frames) the clause goes.
+  - synthetic-a: health, the Mercury lagna-lord line loses the clause and bridge.
+  - synthetic-b: career, three Mercury 10th-lord lines lose the clause and bridge. In wealth, Venus 11th lord and the Sun 2nd lord (Moon frame) gain the Mercury clause. In children, Mars 5th lord (both frames) gets a separate line with the Mercury clause beside the "more than one malefic" collapse line; `collapseLowerRung` keeps the nature-reason match out of the group.
+  - synthetic-c: Mercury 2nd lord from the Moon (wealth) and 5th lord from the Moon (children) lose the clause and bridge.
+  - Not fixed: `career.karaka.with-malefic@1` and `education.karaka.with-malefic@1` still explain the subject with `{nature}`. They are right today only because the subject there is Mercury.
+- **F4** (`9eea1ea`): `twins.test.ts` checks that each twin's `exceptionOf` names its own domain.
+- **F5** (`7f7a0bd`): `V3/semantic/counting/venus-companion-1` covers the first unobserved effect: Venus as the 7th lord's benefic companion keeps its own dignity match under K. No marriage rule can make Venus a malefic companion.
+- **F7** (`0a3d888`): every same-graha counted-under line names the heading it is read under and how the planet stands there, e.g. "The Moon also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here." The dashamsa frame label is cut before its parenthetical note. All 53 such lines on the nine charts change wording only; m-gandhi marriage reads "Jupiter also occupies the seventh house…". New test for the aspect wording in `r1a.test.ts`.
+
+Still open: the second unobserved effect (marriage occupant matches move under bhavesh) has no fixture, and F2 now sends a no-role occupant to bhava instead. The owner decisions listed above remain open.
