@@ -1,0 +1,164 @@
+{
+  "rule": "children.karaka.jupiter-dignified@1",
+  "verse": "BPHS 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.34 Jupiter is the 5th's karaka; dignity from the standard tables. Jupiter exalted in Cancer.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Sagittarius 5 is in its moolatrikona (0-10), which is its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Sagittarius 15 is just past the moolatrikona range (0-10) but still Jupiter's own sign: dignified.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Sagittarius 15",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Aries (Mars's sign, a friend): neither own, exalted nor moolatrikona. Sun at Aries 5 is 15 degrees away (beyond the orb of 11), so not combust either.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 20",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Capricorn is Jupiter's debilitation: the dignified rule must not fire.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "With no birth time Jupiter's sign dignity is still known (it needs no lagna; spec CHI-00 'L favourable, K favourable' with the lagna frame unavailable): the rule fires.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

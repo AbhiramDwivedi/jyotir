@@ -1,0 +1,192 @@
+{
+  "rule": "children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1",
+  "verse": "BPHS 16.1b-2a, 24.53a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 16.1b-2a 'the 5th lord in the 5th': full happiness from children. Aries lagna, 5th = Leo, lord Sun; Sun at Leo 12 is in its own 5th house (a trikona).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 12",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.1b-2a 'in a kendra or trikona' (va read as 'or', spec 14.6). Aries lagna, 5th lord Sun; Sun in Libra is the 7th house, a kendra.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "16.1b-2a trikona. Aries lagna, 5th lord Sun in Sagittarius = house 9, a trikona.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The 5th lord one sign past its own house is the 6th, neither kendra nor trikona (a dusthana; O16 drops the dusthana rule): nothing fires. Aries lagna, Sun in Virgo.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The 2nd house is not a kendra or trikona; the 5th lord in the 2nd is a different rule (children.bhavesh.5th-lord-in-2nd, 24.50). Aries lagna, Sun in Taurus (house 2): nothing from this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.11 declare also from the Moon. Moon in Taurus, so the 5th from the Moon is Virgo, lord Mercury. Mercury in Leo is the 4th from Taurus, a kendra: one match on the 5th lord Mercury. (Sun in Aries is the lagna-frame 5th lord and would also fire in the lagna frame, which is not under test.)",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Taurus 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-7",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Spec 3.2: the Moon frame is still evaluated without a birth time ('Moon-sign reading'); it needs only the Moon's sign. Same planets as the previous case, lagna null: Mercury, the 5th lord from the Moon, in the 4th from the Moon (kendra).",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Taurus 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

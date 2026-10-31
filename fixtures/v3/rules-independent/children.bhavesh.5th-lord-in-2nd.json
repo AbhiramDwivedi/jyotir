@@ -1,0 +1,136 @@
+{
+  "rule": "children.bhavesh.5th-lord-in-2nd@1",
+  "verse": "BPHS 24.50 (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.50 the 5th lord in the 2nd. Aries lagna, 5th = Leo, lord Sun; Sun in Taurus = house 2.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "One sign past the 2nd. Aries lagna, Sun in Gemini = house 3: the rule does not fire.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "One sign before the lagna: Aries lagna, Sun in Pisces = house 12, not the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Cancer 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A graha holding two roles. Taurus lagna: the 2nd is Gemini and the 5th is Virgo, both ruled by Mercury. Mercury at Gemini 20 is the 5th lord in the 2nd house: fires on Mercury.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Gemini, 5th from the Moon = Libra, lord Venus; the 2nd from the Moon is Cancer, where Venus stands: fires on Venus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

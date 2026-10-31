@@ -1,0 +1,80 @@
+{
+  "rule": "children.bhavesh.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a vargottama (D1 sign = D9 sign). Aries lagna, 5th lord Sun at Aries 2: movable sign, first navamsha is Aries itself: vargottama; exalted, so not debilitated or enemy: the match is added. (Inferred rule id: the spec names children vargottama only through 3.3.)",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 2",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun at Aries 10: navamsha index 3 (10/3.33), counted from Aries it is Cancer, not Aries: not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.vargottama/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 3.3 policy: the Sun at Libra 2 is vargottama (movable sign, first navamsha) but debilitated, so no vargottama match is added; it is still listed in FamilyVerdict.vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 2",
+          "Moon": "Taurus 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

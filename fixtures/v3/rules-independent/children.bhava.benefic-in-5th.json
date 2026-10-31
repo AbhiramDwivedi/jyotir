@@ -1,0 +1,139 @@
+{
+  "rule": "children.bhava.benefic-in-5th@1",
+  "verse": "BPHS 11.14, 24.53a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhava.benefic-in-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 a house with benefics prospers; 11.6 the 5th is the house of children (spec 14.2: B is supports-only, one match per benefic). Aries lagna, so the 5th is Leo. Jupiter (Leo 12) and Venus (Leo 20) are natural benefics (BPHS 3.11) occupying it: one supports match each. Mercury (Taurus) is not in Leo.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Leo 12",
+          "Venus": "Leo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-in-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 needs benefics in the 5th. Aries lagna, 5th = Leo. Occupants: Mars and Saturn (malefic), Mercury (with Mars in the same sign, so malefic by BPHS 3.11 'krurah krurayuto budhah') and the Moon at Leo 10, 190 degrees ahead of the Sun at Aquarius 0 (waning, krishna paksha, malefic). Jupiter (Pisces) and Venus (Taurus) are benefics but outside the 5th. No benefic occupant, so nothing fires; malefic occupants are not a B rule (24.53b excluded).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 0",
+          "Moon": "Leo 10",
+          "Mars": "Leo 20",
+          "Mercury": "Leo 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Leo 25",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-in-5th/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.11 results are declared from the Moon too (spec 3.2). Moon frame: Moon in Gemini, so the 5th from the Moon is Libra, where Venus (benefic) stands: one match. Jupiter in Leo is the lagna-frame 5th (Aries lagna) but the 3rd from the Moon, so it must not count in this frame.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Leo 12",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-in-5th/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 Mercury is gentle unless joined with a cruel graha. Aries lagna, Mercury alone in Leo (the 5th), 130 degrees from the Sun, with no malefic in Leo: benefic, one supports match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.benefic-in-5th/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 14.3 CHI-00 and 16.4: with no birth time the lagna frame is unavailable and the lagna-frame rule cannot count houses from the lagna (TIME_UNKNOWN), so the result is insufficient. Same planets as the previous case, lagna null.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Gemini 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
