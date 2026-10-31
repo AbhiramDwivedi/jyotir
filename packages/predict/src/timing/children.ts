@@ -20,13 +20,13 @@ export const CHILDREN_TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_5TH_LORD,
     family: 'bhava',
     provenanceRef: draftRef('children.bhava.dasha-of-5th-lord-or-occupant', 'BPHS', '48.4a'),
-    cites: ['BPHS 48.4a', 'BPHS 48.8', 'BJ 20.11'],
+    cites: ['BPHS 48.4a', 'BPHS 48.8', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_JUPITER,
     family: 'karaka',
     provenanceRef: draftRef('children.karaka.dasha-of-jupiter', 'BPHS', '32.34'),
-    cites: ['BPHS 32.34', 'BPHS 70.3', 'BJ 20.11'],
+    cites: ['BPHS 32.34', 'BPHS 70.3', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
 ];
 

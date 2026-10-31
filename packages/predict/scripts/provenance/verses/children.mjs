@@ -150,8 +150,10 @@ export const SHOWN = {
     en: 'In an odd sign the saptāṃśas are counted from the sign itself; in an even sign, from the 7th sign onward.',
     omitted: true,
   },
+  // Review V8: no sex or number in the shown text. 'putra' is read as "children" (OQ-DT-17), as
+  // in 16.1, 16.7 and 16.8; the full translation stays in translationEn.
   'BPHS 7.2': {
-    en: '… in the saptamāṃśa, consideration of sons, grandsons and the like.',
+    en: '… in the saptamāṃśa, consideration of children …',
     omitted: true,
   },
   'BPHS 16.1': {
@@ -171,12 +173,13 @@ export const SHOWN = {
     omitted: true,
   },
   'BPHS 24.50': { en: 'With the 5th lord in the 2nd …', omitted: true },
+  // 'putravān naraḥ' states having sons, a sex and an outcome: only the condition is shown.
   'BPHS 24.53': {
-    en: 'With the 5th lord in the 5th, joined by a benefic, the man has sons.',
+    en: 'With the 5th lord in the 5th, joined by a benefic …',
     omitted: true,
   },
   'BPHS 24.55': {
-    en: 'With the 5th lord in the 7th, the person is … possessed of happiness from sons and the like …',
+    en: 'With the 5th lord in the 7th, the person is … possessed of happiness from children …',
     omitted: true,
   },
   'BPHS 32.33': { en: 'Know the son from the 5th …', omitted: true },

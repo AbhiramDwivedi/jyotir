@@ -8,9 +8,22 @@ import { describe, expect, it } from 'vitest';
 import type { FamilyState } from '@jyotir/engine';
 import { CHILDREN_TABLE } from '../src/decision/tables/children.js';
 import { CHILDREN } from '../src/domain/specs/children.js';
-import { RULES, countedUnderKey, decide, evaluateDomain, validateTable } from '../src/index.js';
+import { NORTH_INDIAN_V1 } from '@jyotir/engine';
+import type { IsoDate } from '@jyotir/engine';
+import {
+  RULES,
+  buildReport,
+  catalog,
+  countedUnderKey,
+  decide,
+  evaluateDomain,
+  render,
+  renderImpact,
+  validateTable,
+} from '../src/index.js';
 import type { DomainEvaluation } from '../src/index.js';
 import { SIGN, chart } from './helpers.js';
+import { childrenProblems } from './lint-children.js';
 import type { ChartSpec } from './helpers.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
@@ -91,6 +104,13 @@ describe('children decision rows (16.4), through the real table', () => {
     expect(state('nccn')).toBe('challenging');
     expect(state('ncnc')).toBe('challenging');
   });
+  it('V3/semantic/children/lean-challenging-1 is worded "may need patience" (section 14.3)', () => {
+    const cat = catalog('en');
+    const args = { gender: 'unspecified', clauses: 'Jupiter is under strain' };
+    const text = render(cat, 'row.CHI-98c', args).text;
+    expect(text).toMatch(/may need patience/);
+    expect(`${text} ${renderImpact(cat, 'row.CHI-98c', args).text}`).not.toMatch(/delay|effort/i);
+  });
 });
 
 describe('V3/semantic/supports-only/validator-1 (D6) for children', () => {
@@ -163,6 +183,30 @@ describe('unknown birth time gives CHI-00 (insufficient)', () => {
     const e = evaluate({ lagna: null, planets: QUIET });
     expect(e.stated.decisionRow).toBe('CHI-00');
     expect(e.stated.state).toBe('insufficient');
+  });
+  it('the 5th-from-Jupiter rules read no lagna, yet CHI-00 still decides without one', () => {
+    // Jupiter in Leo: the 5th sign from it is Sagittarius, where Venus (benefic) and Mars
+    // (malefic) sit. The count is from Jupiter (section 14.2), so K has matches without a lagna,
+    // as marriage's 7th from Venus does; the row is still CHI-00.
+    const e = evaluate({
+      lagna: null,
+      planets: { ...QUIET, Venus: 'Sagittarius 12', Mars: 'Sagittarius 10' },
+    });
+    const k = e.stated.families.find((x) => x.family === 'karaka' && x.frame === 'lagna');
+    expect(k?.because.map((m) => m.ruleId).sort()).toEqual([
+      'children.karaka.benefic-in-5th-from-jupiter',
+      'children.karaka.malefic-in-5th-from-jupiter',
+    ]);
+    expect(e.stated.decisionRow).toBe('CHI-00');
+    expect(e.stated.state).toBe('insufficient');
+  });
+  it('the 5th lord strength rule is unevaluated: FACT_NOT_COMPUTED (owner O3)', () => {
+    const e = evaluate({ lagna: 'Cancer 10', planets: QUIET });
+    const u = e.stated.families
+      .flatMap((f) => f.unevaluated ?? [])
+      .filter((x) => x.ruleId === 'children.strength.5th-lord-strong');
+    expect(u.length).toBeGreaterThan(0);
+    for (const x of u) expect(x.code).toBe('FACT_NOT_COMPUTED');
   });
 });
 
@@ -239,6 +283,7 @@ describe('V3/semantic/periods/children-wording-1 (D5)', () => {
     }).text;
     expect(w).toMatch(/children's matters come to the fore/);
     expect(w).not.toMatch(/birth|conceive|conception|pregnan|arrival|\bage\b/i);
+    expect(childrenProblems(w, true)).toEqual([]);
   });
 });
 
@@ -305,5 +350,56 @@ describe('D7 as the varga input N (owner O8, O10)', () => {
     expect(RULES.filter((r) => r.domain === 'children').map((r) => r.id)).not.toContain(
       expect.stringMatching(/dusthana/),
     );
+  });
+});
+
+describe('the 5th lord with a malefic names the lord, never the lord twice (audit item 1)', () => {
+  /**
+   * Capricorn lagna: the 5th is Taurus, so Venus is the 5th lord; Saturn and Mars are natural
+   * malefics (BPHS 3.11). Venus in Aries with one, then two of them.
+   */
+  const lines = (extra: Partial<PositionSpec['planets']>): string[] => {
+    const r = buildReport(
+      positionsChart({
+        lagna: 'Capricorn 10',
+        planets: {
+          Sun: 'Gemini 15',
+          Moon: 'Libra 20',
+          Mars: 'Virgo 10',
+          Mercury: 'Gemini 5',
+          Jupiter: 'Leo 10',
+          Saturn: 'Libra 10',
+          Rahu: 'Cancer 5',
+          Venus: 'Aries 10',
+          ...extra,
+        },
+      }),
+      NORTH_INDIAN_V1,
+      'en',
+      { asOf: '2026-10-20' as IsoDate, gender: 'unspecified' },
+    );
+    if (!r.ok) throw new Error('no report');
+    const d = r.value.domains.find((x) => x.domain === 'children');
+    return (d?.families ?? [])
+      .flatMap((f) => f.lines)
+      .filter((l) => l.ruleKey === 'children.bhavesh.5th-lord-with-malefic@1')
+      .filter((l) => l.match.frame === 'lagna')
+      .map((l) => l.text.text);
+  };
+  const doubled = /\b([A-Z][a-z]+)( shares a sign with| and|,) \1\b/;
+  it('one malefic: the line is about Venus as 5th lord sharing a sign with a malefic', () => {
+    const t = only(lines({ Saturn: 'Aries 12' }));
+    expect(t).toMatch(
+      /^Venus, lord of the fifth house from your lagna, shares a sign with a malefic\./,
+    );
+    expect(t).not.toMatch(doubled);
+  });
+  it('two malefics, said together: the lord is named once and no planet repeats', () => {
+    const t = lines({ Saturn: 'Aries 12', Mars: 'Aries 20' });
+    expect(t).toHaveLength(1);
+    expect(only(t)).toMatch(
+      /^Venus, lord of the fifth house from your lagna, shares its sign with more than one malefic/,
+    );
+    expect(only(t)).not.toMatch(doubled);
   });
 });

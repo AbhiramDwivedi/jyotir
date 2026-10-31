@@ -1,7 +1,8 @@
 /** Decision tables: transcription, validator findings, first-match semantics, properties. */
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import type { FamilyState, TableContext } from '../src/index.js';
+import type { DecisionTable, FamilyState, TableContext } from '../src/index.js';
+import { CHILDREN_TABLE } from '../src/decision/tables/children.js';
 import { tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
@@ -109,6 +110,66 @@ describe('transcription against the spec text', () => {
     );
     for (const r of table.rows)
       for (const f of r.fixtures) expect(section8, `${r.id} ${f}`).toContain(f);
+  });
+});
+
+/** The M6a tables: [rows heading, table, fixtures heading] (decision-tables.md sections 11-16). */
+const M6A: readonly (readonly [string, DecisionTable<string>, string])[] = [
+  ['### 14.3 Rows', CHILDREN_TABLE, '### 16.4 Children'],
+];
+
+/**
+ * Rows whose spec principle cell is known to be short of the row's label: CHI-05's cell (section
+ * 14.3) is a mirror of the editorial CHI-04 worded "delay or effort" (16.7), but states neither the
+ * editorial label nor 16.7. The table keeps basis editorial and the 16.7 cite; drop the entry once
+ * the spec cell is fixed.
+ */
+const SPEC_CELL_GAPS = new Set(['CHI-05']);
+
+describe('M6a tables against the spec text', () => {
+  it.each(M6A)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
+    const rows = tableAfter(heading);
+    // A state cell may add the reader wording ('challenging, worded "..."'); the state is the word before it.
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
+      rows.map(([id, cond, state, principle]) => [
+        id,
+        cond,
+        state?.replace(/, worded ".*"$/, ''),
+        principle,
+      ]),
+    );
+  });
+
+  it.each(M6A)('%s: every cited verse appears in the row text', (_h, table) => {
+    for (const r of table.rows.filter((row) => !SPEC_CELL_GAPS.has(row.id)))
+      for (const ref of r.principle) {
+        const num = ref.replace(/^(BPHS|BJ|PD) /, '');
+        expect(r.principleText, `${r.id} ${ref}`).toContain(num);
+      }
+  });
+
+  it.each(M6A)('%s: basis label follows the row text', (_h, table) => {
+    const structuralStates = new Set([
+      'no-indication',
+      'leans-favourable',
+      'leans-challenging',
+      'mixed',
+    ]);
+    for (const r of table.rows.filter((row) => !SPEC_CELL_GAPS.has(row.id))) {
+      const expected = /editorial/i.test(r.principleText)
+        ? 'editorial'
+        : structuralStates.has(r.state) || r.principleText.startsWith('plan §6.4')
+          ? 'structural'
+          : 'classical';
+      expect(r.basis, r.id).toBe(expected);
+      if (r.basis === 'classical') expect(r.principle.length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(M6A)('%s: each row names exactly the fixtures section 16 gives it', (_h, table, fx) => {
+    const named = tableAfter(fx).map(([row, id]) => [row, (id ?? '').replace(/`/g, '')] as const);
+    for (const r of table.rows)
+      expect(r.fixtures, r.id).toEqual(named.filter(([row]) => row === r.id).map(([, id]) => id));
   });
 });
 
