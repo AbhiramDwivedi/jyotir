@@ -25,11 +25,12 @@ import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import { evaluateFamily } from '../family/evaluate.js';
 import { evaluatePerKaraka } from '../family/karakas.js';
+import { baseFactKey } from '../family/order.js';
 import { splitSameGraha } from '../family/same-graha.js';
 import type { Role, VargottamaRuleRef } from '../frames/dedupe.js';
 import { applyVargottama, moonMergesIntoLagna } from '../frames/dedupe.js';
 import { combineVarga, mergeD1 } from '../frames/merge.js';
-import type { FactsView, Rule } from '../types.js';
+import type { FactsView, Rule, RuleKind } from '../types.js';
 import { isInsufficient, ruleKey } from '../types.js';
 import type { DomainSpec } from './spec.js';
 
@@ -43,6 +44,13 @@ const FRAME_ORDER: readonly Frame[] = ['lagna', 'moon', 'D7', 'D9', 'D10'];
  * highest input, e.g. under bhavesh when it is both lord and karaka).
  */
 export type CountedUnderReason = 'vargottama' | 'same-graha';
+
+/** The higher match a moved match is counted under. */
+export interface CountedUnderBy {
+  readonly match: RuleMatch;
+  readonly family: FamilyId;
+  readonly house?: HouseNumber;
+}
 
 /** Identifies a match within one segment: its family, frame, rule and base facts. */
 export const countedUnderKey = (m: RuleMatch): string =>
@@ -58,6 +66,11 @@ export interface SegmentEvaluation {
   readonly decisionRow: string;
   /** The reason behind every match in a family's `countedUnder`, by countedUnderKey. */
   readonly countedUnderReasons: ReadonlyMap<string, CountedUnderReason>;
+  /**
+   * For a 'same-graha' move, by countedUnderKey: the higher input's match it is counted under
+   * (section 2.2 item 3), and that input's house in a several-house domain.
+   */
+  readonly countedUnderBy: ReadonlyMap<string, CountedUnderBy>;
 }
 
 export interface DomainEvaluation {
@@ -65,6 +78,65 @@ export interface DomainEvaluation {
   /** The stated segment's evaluation (the one whose verdict is `verdict.state`). */
   readonly stated: SegmentEvaluation;
   readonly segments: Segmented<SegmentEvaluation>;
+  /**
+   * Table inputs whose reading changes within the birth-time window (plan section 7, owner O8):
+   * the input's state or any of its families' matches (counted, outweighed, counted under or
+   * unevaluated) differ between segments, or, for a varga input, the varga lagna does. In
+   * table input order. An uncertain time never makes such an input insufficient: each segment
+   * is judged on its own chart; only an unknown time (no lagna) does, through the rules.
+   */
+  readonly timeSensitiveInputs: readonly string[];
+}
+
+/** Table inputs whose reading differs between the segments of a birth-time window. */
+export function timeSensitiveInputs(
+  spec: DomainSpec,
+  segments: readonly SegmentEvaluation[],
+  vargaLagnas: readonly Partial<Record<Frame, number | undefined>>[],
+): string[] {
+  const sig = (m: RuleMatch): string => JSON.stringify([ruleKey(m), m.frame, m.facts, m.baseFacts]);
+  const familySig = (e: SegmentEvaluation, slot: Slot, frame: Frame): string => {
+    const f = e.families.find(
+      (x) => x.family === slot.family && x.frame === frame && x.house === slot.house,
+    );
+    if (!f) return '';
+    return JSON.stringify([
+      f.state,
+      f.because.map(sig),
+      (f.overriddenBy ?? []).map(sig),
+      (f.countedUnder ?? []).map(sig),
+      (f.unevaluated ?? []).map((u) => [u.ruleId, u.code]),
+    ]);
+  };
+  const out: string[] = [];
+  for (const [sym, inp] of Object.entries(spec.table.inputs)) {
+    const fams = inp.kind === 'd1' ? [inp.family] : inp.families;
+    const frames: readonly Frame[] = inp.kind === 'd1' ? ['lagna', 'moon'] : [inp.varga];
+    const house = inp.house ?? spec.houses[0];
+    const signature = (e: SegmentEvaluation, i: number): string =>
+      JSON.stringify([
+        e.inputs[sym],
+        inp.kind === 'd1' ? null : (vargaLagnas[i]?.[inp.varga] ?? null),
+        fams.flatMap((family) =>
+          frames.map((frame) =>
+            familySig(
+              e,
+              {
+                slot: '',
+                family,
+                ...((family === 'bhava' || family === 'bhavesh') && spec.houses.length > 1
+                  ? { house }
+                  : {}),
+              },
+              frame,
+            ),
+          ),
+        ),
+      ]);
+    const first = segments[0] ? signature(segments[0], 0) : '';
+    if (segments.some((e, i) => signature(e, i) !== first)) out.push(sym);
+  }
+  return out;
 }
 
 type Bucket = { matches: RuleMatch[]; unevaluated: UnevaluatedRule[] };
@@ -149,24 +221,51 @@ export function evaluateSegment(
     }
   }
 
-  // Section 3.3: vargottama, in the D1 lagna frame. Roles: each lord input, then the karakas;
-  // the rule refs are keyed by table input, so map each input to its slot.
+  const ruleById = new Map(rules.map((r) => [r.id, r]));
   const vgRules: Record<string, VargottamaRuleRef> = {};
   for (const [sym, ref] of Object.entries(spec.vargottama)) {
     const inp = spec.table.inputs[sym];
     if (inp?.kind === 'd1') vgRules[slotOf(spec, inp.family, inp.house)] = ref;
   }
-  const roles: Role[] = [];
-  for (const { slot, house } of lordSlots) {
-    const lord = view.houseLord('lagna', house);
-    if (lord !== undefined) roles.push({ family: 'bhavesh', graha: lord, slot });
-  }
-  for (const graha of spec.karakas) roles.push({ family: 'karaka', graha, slot: 'karaka' });
-  const d9Dropped = new Map<string, RuleMatch[]>();
-  const listed = new Map<string, readonly Graha[]>();
-  // A domain without a D9 frame (personality) still gets the D1 vargottama
-  // finding: the D9 chart is read only to see which grahas are vargottama.
-  {
+  const vgIds = new Set(Object.values(spec.vargottama).map((r) => r.ruleId));
+  const countedUnder = new Map<string, readonly RuleMatch[]>();
+  const countedUnderReasons = new Map<string, CountedUnderReason>();
+  const countedUnderBy = new Map<string, CountedUnderBy>();
+  const slotInfo = new Map(slots.map((x) => [x.slot, x]));
+  const byOf = (match: RuleMatch, slot: string): CountedUnderBy => {
+    const info = slotInfo.get(slot);
+    const house = info?.house;
+    return {
+      match,
+      family: info?.family ?? 'bhavesh',
+      ...(spec.houses.length > 1 && house !== undefined ? { house } : {}),
+    };
+  };
+  const moveUnder = (slot: string, frame: Frame, moved: readonly RuleMatch[]): void => {
+    if (moved.length === 0) return;
+    countedUnder.set(key(slot, frame), [...(countedUnder.get(key(slot, frame)) ?? []), ...moved]);
+  };
+
+  // Section 3.3: vargottama, in the D1 lagna frame. Roles: each lord input, then the karakas
+  // (the section 2.2 order); the rule refs are keyed by table input, so map each to its slot.
+  // 'subject-kind' (section 2.3(b)): one role per graha, the first whose input has a ref.
+  const vargottamaStep = (): void => {
+    const all: Role[] = [];
+    for (const { slot, house } of lordSlots) {
+      const lord = view.houseLord('lagna', house);
+      if (lord !== undefined) all.push({ family: 'bhavesh', graha: lord, slot });
+    }
+    for (const graha of spec.karakas) all.push({ family: 'karaka', graha, slot: 'karaka' });
+    const roles =
+      spec.counting === 'subject-kind'
+        ? all.filter((r, i) => {
+            const mine = all.filter((x) => x.graha === r.graha);
+            const chosen = mine.find((x) => vgRules[x.slot ?? x.family]) ?? mine[0];
+            return chosen === all[i];
+          })
+        : all;
+    // A domain without a D9 frame (personality) still gets the D1 vargottama
+    // finding: the D9 chart is read only to see which grahas are vargottama.
     const allD9 = slots.flatMap(({ slot }) => buckets.get(key(slot, 'D9'))?.matches ?? []);
     const vg = applyVargottama(view, roles, allD9, vgRules);
     for (const { slot } of slots) {
@@ -184,34 +283,82 @@ export function evaluateSegment(
       const gs = vg.listed[slot];
       if (gs) listed.set(slot, gs);
     }
-  }
+  };
+  const d9Dropped = new Map<string, RuleMatch[]>();
+  const listed = new Map<string, readonly Graha[]>();
 
-  // Review-M6a D1 (generalising sections 2.2 and 2.3(a)): a graha's condition counts once, in
-  // the highest input of the domain's counting order; an overlapping match lower down moves to
-  // countedUnder. Overlap is judged against every match a higher input emitted.
-  const levels = spec.counting.flatMap((f) =>
-    f === 'bhavesh' || f === 'bhava' ? spec.houses.map((h) => slotOf(spec, f, h)) : [f],
-  );
-  const countedUnder = new Map<string, readonly RuleMatch[]>();
-  const countedUnderReasons = new Map<string, CountedUnderReason>();
-  for (const frame of frames) {
-    const higher: RuleMatch[] = [];
-    for (const slot of levels) {
-      const b = buckets.get(key(slot, frame));
-      if (!b) continue;
-      const emitted = b.matches;
-      if (higher.length > 0) {
-        const split = splitSameGraha(emitted, higher);
-        b.matches = [...split.kept];
-        if (split.countedUnder.length > 0) countedUnder.set(key(slot, frame), split.countedUnder);
-        for (const m of split.countedUnder)
-          countedUnderReasons.set(countedUnderKey(m), 'same-graha');
+  if (spec.counting === 'base-fact') {
+    // Marriage and personality (section 2.2, last paragraph): vargottama first, then a karaka
+    // match sharing a base fact with any match a lord input emitted in the frame moves.
+    vargottamaStep();
+    for (const frame of frames) {
+      const higher: RuleMatch[] = [];
+      const higherSlot = new Map<RuleMatch, string>();
+      for (const slot of [...lordSlots.map((l) => l.slot), 'karaka']) {
+        const b = buckets.get(key(slot, frame));
+        if (!b) continue;
+        const emitted = b.matches;
+        if (higher.length > 0) {
+          const split = splitSameGraha(emitted, higher);
+          b.matches = [...split.kept];
+          moveUnder(slot, frame, split.countedUnder);
+          for (const m of split.countedUnder) {
+            countedUnderReasons.set(countedUnderKey(m), 'same-graha');
+            const keys = new Set(m.baseFacts.map(baseFactKey));
+            const by = higher.find((h) => h.baseFacts.some((x) => keys.has(baseFactKey(x))));
+            if (by) countedUnderBy.set(countedUnderKey(m), byOf(by, higherSlot.get(by) ?? ''));
+          }
+        }
+        higher.push(...emitted);
+        for (const m of emitted) higherSlot.set(m, slot);
       }
-      higher.push(...emitted);
     }
+  } else {
+    // Section 2.2 (the M6a domains): identity is (subject, kind); compared against every match
+    // a higher input emitted in the frame, including ones an exception later overrides. Then
+    // section 2.3(b) adds the vargottama matches (section 2.4, order of steps).
+    const kindOf = (m: RuleMatch): RuleKind | undefined =>
+      ruleById.get(m.ruleId)?.kind ?? (vgIds.has(m.ruleId) ? 'dignity' : undefined);
+    const identity = (m: RuleMatch): string | undefined => {
+      const kind = kindOf(m);
+      const subject = m.baseFacts[0].graha;
+      return kind === undefined || kind === 'combination' ? undefined : `${subject}|${kind}`;
+    };
+    const levels = [
+      ...lordSlots.map((l) => l.slot),
+      'karaka',
+      'yoga',
+      ...spec.houses.map((h) => slotOf(spec, 'bhava', h)),
+    ];
+    for (const frame of frames) {
+      const higher = new Map<string, CountedUnderBy>();
+      for (const slot of levels) {
+        const b = buckets.get(key(slot, frame));
+        if (!b) continue;
+        const emitted = b.matches;
+        const kept: RuleMatch[] = [];
+        const moved: RuleMatch[] = [];
+        for (const m of emitted) {
+          const id = identity(m);
+          const by = id === undefined ? undefined : higher.get(id);
+          if (by) {
+            moved.push(m);
+            countedUnderReasons.set(countedUnderKey(m), 'same-graha');
+            countedUnderBy.set(countedUnderKey(m), by);
+          } else kept.push(m);
+        }
+        b.matches = kept;
+        moveUnder(slot, frame, moved);
+        for (const m of emitted) {
+          const id = identity(m);
+          if (id !== undefined && !higher.has(id)) higher.set(id, byOf(m, slot));
+        }
+      }
+    }
+    vargottamaStep();
   }
   for (const [slot, dropped] of d9Dropped) {
-    countedUnder.set(key(slot, 'D9'), [...(countedUnder.get(key(slot, 'D9')) ?? []), ...dropped]);
+    moveUnder(slot, 'D9', dropped);
     for (const m of dropped) countedUnderReasons.set(countedUnderKey(m), 'vargottama');
   }
 
@@ -222,7 +369,6 @@ export function evaluateSegment(
       needed.add(slotOf(spec, f, inp.house));
   for (const k of buckets.keys()) needed.add(k.split('|')[0] ?? '');
 
-  const ruleById = new Map(rules.map((r) => [r.id, r]));
   const karakaOf = (m: RuleMatch): Graha | undefined =>
     ruleById.get(m.ruleId)?.karaka ??
     m.baseFacts.map((b) => b.graha).find((g): g is Graha => spec.karakas.includes(g as Graha));
@@ -300,6 +446,7 @@ export function evaluateSegment(
       state: decision.value.state,
       decisionRow: decision.value.row.id,
       countedUnderReasons,
+      countedUnderBy,
     },
     diagnostics,
   };
@@ -357,7 +504,13 @@ export function evaluateDomain(
 ): Result<DomainEvaluation> {
   const diagnostics: Diagnostic[] = [];
   const evals: TimeSegment<SegmentEvaluation>[] = [];
+  const vargaLagnas: Partial<Record<Frame, number | undefined>>[] = [];
   for (const seg of segmentFacts(facts)) {
+    vargaLagnas.push({
+      D7: seg.value.vargas.D7?.lagnaSign,
+      D9: seg.value.vargas.D9?.lagnaSign,
+      D10: seg.value.vargas.D10?.lagnaSign,
+    });
     const r = evaluateSegment(spec, rules, factsView(seg.value));
     if (!r.ok) return r;
     diagnostics.push(...r.diagnostics);
@@ -383,6 +536,11 @@ export function evaluateDomain(
       },
       stated: stated.value,
       segments,
+      timeSensitiveInputs: timeSensitiveInputs(
+        spec,
+        segments.map((s) => s.value),
+        vargaLagnas,
+      ),
     },
     diagnostics: dedupeDiagnostics(diagnostics),
   };

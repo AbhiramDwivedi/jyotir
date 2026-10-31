@@ -53,6 +53,7 @@ function when(out: string[], t: TimingReport): void {
 function domain(out: string[], d: DomainReport, timing: readonly TimingReport[]): void {
   out.push(`## ${d.title.text}: ${d.headline.text}`);
   if (d.timeSensitive) out.push(d.timeSensitive.text);
+  for (const t of d.timeSensitiveInputs ?? []) out.push(t.text);
   out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
   for (const t of timing) if (t.domain === d.domain) when(out, t);
   out.push(`▸ ${CHEVRON.why}`);

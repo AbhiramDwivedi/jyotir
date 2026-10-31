@@ -4,7 +4,7 @@
  * domain is a new DomainSpec file in domain/specs/, listed in domain/registry.ts (with its
  * rules, table and content); the evaluation and report code read only these fields.
  */
-import type { Domain, FamilyId, Frame, Graha, HouseNumber, NonEmpty } from '@jyotir/engine';
+import type { Domain, Frame, Graha, HouseNumber, NonEmpty } from '@jyotir/engine';
 import type { DecisionTable } from '../decision/types.js';
 import type { VargottamaRuleRef } from '../frames/dedupe.js';
 import { draftRef } from '../rules/common.js';
@@ -25,15 +25,21 @@ export const vargottamaRef = (ruleId: string): VargottamaRuleRef => ({
 export type KarakaMode = 'ladder' | 'per-karaka';
 
 /**
- * The counting order (review-M6a D1): a graha's condition counts once per domain, in the
- * highest input by this order; a match in a lower input whose base facts overlap a match of a
- * higher input in the same frame goes to `countedUnder`, and one overlapping nothing stays.
- * `bhavesh` stands for every lord input, the primary house's first (section 2.3(a)). Families
- * not listed are never moved. The full order is DEFAULT_COUNTING; marriage and personality list
- * only bhavesh > karaka (section 2.2), which is their behaviour.
+ * How a domain counts one graha's condition once across its inputs (decision-tables.md 2.2).
+ *
+ * - 'base-fact': marriage and personality (section 2.2, last paragraph; OQ-DT-20 deferred). In
+ *   each frame a karaka match sharing any base fact with a match of any lord input goes to the
+ *   karaka input's `countedUnder`; nothing else moves.
+ * - 'subject-kind': the five M6a domains. A match is identified by its subject (the first base
+ *   fact; see `Rule.kind`) and its rule's `kind`. In each frame the inputs rank: lord of the
+ *   primary house > lord of each further house (in `houses` order) > karaka > yoga > bhava of
+ *   the primary house > bhava of each further house. A lower match goes to its input's
+ *   `countedUnder`, naming the first higher match (in that order) with the same subject and
+ *   kind, whatever either direction (OQ-DT-19). 'combination' matches neither move nor are
+ *   moved; strength matches are outside the order. The vargottama match (section 2.3(b)) is
+ *   then added once per graha, in the highest input where the graha has a role and a ref.
  */
-export type CountingOrder = readonly Extract<FamilyId, 'bhavesh' | 'karaka' | 'yoga' | 'bhava'>[];
-export const DEFAULT_COUNTING: CountingOrder = ['bhavesh', 'karaka', 'yoga', 'bhava'];
+export type CountingMode = 'base-fact' | 'subject-kind';
 
 /** Report data of one domain: rule keys and summary parts the report treats specially. */
 export interface DomainPresentation {
@@ -62,13 +68,16 @@ export interface DomainSpec<S extends string = string> {
   readonly houses: NonEmpty<HouseNumber>;
   readonly karakas: readonly Graha[];
   readonly karakaMode: KarakaMode;
-  readonly counting: CountingOrder;
+  readonly counting: CountingMode;
   /** Frames evaluated for this domain (D7, D9, D10 among them when its table reads a varga). */
   readonly frames: readonly Frame[];
   readonly table: DecisionTable<S>;
   /**
-   * Rules that emit the section 3.3 vargottama match, keyed by the table input (a lord input
-   * or the karaka input) whose graha they read; content (M3b) supplies them.
+   * Rules that emit the section 3.3 vargottama match, keyed by the table input symbol (a lord
+   * input or the karaka input) whose graha they read, e.g. for wealth
+   * `{ L2: vargottamaRef('wealth.bhavesh.2nd-lord-vargottama'),
+   *    L11: vargottamaRef('wealth.bhavesh.11th-lord-vargottama'),
+   *    K: vargottamaRef('wealth.karaka.vargottama') }`. An input with no ref gets no match.
    */
   readonly vargottama: Readonly<Record<string, VargottamaRuleRef>>;
   /** Section 10 period lines; absent when the domain has none. */

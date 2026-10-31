@@ -9,8 +9,10 @@
  * - functional nature for the lagna (BPHS 34): benefic +, malefic -, otherwise 0
  * - natal house from the lagna: kendra or trikona + (BPHS 32.37, 48.12); the
  *   2nd, 3rd, 6th, 8th, 11th, 12th - (BPHS 32.35-36, 48.18b-20). A domain may name houses that
- *   lean + for a karaka's reading (marriage: Venus in the 11th, BPHS 60.1 'lābhe vā') and
- *   houses that lean 0 (section 10.2 item 1, the domain's own houses).
+ *   lean + for a karaka's reading (marriage: Venus in the 11th, BPHS 60.1 'lābhe vā'). There is
+ *   no own-house exception (owner O4): a wealth lord in the 2nd or 11th leans - like any other.
+ *   The reason is 'dusthana' for the 6th, 8th and 12th and 'house' otherwise, so a domain's
+ *   content can word a dusthana without its number (health, decision D4).
  * - joined (same D1 sign) by a lord of the 3rd, 6th or 11th: - (BPHS 48.18b
  *   'triṣaḍāyādhipair yujām')
  * - the lord lacking strength (debilitated, an enemy's sign or combust, the
@@ -20,6 +22,8 @@
  * - a natural malefic (BPHS 3.11) other than the nodes occupying a house the domain names
  *   (marriage: the 7th, BPHS 18.16, as the malefic-in-7th finding; R1a S1): -. The nodes give
  *   the results of the house they occupy (BPHS 34.16), so for them the place decides.
+ * - the domain's own hooks (`PeriodLineSpec.leanHooks`), each + or - with its own reason
+ *   (career: 48.9 and 48.17b-18a, built with lordJoinedByLords and lordsExchange).
  * 'śubhānām api' (BPHS 48.19, even of benefics): a 3rd/6th/8th/11th placement
  * or a 3rd/6th/11th lord's company cancels a functional-benefic lean.
  * The lagna lord is never a functional malefic here: when the table classes it
@@ -59,20 +63,84 @@ export interface TimingRule {
   readonly cites: readonly string[];
 }
 
-/** Domain-specific leans, as data (section 10.2 items 1-3). */
+/**
+ * Domain-specific leans, as data (section 10.2). There is deliberately no field that makes a
+ * house lean 0 (owner O4: no own-house exception).
+ */
 export interface DomainLeans {
   /** Natal houses that lean + for a karaka's reading besides kendras and trikonas (marriage: Venus in the 11th, BPHS 60.1). */
   readonly karakaGoodHouses?: Readonly<Partial<Record<Graha, readonly HouseNumber[]>>>;
-  /** A natural malefic other than the nodes occupying one of these houses leans - (marriage: the 7th, BPHS 18.16). */
+  /**
+   * A natural malefic other than the nodes occupying one of these houses leans -: only where the
+   * domain's bhava input has a malefic-occupant rule (section 10.2 item 1). Marriage [7]
+   * (BPHS 18.16), wealth [2] (13.2b), health [1] (12.3); career, children, education omit it.
+   */
   readonly maleficOccupied?: readonly HouseNumber[];
-  /** Natal houses whose lean is 0 rather than - (section 10.2 item 1, the domain's own houses). */
-  readonly neutralHouses?: readonly HouseNumber[];
 }
 
-/** What a domain's period lines read (section 10.2). */
+/**
+ * A domain's own lean (section 10.2 item 2, career's 48.9 and 48.17b-18a): + or - for period
+ * lord g, or 0 when it does not apply. Read in every role of the lord (house and karaka).
+ * `reason` is the select key of `timing.<domain>.reason` that words it: camelCase, no '.' or
+ * '-' (ICU select keys), and none of the built-in reasons.
+ */
+export interface LeanHook {
+  readonly reason: string;
+  readonly lean: (view: FactsView, g: Graha) => Lean;
+}
+
+/** Hook: the lord of `lord` sharing its D1 sign with a lord of one of `joinedBy` (48.9): `lean` (default +). */
+export function lordJoinedByLords(o: {
+  readonly lord: HouseNumber;
+  readonly joinedBy: readonly HouseNumber[];
+  readonly reason: string;
+  readonly lean?: Lean;
+}): LeanHook {
+  return {
+    reason: o.reason,
+    lean: (view, g) => {
+      if (view.houseLord('lagna', o.lord) !== g) return 0;
+      const others = new Set(o.joinedBy.map((h) => view.houseLord('lagna', h)));
+      others.delete(g);
+      return view.conjunctWith(g).some((x) => others.has(x)) ? (o.lean ?? 1) : 0;
+    },
+  };
+}
+
+/**
+ * Hook: the lord of houses[0] in houses[1] AND the lord of houses[1] in houses[0] (48.17b-18a,
+ * joint): `lean` (default +) for both lords' periods.
+ */
+export function lordsExchange(o: {
+  readonly houses: readonly [HouseNumber, HouseNumber];
+  readonly reason: string;
+  readonly lean?: Lean;
+}): LeanHook {
+  return {
+    reason: o.reason,
+    lean: (view, g) => {
+      const [a, b] = o.houses;
+      const la = view.houseLord('lagna', a);
+      const lb = view.houseLord('lagna', b);
+      if (la === undefined || lb === undefined || (g !== la && g !== lb)) return 0;
+      return view.houseOf('lagna', la) === b && view.houseOf('lagna', lb) === a ? (o.lean ?? 1) : 0;
+    },
+  };
+}
+
+/**
+ * What a domain's period lines read (section 10.2). A domain declares only this data, e.g.
+ * wealth: `{ domain: 'wealth', houses: [2, 11], houseRules: { 2: '<2nd rule key>', 11: '<11th
+ * rule key>' }, karakas: ['Jupiter'], karakaRule: '<karaka rule key>', rules: [...],
+ * leans: { maleficOccupied: [2] }, cautionHouses: [11] }`.
+ */
 export interface PeriodLineSpec {
   readonly domain: Domain;
-  /** Houses whose lords and occupants activate the domain, primary first. */
+  /**
+   * Houses whose lords and occupants activate the domain, primary first. A house the natal
+   * reading uses but whose lord does not activate is left out (education: [5], not the 4th,
+   * section 15.5).
+   */
   readonly houses: NonEmpty<HouseNumber>;
   /** Per house, the key of its lord-or-occupant timing rule. */
   readonly houseRules: Readonly<Partial<Record<HouseNumber, string>>>;
@@ -82,7 +150,13 @@ export interface PeriodLineSpec {
   /** Every timing rule of the domain, with its provenance (the provenance allow-list reads these). */
   readonly rules: readonly TimingRule[];
   readonly leans: DomainLeans;
-  /** A period lord owning one of these houses carries `caution` (marriage: the 7th, BPHS 48.5 'strīpīḍā'). */
+  /** The domain's own leans, in the order their reasons are said (after the built-in ones). */
+  readonly leanHooks?: readonly LeanHook[];
+  /**
+   * A period lord owning one of these houses carries `caution`, worded by the domain's
+   * `timing.<domain>.why` {caution} (marriage: the 7th, BPHS 48.5 'strīpīḍā'; wealth: the 11th,
+   * 48.7a 'gains may meet obstruction').
+   */
   readonly cautionHouses: readonly HouseNumber[];
 }
 
@@ -107,17 +181,31 @@ export type FunctionalRule =
   | 'node'
   | 'other';
 
-/** Why a period leans one way: the reader-facing reasons, in the order they are said. */
-export type TimingReason =
-  'functional' | 'house' | 'karakahouse' | 'maleficoccupant' | 'company' | 'weak';
+/**
+ * Why a period leans one way: the reader-facing reasons, in the order they are said, then the
+ * reasons of the domain's lean hooks (any other string, LeanHook.reason).
+ */
+export type BuiltinTimingReason =
+  'functional' | 'house' | 'dusthana' | 'karakahouse' | 'maleficoccupant' | 'company' | 'weak';
+export type TimingReason = BuiltinTimingReason | (string & {});
 
 export type Activation = 'owns' | 'occupies' | 'karaka';
+
+/** One role of a period lord in a domain (section 10.3): owns or occupies a house, or karaka. */
+export type TimingRole =
+  | { readonly activation: 'owns' | 'occupies'; readonly house: HouseNumber }
+  | { readonly activation: 'karaka' };
 export type Lean = -1 | 0 | 1;
 
 /** A TimingWindow plus what the report needs to say why. */
 export interface TimingReading extends TimingWindow {
   readonly ruleIds: readonly string[];
+  /** The activations, in the order owns, occupies, karaka (each at most once). */
   readonly activates: readonly Activation[];
+  /** Every role, section 10.3: each house owned (domain house order), the house occupied, karaka. */
+  readonly roles: readonly TimingRole[];
+  /** The lord is only a karaka: it neither owns nor occupies a domain house (section 10.2). */
+  readonly karakaOnly: boolean;
   /**
    * The lord's functional class for the lagna (BPHS 34); 'conditional' for the nodes; 'mixed'
    * for a lagna lord the table classes otherwise than benefic (never a functional malefic).
@@ -207,14 +295,9 @@ export function functionalLean(view: FactsView, g: Graha): Lean {
   return c === 'benefic' ? 1 : c === 'malefic' ? -1 : 0;
 }
 
-/** The natal house lean: kendra or trikona +, else -, unless the domain names the house good or neutral. */
-export function placementLean(
-  house: number,
-  extraGood: readonly number[] = [],
-  neutral: readonly number[] = [],
-): Lean {
-  if (GOOD_HOUSES.includes(house) || extraGood.includes(house)) return 1;
-  return neutral.includes(house) ? 0 : -1;
+/** The natal house lean: kendra or trikona +, else - (no own-house exception, owner O4), unless the domain names the house good. */
+export function placementLean(house: number, extraGood: readonly number[] = []): Lean {
+  return GOOD_HOUSES.includes(house) || extraGood.includes(house) ? 1 : -1;
 }
 
 /** Grahas sharing g's D1 sign that lord the 3rd, 6th or 11th from the lagna (BPHS 48.18b). */
@@ -243,6 +326,10 @@ export interface Leans {
   readonly maleficOccupant: Lean;
   /** The placement leans + only because the domain names the house for this karaka. */
   readonly karakaHouse: boolean;
+  /** The placement leans - from a dusthana (6, 8, 12): reason 'dusthana', not 'house'. */
+  readonly dusthana?: boolean;
+  /** The domain's lean hooks that apply (lean not 0), in declaration order. */
+  readonly hooks?: readonly { readonly reason: string; readonly lean: Lean }[];
 }
 
 /** 48.19 'śubhānām api': the placement or the company prevails over a functional benefic. */
@@ -250,7 +337,14 @@ const functionalAfter = (l: Leans): Lean =>
   (l.apiPlace || l.joined < 0) && l.functional > 0 ? 0 : l.functional;
 
 export function combineLeans(l: Leans): TimingWindow['direction'] {
-  const all = [functionalAfter(l), l.placement, l.joined, l.strength, l.maleficOccupant];
+  const all = [
+    functionalAfter(l),
+    l.placement,
+    l.joined,
+    l.strength,
+    l.maleficOccupant,
+    ...(l.hooks ?? []).map((h) => h.lean),
+  ];
   const pos = all.some((x) => x > 0);
   const neg = all.some((x) => x < 0);
   return pos && !neg ? 'supports' : neg && !pos ? 'afflicts' : 'mixed';
@@ -264,10 +358,11 @@ export function leanReasons(l: Leans): { for: TimingReason[]; against: TimingRea
   if (f > 0) pos.push('functional');
   if (f < 0) neg.push('functional');
   if (l.placement > 0) pos.push(l.karakaHouse ? 'karakahouse' : 'house');
-  if (l.placement < 0) neg.push('house');
+  if (l.placement < 0) neg.push(l.dusthana === true ? 'dusthana' : 'house');
   if (l.maleficOccupant < 0) neg.push('maleficoccupant');
   if (l.joined < 0) neg.push('company');
   if (l.strength < 0) neg.push('weak');
+  for (const h of l.hooks ?? []) (h.lean > 0 ? pos : neg).push(h.reason);
   return { for: pos, against: neg };
 }
 
@@ -280,7 +375,7 @@ function leansFor(
   asKaraka: boolean,
 ): Leans {
   const extraGood = asKaraka ? (spec.leans.karakaGoodHouses?.[g] ?? []) : [];
-  const placement = placementLean(house, extraGood, spec.leans.neutralHouses ?? []);
+  const placement = placementLean(house, extraGood);
   const maleficHere = (spec.leans.maleficOccupied ?? []).includes(house);
   return {
     functional: functionalLean(view, g),
@@ -291,12 +386,19 @@ function leansFor(
     // The nodes give the results of the house they occupy (BPHS 34.16), so the place decides.
     maleficOccupant: maleficHere && !isNode(g) && view.nature(g) === 'malefic' ? -1 : 0,
     karakaHouse: !GOOD_HOUSES.includes(house) && extraGood.includes(house),
+    dusthana: placement < 0 && DUSTHANA.includes(house),
+    hooks: (spec.leanHooks ?? [])
+      .map((h) => ({ reason: h.reason, lean: h.lean(view, g) }))
+      .filter((h) => h.lean !== 0),
   };
 }
 
-const REASON_ORDER: readonly TimingReason[] = [
+const DUSTHANA: readonly number[] = [6, 8, 12];
+
+const REASON_ORDER: readonly BuiltinTimingReason[] = [
   'functional',
   'house',
+  'dusthana',
   'karakahouse',
   'maleficoccupant',
   'company',
@@ -334,6 +436,11 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
     if (spec.houses.includes(house)) activates.push('occupies');
     if (spec.karakas.includes(g)) activates.push('karaka');
     if (activates.length === 0) continue;
+    const roles: TimingRole[] = [
+      ...owned.map((h) => ({ activation: 'owns' as const, house: h })),
+      ...(spec.houses.includes(house) ? [{ activation: 'occupies' as const, house }] : []),
+      ...(spec.karakas.includes(g) ? [{ activation: 'karaka' as const }] : []),
+    ];
     const directions: TimingWindow['direction'][] = [];
     const ruleIds: string[] = [];
     const pos = new Set<TimingReason>();
@@ -362,6 +469,10 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
     const [first] = directions;
     const direction = directions.every((d) => d === first) && first ? first : 'mixed';
     const joinedBy = trishadayaCompany(view, g);
+    const order: readonly TimingReason[] = [
+      ...REASON_ORDER,
+      ...(spec.leanHooks ?? []).map((h) => h.reason),
+    ];
     windows.push({
       startUtc: period.start.earliest,
       endUtc: period.end.latest,
@@ -370,6 +481,8 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
       reason: activates.filter((a): a is 'owns' | 'occupies' => a !== 'karaka'),
       ruleIds,
       activates,
+      roles,
+      karakaOnly: activates.length === 1 && activates[0] === 'karaka',
       functional: functionalClass(view, g),
       functionalRule: functionalRule(view, g),
       ruledHouses: view.functionalNature(g)?.houses ?? [],
@@ -378,8 +491,8 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
       joinedHouses: joinedBy.map((x) => view.functionalNature(x)?.houses ?? []),
       weak: lacksStrength(view, g),
       reasons: {
-        for: REASON_ORDER.filter((x) => pos.has(x)),
-        against: REASON_ORDER.filter((x) => neg.has(x)),
+        for: order.filter((x) => pos.has(x)),
+        against: order.filter((x) => neg.has(x)),
       },
       evenBenefic,
       caution: owned.some((h) => spec.cautionHouses.includes(h)),

@@ -20,6 +20,7 @@ import {
 } from '../src/index.js';
 import { FIXTURE_FILES, INDEPENDENT2_FILES, INDEPENDENT_FILES, chartOf } from './fixtures/load.js';
 import type { ExpectedMatch, FixtureCase, FixtureFile } from './fixtures/load.js';
+import { vargottamaInput } from './helpers.js';
 import { positionsChart } from './positions.js';
 
 const norm = (ms: readonly ExpectedMatch[]) =>
@@ -75,12 +76,12 @@ function runRule(file: FixtureFile, c: FixtureCase): void {
 
 function runVargottama(file: FixtureFile, c: FixtureCase): void {
   if (typeof c.expect !== 'object' || !('match' in c.expect)) throw new Error('needs `match`');
-  const [domain, family] = file.rule.split('.');
-  const spec = DOMAIN_SPECS.find((s) => s.domain === domain);
-  if (!spec) throw new Error(`no domain ${String(domain)}`);
+  const { spec, family, house } = vargottamaInput(file);
   const r = evaluateDomain(spec, RULES, positionsChart(chartOf(c)));
   if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
-  const v = r.value.verdict.families.find((x) => x.family === family && x.frame === 'lagna');
+  const v = r.value.stated.families.find(
+    (x) => x.family === family && x.frame === 'lagna' && x.house === house,
+  );
   const all = [...(v?.because ?? []), ...(v?.countedUnder ?? []), ...(v?.overriddenBy ?? [])];
   const hit = all.filter((m) => ruleKey(m) === file.rule);
   expect(hit.length > 0, 'vargottama match').toBe(c.expect.match);
@@ -109,7 +110,15 @@ function runTiming(file: FixtureFile, c: FixtureCase): void {
     const hit = mine.find((x) => x.period.level === w.level && x.period.lord === w.lord);
     expect(hit, `${w.level} ${w.lord}`).toBeDefined();
     if (w.direction) expect(hit?.direction).toBe(w.direction);
+    // `reasons` are the activations, in the order owns, occupies, karaka (section 10.3).
     if (w.reasons) expect(hit?.activates).toEqual(w.reasons);
+    // One line per lord listing every role: the rule keys of all its roles, in order.
+    if (w.ruleIds) expect(hit?.ruleIds).toEqual(w.ruleIds);
+    if (w.roles) expect(hit?.roles).toEqual(w.roles);
+    if (w.karakaOnly !== undefined) expect(hit?.karakaOnly).toBe(w.karakaOnly);
+    if (w.caution !== undefined) expect(hit?.caution).toBe(w.caution);
+    // ...and no second line for the same period.
+    expect(t.windows.filter((x) => x.period === hit?.period).length, 'one line per lord').toBe(1);
   }
   for (const w of c.expect.absent ?? [])
     expect(mine.some((x) => x.period.level === w.level && x.period.lord === w.lord)).toBe(false);

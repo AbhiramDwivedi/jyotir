@@ -23,7 +23,7 @@ import type {
 } from '@jyotir/engine';
 import type { DomainSpec } from '../domain/spec.js';
 import { DOMAIN_SPECS } from '../domain/registry.js';
-import type { CountedUnderReason, SegmentEvaluation } from '../domain/evaluate.js';
+import type { DomainFamilyVerdict, SegmentEvaluation } from '../domain/evaluate.js';
 import { countedUnderKey, evaluateDomain } from '../domain/evaluate.js';
 import { snapshotAt } from '../facts/segments.js';
 import type { FactsSource } from '../facts/view.js';
@@ -116,6 +116,12 @@ export interface DomainReport extends DomainVerdict {
   readonly timeSensitive?: Text;
   /** Set once when findings could not be read for want of the birth time. */
   readonly timeNeeded?: Text;
+  /**
+   * Owner O8 (plan section 7): one note per varga table input whose reading changes within the
+   * birth-time window, from `label.timeSensitiveInput.<domain>` {input, varga}; absent when the
+   * domain supplies no such entry or nothing changes.
+   */
+  readonly timeSensitiveInputs?: readonly Text[];
   /** Set when the Moon frame merged into the lagna frame. */
   readonly mergeNote?: Text;
   readonly families: readonly FamilyReport[];
@@ -316,15 +322,18 @@ function familyReport(
   spec: DomainSpec,
   v: FamilyVerdict,
   ctx: SegmentContext,
-  reasons: ReadonlyMap<string, CountedUnderReason>,
+  counted: Pick<SegmentEvaluation, 'countedUnderReasons' | 'countedUnderBy'>,
   gender: string,
   wanted: (k: string) => boolean,
 ): FamilyReport {
+  const reasons = counted.countedUnderReasons;
   const and = render(cat, 'label.and').text;
   const view = ctx.views[ctx.statedIndex];
   const others = ctx.segments.filter((_, i) => i !== ctx.statedIndex);
+  // A several-house domain has one verdict per house in each family and frame (section 2.3).
+  const house = (v as DomainFamilyVerdict).house;
   const findIn = (s: SegmentEvaluation) =>
-    s.families.find((f) => f.family === v.family && f.frame === v.frame);
+    s.families.find((f) => f.family === v.family && f.frame === v.frame && f.house === house);
   const otherKeys = others.map((s) => new Set(familyMatches(findIn(s.value)).map(lineKey)));
   const certaintyOf = (m: RuleMatch): FindingLine['certainty'] =>
     otherKeys.every((ks) => ks.has(lineKey(m))) ? 'stable' : 'time-sensitive';
@@ -344,13 +353,25 @@ function familyReport(
       ? render(cat, id, argsOf(exc)).text
       : render(cat, 'label.outweighedFallback').text;
   };
+  // Section 2.2 item 3: a moved match names the higher match: its rule text (by), its family
+  // (byFamily) and, in a several-house domain, the house of its input (byHouse, else 'none').
+  const byArgs = (m: RuleMatch): Args => {
+    const by = counted.countedUnderBy.get(countedUnderKey(m));
+    if (!by) return { by: '', byFamily: 'none', byHouse: 'none' };
+    const id = `rule.${ruleKey(by.match)}`;
+    return {
+      by: cat.entries.has(id) ? render(cat, id, argsOf(by.match)).text : '',
+      byFamily: by.family,
+      byHouse: by.house !== undefined ? String(by.house) : 'none',
+    };
+  };
   const line = (m: RuleMatch, role: FindingRole, at: FactsView | undefined = view): FindingLine => {
     const certainty = role === 'alternative' ? 'time-sensitive' : certaintyOf(m);
     const reason = role === 'counted-under' ? reasons.get(countedUnderKey(m)) : undefined;
     const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, `label.sameGraha.${spec.domain}`, args)
+        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m) })
         : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
@@ -652,6 +673,8 @@ function timingWhy(
       }).text
     : '';
   const kind = houseKind(w.house);
+  const owned = w.roles.flatMap((r) => (r.activation === 'owns' ? [r.house] : []));
+  const occupied = w.roles.some((r) => r.activation === 'occupies');
   const reason = (k: string): string =>
     render(cat, `${key}.reason`, {
       kind: k,
@@ -704,6 +727,14 @@ function timingWhy(
     again: firstForGraha ? 'no' : 'yes',
     reasons,
     caution: w.caution ? 'yes' : 'no',
+    // Section 10.3, one line per lord listing every role: the houses it owns, the house it
+    // occupies, whether it is a karaka, and whether it is only a karaka.
+    owned: housesPhrase(cat, owned, and),
+    hasOwned: owned.length > 0 ? 'yes' : 'no',
+    ownedPlural: owned.length > 1 ? 'yes' : 'no',
+    occupies: occupied ? 'yes' : 'no',
+    isKaraka: w.activates.includes('karaka') ? 'yes' : 'no',
+    karakaOnly: w.karakaOnly ? 'yes' : 'no',
   });
 }
 
@@ -1210,6 +1241,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     if (t) run.push(t);
   };
   add(d.timeSensitive);
+  d.timeSensitiveInputs?.forEach(add);
   add(d.summary);
   add(d.mergeNote);
   add(d.timeNeeded);
@@ -1225,6 +1257,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     ...d,
     summary: at(d.summary),
     ...(d.timeSensitive ? { timeSensitive: at(d.timeSensitive) } : {}),
+    ...(d.timeSensitiveInputs ? { timeSensitiveInputs: d.timeSensitiveInputs.map(at) } : {}),
     ...(d.mergeNote ? { mergeNote: at(d.mergeNote) } : {}),
     ...(d.timeNeeded ? { timeNeeded: at(d.timeNeeded) } : {}),
     families: d.families.map((f) => ({
@@ -1261,7 +1294,13 @@ function usedGlossary(
   const ids = new Set<string>();
   const note = (x: Text | undefined) => x?.terms?.forEach((u) => ids.add(u.id));
   for (const x of d) {
-    [x.timeSensitive, x.summary, x.mergeNote, x.timeNeeded].forEach(note);
+    [
+      x.timeSensitive,
+      ...(x.timeSensitiveInputs ?? []),
+      x.summary,
+      x.mergeNote,
+      x.timeNeeded,
+    ].forEach(note);
     for (const f of x.families) {
       f.lines.forEach((l) => {
         note(l.text);
@@ -1354,8 +1393,15 @@ export function buildReport(
       (s) => s !== v.state,
     );
     const families = v.families.map((f) =>
-      familyReport(cat, spec, f, ctx, r.value.stated.countedUnderReasons, gender, wanted),
+      familyReport(cat, spec, f, ctx, r.value.stated, gender, wanted),
     );
+    const tsId = `label.timeSensitiveInput.${spec.domain}`;
+    const tsNotes = cat.entries.has(tsId)
+      ? r.value.timeSensitiveInputs.flatMap((sym) => {
+          const inp = spec.table.inputs[sym];
+          return inp?.kind === 'varga' ? [render(cat, tsId, { input: sym, varga: inp.varga })] : [];
+        })
+      : [];
     const needsTime = v.families.some((f) =>
       (f.unevaluated ?? []).some((u) => u.code === 'TIME_UNKNOWN'),
     );
@@ -1385,6 +1431,7 @@ export function buildReport(
           }
         : {}),
       ...(needsTime ? { timeNeeded: render(cat, `label.timeNeeded.${spec.domain}`) } : {}),
+      ...(tsNotes.length > 0 ? { timeSensitiveInputs: tsNotes } : {}),
       ...(v.families.some((f) => f.mergedFrames.includes('moon'))
         ? { mergeNote: render(cat, 'label.mergeNote') }
         : {}),

@@ -129,6 +129,19 @@ export const insufficient = (
 export const isInsufficient = (x: readonly RuleMatch[] | Insufficient): x is Insufficient =>
   !Array.isArray(x);
 
+/**
+ * Section 2.2 item 1: the five kinds of finding. A 'combination' (a yoga reading several
+ * grahas together) is never moved by the counting rule and never moves anything.
+ */
+export type RuleKind = 'dignity' | 'combustion' | 'placement' | 'association' | 'combination';
+export const RULE_KINDS: readonly RuleKind[] = [
+  'dignity',
+  'combustion',
+  'placement',
+  'association',
+  'combination',
+];
+
 interface RuleBase {
   /** `<domain>.<family>.<slug>`, without the version. */
   readonly id: string;
@@ -146,6 +159,15 @@ interface RuleBase {
    */
   readonly karaka?: Graha;
   readonly frames: NonEmpty<Frame>;
+  /**
+   * What kind of finding the rule makes (decision-tables.md section 2.2 item 1). With the
+   * subject, the graha the finding is about, it is the finding's identity in the 'subject-kind'
+   * counting mode. Subject convention: for every rule except a 'combination', the FIRST base
+   * fact of each match is its subject (the lord for a bhavesh rule, the karaka for a karaka
+   * dignity or combustion rule, the occupant or aspecting graha for a placement or association
+   * read from a house). A catalogue test enforces this for subject-kind domains.
+   */
+  readonly kind: RuleKind;
   readonly direction: 'supports' | 'afflicts' | 'modifies';
   /** Static pointer to the rule's provenance record (`packages/predict/provenance/<id>@<version>.json`). */
   readonly provenanceRef: ProvenanceRef;

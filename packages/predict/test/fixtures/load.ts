@@ -17,7 +17,19 @@ export interface ExpectedWindow {
   readonly level: 'MD' | 'AD';
   readonly lord: Graha;
   readonly direction?: 'supports' | 'afflicts' | 'mixed';
+  /** The activations, in the order owns, occupies, karaka (TimingReading.activates). */
   readonly reasons?: readonly string[];
+  /** Section 10.3: every rule key of the lord's roles, in the order the line holds them. */
+  readonly ruleIds?: readonly string[];
+  /** Section 10.3: every role, e.g. [{activation:'owns',house:11},{activation:'occupies',house:2}]. */
+  readonly roles?: readonly (
+    | { readonly activation: 'owns' | 'occupies'; readonly house: number }
+    | { readonly activation: 'karaka' }
+  )[];
+  /** The lord activates only as a karaka (the 'karaka period only' label). */
+  readonly karakaOnly?: boolean;
+  /** The lord owns a caution house of the domain. */
+  readonly caution?: boolean;
 }
 export type Expectation =
   | 'insufficient'
