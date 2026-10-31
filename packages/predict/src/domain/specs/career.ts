@@ -10,7 +10,6 @@ export const CAREER: DomainSpec = {
   karakas: ['Sun', 'Mercury', 'Jupiter', 'Saturn'],
   // Section 2.4: each kāraka is judged on its own, then the slots combine.
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon', 'D10'],
   table: CAREER_TABLE,
   vargottama: {

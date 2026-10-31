@@ -10,7 +10,6 @@ export const EDUCATION: DomainSpec = {
   karakas: ['Jupiter', 'Mercury'], // BPHS 3.13, 3.27; PD 15.15
   // Section 2.4: each kāraka is judged on its own, then the verdicts combine.
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon'],
   table: EDUCATION_TABLE,
   vargottama: {

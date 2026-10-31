@@ -14,7 +14,6 @@ export const CHILDREN: DomainSpec = {
   karakas: ['Jupiter'],
   // Section 2.4 (owner O14): every domain; with one kāraka it is the one-slot case.
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon', 'D7'],
   table: CHILDREN_TABLE,
   vargottama: {

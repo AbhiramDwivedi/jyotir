@@ -8,7 +8,6 @@ export const PERSONALITY: DomainSpec = {
   karakas: ['Sun', 'Moon'], // BPHS 32.34 (Sun), BJ 2.1 (Moon, the mind)
   // Section 2.4 (owner O14): each kāraka is combined on its own, then the slots merge.
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon'],
   table: PERSONALITY_TABLE,
   vargottama: {

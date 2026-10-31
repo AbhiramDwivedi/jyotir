@@ -25,8 +25,6 @@ import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import { evaluateFamily } from '../family/evaluate.js';
 import { evaluatePerKaraka } from '../family/karakas.js';
-import { baseFactKey } from '../family/order.js';
-import { splitSameGraha } from '../family/same-graha.js';
 import type { Role, VargottamaRuleRef } from '../frames/dedupe.js';
 import { applyVargottama, moonMergesIntoLagna } from '../frames/dedupe.js';
 import { combineVarga, mergeD1 } from '../frames/merge.js';
@@ -248,7 +246,7 @@ export function evaluateSegment(
 
   // Section 3.3: vargottama, in the D1 lagna frame. Roles: each lord input, then the karakas
   // (the section 2.2 order); the rule refs are keyed by table input, so map each to its slot.
-  // 'subject-kind' (section 2.3(b)): one role per graha, its highest. If that input has no
+  // Section 2.3(b): one role per graha, its highest. If that input has no
   // ref the graha is listed there and no match is added; it never falls to a lower input.
   const vargottamaStep = (): void => {
     const all: Role[] = [];
@@ -257,10 +255,7 @@ export function evaluateSegment(
       if (lord !== undefined) all.push({ family: 'bhavesh', graha: lord, slot });
     }
     for (const graha of spec.karakas) all.push({ family: 'karaka', graha, slot: 'karaka' });
-    const roles =
-      spec.counting === 'subject-kind'
-        ? all.filter((r, i) => all.findIndex((x) => x.graha === r.graha) === i)
-        : all;
+    const roles = all.filter((r, i) => all.findIndex((x) => x.graha === r.graha) === i);
     // A domain without a D9 frame (personality) still gets the D1 vargottama
     // finding: the D9 chart is read only to see which grahas are vargottama.
     const allD9 = slots.flatMap(({ slot }) => buckets.get(key(slot, 'D9'))?.matches ?? []);
@@ -284,76 +279,48 @@ export function evaluateSegment(
   const d9Dropped = new Map<string, RuleMatch[]>();
   const listed = new Map<string, readonly Graha[]>();
 
-  if (spec.counting === 'base-fact') {
-    // Marriage and personality (section 2.2, last paragraph): vargottama first, then a karaka
-    // match sharing a base fact with any match a lord input emitted in the frame moves.
-    vargottamaStep();
-    for (const frame of frames) {
-      const higher: RuleMatch[] = [];
-      const higherSlot = new Map<RuleMatch, string>();
-      for (const slot of [...lordSlots.map((l) => l.slot), 'karaka']) {
-        const b = buckets.get(key(slot, frame));
-        if (!b) continue;
-        const emitted = b.matches;
-        if (higher.length > 0) {
-          const split = splitSameGraha(emitted, higher);
-          b.matches = [...split.kept];
-          moveUnder(slot, frame, split.countedUnder);
-          for (const m of split.countedUnder) {
-            countedUnderReasons.set(countedUnderKey(m), 'same-graha');
-            const keys = new Set(m.baseFacts.map(baseFactKey));
-            const by = higher.find((h) => h.baseFacts.some((x) => keys.has(baseFactKey(x))));
-            if (by) countedUnderBy.set(countedUnderKey(m), byOf(by, higherSlot.get(by) ?? ''));
-          }
-        }
-        higher.push(...emitted);
-        for (const m of emitted) higherSlot.set(m, slot);
+  // Section 2.2 (all seven domains): identity is (subject, kind); compared against every match
+  // a higher input emitted in the frame, including ones an exception later overrides. Then
+  // section 2.3(b) adds the vargottama matches (section 2.4, order of steps).
+  const kindOf = (m: RuleMatch): RuleKind | undefined =>
+    ruleById.get(m.ruleId)?.kind ?? (vgIds.has(m.ruleId) ? 'dignity' : undefined);
+  const identity = (m: RuleMatch): string | undefined => {
+    const kind = kindOf(m);
+    const subject = m.baseFacts[0].graha;
+    return kind === undefined || kind === 'combination' ? undefined : `${subject}|${kind}`;
+  };
+  const levels = [
+    ...lordSlots.map((l) => l.slot),
+    'karaka',
+    'yoga',
+    ...spec.houses.map((h) => slotOf(spec, 'bhava', h)),
+  ];
+  for (const frame of frames) {
+    const higher = new Map<string, CountedUnderBy>();
+    for (const slot of levels) {
+      const b = buckets.get(key(slot, frame));
+      if (!b) continue;
+      const emitted = b.matches;
+      const kept: RuleMatch[] = [];
+      const moved: RuleMatch[] = [];
+      for (const m of emitted) {
+        const id = identity(m);
+        const by = id === undefined ? undefined : higher.get(id);
+        if (by) {
+          moved.push(m);
+          countedUnderReasons.set(countedUnderKey(m), 'same-graha');
+          countedUnderBy.set(countedUnderKey(m), by);
+        } else kept.push(m);
+      }
+      b.matches = kept;
+      moveUnder(slot, frame, moved);
+      for (const m of emitted) {
+        const id = identity(m);
+        if (id !== undefined && !higher.has(id)) higher.set(id, byOf(m, slot));
       }
     }
-  } else {
-    // Section 2.2 (the M6a domains): identity is (subject, kind); compared against every match
-    // a higher input emitted in the frame, including ones an exception later overrides. Then
-    // section 2.3(b) adds the vargottama matches (section 2.4, order of steps).
-    const kindOf = (m: RuleMatch): RuleKind | undefined =>
-      ruleById.get(m.ruleId)?.kind ?? (vgIds.has(m.ruleId) ? 'dignity' : undefined);
-    const identity = (m: RuleMatch): string | undefined => {
-      const kind = kindOf(m);
-      const subject = m.baseFacts[0].graha;
-      return kind === undefined || kind === 'combination' ? undefined : `${subject}|${kind}`;
-    };
-    const levels = [
-      ...lordSlots.map((l) => l.slot),
-      'karaka',
-      'yoga',
-      ...spec.houses.map((h) => slotOf(spec, 'bhava', h)),
-    ];
-    for (const frame of frames) {
-      const higher = new Map<string, CountedUnderBy>();
-      for (const slot of levels) {
-        const b = buckets.get(key(slot, frame));
-        if (!b) continue;
-        const emitted = b.matches;
-        const kept: RuleMatch[] = [];
-        const moved: RuleMatch[] = [];
-        for (const m of emitted) {
-          const id = identity(m);
-          const by = id === undefined ? undefined : higher.get(id);
-          if (by) {
-            moved.push(m);
-            countedUnderReasons.set(countedUnderKey(m), 'same-graha');
-            countedUnderBy.set(countedUnderKey(m), by);
-          } else kept.push(m);
-        }
-        b.matches = kept;
-        moveUnder(slot, frame, moved);
-        for (const m of emitted) {
-          const id = identity(m);
-          if (id !== undefined && !higher.has(id)) higher.set(id, byOf(m, slot));
-        }
-      }
-    }
-    vargottamaStep();
   }
+  vargottamaStep();
   for (const [slot, dropped] of d9Dropped) {
     moveUnder(slot, 'D9', dropped);
     for (const m of dropped) countedUnderReasons.set(countedUnderKey(m), 'vargottama');
