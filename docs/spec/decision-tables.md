@@ -1,6 +1,6 @@
-# Evidence families, frame de-duplication and domain decision tables (spec v0.3.1-draft, ADR 11)
+# Evidence families, frame de-duplication and domain decision tables (spec v0.3.2-draft, ADR 11)
 
-Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`). Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7, unchanged since v0.2.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
+Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`); §2.4 extended to personality in v0.3.2-draft. Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7, unchanged since v0.2.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
 
 Verse locators:
 - BPHS: e-text numbering of `sanskrit/raw_etexts@1ee0342b` (`jyotiSham/parashara_hora_shastra.md`)
@@ -107,7 +107,7 @@ A graha that occupies one house of the pair and lords the other (the 2nd lord in
 
 ### 2.4 Several kārakas in one family
 
-Career has four kārakas (Sun, Mercury, Jupiter, Saturn: PD 15.17) and education two (Jupiter, Mercury: BPHS 3.13, PD 15.15). The family must not count votes.
+Career has four kārakas (Sun, Mercury, Jupiter, Saturn: PD 15.17), education two (Jupiter, Mercury: BPHS 3.13, PD 15.15) and personality two (the Sun, BPHS 32.34; the Moon, BJ 2.1a). The family must not count votes. This section applies to **every** domain with more than one kāraka (owner O14); a domain with one kāraka is the one-slot case.
 
 1. **Per kāraka.** Each kāraka is judged on its own matches by the §2 precedence (exception, dignity, placement, aspect), giving a per-kāraka verdict: favourable, challenging, mixed, n/a or insufficient. Insufficient follows §2 step 1 within that kāraka's matches.
 2. **Combination** (no counting), within each frame; the frames are then merged by §3.2:
@@ -120,10 +120,10 @@ Career has four kārakas (Sun, Mercury, Jupiter, Saturn: PD 15.17) and education
 | otherwise, at least one challenging | challenging |
 | all n/a | n/a |
 
-3. **§2.2 per kāraka.** §2.2 applies to each kāraka's matches. Virgo lagna: Mercury is the lagna lord, the 10th lord and a career kāraka; each of its K matches with the subject and kind of an L match (Mercury's dignity, its combustion, its company) goes to `countedUnder`, and if none remain the Mercury slot is `n/a`. The Sun, Jupiter and Saturn slots still count.
+3. **§2.2 per kāraka.** §2.2 applies to each kāraka's matches (in personality, the marriage and personality rule of §2.2: a K match sharing a base fact with an L match moves). Virgo lagna: Mercury is the lagna lord, the 10th lord and a career kāraka; each of its K matches with the subject and kind of an L match (Mercury's dignity, its combustion, its company) goes to `countedUnder`, and if none remain the Mercury slot is `n/a`. The Sun, Jupiter and Saturn slots still count.
 4. **§3.3 per kāraka.** The kāraka vargottama match (`<domain>.karaka.vargottama@1`) is added in that kāraka's slot.
 
-This differs from personality's K, where the Sun and the Moon are judged today on one precedence ladder (§7.2). Personality is **not** changed (OQ-DT-13).
+Personality's K was one precedence ladder over the Sun and the Moon until v0.3.1-draft; it is now combined by this section (OQ-DT-13, closed). Why (owner O14): a ladder ranking an exalted Sun above an afflicted Saturn compares two significators, a vote in disguise. Every personality K rule sits on the dignity rung, so no PER row result changes (§7.4).
 
 **The kāraka confirms or stops a row; it never overturns the house and its lord** (owner O15). §4 gives families no precedence over each other, and in marriage K is an equal input (MAR-02 needs B = L = K favourable). For career and education the kāraka ranks below the bhava and bhavesh inputs, and this is done **in the rows**, not as a family precedence: no full favourable or challenging row fires on K alone or against B and L. K can confirm B or L, or keep a row from firing (the result is then a lean or mixed). With every other input `n/a`, K alone gives a lean (as MAR-98 does): a lean overturns nothing. §11.3 and §15.3 say per row how this holds.
 
@@ -310,7 +310,7 @@ The house is the 1st. BPHS 11.2: body, appearance, knowledge, complexion, streng
 |---|---|---|
 | B | `D1(bhava)` for house 1 (lagna frame) and the Moon's sign (Moon frame) | benefic/malefic occupants and aspects (12.3, 12.4; malefic per BJ 2.5b) |
 | L | `D1(bhavesh)` for the lagna lord, and the Moon-sign lord in the Moon frame | placement in kendra/trikoṇa vs 6/8/12 (12.1), association with malefics (12.1), combustion/debilitation/enemy sign (12.2), natural-benefic lagna lord in kendra/trikoṇa (12.5) |
-| K | `D1(karaka)` for the Sun (1st-house kāraka, 32.34) and the Moon (mind, BJ 2.1) | dignity, combustion (Moon), paksha (Moon), affliction |
+| K | `D1(karaka)` for the Sun (1st-house kāraka, 32.34) and the Moon (mind, BJ 2.1), each judged in its own slot and combined by §2.4 | dignity, combustion (Moon), paksha (Moon), affliction |
 
 The **Moon frame is part of this domain by BPHS 12.11 and 12.3**, so §3.1 de-duplication matters most here.
 
@@ -343,7 +343,7 @@ Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L chal
 |---|---|---|
 | bhava (lagna = Moon sign) | Jupiter aspects: supports (aspect, 12.4). Saturn aspects: afflicts (aspect, 12.3; Saturn is malefic by BJ 2.5b). Independent rules, same rung | **mixed** |
 | bhavesh: the lagna lord is the Moon, in house 1 (kendra and trikoṇa) | own sign: supports (dignity); in a kendra: supports (placement, 12.1b) | **favourable** |
-| karaka: Sun in Taurus (enemy sign by the natural relationship), Moon nearly full in own sign | Sun in enemy sign: afflicts (dignity). Moon in own sign: supports (dignity), but the Moon is also the lagna lord, so by §2.2 this match is counted under bhavesh and moved to `countedUnder` | **challenging** |
+| karaka: Sun in Taurus (enemy sign by the natural relationship), Moon nearly full in own sign | Sun slot: enemy sign, afflicts (dignity) → challenging. Moon slot: own sign, supports (dignity), but the Moon is also the lagna lord, so by §2.2 this match is counted under bhavesh and moved to `countedUnder` → n/a. §2.4: one challenging, one n/a | **challenging** |
 
 **Row fired.** PER-02 needs B ∈ {favourable, n/a}, but B is mixed, so it does not fire. PER-03 needs L challenging, PER-97 and the PER-98 rows need no mixed input, so none fires. **PER-99 → mixed.** (Without §2.2 the Moon's own sign would have been counted twice, once as lagna lord and once as kāraka.) The report shows:
 - the lagna lord well placed (from lagna and Moon, the same sign)
@@ -1166,7 +1166,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 - **OQ-DT-10.** Closed in v0.3.1 (owner O4): no own-house period exception; a period lord in the 2nd or 11th gets the − lean (§10.2).
 - **OQ-DT-11.** Mercury is within combustion range in a large share of charts, so its career and education kāraka slots are often challenging. Use a narrower orb for Mercury, or let combustion of a kāraka only block, never afflict?
 - **OQ-DT-12.** Activation only: four career kārakas activate career in four of nine periods; is the "kāraka period only" label enough, or should a kāraka-only period not activate at all? Time-sensitivity is settled (owner O8): the D10 part (3°, about 12 minutes) and the D7 part (about 4°17′, about 17 minutes) make N `time-sensitive`, never `insufficient`.
-- **OQ-DT-13.** Should personality's K (Sun and Moon on one ladder, §7.2) move to the §2.4 per-kāraka combination? Not changed in this version.
+- **OQ-DT-13.** Closed in v0.3.2 (owner O14): §2.4 applies to personality, so the Sun and the Moon are judged per kāraka and combined. The owner's reason: a ladder ranking an exalted Sun above an afflicted Saturn compares two significators, a vote in disguise.
 - **OQ-DT-14.** Wealth: the D2 (7.1) as a varga input; BPHS 41.16 (5th and 9th lords as wealth-givers) and the 41.2-15 yogas as a yoga input; whether 32.35-36 should limit any 2nd-11th rule.
 - **OQ-DT-15.** Health: the 6th house and lord beyond 17.13b-14a; Y in the Moon frame; the Moon in 12.2b; the strict "every benefic" reading of 12.2b, which rarely fires; whether 70.1 (*śakti*) is a fair basis for the Sun's kāraka role beyond 32.34; whether the 6th lord's period (48.4b) should carry a caution.
 - **OQ-DT-16.** Career: D10 is interpretation (7.3 says only *daśāṃśe mahat phalam*; no located verse gives D10 judging rules). PD 15.15 and 15.17 stay at review status draft until checked against a printed public-domain edition. Our PD 15.17 readings need that check: द्युमणिरमरमन्त्री is adopted because it scans (review V13); दिनकरेज्यौ is a sense-only emendation, since it does not scan; स्युर्विलग्नात् is a reading of `syuvilagnAt`.
