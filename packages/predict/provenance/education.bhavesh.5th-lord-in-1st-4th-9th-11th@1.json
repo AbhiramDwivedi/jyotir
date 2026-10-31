@@ -19,12 +19,12 @@
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 24,
-        "verse": "49"
+        "verse": "49a"
       },
-      "verseSa": "सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः । कदर्यो वक्रचित्तश्च परद्रव्यापहारकः ॥",
-      "normalisation": "E-text verbatim (lines 1498-1499): «सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः कदर्यो वक्रचित्तश्च परद्रव्यापहारकः». daṇḍas added; e-text 'विद्यान्' read as 'विद्वान्'",
+      "verseSa": "सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः ।",
+      "normalisation": "E-text verbatim (lines 1498-1499): «सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः». daṇḍa added; e-text 'विद्यान्' read as 'विद्वान्'; only the first half, 24.49a, is quoted; 24.49b is never used",
       "uncertainReadings": ["'विद्यान्' read as 'विद्वान्' (learned)"],
-      "translationEn": "The 5th lord in the lagna: one born so is learned and happy with sons; miserly, crooked in mind, and takes the property of others.",
+      "translationEn": "The 5th lord in the lagna: one born so is learned and happy with sons.",
       "translationShownEn": "The 5th lord in the lagna: one born so is learned …",
       "omitted": true
     },

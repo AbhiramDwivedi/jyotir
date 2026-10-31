@@ -26,9 +26,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Sun"
-            ],
+            "grahas": ["Sun"],
             "varga": "D1"
           }
         ]
@@ -56,9 +54,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Sun"
-            ],
+            "grahas": ["Sun"],
             "varga": "D1"
           }
         ]
@@ -130,9 +126,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Mercury"
-            ],
+            "grahas": ["Mercury"],
             "varga": "D1"
           }
         ]
@@ -160,9 +154,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Mars"
-            ],
+            "grahas": ["Mars"],
             "varga": "D1"
           }
         ]

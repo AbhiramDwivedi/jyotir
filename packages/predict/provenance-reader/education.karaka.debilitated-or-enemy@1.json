@@ -2,16 +2,6 @@
   "rule": "education.karaka.debilitated-or-enemy@1",
   "sources": [
     {
-      "text": "Brihat Jataka",
-      "locator": {
-        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
-        "chapter": 20,
-        "verse": "11"
-      },
-      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
-      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
-    },
-    {
       "text": "Brihat Parashara Hora Shastra",
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
@@ -32,6 +22,16 @@
       "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
       "translationShownEn": "… or afflicted: declare surely that the results of that house are lost.",
       "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     },
     {
       "text": "Brihat Parashara Hora Shastra",

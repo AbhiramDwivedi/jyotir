@@ -79,7 +79,7 @@
       "translationShownEn": "In the same way the wise should always declare results from the Moon too."
     }
   ],
-  "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 5th house of the frame (11.14 'śubhair yuto … bhāvo'), the 5th being the house of learning (11.6). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Reused from the children domain (decision-tables.md section 15.2) under education's own id: the catalogue holds one rule per id and a rule belongs to one domain. The malefic-in-the-5th verses are excluded (section 14.2). The 5th-house input is supports-only (review-M6a D6): no located verse makes an afflicted 5th harm learning, so no rule of the input afflicts. Base fact: (occupant, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 5th house of the frame (11.14 'śubhair yuto … bhāvo'), the 5th being the house of learning (11.6). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. A twin of children.bhava.benefic-in-5th@1 under education's own id, a deviation from decision-tables.md section 15.2, which names the children rule for reuse: the domain evaluator reads only the rules of the domain being judged, so the children rule would never fire for education, and reusing its id would also reuse the children reader text (coordinator decision). Same logic and verse. The malefic-in-the-5th verses are excluded (section 14.2). The 5th-house input is supports-only (review-M6a D6): no located verse makes an afflicted 5th harm learning, so no rule of the input afflicts. Base fact: (occupant, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "Each natural benefic in your fifth house, the house of learning, counts in favour, read from the lagna and from the Moon. Whether a planet is a benefic is judged in the birth chart.",
   "exceptions": [],
   "crossChecks": [],
@@ -89,8 +89,10 @@
     "V3/rules/education.bhava.benefic-in-5th/boundary-1",
     "V3/rules/education.bhava.benefic-in-5th/boundary-2",
     "V3/rules/education.bhava.benefic-in-5th/positive-2",
-    "V3/rules/education.bhava.benefic-in-5th/negative-2"
+    "V3/rules/education.bhava.benefic-in-5th/negative-2",
+    "V3/rules/education.bhava.benefic-in-5th/independent-1"
   ],
+  "independentFixture": "V3/rules/education.bhava.benefic-in-5th/independent-1",
   "review": {
     "status": "draft",
     "by": ["claude (M3b rules agent)"],

@@ -2,7 +2,7 @@
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
 import type { FamilyState, TableContext } from '../src/index.js';
-import { tableAfter } from './spec-text.js';
+import { SPEC, tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
   MARRIAGE_TABLE,
@@ -11,6 +11,7 @@ import {
   decide,
   validateTable,
 } from '../src/index.js';
+import { EDUCATION_TABLE } from '../src/decision/tables/education.js';
 
 const S = (s: string): FamilyState =>
   ({ f: 'favourable', c: 'challenging', m: 'mixed', n: 'n/a', i: 'insufficient' })[
@@ -69,11 +70,18 @@ describe('transcription against the spec text', () => {
   const cases = [
     ['### 6.3 Rows', MARRIAGE_TABLE],
     ['### 7.3 Rows', PERSONALITY_TABLE],
+    ['### 15.3 Rows', EDUCATION_TABLE],
   ] as const;
   it.each(cases)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
     const rows = tableAfter(heading);
+    // A state cell may add the reader wording ('challenging, worded "..."'); the state is the word before it.
     expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
-      rows.map(([id, cond, state, principle]) => [id, cond, state, principle]),
+      rows.map(([id, cond, state, principle]) => [
+        id,
+        cond,
+        state?.replace(/, worded ".*"$/, ''),
+        principle,
+      ]),
     );
   });
 
@@ -103,12 +111,14 @@ describe('transcription against the spec text', () => {
     }
   });
 
-  it.each(cases)('%s: every fixture id is one of section 8', (_h, table) => {
-    const section8 = new Set(
+  it.each(cases)('%s: every fixture id is one of section 8 or section 16', (_h, table) => {
+    const named = new Set(
       tableAfter('## 8. Semantic fixtures').map(([id]) => (id ?? '').replace(/`/g, '')),
     );
+    const section16 = SPEC.slice(SPEC.indexOf('## 16. Semantic fixtures'));
+    for (const m of section16.matchAll(/`(V3\/semantic\/[^`]+)`/g)) named.add(m[1] ?? '');
     for (const r of table.rows)
-      for (const f of r.fixtures) expect(section8, `${r.id} ${f}`).toContain(f);
+      for (const f of r.fixtures) expect(named, `${r.id} ${f}`).toContain(f);
   });
 });
 

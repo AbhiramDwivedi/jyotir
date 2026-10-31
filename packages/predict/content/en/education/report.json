@@ -74,7 +74,7 @@
     },
     {
       "id": "timing.education.why",
-      "text": "{Lord} {hasOwned, select, yes {rules your fifth house{occupies, select, yes { and sits in it} other {}}{isKaraka, select, yes {, and is also a karaka of learning} other {}}} other {{occupies, select, yes {sits in your fifth house{isKaraka, select, yes {, and is also a karaka of learning} other {}}} other {is a karaka of learning, though it neither rules nor sits in your fifth house}}}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}",
+      "text": "{Lord} {hasOwned, select, yes {rules your fifth house{occupies, select, yes { and sits in it} other {}}{isKaraka, select, yes {, and is also a karaka of learning} other {}}} other {{occupies, select, yes {sits in your fifth house{isKaraka, select, yes {, and is also a karaka of learning} other {}}} other {is a karaka of learning}}}}.{karakaOnly, select, yes { This is a karaka period only: {Lord} neither rules nor sits in your fifth house.} other {}} For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
@@ -103,13 +103,12 @@
     },
     {
       "id": "timing.education.reason",
-      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, {cite, select, karaka {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)} lord {which Parashara counts as a weakness of the fifth lord (BPHS 11.15)} other {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}}}",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
         "rule:education.karaka.dasha-of-karaka@1",
         "verse:BPHS 48.18-20",
-        "verse:BPHS 11.15",
         "verse:BJ 20.11"
       ]
     },
