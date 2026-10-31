@@ -1,0 +1,73 @@
+{
+  "rule": "education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "49"
+      },
+      "verseSa": "सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः । कदर्यो वक्रचित्तश्च परद्रव्यापहारकः ॥",
+      "translationShownEn": "The 5th lord in the lagna: one born so is learned …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "52"
+      },
+      "verseSa": "सुतेशे सुखभावस्थे सुखी मातृसुखान्वितः । लक्ष्मीयुक्तः सुबुद्धिश्च राज्ञोऽमात्योऽथवा गुरुः ॥",
+      "translationShownEn": "The 5th lord in the 4th: happy, with the happiness of a mother, prosperous, of good intellect, a king’s minister or a teacher."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "57"
+      },
+      "verseSa": "सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥",
+      "translationShownEn": "The 5th lord in the 9th: … he himself is an author, famous, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "59"
+      },
+      "verseSa": "सुतेशे लाभगे जातो विद्यावान् जनवल्लभः । ग्रन्थकर्ता महादक्षो बहुपुत्रधनान्वितः ॥",
+      "translationShownEn": "The 5th lord in the 11th: one born so is learned and liked by people, an author, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "6"
+      },
+      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
+      "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara gives learning to the fifth lord placed in the first, fourth, ninth or eleventh house. We count that placement in favour, from the lagna and from the Moon.",
+  "review": {
+    "status": "draft"
+  }
+}

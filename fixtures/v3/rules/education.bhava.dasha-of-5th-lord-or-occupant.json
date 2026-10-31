@@ -26,10 +26,7 @@
           {
             "level": "MD",
             "lord": "Mercury",
-            "reasons": [
-              "owns",
-              "karaka"
-            ],
+            "reasons": ["owns", "karaka"],
             "karakaOnly": false
           }
         ]
@@ -58,9 +55,7 @@
           {
             "level": "MD",
             "lord": "Venus",
-            "reasons": [
-              "occupies"
-            ],
+            "reasons": ["occupies"],
             "karakaOnly": false
           }
         ]

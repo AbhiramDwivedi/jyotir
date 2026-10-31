@@ -1,0 +1,141 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.bhavesh.4th-lord-in-1st-4th-7th@1",
+  "family": "bhavesh",
+  "domain": "education",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1469-1470",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "37"
+      },
+      "verseSa": "सुखेशे लग्नगे जातो विद्यागुणविभूषितः । भूमिवाहनसंयुक्तो मातुः सुखसमन्वितः ॥",
+      "normalisation": "E-text verbatim (lines 1469-1470): «सुखेशे लग्नगे जातो विद्यागुणविभूषितः भूमिवाहनसंयुक्तो मातुः सुखसमन्वितः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 4th lord in the lagna: one born so is adorned with learning and virtues, has land and vehicles, and the happiness of a mother.",
+      "translationShownEn": "The 4th lord in the lagna: one born so is adorned with learning and virtues, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1476-1478",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "40"
+      },
+      "verseSa": "सुखेशे सुखभावस्थे मन्त्री सर्वधनान्वितः । चतुरः शीलवान् मानी ज्ञानवान् स्त्रीप्रियः सुखी ॥",
+      "normalisation": "E-text verbatim (lines 1476-1478): «सुखेशे सुखभावस्थे मन्त्री सर्वधनान्वितः चतुरः शीलवान् मानी ज्ञानवान् स्त्रीप्रियः सुखी». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 4th lord in the 4th: a minister, with every kind of wealth, clever, well-conducted, honoured, knowledgeable, dear to women, happy.",
+      "translationShownEn": "The 4th lord in the 4th: a minister, … clever, well-conducted, honoured, knowledgeable, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1485-1486",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "43"
+      },
+      "verseSa": "सुखेशे सप्तमे जातो बहुविद्यासमन्वितः । पित्रार्जितधनत्यागी सभायां मूकवद् भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 1485-1486): «सुखेशे सप्तमे जातो बहुविद्यासमन्वितः पित्रार्जितधनत्यागी सभायां मूकवद् भवेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 4th lord in the 7th: one born so has much learning; he gives up the wealth earned by his father and is as if mute in assemblies.",
+      "translationShownEn": "The 4th lord in the 7th: one born so has much learning; …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "762-763",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "5"
+      },
+      "verseSa": "वाहनान्यथ बन्धूंश्च मातृसौख्यादिकान्यपि । निधिं क्षेत्रं गृहं चापि चतुर्थात् परिचिन्तयेत् ॥",
+      "normalisation": "E-text verbatim (lines 762-763): «वाहनान्यथ बन्धूंश्च मातृसौख्यादिकान्यपि निधि क्षेत्रं गृहं चापि चतुर्थात् परिचिन्तयेत्». daṇḍas added; e-text 'निधि' read as 'निधिं'",
+      "uncertainReadings": [
+        "'निधि' read as 'निधिं' (accusative, like the other objects of the verse)"
+      ],
+      "translationEn": "Vehicles, relatives, the mother’s happiness and the like, treasure, land and house: let one consider these from the 4th house.",
+      "translationShownEn": "Vehicles, relatives, the mother’s happiness and the like, treasure, land and house: let one consider these from the 4th house."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match when the 4th lord is in the 1st (24.37), 4th (24.40) or 7th (24.43); only the learning clauses are used (24.43's 'gives up the father's wealth' and 'mute-like' are not). The 4th reaches learning only through these three verses: the 4th-house signification verse 11.5 lists no learning. The 4th lord is a supports-only input: no located verse says an afflicted 4th lord harms learning. The rule feeds the second-house input (bhavesh@4, section 2.3). Base fact: (4th lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "Parashara says the lord of the fourth house in the first is adorned with learning, in the fourth is knowledgeable, and in the seventh has much learning. We count those placements in favour, as a support to the fifth house.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-1",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-2",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-3",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/negative-1",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-1",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-2",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-4",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-3",
+    "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

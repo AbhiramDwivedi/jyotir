@@ -26,9 +26,7 @@
           {
             "level": "MD",
             "lord": "Jupiter",
-            "reasons": [
-              "karaka"
-            ],
+            "reasons": ["karaka"],
             "karakaOnly": true
           }
         ]
@@ -57,10 +55,7 @@
           {
             "level": "MD",
             "lord": "Jupiter",
-            "reasons": [
-              "occupies",
-              "karaka"
-            ],
+            "reasons": ["occupies", "karaka"],
             "karakaOnly": false
           }
         ]
@@ -89,10 +84,7 @@
           {
             "level": "MD",
             "lord": "Mercury",
-            "reasons": [
-              "owns",
-              "karaka"
-            ],
+            "reasons": ["owns", "karaka"],
             "karakaOnly": false
           }
         ]

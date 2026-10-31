@@ -131,8 +131,7 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       spec: 'none of B5, L5, L4 is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable',
       principle: [],
       basis: 'structural',
-      principleText:
-        '§1.1. K alone may give a lean (D2); a mixed K does not stop it (O7)',
+      principleText: '§1.1. K alone may give a lean (D2); a mixed K does not stop it (O7)',
       fixtures: [],
     },
     {

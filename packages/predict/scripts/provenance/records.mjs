@@ -8,10 +8,11 @@
  * `interpretation` is the developers' account (rule ids, rungs, open questions); `noteEn` is
  * the reader's: one to three plain sentences, no software or process terms, shown in Why?.
  */
+import { RECORDS as EDUCATION } from './records/education.mjs';
 import { RECORDS as MARRIAGE } from './records/marriage.mjs';
 import { RECORDS as PERSONALITY } from './records/personality.mjs';
 
-const PARTS = [MARRIAGE, PERSONALITY];
+const PARTS = [MARRIAGE, PERSONALITY, EDUCATION];
 
 /** @type {import('./records/marriage.mjs').RECORDS} */
 export const RECORDS = PARTS.flat();

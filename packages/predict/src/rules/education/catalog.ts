@@ -121,8 +121,7 @@ export const FIFTH_LORD_IN_1_4_9_11: Rule = {
   precedence: 'placement',
   direction: 'supports',
   provenanceRef: draftRef('education.bhavesh.5th-lord-in-1st-4th-9th-11th', 'BPHS', '24.49'),
-  evaluate: (facts, frame) =>
-    lordInHouses(FIFTH_LORD_IN_1_4_9_11, 5, [1, 4, 9, 11])(facts, frame),
+  evaluate: (facts, frame) => lordInHouses(FIFTH_LORD_IN_1_4_9_11, 5, [1, 4, 9, 11])(facts, frame),
 };
 
 /** BPHS 11.14 'patidṛṣṭayuk' (editorial, section 2.2 item 5): the 5th lord in the 5th. */

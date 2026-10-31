@@ -1,0 +1,183 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.bhava.dasha-of-5th-lord-or-occupant@1",
+  "family": "bhava",
+  "domain": "education",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4647",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "4a"
+      },
+      "verseSa": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।",
+      "normalisation": "E-text verbatim (lines 4647): «पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्». daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is another house's period",
+      "uncertainReadings": [],
+      "translationEn": "In the ripening of the 5th lord: the gaining of learning and happiness from children.",
+      "translationShownEn": "In the ripening of the 5th lord: the gaining of learning and happiness from children."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "764-766",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "6"
+      },
+      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
+      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः». daṇḍas added; e-text 'भ्रांश' read as 'भ्रंश'",
+      "uncertainReadings": [
+        "'प्रबन्धकम्' (the working of the intellect) is of uncertain sense",
+        "'भ्रांश' read as 'भ्रंश' (loss of kingdom)"
+      ],
+      "translationEn": "Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.",
+      "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4655-4656",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "8"
+      },
+      "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
+      "normalisation": "E-text verbatim (lines 4655-4656): «दशारम्भे श्भुस्थाने स्थितस्यापि श्भुं फलम् अश्भुस्थानगस्यैवं श्भुस्यापि न शोभनम् ८». e-text 'श्भु' read as 'शुभ' (three times)",
+      "uncertainReadings": [
+        "'दशारम्भे' (at the start of the period): read as 'in judging the period', i.e. by the graha's natal placement",
+        "'स्थितस्यापि': the text has only 'even' (अपि); '[of a malefic]' is supplied from the parallel 'शुभस्यापि' (even of a benefic) in the second half"
+      ],
+      "translationEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good.",
+      "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4664-4665",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "12"
+      },
+      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
+      "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
+      "uncertainReadings": [],
+      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
+      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2638-2640",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "2"
+      },
+      "verseSa": "केन्द्राधिपतयः सौम्या न दिशन्ति शुभं फलम् । क्रूरा नैवाशुभं कुर्युः शुभदाश्च त्रिकोणपाः ॥",
+      "normalisation": "E-text verbatim (lines 2638-2640): «केन्द्राधिपतयः सौम्या न दिशन्ति श्भुं फलम् क्रूरा नैवाऽश्भुं कुर्युः श्भुदाश्च त्रिकोणपाः २». e-text 'श्भुं' read as 'शुभं'; 'नैवाऽश्भुं' as 'नैवाशुभं'; 'श्भुदाश्च' as 'शुभदाश्च'",
+      "uncertainReadings": [],
+      "translationEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good.",
+      "translationShownEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2641-2644",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "3-4"
+      },
+      "verseSa": "लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण शुभप्रदम् । पञ्चमं नवमं चैव विशेषधनमुच्यते ॥ सप्तमं दशमं चैव विशेषसुखमुच्यते । त्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 2641-2644): «लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण श्भुप्रदम् पञ्चमं नवमं चैव विशेषधनमुच्यते ३ सप्तमं दशमं चैव विशेषसुखमुच्यते त्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः ४». e-text 'श्भुप्रदम्' read as 'शुभप्रदम्'",
+      "uncertainReadings": [],
+      "translationEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results.",
+      "translationShownEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results."
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates education when its lord owns the 5th from the lagna (48.4a 'pañcameśasya pāke ca vidyāptiḥ') or occupies it (editorial, section 10.2). The 4th lord does not activate (section 15.5): 48.3b gives its period house and land, not learning. Direction is as for every period line (section 10.2: functional nature, house placement and the leans). No malefic-occupant lean and no caution house for education. One line per lord lists every role (section 10.3).",
+  "noteEn": "Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/positive-1",
+    "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/boundary-1",
+    "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/negative-1",
+    "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/negative-2",
+    "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

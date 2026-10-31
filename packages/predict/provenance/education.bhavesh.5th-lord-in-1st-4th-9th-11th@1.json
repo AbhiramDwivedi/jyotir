@@ -1,0 +1,165 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
+  "family": "bhavesh",
+  "domain": "education",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1498-1499",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "49"
+      },
+      "verseSa": "सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः । कदर्यो वक्रचित्तश्च परद्रव्यापहारकः ॥",
+      "normalisation": "E-text verbatim (lines 1498-1499): «सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः कदर्यो वक्रचित्तश्च परद्रव्यापहारकः». daṇḍas added; e-text 'विद्यान्' read as 'विद्वान्'",
+      "uncertainReadings": ["'विद्यान्' read as 'विद्वान्' (learned)"],
+      "translationEn": "The 5th lord in the lagna: one born so is learned and happy with sons; miserly, crooked in mind, and takes the property of others.",
+      "translationShownEn": "The 5th lord in the lagna: one born so is learned …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1504-1506",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "52"
+      },
+      "verseSa": "सुतेशे सुखभावस्थे सुखी मातृसुखान्वितः । लक्ष्मीयुक्तः सुबुद्धिश्च राज्ञोऽमात्योऽथवा गुरुः ॥",
+      "normalisation": "E-text verbatim (lines 1504-1506): «सुतेशे सुखभावस्थे सुखी मातृसुखान्वितः लक्ष्मीयुक्तः सुबुद्धिश्च राज्ञोऽमात्योऽथवा गुरुः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 5th lord in the 4th: happy, with the happiness of a mother, prosperous, of good intellect, a king’s minister or a teacher.",
+      "translationShownEn": "The 5th lord in the 4th: happy, with the happiness of a mother, prosperous, of good intellect, a king’s minister or a teacher."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1517-1519",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "57"
+      },
+      "verseSa": "सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥",
+      "normalisation": "E-text verbatim (lines 1517-1519): «सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 5th lord in the 9th: the son becomes a king or like one; or he himself is an author, famous, the lamp of the family.",
+      "translationShownEn": "The 5th lord in the 9th: … he himself is an author, famous, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1522-1524",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "59"
+      },
+      "verseSa": "सुतेशे लाभगे जातो विद्यावान् जनवल्लभः । ग्रन्थकर्ता महादक्षो बहुपुत्रधनान्वितः ॥",
+      "normalisation": "E-text verbatim (lines 1522-1524): «सुतेशे लाभगे जातो विद्यावान् जनवल्लभः ग्रन्थकर्ता महादक्षो बहुपुत्रधनान्वितः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 5th lord in the 11th: one born so is learned and liked by people, an author, very skilful, with many sons and wealth.",
+      "translationShownEn": "The 5th lord in the 11th: one born so is learned and liked by people, an author, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "764-766",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "6"
+      },
+      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
+      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः». daṇḍas added; e-text 'भ्रांश' read as 'भ्रंश'",
+      "uncertainReadings": [
+        "'प्रबन्धकम्' (the working of the intellect) is of uncertain sense",
+        "'भ्रांश' read as 'भ्रंश' (loss of kingdom)"
+      ],
+      "translationEn": "Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.",
+      "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match when the 5th lord is in the 1st (24.49a, learned), 4th (24.52, good intellect), 9th (24.57, an author) or 11th (24.59, learned, an author). The other clauses of these verses (24.49b, sons, wealth) are not used. The 5th lord in the 5th is its own rule (11.14). Base fact: (5th lord, D1). The verse tying learning to the 5th is BPHS 11.6; a rule on the 5th lord or the 5th house leans on it and on the general house rule 11.14-16 (editorial where no learning verse is located). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "Parashara gives learning to the fifth lord placed in the first, fourth, ninth or eleventh house. We count that placement in favour, from the lagna and from the Moon.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/positive-1",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/positive-2",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/positive-3",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/negative-1",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/boundary-1",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/boundary-2",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/boundary-3",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/positive-4",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/boundary-4",
+    "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

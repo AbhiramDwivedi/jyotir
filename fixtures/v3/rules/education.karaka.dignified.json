@@ -25,9 +25,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter"
-            ],
+            "grahas": ["Jupiter"],
             "varga": "D1"
           }
         ]
@@ -55,16 +53,12 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter"
-            ],
+            "grahas": ["Jupiter"],
             "varga": "D1"
           },
           {
             "direction": "supports",
-            "grahas": [
-              "Mercury"
-            ],
+            "grahas": ["Mercury"],
             "varga": "D1"
           }
         ]
@@ -158,9 +152,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Mercury"
-            ],
+            "grahas": ["Mercury"],
             "varga": "D1"
           }
         ]
@@ -187,9 +179,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter"
-            ],
+            "grahas": ["Jupiter"],
             "varga": "D1"
           }
         ]

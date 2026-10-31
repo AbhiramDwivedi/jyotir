@@ -14,10 +14,11 @@
  */
 import { mergeKeyed } from './merge.mjs';
 import * as common from './verses/common.mjs';
+import * as education from './verses/education.mjs';
 import * as marriage from './verses/marriage.mjs';
 import * as personality from './verses/personality.mjs';
 
-const MODULES = [common, marriage, personality];
+const MODULES = [common, marriage, personality, education];
 
 export { BJ, BPHS, RETRIEVED } from './verses/sources.mjs';
 export const VERSES = mergeKeyed(
