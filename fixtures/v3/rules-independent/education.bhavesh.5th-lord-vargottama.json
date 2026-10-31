@@ -1,0 +1,176 @@
+{
+  "rule": "education.bhavesh.5th-lord-vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a vargottama (D1 sign = D9 sign). Aries lagna: 5th Leo, lord Sun. Sun at Leo 15: fire-sign navamshas start at Aries, Leo 13.33-16.67 is the 5th navamsha = Aries+4 = Leo. Vargottama, own sign: match and listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 15",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun at Leo 22: navamsha index 6 (22/3.333 = 6.6) gives Aries+6 = Libra, not Leo. Not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 22",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 25",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Debilitated vargottama (spec 3.3 policy): Sun at Libra 1 (movable sign, first navamsha = Libra) is vargottama but debilitated, so no match is added, though the Sun is listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 1",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Enemy-sign vargottama (spec 3.3 policy): Sun at Aquarius 15 (fixed air sign, navamshas start at Libra, the 5th = Aquarius) is vargottama in Saturn's sign, an enemy; no match, listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 15",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Pisces 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge, inside: Sagittarius lagna, 5th Aries, lord Mars. Mars at Aries 3.3 (3.3/3.333 = 0.99, first navamsha = Aries). Vargottama, own sign.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Aries 3.3",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge, outside: Mars at Aries 3.4 (3.4/3.333 = 1.02, second navamsha = Taurus). Not vargottama.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Aries 3.4",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A graha with two roles: Taurus lagna, 5th Virgo, lord Mercury (also a karaka). Mercury at Virgo 28 (dual sign, last navamsha = Virgo): vargottama in own sign. Spec 2.3(b): added in the highest input, the 5th-lord input, so match and listed here.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 28",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mercury"
+      }
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "rule": "education.karaka.dignified@1",
+  "verse": "BJ 20.11; BPHS 3.13, 3.27; PD 15.15",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Pisces 10 is in its own sign: 20.11 grades own sign and exaltation as the good grades.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Both karakas dignified: Jupiter at Cancer 10 (exalted) and Mercury at Gemini 15 (own) give one match each.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Gemini 15",
+          "Jupiter": "Cancer 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Aquarius (neutral) and Mercury in Libra (a friend's sign): neither dignified.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Capricorn 10 is debilitated: not dignified.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Leo 10 is in a friend's sign (the Sun's): a quarter only, no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "The Moon frame reads the same: Mercury at Virgo 10 is in its own and exalted sign.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dignified/positive-4",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "A karaka needs no lagna (BJ 20.11 reads the sign): with an unknown birth time Jupiter at Pisces 10 still matches.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

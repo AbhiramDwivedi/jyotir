@@ -1,0 +1,62 @@
+{
+  "rule": "education.bhavesh.4th-lord-in-1st-4th-7th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "37"
+      },
+      "verseSa": "सुखेशे लग्नगे जातो विद्यागुणविभूषितः । भूमिवाहनसंयुक्तो मातुः सुखसमन्वितः ॥",
+      "translationShownEn": "The 4th lord in the lagna: one born so is adorned with learning and virtues, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "40"
+      },
+      "verseSa": "सुखेशे सुखभावस्थे मन्त्री सर्वधनान्वितः । चतुरः शीलवान् मानी ज्ञानवान् स्त्रीप्रियः सुखी ॥",
+      "translationShownEn": "The 4th lord in the 4th: a minister, … clever, well-conducted, honoured, knowledgeable, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "43"
+      },
+      "verseSa": "सुखेशे सप्तमे जातो बहुविद्यासमन्वितः । पित्रार्जितधनत्यागी सभायां मूकवद् भवेत् ॥",
+      "translationShownEn": "The 4th lord in the 7th: one born so has much learning; …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "5"
+      },
+      "verseSa": "वाहनान्यथ बन्धूंश्च मातृसौख्यादिकान्यपि । निधिं क्षेत्रं गृहं चापि चतुर्थात् परिचिन्तयेत् ॥",
+      "translationShownEn": "Vehicles, relatives, the mother’s happiness and the like, treasure, land and house: let one consider these from the 4th house."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara says the lord of the fourth house in the first is adorned with learning, in the fourth is knowledgeable, and in the seventh has much learning. We count those placements in favour, as a support to the fifth house.",
+  "review": {
+    "status": "draft"
+  }
+}

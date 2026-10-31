@@ -6,6 +6,9 @@
  * `contentVersion` is set in exactly one file (report.json; catalog() throws on a second).
  */
 import enGlossary from '../../content/en/glossary.json';
+import enEducationReport from '../../content/en/education/report.json';
+import enEducationRows from '../../content/en/education/rows.json';
+import enEducationRules from '../../content/en/education/rules.json';
 import enReport from '../../content/en/report.json';
 import enHealthReport from '../../content/en/health/report.json';
 import enHealthRows from '../../content/en/health/rows.json';
@@ -71,6 +74,9 @@ export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[
     enChildrenRows,
     enChildrenRules,
     enChildrenReport,
+    enEducationRows,
+    enEducationRules,
+    enEducationReport,
   ],
 };
 

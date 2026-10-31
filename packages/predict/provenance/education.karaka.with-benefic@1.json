@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.karaka.with-benefic@1",
+  "family": "karaka",
+  "domain": "education",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "782-783",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
+      "uncertainReadings": [
+        "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
+      ],
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "115-116",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "13"
+      },
+      "verseSa": "देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः । ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः ॥",
+      "normalisation": "E-text verbatim (lines 115-116): «देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter gives knowledge and happiness, Venus potency; Saturn, the son of Chāyā, is called by the ancient sages the giver of sorrow.",
+      "translationShownEn": "Jupiter gives knowledge and happiness, Venus potency; …",
+      "omitted": true
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "lines": "1422-1425",
+        "licence": "Not a git repository (no commit to pin); the file says \"Latest update: August 28, 2021\". Header: for personal study and research, \"not to be copied or reposted … without permission\". No public-domain statement; review status draft (checked 2026-10-31)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments/phaladIpika.itx",
+        "chapter": 15,
+        "verse": "15"
+      },
+      "verseSa": "सूर्यादात्मपितृप्रभावनिविजां शक्तिं श्रियं चिन्तयेत् । चेतोबुद्धिनृपप्रसादजननीसम्पत्करश्चन्द्रमाः । सत्त्वं रोगगुणानुजावनिरिपुज्ञातीन्धरासूनुना । विद्याबन्धुविवेकमातुलसुहृद्वाक्कर्मकृद्बोधनः ॥",
+      "normalisation": "E-text verbatim (lines 1422-1425): «sUryAdAtmapitR^iprabhAvanivijAM shaktiM shriyaM chintayet chetobuddhinR^ipaprasAdajananIsampatkarashchandramAH satvaM rogaguNAnujAvaniripuj~nAtIndharAsUnunA vidyAbandhuvivekamAtulasuhR^idvAkkarmakR^idbodhanaH». Our own typesetting of the ITRANS text, line by line (lines 1422-1425 of the .itx; the XML has 1397-1400), the lines joined with a space",
+      "uncertainReadings": [
+        "'nivijAM' kept as transmitted (sense unclear)",
+        "'satvaM' read as 'सत्त्वं'",
+        "the e-text is an unproofed transliteration; review status draft until checked against a printed public-domain edition"
+      ],
+      "translationEn": "From the Sun consider the self, father, influence, strength and prosperity; the Moon gives mind, intellect, royal favour, mother and wealth; from Mars, courage, qualities, younger siblings, land, enemies and kin; Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "translationShownEn": "… Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "One aspect-rung 'supports' association match per kāraka (Jupiter, Mercury) and per natural benefic in the same sign (11.14 by analogy, editorial). 'With' means the same D1 sign. Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. The rule sits below placement and dignity (decided D3, as marriage). A kāraka with both a benefic and a malefic is 'mixed' with a RULE_CONFLICT warning (section 2.1). Base facts: (kāraka, D1) then (associate, D1); the kāraka is the subject (section 2.2 item 1). When both kārakas share a sign each is joined by the other: one match per kāraka slot. Kārakas for learning: Jupiter (BPHS 3.13 jñānasukhada, 3.27 sarvaśāstraviśārada) and Mercury (PD 15.15 vidyā; no BPHS verse naming Mercury for learning was located, owner decision). Each is judged on its own and the verdicts combine by decision-tables.md section 2.4.",
+  "noteEn": "A house or planet joined by benefics prospers, so we count Jupiter or Mercury in the same sign as a natural benefic in favour. This is our reading of the general rule for houses, not a verse about learning.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.karaka.with-benefic/positive-1",
+    "V3/rules/education.karaka.with-benefic/positive-2",
+    "V3/rules/education.karaka.with-benefic/negative-1",
+    "V3/rules/education.karaka.with-benefic/boundary-1",
+    "V3/rules/education.karaka.with-benefic/boundary-2",
+    "V3/rules/education.karaka.with-benefic/boundary-3",
+    "V3/rules/education.karaka.with-benefic/boundary-4",
+    "V3/rules/education.karaka.with-benefic/positive-3",
+    "V3/rules/education.karaka.with-benefic/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.karaka.with-benefic/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

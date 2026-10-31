@@ -1,0 +1,172 @@
+{
+  "rule": "education.bhavesh.5th-lord-own-or-exalted@1",
+  "verse": "BPHS 11.14-15 (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14-15 a lord in own sign prospers the house. Taurus lagna: 5th Virgo, lord Mercury. Mercury at Gemini 10 is in its own sign (Gemini), so the 5th lord is in own sign; fires.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Exaltation. Aries lagna: 5th Leo, lord the Sun. Sun at Aries 10 is in its exaltation sign (Aries); fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun (5th lord) at Pisces 10: Jupiter's sign, a friend, neither own nor exalted (Aries is the exaltation sign; Pisces is one sign off). No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun (5th lord) at Libra 10 is in its debilitation sign, the opposite of dignity. No match from this rule (the debilitated-or-enemy rule handles it).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 25",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Moolatrikona counts as own sign for this rule (decision; the rule says 'own sign'): Aries lagna, Sun (5th lord) at Leo 5 is in its own sign Leo, within its moolatrikona range (Leo 0-20). Fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 5",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Leo, so the 5th from it is Sagittarius (lord Jupiter). Jupiter at Sagittarius 15 is in own sign. From the lagna the 5th lord Sun is at Pisces 10 (friend sign), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Sagittarius 15",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

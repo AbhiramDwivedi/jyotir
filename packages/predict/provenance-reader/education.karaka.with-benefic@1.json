@@ -1,0 +1,42 @@
+{
+  "rule": "education.karaka.with-benefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "13"
+      },
+      "verseSa": "देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः । ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः ॥",
+      "translationShownEn": "Jupiter gives knowledge and happiness, Venus potency; …",
+      "omitted": true
+    },
+    {
+      "text": "Phaladeepika",
+      "locator": {
+        "scheme": "etext:sanskritdocuments/phaladIpika.itx",
+        "chapter": 15,
+        "verse": "15"
+      },
+      "verseSa": "सूर्यादात्मपितृप्रभावनिविजां शक्तिं श्रियं चिन्तयेत् । चेतोबुद्धिनृपप्रसादजननीसम्पत्करश्चन्द्रमाः । सत्त्वं रोगगुणानुजावनिरिपुज्ञातीन्धरासूनुना । विद्याबन्धुविवेकमातुलसुहृद्वाक्कर्मकृद्बोधनः ॥",
+      "translationShownEn": "… Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "A house or planet joined by benefics prospers, so we count Jupiter or Mercury in the same sign as a natural benefic in favour. This is our reading of the general rule for houses, not a verse about learning.",
+  "review": {
+    "status": "draft"
+  }
+}
