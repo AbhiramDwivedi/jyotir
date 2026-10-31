@@ -11,7 +11,7 @@ import type { PositionSpec } from '../positions.js';
 export interface ExpectedMatch {
   readonly direction: 'supports' | 'afflicts' | 'modifies';
   readonly grahas: readonly Graha[];
-  readonly varga: 'D1' | 'D9' | 'D10';
+  readonly varga: 'D1' | 'D7' | 'D9' | 'D10';
 }
 export interface ExpectedWindow {
   readonly level: 'MD' | 'AD';

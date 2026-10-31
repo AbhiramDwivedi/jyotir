@@ -112,6 +112,7 @@
   "people.import.invalid.other": "{n} records could not be read and were skipped.",
   "chart.south": "South Indian",
   "chart.D1": "D1 Rasi",
+  "chart.D7": "D7 Saptamsa",
   "chart.D9": "D9 Navamsa",
   "chart.D10": "D10 Dasamsa",
   "chart.asc": "Asc",

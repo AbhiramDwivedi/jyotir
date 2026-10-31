@@ -264,7 +264,9 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
   )?.value;
   // R1a S5: moolatrikona is a degree range of the birth chart; in a varga it is the own sign.
   const dignity =
-    rawDignity === 'moolatrikona' && (m.frame === 'D9' || m.frame === 'D10') ? 'own' : rawDignity;
+    rawDignity === 'moolatrikona' && (m.frame === 'D7' || m.frame === 'D9' || m.frame === 'D10')
+      ? 'own'
+      : rawDignity;
   const house = m.facts.find((f) => f.path.includes('planetHouses'))?.value;
   const joins = m.facts.some((f) => f.path.endsWith('.occupants') && f.value === lord);
   const nature = graha === 'Lagna' ? 'benefic' : natureReason(graha, view);
@@ -932,7 +934,7 @@ export function shownInputs(
   const dirs = new Map<string, Set<string>>();
   for (const f of families) {
     const base =
-      f.frame === 'D9' || f.frame === 'D10'
+      f.frame === 'D7' || f.frame === 'D9' || f.frame === 'D10'
         ? 'N'
         : f.family === 'bhava'
           ? 'B'

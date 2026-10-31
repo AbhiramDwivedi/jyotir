@@ -387,7 +387,11 @@ export function segmentChartFacts(
   const planets = {} as Record<Graha, Segmented<PlanetFact>>;
   for (const g of GRAHAS) {
     planets[g] = segs(
-      (id) => id.startsWith(`${g}.`) && !id.endsWith('.D9') && !id.endsWith('.D10'),
+      (id) =>
+        id.startsWith(`${g}.`) &&
+        !id.endsWith('.D7') &&
+        !id.endsWith('.D9') &&
+        !id.endsWith('.D10'),
       (c) => single(c.planets[g]),
       planetKey,
     );
@@ -404,11 +408,12 @@ export function segmentChartFacts(
     : undefined;
   const vargaDeps: Readonly<Record<VargaId, (id: string) => boolean>> = {
     D1: (id) => id.endsWith('.sign'),
+    D7: (id) => id.endsWith('.D7'),
     D9: (id) => id.endsWith('.D9') || signFields(id),
     D10: (id) => id.endsWith('.D10'),
   };
   const vargas = {} as Record<VargaId, Segmented<VargaChart>>;
-  for (const v of ['D1', 'D9', 'D10'] as const) {
+  for (const v of ['D1', 'D7', 'D9', 'D10'] as const) {
     vargas[v] = segs(vargaDeps[v], (c) => single(c.vargas[v]), vargaKey);
   }
   const aspects = segs(
@@ -525,11 +530,13 @@ export function segmentChartFacts(
       for (const margin of Object.values(detail)) {
         if (margin.minutes < profile.timeSensitiveMinutes) {
           const varga =
-            margin.boundary === 'navamsa'
-              ? 'D9'
-              : margin.boundary === 'dasamsa'
-                ? 'D10'
-                : undefined;
+            margin.boundary === 'saptamsa'
+              ? 'D7'
+              : margin.boundary === 'navamsa'
+                ? 'D9'
+                : margin.boundary === 'dasamsa'
+                  ? 'D10'
+                  : undefined;
           timeSensitive.push({
             point,
             path:

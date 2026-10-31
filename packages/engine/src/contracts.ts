@@ -69,7 +69,7 @@ export type NakshatraIndex =
   | 25
   | 26;
 export type Pada = 1 | 2 | 3 | 4;
-export type VargaId = 'D1' | 'D9' | 'D10';
+export type VargaId = 'D1' | 'D7' | 'D9' | 'D10';
 
 /** One stretch of the birth-time window over which a fact is constant. */
 export interface TimeSegment<T> {
@@ -184,7 +184,7 @@ export interface Resolved {
 export interface Margin {
   readonly deg: Degrees;
   readonly minutes: number; // birth-time minutes until the fact would change (either direction)
-  readonly boundary: 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'dasamsa' | 'house';
+  readonly boundary: 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa' | 'house';
 }
 
 /** Lagna-independent position. Houses live in LagnaFrame, so a placement never carries one. */
@@ -349,6 +349,7 @@ export type BoundaryKind =
   | 'moon-sign'
   | 'moon-nakshatra'
   | 'moon-pada'
+  | 'saptamsa-sign'
   | 'navamsa-sign'
   | 'dasamsa-sign'
   | 'dasha-lord' // MD/AD lord at birth
@@ -406,7 +407,7 @@ export interface Provenance {
 // ---------------------------------------------------------------- predict
 
 export type FamilyId = 'bhava' | 'bhavesh' | 'karaka' | 'yoga' | 'strength';
-export type Frame = 'lagna' | 'moon' | 'D9' | 'D10';
+export type Frame = 'lagna' | 'moon' | 'D7' | 'D9' | 'D10';
 export type Domain =
   'marriage' | 'personality' | 'career' | 'wealth' | 'health' | 'children' | 'education';
 export type FamilyState = 'favourable' | 'challenging' | 'mixed' | 'insufficient' | 'n/a';

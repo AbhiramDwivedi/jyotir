@@ -10,7 +10,7 @@ export type InputSpec =
   | { readonly kind: 'd1'; readonly family: FamilyId; readonly meaning: string }
   | {
       readonly kind: 'varga';
-      readonly varga: 'D9' | 'D10';
+      readonly varga: 'D7' | 'D9' | 'D10';
       readonly families: NonEmpty<FamilyId>;
       readonly meaning: string;
     };

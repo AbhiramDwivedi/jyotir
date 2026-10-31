@@ -43,8 +43,8 @@ export const DIGNIFIED: ReadonlySet<DignityState> = new Set(['own', 'moolatrikon
 /** Debilitation and an enemy's sign (BPHS 12.2, 18.5; BJ 20.11 'little', 'fruitless'). */
 export const ILL_PLACED: ReadonlySet<DignityState> = new Set(['debilitated', 'enemy']);
 
-export const vargaOf = (frame: Frame): 'D1' | 'D9' | 'D10' =>
-  frame === 'D9' || frame === 'D10' ? frame : 'D1';
+export const vargaOf = (frame: Frame): 'D1' | 'D7' | 'D9' | 'D10' =>
+  frame === 'D7' || frame === 'D9' || frame === 'D10' ? frame : 'D1';
 
 /** Insufficient when the frame's anchor is absent (no lagna, or no varga lagna). */
 export function frameMissing(facts: FactsView, frame: Frame): Insufficient | undefined {

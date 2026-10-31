@@ -1,5 +1,5 @@
 /**
- * Sign-level dignity for varga charts (D9, D10), where only the varga sign is
+ * Sign-level dignity for varga charts (D7, D9, D10), where only the varga sign is
  * known and degrees inside it mean nothing. Built from the engine's tables so
  * the D1 and varga readings share one source:
  * exaltation sign -> exalted; its 7th -> debilitated; moolatrikona sign ->

@@ -161,6 +161,7 @@ describe('computeChartFacts structure', () => {
     expect(d9.vargottama).toEqual(GRAHAS.filter((g) => d9.signs[g] === only(x.planets[g]).sign));
     expect(only(x.vargas.D1).vargottama).toEqual([]);
     expect(only(x.vargas.D10).vargottama).toEqual([]);
+    expect(only(x.vargas.D7).vargottama).toEqual([]);
     for (const g of GRAHAS) expect(only(x.vargas.D1).signs[g]).toBe(only(x.planets[g]).sign);
     expect(only(x.vargas.D1).lagnaSign).toBe(only(x.lagnaFrame ?? []).lagna.sign);
   });
@@ -192,6 +193,8 @@ describe('computeChartFacts structure', () => {
       const lon = only(x.planets[g]).lon;
       expect(m.sign.deg).toBeCloseTo(Math.min(lon % 30, 30 - (lon % 30)), 9);
       expect(m.dasamsa.deg).toBeCloseTo(Math.min(lon % 3, 3 - (lon % 3)), 9);
+      const u = (lon * 7) / 30 - Math.floor((lon * 7) / 30);
+      expect(m.saptamsa.deg).toBeCloseTo((Math.min(u, 1 - u) * 30) / 7, 9);
     }
     // The ascendant moves roughly a sign every two hours.
     expect(x.ascendantRate ?? 0).toBeGreaterThan(150);
@@ -277,17 +280,20 @@ describe('computeChartFacts diagnostics', () => {
     expect(codes(run({ lat: 65, timeKnown: false }))).not.toContain('HIGH_LATITUDE');
   });
 
-  it('flags D9 and D10 margins under the threshold, at /vargas/<id>/margins/<key>', () => {
+  it('flags D7, D9 and D10 margins under the threshold, at /vargas/<id>/margins/<key>', () => {
     // The lagna crosses a dasamsa (3 deg) boundary about every 12 minutes: a 2-hour scan must hit.
+    let d7 = 0;
     let d9 = 0;
     let d10 = 0;
     for (let k = 0; k < 120; k++) {
       const r = run({ jdUt: J2000 + k / 1440 });
       const f = unwrap(r);
+      const d7m = only(f.vargas.D7).margins;
       const d9m = only(f.vargas.D9).margins;
       const d10m = only(f.vargas.D10).margins;
       const want = new Set<string>();
       for (const [id, m] of [
+        ['D7', d7m],
         ['D9', d9m],
         ['D10', d10m],
       ] as const)
@@ -299,9 +305,11 @@ describe('computeChartFacts diagnostics', () => {
           .map((x) => x.path),
       );
       expect(got).toEqual(want);
+      d7 += [...got].filter((x) => x?.startsWith('/vargas/D7/')).length;
       d9 += [...got].filter((x) => x?.startsWith('/vargas/D9/')).length;
       d10 += [...got].filter((x) => x?.startsWith('/vargas/D10/')).length;
     }
+    expect(d7).toBeGreaterThan(0);
     expect(d9).toBeGreaterThan(0);
     expect(d10).toBeGreaterThan(0);
   });

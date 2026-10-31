@@ -9,7 +9,12 @@ import { t } from '../../i18n';
 
 export type ChartStyle = 'north' | 'south';
 
-const VARGA_TITLE = { D1: 'chart.D1', D9: 'chart.D9', D10: 'chart.D10' } as const;
+const VARGA_TITLE = {
+  D1: 'chart.D1',
+  D7: 'chart.D7',
+  D9: 'chart.D9',
+  D10: 'chart.D10',
+} as const;
 
 /**
  * One divisional chart as an accessible figure: the SVG (role=img with a summary label) and a

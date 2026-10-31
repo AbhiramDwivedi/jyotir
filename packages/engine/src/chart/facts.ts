@@ -73,7 +73,7 @@ export interface ChartFacts {
   readonly rashiDrishti: Segmented<readonly RashiAspect[]>;
   readonly conjunctions: Segmented<readonly (readonly Graha[])[]>;
   readonly dasha: DashaFacts;
-  /** Distance to every boundary kind (sign, nakshatra, pada, navamsa, dasamsa) per point. */
+  /** Distance to every boundary kind (sign, nakshatra, pada, navamsa, saptamsa, dasamsa) per point. */
   readonly margins: Segmented<Readonly<Partial<Record<PointKey, MarginDetail>>>>;
   /** deg/day, from two houses_ex evaluations one minute either side. */
   readonly ascendantRate?: number;
@@ -160,13 +160,13 @@ function boundaryWarnings(
   }
 }
 
-/** Varga margins (D9, D10; lagna and every graha) through the same time-sensitive threshold. */
+/** Varga margins (D7, D9, D10; lagna and every graha) through the same time-sensitive threshold. */
 function vargaBoundaryWarnings(
-  vargas: Readonly<Record<'D9' | 'D10', VargaChart>>,
+  vargas: Readonly<Record<'D7' | 'D9' | 'D10', VargaChart>>,
   profile: ConventionProfile,
   out: Diagnostic[],
 ): void {
-  for (const id of ['D9', 'D10'] as const) {
+  for (const id of ['D7', 'D9', 'D10'] as const) {
     const margins = vargas[id].margins;
     for (const key of ['Lagna', ...GRAHAS] as const) {
       const m = margins[key];
@@ -281,10 +281,15 @@ export function computeChartFacts(
     ascendant === undefined ? undefined : { lon: ascendant.lon, rate: ascendant.speed };
   const vargas = {
     D1: one(utc, vargaChart('D1', points, lagnaPoint)),
+    D7: one(utc, vargaChart('D7', points, lagnaPoint)),
     D9: one(utc, vargaChart('D9', points, lagnaPoint)),
     D10: one(utc, vargaChart('D10', points, lagnaPoint)),
   };
-  vargaBoundaryWarnings({ D9: only(vargas.D9), D10: only(vargas.D10) }, profile, warnings);
+  vargaBoundaryWarnings(
+    { D7: only(vargas.D7), D9: only(vargas.D9), D10: only(vargas.D10) },
+    profile,
+    warnings,
+  );
 
   // ---- dasha
   const v = vimshottari(pos.Moon.lon, jdUt, profile);

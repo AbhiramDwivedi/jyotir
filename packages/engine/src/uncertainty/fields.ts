@@ -8,7 +8,7 @@
 import type { BoundaryKind, Graha } from '../contracts.js';
 import { isCombust, isRetrograde, separation } from '../chart/combustion.js';
 import { dignityState, exaltationSign } from '../chart/dignity.js';
-import { gridDistance } from '../chart/margin.js';
+import { SPANS, gridDistance } from '../chart/margin.js';
 import {
   DASHA_YEARS,
   EXALT_RANGE,
@@ -33,7 +33,7 @@ import type { ConventionProfile } from '../profile/north-indian.js';
 import { VASHYA_GROUPS, vashyaIndex } from '../avakhada/tables.js';
 import { karanaOf, TITHI_NAMES, VARAS, YOGA_NAMES } from '../panchang/tables.js';
 import { julianDayUt } from '../time/civil.js';
-import { dasamsaSign, navamsaSign } from '../varga/varga.js';
+import { dasamsaSign, navamsaSign, saptamsaSign } from '../varga/varga.js';
 import { bodyBound, lagnaVmax, type MotionBound } from './bounds.js';
 import type { BodySample, Sampler } from './sampler.js';
 import type { Crossing, Key, ScanField } from './scan.js';
@@ -461,6 +461,16 @@ export function buildFields(ctx: FieldContext): FactField[] {
         grid(PADA_SPAN),
         (k) => signName(Number(k) % 12),
       ),
+      positional(
+        ctx,
+        'Lagna',
+        'Lagna.D7',
+        'saptamsa-sign',
+        SPANS.saptamsa,
+        saptamsaSign,
+        grid(SPANS.saptamsa),
+        signName,
+      ),
       positional(ctx, 'Lagna', 'Lagna.D10', 'dasamsa-sign', 3, dasamsaSign, grid(3), signName),
     );
   }
@@ -495,6 +505,16 @@ export function buildFields(ctx: FieldContext): FactField[] {
         PADA_SPAN,
         navamsaSign,
         grid(PADA_SPAN),
+        signName,
+      ),
+      positional(
+        ctx,
+        g,
+        `${g}.D7`,
+        'saptamsa-sign',
+        SPANS.saptamsa,
+        saptamsaSign,
+        grid(SPANS.saptamsa),
         signName,
       ),
       positional(ctx, g, `${g}.D10`, 'dasamsa-sign', 3, dasamsaSign, grid(3), signName),

@@ -76,28 +76,28 @@ export interface FactsView {
   readonly timeKnown: boolean;
   lagnaSign(): SignIndex | undefined;
   planet(g: Graha): PlanetView;
-  vargaSign(varga: 'D9' | 'D10', g: Graha): SignIndex | undefined;
-  vargaLagnaSign(varga: 'D9' | 'D10'): SignIndex | undefined;
+  vargaSign(varga: 'D7' | 'D9' | 'D10', g: Graha): SignIndex | undefined;
+  vargaLagnaSign(varga: 'D7' | 'D9' | 'D10'): SignIndex | undefined;
   /** Grahas whose D9 sign equals their D1 sign. */
   vargottama(): readonly Graha[];
   aspects(): readonly Aspect[];
   conjunctions(): readonly (readonly Graha[])[];
   paksha(): Paksha;
-  /** The sign houses are counted from in a frame: lagna, Moon sign, D9/D10 lagna. */
+  /** The sign houses are counted from in a frame: lagna, Moon sign, D7/D9/D10 lagna. */
   anchorSign(frame: Frame): SignIndex | undefined;
   houseSign(frame: Frame, house: HouseNumber): SignIndex | undefined;
   houseLord(frame: Frame, house: HouseNumber): Graha | undefined;
-  /** Whole-sign house of a graha in a frame (D9/D10 frames use the graha's varga sign). */
+  /** Whole-sign house of a graha in a frame (D7/D9/D10 frames use the graha's varga sign). */
   houseOf(frame: Frame, g: Graha): HouseNumber | undefined;
   occupants(frame: Frame, house: HouseNumber): readonly Graha[] | undefined;
 
   // --- Helpers added for the M3b rules (docs/handoff/M3b.md section 2) ---
 
-  /** A graha's sign in a frame: D1 for lagna/moon, the varga sign for D9/D10. */
+  /** A graha's sign in a frame: D1 for lagna/moon, the varga sign for D7/D9/D10. */
   signIn(frame: Frame, g: Graha): SignIndex | undefined;
   /**
    * Dignity in a frame: the D1 dignity (Facts) for lagna/moon, the sign-level
-   * dignity of the varga sign for D9/D10 (facts/dignity.ts, engine tables).
+   * dignity of the varga sign for D7/D9/D10 (facts/dignity.ts, engine tables).
    */
   dignityIn(frame: Frame, g: Graha): DignityState | undefined;
   /** Grahas casting graha drishti (D1, BPHS 26) on a sign. */

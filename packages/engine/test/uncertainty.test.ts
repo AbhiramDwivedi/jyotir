@@ -189,7 +189,7 @@ function families(f: CoreFacts): Family[] {
       at: (c) => k(only(c.lagnaFrame ?? [])),
     });
   }
-  for (const v of ['D1', 'D9', 'D10'] as const) {
+  for (const v of ['D1', 'D7', 'D9', 'D10'] as const) {
     const k = (x: unknown): string => {
       const c = x as ChartFacts['vargas']['D1'][number]['value'];
       return JSON.stringify([c.lagnaSign, c.signs, c.vargottama]);
@@ -266,6 +266,10 @@ function eventValue(
       return g === 'Lagna'
         ? sign(only(c.vargas.D9).lagnaSign)
         : sign(only(c.vargas.D9).signs[g ?? 'Sun']);
+    case 'saptamsa-sign':
+      return g === 'Lagna'
+        ? sign(only(c.vargas.D7).lagnaSign)
+        : sign(only(c.vargas.D7).signs[g ?? 'Sun']);
     case 'dasamsa-sign':
       return g === 'Lagna'
         ? sign(only(c.vargas.D10).lagnaSign)
@@ -497,7 +501,7 @@ describe('[fixture] unknown birth time', () => {
     if (!r.ok) return;
     const f = r.value;
     expect(f.lagnaFrame).toBeUndefined();
-    for (const v of ['D1', 'D9', 'D10'] as const) {
+    for (const v of ['D1', 'D7', 'D9', 'D10'] as const) {
       for (const s of f.vargas[v] ?? []) {
         expect(s.value.lagnaSign).toBeUndefined();
         expect(s.value.margins.Lagna).toBeUndefined();
@@ -560,6 +564,7 @@ describe('[fixture] +-N window around a lagna change', () => {
     // the stated instant (7 min from the change) still has margins; D9/D10 lagna changes too
     expect(f.margins?.Lagna?.sign.minutes).toBeGreaterThan(5);
     expect(f.changes.some((x) => x.kind === 'navamsa-sign' && x.graha === 'Lagna')).toBe(true);
+    expect(f.changes.some((x) => x.kind === 'saptamsa-sign' && x.graha === 'Lagna')).toBe(true);
   });
 
   it('exact time 2 min after the change: one segment each, flagged time-sensitive', () => {
@@ -584,9 +589,14 @@ describe('[fixture] +-N window around a lagna change', () => {
           (d) => d.code === 'BOUNDARY_NEAR' && d.path === '/lagnaFrame/lagna/margin',
         ),
     ).toBe(true);
-    // A lagna sign boundary is also a D9 and D10 boundary; same paths as the BOUNDARY_NEAR diagnostics.
+    // A lagna sign boundary is also a D7, D9 and D10 boundary; same paths as the BOUNDARY_NEAR
+    // diagnostics.
     const paths = f.uncertainty.timeSensitive.map((x) => x.path);
-    for (const p of ['/vargas/D9/margins/Lagna', '/vargas/D10/margins/Lagna']) {
+    for (const p of [
+      '/vargas/D7/margins/Lagna',
+      '/vargas/D9/margins/Lagna',
+      '/vargas/D10/margins/Lagna',
+    ]) {
       expect(paths).toContain(p);
       expect(r.ok && r.diagnostics.some((d) => d.code === 'BOUNDARY_NEAR' && d.path === p)).toBe(
         true,

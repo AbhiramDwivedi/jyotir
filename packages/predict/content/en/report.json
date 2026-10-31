@@ -180,7 +180,7 @@
     },
     {
       "id": "label.frame",
-      "text": "{family, select, karaka {{frame, select, D9 {in the navamsa} other {in the birth chart}}} other {{domain, select, personality {{frame, select, moon {read as a second lagna} other {in the birth chart}}} other {{frame, select, lagna {from the lagna} moon {from the Moon} D9 {in the navamsa} other {in the dashamsa}}}}}}",
+      "text": "{family, select, karaka {{frame, select, D9 {in the navamsa} other {in the birth chart}}} other {{domain, select, personality {{frame, select, moon {read as a second lagna} other {in the birth chart}}} other {{frame, select, lagna {from the lagna} moon {from the Moon} D7 {in the saptamsa} D9 {in the navamsa} other {in the dashamsa}}}}}}",
       "status": "draft",
       "sourceRefs": []
     },

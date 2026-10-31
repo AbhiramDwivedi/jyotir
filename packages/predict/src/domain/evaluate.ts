@@ -32,7 +32,7 @@ import { isInsufficient, ruleKey } from '../types.js';
 import type { DomainSpec } from './spec.js';
 
 const FAMILY_ORDER: readonly FamilyId[] = ['bhava', 'bhavesh', 'karaka', 'yoga', 'strength'];
-const FRAME_ORDER: readonly Frame[] = ['lagna', 'moon', 'D9', 'D10'];
+const FRAME_ORDER: readonly Frame[] = ['lagna', 'moon', 'D7', 'D9', 'D10'];
 
 /**
  * Why a match was dropped from its family and listed in `countedUnder`:

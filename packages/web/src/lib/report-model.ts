@@ -251,6 +251,7 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
   'moon-sign': 'Moon sign',
   'moon-nakshatra': 'Moon nakshatra',
   'moon-pada': 'Moon nakshatra pada',
+  'saptamsa-sign': 'saptamsa (D7) sign',
   'navamsa-sign': 'navamsa (D9) sign',
   'dasamsa-sign': 'dasamsa (D10) sign',
   'dasha-lord': 'Dasha at birth',
@@ -268,6 +269,7 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
 };
 
 const GRAHA_PREFIXED = new Set<BoundaryKind>([
+  'saptamsa-sign',
   'navamsa-sign',
   'dasamsa-sign',
   'planet-sign',
@@ -391,6 +393,7 @@ interface NearData {
 
 /** What a BOUNDARY_NEAR diagnostic would change: "navamsa", "lagna's nakshatra", "Moon's sign". */
 function nearSubject(n: NearData): string {
+  if (n.varga === 'D7') return 'saptamsa';
   if (n.varga === 'D9') return 'navamsa';
   if (n.varga === 'D10') return 'dasamsa';
   const who = n.point === 'Lagna' ? "lagna's" : `${n.point ?? ''}'s`;
