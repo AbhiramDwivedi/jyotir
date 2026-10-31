@@ -10,7 +10,7 @@ import {
   type MangalDosha,
   type MangalMatch,
 } from '@jyotir/predict/src/api';
-import { t, tn } from '../../i18n';
+import { t, tn, type MessageKey } from '../../i18n';
 import {
   fmtScore,
   fmtSpan,
@@ -319,6 +319,12 @@ function Plain({ lines, testId }: { lines: readonly string[]; testId: string }) 
   );
 }
 
+/** The line after the total, in the tiers of compat.plain.threshold: below 18, 18 to 24, 25 up. */
+function scoreNote(total: number): MessageKey {
+  if (total < 18) return 'compat.lowScore';
+  return total < 25 ? 'compat.acceptableScore' : 'compat.goodScore';
+}
+
 /**
  * R2: the match in plain words first: what the score means, whether a dosha stands, and mangal
  * dosha by the classical rule and the popular count. The koota table, the exceptions and their
@@ -327,9 +333,7 @@ function Plain({ lines, testId }: { lines: readonly string[]; testId: string }) 
 function CompatImpact({ model }: { model: CompatModel }) {
   return (
     <div className="flex flex-col gap-2 text-base" data-testid="compat-impact">
-      <p data-testid="compat-verdict-note">
-        {Math.min(...model.totals) < 18 ? t('compat.lowScore') : t('compat.highScore')}
-      </p>
+      <p data-testid="compat-verdict-note">{t(scoreNote(Math.min(...model.totals)))}</p>
       <p>{t('compat.plain.threshold')}</p>
       <Plain lines={model.pairs.map((p) => doshaPlain(p.result))} testId="compat-dosha-plain" />
       <Plain

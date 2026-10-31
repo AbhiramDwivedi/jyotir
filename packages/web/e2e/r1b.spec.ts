@@ -135,7 +135,7 @@ test('B2: no page shows developer artefacts or death words (screen and print)', 
   const result = page.getByTestId('compat-result');
   await expect(result).not.toContainText(/Raw dosha|DoshaRaw|Vadha|3\/5\/7|->/);
   await expect(page.getByTestId('compat-verdict-note')).toHaveText(
-    'A high score is one favourable sign among many, not a verdict on the couple.',
+    'An acceptable score is one favourable sign among many, not a verdict on the couple.',
   );
   expect(errors).toEqual([]);
 });

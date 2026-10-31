@@ -82,12 +82,18 @@ describe('compatibility result text (R1b)', () => {
       for (const tid of ['koota-list', 'exceptions', 'mangal-classical', 'mangal-popular'])
         expect(detail.contains(screen.getAllByTestId(tid)[0] ?? null), tid).toBe(true);
       const note = screen.getByTestId('compat-verdict-note').textContent;
-      const isLow = Math.min(...model.totals) < 18;
-      expect(isLow).toBe(low);
+      const total = Math.min(...model.totals);
+      expect(total < 18).toBe(low);
+      // the tiers of the threshold line: below 18 low, 18 to 24 acceptable, 25 or more good
       expect(note).toBe(
-        isLow
+        total < 18
           ? 'A low score is a reason to look at both full charts, not a verdict on the couple.'
-          : 'A high score is one favourable sign among many, not a verdict on the couple.',
+          : total < 25
+            ? 'An acceptable score is one favourable sign among many, not a verdict on the couple.'
+            : 'A good score is one favourable sign among many, not a verdict on the couple.',
+      );
+      expect(screen.getByTestId('compat-impact').textContent).toContain(
+        'Tradition commonly treats 18 to 24 of the 36 points as acceptable, and 25 or more as good.',
       );
       expect(screen.getByTestId('mangal-classical').textContent).toContain(
         'Source: Parashara, BPHS 80.47.',
