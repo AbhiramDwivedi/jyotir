@@ -210,17 +210,20 @@ export const LORD_WITH_BENEFIC: Rule = {
   },
 };
 
-/** BPHS 18.16 'tatpatau vāpi pāpagrahasamanvite': malefics join the 7th lord. */
+/**
+ * BPHS 18.16 'tatpatau vāpi pāpagrahasamanvite': malefics join the 7th lord. Base facts [lord,
+ * malefic], the lord first as the subject (section 2.2); version 1 listed the malefic only.
+ */
 export const LORD_WITH_MALEFIC: Rule = {
   id: 'marriage.bhavesh.7th-lord-with-malefic',
-  version: 1,
+  version: 2,
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
   kind: 'association',
   precedence: 'aspect',
   direction: 'afflicts',
-  provenanceRef: draftRef('marriage.bhavesh.7th-lord-with-malefic', 'BPHS', '18.16'),
+  provenanceRef: draftRef('marriage.bhavesh.7th-lord-with-malefic', 'BPHS', '18.16', 2),
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 7);
     if (isInsufficientLord(l)) return l;
@@ -231,7 +234,10 @@ export const LORD_WITH_MALEFIC: Rule = {
           LORD_WITH_MALEFIC,
           frame,
           [...l.refs, { path: `association.${l.lord}`, value: g }],
-          [{ graha: g, varga: 'D1' }],
+          [
+            { graha: l.lord, varga: 'D1' },
+            { graha: g, varga: 'D1' },
+          ],
         ),
       );
   },

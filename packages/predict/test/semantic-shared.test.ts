@@ -193,7 +193,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   'm-gandhi': {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.benefic-in-7th-from-venus@1 marriage.karaka.venus-dignified@1 | under: ',
       'bhava/moon | judged: marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -204,11 +204,11 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
     ],
     personality: [
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.benefic-in-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
       'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
       'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged:  | under: ',
     ],
@@ -216,7 +216,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   tagore: {
     marriage: [
       'bhava/lagna | judged:  | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-combust@1 | under: ',
       'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 | under: ',
       'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -232,7 +232,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   tendulkar: {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-in-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-combust@1 | under: ',
       'bhava/moon | judged: marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -247,7 +247,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
       'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
       'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged:  | under: ',
     ],
@@ -266,11 +266,11 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
     ],
     personality: [
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged:  | under: ',
       'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
       'bhava/moon | judged:  | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged:  | under: ',
     ],
@@ -278,7 +278,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   'synthetic-b': {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-combust@1 marriage.bhavesh.7th-lord-in-dusthana@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-combust@1 marriage.bhavesh.7th-lord-in-dusthana@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.malefic-in-7th-from-venus@1 marriage.karaka.venus-combust@1 | under: ',
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-in-dusthana@1 | under: ',
@@ -303,7 +303,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'karaka/lagna | judged: marriage.karaka.venus-debilitated-or-enemy@1 | under: ',
       'yoga/lagna | judged:  | under: ',
       'bhava/moon | judged:  | under: ',
-      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged:  | under: ',
       'bhava/D9 | judged:  | under: ',
@@ -317,7 +317,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 personality.karaka.vargottama@1 | under: ',
       'yoga/lagna | judged:  | under: ',
       'bhava/moon | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
     ],
@@ -325,10 +325,10 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   'synthetic-a-window': {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-own-or-exalted@1 marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-own-or-exalted@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: ',
       'bhava/moon | judged: marriage.bhava.benefic-aspects-7th@1 | under: ',
-      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -336,11 +336,11 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
     ],
     personality: [
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.benefic-in-1st@1 personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-dusthana@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-dusthana@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged:  | under: ',
       'yoga/lagna | judged: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1 | under: ',
       'bhava/moon | judged:  | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@1 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
       'yoga/moon | judged:  | under: ',
     ],

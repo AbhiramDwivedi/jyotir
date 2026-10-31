@@ -1,5 +1,5 @@
 {
-  "rule": "personality.bhavesh.lord-with-malefic@1",
+  "rule": "personality.bhavesh.lord-with-malefic@2",
   "verse": "BPHS 12.1",
   "runner": "rule",
   "author": "independent agent (did not see rule code)",
@@ -26,12 +26,12 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": ["Saturn"],
+            "grahas": ["Venus", "Saturn"],
             "varga": "D1"
           },
           {
             "direction": "afflicts",
-            "grahas": ["Mercury"],
+            "grahas": ["Venus", "Mercury"],
             "varga": "D1"
           }
         ]

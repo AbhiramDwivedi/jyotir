@@ -66,12 +66,12 @@
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-benefic@1", "verse:BPHS 18.4"]
     },
     {
-      "id": "rule.marriage.bhavesh.7th-lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
+      "id": "rule.marriage.bhavesh.7th-lord-with-malefic@2",
+      "text": "{Companion} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
       "impact": "At times married life may feel weighed down and need steady handling.",
       "status": "draft",
       "sourceRefs": [
-        "rule:marriage.bhavesh.7th-lord-with-malefic@1",
+        "rule:marriage.bhavesh.7th-lord-with-malefic@2",
         "verse:BPHS 3.11",
         "verse:BPHS 18.16"
       ]
@@ -223,12 +223,12 @@
       "sourceRefs": ["rule:personality.bhavesh.lord-in-dusthana@1", "verse:BPHS 12.1"]
     },
     {
-      "id": "rule.personality.bhavesh.lord-with-malefic@1",
-      "text": "{Graha} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
+      "id": "rule.personality.bhavesh.lord-with-malefic@2",
+      "text": "{Companion} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
       "impact": "Your well-being may feel some pressure at times, and calm habits help.",
       "status": "draft",
       "sourceRefs": [
-        "rule:personality.bhavesh.lord-with-malefic@1",
+        "rule:personality.bhavesh.lord-with-malefic@2",
         "verse:BPHS 3.11",
         "verse:BPHS 12.1"
       ]
@@ -298,10 +298,10 @@
       "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 18.16"]
     },
     {
-      "id": "collapse.marriage.bhavesh.7th-lord-with-malefic@1",
+      "id": "collapse.marriage.bhavesh.7th-lord-with-malefic@2",
       "text": "{Grahas} also {plural, select, yes {share} other {shares}} a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}} (BPHS 18.16).",
       "status": "draft",
-      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-malefic@1", "verse:BPHS 18.16"]
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-malefic@2", "verse:BPHS 18.16"]
     },
     {
       "id": "collapse.marriage.karaka.benefic-in-7th-from-venus@1",
@@ -343,10 +343,10 @@
       ]
     },
     {
-      "id": "collapse.personality.bhavesh.lord-with-malefic@1",
+      "id": "collapse.personality.bhavesh.lord-with-malefic@2",
       "text": "{Grahas} also {plural, select, yes {share} other {shares}} a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}} (BPHS 12.1).",
       "status": "draft",
-      "sourceRefs": ["rule:personality.bhavesh.lord-with-malefic@1", "verse:BPHS 12.1"]
+      "sourceRefs": ["rule:personality.bhavesh.lord-with-malefic@2", "verse:BPHS 12.1"]
     },
     {
       "id": "collapse.personality.karaka.sun-or-moon-dignified@1",

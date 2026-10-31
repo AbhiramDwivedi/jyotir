@@ -260,14 +260,31 @@ export function mercuryAssociates(view: FactsView): readonly Graha[] {
 }
 
 /**
+ * The one graha an association match records beside its subject (an `association.<subject>`
+ * fact), e.g. the malefic of "the lagna lord with a malefic", whose base facts are [lord,
+ * malefic] (decision-tables.md section 2.2). Undefined when the match records none or several.
+ */
+export function companionOf(m: RuleMatch): Graha | undefined {
+  const a = m.facts.filter((f) => f.path.startsWith('association.'));
+  return a.length === 1 ? (a[0]?.value as Graha) : undefined;
+}
+
+/** A rule text that names the companion (`{Companion}`, `{companionNature, select, ...}`). */
+const namesCompanion = (cat: Catalog, ruleKey: string): boolean =>
+  cat.entries.get(`rule.${ruleKey}`)?.text.includes('{companionNature,') ?? false;
+
+/**
  * ICU arguments for a rule line, read from the match itself (and from the
  * chart, for the BPHS 3.11 nature reason). Select arguments are raw keys
- * (`grahaKey`, `lordKey`, `dignity`, `frame`, ...); `graha`, `Graha`, `lord`
- * and `Lord` are display names and are never select keys.
+ * (`grahaKey`, `lordKey`, `companionKey`, `dignity`, `frame`, ...); `graha`, `Graha`, `lord`,
+ * `Lord`, `companion` and `Companion` are display names and are never select keys. `graha` is
+ * the match's subject (its first base fact); `companion` is `companionOf(m)`, '' when none.
  */
 export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 'and'): Args {
   const lordFact = m.facts.find((f) => f.path.endsWith('.lord'))?.value;
   const graha = m.baseFacts[0].graha;
+  const companion = companionOf(m);
+  const companionNature = companion === undefined ? 'none' : natureReason(companion, view);
   const lord = String(lordFact ?? graha);
   const rawDignity = m.facts.find(
     (f) => f.path.startsWith('dignity.') || f.path.endsWith('.dignity'),
@@ -292,11 +309,17 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     house: typeof house === 'number' ? ordinal(house) : '',
     houseKey: typeof house === 'number' ? String(house) : 'none',
     houseKind: houseKind(typeof house === 'number' ? house : undefined),
+    companion: companion === undefined ? '' : grahaName(companion),
+    Companion: companion === undefined ? '' : capitalise(grahaName(companion)),
+    companionKey: companion ?? 'none',
     frame: m.frame,
     gender,
     nature,
+    companionNature,
     associate:
-      nature === 'mercury' && view ? listOf(mercuryAssociates(view).map(grahaName), and) : '',
+      (nature === 'mercury' || companionNature === 'mercury') && view
+        ? listOf(mercuryAssociates(view).map(grahaName), and)
+        : '',
     // R1a S11: Varahamihira's grading is said in full once per report, then referred back.
     bj: 'first',
     hasBridge: 'no',
@@ -527,8 +550,22 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
     if (!x || !y || a.ruleKey !== b.ruleKey) return false;
     if (cat.entries.get(`rule.${a.ruleKey}`)?.text.includes('{grahaKey')) return false;
     const plain = (n: unknown) => n === 'natural' || n === 'benefic';
-    if (!plain(x.nature) || !plain(y.nature)) return false;
-    const skip = new Set(['graha', 'Graha', 'grahaKey', 'nature']);
+    // A text naming the companion gives the companion's nature reason, not the subject's.
+    const n = namesCompanion(cat, a.ruleKey) ? 'companionNature' : 'nature';
+    if (!plain(x[n]) || !plain(y[n])) return false;
+    // `associate` is read only in a nature select's mercury branch, which a plain nature skips;
+    // it is set whenever either the subject or the companion is a Mercury in malefic company.
+    const skip = new Set([
+      'graha',
+      'Graha',
+      'grahaKey',
+      'nature',
+      'associate',
+      'companion',
+      'Companion',
+      'companionKey',
+      'companionNature',
+    ]);
     // Rules without a lord fact name the planet itself as 'lord'.
     if (x.lordKey === x.grahaKey && y.lordKey === y.grahaKey)
       ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
@@ -547,14 +584,27 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
         run.map((l) => grahaName(l.match.baseFacts[0].graha)),
         'or',
       );
+      const companions = listOf(
+        run.map((l) => {
+          const c = companionOf(l.match);
+          return c === undefined ? '' : grahaName(c);
+        }),
+        'or',
+      );
+      const named = {
+        graha: names,
+        Graha: capitalise(names),
+        companion: companions,
+        Companion: capitalise(companions),
+      };
       const merged: FindingLine = {
         ...first,
         alternatives: run.map((l) => l.match),
-        text: later.render({ graha: names, Graha: capitalise(names) }),
+        text: later.render(named),
       };
       LATER.set(merged, {
         args: later.args,
-        render: (extra) => later.render({ graha: names, Graha: capitalise(names), ...extra }),
+        render: (extra) => later.render({ ...named, ...extra }),
       });
       out.push(merged);
     } else out.push(...run);
@@ -578,7 +628,8 @@ function collapseLowerRung(
   for (const l of lines) {
     if (l.role !== 'lower-rung' || l.certainty !== 'stable') continue;
     if (!cat.entries.has(`collapse.${l.ruleKey}`)) continue;
-    const n = argsOf(l.match).nature;
+    const a = argsOf(l.match);
+    const n = namesCompanion(cat, l.ruleKey) ? a.companionNature : a.nature;
     if (n === 'waningmoon' || n === 'mercury') continue;
     const g = groups.get(l.ruleKey) ?? [];
     g.push(l);
@@ -594,7 +645,12 @@ function collapseLowerRung(
     }
     if (done.has(l.ruleKey)) continue;
     done.add(l.ruleKey);
-    const names = g.map((x) => grahaName(x.match.baseFacts[0].graha));
+    const names = g.map((x) =>
+      grahaName(
+        (namesCompanion(cat, l.ruleKey) ? companionOf(x.match) : undefined) ??
+          x.match.baseFacts[0].graha,
+      ),
+    );
     const grahas = listOf(names, and);
     out.push({
       ...l,
@@ -1076,8 +1132,13 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
     for (const l of ordered) {
       const a = LATER.get(l)?.args;
       if (!a || l.role === 'alternative') continue;
-      if (a.nature !== 'waningmoon' && a.nature !== 'mercury') continue;
-      const s = support.find((x) => LATER.get(x)?.args.lordKey === a.grahaKey);
+      // The planet the clause is about: the companion, when the text names it.
+      const c = namesCompanion(cat, l.ruleKey);
+      const nature = c ? a.companionNature : a.nature;
+      if (nature !== 'waningmoon' && nature !== 'mercury') continue;
+      const s = support.find(
+        (x) => LATER.get(x)?.args.lordKey === (c ? a.companionKey : a.grahaKey),
+      );
       const sa = s && LATER.get(s)?.args;
       if (!s || !sa) continue;
       add(l, {

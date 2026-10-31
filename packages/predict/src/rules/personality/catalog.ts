@@ -180,17 +180,20 @@ export const LORD_IN_DUSTHANA: Rule = {
   evaluate: (facts, frame) => lordInHouses(LORD_IN_DUSTHANA, DUSTHANA)(facts, frame),
 };
 
-/** BPHS 12.1a 'sapāpo dehapaḥ': malefics join the 1st lord. */
+/**
+ * BPHS 12.1a 'sapāpo dehapaḥ': malefics join the 1st lord. Base facts [lord, malefic], the lord
+ * first as the subject (section 2.2); version 1 listed the malefic only.
+ */
 export const LORD_WITH_MALEFIC: Rule = {
   id: 'personality.bhavesh.lord-with-malefic',
-  version: 1,
+  version: 2,
   domain: 'personality',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
   kind: 'association',
   precedence: 'aspect',
   direction: 'afflicts',
-  provenanceRef: draftRef('personality.bhavesh.lord-with-malefic', 'BPHS', '12.1'),
+  provenanceRef: draftRef('personality.bhavesh.lord-with-malefic', 'BPHS', '12.1', 2),
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 1);
     if (isInsufficientLord(l)) return l;
@@ -201,7 +204,10 @@ export const LORD_WITH_MALEFIC: Rule = {
           LORD_WITH_MALEFIC,
           frame,
           [...l.refs, { path: `association.${l.lord}`, value: g }],
-          [{ graha: g, varga: 'D1' }],
+          [
+            { graha: l.lord, varga: 'D1' },
+            { graha: g, varga: 'D1' },
+          ],
         ),
       );
   },

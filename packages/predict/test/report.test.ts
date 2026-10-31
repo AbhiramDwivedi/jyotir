@@ -30,7 +30,11 @@ describe('buildReport: sample charts', () => {
     const m = r.domains.find((d) => d.domain === 'marriage');
     const lMoon = m?.families.find((f) => f.family === 'bhavesh' && f.frame === 'moon');
     expect(lMoon?.state).toBe('challenging');
-    expect(lMoon?.lines.map((l) => l.match.baseFacts[0].graha).sort()).toEqual(['Ketu', 'Mercury']);
+    // Base facts [7th lord from the Moon, malefic] (section 2.2): the malefics are the companions.
+    expect(lMoon?.lines.map((l) => l.match.baseFacts[1]?.graha).sort()).toEqual([
+      'Ketu',
+      'Mercury',
+    ]);
     const k = m?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');
     expect(k?.vargottama).toEqual(['Venus']);
   });
