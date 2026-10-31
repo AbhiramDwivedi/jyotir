@@ -1,0 +1,132 @@
+{
+  "rule": "education.bhavesh.5th-lord-combust@1",
+  "verse": "Spec section 2 combustion encoding; BPHS 11.15 (editorial)",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Sagittarius 10 is 10 degrees from the Sun at Sagittarius 20, within its 14 degree orb: combust. The match reads the lord and the Sun.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Sagittarius 10",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Libra 25 is 55 degrees from the Sun: not combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge, inside: Mercury at Sagittarius 7 is 13 degrees from the Sun, under 14: combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Sagittarius 7",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge, outside: Mercury at Sagittarius 5.5 is 14.5 degrees from the Sun, over 14: not combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Sagittarius 5.5",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: no 5th lord in the lagna frame, insufficient.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "rule": "education.bhavesh.4th-lord-in-1st-4th-7th@1",
+  "verse": "BPHS 24.37, 24.40, 24.43",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "24.37 sukhesha lagnage: the 4th lord is the Sun (Leo); the Sun at Taurus 15 is in the 1st.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "24.40 sukhesha sukhabhavastha: the Sun at Leo 10 is in the 4th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "24.43 sukhesha saptame: the Sun at Scorpio 5 is in the 7th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Scorpio 5",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun at Sagittarius 20 is in the 8th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 6th and 8th flank the 7th: the Sun at Libra 10 is in the 6th, no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 10th, Aquarius, is a kendra but not in the three verses: no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aquarius 10",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/positive-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 4th from Aries is Cancer, lord the Moon; the Moon at Aries 20 is in the 1st from itself.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-in-1st-4th-7th/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: no 4th lord in the lagna frame, insufficient.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "rule": "education.karaka.dasha-of-karaka@1",
+  "verse": "BPHS 70.3a, 3.13; PD 15.15",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "70.3a: Jupiter is a karaka and is neither lord nor occupant of the 5th for Taurus lagna: its MD is a window labelled karaka period only.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": [
+              "karaka"
+            ],
+            "karakaOnly": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Virgo 10 occupies the 5th and is a karaka: reasons occupies then karaka, so not karaka-only.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Virgo 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": [
+              "occupies",
+              "karaka"
+            ],
+            "karakaOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "PD 15.15: Mercury is a karaka too and also owns the 5th here: reasons owns then karaka.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "reasons": [
+              "owns",
+              "karaka"
+            ],
+            "karakaOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus is no karaka of education and does not own or occupy the 5th: no window for its MD.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Venus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: the functional nature needs the lagna, so no window.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "none": true
+      }
+    }
+  ]
+}

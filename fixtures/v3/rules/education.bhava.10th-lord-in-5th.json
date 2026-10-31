@@ -1,0 +1,130 @@
+{
+  "rule": "education.bhava.10th-lord-in-5th@1",
+  "verse": "BPHS 24.113",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "24.113 karmeshe sutabhavasthe: Taurus lagna, the 10th lord is Saturn (Aquarius); Saturn at Virgo 10 is in the 5th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn, the 10th lord, at Taurus 25 is in the 1st, not the 5th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One sign past the 5th: Saturn at Libra 10 is in the 6th, no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: the 10th lord cannot be found, so the rule is insufficient.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: from Aries the 10th is Capricorn, lord Saturn; the 5th from Aries is Leo, so Saturn at Leo 10 matches.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Leo 10",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
