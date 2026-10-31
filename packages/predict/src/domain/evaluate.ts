@@ -248,7 +248,8 @@ export function evaluateSegment(
 
   // Section 3.3: vargottama, in the D1 lagna frame. Roles: each lord input, then the karakas
   // (the section 2.2 order); the rule refs are keyed by table input, so map each to its slot.
-  // 'subject-kind' (section 2.3(b)): one role per graha, the first whose input has a ref.
+  // 'subject-kind' (section 2.3(b)): one role per graha, its highest. If that input has no
+  // ref the graha is listed there and no match is added; it never falls to a lower input.
   const vargottamaStep = (): void => {
     const all: Role[] = [];
     for (const { slot, house } of lordSlots) {
@@ -258,11 +259,7 @@ export function evaluateSegment(
     for (const graha of spec.karakas) all.push({ family: 'karaka', graha, slot: 'karaka' });
     const roles =
       spec.counting === 'subject-kind'
-        ? all.filter((r, i) => {
-            const mine = all.filter((x) => x.graha === r.graha);
-            const chosen = mine.find((x) => vgRules[x.slot ?? x.family]) ?? mine[0];
-            return chosen === all[i];
-          })
+        ? all.filter((r, i) => all.findIndex((x) => x.graha === r.graha) === i)
         : all;
     // A domain without a D9 frame (personality) still gets the D1 vargottama
     // finding: the D9 chart is read only to see which grahas are vargottama.
