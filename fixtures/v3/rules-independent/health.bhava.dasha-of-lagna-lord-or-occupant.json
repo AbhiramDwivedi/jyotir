@@ -1,0 +1,202 @@
+{
+  "rule": "health.bhava.dasha-of-lagna-lord-or-occupant@1",
+  "verse": "BPHS 48.2a, 48.8, 48.18b-20a, 48.20b, 12.1, 12.3",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.2a 'in the period of the lagna lord, ... happiness' (health sense editorial by 48.20b and 12.1) and the editorial occupant activation. Sagittarius lagna, lord Jupiter. Jupiter is in Pisces, its own sign and the 4th (a kendra); it is functionally neutral for Sagittarius; nothing weakens it: supports ('owns'). Saturn stands in the lagna (occupies): a kendra/trikoṇa place (+) but a natural malefic in the 1st (12.3, the health lean for a malefic occupant) (-): mixed. Mars, Venus, Mercury and the Moon neither own nor occupy the 1st: no window from this rule.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Capricorn 10",
+          "Mars": "Aries 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aquarius 10",
+          "Saturn": "Sagittarius 20",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports",
+            "reasons": ["owns"]
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "direction": "mixed",
+            "reasons": ["occupies"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          },
+          {
+            "level": "MD",
+            "lord": "Moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord Jupiter is in Taurus 10, the 6th from Sagittarius: a difficult house (48.18b-20a: periods of grahas in such houses give unwanted results) (-), in the sign of the enemy Venus (lacking strength, -). Jupiter is functionally neutral for Sagittarius and has no + factor: afflicts. Saturn (Capricorn, the 2nd) and Mars (Aries) neither own nor occupy the 1st: absent.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Taurus 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Libra 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "afflicts",
+            "reasons": ["owns"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord in the lagna itself (Sagittarius 5, own sign): one line, with both roles owns and occupies (spec 10.3; reason order not asserted). Kendra and trikoṇa (+), own sign, functionally neutral, no other graha in the sign, so no malefic occupant lean: supports.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near misses for activation: Mars in Scorpio (the 12th) and Venus in Capricorn (the 2nd) stand in the houses next to the lagna but do not occupy the 1st and do not own it (Mars owns Aries and Scorpio, Venus Taurus and Libra): no window. Saturn in Libra (the 11th) likewise. Only the lagna lord Jupiter (Leo, the 9th, trikoṇa, a friend's sign) gets a window: supports.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Aquarius 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A node in the 1st: Rahu at Sagittarius 20 occupies the lagna (Ketu at Gemini 20), so its period is listed (occupant activation). Its direction is not asserted (the spec has no strength or nature rule for the nodes; the malefic-occupant lean excludes the nodes). Jupiter in Leo (9th) supports.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 20",
+          "Mercury": "Aries 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Sagittarius 20"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "supports"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          }
+        ]
+      }
+    }
+  ]
+}

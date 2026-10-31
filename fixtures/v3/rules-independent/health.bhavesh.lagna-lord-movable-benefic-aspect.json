@@ -1,0 +1,150 @@
+{
+  "rule": "health.bhavesh.lagna-lord-movable-benefic-aspect@1",
+  "verse": "BPHS 12.6",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.6 'the lagna lord in a movable sign aspected by benefics ... with bodily ease'. Scorpio lagna, lord Mars. Mars is in Libra, a movable sign. Venus in Aries casts its 7th aspect on Libra. No other benefic aspects Libra (Jupiter in Pisces aspects Cancer, Virgo, Scorpio; Mercury in Taurus aspects Scorpio; the waxing Moon in Capricorn aspects Cancer). One match with the lord and the aspecting benefic: Mars and Venus.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 15",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near miss: the lagna lord Mars (Scorpio lagna) is aspected by a benefic, Venus in Scorpio casting its 7th on Taurus, but Taurus is a fixed sign. BPHS 12.6 needs a movable (cara) sign (Aries, Cancer, Libra, Capricorn), so nothing fires.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near miss: Mars (the lagna lord for Scorpio) is in Libra, a movable sign, and is aspected by Saturn in Aries (7th), but Saturn is cruel. The benefics do not reach Libra: Jupiter in Leo aspects Scorpio, Aquarius, Aries; Venus in Taurus aspects Scorpio; Mercury in Virgo aspects Pisces; the Moon in Capricorn aspects Cancer. 12.6 needs aspect by benefics, so nothing fires.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 15",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aries 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (12.11a: the same results are declared from the Moon). The Moon is in Cancer, so its sign lord is the Moon itself, standing in its own sign, a movable one. Jupiter in Capricorn casts its 7th aspect on Cancer. The other benefics do not: Venus and Mercury (with Mars, so Mercury is cruel) are in Gemini and aspect Sagittarius. The waxing Moon (100 deg ahead of the Sun) is benefic but is the lord here, not an aspecter. The 'lord' is its own anchor: match Moon and Jupiter.",
+      "chart": {
+        "lagna": "Virgo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Gemini 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars (Scorpio lagna lord) is in the movable Libra and Mercury in Aries aspects Libra by the 7th, but Mercury is with the Sun in Aries and so is cruel (BPHS 3.11, BJ 2.5b: Mercury joined with a cruel graha). Saturn in Capricorn also aspects Libra (9th), and is cruel. Jupiter (Leo), Venus (Taurus) and the Moon (Cancer) do not aspect Libra. No benefic aspect: no match.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Cancer 15",
+          "Mars": "Libra 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: the lagna lord is unknown, so the lagna frame cannot be judged. The rule returns insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 15",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "rule": "health.yoga.malefic-6th-lord-saturn-rahu@1",
+  "verse": "BPHS 17.13b-14a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 17.13b-14a 'a malefic in the 6th, its lord with a malefic, Saturn with Rahu' (softened to 'needs care'). Taurus lagna: the 6th is Libra, lord Venus. (a) The Sun, cruel, is in Libra 10 (the 6th). (b) The 6th lord Venus (Libra 25) is joined with the Sun. (c) Saturn and Rahu are together in Aquarius. All three parts hold: one combination match carrying the Sun, Venus, Saturn and Rahu.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Pisces 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 25",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aquarius 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu", "Saturn", "Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Partial yoga: same as the positive case but Saturn is in Capricorn while Rahu is in Aquarius, so Saturn is not joined with Rahu (part c fails). All three parts are required; no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Pisces 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 25",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Aquarius 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Part (b) fails: the Sun is in the 6th (Libra) and Saturn is with Rahu, but the 6th lord Venus is in Pisces with the waxing Moon, a benefic, and with no cruel graha. No match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Pisces 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aquarius 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Part (a) fails by one sign: the Sun is in Virgo (the 5th from Taurus), not in the 6th (Libra). Venus (6th lord) is joined with the Sun in Virgo and Saturn is with Rahu, so (b) and (c) hold. The Moon is in Libra, but it is waxing (30 deg ahead of the Sun) and so not cruel: no malefic in the 6th. No match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Libra 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aquarius 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Ketu is cruel (BPHS 3.11). Rahu is at Aries 10 so Ketu is at Libra 10, the 6th. (a) Ketu is a malefic in the 6th; (b) the 6th lord Venus (Libra 20) is joined with Ketu; (c) Saturn (Aries 20) is with Rahu. The malefic in the 6th is Ketu, so the combination carries Ketu, Venus, Saturn and Rahu.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Virgo 20",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 20",
+          "Saturn": "Aries 20",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Rahu", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: the 6th house and its lord are counted from the lagna. Lagna frame only; insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Pisces 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Scorpio 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 25",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aquarius 20"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
