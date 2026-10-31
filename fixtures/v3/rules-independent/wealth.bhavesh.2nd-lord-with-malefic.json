@@ -1,0 +1,106 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-with-malefic@1",
+  "verse": "BPHS 13.6b (single lord, editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.6 'dhanāyau pāpayuktau vā dṛṣṭau': the 2nd lord joined or aspected by malefics, poverty (softened to strain; the single-lord form is editorial). Aries lagna, 2nd lord Venus at Gemini 10 with Saturn (a malefic) at Gemini 20.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Cancer 5",
+          "Venus": "Gemini 10",
+          "Saturn": "Gemini 20",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn at Cancer 10 is one sign off and aspects Virgo, Capricorn and Aries (3rd, 7th, 10th), not Gemini. Venus (Gemini 10) is with Jupiter, a benefic. Mars (Libra 20) aspects Capricorn, Aries and Taurus; the Sun (Leo 10) aspects Aquarius. No malefic with or aspecting Venus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 10",
+          "Mars": "Libra 20",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Gemini 20",
+          "Venus": "Gemini 10",
+          "Saturn": "Cancer 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect only (13.6 dṛṣṭau): Saturn at Virgo 10 aspects its 10th sign, Gemini (Virgo, Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces, Aries, Taurus, Gemini), where Venus stands. Not in the same sign, but aspected by a malefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 20",
+          "Mercury": "Leo 20",
+          "Jupiter": "Cancer 5",
+          "Venus": "Gemini 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Cancer 5",
+          "Venus": "Gemini 10",
+          "Saturn": "Gemini 20",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

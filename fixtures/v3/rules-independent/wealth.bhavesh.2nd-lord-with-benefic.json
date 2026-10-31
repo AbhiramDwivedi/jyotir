@@ -1,0 +1,106 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-with-benefic@1",
+  "verse": "BPHS 13.5 (by analogy, editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.5 'guruśukrayute dṛṣṭe': the 2nd lord joined or aspected by benefics gives gain of wealth; used here by analogy for any benefic. Aries lagna, 2nd lord Venus at Gemini 10; Jupiter (a benefic) shares Gemini (Gemini 20). The Moon is waning (Cancer 10 behind Leo 10) and Mercury is joined with the waning Moon, so neither is a benefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Gemini 20",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Gemini 10. Jupiter at Cancer 10 is one sign off and aspects Scorpio, Capricorn and Pisces (5th, 7th, 9th), not Gemini. The only graha with Venus is Saturn (Gemini 20), a malefic. No benefic joined with or aspecting the 2nd lord.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 10",
+          "Mars": "Libra 20",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Gemini 20",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "'Joined or aspected' (13.5 yute dṛṣṭe; spec 12.2 'with' = same sign or aspected by): Jupiter at Aquarius 10 aspects its 5th sign, Gemini, where Venus stands (Gemini 10). Not in the same sign, but aspected by a benefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Libra 10",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Gemini 20",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

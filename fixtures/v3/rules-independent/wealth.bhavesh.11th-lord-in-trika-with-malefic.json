@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-in-trika-with-malefic@1",
+  "verse": "BPHS 22.11",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-trika-with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 22.11 'trike pāpasamanvite': the 11th lord in a trika with malefics, no gain (softened). Aries lagna, 11th lord Saturn at Virgo 10: Virgo is the 6th house, a trika. Mars (a malefic) is in Virgo too (Virgo 20). No other malefic joins or aspects Virgo (Sun in Leo aspects Aquarius; the waning Moon in Cancer aspects Capricorn; Rahu in Capricorn aspects Cancer; Ketu in Cancer aspects Capricorn).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-trika-with-malefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "22.11 needs the malefic: 'the 11th lord in a trika without a malefic has no rule'. Saturn is at Virgo 10 (the 6th house) with only Jupiter (Virgo 20), a benefic. Mars at Libra 10 aspects Capricorn, Aries and Taurus, not Virgo.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Virgo 20",
+          "Venus": "Libra 20",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-trika-with-malefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Not a trika: Saturn at Gemini 10 is in the 3rd house, with Mars (Gemini 20). The malefic company is there, the trika placement is not. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Gemini 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-trika-with-malefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Pisces is the 12th house, a trika. Saturn at Pisces 10 shares it with the Sun (Pisces 20), a malefic, so the rule matches. Saturn is also combust there (10 deg from the Sun), which is another rule's business.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Leo 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-trika-with-malefic/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

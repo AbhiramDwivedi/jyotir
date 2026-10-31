@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-combust@1",
+  "verse": "BPHS 11.16 (the lord asta)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.15-16: a house lord combust (asta) spoils the house. Aries lagna, 2nd lord Venus (orb 10 deg). Venus at Taurus 5 (35 deg) is 7 deg from the Sun at Aries 28 (28 deg), under the orb, although in the next sign. The match reads the lord and the Sun.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 28",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Taurus 12.5 (42.5 deg) is 10.5 deg from the Sun at Taurus 2 (32 deg): outside the 10 deg orb, not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 2",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 12.5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Taurus 12 (42 deg) is 9.5 deg from the Sun at Taurus 2.5 (32.5 deg): just inside the 10 deg orb, so combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 2.5",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 12",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun cannot be combust. Cancer lagna: the 2nd is Leo, lord the Sun, sitting at Leo 10 with the Moon and Mercury nearby. No match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 20",
+          "Mars": "Virgo 20",
+          "Mercury": "Leo 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Virgo 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Aries 28",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

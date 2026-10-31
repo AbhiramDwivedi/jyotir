@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ': the navamsha is vargottama in movable signs at the first, in fixed signs at the middle (5th) and in dual signs at the last (9th) navamsha. Aries lagna: the 2nd is Taurus, lord Venus (not the 11th lord, not Jupiter). Venus at Gemini 28 is in the last navamsha of a dual sign, whose navamsha sign is Gemini itself. Gemini is a friend's sign for Venus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 28",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ': the navamsha is vargottama in movable signs at the first, in fixed signs at the middle (5th) and in dual signs at the last (9th) navamsha. Venus at Gemini 20 falls in the 7th navamsha of Gemini (counting 9 navamshas of 3 deg 20 min from Gemini's 5th sign, Libra: Libra, Scorpio, Sagittarius, Capricorn, Aquarius, Pisces, Aries); that is Aries, not Gemini. Not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ': the navamsha is vargottama in movable signs at the first, in fixed signs at the middle (5th) and in dual signs at the last (9th) navamsha. Edge of the fixed-sign middle navamsha: Taurus runs Capricorn, Aquarius, Pisces, Aries, Taurus ...; the 5th navamsha is Taurus 13 deg 20 min to 16 deg 40 min. Venus at Taurus 13.4 is just inside it, so vargottama, in its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 13.4",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ': the navamsha is vargottama in movable signs at the first, in fixed signs at the middle (5th) and in dual signs at the last (9th) navamsha. Venus at Virgo 28 is in the last navamsha of Virgo (a dual sign), so vargottama, but Virgo is Venus's debilitation sign. Policy OQ-DT-6 (spec 3.3): a debilitated or enemy-sign graha gets no vargottama match but is still listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Virgo 28",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a 'vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ': the navamsha is vargottama in movable signs at the first, in fixed signs at the middle (5th) and in dual signs at the last (9th) navamsha. Venus at Cancer 1 is in the first navamsha of a movable sign, so vargottama, but Cancer is the Moon's sign and the Moon is an enemy of Venus. Policy OQ-DT-6 (spec 3.3): a debilitated or enemy-sign graha gets no vargottama match but is still listed.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Cancer 1",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Venus"
+      }
+    }
+  ]
+}
