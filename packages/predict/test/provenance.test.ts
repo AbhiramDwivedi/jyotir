@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import type { Rule } from '../src/index.js';
 import { RULES, formatLocator } from '../src/index.js';
 import { execFileSync } from 'node:child_process';
-import { MANGAL_POPULAR, MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
+import { DOMAIN_SPECS, DOMAIN_TIMING_RULES, MANGAL_POPULAR } from '../src/index.js';
 import { FIXTURE_CASES } from './fixtures/load.js';
 import { lintProblems, sentences } from './lint.js';
 import { repoFile } from './spec-text.js';
@@ -124,19 +124,17 @@ describe('provenance records', () => {
   it('every record belongs to a production rule, a vargottama ref, a timing rule or the popular block', () => {
     const owners = new Set<string>([
       ...RULES.map((r) => `${r.id}@${String(r.version)}`),
-      ...[MARRIAGE, PERSONALITY].flatMap((s) =>
+      ...DOMAIN_SPECS.flatMap((s) =>
         Object.values(s.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
       ),
-      ...TIMING_RULES.map((t) => t.key),
+      ...DOMAIN_TIMING_RULES.map((t) => t.key),
       `${MANGAL_POPULAR}@1`,
     ]);
     expect([...records.keys()].filter((k) => !owners.has(k))).toEqual([]);
   });
 
   it.each(
-    [MARRIAGE, PERSONALITY].flatMap((s) =>
-      Object.values(s.vargottama).map((v) => [v.ruleId, v] as const),
-    ),
+    DOMAIN_SPECS.flatMap((s) => Object.values(s.vargottama).map((v) => [v.ruleId, v] as const)),
   )('vargottama ref %s has a record that agrees with it', (_id, ref) => {
     const rec = records.get(`${ref.ruleId}@${String(ref.ruleVersion)}`);
     expect(rec).toBeDefined();
@@ -147,7 +145,7 @@ describe('provenance records', () => {
     expect(rec.direction).toBe('supports');
   });
 
-  it.each(TIMING_RULES.map((t) => [t.key, t] as const))(
+  it.each(DOMAIN_TIMING_RULES.map((t) => [t.key, t] as const))(
     'timing rule %s has a record that agrees with it',
     (key, t) => {
       const rec = records.get(key);

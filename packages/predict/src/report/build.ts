@@ -8,11 +8,13 @@ import { NORTH_INDIAN_V1 } from '@jyotir/engine';
 import type {
   ConventionProfile,
   Diagnostic,
+  Domain,
   DomainState,
   Facts,
   FamilyState,
   FamilyVerdict,
   Graha,
+  HouseNumber,
   IsoDate,
   Report,
   Result,
@@ -20,7 +22,7 @@ import type {
   TimeSegment,
 } from '@jyotir/engine';
 import type { DomainSpec } from '../domain/spec.js';
-import { MARRIAGE, PERSONALITY } from '../domain/spec.js';
+import { DOMAIN_SPECS } from '../domain/registry.js';
 import type { CountedUnderReason, SegmentEvaluation } from '../domain/evaluate.js';
 import { countedUnderKey, evaluateDomain } from '../domain/evaluate.js';
 import { snapshotAt } from '../facts/segments.js';
@@ -30,8 +32,8 @@ import type { PopularMangal } from '../popular/mangal.js';
 import { popularMangal } from '../popular/mangal.js';
 import { RULES } from '../rules/catalog.js';
 import { BJ_SCHEME, BPHS_SCHEME } from '../rules/common.js';
-import type { TimingReading } from '../timing/marriage.js';
-import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage.js';
+import type { PeriodLineSpec, PeriodLines, TimingReading } from '../timing/period-lines.js';
+import { periodLines } from '../timing/period-lines.js';
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
 import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
@@ -73,6 +75,8 @@ export interface FindingLine {
 }
 
 export interface FamilyReport extends FamilyVerdict {
+  /** The house the family reads, set only in a domain with several houses (section 2.3). */
+  readonly house?: HouseNumber;
   readonly title: Text;
   readonly frameLabel: Text;
   readonly stateLabel: Text;
@@ -147,7 +151,7 @@ export interface WhenLine {
 }
 
 export interface TimingReport {
-  readonly domain: 'marriage';
+  readonly domain: Domain;
   /** Absent when no period is listed. */
   readonly intro?: Text;
   /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
@@ -391,13 +395,13 @@ function familyReport(
     ...(v.countedUnder ?? []).map((m) => line(m, 'counted-under')),
     ...collapseAlternatives(cat, [...alternatives.values()]),
   ].filter((l) => wanted(l.ruleKey));
-  lines = dropLordAsOccupant(lines);
+  lines = dropLordAsOccupant(spec, lines);
   lines = collapseLowerRung(cat, lines, argsOf, and);
 
   // S4: the Moon ruling its own sign makes the Moon-frame lord lines repeat the Moon's own condition.
   const notes: Text[] = [];
   if (
-    spec.domain === 'personality' &&
+    spec.report.moonOwnSignNote &&
     v.frame === 'moon' &&
     v.family === 'bhavesh' &&
     view?.houseLord('moon', 1) === 'Moon' &&
@@ -458,24 +462,24 @@ interface Later {
 /** Per finding line, until the report is assembled (never part of the report data). */
 const LATER = new WeakMap<FindingLine, Later>();
 
-const MARRIAGE_BENEFIC_IN_7TH = 'marriage.bhava.benefic-in-7th@1';
-const MARRIAGE_LORD_IN_7TH = 'marriage.bhava.lord-in-or-aspecting-7th@1';
-
 /**
- * R1a S5: a seventh lord sitting in its own house is one placement, so it is not also counted
+ * R1a S5: a house's lord sitting in its own house is one placement, so it is not also counted
  * as a benefic occupant of that house (BPHS 11.14 names the two separately): the lord's line
- * stays, the occupant's line of the same graha in the same frame goes.
+ * stays, the occupant's line of the same graha in the same frame goes. The rule keys are the
+ * domain's (DomainPresentation.lordAsOccupant); a domain without them keeps every line.
  */
-function dropLordAsOccupant(lines: readonly FindingLine[]): FindingLine[] {
+function dropLordAsOccupant(spec: DomainSpec, lines: readonly FindingLine[]): FindingLine[] {
+  const keys = spec.report.lordAsOccupant;
+  if (!keys) return [...lines];
   const lordIn = new Set(
     lines
-      .filter((l) => l.ruleKey === MARRIAGE_LORD_IN_7TH && LATER.get(l)?.args.how === 'joins')
+      .filter((l) => l.ruleKey === keys.lord && LATER.get(l)?.args.how === 'joins')
       .map((l) => `${l.match.frame}|${String(LATER.get(l)?.args.lordKey)}|${l.role}`),
   );
   return lines.filter(
     (l) =>
       !(
-        l.ruleKey === MARRIAGE_BENEFIC_IN_7TH &&
+        l.ruleKey === keys.occupant &&
         lordIn.has(`${l.match.frame}|${l.match.baseFacts[0].graha}|${l.role}`)
       ),
   );
@@ -627,13 +631,20 @@ function reasonList(items: readonly string[], and: string): string {
 const CITE = /\((BPHS|Brihat Jataka) (\d+\.\d+)\)/;
 
 /** One period's reason: its activation, its functional role and the leans for and against. */
-function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: string): Text {
+function timingWhy(
+  cat: Catalog,
+  spec: PeriodLineSpec,
+  w: TimingReading,
+  firstForGraha: boolean,
+  and: string,
+): Text {
+  const key = `timing.${spec.domain}`;
   const g = w.period.lord;
   const lord = capitalise(grahaName(g));
   const others = w.ruledHouses.filter((h) => h !== 1);
   const hasRule = firstForGraha && w.functionalRule !== 'node';
   const ruleText = hasRule
-    ? render(cat, 'timing.marriage.rule', {
+    ? render(cat, `${key}.rule`, {
         rule: w.functionalRule,
         houses: housesPhrase(cat, w.ruledHouses, and),
         others: housesPhrase(cat, others, and),
@@ -643,7 +654,7 @@ function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: 
     : '';
   const kind = houseKind(w.house);
   const reason = (k: string): string =>
-    render(cat, 'timing.marriage.reason', {
+    render(cat, `${key}.reason`, {
       kind: k,
       fn: w.functional,
       house: ordinal(w.house),
@@ -654,7 +665,7 @@ function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: 
       joined: listOf(
         w.joinedBy.map(
           (x, i) =>
-            render(cat, 'timing.marriage.joined', {
+            render(cat, `${key}.joined`, {
               Graha: capitalise(grahaName(x)),
               houses: housesPhrase(cat, w.joinedHouses[i] ?? [], and),
             }).text,
@@ -663,14 +674,14 @@ function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: 
       ),
       weak: w.weak || 'none',
       cite: w.activates.includes('karaka')
-        ? 'venus'
+        ? 'karaka'
         : w.activates.includes('owns')
           ? 'lord'
           : 'other',
     }).text;
   const pos = w.reasons.for.map(reason);
   const neg = w.reasons.against.map(reason);
-  const reasons = render(cat, 'timing.marriage.reasons', {
+  const reasons = render(cat, `${key}.reasons`, {
     direction: w.direction,
     side:
       pos.length > 0 && neg.length > 0
@@ -683,12 +694,12 @@ function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: 
     pos: reasonList(pos, and),
     neg: reasonList(neg, and),
   }).text;
-  return render(cat, 'timing.marriage.why', {
+  return render(cat, `${key}.why`, {
     Lord: lord,
     why: w.activates[0] ?? 'karaka',
     fn: w.functional,
     house: ordinal(w.house),
-    inSeventh: w.house === 7 ? 'yes' : 'no',
+    inHouse: spec.houses.includes(w.house) ? 'yes' : 'no',
     hasRule: hasRule ? 'yes' : 'no',
     ruleText,
     again: firstForGraha ? 'no' : 'yes',
@@ -702,17 +713,19 @@ function timingWhy(cat: Catalog, w: TimingReading, firstForGraha: boolean, and: 
  * from the rule whose record holds it; a line citing nothing opens its rule's own verse.
  */
 export function timingSource(
+  spec: PeriodLineSpec,
   w: TimingReading,
   why: string,
 ): { readonly ruleKey: string; readonly locator: string } {
   const m = CITE.exec(why);
   const cite = m ? `${m[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${m[2] ?? ''}` : undefined;
-  const rules = w.ruleIds.length > 0 ? w.ruleIds : [DASHA_OF_VENUS];
+  const fallback = spec.karakaRule ?? spec.rules[0]?.key ?? '';
+  const rules = w.ruleIds.length > 0 ? w.ruleIds : [fallback];
   const holder = cite
-    ? TIMING_RULES.find((r) => rules.includes(r.key) && r.cites.includes(cite))
+    ? spec.rules.find((r) => rules.includes(r.key) && r.cites.includes(cite))
     : undefined;
-  const rule = holder ?? TIMING_RULES.find((r) => r.key === rules[0]);
-  if (!rule) return { ruleKey: rules[0] ?? DASHA_OF_VENUS, locator: '' };
+  const rule = holder ?? spec.rules.find((r) => r.key === rules[0]);
+  if (!rule) return { ruleKey: rules[0] ?? fallback, locator: '' };
   if (!holder || !cite) return { ruleKey: rule.key, locator: rule.provenanceRef.locator };
   return {
     ruleKey: rule.key,
@@ -729,7 +742,12 @@ export const WHEN_SHOWN = 3;
  * lines are given in) extends it, unless either sits inside a line that reads otherwise. The current lines
  * and the next ones show (at most WHEN_SHOWN); the rest wait behind the chevron.
  */
-export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: number): WhenLine[] {
+export function whenLines(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+): WhenLine[] {
   interface Item {
     start: number;
     end: number;
@@ -788,7 +806,7 @@ export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: nu
     const start = year(new Date(x.start).toISOString());
     const end = year(new Date(x.end).toISOString());
     return {
-      text: renderImpact(cat, 'timing.marriage.window', {
+      text: renderImpact(cat, `timing.${domain}.window`, {
         start,
         end,
         single: start === end ? 'yes' : 'no',
@@ -810,6 +828,7 @@ export function whenLines(cat: Catalog, lines: readonly TimingLine[], asOfMs: nu
 
 function timingReport(
   cat: Catalog,
+  spec: PeriodLineSpec,
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
@@ -822,28 +841,25 @@ function timingReport(
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
   const said = new Set<string>();
+  const key = `timing.${spec.domain}`;
   const lines = current.map((w) => {
     const first = !said.has(w.period.lord);
     said.add(w.period.lord);
-    const why = timingWhy(cat, w, first, and);
+    const why = timingWhy(cat, spec, w, first, and);
     return {
       window: w,
-      ...timingSource(w, why.text),
-      text: render(cat, 'timing.marriage.window', timingArgs(w)),
+      ...timingSource(spec, w, why.text),
+      text: render(cat, `${key}.window`, timingArgs(w)),
       why,
     };
   });
-  const noneId = !timeKnown
-    ? 'timing.marriage.none'
-    : lines.length === 0
-      ? 'timing.marriage.empty'
-      : undefined;
+  const noneId = !timeKnown ? `${key}.none` : lines.length === 0 ? `${key}.empty` : undefined;
   return {
-    domain: 'marriage',
-    ...(lines.length > 0 ? { intro: render(cat, 'timing.marriage.intro', { from }) } : {}),
+    domain: spec.domain,
+    ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    when: whenLines(cat, lines, asOfMs),
+    when: whenLines(cat, spec.domain, lines, asOfMs),
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
@@ -919,69 +935,76 @@ export function popularImpact(cat: Catalog, mangal: PopularMangal): Text {
   });
 }
 
+/** The table input a family's verdict feeds: a D1 input of its family and house, or the varga input of its frame. */
+function inputOf(spec: DomainSpec, f: FamilyReport): string | undefined {
+  const house = f.house ?? spec.houses[0];
+  const housed = f.family === 'bhava' || f.family === 'bhavesh';
+  const sameHouse = (h: HouseNumber | undefined) => !housed || (h ?? spec.houses[0]) === house;
+  const isVarga = f.frame === 'D7' || f.frame === 'D9' || f.frame === 'D10';
+  return Object.entries(spec.table.inputs).find(([, inp]) =>
+    inp.kind === 'd1'
+      ? !isVarga && inp.family === f.family && sameHouse(inp.house)
+      : inp.varga === f.frame && inp.families.includes(f.family) && sameHouse(inp.house),
+  )?.[0];
+}
+
 /**
  * R1a S3: the summary's parts as the reader will see them, from the deciding lines shown (role
  * 'counted'): a part speaks well only when its shown findings are all in favour, is under
- * strain when all are against, and pulls both ways only when it shows both. Personality's
- * karakas are named by planet (KSun, KMoon), and as 'the two karakas' only when both agree.
- * A part with no shown finding is left out; with none at all, the table's inputs are used.
+ * strain when all are against, and pulls both ways only when it shows both. With
+ * summaryByKaraka (personality), the karakas are named by planet (KSun, KMoon), and together
+ * only when all agree. A part with no shown finding is left out; with none at all, the
+ * table's inputs are used. Parts follow the table's input order.
  */
 export function shownInputs(
   spec: DomainSpec,
   families: readonly FamilyReport[],
   inputs: Readonly<Record<string, FamilyState>>,
 ): Record<string, FamilyState> {
+  const byKaraka = spec.report.summaryByKaraka;
   const dirs = new Map<string, Set<string>>();
   for (const f of families) {
-    const base =
-      f.frame === 'D7' || f.frame === 'D9' || f.frame === 'D10'
-        ? 'N'
-        : f.family === 'bhava'
-          ? 'B'
-          : f.family === 'bhavesh'
-            ? 'L'
-            : f.family === 'karaka'
-              ? 'K'
-              : undefined;
+    const base = inputOf(spec, f);
     if (!base || !(base in inputs)) continue;
+    const perKaraka =
+      byKaraka && f.family === 'karaka' && !(spec.table.inputs[base]?.kind === 'varga');
     for (const l of f.lines) {
       if (l.role !== 'counted' || l.match.direction === 'modifies') continue;
-      const sym =
-        base === 'K' && spec.domain === 'personality' ? `K${l.match.baseFacts[0].graha}` : base;
+      const sym = perKaraka ? `${base}${l.match.baseFacts[0].graha}` : base;
       const set = dirs.get(sym) ?? new Set<string>();
       set.add(l.match.direction);
       dirs.set(sym, set);
     }
   }
   if (dirs.size === 0) return { ...inputs };
-  const out: Record<string, FamilyState> = {};
+  const out = new Map<string, FamilyState>();
   for (const [sym, d] of dirs)
-    out[sym] = d.size > 1 ? 'mixed' : d.has('supports') ? 'favourable' : 'challenging';
-  if (out.KSun !== undefined && out.KSun === out.KMoon) {
-    out.K = out.KSun;
-    delete out.KSun;
-    delete out.KMoon;
+    out.set(sym, d.size > 1 ? 'mixed' : d.has('supports') ? 'favourable' : 'challenging');
+  const order: string[] = [];
+  for (const [sym, inp] of Object.entries(spec.table.inputs)) {
+    order.push(sym);
+    if (!byKaraka || inp.kind !== 'd1' || inp.family !== 'karaka') continue;
+    const each = spec.karakas.map((g) => `${sym}${g}`);
+    order.push(...each);
+    const first = out.get(each[0] ?? '');
+    if (first !== undefined && each.every((k) => out.get(k) === first)) {
+      out.set(sym, first);
+      for (const k of each) out.delete(k);
+    }
   }
-  const order = ['B', 'L', 'K', 'KSun', 'KMoon', 'N'];
-  return Object.fromEntries(order.filter((k) => k in out).map((k) => [k, out[k] as FamilyState]));
+  return Object.fromEntries(
+    order.flatMap((k) => {
+      const s = out.get(k);
+      return s === undefined ? [] : [[k, s] as const];
+    }),
+  );
 }
 
 /** Rule key -> how a supporting finding names the planet's role, for a bridging clause (S4). */
-const BRIDGE_ROLE: Readonly<Record<string, string>> = {
-  'personality.bhavesh.lord-own-or-exalted@1': 'lordown',
-  'marriage.bhavesh.7th-lord-own-or-exalted@1': 'lordown',
-  'marriage.bhavesh.d9-7th-lord-own-or-exalted@1': 'lordown',
-  'personality.bhavesh.lord-in-kendra-or-trikona@1': 'lordkendra',
-  'marriage.bhava.lord-in-or-aspecting-7th@1': 'lordin7',
-  'marriage.bhavesh.7th-lord-with-benefic@1': 'lordstrong',
-  'personality.karaka.sun-or-moon-dignified@1': 'karaka',
-  'marriage.karaka.venus-dignified@1': 'karaka',
-  'personality.bhavesh.vargottama@1': 'vargottama',
-  'marriage.bhavesh.vargottama@1': 'vargottama',
-  'personality.karaka.vargottama@1': 'vargottama',
-  'marriage.karaka.vargottama@1': 'vargottama',
-  'personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1': 'yoga',
-};
+const BRIDGE_ROLE: Readonly<Record<string, string>> = Object.assign(
+  {},
+  ...DOMAIN_SPECS.map((d) => d.report.bridgeRoles),
+) as Record<string, string>;
 
 /**
  * The finding lines' last pass, in reading order (R1a):
@@ -1140,15 +1163,24 @@ const sentenceCount = (t: string): number =>
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
 export function summaryClauses(
   cat: Catalog,
-  domain: string,
+  domain: Domain,
   inputs: Readonly<Record<string, FamilyState>>,
 ): string {
+  // The karaka input of a summaryByKaraka domain names several planets.
+  const spec = DOMAIN_SPECS.find((d) => d.domain === domain);
+  const several = new Set(
+    spec?.report.summaryByKaraka
+      ? Object.entries(spec.table.inputs)
+          .filter(([, inp]) => inp.kind === 'd1' && inp.family === 'karaka')
+          .map(([sym]) => sym)
+      : [],
+  );
   const and = render(cat, 'label.and').text;
   const side = (state: FamilyState, key: string): string | undefined => {
     const syms = Object.keys(inputs).filter((s) => inputs[s] === state);
     if (syms.length === 0) return undefined;
     const parts = syms.map((part) => render(cat, 'summary.part', { domain, part }).text);
-    const plural = syms.length > 1 || (domain === 'personality' && syms[0] === 'K');
+    const plural = syms.length > 1 || several.has(syms[0] ?? '');
     return render(cat, 'summary.clause', {
       side: key,
       parts: listOf(parts, and),
@@ -1291,11 +1323,14 @@ export function buildReport(
     });
 
   const statedMs = Date.parse(facts.resolved.utc);
-  const timing = marriageTiming(facts);
-  diagnostics.push(...timing.diagnostics);
+  // Period lines of every domain that has them, read before the domains (diagnostics order).
+  const timings: { spec: PeriodLineSpec; lines: PeriodLines }[] = [];
+  for (const s of DOMAIN_SPECS)
+    if (s.timing) timings.push({ spec: s.timing, lines: periodLines(facts, s.timing) });
+  for (const t of timings) diagnostics.push(...t.lines.diagnostics);
   const known = new Set(rules.map((r) => `${r.id}@${String(r.version)}`));
   const domains: DomainReport[] = [];
-  for (const spec of [MARRIAGE, PERSONALITY] as readonly DomainSpec[]) {
+  for (const spec of DOMAIN_SPECS) {
     const r = evaluateDomain(spec, rules, facts);
     if (!r.ok) return r;
     diagnostics.push(...r.diagnostics);
@@ -1328,7 +1363,7 @@ export function buildReport(
     );
     domains.push({
       ...v,
-      timing: spec.domain === 'marriage' ? timing.windows : [],
+      timing: timings.find((t) => t.spec.domain === spec.domain)?.lines.windows ?? [],
       title: render(cat, `label.domain.${spec.domain}`),
       summary: render(cat, `row.${v.decisionRow}`, {
         gender,
@@ -1370,9 +1405,17 @@ export function buildReport(
     text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
     impact: popularImpact(cat, mangal),
   };
-  const timingReports = [
-    timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),
-  ].map((t) => glossTiming(contentLocale, t));
+  const timingReports = timings
+    .map((t) =>
+      timingReport(
+        cat,
+        t.spec,
+        t.lines.windows,
+        Date.parse(asOf),
+        snapshot.lagnaFrame !== undefined,
+      ),
+    )
+    .map((t) => glossTiming(contentLocale, t));
   const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
 
   return {

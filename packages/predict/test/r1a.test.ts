@@ -16,7 +16,8 @@ import { buildReport, catalog, glossary, renderReportText } from '../src/index.j
 import { snapshotAt } from '../src/facts/segments.js';
 import { factsView } from '../src/facts/view.js';
 import type { AssembledReport, ReportFacts, ReportOptions } from '../src/index.js';
-import { TIMING_RULES, functionalClass, functionalRule } from '../src/timing/marriage.js';
+import { DOMAIN_TIMING_RULES } from '../src/domain/registry.js';
+import { functionalClass, functionalRule } from '../src/timing/period-lines.js';
 import { lintProblems } from './lint.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
@@ -234,7 +235,7 @@ describe('S6: a period line’s Why? opens the verse the line cites', () => {
   });
 
   it('each timing rule’s citable verses are among its record’s sources', () => {
-    for (const t of TIMING_RULES) {
+    for (const t of DOMAIN_TIMING_RULES) {
       const src = RECORD_SOURCES(t.key);
       for (const c of t.cites) expect(src, `${t.key} ${c}`).toContain(c);
     }

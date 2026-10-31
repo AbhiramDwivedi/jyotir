@@ -3,15 +3,36 @@
  * the family-verdict states of the table's input symbols; the first row whose
  * condition holds fires.
  */
-import type { Domain, DomainState, FamilyId, FamilyState, NonEmpty } from '@jyotir/engine';
+import type {
+  Domain,
+  DomainState,
+  FamilyId,
+  FamilyState,
+  HouseNumber,
+  NonEmpty,
+} from '@jyotir/engine';
 
-/** How an input symbol is computed from family verdicts. */
+/**
+ * How an input symbol is computed from family verdicts. `house` names the house a bhava or
+ * bhavesh input reads in a domain with several houses (decision-tables.md section 2.3: B2, L2,
+ * B11, L11); absent, the input reads the domain's primary house. `directions: 'supports-only'`
+ * (review-M6a D6) declares an input whose rules can only support; the validator then
+ * enumerates only the states it can take (validate.ts reachableStates).
+ */
 export type InputSpec =
-  | { readonly kind: 'd1'; readonly family: FamilyId; readonly meaning: string }
+  | {
+      readonly kind: 'd1';
+      readonly family: FamilyId;
+      readonly house?: HouseNumber;
+      readonly directions?: 'supports-only';
+      readonly meaning: string;
+    }
   | {
       readonly kind: 'varga';
       readonly varga: 'D7' | 'D9' | 'D10';
       readonly families: NonEmpty<FamilyId>;
+      readonly house?: HouseNumber;
+      readonly directions?: 'supports-only';
       readonly meaning: string;
     };
 

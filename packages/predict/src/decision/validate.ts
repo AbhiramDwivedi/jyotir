@@ -7,7 +7,7 @@
 import type { DomainState, FamilyState } from '@jyotir/engine';
 import { FAMILY_STATES } from '../frames/merge.js';
 import { holds } from './engine.js';
-import type { DecisionTable, TableContext } from './types.js';
+import type { DecisionTable, InputSpec, TableContext } from './types.js';
 
 export interface Overlap {
   readonly row: string;
@@ -60,18 +60,36 @@ const MIRROR_FAMILY: Record<FamilyState, FamilyState> = {
   insufficient: 'insufficient',
 };
 
-/** Every context: lagna available or not, times every assignment of the 5 states to the inputs. */
-export function* allContexts<S extends string>(symbols: readonly S[]): Generator<TableContext<S>> {
-  const n = symbols.length;
-  const total = FAMILY_STATES.length ** n;
+/**
+ * The states an input can take. A 'supports-only' input (review-M6a D6) is never challenging,
+ * and never mixed either: a family is mixed only when its deciding rung holds an afflicting
+ * match, and the section 3.2 / 3.4 / 2.4 combinations make mixed only from a challenging or a
+ * mixed part. So it takes favourable, n/a and insufficient.
+ */
+export function reachableStates(spec: InputSpec | undefined): readonly FamilyState[] {
+  return spec?.directions === 'supports-only' ? SUPPORTS_ONLY_STATES : FAMILY_STATES;
+}
+const SUPPORTS_ONLY_STATES: readonly FamilyState[] = ['favourable', 'insufficient', 'n/a'];
+
+/**
+ * Every context: lagna available or not, times every assignment of its reachable states to
+ * each input (all 5 unless `statesOf` narrows an input).
+ */
+export function* allContexts<S extends string>(
+  symbols: readonly S[],
+  statesOf: (s: S) => readonly FamilyState[] = () => FAMILY_STATES,
+): Generator<TableContext<S>> {
+  const lists = symbols.map(statesOf);
+  const total = lists.reduce((t, l) => t * l.length, 1);
   for (const lagnaAvailable of [true, false])
     for (let code = 0; code < total; code++) {
       const inputs = {} as Record<S, FamilyState>;
       let c = code;
-      for (const s of symbols) {
-        inputs[s] = FAMILY_STATES[c % FAMILY_STATES.length] ?? 'n/a';
-        c = Math.floor(c / FAMILY_STATES.length);
-      }
+      symbols.forEach((s, i) => {
+        const l = lists[i] ?? FAMILY_STATES;
+        inputs[s] = l[c % l.length] ?? 'n/a';
+        c = Math.floor(c / l.length);
+      });
       yield { lagnaAvailable, inputs };
     }
 }
@@ -89,7 +107,8 @@ export function validateTable<S extends string>(table: DecisionTable<S>): TableR
   const stateOf = (ctx: TableContext<S>): DomainState | undefined =>
     rows.find((r) => holds(r.when, ctx))?.state;
 
-  for (const ctx of allContexts(symbols)) {
+  const statesOf = (s: S): readonly FamilyState[] => reachableStates(table.inputs[s]);
+  for (const ctx of allContexts(symbols, statesOf)) {
     combinations++;
     const matching = rows.filter((r) => holds(r.when, ctx));
     const first = matching[0];
@@ -115,7 +134,9 @@ export function validateTable<S extends string>(table: DecisionTable<S>): TableR
         FamilyState
       >,
     };
-    const mirrorState = stateOf(mirror);
+    // A mirror that gives a supports-only input a state it cannot take is not a real chart.
+    const mirrorReal = symbols.every((s) => statesOf(s).includes(mirror.inputs[s]));
+    const mirrorState = mirrorReal ? stateOf(mirror) : undefined;
     if (mirrorState !== undefined && mirrorState !== MIRROR_STATE[first.state])
       asymmetric.push({ ctx, state: first.state, mirrorState });
   }

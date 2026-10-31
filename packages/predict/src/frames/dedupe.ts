@@ -14,20 +14,27 @@ export interface VargottamaRuleRef {
   readonly provenance: ProvenanceRef;
 }
 
-/** A graha's role in a domain's lagna frame. */
+/**
+ * A graha's role in a domain's lagna frame. `slot` names the domain input the role belongs to
+ * when a domain has several inputs of one family (decision-tables.md section 2.3: `bhavesh@11`);
+ * absent, the family is the slot.
+ */
 export interface Role {
   readonly family: Extract<FamilyId, 'bhavesh' | 'karaka'>;
   readonly graha: Graha;
+  readonly slot?: string;
 }
 
 export interface VargottamaResult {
   /** Matches to add to the D1 lagna frame, per family. */
   readonly added: readonly RuleMatch[];
+  /** The slot of each match in `added`, in the same order. */
+  readonly addedSlots: readonly string[];
   /** D9 dignity matches removed because the D1 vargottama finding counts them. */
   readonly droppedD9: readonly RuleMatch[];
   readonly keptD9: readonly RuleMatch[];
-  /** Vargottama grahas to list on each family's lagna-frame verdict. */
-  readonly listed: Readonly<Partial<Record<FamilyId, readonly Graha[]>>>;
+  /** Vargottama grahas to list on each slot's lagna-frame verdict (by family when no slot is named). */
+  readonly listed: Readonly<Partial<Record<string, readonly Graha[]>>>;
 }
 
 const READS_VARGOTTAMA_DIGNITY = new Set(['debilitated', 'enemy']);
@@ -39,13 +46,14 @@ const READS_VARGOTTAMA_DIGNITY = new Set(['debilitated', 'enemy']);
  *    in which the graha plays a role, unless its D1 dignity is debilitated or
  *    enemy (OQ-DT-6 policy); the graha is listed on that family either way;
  * 3. keep its other D9 findings.
- * A family with no configured vargottama rule gets no match, only the listing.
+ * A slot with no configured vargottama rule gets no match, only the listing. `rules` is keyed
+ * by slot (the family when a role names none).
  */
 export function applyVargottama(
   view: FactsView,
   roles: readonly Role[],
   d9Matches: readonly RuleMatch[],
-  rules: Readonly<Partial<Record<FamilyId, VargottamaRuleRef>>>,
+  rules: Readonly<Partial<Record<string, VargottamaRuleRef>>>,
 ): VargottamaResult {
   const vg = new Set<string>(view.vargottama());
   const isDropped = (m: RuleMatch): boolean =>
@@ -53,11 +61,12 @@ export function applyVargottama(
     m.precedence === 'dignity' &&
     m.baseFacts.some((b) => b.varga === 'D9' && vg.has(b.graha));
   const added: RuleMatch[] = [];
-  const listed: Partial<Record<FamilyId, Graha[]>> = {};
-  for (const { family, graha } of roles) {
+  const addedSlots: string[] = [];
+  const listed: Partial<Record<string, Graha[]>> = {};
+  for (const { family, graha, slot = family } of roles) {
     if (!vg.has(graha)) continue;
-    (listed[family] ??= []).push(graha);
-    const rule = rules[family];
+    (listed[slot] ??= []).push(graha);
+    const rule = rules[slot];
     const dignity = view.planet(graha).dignity;
     if (!rule || READS_VARGOTTAMA_DIGNITY.has(dignity)) continue;
     added.push({
@@ -77,9 +86,11 @@ export function applyVargottama(
       ],
       provenance: rule.provenance,
     });
+    addedSlots.push(slot);
   }
   return {
     added,
+    addedSlots,
     droppedD9: d9Matches.filter(isDropped),
     keptD9: d9Matches.filter((m) => !isDropped(m)),
     listed,

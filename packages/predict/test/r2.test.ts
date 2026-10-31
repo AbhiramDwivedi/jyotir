@@ -315,6 +315,7 @@ describe('R2 "When": the periods in plain words', () => {
     // mahadasha 2010-2020 that starts the year the antardasha ends
     const w = whenLines(
       cat,
+      'marriage',
       [
         period('2000-01-01T00:00:00Z', '2010-06-01T00:00:00Z', 'mixed'),
         period('2008-01-01T00:00:00Z', '2010-06-01T00:00:00Z', 'afflicts'),

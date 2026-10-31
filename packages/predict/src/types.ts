@@ -135,6 +135,16 @@ interface RuleBase {
   readonly version: number;
   readonly domain: Domain;
   readonly family: FamilyId;
+  /**
+   * A bhava or bhavesh rule of a domain with several houses (decision-tables.md section 2.3):
+   * the house whose input the rule feeds. Absent: the domain's primary house.
+   */
+  readonly house?: HouseNumber;
+  /**
+   * A karaka rule of a 'per-karaka' domain (section 2.4): the karaka whose slot the rule feeds.
+   * Absent: the karaka named in each match's base facts (and every karaka when unevaluated).
+   */
+  readonly karaka?: Graha;
   readonly frames: NonEmpty<Frame>;
   readonly direction: 'supports' | 'afflicts' | 'modifies';
   /** Static pointer to the rule's provenance record (`packages/predict/provenance/<id>@<version>.json`). */

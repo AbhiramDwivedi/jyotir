@@ -27,7 +27,7 @@
     },
     {
       "id": "timing.marriage.why",
-      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the karaka of marriage}}{why, select, occupies {} other {{inSeventh, select, yes { and sits in it} other { and sits in your {house} house}}}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}{caution, select, yes { Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).} other {}}",
+      "text": "{Lord} {why, select, owns {rules your seventh house} occupies {sits in your seventh house} other {is the karaka of marriage}}{why, select, occupies {} other {{inHouse, select, yes { and sits in it} other { and sits in your {house} house}}}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}{caution, select, yes { Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -57,7 +57,7 @@
     },
     {
       "id": "timing.marriage.reason",
-      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} venus11 {its place in your eleventh house, which Parashara names as good for Venus} malefic7 {a natural malefic in your seventh house, which the texts read as strain in marriage matters} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, {cite, select, venus {which leaves it without the strength Parashara asks of Venus (BPHS 60.1)} lord {which Parashara counts as a weakness of the seventh lord (BPHS 18.5)} other {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}}}",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} karakahouse {its place in your eleventh house, which Parashara names as good for Venus} maleficoccupant {a natural malefic in your seventh house, which the texts read as strain in marriage matters} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, {cite, select, karaka {which leaves it without the strength Parashara asks of Venus (BPHS 60.1)} lord {which Parashara counts as a weakness of the seventh lord (BPHS 18.5)} other {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -138,19 +138,19 @@
     },
     {
       "id": "bridge.role",
-      "text": "{rule, select, lordown {lord of {domain, select, personality {{frame, select, moon {your Moon sign} other {your lagna}}} other {{frame, select, D9 {the seventh house of your navamsa} other {your seventh house}}}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} lordin7 {lord of the seventh house watching over its own house} lordstrong {a strong lord of your seventh house with a benefic beside it} karaka {{grahaKey, select, Sun {karaka of the self} Moon {karaka of the mind} other {karaka of marriage}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {a lagna lord the verse names in a kendra or a trikona} other {a planet}}",
+      "text": "{rule, select, lordown {lord of {domain, select, personality {{frame, select, moon {your Moon sign} other {your lagna}}} marriage {{frame, select, D9 {the seventh house of your navamsa} other {your seventh house}}} other {}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} lordin7 {lord of the seventh house watching over its own house} lordstrong {a strong lord of your seventh house with a benefic beside it} karaka {{domain, select, personality {{grahaKey, select, Sun {karaka of the self} Moon {karaka of the mind} other {}}} marriage {karaka of marriage} other {}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {a lagna lord the verse names in a kendra or a trikona} other {a planet}}",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "summary.part",
-      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} other {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}}}",
+      "text": "{domain, select, marriage {{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}} personality {{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}} other {}}",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "summary.clause",
-      "text": "{side, select, good {{parts} {plural, select, yes {speak} other {speaks}} well {domain, select, marriage {for marriage} other {of your constitution}}} strain {{parts} {plural, select, yes {are} other {is}} under strain} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
+      "text": "{side, select, good {{parts} {plural, select, yes {speak} other {speaks}} well {domain, select, marriage {for marriage} personality {of your constitution} other {}}} strain {{parts} {plural, select, yes {are} other {is}} under strain} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -174,7 +174,7 @@
     },
     {
       "id": "label.family",
-      "text": "{domain, select, marriage {{family, select, bhava {Seventh house} bhavesh {Lord of the seventh} karaka {Venus, karaka of marriage} yoga {Combinations} other {Strength}}} other {{family, select, bhava {{frame, select, moon {Moon sign} other {Lagna (rising sign)}}} bhavesh {{frame, select, moon {Lord of the Moon sign} other {Lagna lord}}} karaka {Sun and Moon} yoga {Combinations} other {Strength}}}}",
+      "text": "{domain, select, marriage {{family, select, bhava {Seventh house} bhavesh {Lord of the seventh} karaka {Venus, karaka of marriage} yoga {Combinations} other {Strength}}} personality {{family, select, bhava {{frame, select, moon {Moon sign} other {Lagna (rising sign)}}} bhavesh {{frame, select, moon {Lord of the Moon sign} other {Lagna lord}}} karaka {Sun and Moon} yoga {Combinations} other {Strength}}} other {}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -228,7 +228,7 @@
     },
     {
       "id": "label.sameGraha",
-      "text": "{Graha} is also the {domain, select, marriage {lord of the seventh house{frame, select, D9 { of your navamsa} moon { counted from your Moon} other {}}} other {lord of {frame, select, moon {your Moon sign} other {your lagna}}}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} is also the {domain, select, marriage {lord of the seventh house{frame, select, D9 { of your navamsa} moon { counted from your Moon} other {}}} personality {lord of {frame, select, moon {your Moon sign} other {your lagna}}} other {}}, so its condition is counted once, under that heading.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -252,7 +252,7 @@
     },
     {
       "id": "label.timeNeeded",
-      "text": "The findings counted from the lagna{domain, select, marriage { or read in the navamsa} other {}} need the birth time, so they are not shown.",
+      "text": "The findings counted from the lagna{domain, select, marriage { or read in the navamsa} personality {} other {}} need the birth time, so they are not shown.",
       "status": "draft",
       "sourceRefs": []
     },

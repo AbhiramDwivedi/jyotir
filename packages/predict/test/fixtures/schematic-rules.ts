@@ -153,10 +153,9 @@ export const karakaDusthana = (domain: Rule['domain'], graha: Graha): Rule =>
     fire: (v, f) => (DUSTHANA.has(v.houseOf(f, graha) ?? 0) ? [{ graha, varga: 'D1' }] : null),
   });
 
-export const vargottamaRefs = (
-  domain: Rule['domain'],
-): Record<'bhavesh' | 'karaka', VargottamaRuleRef> => ({
-  bhavesh: {
+/** DomainSpec.vargottama refs, keyed by the table's lord (L) and karaka (K) inputs. */
+export const vargottamaRefs = (domain: Rule['domain']): Record<'L' | 'K', VargottamaRuleRef> => ({
+  L: {
     ruleId: `${domain}.bhavesh.vargottama`,
     ruleVersion: 1,
     provenance: {
@@ -166,7 +165,7 @@ export const vargottamaRefs = (
       reviewStatus: 'draft',
     },
   },
-  karaka: {
+  K: {
     ruleId: `${domain}.karaka.vargottama`,
     ruleVersion: 1,
     provenance: {
