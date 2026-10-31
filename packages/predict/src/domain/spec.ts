@@ -27,10 +27,10 @@ export type KarakaMode = 'ladder' | 'per-karaka';
 /**
  * How a domain counts one graha's condition once across its inputs (decision-tables.md 2.2).
  *
- * - 'base-fact': marriage and personality (section 2.2, last paragraph; OQ-DT-20 deferred). In
- *   each frame a karaka match sharing any base fact with a match of any lord input goes to the
- *   karaka input's `countedUnder`; nothing else moves.
- * - 'subject-kind': the five M6a domains. A match is identified by its subject (the first base
+ * - 'base-fact': no domain since spec v0.4.0-draft (marriage and personality used it until
+ *   OQ-DT-20 closed). In each frame a karaka match sharing any base fact with a match of any
+ *   lord input goes to the karaka input's `countedUnder`; nothing else moves.
+ * - 'subject-kind': all seven domains. A match is identified by its subject (the first base
  *   fact; see `Rule.kind`) and its rule's `kind`. In each frame the inputs rank: lord of the
  *   primary house > lord of each further house (in `houses` order) > karaka > yoga > bhava of
  *   the primary house > bhava of each further house. A lower match goes to its input's

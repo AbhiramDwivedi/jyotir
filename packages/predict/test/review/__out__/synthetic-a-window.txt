@@ -67,7 +67,7 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 ## Personality and constitution: Asks for patience and care
 Depending on your exact birth time, this reading may instead be: mixed.
 
-What this means for you: Each of these points depends on your exact birth time. You tend to be quick-minded and well regarded by people in authority. At times you may feel run down, and steady habits help you. Taken together, your constitution asks for regular care and steady habits; this is a tendency, not a diagnosis.
+What this means for you: Depending on your exact birth time, at times you may feel run down, and steady habits help you. Depending on your exact birth time, your constitution may need more looking after than most. Your well-being may feel some pressure at times, and calm habits help. Taken together, your constitution asks for regular care and steady habits; this is a tendency, not a diagnosis.
 
 ▸ Why we say this
 Overall: Challenging.
@@ -75,14 +75,12 @@ Overall: Challenging.
 Your lagna lord is under strain, and nothing on the lagna itself outweighs it. Parashara links an afflicted lagna lord with less bodily comfort and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care and steady habits. This is a tendency, not a diagnosis. The findings below say where the strain lies, and which placements, if any, ease it.
 
 #### Lagna (rising sign), in the birth chart: Depends on your exact birth time
-At the time you gave: challenging. At another time within your birth-time range: mixed or no deciding finding.
-- Depending on your exact birth time, Mercury occupies your lagna; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as a lagna lord the verse names in a kendra or a trikona, it also counts in favour. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
+At the time you gave: challenging. At another time within your birth-time range: no deciding finding.
 - Depending on your exact birth time, the Sun occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
 - Depending on your exact birth time, Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (already outweighed by the finding above)
-- At another time within your birth-time range, Venus occupies your lagna. Parashara links a benefic there with good looks and bodily comfort (BPHS 12.4).
+- Depending on your exact birth time, Mercury is also the lord of your lagna, so its condition is counted once, under that heading.
 - At another time within your birth-time range, Mars occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
 - At another time within your birth-time range, Saturn aspects your lagna, and no benefic aspects it. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).
-- At another time within your birth-time range, the Moon aspects your lagna, and no benefic aspects it; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11). Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).
 
 #### Lagna lord, in the birth chart: Depends on your exact birth time
 At the time you gave: challenging. At another time within your birth-time range: favourable.
@@ -96,9 +94,8 @@ At the time you gave: challenging. At another time within your birth-time range:
 - At another time within your birth-time range, Mars shares a sign with Venus, lord of your lagna. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
 - At another time within your birth-time range, the Moon, lord of your lagna, sits in the eighth house from it, one of the difficult houses. Parashara reads this as taking away some bodily comfort (BPHS 12.1).
 
-#### Combinations, in the birth chart: Favourable
-- Depending on your exact birth time, Mercury, which the verse names whatever company it keeps, rules your lagna and stands in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).
-- At another time within your birth-time range, Venus, a natural benefic, rules your lagna and stands in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).
+#### Combinations, in the birth chart: Counted elsewhere
+- Depending on your exact birth time, Mercury is also the lord of your lagna, so its condition is counted once, under that heading.
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
 - Ketu shares a sign with Saturn, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).

@@ -34,7 +34,7 @@ describe('decision engine diagnostics', () => {
         {
           code: 'INVALID_INPUT',
           severity: 'error',
-          message: 'marriage@0.2.0-draft: inputs missing: K, N',
+          message: 'marriage@0.3.0-draft: inputs missing: K, N',
         },
       ],
     });
@@ -51,7 +51,7 @@ describe('decision engine diagnostics', () => {
         {
           code: 'INVALID_INPUT',
           severity: 'error',
-          message: `personality@0.2.0-draft: no row matches ${JSON.stringify(ctx)}`,
+          message: `personality@0.3.0-draft: no row matches ${JSON.stringify(ctx)}`,
         },
       ],
     });

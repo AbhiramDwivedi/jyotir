@@ -186,12 +186,22 @@ describe('R2 "What this means for you"', () => {
           expect(says, i.text.text).toBe(unsure(i) && !hasLead);
         }
       }
-    // synthetic-a-window: every deciding finding of marriage and personality holds over part of
-    // the window (the M6a domains' findings there need not, and the loop above covers them)
-    for (const d of rev('synthetic-a-window').domains.filter((x) =>
-      ['marriage', 'personality'].includes(x.domain),
-    ))
-      expect(d.impact[0]?.text.text, d.domain).toBe(LEAD);
+    // synthetic-a-window: every deciding finding of marriage holds over part of the window, so
+    // one lead says it for all (the other domains' findings there need not, and the loop above
+    // covers them).
+    const win = (d: string) => rev('synthetic-a-window').domains.find((x) => x.domain === d);
+    expect(win('marriage')?.impact[0]?.text.text).toBe(LEAD);
+    // Personality: since section 2.2 counts the BPHS 12.5 yoga under the lagna lord, Mercury,
+    // nothing in favour is said, and the three places go to the strain. The third, a lord in a
+    // malefic's company, is said once for the Sun with Mercury, lord of the lagna, and for Ketu
+    // with Saturn, lord of the Moon sign; the latter holds over the whole window, so it is said
+    // plainly, and each of the other two says it depends on the birth time.
+    const per = (win('personality')?.impact ?? []).filter((i) => i.side !== 'overall');
+    expect(per.map((i) => i.text.text.startsWith('Depending on your exact birth time, '))).toEqual([
+      true,
+      true,
+      false,
+    ]);
     expect(leads).toBeGreaterThan(0);
     expect(prefixed + leads).toBeGreaterThan(0);
   });
