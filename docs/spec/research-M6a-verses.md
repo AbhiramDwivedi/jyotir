@@ -48,6 +48,7 @@ Research note, not a spec. Retrieved 2026-10-31.
 | 21.8 | 1293-1294 | तुङ्गराशिं समाश्रित्य कर्मेशे गुरुसंयुते भाग्येशे कर्मराशिस्थे मानैश्वर्यप्रतापवान् | (as e-text) | "10th lord exalted with Jupiter, and the 9th lord in the 10th: honour, power and splendour." | Safe |
 | 21.9 | 1295-1296 | लाभेशे कर्मराशिस्थे कर्मेशे लग्नसंयुते तावुभौ केन्द्रगौ वापि सुखजीवनभाग् भवेत् | (as e-text) | "11th lord in the 10th and the 10th lord in the lagna, or both in kendras: a comfortable livelihood." | Safe |
 | 21.14 | 1305-1307 | केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते गुरुणा सहिते दृष्टे स कर्मसहितो भवेत् | (as e-text) | "10th lord in a kendra/trikoṇa, exalted, joined or aspected by Jupiter: he is endowed with work." | Safe |
+| **21.15** | 1308-1309 | कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते केन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत् | (as e-text) | "10th lord in the lagna, joined with the lagna lord, and the Moon in a kendra or trikoṇa: devoted to good work." | Safe. Conjunctive (three conditions). Added 2026-10-31; the review's locator "line 1305" is 21.14 |
 | 21.16 | 1310-1311 | कर्मस्थानगते मन्दे नीचखेचरसंयुते कर्मांशे पापसंयुक्ते कर्महीनो भवेन्नरः | (as e-text) | "Saturn in the 10th with a debilitated planet, and the karmāṃśa [uncertain: 10th's navāṃśa or D10] with a malefic: without work." | Soften or do not use |
 | 21.18 | 1315-1316 | कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे कर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत् | (as e-text) | "10th lord debilitated, a malefic in the 10th and in the 10th from the 10th: declare deficiency in work." | Safe as a tendency |
 | 21.19-21 | 1317-1322 | (good fame: `सत्कीर्तिसहितो`, `ख्यातनामा`) | | 10th-house combinations giving good fame | Safe |
@@ -191,7 +192,8 @@ Research note, not a spec. Retrieved 2026-10-31.
 | 16.1-2 | 925-929 | अथ पञ्चमभावस्य कथयामि फलं द्विज लग्नपे सुतभावस्थे सुतपे च सुते स्थिते / केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत् षष्ठाष्टमव्ययस्थे तु सुताधीशे त्वपुत्रता | "I tell the results of the 5th. Lagna lord in the 5th and 5th lord in the 5th, or in a kendra/trikoṇa: full happiness from children. 5th lord in 6/8/12: childlessness." | First half safe. **Never state "aputratā"**; at most "children's matters need care" |
 | 16.3 | 930-931 | सुतेशेस्तङ्गते वाऽपि पापाक्रान्ते च निर्बले तदा न जायते पुत्रो जातो वा म्रियते ध्रुवम् | "5th lord combust, or overpowered by malefics and weak: no son is born, or one born surely dies." | **Must not use** |
 | 16.4-6 | 932-937 | (`म्रियते प्रथमापत्यं`, `काकबन्ध्या`) | Firstborn dies; the wife bears only one child | **Must not use** |
-| 16.7-8 | 938-942 | … सुतं कष्टाद् विनिर्दिशेत् / … कष्टात् पुत्रं विनिर्दिशेत् | "… declare a son with difficulty." | "Delay/difficulty" usable softly |
+| **16.7** | 938-940 | भाग्येशो मूर्तिवर्ती चेत् सुतेशो नीचगो यदि सुते केतुबुधौ स्यातां सुतं कष्टाद् विनिर्दिशेत् | "If the 9th lord is in the lagna, the 5th lord debilitated, and Ketu and Mercury in the 5th: declare a son with difficulty." | Conjunctive (three conditions). *kaṣṭāt* usable softly as "needs patience"; the debilitated 5th lord is one clause of it (editorial split) |
+| 16.8 | 941-942 | षष्ठाष्टमव्ययस्थो वा नीचो वा शत्रुराशिगः सुतेशश्च सुते तस्य कष्टात् पुत्रं विनिर्दिशेत् | "[A graha] in the 6th, 8th or 12th, or debilitated, or in an enemy sign, and the 5th lord in the 5th [uncertain: subject of the first half]: declare a son with difficulty." | Subject uncertain; supports the debilitation clause only by analogy. Re-checked 2026-10-31 (the earlier locator 940-942 was wrong: 940 ends 16.7) |
 | 16.9-11 | 943-948 | (`दत्तादयः सुताः`, `दत्तसुतोद्भवः`) | Adopted sons; raised by three mothers | Do not use |
 | **16.12** | 949-951 | सुते ज्ञजीवश्क्रुऐ\!श्च सबलैरवलोकिते भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते | "5th aspected by strong Mercury, Jupiter and Venus [`श्क्रुऐ\!श्च` → शुक्रैश्च], and the 5th lord strong: many sons." | Safe (as "well supported") |
 | 16.13 | 952-954 | सुतेशे चन्द्रसंयुक्ते तद्द्रेष्काणगतेऽपि वा तदा हि कन्यकोत्पत्तिः प्रवदेद् दैवचिन्तकः | "5th lord with the Moon or in its drekkāṇa [uncertain]: the astrologer declares daughters." | **Do not use** (sex of child) |
@@ -273,7 +275,7 @@ Verses from the `.itx` (ITRANS exactly as in the file; line numbers are in the `
 | PD 5.2-8 | 392-405 | e.g. 5.5 kAvyAgamairlekhakalipyupAyairjyotirgaNaj~nAnavashAdbudhAMshe / parArthavedAdhyayanAjjapAchcha purohitavyAjavashAtpravR^ittiH | "In Mercury's aṃśa: through poetry, scripture, writing and scripts, astrology and mathematics, Veda study for others, japa, the guise of a priest." (one verse per navāṃśa lord, Sun to Saturn) | Career occupation lists |
 | PD 15.15 | 1422-1425 | sUryAdAtmapitR^iprabhAvanivijAM shaktiM shriyaM chintayet / chetobuddhinR^ipaprasAdajananIsampatkarashchandramAH / satvaM rogaguNAnujAvaniripuj~nAtIndharAsUnunA / vidyAbandhuvivekamAtulasuhR^idvAkkarmakR^idbodhanaH | "From the Sun consider self, father, influence, strength, prosperity; the Moon gives mind, intellect, royal favour, mother, wealth; from Mars, courage, disease, qualities, younger siblings, land, enemies, kin; Mercury causes **learning**, relatives, discernment, maternal uncle, friends, speech, work." | **Mercury = vidyā (PD)** |
 | PD 15.16 | 1426-1429 | praj~nAvittasharIrapuShTitanayaj~nAnAni vAgIshvarAt / patnIvAhanabhUShaNAni madanavyApArasaukhyaM bhR^igoH / AyurjIvanmR^ityukAraNavipadbhR^ityAMshcha mandAdvadet / … | "From Jupiter: wisdom, wealth, bodily nourishment, **sons**, knowledge. From Venus: wife, vehicles, ornaments, love, pleasure. From Saturn: longevity, livelihood, cause of death, misfortune, servants …" | Jupiter = wealth, children, knowledge. **Saturn clause: do not use** |
-| **PD 15.17** | 1430-1433 | dyumaNiramantrI bhUsutaH saumasaumyau / gururinatanayArau bhArgavo bhAnuputraH / dinakaradvijejau jIvabhAnuj~namandAH / suragururinasUnuH kArakAH syuvilagnAt | "Sun; Jupiter (mantrī) [uncertain split]; Mars; Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; Sun and Jupiter [`dvijejau` read as ijyau **[uncertain]**]; **Jupiter, Sun, Mercury, Saturn**; Jupiter; Saturn: the kārakas of the houses from the lagna." | **10th = Jupiter, Sun, Mercury, Saturn**; 2nd, 5th, 11th = Jupiter; 4th = Moon and Mercury; 6th = Saturn and Mars |
+| **PD 15.17** | 1430-1433 | dyumaNiramantrI bhUsutaH saumasaumyau / gururinatanayArau bhArgavo bhAnuputraH / dinakaradvijejau jIvabhAnuj~namandAH / suragururinasUnuH kArakAH syuvilagnAt | "Sun; Jupiter (*amaramantrī*, reading `dyumaNiramaramantrI`: pāda 1 then has 15 syllables, a correct mālinī); Mars; Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; Sun and Jupiter (`dvijejau` read as दिनकरेज्यौ: a sense-only emendation, it does not scan); **Jupiter, Sun, Mercury, Saturn**; Jupiter; Saturn: the kārakas of the houses from the lagna." | **10th = Jupiter, Sun, Mercury, Saturn**; 2nd, 5th, 11th = Jupiter; 4th = Moon and Mercury; 6th = Saturn and Mars |
 
 ## 8. Verses we must not use
 
@@ -284,3 +286,50 @@ Verses from the `.itx` (ITRANS exactly as in the file; line numbers are in the `
 - **Insults and stigmatising absolutes:** 13.7, 13.8, 21.5-6, 21.17, 24.49b, 24.68.
 - **Sex of a child:** 16.13.
 - **Probably corrupt:** 32.32.
+
+## 9. Period verses: ch. 48 and ch. 70 (re-checked 2026-10-31)
+
+Same pinned e-text. Every line number below was read off the file. Clauses marked "cut" carry death, disease or bodily-harm content (§8) and are never quoted or encoded; principle tables print them as "…".
+
+### 9.1 Chapter 48 (अथ विशेषनक्षत्रदशाफलाध्यायः, header line 4639, verses 1-20 at lines 4640-4684)
+
+| Ref | Lines | E-text (cut clauses as …) | Translation | Note / safe? |
+|---|---|---|---|---|
+| 48.1 | 4640-4641 | स्थानस्थितिवशेनैवं फलं प्रोक्तं पुरातनैः मिथो भावेशसम्बन्धात्फलानि कथयाम्यहम् | "So the ancients gave results by placement; now I tell results from the mutual relations of house lords." | Transition verse: says nothing about any period. Not a source for any line |
+| 48.2a | 4642-4643 | लग्नेशस्य गशाकाले सत्कीतिर्देहजं सुखम् | "In the lagna lord's period: good fame, happiness *dehaja*." | `गशा` read दशा. *dehaja* = "of the body" or "son" **[uncertain]** |
+| 48.2b | 4643-4644 | धनेशस्य दशायां तु … | "In the 2nd lord's period: …" | **Cut** (`क्लेशो वा मृत्युतो भयम्`) |
+| 48.3a | 4645 | सहजेशदशाकाले ज्ञेयं पापफलं नृणाम् | "In the 3rd lord's period: know bad results for men." | Not used (no M6a house) |
+| 48.3b | 4645-4646 | सुखाधीशदशायां तु गृहभूमिसुखं भवेत् | "In the 4th lord's period: happiness from house and land." | Safe; not used in M6a |
+| 48.4a | 4647 | पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् | "In the 5th lord's ripening: gain of learning, happiness from children." | Safe |
+| 48.4b | 4647-4648 | रोगेशस्य दशाकाले … | "In the 6th lord's period: …" | **Cut** (`देहपीडा रिपोर्भयम्`) |
+| 48.5 | 4649-4650 | … | 7th and 8th lords' periods | **Cut** whole verse (`स्त्रीपीडा मृत्युतो भयम्`, `मृत्युभीतिर्धनक्षतिः`) |
+| 48.6 | 4651-4652 | धर्मेशस्य दशायां च भूरिल्लाभो यशःसुखम् दशमेशदशाकाले सम्मानं नृपसंसदि | "In the 9th lord's period: much gain, fame, happiness. In the 10th lord's period: honour in the king's assembly." | Safe |
+| 48.7a | 4653 | लाभेशस्य दशाकाले लाभे बाधा … | "In the 11th lord's period: obstruction in gains …" | *lābhe bādhā* draft-flagged (owner O5); the rest **cut** (`रुजोभयम्`) |
+| 48.7b | 4653-4654 | व्ययेशस्य दशा नृणां बहुकष्टप्रदा द्विज | "The 12th lord's period gives much trouble to men." | Not used |
+| 48.8 | 4655-4656 | दशारम्भे श्भुस्थाने स्थितस्यापि श्भुं फलम् अश्भुस्थानगस्यैवं श्भुस्यापि न शोभनम् | "At the start of the period, a graha in a good place gives good results; even a benefic in a bad place gives nothing good." | `श्भु` read शुभ. Defines no good or bad house: our kendra/trikoṇa and 2/3/6/8/11/12 mapping is editorial |
+| 48.9 | 4657-4659 | पञ्चमेशेन युक्तस्य कर्मेशस्य दशा शुभा नवमेशेन युक्तस्य कर्मेशस्यातिशोभना | "The period of the 10th lord joined with the 5th lord is good; joined with the 9th lord, very good." | Safe (garbled `श्भुआ\!`, `शभना` read शुभा, शोभना) |
+| 48.10 | 4660-4661 | पञ्चमेशेन युक्तस्य ग्रहस्यापि दशा शुभा तथा धर्मपयुक्तस्य दशा परमशोभना | "The period of any graha joined with the 5th lord is good; joined with the 9th lord, excellent." | Safe |
+| 48.11 | 4662-4663 | सुखेशसहितस्यापि धर्मेशस्य दशा शुभा पञ्चमस्थानगस्यापि मानेशस्य दशा शुभा | "The 9th lord's period, joined with the 4th lord, is good; so is the 10th lord's in the 5th." | Safe |
+| 48.12 | 4664-4665 | एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः | "So the periods of trikoṇa lords in kendras are good, and of kendra lords in trikoṇas." | Safe |
+| 48.13 | 4666-4669 | केन्द्रेशः कोणभावस्थः कोणेशः केन्द्रगो यदि तयोर्दशां शुभां प्राहुः… | "If a kendra lord is in a trikoṇa and a trikoṇa lord in a kendra, the astrologers call their periods good." | Safe |
+| 48.14 | 4670-4671 | षष्ठाष्टमव्ययाधीशा अपि कोणेशसंयुता तेषां दशाऽपि शुभदा … | "Even the 6th, 8th and 12th lords, joined with a trikoṇa lord: their period too is good." | Safe |
+| 48.15-16a | 4672-4675 | कोणेशो यदि केन्द्रस्थः केन्द्रेशो यदि कोणगः ताभ्यां युक्तस्य खेटस्य दृष्टियुक्तस्य चैतयोः दशां शुभप्रदां प्राहुः… | "With a trikoṇa lord in a kendra and a kendra lord in a trikoṇa, the period of a graha joined with or aspected by them is called good." | Safe |
+| 48.16b-17a | 4675-4677 | लग्नेशो धर्मभावस्थो धर्मेशो लग्नगो यदि एतयोस्तु दशाकाले सुखधर्मसमुद्भवः | "If the lagna lord is in the 9th and the 9th lord in the lagna: in their periods, happiness and dharma arise." | Safe |
+| 48.17b-18a | 4677-4679 | कर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम् | "If the 10th lord is in the lagna sign **and** the lagna lord in the 10th: in their periods, gain of a kingdom is certain." | Joint condition (exchange). "Gain of position", never "kingdom" |
+| 48.18b-19a | 4680-4682 | त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् शुभानामपि खेटानां दशा पापफलप्रदा | "Benefics in the 3rd, 6th, 11th, or joined with their lords: their periods give bad results." | Safe |
+| 48.19b | 4682 | मारकस्थानगानां च मारकेशयुजामपि | "So also those in māraka places or joined with māraka lords." | Not used (māraka is longevity content, §8) |
+| 48.20a | 4683-4684 | रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा | "Those in the 8th give unwanted results." | Safe as stated; never shown as "8th" (decision-tables §10, D4) |
+| 48.20b | 4684 | एवं भावेशसम्बन्धादूहनीयं दशाफलम् | "So infer period results from the relations of house lords." | `दूरनीयं` read ऊहनीयं. General method |
+
+### 9.2 Chapter 70 (अथाऽष्टकवर्गफलाध्यायः, header line 7596): the opening kāraka verses only
+
+The rest of ch. 70 is aṣṭakavarga and is not cited.
+
+| Ref | Lines | E-text | Translation | Note / safe? |
+|---|---|---|---|---|
+| 70.1 | 7597-7599 | आत्मस्वभावशक्तिश्च पितृचिन्ता रवेः फलम् मनोबुद्धिप्रसादश्च मातृचिन्ता मृगाङ्कतः | "Self, nature, strength and the father: from the Sun. Mind, intellect, contentment and the mother: from the Moon." | Safe |
+| 70.2a | 7600 | भ्रातृसत्त्वं गुणं भूमिं भौमेनैव विचिन्तयेत् | "Siblings, courage, quality, land: from Mars." | Safe; not used |
+| 70.2b | 7601 | वाणिज्यकर्म वृत्तिश्च सुहृदं च बुधेन तु | "Trade, work, livelihood and friends: from Mercury." | Safe (career kāraka) |
+| 70.3a | 7602-7603 | गुरुणा देहपुष्टिञ्च विद्या पुत्रार्थसम्पदः | "From Jupiter: nourishment of the body, learning, children, wealth." | *dehapuṣṭi* draft-flagged (owner O5) |
+| 70.3b | 7603 | भृगोर्विवाहकर्माणि भोगस्थान च वाहनम् | "From Venus: marriage, enjoyment, vehicles." | Safe; marriage only |
+| 70.4-5 | 7604-7606 | … | Venus (cont.) and Saturn | **Cut** (longevity, `मरणं`) |
