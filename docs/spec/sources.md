@@ -45,7 +45,13 @@ So every verse cited in `docs/spec/` comes from **GitHub-hosted copies**: a GRET
 | P3 | wisdomlib "Phaladeepika by Mantreswara (text and translation)" | https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation | Translator and edition unknown; possibly a copyrighted translation. **Cross-check only** | NOT VERIFIED | no |
 | P4 | GRETIL and the GitHub corpora searched | — | Not present in GRETIL mirrors, `sanskrit/raw_etexts`, `OliverHellwig/sanskrit` (DCS), `drdhaval2785/sanskritworld_texts`, `sarit/SARIT-corpus`, `s-i-e-v-e/adhyeta-data`, `cltk/sanskrit_text_wikisource` | — | n/a |
 
-**Result: no accessible Phaladīpikā e-text. Every Phaladīpikā verse is NOT LOCATED.**
+**Result (M0b): no accessible Phaladīpikā e-text. Every Phaladīpikā verse is NOT LOCATED.**
+
+**Update (M6a, 2026-10-31).** Two transliteration files were since found: `sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx` and `con-jo-ry/ilx_skt@895fc555503a37bd8dd40cfeeeb1c20d67218251` `corpus/dharmanexus/SA_GS41_phaladipika.xml`, both the same Radu Canahai transliteration (see `research-M6a-verses.md` §7). The Phaladīpikā **text** is public domain; only that transliteration **file** is restricted ("not to be copied or reposted … without permission"). Terms, owner decision 2026-10-31:
+- PD is cited for **PD 15.15 and PD 15.17 only** (`decision-tables.md` §11, §15), by chapter.verse.
+- The Devanagari given for them is **our own reading**, typeset by us from the verse; no part of the file is copied into the repository. Our emendations are marked as ours and **[uncertain]**.
+- Both stay at review status **draft** until checked against a printed public-domain edition.
+- Every other PD verse remains cross-check only.
 
 ### 1.3 Bṛhajjātaka (Varāhamihira)
 
@@ -98,7 +104,7 @@ Copyrighted modern translations remain cross-check only (plan §2):
 | Text | Accessible e-text | Basis stated | Terms verified | Verses located this session |
 |---|---|---|---|---|
 | BPHS | B1 (GitHub) | no | B1 has no licence (all rights reserved by default); primary sites not verified | 65: ch. 34 (46/46, 34.46 being the bridge verse) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md`) |
-| Phaladīpikā | none | — | no | 0 (NOT LOCATED) |
+| Phaladīpikā | Canahai transliteration (restricted file, not copied) | no | file restricted; text public domain | 2 cited as our own reading, draft: PD 15.15, 15.17 (M6a, §1.2 update) |
 | Bṛhajjātaka | J1/J2 (GRETIL via GitHub mirror) | yes (OBRC 1979 reprint) | yes for the GRETIL file (CC BY-NC-SA 4.0) | 5 (BJ 1.13, 1.14, 2.1, 2.5, 20.10) |
 | Sārāvalī | none | — | no | 0 |
 | Jātaka Pārijāta | none | — | no | 0 |
