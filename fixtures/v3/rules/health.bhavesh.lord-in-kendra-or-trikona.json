@@ -1,0 +1,61 @@
+{
+  "rule": "health.bhavesh.lord-in-kendra-or-trikona@1",
+  "verse": "BPHS 12.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.1b 'kendre … sthito 'ṅgeśaḥ': Venus in Capricorn, the 4th from Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Scorpio is in the 2nd.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "12.1b 'koṇe': Venus in Aquarius, the 5th, a trikona.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "rule": "health.karaka.sun-debilitated-or-enemy@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun debilitated in Libra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun in Capricorn, the sign of its enemy Saturn.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun in Sagittarius (a friend's sign).",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun exalted in Aries: no affliction.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@1",
+  "family": "bhava",
+  "domain": "health",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "796-797",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "3"
+      },
+      "verseSa": "लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥",
+      "normalisation": "E-text verbatim (lines 796-797): «लग्ने चन्द्रेऽथव क्रूरग्रहैर्दृष्टेऽथवा युते श्भुदृष्टिविहीने च जन्तोर्देहसुखं न हि ३». e-text 'चन्द्रेऽथव' read as 'चन्द्रेऽथवा'; 'श्भुदृष्टि' as 'शुभदृष्टि'",
+      "uncertainReadings": [],
+      "translationEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, the person has no bodily happiness.",
+      "translationShownEn": "When the lagna or the Moon is aspected by cruel grahas or joined with them, and is without the aspect of a benefic, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Aspect-rung 'afflicts', one match per natural malefic that occupies or casts graha drishti on the 1st house of the frame (12.3 'krūragrahair dṛṣṭe'thavā yute'), only when no benefic aspects it (12.3 'śubhadṛṣṭivihīne'). The verse's condition is the missing benefic aspect, so the rule sits on the aspect rung (decision-tables.md section 13.2). A benefic that only joins the 1st is not an aspect and does not cancel (the verse says dṛṣṭi). 12.3 names 'the lagna or the Moon', so both frames are classical here; in the Moon frame the Moon is the anchor, never its own joiner. This replaces personality.bhava.malefic-in-1st@1 (12.4a, looks) and personality.bhava.malefic-aspects-1st-without-benefic@1 for health; where both would fire on one malefic the family state is the same (section 2 decides by the deciding rung). Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "A malefic that joins or looks at your first house counts against bodily ease, but only when no benefic also looks at it, as the verse itself says. The verse names both the lagna and the Moon, so both are read.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/positive-1",
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/negative-1",
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/negative-2",
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-1",
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-2",
+    "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

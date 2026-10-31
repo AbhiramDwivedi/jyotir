@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.bhavesh.lord-in-kendra-or-trikona@1",
+  "family": "bhavesh",
+  "domain": "health",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "791-793",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "1"
+      },
+      "verseSa": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् । केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 791-793): «सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् १». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "whether 'सपापः' (with a malefic) and 'अष्टारिव्ययगः' (in the 8th, 6th or 12th) are alternatives or one joint condition; read as alternatives"
+      ],
+      "translationEn": "The lord of the body (the lagna lord) with a malefic, or gone to the 8th, 6th or 12th, takes away bodily happiness. The lagna lord placed in a kendra or a trikona always gives bodily happiness.",
+      "translationShownEn": "The lagna lord placed in a kendra or a trikona always gives bodily happiness.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Health twin of personality.bhavesh.lord-in-kendra-or-trikona@1 (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. Placement-rung 'supports' when the 1st lord of the frame occupies house 1, 4, 5, 7, 9 or 10 of that frame (12.1b 'kendre koṇe sthito 'ṅgeśaḥ'). Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "The lord of your first house in an angle or a house of fortune (the first, fourth, fifth, seventh, ninth or tenth) counts in favour, read from the lagna and from the Moon.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/positive-1",
+    "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/negative-1",
+    "V3/rules/health.bhavesh.lord-in-kendra-or-trikona/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

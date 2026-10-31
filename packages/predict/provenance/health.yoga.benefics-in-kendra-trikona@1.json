@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.yoga.benefics-in-kendra-trikona@1",
+  "family": "yoga",
+  "domain": "health",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "794-795",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "2"
+      },
+      "verseSa": "लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 794-795): «लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् श्भुआः\\! केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः २». e-text 'श्भुआः\\!' read as 'शुभाः'",
+      "uncertainReadings": [],
+      "translationEn": "The lagna lord combust, in debilitation, or in an enemy’s sign causes illness. Benefics placed in kendras and trikonas are held to remove all illness.",
+      "translationShownEn": "Benefics placed in kendras and trikonas are held to remove all illness.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "111-112",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "11"
+      },
+      "verseSa": "तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः । क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ॥",
+      "normalisation": "E-text verbatim (lines 111-112): «तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ११». daṇḍas added; no letters changed",
+      "uncertainReadings": ["'शेषग्रहा' (visarga dropped before s-) kept as in the e-text"],
+      "translationEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel.",
+      "translationShownEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel."
+    }
+  ],
+  "interpretation": "Placement-rung 'supports', a combination (decision-tables.md section 2.2 item 1): one match when every one of Jupiter, Venus and Mercury is in a kendra or trikona (houses 1, 4, 5, 7, 9, 10) of the lagna, Mercury counted only when benefic (not in the sign of a malefic, BPHS 3.11); a malefic Mercury is ignored. The Moon is excluded (editorial). Lagna frame only (the Moon frame is OQ-DT-15). Base facts: the counted grahas in D1. A combination is never moved by the counting rule. Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic.",
+  "noteEn": "Parashara says benefics in the angles and the houses of fortune remove illness. We ask for all of Jupiter, Venus and Mercury, Mercury only when it counts as a benefic, to be so placed, and read it as a tendency to bodily ease.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/positive-1",
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-1",
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-2",
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-1",
+    "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-15",
+      "choice": "the strict reading: every one of Jupiter, Venus and Mercury (when benefic)",
+      "why": "12.2b says 'benefics' without naming them; the strict 'all' reading rarely fires. The Moon is left out because its nature varies with the phase and the verse does not name it. Open for the human reviewer."
+    }
+  ]
+}

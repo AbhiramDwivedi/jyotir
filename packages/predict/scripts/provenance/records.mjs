@@ -9,9 +9,10 @@
  * the reader's: one to three plain sentences, no software or process terms, shown in Why?.
  */
 import { RECORDS as MARRIAGE } from './records/marriage.mjs';
+import { RECORDS as HEALTH } from './records/health.mjs';
 import { RECORDS as PERSONALITY } from './records/personality.mjs';
 
-const PARTS = [MARRIAGE, PERSONALITY];
+const PARTS = [MARRIAGE, PERSONALITY, HEALTH];
 
 /** @type {import('./records/marriage.mjs').RECORDS} */
 export const RECORDS = PARTS.flat();

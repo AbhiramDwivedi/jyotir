@@ -1,0 +1,29 @@
+{
+  "rule": "health.bhavesh.lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Varahamihira grades a planet's good as complete when exalted, three-quarters in moolatrikona and half in its own sign; we count those three, and not a friend's sign. If the lord is combust, the combustion decides instead.",
+  "review": {
+    "status": "draft"
+  }
+}

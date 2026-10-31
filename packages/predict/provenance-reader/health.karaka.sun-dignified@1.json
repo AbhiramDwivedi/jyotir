@@ -1,0 +1,40 @@
+{
+  "rule": "health.karaka.sun-dignified@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "translationShownEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 70,
+        "verse": "1"
+      },
+      "verseSa": "आत्मस्वभावशक्तिश्च पितृचिन्ता रवेः फलम् । मनोबुद्धिप्रसादश्च मातृचिन्ता मृगाङ्कतः ॥",
+      "translationShownEn": "Self, nature and strength are the result of the Sun …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "noteEn": "The Sun is the planet of the self and of bodily vigour. Varahamihira grades a planet that is exalted, in its moolatrikona or in its own sign as giving most of its good, so a Sun so placed counts in favour.",
+  "review": {
+    "status": "draft"
+  }
+}

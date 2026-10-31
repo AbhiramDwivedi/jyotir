@@ -1,0 +1,116 @@
+{
+  "rule": "health.yoga.malefic-6th-lord-saturn-rahu@1",
+  "verse": "BPHS 17.13b-14a",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "17.13b-14a: Mars (a malefic) in the 6th (Pisces), the 6th lord Jupiter joined with Mars, Saturn joined with Rahu in Gemini.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Jupiter", "Saturn", "Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Rahu itself in the 6th with Saturn and the 6th lord Jupiter: Saturn joined with Rahu, the lord joined with malefics.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Pisces 20",
+          "Saturn": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu", "Saturn", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Ketu is a malefic (BPHS 3.11): Ketu in the 6th with Jupiter; Saturn joined with Rahu in Virgo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Virgo 20",
+          "Saturn": "Virgo 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Jupiter", "Saturn", "Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "No malefic in the 6th (only Jupiter).",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 13.6: all three parts are needed. Saturn is not joined with Rahu.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Pisces 10",
+          "Saturn": "Taurus 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 6th lord Jupiter is not joined with a malefic (it stands in Cancer).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Pisces 10",
+          "Jupiter": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

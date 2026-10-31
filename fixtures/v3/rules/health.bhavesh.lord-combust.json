@@ -1,0 +1,55 @@
+{
+  "rule": "health.bhavesh.lord-combust@1",
+  "verse": "BPHS 12.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhavesh.lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2 'lagnapo 'staṅgataḥ': Venus at Sagittarius 10, 5 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Scorpio 25 is 20 deg from the Sun.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Outside the 10 deg orb: Venus at Sagittarius 4 is 11 deg from the Sun.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 4"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

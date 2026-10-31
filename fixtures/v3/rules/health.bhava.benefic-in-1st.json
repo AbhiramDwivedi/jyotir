@@ -1,0 +1,76 @@
+{
+  "rule": "health.bhava.benefic-in-1st@1",
+  "verse": "BPHS 12.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.benefic-in-1st/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.4 'lagne saumye surūpaḥ': Jupiter in Libra, the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.benefic-in-1st/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in the lagna is cruel, not gentle.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.benefic-in-1st/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11 from the Moon: the Moon is the reference point, not an occupant; Aquarius holds nothing else.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.benefic-in-1st/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "From the Moon (12.11): Venus joins the Moon in Aquarius.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

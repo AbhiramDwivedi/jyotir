@@ -1,0 +1,30 @@
+{
+  "rule": "health.bhavesh.lord-debilitated-or-enemy@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "2"
+      },
+      "verseSa": "लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः ॥",
+      "translationShownEn": "The lagna lord combust, in debilitation, or in an enemy’s sign causes illness.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Where the verse says such a lord causes illness, we speak only of a tendency to minor ailments, never of a diagnosis.",
+  "review": {
+    "status": "draft"
+  }
+}

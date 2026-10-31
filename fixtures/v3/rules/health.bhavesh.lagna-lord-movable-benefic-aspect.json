@@ -1,0 +1,108 @@
+{
+  "rule": "health.bhavesh.lagna-lord-movable-benefic-aspect@1",
+  "verse": "BPHS 12.6",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.6: the lagna lord Venus in Cancer (movable), aspected by Mercury (from Capricorn) and Jupiter (from Pisces); one match per benefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Scorpio, a fixed sign: not movable.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Aries (movable) but no benefic aspects it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Aries, Jupiter in Leo casts its 9th on Aries.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Aries 10",
+          "Jupiter": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "From the Moon (Aquarius, lord Saturn): Saturn in Cancer, a movable sign, aspected by Mercury and Jupiter.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Saturn", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
