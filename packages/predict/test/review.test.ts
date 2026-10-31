@@ -15,6 +15,7 @@ import {
   allContexts,
   buildReport,
   catalog,
+  companionOf,
   decide,
   glossary,
   houseKind,
@@ -416,6 +417,10 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   bridge: '',
   how: 'joins',
   nature: 'natural',
+  companion: 'Saturn',
+  Companion: 'Saturn',
+  companionKey: 'Saturn',
+  companionNature: 'natural',
   associate: '',
   ...over,
 });
@@ -537,7 +542,9 @@ describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', 
   it('natural malefics carry no BPHS 3.11 clause', () => {
     for (const [, r] of REVIEW)
       for (const l of r.domains.flatMap((d) => d.families.flatMap((f) => f.lines))) {
-        const g = l.match.baseFacts[0].graha;
+        // A text that names the companion (the malefic beside the lord) gives its reason.
+        const names = cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{companionNature,');
+        const g = names ? companionOf(l.match) : l.match.baseFacts[0].graha;
         if (g !== 'Moon' && g !== 'Mercury') expect(l.text.text).not.toMatch(/BPHS 3\.11/);
       }
   });
@@ -694,7 +701,7 @@ describe('S1: lower-rung and outweighed lines', () => {
     const f = domain(fromPositions(LORD_WITH_TWO_MALEFICS), 'personality').families.find(
       (x) => x.family === 'bhavesh' && x.frame === 'lagna',
     );
-    const l = f?.lines.filter((x) => x.ruleKey === 'personality.bhavesh.lord-with-malefic@1');
+    const l = f?.lines.filter((x) => x.ruleKey === 'personality.bhavesh.lord-with-malefic@2');
     expect(l?.length).toBe(1);
     expect(l?.[0]?.collapsed?.length).toBe(2);
     expect(l?.[0]?.text.text).toMatch(
@@ -892,6 +899,20 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     expect(f?.state).toBe('n/a');
     expect(f?.stateLabel.text).toBe('Counted elsewhere');
     expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
+  });
+
+  it('Mahatma Gandhi: Jupiter in the seventh is counted under Venus, not called its lord', () => {
+    // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Aries is a benefic in the 7th from
+    // the lagna and, with Venus in Libra, in the 7th from Venus; section 2.2 counts the bhava
+    // match once, under the karaka input, which ranks above it.
+    const f = families.find(
+      ([id, d, x]) =>
+        id === 'm-gandhi' && d === 'marriage' && x.family === 'bhava' && x.frame === 'lagna',
+    )?.[2];
+    const moved = f?.lines.find((l) => l.role === 'counted-under');
+    expect(moved?.text.text).toBe(
+      'Jupiter is also read from Venus, karaka of marriage, so its condition is counted once, under that heading.',
+    );
   });
 
   it('a family with no finding at all reads "No deciding finding"', () => {

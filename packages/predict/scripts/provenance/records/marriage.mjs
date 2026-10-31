@@ -100,14 +100,14 @@ export const RECORDS = [
     interpretation: `Aspect-rung 'supports' when the 7th lord shares a sign with a natural benefic or receives a benefic's graha drishti, and is strong (18.4 'śubhair yukto dṛṣṭo vā balasaṃyutaḥ'). ${STRONG} ${MALEFIC_BPHS} One match listing the lord and every associating benefic. ${ASSOC} Association is on the aspect rung (editorial, OQ-DT-1). ${MOON_FRAME}`,
   },
   {
-    rule: 'marriage.bhavesh.7th-lord-with-malefic@1',
+    rule: 'marriage.bhavesh.7th-lord-with-malefic@2',
     family: 'bhavesh',
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
       "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it.",
     sources: ['BPHS 18.16', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} ${ASSOC} Base fact: (malefic, D1). When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} Base facts: (7th lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
   },
   {
     rule: 'marriage.bhavesh.d9-7th-lord-own-or-exalted@1',

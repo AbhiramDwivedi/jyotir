@@ -27,14 +27,26 @@ import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { SAMPLE_A } from './samples.js';
 
+/** The five M6a domains (section 2.2 item 1: every M6a yoga is a combination). */
+const M6A_DOMAINS: ReadonlySet<string> = new Set([
+  'career',
+  'wealth',
+  'health',
+  'children',
+  'education',
+]);
+
 /**
  * Section 2.2 subject convention: the first base fact of a non-combination match is the graha
  * the finding is about. For a bhavesh rule that is the lord of the rule's house in the frame;
  * for a karaka rule, one of the domain's karakas (the rule's own karaka when it names one).
+ * Personality's one yoga (BPHS 12.5) reads a single graha, the lagna lord, and its house, so it
+ * is a placement of that lord, not a combination.
  */
 function subjectProblems(spec: DomainSpec, rule: Rule, charts: readonly PositionSpec[]): string[] {
   const out: string[] = [];
-  if (rule.family === 'yoga' && rule.kind !== 'combination') out.push('a yoga is a combination');
+  if (rule.family === 'yoga' && rule.kind !== 'combination' && M6A_DOMAINS.has(spec.domain))
+    out.push('a yoga is a combination');
   if (rule.family !== 'yoga' && rule.kind === 'combination') out.push('only a yoga combines');
   if (rule.kind === 'combination') return out;
   for (const c of charts) {
@@ -66,17 +78,21 @@ describe('section 2.2: rule kinds and the subject convention', () => {
     for (const r of RULES) expect(RULE_KINDS, r.id).toContain(r.kind);
   });
 
-  it.each(
-    DOMAIN_SPECS.filter((s) => s.counting === 'subject-kind').map((s) => [s.domain, s] as const),
-  )('%s (subject-kind): every rule keeps the subject convention on its fixtures', (_d, spec) => {
-    for (const rule of RULES.filter((r) => r.domain === spec.domain)) {
-      const key = `${rule.id}@${String(rule.version)}`;
-      const charts = FIXTURE_FILES.filter((f) => f.rule === key).flatMap((f) =>
-        f.cases.map(chartOf),
-      );
-      expect(subjectProblems(spec, rule, charts), key).toEqual([]);
-    }
-  });
+  it.each(DOMAIN_SPECS.map((s) => [s.domain, s] as const))(
+    '%s: every rule keeps the subject convention on its fixtures',
+    (_d, spec) => {
+      const problems: Record<string, string[]> = {};
+      for (const rule of RULES.filter((r) => r.domain === spec.domain)) {
+        const key = `${rule.id}@${String(rule.version)}`;
+        const charts = FIXTURE_FILES.filter((f) => f.rule === key).flatMap((f) =>
+          f.cases.map(chartOf),
+        );
+        const p = subjectProblems(spec, rule, charts);
+        if (p.length > 0) problems[key] = p;
+      }
+      expect(problems).toEqual({});
+    },
+  );
 
   it('the check catches a rule whose first base fact is the associate (as marriage 7th-lord-with-malefic)', () => {
     const spec = { domain: 'career', houses: [10], karakas: ['Sun'] } as unknown as DomainSpec;

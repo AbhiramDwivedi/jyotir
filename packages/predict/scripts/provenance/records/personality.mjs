@@ -1,5 +1,5 @@
 /** The personality provenance records (see ../records.mjs). */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
 
 /** BPHS 12.1 is two rules; each record shows only its own half (R1a B1). */
 const AFFLICT_12_1 = {
@@ -115,10 +115,10 @@ export const RECORDS = [
       "The verse can be read two ways: the lagna lord with a malefic or in the sixth, eighth or twelfth house, as two separate conditions, or as one joint condition. We read them as separate. Unlike the verse on the seventh lord, this one makes no exception for the lord's own sign.",
     sources: ['BPHS 12.1', 'BPHS 12.11'],
     shown: { 'BPHS 12.1': AFFLICT_12_1 },
-    interpretation: `Placement-rung 'afflicts' when the 1st lord occupies house 6, 8 or 12 of the frame (12.1a 'aṣṭārivyayago'). 12.1a's 'sapāpaḥ' is read as a separate alternative (personality.bhavesh.lord-with-malefic@1). Unlike 18.2 the verse has no own-sign exception, so none is applied; dignity decides on its higher rung anyway. Base fact: (lord, D1). ${MOON_FRAME}`,
+    interpretation: `Placement-rung 'afflicts' when the 1st lord occupies house 6, 8 or 12 of the frame (12.1a 'aṣṭārivyayago'). 12.1a's 'sapāpaḥ' is read as a separate alternative (personality.bhavesh.lord-with-malefic@2). Unlike 18.2 the verse has no own-sign exception, so none is applied; dignity decides on its higher rung anyway. Base fact: (lord, D1). ${MOON_FRAME}`,
   },
   {
-    rule: 'personality.bhavesh.lord-with-malefic@1',
+    rule: 'personality.bhavesh.lord-with-malefic@2',
     family: 'bhavesh',
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
@@ -126,7 +126,7 @@ export const RECORDS = [
       'Each malefic sharing a sign with the lagna lord counts against; this is the first of the two conditions the verse names, read on its own. When counting from the Moon, the Moon itself is not counted as company.',
     sources: ['BPHS 12.1', 'BPHS 12.11'],
     shown: { 'BPHS 12.1': AFFLICT_12_1 },
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} In the Moon frame the Moon itself (the anchor) is not counted as company. ${ASSOC} ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} In the Moon frame the Moon itself (the anchor) is not counted as company. Base facts: (1st lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ personality: yoga
   {

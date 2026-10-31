@@ -16,38 +16,32 @@ import type { Rule } from '../../types.js';
 import {
   DIGNIFIED,
   ILL_PLACED,
-  aspectRule,
   companyOf,
   draftRef,
   isInsufficientLord,
   lordOf,
-  occupantRule,
   single,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { beneficAspects5th, beneficIn5th } from '../twins.js';
 
 // ------------------------------------------------------------------ bhava (5th, supports-only)
 
 /** BPHS 11.14: a benefic in the 5th (twin of children.bhava.benefic-in-5th, see the header). */
-export const BENEFIC_IN_5TH = occupantRule({
-  id: 'education.bhava.benefic-in-5th',
-  domain: 'education',
-  house: 5,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon'],
-  ref: draftRef('education.bhava.benefic-in-5th', 'BPHS', '11.14'),
-});
+export const BENEFIC_IN_5TH = beneficIn5th(
+  {
+    id: 'education.bhava.benefic-in-5th',
+    domain: 'education',
+    provenanceRef: draftRef('education.bhava.benefic-in-5th', 'BPHS', '11.14'),
+  },
+  { d7: false },
+);
 
 /** BPHS 11.14: a benefic aspects the 5th (twin of children.bhava.benefic-aspects-5th). */
-export const BENEFIC_ASPECTS_5TH = aspectRule({
+export const BENEFIC_ASPECTS_5TH = beneficAspects5th({
   id: 'education.bhava.benefic-aspects-5th',
   domain: 'education',
-  house: 5,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon'],
-  ref: draftRef('education.bhava.benefic-aspects-5th', 'BPHS', '11.14'),
+  provenanceRef: draftRef('education.bhava.benefic-aspects-5th', 'BPHS', '11.14'),
 });
 
 /** BPHS 24.113 'karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ': the 10th lord in the 5th. */

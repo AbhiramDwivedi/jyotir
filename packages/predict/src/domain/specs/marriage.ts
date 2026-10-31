@@ -8,7 +8,7 @@ export const MARRIAGE: DomainSpec = {
   houses: [7],
   karakas: ['Venus'], // BPHS 32.34; for a female native see OQ-DT-3
   karakaMode: 'ladder',
-  counting: 'base-fact',
+  counting: 'subject-kind',
   frames: ['lagna', 'moon', 'D9'],
   table: MARRIAGE_TABLE,
   vargottama: {

@@ -23,12 +23,20 @@ import { matchOf } from './match.js';
 export const BPHS_SCHEME = 'etext:sanskrit/raw_etexts@1ee0342b';
 export const BJ_SCHEME = 'etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm';
 
-/** ProvenanceRef of a draft M3b rule; `locator` is the first source of its record. */
-export function draftRef(ruleId: string, text: 'BPHS' | 'BJ', locator: string): ProvenanceRef {
+/**
+ * ProvenanceRef of a draft M3b rule; `locator` is the first source of its record. `version` is
+ * the rule's version (1 unless the rule's matches have changed since).
+ */
+export function draftRef(
+  ruleId: string,
+  text: 'BPHS' | 'BJ',
+  locator: string,
+  version = 1,
+): ProvenanceRef {
   const scheme = text === 'BPHS' ? BPHS_SCHEME : BJ_SCHEME;
   return {
     ruleId,
-    ruleVersion: 1,
+    ruleVersion: version,
     locator: `${text} ${locator} (${scheme})`,
     reviewStatus: 'draft',
   };
@@ -100,7 +108,7 @@ export function occupantRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,
@@ -146,7 +154,7 @@ export function aspectRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,

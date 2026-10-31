@@ -344,11 +344,23 @@ describe('S3: summaries are built from the findings shown', () => {
 // ------------------------------------------------------------ S4: one bridging clause
 
 describe('S4: a planet malefic for a reason of the chart, and also in favour, says so in the line', () => {
-  it('Nehru: the waning Moon in the lagna is also the lagna lord in its own sign', () => {
+  it('Mahatma Gandhi: the waning Moon is the lord of the tenth in its own sign', () => {
+    // Libra lagna, Moon in Cancer: Cancer is the 10th from Libra and the Moon's own sign.
+    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+    expect(lines.map((l) => l.text.text).join('\n')).toMatch(
+      /the Moon, waning at your birth, counts as a malefic here \(BPHS 3\.11\), though, as lord of your tenth house in its own sign, it also counts in favour\./,
+    );
+  });
+
+  it('Nehru: the waning Moon in the lagna is the lagna lord, so it is counted once, under the lord', () => {
+    // Cancer lagna with the Moon in it: the Moon owns Cancer, so its malefic-in-1st match has
+    // the lagna lord's subject and is counted under its bhavesh match (section 2.2 item 5, the
+    // bhavesh input ranks above the bhava input); the S4 clause belongs to a counted line only.
     const lines = dom(rev('nehru'), 'personality').families.flatMap((f) => f.lines);
     const moon = lines.find((l) => l.ruleKey === 'personality.bhava.malefic-in-1st@1');
-    expect(moon?.text.text).toMatch(
-      /counts as a malefic here \(BPHS 3\.11\), though, as lord of your lagna in its own sign, it also counts in favour\./,
+    expect(moon?.role).toBe('counted-under');
+    expect(moon?.text.text).toBe(
+      'The Moon is also the lord of your lagna, so its condition is counted once, under that heading.',
     );
   });
 

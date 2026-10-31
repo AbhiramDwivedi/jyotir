@@ -38,7 +38,16 @@ const AFFLICT_11_16 = {
   omitted: true,
 };
 
-const asHealth = (id) => id.replace(/^personality\./, 'health.');
+/**
+ * The health twin's key of a personality rule key. A twin keeps its own version: the personality
+ * rule's version moves when its matches change, the health twin's only when its own do.
+ */
+const HEALTH_VERSION = { 'personality.bhavesh.lord-with-malefic@2': 1 };
+const asHealth = (key) => {
+  const id = key.replace(/^personality\./, 'health.');
+  const v = HEALTH_VERSION[key];
+  return v === undefined ? id : id.replace(/@\d+$/, `@${v}`);
+};
 const TWINS = [
   'personality.bhava.benefic-in-1st@1',
   'personality.bhava.benefic-aspects-1st@1',
@@ -48,7 +57,7 @@ const TWINS = [
   'personality.bhavesh.lord-combust@1',
   'personality.bhavesh.lord-in-kendra-or-trikona@1',
   'personality.bhavesh.lord-in-dusthana@1',
-  'personality.bhavesh.lord-with-malefic@1',
+  'personality.bhavesh.lord-with-malefic@2',
   'personality.bhavesh.vargottama@1',
 ];
 /**
@@ -81,7 +90,7 @@ const TWIN_OVERRIDES = {
       'The verse can be read two ways: the lagna lord with a malefic, or in one of the difficult houses, as two separate conditions, or as one joint condition. We read them as separate. Unlike the lagna lord with a malefic, a lord placed in a difficult house is not softened by a benefic that joins it.',
     shown: { 'BPHS 12.1': AFFLICT_12_1 },
   },
-  'personality.bhavesh.lord-with-malefic@1': { shown: { 'BPHS 12.1': AFFLICT_12_1 } },
+  'personality.bhavesh.lord-with-malefic@2': { shown: { 'BPHS 12.1': AFFLICT_12_1 } },
 };
 
 const twin = (r) => {

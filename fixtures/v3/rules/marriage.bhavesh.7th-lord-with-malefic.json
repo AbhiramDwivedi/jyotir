@@ -1,5 +1,5 @@
 {
-  "rule": "marriage.bhavesh.7th-lord-with-malefic@1",
+  "rule": "marriage.bhavesh.7th-lord-with-malefic@2",
   "verse": "BPHS 18.16",
   "runner": "rule",
   "cases": [
@@ -18,7 +18,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": ["Saturn"],
+            "grahas": ["Mars", "Saturn"],
             "varga": "D1"
           }
         ]
@@ -51,7 +51,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": ["Moon"],
+            "grahas": ["Mars", "Moon"],
             "varga": "D1"
           }
         ]
@@ -73,12 +73,12 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": ["Sun"],
+            "grahas": ["Mars", "Sun"],
             "varga": "D1"
           },
           {
             "direction": "afflicts",
-            "grahas": ["Ketu"],
+            "grahas": ["Mars", "Ketu"],
             "varga": "D1"
           }
         ]

@@ -24,40 +24,34 @@ import {
   DIGNIFIED,
   ILL_PLACED,
   KENDRA_TRIKONA,
-  aspectRule,
   companyOf,
   draftRef,
   frameMissing,
   isInsufficientLord,
   lordOf,
-  occupantRule,
   single,
   vargaOf,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { beneficAspects5th, beneficIn5th } from '../twins.js';
 
 // ------------------------------------------------------------------ bhava
 
 /** BPHS 11.14 (a benefic joins the house) with 24.53a (the 5th lord, with a benefic, in the 5th). */
-export const BENEFIC_IN_5TH = occupantRule({
-  id: 'children.bhava.benefic-in-5th',
-  domain: 'children',
-  house: 5,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon', 'D7'],
-  ref: draftRef('children.bhava.benefic-in-5th', 'BPHS', '11.14'),
-});
+export const BENEFIC_IN_5TH = beneficIn5th(
+  {
+    id: 'children.bhava.benefic-in-5th',
+    domain: 'children',
+    provenanceRef: draftRef('children.bhava.benefic-in-5th', 'BPHS', '11.14'),
+  },
+  { d7: true },
+);
 
 /** BPHS 11.14 with 16.12 by analogy (editorial, owner O11): a benefic aspects the 5th. */
-export const BENEFIC_ASPECTS_5TH = aspectRule({
+export const BENEFIC_ASPECTS_5TH = beneficAspects5th({
   id: 'children.bhava.benefic-aspects-5th',
   domain: 'children',
-  house: 5,
-  nature: 'benefic',
-  direction: 'supports',
-  frames: ['lagna', 'moon'],
-  ref: draftRef('children.bhava.benefic-aspects-5th', 'BPHS', '11.14'),
+  provenanceRef: draftRef('children.bhava.benefic-aspects-5th', 'BPHS', '11.14'),
 });
 
 // ------------------------------------------------------------------ bhavesh
