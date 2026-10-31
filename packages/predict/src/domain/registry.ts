@@ -12,7 +12,15 @@ import { MARRIAGE } from './specs/marriage.js';
 import { PERSONALITY } from './specs/personality.js';
 import { WEALTH } from './specs/wealth.js';
 
-export const DOMAIN_SPECS: readonly DomainSpec[] = [MARRIAGE, PERSONALITY, CAREER, WEALTH, HEALTH, CHILDREN, EDUCATION];
+export const DOMAIN_SPECS: readonly DomainSpec[] = [
+  MARRIAGE,
+  PERSONALITY,
+  CAREER,
+  WEALTH,
+  HEALTH,
+  CHILDREN,
+  EDUCATION,
+];
 
 /** Every domain's timing rules, in registry order. */
 export const DOMAIN_TIMING_RULES: readonly TimingRule[] = DOMAIN_SPECS.flatMap(

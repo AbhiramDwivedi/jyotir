@@ -15,16 +15,14 @@
 import { mergeKeyed } from './merge.mjs';
 import * as common from './verses/common.mjs';
 import * as career from './verses/career.mjs';
+import * as children from './verses/children.mjs';
 import * as health from './verses/health.mjs';
 import * as education from './verses/education.mjs';
 import * as marriage from './verses/marriage.mjs';
 import * as personality from './verses/personality.mjs';
 import * as wealth from './verses/wealth.mjs';
 
-const MODULES = [common, marriage, personality, career, wealth, health];
-import * as children from './verses/children.mjs';
-const MODULES = [common, marriage, personality, children];
-const MODULES = [common, marriage, personality, education];
+const MODULES = [common, marriage, personality, career, wealth, health, children, education];
 
 export { BJ, BPHS, RETRIEVED } from './verses/sources.mjs';
 export const VERSES = mergeKeyed(
