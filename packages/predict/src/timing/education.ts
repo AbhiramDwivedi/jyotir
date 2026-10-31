@@ -18,7 +18,7 @@ export const EDUCATION_TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_5TH_LORD,
     family: 'bhava',
     provenanceRef: draftRef('education.bhava.dasha-of-5th-lord-or-occupant', 'BPHS', '48.4a'),
-    cites: ['BPHS 48.4', 'BPHS 11.6', 'BJ 20.11'],
+    cites: ['BPHS 48.4a', 'BPHS 11.15', 'BPHS 11.6', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_EDUCATION_KARAKA,

@@ -29,7 +29,7 @@
     },
     {
       "id": "rule.education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. {house, select, first {Parashara says the fifth lord in the first house makes a person learned (BPHS 24.49).} fourth {Parashara says the fifth lord in the fourth house gives good judgement (BPHS 24.52).} ninth {Parashara says the fifth lord in the ninth house makes a person an author (BPHS 24.57).} eleventh {Parashara says the fifth lord in the eleventh house makes a person learned and an author (BPHS 24.59).} other {Parashara names learning for the fifth lord in the first, fourth, ninth and eleventh houses (BPHS 24.52).}}",
+      "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara names learning for the fifth lord in the first house (BPHS 24.49), the fourth (BPHS 24.52), the ninth (BPHS 24.57) and the eleventh (BPHS 24.59).",
       "impact": "You tend to take to learning, and your studies are well placed.",
       "status": "draft",
       "sourceRefs": [
@@ -89,7 +89,7 @@
     },
     {
       "id": "rule.education.bhavesh.4th-lord-in-1st-4th-7th@1",
-      "text": "{Lord}, lord of {frame, select, lagna {your fourth house} other {the fourth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. {house, select, first {Parashara says the fourth lord in the first house adorns a person with learning (BPHS 24.37).} fourth {Parashara says the fourth lord in the fourth house makes a person knowledgeable (BPHS 24.40).} seventh {Parashara says the fourth lord in the seventh house gives much learning (BPHS 24.43).} other {Parashara names learning for the fourth lord in the first, fourth and seventh houses (BPHS 24.40).}}",
+      "text": "{Lord}, lord of {frame, select, lagna {your fourth house} other {the fourth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara names learning for the fourth lord in the first house (BPHS 24.37), the fourth (BPHS 24.40) and the seventh (BPHS 24.43).",
       "impact": "Your studies tend to get a helping hand from your home and surroundings.",
       "status": "draft",
       "sourceRefs": [
@@ -139,10 +139,15 @@
     },
     {
       "id": "rule.education.karaka.with-malefic@1",
-      "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way.",
+      "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way.",
       "impact": "{grahaKey, select, Jupiter {Your capacity for knowledge may be held back at times.} Mercury {Your quickness in learning may be held back at times.} other {Your learning may be held back at times.}}",
       "status": "draft",
-      "sourceRefs": ["rule:education.karaka.with-malefic@1", "verse:BPHS 11.15", "verse:BPHS 3.13"]
+      "sourceRefs": [
+        "rule:education.karaka.with-malefic@1",
+        "verse:BPHS 11.15",
+        "verse:BPHS 3.13",
+        "verse:BPHS 3.11"
+      ]
     },
     {
       "id": "rule.education.bhavesh.5th-lord-vargottama@1",

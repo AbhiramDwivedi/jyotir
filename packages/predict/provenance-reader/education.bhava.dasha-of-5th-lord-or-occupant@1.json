@@ -16,6 +16,17 @@
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
         "verse": "6"
       },
       "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",

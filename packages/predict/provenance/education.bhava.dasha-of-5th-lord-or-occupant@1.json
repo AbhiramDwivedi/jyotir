@@ -33,6 +33,28 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "784-786",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "764-766",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"

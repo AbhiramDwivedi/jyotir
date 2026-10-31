@@ -250,6 +250,7 @@ export const RECORDS = [
       'Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.',
     sources: [
       'BPHS 48.4',
+      'BPHS 11.15',
       'BPHS 11.6',
       'BPHS 48.8',
       'BPHS 48.12',
