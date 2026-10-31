@@ -1,0 +1,54 @@
+/**
+ * Wealth timing (decision-tables.md section 10, 12.5) as a PeriodLineSpec: Vimshottari periods
+ * whose lord owns or occupies the 2nd or the 11th, or is Jupiter, the kāraka (BPHS 32.34,
+ * 70.3a). One line per lord lists every role (section 10.3). The 2nd lord's line is editorial
+ * (48.2b is cut; 48.20b's method); the 11th lord's rests on 48.7a and carries the caution
+ * 'gains may meet obstruction' (draft-flagged). A natural malefic other than the nodes in the
+ * 2nd leans - (13.2b). There is no own-house exception (owner O4): a lord of the 2nd or 11th
+ * in that house leans - like any other period lord there.
+ */
+import { draftRef } from '../rules/common.js';
+import type { PeriodLineSpec, PeriodLines, TimingRule, TimingSource } from './period-lines.js';
+import { periodLines } from './period-lines.js';
+
+export const DASHA_OF_2ND_LORD = 'wealth.bhava.dasha-of-2nd-lord-or-occupant@1';
+export const DASHA_OF_11TH_LORD = 'wealth.bhava.dasha-of-11th-lord-or-occupant@1';
+export const DASHA_OF_JUPITER = 'wealth.karaka.dasha-of-jupiter@1';
+
+export const TIMING_RULES: readonly TimingRule[] = [
+  {
+    key: DASHA_OF_2ND_LORD,
+    family: 'bhava',
+    provenanceRef: draftRef('wealth.bhava.dasha-of-2nd-lord-or-occupant', 'BPHS', '48.18b-20'),
+    cites: ['BPHS 48.8', 'BPHS 48.12', 'BPHS 48.18-20'],
+  },
+  {
+    key: DASHA_OF_11TH_LORD,
+    family: 'bhava',
+    provenanceRef: draftRef('wealth.bhava.dasha-of-11th-lord-or-occupant', 'BPHS', '48.7a'),
+    cites: ['BPHS 48.7', 'BPHS 48.8', 'BPHS 48.12', 'BPHS 48.18-20'],
+  },
+  {
+    key: DASHA_OF_JUPITER,
+    family: 'karaka',
+    provenanceRef: draftRef('wealth.karaka.dasha-of-jupiter', 'BPHS', '32.34'),
+    cites: ['BPHS 32.34', 'BPHS 70.3'],
+  },
+];
+
+export const WEALTH_TIMING: PeriodLineSpec = {
+  domain: 'wealth',
+  houses: [2, 11],
+  houseRules: { 2: DASHA_OF_2ND_LORD, 11: DASHA_OF_11TH_LORD },
+  karakas: ['Jupiter'],
+  karakaRule: DASHA_OF_JUPITER,
+  rules: TIMING_RULES,
+  leans: { maleficOccupied: [2] },
+  cautionHouses: [11],
+};
+
+export type WealthTiming = PeriodLines;
+
+export function wealthTiming(facts: TimingSource): WealthTiming {
+  return periodLines(facts, WEALTH_TIMING);
+}
