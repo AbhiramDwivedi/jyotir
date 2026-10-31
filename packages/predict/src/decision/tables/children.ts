@@ -127,7 +127,7 @@ export const CHILDREN_TABLE: DecisionTable<ChildrenInput> = {
       principle: ['BPHS 16.7'],
       basis: 'editorial',
       principleText:
-        'Exact mirror of CHI-04 (B supports-only, as CHI-03). Neither CHI-04 nor CHI-05 fires with L `n/a` (owner O15, review R1)',
+        'Exact mirror of CHI-04, on 16.7 *kaṣṭāt* as CHI-03 (B supports-only, as CHI-03). Neither CHI-04 nor CHI-05 fires with L `n/a` (owner O15, review R1)',
       fixtures: [
         'V3/semantic/children/lord-and-d7-challenging-1',
         'V3/semantic/children/lord-and-d7-challenging-b-1',

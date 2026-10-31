@@ -105,7 +105,7 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       principle: ['BPHS 21.3a', 'BPHS 21.18', 'BPHS 11.15-16'],
       basis: 'editorial',
       principleText:
-        'Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). Worded as "work may meet obstacles". **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side',
+        'Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side',
       fixtures: [
         'V3/semantic/career/both-challenging-1',
         'V3/semantic/career/karaka-blocks-challenging-1',
@@ -146,7 +146,8 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       spec: 'at least one of G = challenging **and** none of G is favourable or mixed **and** at least one of {K, N} = challenging **and** K ≠ favourable **and** N ∉ {favourable, mixed}',
       principle: ['BPHS 21.3a', 'BPHS 21.18'],
       basis: 'editorial',
-      principleText: 'Mirror of CAR-04. 21.3a, 21.18',
+      principleText:
+        'Mirror of CAR-04. 21.3a, 21.18. **Editorial**, as CAR-04: a silent house-side input is not counted against, and K or the D10 confirms a house finding, never stands in for it',
       fixtures: [
         'V3/semantic/career/one-house-input-challenging-1',
         'V3/semantic/career/d10-against-1',

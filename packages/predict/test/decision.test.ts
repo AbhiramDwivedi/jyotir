@@ -77,15 +77,8 @@ describe('transcription against the spec text', () => {
   ] as const;
   it.each(cases)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
     const rows = tableAfter(heading);
-    // A state cell may add the reader wording ('challenging, worded "..."'); the state is the word before it.
-    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
-      rows.map(([id, cond, state, principle]) => [
-        id,
-        cond,
-        state?.replace(/, worded ".*"$/, ''),
-        principle,
-      ]),
-    );
+    // Four columns (section 5): the state cell holds the state only.
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(rows);
   });
 
   it.each(cases)('%s: every cited verse appears in the row text', (_h, table) => {
@@ -155,30 +148,20 @@ const covers = (text: string, num: string): boolean => {
   );
 };
 
-/**
- * Verses a challenging mirror row cites that its spec cell leaves out (a spec gap, reported in
- * docs/handoff/M6a.md): CHI-05 rests on 16.7 *kaṣṭāt* as CHI-03 does, WLT-05 on 22.11 as WLT-03
- * does. Drop an entry once the spec cell names the verse.
- */
-const SPEC_VERSE_GAPS = new Set(['CHI-05 BPHS 16.7', 'WLT-05 BPHS 22.11']);
-
 describe('M6a tables against the spec text', () => {
   it.each(M6A)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
     const rows = tableAfter(heading);
-    // A state cell may add the reader wording ('challenging, worded "..."'); the state is the word before it.
+    // Id | Condition | State | Wording | Principle encoded (section 5): the reader wording has its
+    // own column, so the state cell is the state alone. The wording is presentation, not compared.
+    expect(rows.every((r) => r.length === 5), heading).toBe(true);
     expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
-      rows.map(([id, cond, state, principle]) => [
-        id,
-        cond,
-        state?.replace(/, worded ".*"$/, ''),
-        principle,
-      ]),
+      rows.map(([id, cond, state, , principle]) => [id, cond, state, principle]),
     );
   });
 
   it.each(M6A)('%s: every cited verse appears in the row text', (_h, table) => {
     for (const r of table.rows)
-      for (const ref of r.principle.filter((x) => !SPEC_VERSE_GAPS.has(`${r.id} ${x}`))) {
+      for (const ref of r.principle) {
         const num = ref.replace(/^(BPHS|BJ|PD) /, '');
         expect(covers(principleOf(table, r.id), num), `${r.id} ${ref}`).toBe(true);
       }

@@ -126,7 +126,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       principle: ['BPHS 13.2', 'BPHS 22.11'],
       basis: 'editorial',
       principleText:
-        'Mirror of WLT-04. B11 cannot confirm a challenge (asymmetry), so it must be silent',
+        'Mirror of WLT-04, with 13.2a and 22.11 as WLT-03. B11 cannot confirm a challenge (asymmetry), so it must be silent',
       fixtures: [
         'V3/semantic/wealth/one-lord-challenging-1',
         'V3/semantic/wealth/one-lord-challenging-b11-1',

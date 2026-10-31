@@ -1,6 +1,6 @@
-# Evidence families, frame de-duplication and domain decision tables (spec v0.3.2-draft, ADR 11)
+# Evidence families, frame de-duplication and domain decision tables (spec v0.4.0-draft, ADR 11)
 
-Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`); §2.4 extended to personality in v0.3.2-draft. Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7, unchanged since v0.2.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
+Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`); §2.4 extended to personality in v0.3.2-draft; owner decisions M6a.1 (`review-M6a.1.md`) in v0.4.0-draft: the ten M6a build defects fixed, twin rule ids (§2.5), marriage and personality on the §2.2 counting rule (OQ-DT-20 closed), children vargottama, and a Wording column in the M6a row tables. Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7; v0.3.0-draft of both tables since spec v0.4.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
 
 Verse locators:
 - BPHS: e-text numbering of `sanskrit/raw_etexts@1ee0342b` (`jyotiSham/parashara_hora_shastra.md`)
@@ -70,26 +70,26 @@ A **base fact** is the position of one graha (or the lagna) in one varga: `(grah
 
 ### 2.2 No double counting across inputs: one counting rule
 
-One graha can play several roles in a domain: lord of the house, kāraka, member of a yoga, occupant of the house. Leo lagna: the Sun is the lagna lord and the health kāraka. Capricorn lagna, Venus in Taurus: Venus is the 5th lord in its own sign and a benefic in the 5th. Its condition would otherwise feed several inputs. **Rule** (the five M6a domains, §11 to §15):
+One graha can play several roles in a domain: lord of the house, kāraka, member of a yoga, occupant of the house. Leo lagna: the Sun is the lagna lord and the health kāraka. Capricorn lagna, Venus in Taurus: Venus is the 5th lord in its own sign and a benefic in the 5th. Its condition would otherwise feed several inputs. **Rule** (all seven domains; marriage and personality since v0.4.0-draft, OQ-DT-20):
 
-1. **Identity of a finding.** A match is identified by its **subject** and its **kind**. The subject is the graha the rule is about: the lord, the kāraka, or the occupant or aspecting graha of a house rule. The kind is one of:
+1. **Identity of a finding.** A match is identified by its **subject** and its **kind**. The subject is the graha the rule is about: the lord, the kāraka, or the occupant or aspecting graha of a house rule. The subject is the **first** entry of the match's `baseFacts`, and every rule of every domain lists it first, then the associates (`RuleBase.kind` in `packages/predict/src/types.ts`). An association rule therefore lists the lord, then its companions: `personality.bhavesh.lord-with-malefic@2` and `marriage.bhavesh.7th-lord-with-malefic@2` have base facts [lord, malefic], where @1 listed the malefic alone. The kind is one of:
    - `dignity`: sign dignity (own, exalted, debilitated, enemy) and vargottama;
    - `combustion`;
    - `placement`: the house the subject occupies or aspects, including the occupant and aspect rules of a bhava input and the 5th-from-Jupiter rules;
    - `association`: the subject joined with or aspected by another graha;
-   - `combination`: a yoga-family match that reads several grahas' conditions together (21.15, 21.18, 48.17b-18a, 12.2b, 17.13b-14a). Every M6a yoga is a combination.
+   - `combination`: a yoga-family match that reads several grahas' conditions together (21.15, 21.18, 48.17b-18a, 12.2b, 17.13b-14a, 18.18). Every M6a yoga and marriage's 18.18 yoga is a combination. Personality's 12.5 yoga (`personality.yoga.benefic-lagna-lord-in-kendra-or-trikona`) is not: it reads one graha, the lagna lord, in a kendra or trikona, so it is a `placement` of the lagna lord, the same finding as L's kendra-or-trikona match, and it moves under L (§7.2).
 
    The other grahas in a match's `baseFacts` (the associates) are not its subject and never trigger this rule. "The 2nd lord with Venus" (subject: the 2nd lord, association) and "Venus in the 2nd" (subject: Venus, placement) are different findings.
 2. **Order.** The inputs of one frame rank: bhavesh of the primary house > bhavesh of the secondary house (§2.3a) > karaka > yoga > bhava. Single-house domains have one bhavesh input. Varga inputs (N) read other vargas (§2.1), so they never overlap a D1 input.
 3. **Counted once.** A match of a lower input goes to that input's `FamilyVerdict.countedUnder` (naming the higher match) and is not judged there when a higher input has a match **with the same subject and the same kind in the same frame**. The lower input is judged on its remaining matches; with none left it is `n/a`. A `combination` match is never the same finding as a single graha's condition, so yoga matches neither move nor are moved.
 4. **Nothing silently lost.** Any other lower match stays where it is. Health, Leo lagna, the Sun in Taurus in the 10th: L's kendra match (Sun, placement) never moves K's enemy-sign match (Sun, dignity). K's match does move, but under L's own enemy-sign match (Sun, dignity), which states the same finding, so the domain shows the Sun's sign once and its house once. Virgo lagna, Jupiter in Virgo: L4's kendra match (Jupiter, placement) and K's enemy-sign match (Jupiter, dignity) both stay.
-5. **A lord in its own house is a placement match of the lord input.** Every bhavesh input has a placement rule for its lord in its own house (BPHS 11.14 *patidṛṣṭayuk*, a house joined by its lord prospers), so the lord's occupancy is always stated by the lord input and the bhava input's occupant match on the same graha moves under it (owner O1). In career, wealth, health and children the existing placement rules already include the own house; education adds `education.bhavesh.5th-lord-in-5th@1` (§15.2).
+5. **A lord in its own house is a placement match of the lord input.** Every bhavesh input has a placement rule for its lord in its own house (BPHS 11.14 *patidṛṣṭayuk*, a house joined by its lord prospers), so the lord's occupancy is always stated by the lord input and the bhava input's occupant match on the same graha moves under it (owner O1). In career, wealth, health, children and personality the existing placement rules already include the own house (personality: the kendra-or-trikona rule includes the 1st); education adds `education.bhavesh.5th-lord-in-5th@1` (§15.2). Marriage is the one exception: its L has no rule for the 7th lord in the 7th, and the bhava rule `marriage.bhava.lord-in-or-aspecting-7th@1` states that placement (§6.2). B's occupant match on the 7th lord therefore stays in B, where §2.1 keeps the two B matches on the same base fact from counting twice. This is **editorial**; adding an L rule is not needed for one count.
 
 Examples. Capricorn lagna, Venus alone in Taurus: children L has Venus in the 5th (placement) and in its own sign (dignity); B's "benefic in the 5th" (Venus, placement) moves under L, and B is `n/a` unless another benefic is there. Children, Aquarius lagna, Jupiter in Aquarius, Venus in Gemini: Venus is a benefic in the 5th (B) and in the 5th from Jupiter (K), both (Venus, placement); K outranks B, so B's match moves under K (owner O2). Wealth W1 (§12.4): Jupiter's matches as 11th lord and as kāraka move under L2; Venus in the 2nd stays in B2, because L2's "with Venus" match has Jupiter as its subject.
 
 No located verse states this rule; it is **editorial**. Why the order: the lordship verses name the house's own lord, the kāraka verses a graha for the topic, the occupant verses any graha. Why subject and kind: two rules about different conditions of one graha (its house and its sign) are different findings, and a graha that is only an associate of another's match has its own condition still uncounted. The rule takes no account of direction: a lower match that reads the same condition of the same graha the other way is also moved (OQ-DT-19). There is no de-duplication **across** domains: a finding used by children and by education (both read the 5th and Jupiter) appears in each.
 
-**Marriage and personality keep their current rule**: K's matches that share a base fact with a bhavesh match go to `countedUnder`, and nothing else moves (§3.3, §6, §7). Moving them to the M6a rule would change eight of the nine review charts (personality's yoga is emptied by the lagna lord's placement; bhava occupant matches move under bhavesh) and is OQ-DT-20.
+**Marriage and personality follow this rule since v0.4.0-draft** (OQ-DT-20, adopted and closed by the owner, M6a.1). Until then they used an older rule: K's matches that shared any base fact with a bhavesh match went to `countedUnder`, and nothing else moved. The owner's reason for the change: one report must not count the same fact once on one card and twice on the next. The change is versioned: the tables are `marriage@0.3.0-draft` and `personality@0.3.0-draft` (§6, §7), each rule whose output changes is bumped, and the content version is bumped. Its expected effects on the nine review charts: personality's 12.5 yoga is counted once, under L (item 1); Venus's dignity in marriage is no longer dropped from K when Venus is only a companion of the 7th lord (an associate, not the subject, of L's association match); and in personality a B match whose graha is the lagna lord (in or aspecting the 1st) moves under L's kendra-or-trikona match (item 5). Marriage's B matches move in two cases only: Venus in the 1st, where the 7th from Venus is the 7th, so B's occupant match moves under K's 7th-from-Venus match (as children, owner O2); and Mars as 7th lord in the 12th, which aspects the 7th by its 8th-house aspect, so B's lord-in-or-aspecting-7th match moves under L's lord-in-dusthana match (OQ-DT-19). The regression pin `V3/semantic/counting/marriage-personality-pin-1` (§16.6) records the post-change result.
 
 ### 2.3 Two-house domains
 
@@ -99,7 +99,13 @@ Wealth (2nd and 11th) and education (5th and 4th) read two houses. Each house ha
 
 A graha that occupies one house of the pair and lords the other (the 2nd lord in the 11th, BPHS 13.4, 22.9, 24.23, 24.122; the 5th lord in the 4th, 24.52), or lords the house it occupies, is covered by §2.2: the lord input's placement match moves the bhava input's occupant match on the same graha, whatever its direction. Aries lagna, Saturn in Taurus: L11's "11th lord in the 2nd" (supports) moves B2's "malefic in the 2nd" (afflicts), both (Saturn, placement); the lord-led reading stands (OQ-DT-19).
 
-**(b) Vargottama.** §3.3 adds one vargottama match per family in which the graha has a role. **Rule:** at most one vargottama match per graha per domain, added in the highest input (§2.2 order) where the graha still counts. The ids name the house: `wealth.bhavesh.2nd-lord-vargottama@1`, `wealth.bhavesh.11th-lord-vargottama@1`, `wealth.karaka.vargottama@1`, `education.bhavesh.5th-lord-vargottama@1`, `education.bhavesh.4th-lord-vargottama@1`, `education.karaka.vargottama@1`. The §3.3 debilitation policy applies unchanged.
+**(b) Vargottama.** §3.3 adds one vargottama match per family in which the graha has a role. **Rule** (every domain, one-house and two-house): at most one vargottama match per graha per domain, added in the highest input (§2.2 order) where the graha still counts. Exactly:
+   1. A vargottama graha's match goes to its **highest role** in the §2.2 order: bhavesh of the primary house, then bhavesh of the secondary house, then karaka. Only lord and kāraka roles count here; a graha that is only an occupant or a yoga member gets no vargottama match (§3.3).
+   2. If that input has **no vargottama rule**, the graha is listed in that input's `FamilyVerdict.vargottama` and **no match is added**.
+   3. The match **never falls through** to a lower input, whether the highest input has no vargottama rule (2) or the §3.3 debilitation policy withholds the match there.
+   4. Health's K has no vargottama rule (§13.2): a vargottama Sun that is not the lagna lord is listed under K and adds nothing.
+
+The ids name the house: `wealth.bhavesh.2nd-lord-vargottama@1`, `wealth.bhavesh.11th-lord-vargottama@1`, `wealth.karaka.vargottama@1`, `education.bhavesh.5th-lord-vargottama@1`, `education.bhavesh.4th-lord-vargottama@1`, `education.karaka.vargottama@1`; children has `children.bhavesh.vargottama@1` and `children.karaka.vargottama@1` (§14.2, since v0.4.0-draft). The §3.3 debilitation policy applies unchanged. Items 1 to 4 are **editorial**: BJ 1.14 gives vargottama as one auspicious condition and says nothing about roles.
 
 **Order of steps.** Per frame: §2 within each family (and §2.4 per kāraka), then §2.2 across inputs, then (b); then §3.2 merges the frames.
 
@@ -120,12 +126,38 @@ Career has four kārakas (Sun, Mercury, Jupiter, Saturn: PD 15.17), education tw
 | otherwise, at least one challenging | challenging |
 | all n/a | n/a |
 
-3. **§2.2 per kāraka.** §2.2 applies to each kāraka's matches (in personality, the marriage and personality rule of §2.2: a K match sharing a base fact with an L match moves). Virgo lagna: Mercury is the lagna lord, the 10th lord and a career kāraka; each of its K matches with the subject and kind of an L match (Mercury's dignity, its combustion, its company) goes to `countedUnder`, and if none remain the Mercury slot is `n/a`. The Sun, Jupiter and Saturn slots still count.
+3. **§2.2 per kāraka.** §2.2 applies to each kāraka's matches (in personality too, since v0.4.0-draft). Virgo lagna: Mercury is the lagna lord, the 10th lord and a career kāraka; each of its K matches with the subject and kind of an L match (Mercury's dignity, its combustion, its company) goes to `countedUnder`, and if none remain the Mercury slot is `n/a`. The Sun, Jupiter and Saturn slots still count.
 4. **§3.3 per kāraka.** The kāraka vargottama match (`<domain>.karaka.vargottama@1`) is added in that kāraka's slot.
 
 Personality's K was one precedence ladder over the Sun and the Moon until v0.3.1-draft; it is now combined by this section (OQ-DT-13, closed). Why (owner O14): a ladder ranking an exalted Sun above an afflicted Saturn compares two significators, a vote in disguise. Every personality K rule sits on the dignity rung, so no PER row result changes (§7.4).
 
 **The kāraka confirms or stops a row; it never overturns the house and its lord** (owner O15). §4 gives families no precedence over each other, and in marriage K is an equal input (MAR-02 needs B = L = K favourable). For career and education the kāraka ranks below the bhava and bhavesh inputs, and this is done **in the rows**, not as a family precedence: no full favourable or challenging row fires on K alone or against B and L. K can confirm B or L, or keep a row from firing (the result is then a lean or mixed). With every other input `n/a`, K alone gives a lean (as MAR-98 does): a lean overturns nothing. §11.3 and §15.3 say per row how this holds.
+
+### 2.5 Twin rules: one condition, one id per domain
+
+Rule ids are unique across domains. Health reads personality's lagna conditions and education reads children's 5th-house occupant conditions, but no rule is shared by id: the evaluator judges only the rules whose `domain` is the judged domain (`packages/predict/src/domain/evaluate.ts`), and the rule id keys the reader text, so a borrowed id would never fire and would show the other domain's wording. Each borrowed condition is a **twin** instead (owner, M6a.1; replaces the reuse by id that v0.3.x asked for in §13.2 and §15.2). **Editorial** (code structure; no verse is involved).
+
+1. **One factory per pair.** Both rules of a pair are built from one shared rule factory: one `evaluate` body, parameterised by id, domain, frames and provenance. Clause, rung, kind and direction are the same; each twin has its own provenance record citing the same verse.
+2. **Equivalence test.** A test checks that both rules of every pair give the same fact refs and the same base facts, in every frame both declare, on the nine review charts (`packages/predict/test/review/`) and on the 65-chart health set of `packages/predict/test/health-forbidden.ts` (five planet sets × 12 lagnas, plus unknown time).
+3. **Versions.** A change to the shared body bumps each rule of the pair whose output changes; the equivalence test keeps the pair equal. Twins may therefore carry different version numbers (the `lord-with-malefic` pair below).
+
+The twin pairs:
+
+| Twin | Original | Frames of the twin | Section |
+|---|---|---|---|
+| `health.bhava.benefic-in-1st@1` | `personality.bhava.benefic-in-1st@1` | L, M | §13.2 |
+| `health.bhava.benefic-aspects-1st@1` | `personality.bhava.benefic-aspects-1st@1` | L, M | §13.2 |
+| `health.bhava.malefic-aspects-1st-without-benefic@1` | `personality.bhava.malefic-aspects-1st-without-benefic@1` | L, M | §13.2 |
+| `health.bhavesh.lord-own-or-exalted@1` | `personality.bhavesh.lord-own-or-exalted@1` | L, M | §13.2 |
+| `health.bhavesh.lord-debilitated-or-enemy@1` | `personality.bhavesh.lord-debilitated-or-enemy@1` | L, M | §13.2 |
+| `health.bhavesh.lord-combust@1` | `personality.bhavesh.lord-combust@1` | L, M | §13.2 |
+| `health.bhavesh.lord-in-kendra-or-trikona@1` | `personality.bhavesh.lord-in-kendra-or-trikona@1` | L, M | §13.2 |
+| `health.bhavesh.lord-in-dusthana@1` | `personality.bhavesh.lord-in-dusthana@1` | L, M | §13.2 |
+| `health.bhavesh.lord-with-malefic@1` | `personality.bhavesh.lord-with-malefic@2` | L, M | §13.2 |
+| `education.bhava.benefic-in-5th@1` | `children.bhava.benefic-in-5th@1` | L, M (the original adds D7) | §15.2 |
+| `education.bhava.benefic-aspects-5th@1` | `children.bhava.benefic-aspects-5th@1` | L, M | §15.2 |
+
+`health.bhavesh.lord-with-malefic@1` already lists [lord, malefic]; it equals its original only from `personality.bhavesh.lord-with-malefic@2` (§2.2 item 1), so the equivalence test needs the personality bump. `health.bhavesh.vargottama@1` is not a coded twin: the evaluator's §3.3 step makes it and `personality.bhavesh.vargottama@1` from one code path. The health rules not in the table (the 12.3 rule, the 12.6 rule, the Sun rules and the two yogas) are health's own, and so are education's rules other than the two above.
 
 ## 3. Across frames: de-duplication
 
@@ -171,7 +203,7 @@ There is no precedence **between** families. Only the decision table combines th
 ## 5. Decision-table format
 
 ```yaml
-table: marriage@0.2.0-draft
+table: marriage@0.3.0-draft
 frames: { required: [lagna], optional: [moon, D9] }   # lagna missing -> row 00
 inputs:                                    # symbols used in conditions
   B: D1(bhava, house 7)
@@ -189,14 +221,15 @@ rows:                                      # evaluated top to bottom; first matc
 Rules for tables:
 - The last rows are always, in this order: `no-indication` (every input `n/a`), `leans-favourable` / `leans-challenging` (one-sided, no contradiction), then the catch-all `otherwise → mixed`, which is then reachable only through a real contradiction or a mixed input.
 - Every favourable row has a challenging mirror (same shape, directions swapped), or the asymmetry is labelled `editorial` with its reason.
-- Every row has ≥ 1 semantic fixture (`V3/semantic/<domain>/…`).
+- Every row has ≥ 1 semantic fixture (`V3/semantic/<domain>/…`). The fixture names are those listed for the row in §8 (marriage, personality) or §16 (the M6a domains); `packages/predict/test/decision.test.ts` checks each table's fixtures against its own section.
+- **Reader wording has its own column.** The State cell holds the state only (§1.1). Where a row's reader text is worded more softly than its state name ("challenging" shown as "needs care"), the M6a row tables (§11.3 to §15.3) give that wording in a **Wording** column (`Id | Condition | State | Wording | Principle encoded`); `—` means the state's default wording. The marriage and personality tables (§6.3, §7.3) have no reworded rows and keep four columns. The wording is presentation, not a condition; the content catalogs carry the reader text.
 - Every row cites its principle by located verse, or says `editorial` with the reason.
 - **No numeric weights.** Counts like "two of three" are allowed because they are over distinct families, which are a fixed small set. They are not votes within a family.
 - The report shows `decisionRow` and `tableVersion` (`contracts.ts` `DomainVerdict`).
 - **Accepted case: one mixed kāraka or varga input** (decided D7, owner O7). A row that the house and lord inputs decide may fire favourable or challenging while K or N is `mixed` (MAR-02, CAR-02/03, WLT-02/03, HLT-02/03, CHI-02/03, EDU-02); in career and education a mixed K also does not stop CAR-04/05 or the leans rows CAR-98/98c and EDU-98/98c. This is the only case where a favourable or challenging row fires with a contradiction among its inputs. Why: with four kārakas a mixed K is common, and the kāraka confirms or stops a row, never overturns the house and its lord (§2.4).
 - **Supports-only inputs** (decided D6). An input whose rules can only support (career B, wealth B11, children B, education B5 and L4) is declared in its `InputSpec` with `directions: 'supports-only'`. Its reachable states are `favourable`, `n/a` and `insufficient`, and `validateTable` enumerates only those for it. An asymmetry left by such an input (a challenging mirror that cannot be reached) is labelled `editorial` in the row. Unreachable mirror contexts are skipped by the validator's mirror check, as today.
 
-## 6. DRAFT table: marriage (`marriage@0.2.0-draft`)
+## 6. DRAFT table: marriage (`marriage@0.3.0-draft`)
 
 The house is the 7th: BPHS 11.8 assigns wife, travel, trade, loss and "death of one's own body" to the 7th. Only the marriage significations are used here, and the maraka sense is **not** used (no death timing, plan §2). Gender: BPHS 18 is written for a male native ("wife"). The product text is neutral ("spouse"). The karaka for a female native is an open question (OQ-DT-3).
 
@@ -242,7 +275,7 @@ The house is the 7th: BPHS 11.8 assigns wife, travel, trade, loss and "death of 
 | MAR-98c | none of B, L, K, N is favourable or mixed, at least one is challenging | leans-challenging | Mirror of MAR-98 |
 | MAR-99 | otherwise | mixed | plan §6.4: contradictions are shown, never averaged. Reached only when some input is favourable and another challenging, or an input is mixed |
 
-Version note: in `@0.1.0-draft` MAR-03 also fired with the third family **favourable** (two challenging, one favourable, N challenging). That was a contradiction resolved by counting, so in `@0.2.0-draft` it falls to MAR-99.
+Version note: in `@0.1.0-draft` MAR-03 also fired with the third family **favourable** (two challenging, one favourable, N challenging). That was a contradiction resolved by counting, so in `@0.2.0-draft` it falls to MAR-99. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so an input's state can differ from `@0.2.0-draft` on the same chart. Rule bump: `marriage.bhavesh.7th-lord-with-malefic@2` lists [7th lord, malefic] (§2.2 item 1).
 
 ### 6.4 Worked example M1: vargottama (schematic chart, not a real person)
 
@@ -285,7 +318,7 @@ If the Moon also changes sign during that day:
 
 7th lord debilitated: `afflicts` on the dignity rung (BPHS 18.5). A neecha-bhanga rule fires: `exception`, `exceptionOf` = the debilitation rule, direction `modifies`. The affliction is cancelled, and the family verdict is decided by the next rung, e.g. placement. **The neecha-bhanga verse is NOT LOCATED in this session.** Searched: the BPHS e-text (no "नीचभङ्ग"); GRETIL Bṛhajjātaka not yet searched for an equivalent. The rule therefore stays `draft`, and the fixture asserts only the precedence mechanics.
 
-## 7. DRAFT table: personality, lagna and Moon (`personality@0.2.0-draft`)
+## 7. DRAFT table: personality, lagna and Moon (`personality@0.3.0-draft`)
 
 The house is the 1st. BPHS 11.2: body, appearance, knowledge, complexion, strength and weakness, happiness and suffering, and nature, all judged from the lagna.
 
@@ -309,7 +342,7 @@ The house is the 1st. BPHS 11.2: body, appearance, knowledge, complexion, streng
 | Symbol | Meaning | Rules |
 |---|---|---|
 | B | `D1(bhava)` for house 1 (lagna frame) and the Moon's sign (Moon frame) | benefic/malefic occupants and aspects (12.3, 12.4; malefic per BJ 2.5b) |
-| L | `D1(bhavesh)` for the lagna lord, and the Moon-sign lord in the Moon frame | placement in kendra/trikoṇa vs 6/8/12 (12.1), association with malefics (12.1), combustion/debilitation/enemy sign (12.2), natural-benefic lagna lord in kendra/trikoṇa (12.5) |
+| L | `D1(bhavesh)` for the lagna lord, and the Moon-sign lord in the Moon frame | placement in kendra/trikoṇa vs 6/8/12 (12.1), association with malefics (12.1), combustion/debilitation/enemy sign (12.2). The natural-benefic lagna lord in kendra/trikoṇa (12.5) is coded as the yoga-family rule `personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1`, kind `placement`, subject the lagna lord: it is shown with the yoga family, and by §2.2 it always moves under L's kendra-or-trikona match (same subject, same kind, same houses), so it counts once, under L. The rows read no Y input |
 | K | `D1(karaka)` for the Sun (1st-house kāraka, 32.34) and the Moon (mind, BJ 2.1), each judged in its own slot and combined by §2.4 | dignity, combustion (Moon), paksha (Moon), affliction |
 
 The **Moon frame is part of this domain by BPHS 12.11 and 12.3**, so §3.1 de-duplication matters most here.
@@ -327,7 +360,7 @@ The **Moon frame is part of this domain by BPHS 12.11 and 12.3**, so §3.1 de-du
 | PER-98c | none of B, L, K is favourable or mixed, at least one is challenging | leans-challenging | Mirror of PER-98 |
 | PER-99 | otherwise | mixed | plan §6.4. Reached only through a contradiction or a mixed input |
 
-Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L challenging, B n/a, K challenging; editorial) but no challenging mirror of PER-02's "L favourable, B n/a, K not challenging". `@0.2.0-draft` merges them into the symmetric PER-03; the id PER-04 is retired.
+Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L challenging, B n/a, K challenging; editorial) but no challenging mirror of PER-02's "L favourable, B n/a, K not challenging". `@0.2.0-draft` merges them into the symmetric PER-03; the id PER-04 is retired. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so B can lose the lagna lord's own occupancy or aspect of the 1st to L (§2.2 item 5). Rule bump: `personality.bhavesh.lord-with-malefic@2` lists [lagna lord, malefic] (§2.2 item 1).
 
 ### 7.4 Worked example P1: frame de-duplication, Moon in the lagna sign (schematic)
 
@@ -343,7 +376,9 @@ Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L chal
 |---|---|---|
 | bhava (lagna = Moon sign) | Jupiter aspects: supports (aspect, 12.4). Saturn aspects: afflicts (aspect, 12.3; Saturn is malefic by BJ 2.5b). Independent rules, same rung | **mixed** |
 | bhavesh: the lagna lord is the Moon, in house 1 (kendra and trikoṇa) | own sign: supports (dignity); in a kendra: supports (placement, 12.1b) | **favourable** |
-| karaka: Sun in Taurus (enemy sign by the natural relationship), Moon nearly full in own sign | Sun slot: enemy sign, afflicts (dignity) → challenging. Moon slot: own sign, supports (dignity), but the Moon is also the lagna lord, so by §2.2 this match is counted under bhavesh and moved to `countedUnder` → n/a. §2.4: one challenging, one n/a | **challenging** |
+| karaka: Sun in Taurus (enemy sign by the natural relationship), Moon nearly full in own sign | Sun slot: enemy sign, afflicts (dignity) → challenging. Moon slot: own sign, supports (dignity), but the Moon is also the lagna lord, so by §2.2 this match (Moon, dignity) is counted under bhavesh and moved to `countedUnder` → n/a. §2.4: one challenging, one n/a | **challenging** |
+
+Under §2.2 (since v0.4.0-draft) the Moon's own occupancy of the 1st, as a benefic in the 1st (B), is the same finding as L's kendra match (Moon, placement) and moves under L, so B is judged on the two aspects only, as above.
 
 **Row fired.** PER-02 needs B ∈ {favourable, n/a}, but B is mixed, so it does not fire. PER-03 needs L challenging, PER-97 and the PER-98 rows need no mixed input, so none fires. **PER-99 → mixed.** (Without §2.2 the Moon's own sign would have been counted twice, once as lagna lord and once as kāraka.) The report shows:
 - the lagna lord well placed (from lagna and Moon, the same sign)
@@ -464,7 +499,7 @@ The house is the 10th. BPHS 11.11 gives it rulership, *ākāśavṛtti* (livelih
 | BPHS 21.15 | कर्मेशे लग्नभावस्थे लग्नेशेन समन्विते । केन्द्रत्रिकोणगे चन्द्रे सत्कर्मनिरतो भवेत् ॥ | "The 10th lord in the lagna, joined with the lagna lord, and the Moon in a kendra or trikoṇa: he is devoted to good work." Three joint conditions |
 | BPHS 21.18 | कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे । कर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत् ॥ | "The 10th lord in debilitation, a malefic in the 10th, a malefic in the 10th from the 10th: declare deficiency in work." One conjunctive verse (owner O12) |
 | BPHS 21.22 | इति कर्मफलं प्रोक्तं सङ्क्षेपेण द्विजोत्तम । लग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम् ॥ | "Thus the results of the 10th, told briefly; infer the rest yourself from the relation of the lagna lord and the 10th lord." |
-| BPHS 24.109-120 | `research-M6a-verses.md` §1.3 | The 10th lord in each house: good in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th and 11th (24.109-113, 115, 117-119); poor in the 6th, 8th and 12th (24.114, 116, 120). 24.111, 24.114 and 24.119 have no work or status clause: they are read as general good or poor results, not career content. Not used: "sickly in childhood" (24.109), "long-lived" (24.116) |
+| BPHS 24.109-120 | `research-M6a-verses.md` §1.3 | The 10th lord in each house: good in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th and 11th (24.109-113, 115, 117-119); poor in the 6th, 8th and 12th (24.114, 116, 120). Only 24.109 (famous), 24.110 (honoured by the king), 24.116 (without work), 24.117 (a king), 24.118 (skilled in all work) and 24.120 (spending at the royal house) carry a work or status clause; 24.111, 24.112, 24.113, 24.114, 24.115 and 24.119 have none and are read as general good or poor results, not career content (corrected in v0.4.0-draft; v0.3.x named only 24.111, 24.114 and 24.119). The readings of 24.114 and 24.115 are e-text only; printed edition not checked (V18). Not used: "sickly in childhood" (24.109), "long-lived" (24.116) |
 | BPHS 32.34 | (see §6.1) | Mercury is the 10th-house kāraka |
 | BPHS 70.2b | (see §10.1) | Mercury signifies trade, work and livelihood |
 | BPHS 48.17b-18a | (see §10.1) | The 10th lord in the lagna and the lagna lord in the 10th (joint) |
@@ -506,18 +541,18 @@ K is combined from the four per-kāraka verdicts by §2.4. The D10 lagna crosses
 
 G = {B, L, Y}, the house-side inputs. Kāraka rule (§2.4): no full row fires on K alone or against B, L and Y. K confirms (CAR-04, CAR-05) or lets a row fire when it is silent or mixed (CAR-02, CAR-03, CAR-04, CAR-05, the leans); a K that contradicts G sends the chart to CAR-99.
 
-| Id | Condition | State | Principle encoded |
-|---|---|---|---|
-| CAR-00 | lagna frame unavailable | insufficient | The 10th is counted from the lagna (11.11) |
-| CAR-01 | any of B, L, Y, K, N is `insufficient` | insufficient | plan §6.4; every later row reads all five |
-| CAR-02 | L = favourable **and** at least one of {B, Y} = favourable **and** neither B nor Y is challenging or mixed **and** K ∈ {favourable, mixed, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | 11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-99) but cannot turn it. The D10 must not contradict |
-| CAR-03 | L = challenging **and** at least one of {B, Y} = challenging **and** neither B nor Y is favourable or mixed **and** K ∈ {challenging, mixed, n/a} **and** N ∈ {challenging, mixed, n/a} | challenging | Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). Worded as "work may meet obstacles". **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side |
-| CAR-04 | at least one of G = favourable **and** none of G is challenging or mixed **and** at least one of {K, N} = favourable **and** K ≠ challenging **and** N ∉ {challenging, mixed} | favourable | 11.14-15, 21.4. **Editorial**: a silent house-side input is not counted against; K or the D10 confirms a house finding, never stands in for it; a mixed K does not stop it (owner O7) |
-| CAR-05 | at least one of G = challenging **and** none of G is favourable or mixed **and** at least one of {K, N} = challenging **and** K ≠ favourable **and** N ∉ {favourable, mixed} | challenging | Mirror of CAR-04. 21.3a, 21.18 |
-| CAR-97 | B, L, Y, K, N all `n/a` | no-indication | §1.1 |
-| CAR-98 | none of B, L, Y, N is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | §1.1. K alone may give a lean (decided D2; a lean overturns nothing), and a mixed K does not stop it (O7) |
-| CAR-98c | none of B, L, Y, N is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | Mirror of CAR-98 |
-| CAR-99 | otherwise | mixed | plan §6.4. Includes every case where K contradicts G |
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| CAR-00 | lagna frame unavailable | insufficient | — | The 10th is counted from the lagna (11.11) |
+| CAR-01 | any of B, L, Y, K, N is `insufficient` | insufficient | — | plan §6.4; every later row reads all five |
+| CAR-02 | L = favourable **and** at least one of {B, Y} = favourable **and** neither B nor Y is challenging or mixed **and** K ∈ {favourable, mixed, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | — | 11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-99) but cannot turn it. The D10 must not contradict |
+| CAR-03 | L = challenging **and** at least one of {B, Y} = challenging **and** neither B nor Y is favourable or mixed **and** K ∈ {challenging, mixed, n/a} **and** N ∈ {challenging, mixed, n/a} | challenging | work may meet obstacles | Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side |
+| CAR-04 | at least one of G = favourable **and** none of G is challenging or mixed **and** at least one of {K, N} = favourable **and** K ≠ challenging **and** N ∉ {challenging, mixed} | favourable | — | 11.14-15, 21.4. **Editorial**: a silent house-side input is not counted against; K or the D10 confirms a house finding, never stands in for it; a mixed K does not stop it (owner O7) |
+| CAR-05 | at least one of G = challenging **and** none of G is favourable or mixed **and** at least one of {K, N} = challenging **and** K ≠ favourable **and** N ∉ {favourable, mixed} | challenging | — | Mirror of CAR-04. 21.3a, 21.18. **Editorial**, as CAR-04: a silent house-side input is not counted against, and K or the D10 confirms a house finding, never stands in for it |
+| CAR-97 | B, L, Y, K, N all `n/a` | no-indication | — | §1.1 |
+| CAR-98 | none of B, L, Y, N is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | — | §1.1. K alone may give a lean (decided D2; a lean overturns nothing), and a mixed K does not stop it (O7) |
+| CAR-98c | none of B, L, Y, N is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | — | Mirror of CAR-98 |
+| CAR-99 | otherwise | mixed | — | plan §6.4. Includes every case where K contradicts G |
 
 ### 11.4 Worked example C1: one graha as lagna lord, 10th lord and kāraka (schematic)
 
@@ -616,18 +651,18 @@ Frames: L = lagna, M = Moon. 2L, 11L = the 2nd and 11th lords. All base facts in
 
 ### 12.3 Rows (first match fires)
 
-| Id | Condition | State | Principle encoded |
-|---|---|---|---|
-| WLT-00 | lagna frame unavailable | insufficient | The 2nd and 11th are counted from the lagna (11.3, 11.12) |
-| WLT-01 | any of B2, L2, B11, L11, K is `insufficient` | insufficient | plan §6.4 |
-| WLT-02 | L2 = L11 = favourable **and** B2 ∈ {favourable, n/a} **and** B11 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | Both lords well disposed: 13.1b, 13.4, 13.10, 22.2; the houses not afflicted (13.2b). The ch. 13 and 22 rules are lord-led, so the lords decide here, not the occupants |
-| WLT-03 | L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a} | challenging | Mirror of WLT-02. 13.2a, 13.6 and 22.11, softened. B11 must be n/a because it cannot be challenging (asymmetry above), so a favourable B11 blocks the row |
-| WLT-04 | one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K} = favourable, **and** none of B2, B11, K is challenging or mixed | favourable | 13.1-2, 22.2. **Editorial**: the silent lord is not counted against (it is n/a in the §2.3(a) cases, Leo and Aquarius), but a second family must agree |
-| WLT-05 | one of {L2, L11} = challenging, the other n/a, **and** at least one of {B2, K} = challenging, **and** B11 = n/a, **and** neither B2 nor K is favourable or mixed | challenging | Mirror of WLT-04. B11 cannot confirm a challenge (asymmetry), so it must be silent |
-| WLT-97 | B2, L2, B11, L11, K all `n/a` | no-indication | §1.1 |
-| WLT-98 | none of the five is challenging or mixed, at least one is favourable | leans-favourable | §1.1 |
-| WLT-98c | none of the five is favourable or mixed, at least one is challenging | leans-challenging | Mirror of WLT-98 |
-| WLT-99 | otherwise | mixed | plan §6.4 |
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| WLT-00 | lagna frame unavailable | insufficient | — | The 2nd and 11th are counted from the lagna (11.3, 11.12) |
+| WLT-01 | any of B2, L2, B11, L11, K is `insufficient` | insufficient | — | plan §6.4 |
+| WLT-02 | L2 = L11 = favourable **and** B2 ∈ {favourable, n/a} **and** B11 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | — | Both lords well disposed: 13.1b, 13.4, 13.10, 22.2; the houses not afflicted (13.2b). The ch. 13 and 22 rules are lord-led, so the lords decide here, not the occupants |
+| WLT-03 | L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a} | challenging | — | Mirror of WLT-02. 13.2a, 13.6 and 22.11, softened. B11 must be n/a because it cannot be challenging (asymmetry above), so a favourable B11 blocks the row |
+| WLT-04 | one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K} = favourable, **and** none of B2, B11, K is challenging or mixed | favourable | — | 13.1-2, 22.2. **Editorial**: the silent lord is not counted against (it is n/a in the §2.3(a) cases, Leo and Aquarius), but a second family must agree |
+| WLT-05 | one of {L2, L11} = challenging, the other n/a, **and** at least one of {B2, K} = challenging, **and** B11 = n/a, **and** neither B2 nor K is favourable or mixed | challenging | — | Mirror of WLT-04, with 13.2a and 22.11 as WLT-03. B11 cannot confirm a challenge (asymmetry), so it must be silent |
+| WLT-97 | B2, L2, B11, L11, K all `n/a` | no-indication | — | §1.1 |
+| WLT-98 | none of the five is challenging or mixed, at least one is favourable | leans-favourable | — | §1.1 |
+| WLT-98c | none of the five is favourable or mixed, at least one is challenging | leans-challenging | — | Mirror of WLT-98 |
+| WLT-99 | otherwise | mixed | — | plan §6.4 |
 
 ### 12.4 Worked example W1: Jupiter in three roles (schematic)
 
@@ -709,16 +744,16 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 
 ### 13.3 Rows (first match fires)
 
-| Id | Condition | State | Principle encoded |
-|---|---|---|---|
-| HLT-00 | lagna frame unavailable | insufficient | 11.2 |
-| HLT-01 | any of B, L, K, Y is `insufficient` | insufficient | plan §6.4 |
-| HLT-02 | Y = L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | 12.2b with a well-placed lagna lord (11.14); 12.4b agrees or is silent |
-| HLT-03 | Y = L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a} | challenging, worded "needs care" | Mirror of HLT-02: 17.13b-14a with an afflicted lagna lord (11.15-16); 12.3 agrees or is silent |
-| HLT-97 | B, L, K, Y all `n/a` | no-indication | §1.1 |
-| HLT-98 | none challenging or mixed, at least one favourable | leans-favourable | §1.1 |
-| HLT-98c | none favourable or mixed, at least one challenging | leans-challenging, worded "may need care" | Mirror of HLT-98 |
-| HLT-99 | otherwise | mixed | plan §6.4 |
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| HLT-00 | lagna frame unavailable | insufficient | — | 11.2 |
+| HLT-01 | any of B, L, K, Y is `insufficient` | insufficient | — | plan §6.4 |
+| HLT-02 | Y = L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | — | 12.2b with a well-placed lagna lord (11.14); 12.4b agrees or is silent |
+| HLT-03 | Y = L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a} | challenging | needs care | Mirror of HLT-02: 17.13b-14a with an afflicted lagna lord (11.15-16); 12.3 agrees or is silent |
+| HLT-97 | B, L, K, Y all `n/a` | no-indication | — | §1.1 |
+| HLT-98 | none challenging or mixed, at least one favourable | leans-favourable | — | §1.1 |
+| HLT-98c | none favourable or mixed, at least one challenging | leans-challenging | may need care | Mirror of HLT-98 |
+| HLT-99 | otherwise | mixed | — | plan §6.4 |
 
 **Asymmetry (editorial).** There is no row with B and L alone, as PER-02 has: B and L are the personality evidence, and a health reading resting only on them would duplicate §7. Y is what makes the reading a health one.
 
@@ -779,42 +814,43 @@ One house: the 5th (BPHS 11.6, *putra*; 32.33). The kāraka is **Jupiter only** 
 
 | Symbol | Rule id | Family | Rung | Direction | Frames | Base facts | Cites |
 |---|---|---|---|---|---|---|---|
-| B | `children.bhava.benefic-in-5th@1` | bhava | placement | supports | L, M | the benefic | 11.14, 24.53a (with the 5th lord) |
+| B | `children.bhava.benefic-in-5th@1` | bhava | placement | supports | L, M, D7 | the benefic | 11.14, 24.53a (with the 5th lord) |
 | B | `children.bhava.benefic-aspects-5th@1` | bhava | aspect | supports | L, M | the benefic | 11.14; 16.12 by analogy (**editorial**, O11) |
 | L | `children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1` | bhavesh | placement | supports | L, M | 5L | 16.1b-2a, 24.53a, 24.55, 24.57 |
 | L | `children.bhavesh.5th-lord-in-2nd@1` | bhavesh | placement | supports | L, M | 5L | 24.50 (**editorial**: inference from a number verse) |
-| L | `children.bhavesh.5th-lord-own-or-exalted@1` | bhavesh | dignity | supports | L, M | 5L | 11.14-15 by analogy (**editorial**; 16.16's *svocce* is not cited without its Jupiter clause) |
-| L | `children.bhavesh.5th-lord-debilitated@1` | bhavesh | dignity | afflicts | L, M | 5L | 16.7 *suteśo nīcago* (editorial split); 16.8 by analogy |
+| L | `children.bhavesh.5th-lord-own-or-exalted@1` | bhavesh | dignity | supports | L, M, D7 | 5L | 11.14-15 by analogy (**editorial**; 16.16's *svocce* is not cited without its Jupiter clause) |
+| L | `children.bhavesh.5th-lord-debilitated@1` | bhavesh | dignity | afflicts | L, M, D7 | 5L | 16.7 *suteśo nīcago* (editorial split); 16.8 by analogy |
 | L | `children.bhavesh.5th-lord-with-malefic@1` | bhavesh | aspect | afflicts | L, M | 5L, the malefic | 11.15-16 by analogy (**editorial**). "With" = in the same sign |
-| K | `children.karaka.jupiter-dignified@1` | karaka | dignity | supports | L, M | Jupiter | 32.34 |
-| K | `children.karaka.jupiter-debilitated-or-enemy@1` | karaka | dignity | afflicts | L, M | Jupiter | 11.15-16 (**editorial**) |
+| K | `children.karaka.jupiter-dignified@1` | karaka | dignity | supports | L, M, D7 | Jupiter | 32.34 |
+| K | `children.karaka.jupiter-debilitated-or-enemy@1` | karaka | dignity | afflicts | L, M, D7 | Jupiter | 11.15-16 (**editorial**) |
 | K | `children.karaka.jupiter-combust@1` | karaka | exception | afflicts | L, M | Jupiter, Sun | the §2 encoding |
 | K | `children.karaka.benefic-in-5th-from-jupiter@1` | karaka | placement | supports | L | the benefic | 32.23 with 11.14 |
 | K | `children.karaka.malefic-in-5th-from-jupiter@1` | karaka | placement | afflicts | L | the malefic | 32.23 with 11.15 |
 | (strength) | `children.strength.5th-lord-strong@1` | strength | dignity | supports | L, M | 5L | 16.12 *suteśe hi balānvite* (owner O3). Returns `FACT_NOT_COMPUTED` until M5 and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5) |
-| N | D7 combined verdict | all | | | D7 | the grahas in D7 | 7.2, 6.10: the 5th of D7 (the B rules), its lord's D7 dignity, Jupiter's D7 dignity; §3.4 applies. By analogy with §6.2 (**editorial**). There is no D7 lagna-lord rule (owner O10) |
+| N | D7 combined verdict | all | | | D7 | the grahas in D7 | 7.2, 6.10: the benefic occupants of the D7 5th (`children.bhava.benefic-in-5th@1` in the D7 frame), its lord's D7 dignity, Jupiter's D7 dignity; §3.4 applies. Aspects are not read in the D7: `children.bhava.benefic-aspects-5th@1` is L and M only, as marriage reads the D9 7th by occupants and not by aspect (§6.2). By analogy with §6.2 (**editorial**). There is no D7 lagna-lord rule (owner O10) |
 
 - B is **supports-only** (§5): the located malefic-in-the-5th verses (24.53b, 16.17) are excluded.
 - L has **no dusthāna rule** (owner O16): its trigger is exactly 16.2b (*aputratā*). L afflicts only on the dignity the verse names (debilitation) and on malefic company. L has **no combustion rule**: 16.3, the combustion verse, is must-not-use, and an editorial combustion rule would bring its condition back by another door (OQ-DT-17). The enemy-sign clause of the old debilitated-or-enemy rule is dropped (owner O3: cite only the dignity the verse names).
 - The 5th-from-Jupiter rules are lagna-frame only (the count is from Jupiter, so the Moon frame adds nothing). Their base facts are the occupants only, not Jupiter (owner O9, as marriage's 7th from Venus): for a Leo or Scorpio lagna, Jupiter's dignity moves under L by §2.2 and these rules keep K alive.
+- **Vargottama** (§3.3, §2.3(b); added in v0.4.0-draft, owner M6a.1): `children.bhavesh.vargottama@1` for the 5th lord and `children.karaka.vargottama@1` for Jupiter, each on the dignity rung, `supports`, lagna frame, base facts {(graha, D1), (graha, D9)}, BJ 1.14a. The §3.3 debilitation policy applies. Leo or Scorpio lagna: Jupiter is both 5th lord and kāraka and gets one match, under L. Classical in substance (BJ 1.14a calls vargottama auspicious); its use for the 5th lord and the kāraka is **editorial**, as in the other domains.
 - §2.2: L > K > B. Aquarius lagna, Jupiter in Aquarius, Venus in Gemini: Venus's B match moves under K's 5th-from-Jupiter match (§2.2 example).
 - 16.1b's lagna-lord clause is not encoded: 16.1b joins the lagna lord in the 5th to the 5th lord's placement, and the second clause alone is the rule.
 - **D7 width** (owner O8). A D7 part is 30°/7, about 4°17′, which the ascendant crosses in about 17 minutes. N is evaluated per time segment like every frame, and a change of N within the birth-time window makes the domain `time-sensitive` (plan §7), as the D10 does for career. An uncertain birth time never makes N or the domain `insufficient` on its own (OQ-DT-12).
 
 ### 14.3 Rows (first match fires)
 
-| Id | Condition | State | Principle encoded |
-|---|---|---|---|
-| CHI-00 | lagna frame unavailable | insufficient | 11.6 |
-| CHI-01 | any of B, L, K, N is `insufficient` | insufficient | plan §6.4 |
-| CHI-02 | L = K = favourable **and** B ∈ {favourable, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | 16.1b-2a with 32.23 and 32.34: the 5th lord and Jupiter both well disposed. A mixed N does not block (§5) |
-| CHI-03 | L = K = challenging **and** B = n/a **and** N ∈ {challenging, mixed, n/a} | challenging, worded "delay or effort" | Mirror of CHI-02: 16.7 *kaṣṭāt*, 11.15-16. **Editorial asymmetry**: B is supports-only, so a favourable B blocks the row and B = n/a stands in for "B challenging or n/a" |
-| CHI-04 | L = favourable **and** K = n/a **and** B ∈ {favourable, n/a} **and** N = favourable | favourable | 16.1b-2a with 7.2. **Editorial**: a silent kāraka is not counted against when the D7 confirms the lord |
-| CHI-05 | L = challenging **and** K = n/a **and** B = n/a **and** N = challenging | challenging, worded "delay or effort" | Exact mirror of CHI-04 (B supports-only, as CHI-03). Neither CHI-04 nor CHI-05 fires with L `n/a` (owner O15, review R1) |
-| CHI-97 | B, L, K, N all `n/a` | no-indication | §1.1 |
-| CHI-98 | none of B, L, K, N is challenging or mixed, at least one is favourable | leans-favourable | §1.1 |
-| CHI-98c | none of B, L, K, N is favourable or mixed, at least one is challenging | leans-challenging, worded "may need patience" | Mirror of CHI-98 |
-| CHI-99 | otherwise | mixed | plan §6.4 |
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| CHI-00 | lagna frame unavailable | insufficient | — | 11.6 |
+| CHI-01 | any of B, L, K, N is `insufficient` | insufficient | — | plan §6.4 |
+| CHI-02 | L = K = favourable **and** B ∈ {favourable, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | — | 16.1b-2a with 32.23 and 32.34: the 5th lord and Jupiter both well disposed. A mixed N does not block (§5) |
+| CHI-03 | L = K = challenging **and** B = n/a **and** N ∈ {challenging, mixed, n/a} | challenging | delay or effort | Mirror of CHI-02: 16.7 *kaṣṭāt*, 11.15-16. **Editorial asymmetry**: B is supports-only, so a favourable B blocks the row and B = n/a stands in for "B challenging or n/a" |
+| CHI-04 | L = favourable **and** K = n/a **and** B ∈ {favourable, n/a} **and** N = favourable | favourable | — | 16.1b-2a with 7.2. **Editorial**: a silent kāraka is not counted against when the D7 confirms the lord |
+| CHI-05 | L = challenging **and** K = n/a **and** B = n/a **and** N = challenging | challenging | delay or effort | Exact mirror of CHI-04, on 16.7 *kaṣṭāt* as CHI-03 (B supports-only, as CHI-03). Neither CHI-04 nor CHI-05 fires with L `n/a` (owner O15, review R1) |
+| CHI-97 | B, L, K, N all `n/a` | no-indication | — | §1.1 |
+| CHI-98 | none of B, L, K, N is challenging or mixed, at least one is favourable | leans-favourable | — | §1.1 |
+| CHI-98c | none of B, L, K, N is favourable or mixed, at least one is challenging | leans-challenging | may need patience | Mirror of CHI-98 |
+| CHI-99 | otherwise | mixed | — | plan §6.4 |
 
 K never decides a full row alone or against the lord: every full row needs L, and K only confirms (CHI-02, CHI-03) or is silent (CHI-04, CHI-05). K alone, or K with B, gives a lean.
 
@@ -830,7 +866,7 @@ K never decides a full row alone or against the lord: every full row needs L, an
 
 Aspects on Scorpio (graha drishti, `north-indian.ts`): Jupiter from Sagittarius casts its 5th, 7th and 9th on Aries, Gemini and Leo; Venus its 7th on Libra; the Sun and Mercury theirs on Virgo; the Moon its 7th on Capricorn. No benefic occupies or aspects Scorpio.
 
-D7 (6.10: an odd sign counts from itself, an even sign from its 7th): the D7 lagna is Pisces, so the D7 5th is Cancer. The Moon is in D7 Taurus (exalted), Jupiter in D7 Aries (a friend's sign, no dignity match), Rahu in D7 Cancer; no benefic is in or aspects D7 Cancer.
+D7 (6.10: an odd sign counts from itself, an even sign from its 7th): the D7 lagna is Pisces, so the D7 5th is Cancer. The Moon is in D7 Taurus (exalted), Jupiter in D7 Aries (a friend's sign, no dignity match), Rahu in D7 Cancer; no benefic is in D7 Cancer (aspects are not read in the D7, §14.2).
 
 | Input | Matches | Verdict |
 |---|---|---|
@@ -911,17 +947,17 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 
 ### 15.3 Rows (first match fires)
 
-| Id | Condition | State | Principle encoded |
-|---|---|---|---|
-| EDU-00 | lagna frame unavailable | insufficient | 11.6 |
-| EDU-01 | any of B5, L5, L4, K is `insufficient` | insufficient | plan §6.4 |
-| EDU-02 | L5 = favourable **and** B5 ∈ {favourable, n/a} **and** L4 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** at least one of {B5, L4, K} = favourable | favourable | 11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-99). L5 alone gives EDU-98 |
-| EDU-03 | L5 = challenging **and** B5 = n/a **and** L4 = n/a **and** K = challenging | challenging, worded "learning may need sustained effort" | Mirror of EDU-02, 11.15-16. **Editorial asymmetry**: B5 and L4 are supports-only, so only K can confirm, and a favourable B5 or L4 blocks the row. K confirms the lord here; it does not decide |
-| EDU-04 | L5 = n/a **and** L4 = favourable **and** K = favourable **and** B5 ∈ {favourable, n/a} | favourable | 24.37, 24.40, 24.43 with 3.13 (or PD 15.15). The 4th lord supplies the house evidence and K confirms it. **Editorial asymmetry**: no mirror row, because L4 is supports-only |
-| EDU-97 | B5, L5, L4, K all `n/a` | no-indication | §1.1 |
-| EDU-98 | none of B5, L5, L4 is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | §1.1. K alone may give a lean (D2); a mixed K does not stop it (O7) |
-| EDU-98c | none of B5, L5, L4 is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | Mirror of EDU-98. Only L5 and K can be challenging |
-| EDU-99 | otherwise | mixed | plan §6.4. Includes K challenging against a favourable house side |
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| EDU-00 | lagna frame unavailable | insufficient | — | 11.6 |
+| EDU-01 | any of B5, L5, L4, K is `insufficient` | insufficient | — | plan §6.4 |
+| EDU-02 | L5 = favourable **and** B5 ∈ {favourable, n/a} **and** L4 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** at least one of {B5, L4, K} = favourable | favourable | — | 11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-99). L5 alone gives EDU-98 |
+| EDU-03 | L5 = challenging **and** B5 = n/a **and** L4 = n/a **and** K = challenging | challenging | learning may need sustained effort | Mirror of EDU-02, 11.15-16. **Editorial asymmetry**: B5 and L4 are supports-only, so only K can confirm, and a favourable B5 or L4 blocks the row. K confirms the lord here; it does not decide |
+| EDU-04 | L5 = n/a **and** L4 = favourable **and** K = favourable **and** B5 ∈ {favourable, n/a} | favourable | — | 24.37, 24.40, 24.43 with 3.13 (or PD 15.15). The 4th lord supplies the house evidence and K confirms it. **Editorial asymmetry**: no mirror row, because L4 is supports-only |
+| EDU-97 | B5, L5, L4, K all `n/a` | no-indication | — | §1.1 |
+| EDU-98 | none of B5, L5, L4 is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | — | §1.1. K alone may give a lean (D2); a mixed K does not stop it (O7) |
+| EDU-98c | none of B5, L5, L4 is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | — | Mirror of EDU-98. Only L5 and K can be challenging |
+| EDU-99 | otherwise | mixed | — | plan §6.4. Includes K challenging against a favourable house side |
 
 ### 15.4 Worked example E1: one graha as 4th and 5th lord (schematic)
 
