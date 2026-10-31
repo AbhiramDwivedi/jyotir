@@ -9,13 +9,10 @@ import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
 import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { describe, expect, it } from 'vitest';
 import {
+  DOMAIN_SPECS,
+  DOMAIN_TIMING_RULES,
   MANGAL_POPULAR,
-  MARRIAGE,
-  MARRIAGE_TABLE,
-  PERSONALITY,
-  PERSONALITY_TABLE,
   RULES,
-  TIMING_RULES,
   catalog,
   render,
 } from '../src/index.js';
@@ -40,7 +37,10 @@ const VERSE_KEYS = new Set(
     ).matchAll(/^ {2}'((?:BPHS|BJ) [0-9.-]+)': \{/gm),
   ].map((m) => m[1] ?? ''),
 );
-const ROWS = new Set([...MARRIAGE_TABLE.rows, ...PERSONALITY_TABLE.rows].map((r) => r.id));
+const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
+/** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
+const TIMED = DOMAIN_SPECS.filter((s) => s.timing).map((s) => s.domain);
+const timingId = (rest: string): RegExp => new RegExp(`^timing\\.(${TIMED.join('|')})\\.${rest}$`);
 
 /** Arguments buildReport passes, per entry id prefix. */
 const RULE_ARGS = [
@@ -67,33 +67,22 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^rule\./, RULE_ARGS],
   [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
   [/^cause\./, RULE_ARGS],
-  [/^timing\.marriage\.(intro|empty)$/, ['from']],
+  [timingId('(intro|empty)'), ['from']],
   [
-    /^timing\.marriage\.window$/,
+    timingId('window'),
     ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
   ],
   [
-    /^timing\.marriage\.why$/,
-    [
-      'Lord',
-      'why',
-      'fn',
-      'house',
-      'inSeventh',
-      'hasRule',
-      'ruleText',
-      'again',
-      'reasons',
-      'caution',
-    ],
+    timingId('why'),
+    ['Lord', 'why', 'fn', 'house', 'inHouse', 'hasRule', 'ruleText', 'again', 'reasons', 'caution'],
   ],
-  [/^timing\.marriage\.rule$/, ['rule', 'houses', 'others', 'hasOthers', 'plural']],
-  [/^timing\.marriage\.reasons$/, ['direction', 'side', 'pos', 'neg']],
+  [timingId('rule'), ['rule', 'houses', 'others', 'hasOthers', 'plural']],
+  [timingId('reasons'), ['direction', 'side', 'pos', 'neg']],
   [
-    /^timing\.marriage\.reason$/,
+    timingId('reason'),
     ['kind', 'fn', 'house', 'good', 'houseKind', 'api', 'benefic', 'joined', 'weak', 'cite'],
   ],
-  [/^timing\.marriage\.joined$/, ['Graha', 'houses']],
+  [timingId('joined'), ['Graha', 'houses']],
   [/^label\.houses$/, ['plural', 'list']],
   [
     /^popular\.mangal\.present$/,
@@ -116,7 +105,8 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.timeNeeded$/, ['domain']],
   [/^label\.(dependsOnTime|alternative)$/, ['text']],
   [/^label\.unevaluated$/, ['count', 'code']],
-  [/^(timing\.marriage\.none|popular\.label|label\.)/, []],
+  [timingId('none'), []],
+  [/^(popular\.label|label\.)/, []],
 ];
 
 function placeholders(els: readonly MessageFormatElement[], out = new Set<string>()): Set<string> {
@@ -211,21 +201,18 @@ describe('content coverage (en)', () => {
   it('every production rule and vargottama ref has a why line', () => {
     const keys = [
       ...RULES.map((r) => `${r.id}@${String(r.version)}`),
-      ...[MARRIAGE, PERSONALITY].flatMap((s) =>
+      ...DOMAIN_SPECS.flatMap((s) =>
         Object.values(s.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
       ),
     ];
     for (const k of keys) expect(cat.entries.has(`rule.${k}`), k).toBe(true);
   });
-  it('every decision-table row of MARRIAGE and PERSONALITY has a summary', () => {
+  it('every decision-table row of every domain has a summary', () => {
     for (const id of ROWS) expect(cat.entries.has(`row.${id}`), id).toBe(true);
   });
   it('timing and the popular block have their lines', () => {
     for (const id of [
-      'timing.marriage.intro',
-      'timing.marriage.window',
-      'timing.marriage.why',
-      'timing.marriage.none',
+      ...TIMED.flatMap((d) => ['intro', 'window', 'why', 'none'].map((x) => `timing.${d}.${x}`)),
       'popular.label',
       'popular.mangal.present',
       'popular.mangal.absent',
@@ -299,7 +286,7 @@ describe('the record of the popular block', () => {
     expect(render(cat, 'popular.label').text).toBe('Popular tradition, not in classical texts');
   });
   it('timing rules have records', () => {
-    for (const t of TIMING_RULES) expect(RECORDS).toContain(t.key);
+    for (const t of DOMAIN_TIMING_RULES) expect(RECORDS).toContain(t.key);
   });
 });
 
@@ -307,12 +294,9 @@ describe('the record of the popular block', () => {
 const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^rule\./, ['grahaKey', 'gender']],
   [/^row\./, ['gender']],
-  [
-    /^timing\.marriage\.window$/,
-    ['start', 'end', 'single', 'current', 'within', 'direction', 'approx'],
-  ],
-  [/^timing\.marriage\.empty$/, ['from']],
-  [/^timing\.marriage\.none$/, []],
+  [timingId('window'), ['start', 'end', 'single', 'current', 'within', 'direction', 'approx']],
+  [timingId('empty'), ['from']],
+  [timingId('none'), []],
   [/^popular\.mangal\.(present|absent)$/, ['classical']],
 ];
 
@@ -338,7 +322,7 @@ function selectCombos(els: readonly MessageFormatElement[]): Record<string, stri
 
 const RULE_KEYS = [
   ...RULES.map((r) => `${r.id}@${String(r.version)}`),
-  ...[MARRIAGE, PERSONALITY].flatMap((sp) =>
+  ...DOMAIN_SPECS.flatMap((sp) =>
     Object.values(sp.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
   ),
 ];

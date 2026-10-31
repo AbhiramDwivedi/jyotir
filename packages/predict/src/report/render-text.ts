@@ -54,14 +54,14 @@ function domain(out: string[], d: DomainReport, timing: readonly TimingReport[])
   out.push(`## ${d.title.text}: ${d.headline.text}`);
   if (d.timeSensitive) out.push(d.timeSensitive.text);
   out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
-  if (d.domain === 'marriage') for (const t of timing) when(out, t);
+  for (const t of timing) if (t.domain === d.domain) when(out, t);
   out.push(`▸ ${CHEVRON.why}`);
   out.push(`Overall: ${d.stateLabel.text}.`, '', d.summary.text, '');
   if (d.mergeNote) out.push(d.mergeNote.text, '');
   if (d.timeNeeded) out.push(d.timeNeeded.text, '');
   families(out, d.families);
   // No periods: the plain line stands under "When", the technical reason here (as the web).
-  if (d.domain === 'marriage') for (const t of timing) if (t.none) out.push(t.none.text, '');
+  for (const t of timing) if (t.domain === d.domain && t.none) out.push(t.none.text, '');
 }
 
 export function renderReportText(r: AssembledReport): string {

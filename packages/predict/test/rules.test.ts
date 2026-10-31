@@ -6,15 +6,14 @@
 import { describe, expect, it } from 'vitest';
 import type { RuleMatch } from '@jyotir/engine';
 import {
-  MARRIAGE,
-  PERSONALITY,
+  DOMAIN_SPECS,
+  DOMAIN_TIMING_RULES,
   RULES,
-  TIMING_RULES,
   evaluateDomain,
   factsView,
   MANGAL_POPULAR,
   isInsufficient,
-  marriageTiming,
+  periodLines,
   popularMangal,
   ruleKey,
   snapshotAt,
@@ -77,7 +76,8 @@ function runRule(file: FixtureFile, c: FixtureCase): void {
 function runVargottama(file: FixtureFile, c: FixtureCase): void {
   if (typeof c.expect !== 'object' || !('match' in c.expect)) throw new Error('needs `match`');
   const [domain, family] = file.rule.split('.');
-  const spec = domain === 'marriage' ? MARRIAGE : PERSONALITY;
+  const spec = DOMAIN_SPECS.find((s) => s.domain === domain);
+  if (!spec) throw new Error(`no domain ${String(domain)}`);
   const r = evaluateDomain(spec, RULES, positionsChart(chartOf(c)));
   if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
   const v = r.value.verdict.families.find((x) => x.family === family && x.frame === 'lagna');
@@ -100,7 +100,9 @@ function runTiming(file: FixtureFile, c: FixtureCase): void {
     'present' in c.expect
   )
     throw new Error('needs windows');
-  const t = marriageTiming(positionsChart(chartOf(c)));
+  const spec = DOMAIN_SPECS.find((s) => s.timing?.rules.some((r) => r.key === file.rule))?.timing;
+  if (!spec) throw new Error(`no domain has timing rule ${file.rule}`);
+  const t = periodLines(positionsChart(chartOf(c)), spec);
   const mine = t.windows.filter((w) => w.ruleIds.includes(file.rule));
   if (c.expect.none) expect(mine).toEqual([]);
   for (const w of c.expect.windows ?? []) {
@@ -162,10 +164,10 @@ describe('fixture coverage', () => {
   it('every production rule, vargottama ref and timing rule has a fixture file', () => {
     const keys = new Set(FIXTURE_FILES.map((f) => f.rule));
     for (const r of RULES) expect(keys, r.id).toContain(`${r.id}@${String(r.version)}`);
-    for (const spec of [MARRIAGE, PERSONALITY])
+    for (const spec of DOMAIN_SPECS)
       for (const ref of Object.values(spec.vargottama))
         expect(keys).toContain(`${ref.ruleId}@${String(ref.ruleVersion)}`);
-    for (const t of TIMING_RULES) expect(keys).toContain(t.key);
+    for (const t of DOMAIN_TIMING_RULES) expect(keys).toContain(t.key);
     expect(keys).toContain(`${MANGAL_POPULAR}@1`);
   });
   it('fixture files are named after their rule id', () => {

@@ -12,8 +12,7 @@ import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
 import type { DignityState, FamilyState, IsoDate, RuleMatch } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import {
-  MARRIAGE_TABLE,
-  PERSONALITY_TABLE,
+  DOMAIN_SPECS,
   allContexts,
   buildReport,
   catalog,
@@ -24,6 +23,7 @@ import {
   render,
   renderReportText,
   summaryClauses,
+  reachableStates,
   traceRenders,
 } from '../src/index.js';
 import type {
@@ -375,12 +375,12 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
 ];
 
 describe('M4: row summaries claim only what every firing context guarantees', () => {
-  for (const table of [MARRIAGE_TABLE, PERSONALITY_TABLE] as const) {
+  for (const { table } of DOMAIN_SPECS) {
     const symbols = Object.keys(table.inputs);
     it.each(table.rows.map((r) => [r.id] as const))('%s', (id) => {
       const text = render(cat, `row.${id}`, { gender: 'other', clauses: 'X speaks well' }).text;
-      for (const ctx of allContexts(symbols)) {
-        const d = decide(table as typeof MARRIAGE_TABLE, ctx as never);
+      for (const ctx of allContexts(symbols, (s) => reachableStates(table.inputs[s]))) {
+        const d = decide(table, ctx as never);
         if (!d.ok || d.value.row.id !== id) continue;
         for (const [re, ok] of CLAIMS)
           if (re.test(text))
