@@ -315,6 +315,63 @@ describe('section 3.3 item 2 with 2.3(b): Jupiter as both 5th lord and kāraka',
     expect(lagnaVerdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
     expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
   });
+
+  // decision-tables.md section 16.4, the four named section 3.3 fixtures. Navamsa facts
+  // (BJ 1.14): a fixed sign's navamsas start from its 9th sign, a movable sign's from itself.
+  // Capricorn lagna: the 5th is Taurus, its lord Venus. Venus at Taurus 15 is in the 5th
+  // navamsa of Taurus (13°20'-16°40'), which is Taurus; at Taurus 5, the 2nd, Aquarius.
+  // No other graha below is vargottama: Moon Libra 20 -> Aries, Mars Scorpio 20 -> Capricorn,
+  // Mercury Aries 5 -> Taurus, Jupiter and Saturn Libra 10 -> Capricorn, Rahu Taurus 10 -> Aries.
+  const CAPRICORN: PositionSpec = {
+    lagna: 'Capricorn 10',
+    planets: {
+      Sun: 'Aries 20',
+      Moon: 'Libra 20',
+      Mars: 'Scorpio 20',
+      Mercury: 'Aries 5',
+      Jupiter: 'Libra 10',
+      Venus: 'Taurus 15',
+      Saturn: 'Libra 10',
+      Rahu: 'Taurus 10',
+    },
+  };
+
+  describe('V3/semantic/children/vargottama-lord-1 (positive)', () => {
+    it('Venus, the 5th lord, vargottama in its own sign: one match under L, none under K', () => {
+      const e = evaluate(CAPRICORN);
+      expect(vargottamaIds(e)).toEqual(['children.bhavesh.vargottama']);
+      expect(lagnaVerdict(e, 'bhavesh').vargottama).toEqual(['Venus']);
+      expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
+    });
+  });
+
+  describe('V3/semantic/children/vargottama-none-1 (negative)', () => {
+    it('Venus at Taurus 5 (Aquarius navamsa): no children vargottama match', () => {
+      const e = evaluate({ ...CAPRICORN, planets: { ...CAPRICORN.planets, Venus: 'Taurus 5' } });
+      expect(vargottamaIds(e)).toEqual([]);
+      expect(lagnaVerdict(e, 'bhavesh').vargottama ?? []).toEqual([]);
+    });
+  });
+
+  describe('V3/semantic/children/vargottama-jupiter-both-roles-1 (boundary)', () => {
+    it('Leo lagna, Jupiter 5th lord and karaka at Sagittarius 28: one match, under L', () => {
+      const e = evaluate(LEO);
+      expect(vargottamaIds(e)).toEqual(['children.bhavesh.vargottama']);
+      expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
+    });
+  });
+
+  describe('V3/semantic/children/vargottama-debilitated-1 (boundary)', () => {
+    it('Scorpio lagna, Jupiter at Capricorn 2 (debilitated): no match, listed under L only', () => {
+      const e = evaluate({
+        lagna: 'Scorpio 10',
+        planets: { ...LEO.planets, Jupiter: 'Capricorn 2' },
+      });
+      expect(vargottamaIds(e)).toEqual([]);
+      expect(lagnaVerdict(e, 'bhavesh').vargottama).toEqual(['Jupiter']);
+      expect(lagnaVerdict(e, 'karaka').vargottama ?? []).toEqual([]);
+    });
+  });
 });
 
 describe('V3/semantic/periods/children-wording-1 (D5)', () => {
