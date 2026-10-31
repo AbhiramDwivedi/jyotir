@@ -11,7 +11,15 @@ import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { fileURLToPath } from 'node:url';
 import { versesSource } from './verses-source';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
-import type { Graha, IsoDate, SignIndex } from '@jyotir/engine';
+import type {
+  Graha,
+  IsoDate,
+  IsoUtc,
+  PlanetFact,
+  Segmented,
+  SignIndex,
+  TimeSegment,
+} from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import { buildReport, catalog, glossary, renderReportText } from '../src/index.js';
 import { snapshotAt } from '../src/facts/segments.js';
@@ -21,7 +29,7 @@ import { DOMAIN_TIMING_RULES } from '../src/domain/registry.js';
 import { functionalClass, functionalRule } from '../src/timing/period-lines.js';
 import { lintProblems } from './lint.js';
 import { positionsChart } from './positions.js';
-import type { PositionSpec } from './positions.js';
+import type { PositionFacts, PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
 import { repoFile } from './spec-text.js';
@@ -570,6 +578,118 @@ describe('S11: no stock sentences', () => {
             seen.add(k);
           }
         }
+  });
+});
+
+/**
+ * A birth-time window over position charts: each spec holds for an equal share of an hour from
+ * 06:00 UTC, the first at the time given. The dasha is the first chart's.
+ */
+function windowChart(specs: readonly Omit<PositionSpec, 'birth'>[]): ReportFacts {
+  const start = Date.parse('2000-01-01T06:00:00Z');
+  const step = 3_600_000 / specs.length;
+  const t = (i: number) => new Date(start + i * step).toISOString().replace('.000Z', 'Z') as IsoUtc;
+  const charts = specs.map((s, i) => positionsChart({ ...s, birth: t(i) }));
+  const base = charts[0];
+  if (!base) throw new Error('no chart');
+  const spliced = <T>(pick: (c: PositionFacts) => Segmented<T> | undefined): Segmented<T> => {
+    const segs = charts.map((c, i): TimeSegment<T> => {
+      const v = pick(c)?.[0]?.value;
+      if (v === undefined) throw new Error('missing series');
+      return { fromUtc: t(i), toUtc: t(i + 1), value: v };
+    });
+    const [first, ...rest] = segs;
+    if (!first) throw new Error('no segment');
+    return [first, ...rest];
+  };
+  return {
+    ...base,
+    resolved: { ...base.resolved, window: [t(0), t(specs.length)] },
+    lagnaFrame: spliced((c) => c.lagnaFrame),
+    planets: Object.fromEntries(GRAHAS.map((g) => [g, spliced((c) => c.planets[g])])) as Record<
+      Graha,
+      Segmented<PlanetFact>
+    >,
+    vargas: {
+      D7: spliced((c) => c.vargas.D7),
+      D9: spliced((c) => c.vargas.D9),
+      D10: spliced((c) => c.vargas.D10),
+    },
+    aspects: spliced((c) => c.aspects),
+    conjunctions: spliced((c) => c.conjunctions),
+    paksha: spliced((c) => c.paksha),
+  };
+}
+
+describe('R1a S11: an alternative names one varying planet', () => {
+  // Venus with Saturn in Capricorn, Mars with Rahu in Leo, all fixed; only the lagna moves. At
+  // the time given (Pisces lagna) the 7th lord is Mercury, with the Sun. Later in the window: Aries
+  // lagna, 7th lord Venus joined by Saturn; Taurus lagna, 7th lord Mars joined by Rahu. Both
+  // the lord and the companion differ, so the two are said apart, never as "Saturn or Rahu
+  // shares a sign with Venus".
+  const planets = {
+    Sun: 'Sagittarius 5',
+    Moon: 'Gemini 10',
+    Mars: 'Leo 10',
+    Mercury: 'Sagittarius 20',
+    Jupiter: 'Pisces 10',
+    Venus: 'Capricorn 10',
+    Saturn: 'Capricorn 20',
+    Rahu: 'Leo 20',
+  } as const;
+  const r = build(
+    windowChart([
+      { lagna: 'Pisces 25', planets },
+      { lagna: 'Aries 15', planets },
+      { lagna: 'Taurus 5', planets },
+    ]),
+  );
+  const lines = dom(r, 'marriage')
+    .families.filter((f) => f.family === 'bhavesh' && f.frame === 'lagna')
+    .flatMap((f) => f.lines)
+    .filter((l) => l.ruleKey === 'marriage.bhavesh.7th-lord-with-malefic@2');
+  it('says each lord with its own companion', () => {
+    const texts = lines.map((l) => l.text.text);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^At another time within your birth-time range, Saturn shares a sign with Venus, lord of the seventh house from your lagna/,
+        ),
+        expect.stringMatching(
+          /^At another time within your birth-time range, Rahu shares a sign with Mars, lord of the seventh house from your lagna/,
+        ),
+      ]),
+    );
+    for (const x of texts) expect(x).not.toMatch(/ or /);
+  });
+  it('names every lord, and the one companion once, when only the lord varies', () => {
+    // Venus, Jupiter and Rahu in Capricorn: Aries lagna, 7th lord Venus; Virgo lagna, 7th lord
+    // Jupiter; Rahu joins both.
+    const p = {
+      ...planets,
+      Jupiter: 'Capricorn 5',
+      Saturn: 'Libra 10',
+      Rahu: 'Capricorn 20',
+    } as const;
+    const w = build(
+      windowChart([
+        { lagna: 'Pisces 25', planets: p },
+        { lagna: 'Aries 15', planets: p },
+        { lagna: 'Virgo 5', planets: p },
+      ]),
+    );
+    const texts = dom(w, 'marriage')
+      .families.filter((f) => f.family === 'bhavesh' && f.frame === 'lagna')
+      .flatMap((f) => f.lines)
+      .filter((l) => l.ruleKey === 'marriage.bhavesh.7th-lord-with-malefic@2')
+      .map((l) => l.text.text);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^At another time within your birth-time range, Rahu shares a sign with Venus or Jupiter, lord of the seventh house from your lagna/,
+        ),
+      ]),
+    );
   });
 });
 

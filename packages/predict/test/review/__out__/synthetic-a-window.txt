@@ -61,7 +61,7 @@ At the time you gave: mixed. At another time within your birth-time range: no de
 
 #### Lord of the seventh, in the navamsa: Depends on your exact birth time
 At the time you gave: no deciding finding. At another time within your birth-time range: challenging.
-- At another time within your birth-time range, Saturn, lord of the seventh house of your navamsa, is in the sign of an enemy there, in the navamsa. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
+- At another time within your birth-time range, Saturn or Jupiter, lord of the seventh house of your navamsa, is in the sign of an enemy there, in the navamsa. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
 - At another time within your birth-time range, Mars, lord of the seventh house of your navamsa, is debilitated there, in the navamsa. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
 
 ## Personality and constitution: Asks for patience and care
@@ -144,7 +144,7 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 #### Lord of the tenth, from the lagna: Favourable
 - Depending on your exact birth time, Jupiter, lord of the tenth house from your lagna, is in its own sign. Parashara says a strong tenth lord, in its own sign or exalted, gives a good name and good works (BPHS 21.2).
 - Depending on your exact birth time, Jupiter, lord of the tenth house from your lagna, sits in the seventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.115). (already outweighed by the finding above)
-- At another time within your birth-time range, Saturn, lord of the tenth house from your lagna, sits in the eleventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.119).
+- At another time within your birth-time range, Saturn or Mars, lord of the tenth house from your lagna, sits in the eleventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.119).
 - At another time within your birth-time range, Saturn, lord of the tenth house from your lagna, shares a sign with a malefic. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.
 - At another time within your birth-time range, Mars, lord of the tenth house from your lagna, shares a sign with a benefic. Parashara reads a tenth lord with a benefic beside it as bringing steady gain in work (BPHS 21.4).
 
@@ -243,7 +243,7 @@ At the time you gave: favourable. At another time within your birth-time range: 
 
 #### Lords of the houses of wealth and gains, from the lagna: Depends on your exact birth time
 At the time you gave: no deciding finding. At another time within your birth-time range: favourable.
-- At another time within your birth-time range, Jupiter, lord of your eleventh house from your lagna, is in its own sign. Parashara says an exalted eleventh lord gives much gain (BPHS 22.2), and we count its own sign the same way.
+- At another time within your birth-time range, Jupiter or Venus, lord of your eleventh house from your lagna, is in its own sign. Parashara says an exalted eleventh lord gives much gain (BPHS 22.2), and we count its own sign the same way.
 - At another time within your birth-time range, Venus, lord of your eleventh house, sits in the eleventh house from your lagna, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2).
 
 #### Jupiter, karaka of wealth, in the birth chart: Depends on your exact birth time

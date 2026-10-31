@@ -533,7 +533,9 @@ function dropLordAsOccupant(spec: DomainSpec, lines: readonly FindingLine[]): Fi
  * R1a S11: findings of one rule that hold only at another time within the birth-time window,
  * differing only in the planet, are brought together and said once: "At another time within your birth-time
  * range, the Sun, Rahu or Mars occupies ...". Lines with a BPHS 3.11 nature reason, or whose text
- * selects on the planet itself, stay separate.
+ * selects on the planet itself, stay separate. Only one named planet may vary within a run: the
+ * subject, or the companion of a text that names it; "Saturn or Rahu shares a sign with Venus"
+ * would pair each companion with the wrong lord.
  */
 function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): FindingLine[] {
   // Findings of one rule are brought together, in the order each rule first appears.
@@ -571,29 +573,57 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
       ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
     return Object.keys(x).every((k) => skip.has(k) || x[k] === y[k]);
   };
+  // The named planet slots in which a line differs from the run's first line.
+  const varying = (a: FindingLine, b: FindingLine): string[] => {
+    const slots: string[] = [];
+    if (a.match.baseFacts[0].graha !== b.match.baseFacts[0].graha) slots.push('subject');
+    if (namesCompanion(cat, a.ruleKey) && companionOf(a.match) !== companionOf(b.match))
+      slots.push('companion');
+    return slots;
+  };
   const out: FindingLine[] = [];
   for (let i = 0; i < lines.length;) {
     const first = lines[i];
     if (!first) break;
     let j = i + 1;
-    while (j < lines.length && same(first, lines[j] as FindingLine)) j++;
+    const slots = new Set<string>();
+    while (j < lines.length) {
+      const next = lines[j] as FindingLine;
+      if (!same(first, next)) break;
+      const more = new Set([...slots, ...varying(first, next)]);
+      if (more.size > 1) break;
+      more.forEach((v) => slots.add(v));
+      j++;
+    }
     const run = lines.slice(i, j);
     const later = LATER.get(first);
     if (run.length > 1 && later) {
+      // The slot that does not vary names one planet, once.
       const names = listOf(
-        run.map((l) => grahaName(l.match.baseFacts[0].graha)),
+        [...new Set(run.map((l) => grahaName(l.match.baseFacts[0].graha)))],
         'or',
       );
       const companions = listOf(
-        run.map((l) => {
-          const c = companionOf(l.match);
-          return c === undefined ? '' : grahaName(c);
-        }),
+        [
+          ...new Set(
+            run.map((l) => {
+              const c = companionOf(l.match);
+              return c === undefined ? '' : grahaName(c);
+            }),
+          ),
+        ],
         'or',
       );
+      // Where every line's lord is its subject (a lord rule, or a rule without a lord fact),
+      // the lord varies with the subject.
+      const lordIsSubject = run.every((l) => {
+        const a = LATER.get(l)?.args;
+        return a !== undefined && a.lordKey === a.grahaKey;
+      });
       const named = {
         graha: names,
         Graha: capitalise(names),
+        ...(lordIsSubject ? { lord: names, Lord: capitalise(names) } : {}),
         companion: companions,
         Companion: capitalise(companions),
       };
