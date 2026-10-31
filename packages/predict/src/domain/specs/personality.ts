@@ -6,8 +6,8 @@ export const PERSONALITY: DomainSpec = {
   domain: 'personality',
   houses: [1],
   karakas: ['Sun', 'Moon'], // BPHS 32.34 (Sun), BJ 2.1 (Moon, the mind)
-  // Section 7.2: one ladder over the Sun and the Moon until review-M6a O14 lands.
-  karakaMode: 'ladder',
+  // Section 2.4 (owner O14): each kāraka is combined on its own, then the slots merge.
+  karakaMode: 'per-karaka',
   counting: 'base-fact',
   frames: ['lagna', 'moon'],
   table: PERSONALITY_TABLE,
