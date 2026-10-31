@@ -6,6 +6,9 @@
  * `contentVersion` is set in exactly one file (report.json; catalog() throws on a second).
  */
 import enGlossary from '../../content/en/glossary.json';
+import enEducationReport from '../../content/en/education/report.json';
+import enEducationRows from '../../content/en/education/rows.json';
+import enEducationRules from '../../content/en/education/rules.json';
 import enReport from '../../content/en/report.json';
 import enMarriageReport from '../../content/en/marriage/report.json';
 import enPersonalityReport from '../../content/en/personality/report.json';
@@ -41,7 +44,16 @@ export interface GlossaryFile {
 }
 
 export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[]>> = {
-  en: [enRows, enRules, enReport, enMarriageReport, enPersonalityReport],
+  en: [
+    enRows,
+    enRules,
+    enReport,
+    enMarriageReport,
+    enPersonalityReport,
+    enEducationRows,
+    enEducationRules,
+    enEducationReport,
+  ],
 };
 
 export const GLOSSARY_FILES: Readonly<Record<ContentLocale, readonly GlossaryFile[]>> = {
