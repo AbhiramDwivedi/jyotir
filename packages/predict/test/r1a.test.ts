@@ -74,6 +74,9 @@ const SWEEP: readonly AssembledReport[] = (() => {
 })();
 const ALL: readonly AssembledReport[] = [...REVIEW.values(), ...SWEEP];
 const periodLines = (r: AssembledReport) => r.timing.flatMap((t) => t.lines);
+/** One domain's period lines: the 7th-house leans and Venus's verse are marriage's own. */
+const marriageLines = (r: AssembledReport) =>
+  r.timing.filter((t) => t.domain === 'marriage').flatMap((t) => t.lines);
 
 // ------------------------------------------------------------ S1, S2, S6, N5: the periods
 
@@ -88,7 +91,7 @@ describe('S1: every period ruler’s strength is weighed, and both sides are nam
   });
 
   it('Delhi 1974-12-03 09:18: Saturn in the seventh counts against its periods', () => {
-    const sat = periodLines(rev('synthetic-b')).filter((l) => l.window.period.lord === 'Saturn');
+    const sat = marriageLines(rev('synthetic-b')).filter((l) => l.window.period.lord === 'Saturn');
     expect(sat.length).toBeGreaterThan(0);
     for (const l of sat) {
       expect(l.window.direction).toBe('mixed');
@@ -199,7 +202,15 @@ describe('S2: the period line states the actual houses and rule', () => {
 });
 
 describe('S6: a period line’s Why? opens the verse the line cites', () => {
-  const RECORD_SOURCES = (key: string): string[] =>
+  const sourcesRead = new Map<string, string[]>();
+  const RECORD_SOURCES = (key: string): string[] => {
+    const known = sourcesRead.get(key);
+    if (known) return known;
+    const read = readSources(key);
+    sourcesRead.set(key, read);
+    return read;
+  };
+  const readSources = (key: string): string[] =>
     (
       JSON.parse(
         readFileSync(
@@ -213,7 +224,7 @@ describe('S6: a period line’s Why? opens the verse the line cites', () => {
     );
 
   it('combust Venus opens BPHS 60.1, not 32.34', () => {
-    const venus = periodLines(rev('tendulkar')).filter((l) => l.window.period.lord === 'Venus');
+    const venus = marriageLines(rev('tendulkar')).filter((l) => l.window.period.lord === 'Venus');
     expect(venus.length).toBeGreaterThan(0);
     for (const l of venus) {
       expect(l.why.text).toMatch(/\(BPHS 60\.1\)/);

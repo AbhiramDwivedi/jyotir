@@ -33,7 +33,7 @@ const row = (code: string, lagnaAvailable = true): string => {
     inputs: { B: S(code[0] ?? ''), L: S(code[1] ?? ''), K: S(code[2] ?? ''), Y: S(code[3] ?? '') },
   };
   const r = decide(HEALTH_TABLE, ctx);
-  if (!r.ok) throw new Error(r.diagnostics[0]?.message);
+  if (!r.ok) throw new Error(r.diagnostics[0].message);
   return r.value.row.id;
 };
 
@@ -81,33 +81,70 @@ const fam = (e: DomainEvaluation, family: string) =>
 const keys = (ms: readonly RuleMatch[] | undefined): string[] => (ms ?? []).map(ruleKey);
 
 describe('table-level fixtures (16.3)', () => {
-  it('V3/semantic/health/unknown-time-1', () => expect(row('nfnf', false)).toBe('HLT-00'));
-  it('V3/semantic/health/known-time-silent-1', () => expect(row('nnnn')).toBe('HLT-97'));
-  it('V3/semantic/health/unknown-time-insufficient-1', () =>
-    expect(row('ifnf', false)).toBe('HLT-00'));
-  it('V3/semantic/health/insufficient-1', () => expect(row('ifnf')).toBe('HLT-01'));
-  it('V3/semantic/health/bhava-silent-1', () => expect(row('nfnf')).toBe('HLT-02'));
-  it('V3/semantic/health/insufficient-karaka-1', () => expect(row('nnin')).toBe('HLT-01'));
-  it('V3/semantic/health/yoga-lord-mixed-karaka-1', () => expect(row('nfmf')).toBe('HLT-02'));
-  it('V3/semantic/health/yoga-challenging-bhava-against-1', () =>
-    expect(row('fcnc')).toBe('HLT-99'));
+  it('V3/semantic/health/unknown-time-1', () => {
+    expect(row('nfnf', false)).toBe('HLT-00');
+  });
+  it('V3/semantic/health/known-time-silent-1', () => {
+    expect(row('nnnn')).toBe('HLT-97');
+  });
+  it('V3/semantic/health/unknown-time-insufficient-1', () => {
+    expect(row('ifnf', false)).toBe('HLT-00');
+  });
+  it('V3/semantic/health/insufficient-1', () => {
+    expect(row('ifnf')).toBe('HLT-01');
+  });
+  it('V3/semantic/health/bhava-silent-1', () => {
+    expect(row('nfnf')).toBe('HLT-02');
+  });
+  it('V3/semantic/health/insufficient-karaka-1', () => {
+    expect(row('nnin')).toBe('HLT-01');
+  });
+  it('V3/semantic/health/yoga-lord-mixed-karaka-1', () => {
+    expect(row('nfmf')).toBe('HLT-02');
+  });
+  it('V3/semantic/health/yoga-challenging-bhava-against-1', () => {
+    expect(row('fcnc')).toBe('HLT-99');
+  });
   it('V3/semantic/health/yoga-challenging-mixed-karaka-1', () => {
     expect(row('ncnc')).toBe('HLT-03');
     expect(row('ccmc')).toBe('HLT-03');
   });
-  it('V3/semantic/health/all-silent-1', () => expect(row('nnnn')).toBe('HLT-97'));
-  it('V3/semantic/health/karaka-only-1', () => expect(row('nnfn')).toBe('HLT-98'));
-  it('V3/semantic/health/karaka-mixed-only-1', () => expect(row('nnmn')).toBe('HLT-99'));
-  it('V3/semantic/health/lean-1', () => expect(row('ffnn')).toBe('HLT-98'));
-  it('V3/semantic/health/lean-mixed-karaka-1', () => expect(row('fnmn')).toBe('HLT-99'));
-  it('V3/semantic/health/yoga-without-lord-1', () => expect(row('nnnf')).toBe('HLT-98'));
-  it('V3/semantic/health/lean-challenging-1', () => expect(row('cnnn')).toBe('HLT-98c'));
-  it('V3/semantic/health/lean-challenging-against-1', () => expect(row('cnfn')).toBe('HLT-99'));
-  it('V3/semantic/health/yoga-karaka-challenging-1', () => expect(row('nncc')).toBe('HLT-98c'));
-  it('V3/semantic/health/contradiction-1', () => expect(row('ncnf')).toBe('HLT-99'));
-  it('V3/semantic/health/mixed-karaka-not-contradiction-1', () =>
-    expect(row('nfmf')).toBe('HLT-02'));
-  it('V3/semantic/health/karaka-against-1', () => expect(row('nfcf')).toBe('HLT-99'));
+  it('V3/semantic/health/all-silent-1', () => {
+    expect(row('nnnn')).toBe('HLT-97');
+  });
+  it('V3/semantic/health/karaka-only-1', () => {
+    expect(row('nnfn')).toBe('HLT-98');
+  });
+  it('V3/semantic/health/karaka-mixed-only-1', () => {
+    expect(row('nnmn')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/lean-1', () => {
+    expect(row('ffnn')).toBe('HLT-98');
+  });
+  it('V3/semantic/health/lean-mixed-karaka-1', () => {
+    expect(row('fnmn')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/yoga-without-lord-1', () => {
+    expect(row('nnnf')).toBe('HLT-98');
+  });
+  it('V3/semantic/health/lean-challenging-1', () => {
+    expect(row('cnnn')).toBe('HLT-98c');
+  });
+  it('V3/semantic/health/lean-challenging-against-1', () => {
+    expect(row('cnfn')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/yoga-karaka-challenging-1', () => {
+    expect(row('nncc')).toBe('HLT-98c');
+  });
+  it('V3/semantic/health/contradiction-1', () => {
+    expect(row('ncnf')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/mixed-karaka-not-contradiction-1', () => {
+    expect(row('nfmf')).toBe('HLT-02');
+  });
+  it('V3/semantic/health/karaka-against-1', () => {
+    expect(row('nfcf')).toBe('HLT-99');
+  });
 });
 
 describe('chart fixtures (16.3)', () => {

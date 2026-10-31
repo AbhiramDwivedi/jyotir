@@ -79,6 +79,28 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "787-789",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "16"
+      },
+      "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 787-789): «भावं न वीक्षते सम्यक् सुप्तो वृद्धोमृतोऽथवा पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् १६». e-text 'वृद्धोमृतोऽथवा' divided as 'वृद्धो मृतोऽथवा'",
+      "uncertainReadings": ["'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"],
+      "translationEn": "— or does not aspect the house properly, or is asleep, old or \"dead\" [avasthas], or afflicted: declare surely that the results of that house are lost.",
+      "translationShownEn": "— declare surely that the results of that house are lost when [its lord] is afflicted.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "2405-2412",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"

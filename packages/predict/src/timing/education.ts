@@ -24,7 +24,7 @@ export const EDUCATION_TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_EDUCATION_KARAKA,
     family: 'karaka',
     provenanceRef: draftRef('education.karaka.dasha-of-karaka', 'BPHS', '70.3'),
-    cites: ['BPHS 70.3', 'BPHS 3.13', 'PD 15.15', 'BJ 20.11'],
+    cites: ['BPHS 70.3', 'BPHS 3.13', 'BJ 20.11'],
   },
 ];
 

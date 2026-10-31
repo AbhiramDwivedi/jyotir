@@ -305,10 +305,12 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The period of the planet that rules or occupies your second house is when money matters come forward. Whether it reads as supported or as asking patience weighs the planet’s role for your rising sign, the house it sits in and its company; this weighing is ours, drawn from Parashara’s chapter on periods, which gives the method but no verse for the second lord.',
+    shown: { 'BPHS 11.16': AFFLICTED_11_16 },
     sources: [
       'BPHS 48.18-20',
       'BPHS 48.8',
       'BPHS 48.12',
+      'BPHS 11.16',
       'BPHS 32.35-37',
       'BPHS 34.2',
       'BPHS 34.3-4',
@@ -323,10 +325,12 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The period of the planet that rules or occupies your eleventh house is when income and gains come forward. Parashara adds that in the eleventh lord’s period gains may meet obstruction, which we carry as a caution on every such period; the wording rests on one reading of the verse and is open to review.',
+    shown: { 'BPHS 11.16': AFFLICTED_11_16 },
     sources: [
       'BPHS 48.7',
       'BPHS 48.8',
       'BPHS 48.12',
+      'BPHS 11.16',
       'BPHS 48.18-20',
       'BPHS 32.35-37',
       'BPHS 34.2',

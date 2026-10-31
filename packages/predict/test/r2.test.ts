@@ -186,8 +186,12 @@ describe('R2 "What this means for you"', () => {
           expect(says, i.text.text).toBe(unsure(i) && !hasLead);
         }
       }
-    // synthetic-a-window: every deciding finding of both domains holds over part of the window
-    for (const d of rev('synthetic-a-window').domains) expect(d.impact[0]?.text.text).toBe(LEAD);
+    // synthetic-a-window: every deciding finding of marriage and personality holds over part of
+    // the window (the M6a domains' findings there need not, and the loop above covers them)
+    for (const d of rev('synthetic-a-window').domains.filter((x) =>
+      ['marriage', 'personality'].includes(x.domain),
+    ))
+      expect(d.impact[0]?.text.text, d.domain).toBe(LEAD);
     expect(leads).toBeGreaterThan(0);
     expect(prefixed + leads).toBeGreaterThan(0);
   });

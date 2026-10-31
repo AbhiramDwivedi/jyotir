@@ -4,7 +4,7 @@
   "entries": [
     {
       "id": "bridge.role.education",
-      "text": "{rule, select, lordown {lord of {frame, select, moon {the fifth house counted from your Moon sign} other {your fifth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} karaka {{grahaKey, select, Jupiter {the planet of knowledge} Mercury {the planet of learning} other {a planet of learning}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} other {a planet}}",
+      "text": "{rule, select, lordown {lord of {frame, select, moon {the fifth house counted from your Moon sign} other {your fifth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} karaka {{grahaKey, select, Jupiter {the planet of knowledge} Mercury {the planet of learning} other {a planet of learning}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} karakastrong {{grahaKey, select, Jupiter {the planet of knowledge} Mercury {the planet of learning} other {a planet of learning}} with a benefic beside it} vargottama {a lord in the same sign in the navamsa as in the birth chart} other {a planet}}",
       "status": "draft",
       "sourceRefs": []
     },

@@ -4,13 +4,13 @@
   "entries": [
     {
       "id": "bridge.role.career",
-      "text": "{rule, select, lordown {lord of {frame, select, D10 {the tenth house of your dashamsa} moon {the tenth house counted from your Moon} other {your tenth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordgood {lord of your tenth house placed in a house Parashara counts as good for it} lordstrong {lord of your tenth house with a benefic beside it} karaka {a karaka of work {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a planet in the same sign in the navamsa as in the birth chart} yoga {a lord named in one of Parashara's combinations for the tenth house} other {a planet}}",
+      "text": "{rule, select, lordown {lord of {frame, select, D10 {the tenth house of your dashamsa} moon {the tenth house counted from your Moon} other {your tenth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordgood {lord of your tenth house placed in a house Parashara counts as good for it} lordstrong {lord of your tenth house with a benefic beside it} karaka {a karaka of work {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} karakastrong {a karaka of work with a benefic beside it} vargottama {a planet in the same sign in the navamsa as in the birth chart} yoga {a lord named in one of Parashara's combinations for the tenth house} other {a planet}}",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "summary.part.career",
-      "text": "{part, select, B {your tenth house} L {the lord of your tenth house} Y {the combinations that bear on your tenth house} K {the four karakas (the Sun, Mercury, Jupiter and Saturn)} KSun {the Sun (a karaka of work)} KMercury {Mercury (a karaka of work)} KJupiter {Jupiter (a karaka of work)} KSaturn {Saturn (a karaka of work)} N {your dashamsa} other {}}",
+      "text": "{part, select, B {your tenth house} L {your tenth lord} Y {your tenth-house combinations} K {the four karakas (the Sun, Mercury, Jupiter and Saturn)} KSun {the Sun (a karaka)} KMercury {Mercury (a karaka)} KJupiter {Jupiter (a karaka)} KSaturn {Saturn (a karaka)} N {your dashamsa} other {}}",
       "status": "draft",
       "sourceRefs": []
     },

@@ -59,7 +59,9 @@ describe('health provenance reader text', () => {
     return out;
   };
 
-  it('has health files', () => expect(files.length).toBeGreaterThan(0));
+  it('has health files', () => {
+    expect(files.length).toBeGreaterThan(0);
+  });
   it.each(files)('%s has no forbidden term', (f) => {
     for (const s of strings(JSON.parse(readFileSync(dir + f, 'utf8'))))
       expect(FORBIDDEN.exec(s), `${f}: ${s}`).toBeNull();

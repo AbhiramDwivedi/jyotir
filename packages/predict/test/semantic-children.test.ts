@@ -15,6 +15,13 @@ import type { ChartSpec } from './helpers.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 
+/** The first element of a list the test has just checked is not empty. */
+const only = <T>(xs: readonly T[]): T => {
+  const [x] = xs;
+  if (x === undefined) throw new Error('empty list');
+  return x;
+};
+
 const S = (s: string): FamilyState =>
   ({ f: 'favourable', c: 'challenging', m: 'mixed', n: 'n/a', i: 'insufficient' })[
     s
@@ -187,7 +194,7 @@ describe('V3/semantic/counting (children share of section 16.6)', () => {
     expect(b.state).toBe('n/a');
     const moved = b.countedUnder ?? [];
     expect(moved.map((m) => m.ruleId)).toEqual(['children.bhava.benefic-in-5th']);
-    const by = e.stated.countedUnderBy.get(countedUnderKey(moved[0]!));
+    const by = e.stated.countedUnderBy.get(countedUnderKey(only(moved)));
     expect(by?.family).toBe('bhavesh');
     expect(by?.match.ruleId).toBe('children.bhavesh.5th-lord-in-5th-kendra-or-trikona');
   });
@@ -209,7 +216,7 @@ describe('V3/semantic/counting (children share of section 16.6)', () => {
     const moved = b.countedUnder ?? [];
     expect(moved.map((m) => m.ruleId)).toEqual(['children.bhava.benefic-in-5th']);
     expect(moved[0]?.baseFacts[0]?.graha).toBe('Venus');
-    const by = e.stated.countedUnderBy.get(countedUnderKey(moved[0]!));
+    const by = e.stated.countedUnderBy.get(countedUnderKey(only(moved)));
     expect(by?.family).toBe('karaka');
     expect(by?.match.ruleId).toBe('children.karaka.benefic-in-5th-from-jupiter');
   });

@@ -24,6 +24,7 @@ export const CAREER: DomainSpec = {
       'career.bhavesh.10th-lord-in-good-house@1': 'lordgood',
       'career.bhavesh.10th-lord-with-benefic@1': 'lordstrong',
       'career.karaka.dignified@1': 'karaka',
+      'career.karaka.with-benefic@1': 'karakastrong',
       'career.bhavesh.vargottama@1': 'vargottama',
       'career.karaka.vargottama@1': 'vargottama',
       'career.yoga.10th-and-lagna-lords-exchange@1': 'yoga',

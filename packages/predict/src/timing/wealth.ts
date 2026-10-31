@@ -20,19 +20,19 @@ export const TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_2ND_LORD,
     family: 'bhava',
     provenanceRef: draftRef('wealth.bhava.dasha-of-2nd-lord-or-occupant', 'BPHS', '48.18b-20'),
-    cites: ['BPHS 48.8', 'BPHS 48.12', 'BPHS 48.18-20'],
+    cites: ['BPHS 48.8', 'BPHS 48.12', 'BPHS 11.16', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_11TH_LORD,
     family: 'bhava',
     provenanceRef: draftRef('wealth.bhava.dasha-of-11th-lord-or-occupant', 'BPHS', '48.7a'),
-    cites: ['BPHS 48.7', 'BPHS 48.8', 'BPHS 48.12', 'BPHS 48.18-20'],
+    cites: ['BPHS 48.7a', 'BPHS 48.8', 'BPHS 48.12', 'BPHS 11.16', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_JUPITER,
     family: 'karaka',
     provenanceRef: draftRef('wealth.karaka.dasha-of-jupiter', 'BPHS', '32.34'),
-    cites: ['BPHS 32.34', 'BPHS 70.3'],
+    cites: ['BPHS 32.34', 'BPHS 70.3', 'BJ 20.11'],
   },
 ];
 

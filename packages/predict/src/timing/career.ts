@@ -21,13 +21,13 @@ export const TIMING_RULES: readonly TimingRule[] = [
     key: DASHA_OF_10TH_LORD,
     family: 'bhava',
     provenanceRef: draftRef('career.bhava.dasha-of-10th-lord-or-occupant', 'BPHS', '48.6'),
-    cites: ['BPHS 48.6', 'BPHS 48.9', 'BPHS 48.17-18', 'BPHS 48.18-20', 'BJ 20.11'],
+    cites: ['BPHS 48.6', 'BPHS 48.9', 'BPHS 48.17b-18a', 'BPHS 48.18b-20', 'BJ 20.11'],
   },
   {
     key: DASHA_OF_CAREER_KARAKA,
     family: 'karaka',
     provenanceRef: draftRef('career.karaka.dasha-of-karaka', 'BPHS', '32.34'),
-    cites: ['BPHS 32.34', 'BPHS 70.2', 'BPHS 48.9', 'BPHS 48.17-18', 'BJ 20.11'],
+    cites: ['BPHS 32.34', 'BPHS 70.2b', 'BPHS 48.9', 'BPHS 48.17b-18a', 'BJ 20.11'],
   },
 ];
 

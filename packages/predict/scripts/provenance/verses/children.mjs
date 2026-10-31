@@ -15,13 +15,10 @@ export const VERSES = {
     chapter: 6,
     verse: '10',
     lines: '402-403',
-    verbatim:
-      'सप्तांशपास्त्वोजगृहे गणनीया निजेशतः युग्मराशौ तु विज्ञेयाः सप्तमर्क्षादिनायकात् १०',
+    verbatim: 'सप्तांशपास्त्वोजगृहे गणनीया निजेशतः युग्मराशौ तु विज्ञेयाः सप्तमर्क्षादिनायकात् १०',
     sa: 'सप्तांशपास्त्वोजगृहे गणनीया निजेशतः । युग्मराशौ तु विज्ञेयाः सप्तमर्क्षादिनायकात् ॥',
     normalisation: 'daṇḍas added; no letters changed',
-    uncertain: [
-      'the verse gives no arc; 30 degrees divided by 7 is implied by the name saptāṃśa',
-    ],
+    uncertain: ['the verse gives no arc; 30 degrees divided by 7 is implied by the name saptāṃśa'],
     en: 'In an odd sign the lords of the saptāṃśas are counted from its own lord; in an even sign they are to be known from the lord of the 7th sign onward.',
   },
   'BPHS 7.2': {
@@ -36,27 +33,13 @@ export const VERSES = {
     uncertain: [],
     en: 'In the dreṣkāṇa, happiness from siblings; in the turyāṃśa, consideration of fortune; in the saptamāṃśa, consideration of sons, grandsons and the like.',
   },
-  'BPHS 11.6': {
-    src: BPHS,
-    chapter: 11,
-    verse: '6',
-    lines: '764-766',
-    verbatim:
-      'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः ६',
-    sa: 'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥',
-    normalisation: "e-text 'भ्रांश' read as 'भ्रंश'; daṇḍas added",
-    uncertain: [
-      "'भ्रंश' (loss of kingdom): the e-text reading 'भ्रांश' is emended",
-      "'प्रबन्धकम्' (the working of the intellect): sense uncertain",
-    ],
-    en: 'Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.',
-  },
   'BPHS 16.1': {
     src: BPHS,
     chapter: 16,
     verse: '1b-2a',
     lines: '925-929',
-    verbatim: 'लग्नपे सुतभावस्थे सुतपे च सुते स्थिते केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत्',
+    verbatim:
+      'लग्नपे सुतभावस्थे सुतपे च सुते स्थिते केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत्',
     sa: 'लग्नपे सुतभावस्थे सुतपे च सुते स्थिते । केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत् ॥',
     normalisation:
       'daṇḍas added; no letters changed. Only the clause 16.1b-2a is stored: the second half of verse 2 (the e-text lines 925-929 span both verses) is not used and not stored',
@@ -99,8 +82,7 @@ export const VERSES = {
     chapter: 16,
     verse: '12',
     lines: '949-951',
-    verbatim:
-      'सुते ज्ञजीवश्क्रुऐ\\!श्च सबलैरवलोकिते भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते १२',
+    verbatim: 'सुते ज्ञजीवश्क्रुऐ\\!श्च सबलैरवलोकिते भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते १२',
     sa: 'सुते ज्ञजीवशुक्रैश्च सबलैरवलोकिते । भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते ॥',
     normalisation: "e-text 'श्क्रुऐ\\!श्च' read as 'शुक्रैश्च'; daṇḍas added",
     uncertain: [
@@ -147,25 +129,12 @@ export const VERSES = {
     uncertain: [],
     en: 'With the 5th lord in the 7th, the person is honoured, endowed with all dharma, possessed of happiness from sons and the like, and given to helping others.',
   },
-  'BPHS 24.57': {
-    src: BPHS,
-    chapter: 24,
-    verse: '57',
-    lines: '1517-1519',
-    verbatim:
-      'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ५७',
-    sa: 'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥',
-    normalisation: 'daṇḍas added; no letters changed',
-    uncertain: [],
-    en: 'With the 5th lord in the 9th, the son becomes a king or like one; or he himself is an author, famous, the lamp of the family.',
-  },
   'BPHS 32.33': {
     src: BPHS,
     chapter: 32,
     verse: '33',
     lines: '2401-2402',
-    verbatim:
-      'सुते सुतं विजानीयात् पत्नीं सप्तमभावतः सुतभवे ग्रहो यः स्यात् सोऽपि कारक उच्यते ३३',
+    verbatim: 'सुते सुतं विजानीयात् पत्नीं सप्तमभावतः सुतभवे ग्रहो यः स्यात् सोऽपि कारक उच्यते ३३',
     sa: 'सुते सुतं विजानीयात् पत्नीं सप्तमभावतः । सुतभावे ग्रहो यः स्यात् सोऽपि कारक उच्यते ॥',
     normalisation: "e-text 'सुतभवे' read as 'सुतभावे'; daṇḍas added",
     uncertain: [
@@ -173,18 +142,6 @@ export const VERSES = {
       'the second half (a planet in the 5th is also called a kāraka) is not used',
     ],
     en: 'Know the son from the 5th, the wife from the 7th house; a planet that is in the 5th is also called a kāraka.',
-  },
-  'BPHS 48.4': {
-    src: BPHS,
-    chapter: 48,
-    verse: '4',
-    lines: '4647',
-    verbatim: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
-    sa: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
-    normalisation:
-      'no letters changed. Only 48.4a is stored; 48.4b (the 6th lord) carries content that is never used',
-    uncertain: [],
-    en: 'In the ripening [period] of the 5th lord, gain of learning and happiness from children.',
   },
 };
 
@@ -197,7 +154,6 @@ export const SHOWN = {
     en: '… in the saptamāṃśa, consideration of sons, grandsons and the like.',
     omitted: true,
   },
-  'BPHS 11.6': { en: '… sons … the wise see from the 5th house.', omitted: true },
   'BPHS 16.1': {
     en: 'The 5th lord in the 5th, or placed in a kendra or a trikoṇa: one should declare full happiness from children.',
     omitted: true,
@@ -223,13 +179,5 @@ export const SHOWN = {
     en: 'With the 5th lord in the 7th, the person is … possessed of happiness from sons and the like …',
     omitted: true,
   },
-  'BPHS 24.57': {
-    en: 'With the 5th lord in the 9th, the son becomes a king or like one …',
-    omitted: true,
-  },
   'BPHS 32.33': { en: 'Know the son from the 5th …', omitted: true },
-  'BPHS 48.4': {
-    en: 'In the ripening [period] of the 5th lord … happiness from children.',
-    omitted: true,
-  },
 };

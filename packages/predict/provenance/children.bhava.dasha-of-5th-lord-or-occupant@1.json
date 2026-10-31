@@ -19,10 +19,10 @@
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 48,
-        "verse": "4"
+        "verse": "4a"
       },
-      "verseSa": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्",
-      "normalisation": "E-text verbatim (lines 4647): «पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्». no letters changed. Only 48.4a is stored; 48.4b (the 6th lord) carries content that is never used",
+      "verseSa": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।",
+      "normalisation": "E-text verbatim (lines 4647): «पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्». daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is the 6th lord's period and is never used",
       "uncertainReadings": [],
       "translationEn": "In the ripening [period] of the 5th lord, gain of learning and happiness from children.",
       "translationShownEn": "In the ripening [period] of the 5th lord … happiness from children.",

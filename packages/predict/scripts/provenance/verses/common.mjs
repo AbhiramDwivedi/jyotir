@@ -25,6 +25,21 @@ export const VERSES = {
     uncertain: [],
     en: 'Body, appearance, knowledge, complexion, strength and weakness, happiness, sorrow and one’s nature: let one examine these from the lagna.',
   },
+  'BPHS 11.6': {
+    src: BPHS,
+    chapter: 11,
+    verse: '6',
+    lines: '764-766',
+    verbatim:
+      'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः ६',
+    sa: 'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥',
+    normalisation: "e-text 'भ्रांश' read as 'भ्रंश'; daṇḍas added",
+    uncertain: [
+      "'भ्रंश' (loss of kingdom): the e-text reading 'भ्रांश' is emended",
+      "'प्रबन्धकम्' (the working of the intellect): sense uncertain",
+    ],
+    en: 'Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.',
+  },
   'BPHS 11.8': {
     src: BPHS,
     chapter: 11,
@@ -59,6 +74,30 @@ export const VERSES = {
     uncertain: [],
     en: 'In the same way the wise should always declare results from the Moon too.',
   },
+  'BPHS 24.57': {
+    src: BPHS,
+    chapter: 24,
+    verse: '57',
+    lines: '1517-1519',
+    verbatim:
+      'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ५७',
+    sa: 'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥',
+    normalisation: 'daṇḍas added; no letters changed',
+    uncertain: [],
+    en: 'With the 5th lord in the 9th, the son becomes a king or like one; or he himself is an author, famous, the lamp of the family.',
+  },
+  'BPHS 24.113': {
+    src: BPHS,
+    chapter: 24,
+    verse: '113',
+    lines: '1647-1648',
+    verbatim: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः सर्वदा हृर्षसंयुक्तो धनवान् पुत्रवानपि ११३',
+    sa: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । सर्वदा हर्षसंयुक्तो धनवान् पुत्रवानपि ॥',
+    normalisation: "e-text 'हृर्ष' read as 'हर्ष'; daṇḍas added",
+    uncertain: [],
+    en: 'The lord of the 10th in the 5th: endowed with all learning, always joyful, wealthy, with sons too.',
+    retrieved: '2026-10-31',
+  },
   'BPHS 32.34': {
     src: BPHS,
     chapter: 32,
@@ -72,6 +111,18 @@ export const VERSES = {
       "'भवकारकाः' / 'भावकारकाः': the metre allows either; the sense (house karakas) needs bhava",
     ],
     en: 'The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12].',
+  },
+  'BPHS 48.4': {
+    src: BPHS,
+    chapter: 48,
+    verse: '4a',
+    lines: '4647',
+    verbatim: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
+    sa: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।',
+    normalisation:
+      "daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is the 6th lord's period and is never used",
+    uncertain: [],
+    en: 'In the ripening [period] of the 5th lord, gain of learning and happiness from children.',
   },
   'BJ 1.14': {
     src: BJ,

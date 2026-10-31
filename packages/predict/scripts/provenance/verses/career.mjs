@@ -184,18 +184,6 @@ export const VERSES = {
     en: 'The lord of the 10th in the 4th: happy, devoted to the mother’s welfare, owner of vehicles, land and house, virtuous, wealthy too.',
     retrieved: '2026-10-31',
   },
-  'BPHS 24.113': {
-    src: BPHS,
-    chapter: 24,
-    verse: '113',
-    lines: '1647-1648',
-    verbatim: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः सर्वदा हृर्षसंयुक्तो धनवान् पुत्रवानपि',
-    sa: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । सर्वदा हर्षसंयुक्तो धनवान् पुत्रवानपि ॥',
-    normalisation: "e-text 'हृर्ष' read as 'हर्ष'; daṇḍas added",
-    uncertain: [],
-    en: 'The lord of the 10th in the 5th: endowed with all learning, always joyful, wealthy, with sons too.',
-    retrieved: '2026-10-31',
-  },
   'BPHS 24.114': {
     src: BPHS,
     chapter: 24,

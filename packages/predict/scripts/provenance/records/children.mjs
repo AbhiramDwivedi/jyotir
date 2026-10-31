@@ -1,6 +1,10 @@
 /** The children provenance records (M6a, decision-tables.md section 14; see ../records.mjs). */
 import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
 
+/** What Why? shows of BPHS 11.6, which education shares: only the clause on children. */
+const SONS_11_6 = {
+  'BPHS 11.6': { en: '… sons … the wise see from the 5th house.', omitted: true },
+};
 const SHOWN_32_23 = {
   'BPHS 32.23': { en: '… the child from the 5th from Jupiter …', omitted: true },
 };
@@ -18,6 +22,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Each natural benefic in your fifth house counts in favour for children’s matters, read from the lagna, from the Moon and in the saptamsa.',
+    shown: SONS_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.6', 'BPHS 24.53', 'BPHS 7.2'],
     interpretation: `One placement-rung 'supports' match per natural benefic in the 5th house of the frame (11.14; 24.53a joins the 5th lord in the 5th with a benefic). B is supports-only (D6): the malefic-in-the-5th verses (24.53b, 16.17) are not used. ${MALEFIC_BPHS} ${MOON_FRAME} ${D7}`,
   },
@@ -28,6 +33,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Each natural benefic whose glance falls on your fifth house counts in favour for children’s matters.',
+    shown: SONS_11_6,
     sources: ['BPHS 11.14', 'BPHS 16.12', 'BPHS 11.6'],
     interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the 5th house of the frame. 16.12 (the 5th aspected by strong Mercury, Jupiter and Venus) is read for 'any benefic aspect' by analogy (editorial, owner O11); no number or sex is ever stated. ${ASPECT} ${MALEFIC_BPHS} ${MOON_FRAME}`,
   },
@@ -38,6 +44,12 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The lord of your fifth house sits in the fifth, or in an angle or a house of fortune. Parashara reads this as happiness from children.',
+    shown: {
+      'BPHS 24.57': {
+        en: 'With the 5th lord in the 9th, the son becomes a king or like one …',
+        omitted: true,
+      },
+    },
     sources: ['BPHS 16.1', 'BPHS 24.53', 'BPHS 24.55', 'BPHS 24.57'],
     interpretation: `One placement-rung 'supports' match when the 5th lord is in houses 1, 4, 5, 7, 9 or 10 of the frame. 16.1b-2a's 'vā' is read as 'in the 5th, or in a kendra or trikona' (editorial, section 14.6). 16.1b's lagna-lord clause and 16.2b (aputratā) are not encoded. The 5th lord in its own house is a placement of the lord input, so the occupant match of the same graha moves under it (section 2.2 item 5, owner O1). 24.55 and 24.57 (the 7th, 9th) fall inside the set.`,
   },
@@ -149,6 +161,12 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'The period of the planet that rules or occupies your fifth house is when children’s matters come to the fore. Whether it reads as supported or as asking more patience depends on that planet’s place in your chart.',
+    shown: {
+      'BPHS 48.4': {
+        en: 'In the ripening [period] of the 5th lord … happiness from children.',
+        omitted: true,
+      },
+    },
     sources: ['BPHS 48.4', 'BPHS 48.8', 'BPHS 48.18-20', 'BJ 20.11'],
     interpretation: `Timing, not a table input. A Vimshottari MD or AD activates children when its lord owns the 5th from the lagna (48.4a 'putrajaṃ sukham') or occupies it (editorial, section 10.2). Direction: the leans of timing/period-lines.ts (section 10.2, owner O4: functional nature, natal house, company of a 3rd/6th/11th lord, lack of strength, 48.19 'śubhānām api'); children adds none and carries no caution. Wording (D5): children's matters come to the fore; never an event, an age or a date. Needs the lagna.`,
   },
@@ -161,7 +179,10 @@ export const RECORDS = [
       'A Jupiter period is when children’s matters come to the fore, since Jupiter is their significator.',
     sources: ['BPHS 32.34', 'BPHS 70.3', 'BPHS 48.18-20', 'BJ 20.11'],
     shown: {
-      'BPHS 70.3': { en: 'By Jupiter: … learning, children, wealth and prosperity.', omitted: true },
+      'BPHS 70.3': {
+        en: 'By Jupiter: … learning, children, wealth and prosperity.',
+        omitted: true,
+      },
     },
     interpretation: `Timing, not a table input. A Jupiter MD or AD activates children (32.34; 70.3a 'putra'). Direction from the same leans as children.bhava.dasha-of-5th-lord-or-occupant@1. A Jupiter period that neither owns nor occupies the 5th is labelled 'kāraka period only'.`,
   },

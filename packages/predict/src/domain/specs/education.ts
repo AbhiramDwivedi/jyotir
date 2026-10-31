@@ -23,6 +23,7 @@ export const EDUCATION: DomainSpec = {
     bridgeRoles: {
       'education.bhavesh.5th-lord-own-or-exalted@1': 'lordown',
       'education.karaka.dignified@1': 'karaka',
+      'education.karaka.with-benefic@1': 'karakastrong',
       'education.bhavesh.5th-lord-vargottama@1': 'vargottama',
       'education.bhavesh.4th-lord-vargottama@1': 'vargottama',
       'education.karaka.vargottama@1': 'vargottama',

@@ -22,10 +22,10 @@
         "verse": "4a"
       },
       "verseSa": "पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।",
-      "normalisation": "E-text verbatim (lines 4647): «पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्». daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is another house's period",
+      "normalisation": "E-text verbatim (lines 4647): «पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्». daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is the 6th lord's period and is never used",
       "uncertainReadings": [],
-      "translationEn": "In the ripening of the 5th lord: the gaining of learning and happiness from children.",
-      "translationShownEn": "In the ripening of the 5th lord: the gaining of learning and happiness from children."
+      "translationEn": "In the ripening [period] of the 5th lord, gain of learning and happiness from children.",
+      "translationShownEn": "In the ripening [period] of the 5th lord, gain of learning and happiness from children."
     },
     {
       "text": "Brihat Parashara Hora Shastra",
@@ -65,10 +65,10 @@
         "verse": "6"
       },
       "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
-      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः». daṇḍas added; e-text 'भ्रांश' read as 'भ्रंश'",
+      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः ६». e-text 'भ्रांश' read as 'भ्रंश'; daṇḍas added",
       "uncertainReadings": [
-        "'प्रबन्धकम्' (the working of the intellect) is of uncertain sense",
-        "'भ्रांश' read as 'भ्रंश' (loss of kingdom)"
+        "'भ्रंश' (loss of kingdom): the e-text reading 'भ्रांश' is emended",
+        "'प्रबन्धकम्' (the working of the intellect): sense uncertain"
       ],
       "translationEn": "Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.",
       "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",

@@ -740,7 +740,8 @@ function timingWhy(
 
 /**
  * The Why? of a period line opens the verse the line cites (R1a S6): its first citation, read
- * from the rule whose record holds it; a line citing nothing opens its rule's own verse.
+ * from the rule whose record holds it; a line citing nothing opens its rule's own verse. A line
+ * citing a verse by its number ('BPHS 48.4') opens the first half its record holds ('48.4a').
  */
 export function timingSource(
   spec: PeriodLineSpec,
@@ -752,7 +753,9 @@ export function timingSource(
   const fallback = spec.karakaRule ?? spec.rules[0]?.key ?? '';
   const rules = w.ruleIds.length > 0 ? w.ruleIds : [fallback];
   const holder = cite
-    ? spec.rules.find((r) => rules.includes(r.key) && r.cites.includes(cite))
+    ? spec.rules.find(
+        (r) => rules.includes(r.key) && (r.cites.includes(cite) || r.cites.includes(`${cite}a`)),
+      )
     : undefined;
   const rule = holder ?? spec.rules.find((r) => r.key === rules[0]);
   if (!rule) return { ruleKey: rules[0] ?? fallback, locator: '' };
@@ -1041,8 +1044,10 @@ const BRIDGE_ROLE: Readonly<Record<string, string>> = Object.assign(
  * - S11: Varahamihira's grading (BJ 20.11) is said in full once per report, then referred back;
  * - S4: a line that counts a planet as a malefic for a reason of the chart (the waning Moon,
  *   Mercury in a malefic's company) says, in one clause, that the planet also counts in favour
- *   when a counted line of the same domain says so (as lord in dignity, as karaka, ...); only a
- *   counted line, as only those give "What this means for you" its sentences (domainImpact).
+ *   when a counted line of the same domain says so (as lord in dignity, as karaka, ...). When no
+ *   counted line does, a lower-rung one may, as it is still shown beside it; but only while
+ *   "What this means for you" (domainImpact, counted lines only) has a favourable sentence, so the
+ *   clause's "in favour" is never the only favour the domain shows (R2).
  */
 function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainReport[] {
   const extra = new Map<FindingLine, Record<string, string>>();
@@ -1059,12 +1064,14 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
       if (bjSaid) add(l, { bj: 'again' });
       bjSaid = true;
     }
-    const support = ordered.filter(
-      (l) =>
-        l.role === 'counted' &&
-        l.match.direction === 'supports' &&
-        BRIDGE_ROLE[l.ruleKey] !== undefined,
+    const supporting = ordered.filter(
+      (l) => l.match.direction === 'supports' && BRIDGE_ROLE[l.ruleKey] !== undefined,
     );
+    const plainFavour = d.impact.some((i) => i.side === 'supports');
+    const support = [
+      ...supporting.filter((l) => l.role === 'counted'),
+      ...(plainFavour ? supporting.filter((l) => l.role === 'lower-rung') : []),
+    ];
     for (const l of ordered) {
       const a = LATER.get(l)?.args;
       if (!a || l.role === 'alternative') continue;

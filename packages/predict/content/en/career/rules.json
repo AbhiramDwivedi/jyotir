@@ -60,10 +60,14 @@
     },
     {
       "id": "rule.career.bhavesh.10th-lord-with-malefic@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic. Parashara reads a tenth lord with a malefic beside it as a deficiency in work (BPHS 21.4).",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a tenth lord with a malefic beside it as a deficiency in work (BPHS 21.4).",
       "impact": "Your work may meet obstacles and ask for steady handling.",
       "status": "draft",
-      "sourceRefs": ["rule:career.bhavesh.10th-lord-with-malefic@1", "verse:BPHS 21.4"]
+      "sourceRefs": [
+        "rule:career.bhavesh.10th-lord-with-malefic@1",
+        "verse:BPHS 21.4",
+        "verse:BPHS 3.11"
+      ]
     },
     {
       "id": "rule.career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
@@ -123,10 +127,10 @@
     },
     {
       "id": "rule.career.karaka.with-malefic@1",
-      "text": "{Graha}, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16).",
+      "text": "{Graha}, a karaka (significator) of work, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16).",
       "impact": "Your working life may meet some strain that asks for steady handling.",
       "status": "draft",
-      "sourceRefs": ["rule:career.karaka.with-malefic@1", "verse:BPHS 11.16"]
+      "sourceRefs": ["rule:career.karaka.with-malefic@1", "verse:BPHS 11.16", "verse:BPHS 3.11"]
     },
     {
       "id": "rule.career.strength.10th-lord-strong@1",

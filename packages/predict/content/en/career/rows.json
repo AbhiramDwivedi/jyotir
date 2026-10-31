@@ -67,10 +67,10 @@
     },
     {
       "id": "row.CAR-99",
-      "text": "Your chart gives a mixed picture of work and standing. {clauses}. The findings below give the reasons, and the periods show which side is more active when.",
+      "text": "Your chart gives a mixed picture of work and standing. {clauses}. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.",
       "impact": "Which side you feel more depends on the stretch of life you are in.",
       "status": "draft",
-      "sourceRefs": ["row:CAR-99"]
+      "sourceRefs": ["row:CAR-99", "verse:BPHS 11.14"]
     }
   ]
 }

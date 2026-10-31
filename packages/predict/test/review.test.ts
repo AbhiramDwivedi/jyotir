@@ -497,7 +497,8 @@ describe('M6: uncertain birth time is carried to each line', () => {
         for (const u of f.unevaluatedLabels) expect(u.text).not.toMatch(/birth time/);
     }
     const text = renderReportText(c);
-    expect(text.match(/need the birth time/g)?.length).toBe(2);
+    expect(c.domains.length).toBe(DOMAIN_SPECS.length);
+    expect(text.match(/need the birth time/g)?.length).toBe(c.domains.length);
   });
 });
 
@@ -742,7 +743,8 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
     for (const d of merged.domains)
       expect(d.mergeNote?.text).toMatch(/readings from the lagna and from the Moon are one/);
     const text = renderReportText(merged);
-    expect(text.match(/are one, shown under the lagna/g)?.length).toBe(2);
+    expect(merged.domains.length).toBe(DOMAIN_SPECS.length);
+    expect(text.match(/are one, shown under the lagna/g)?.length).toBe(merged.domains.length);
     for (const d of merged.domains)
       for (const f of d.families) expect(f.frameLabel.text).not.toMatch(/both readings/);
   });

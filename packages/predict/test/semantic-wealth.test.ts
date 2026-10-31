@@ -118,7 +118,7 @@ function row(spec: string, lagnaAvailable = true): string {
     inputs[k as WealthInput] = S[v ?? ''] ?? 'n/a';
   }
   const r = decide(WEALTH_TABLE, { lagnaAvailable, inputs });
-  if (!r.ok) throw new Error(r.diagnostics[0]?.message);
+  if (!r.ok) throw new Error(r.diagnostics[0].message);
   return r.value.row.id;
 }
 
@@ -182,7 +182,7 @@ describe('wealth table rows (section 16.2)', () => {
 
 describe('unknown birth time gives WLT-00 (section 12.3)', () => {
   it('a chart without a lagna: insufficient, row WLT-00', () => {
-    const { lagna: _lagna, ...noTime } = W1;
+    const noTime = { ...W1, lagna: null };
     const e = evaluate(noTime);
     expect(e.verdict.decisionRow).toBe('WLT-00');
     expect(e.verdict.state).toBe('insufficient');

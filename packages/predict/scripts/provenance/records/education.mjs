@@ -26,6 +26,22 @@ const OQ6 = {
   why: 'Editorial (decision-tables.md section 3.3, OQ-DT-6): BJ 1.14a calls vargottama navamshas auspicious without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer.',
 };
 
+/** What Why? shows of the verses this domain shares with children: only the clauses on learning. */
+const LEARNING_11_6 = {
+  'BPHS 11.6': {
+    en: 'Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.',
+    omitted: true,
+  },
+};
+const AUTHOR_24_57 = {
+  en: 'With the 5th lord in the 9th … he himself is an author, famous, …',
+  omitted: true,
+};
+const LEARNING_24_113 = {
+  en: 'The lord of the 10th in the 5th: endowed with all learning, …',
+  omitted: true,
+};
+
 /** @typedef {{rule:string,family:string,frames:string[],direction:string,noteEn:string,sources:string[],shown?:Record<string,{en:string,omitted:boolean}>,interpretation:string,exceptions?:string[],disputes?:{id:string,choice:string,why:string}[],tests?:string[]}} Rec */
 
 /** @type {Rec[]} */
@@ -38,6 +54,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Each natural benefic in your fifth house, the house of learning, counts in favour, read from the lagna and from the Moon. Whether a planet is a benefic is judged in the birth chart.',
+    shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One placement-rung 'supports' match per natural benefic occupying the 5th house of the frame (11.14 'śubhair yuto … bhāvo'), the 5th being the house of learning (11.6). ${MALEFIC_BPHS} Reused from the children domain (decision-tables.md section 15.2) under education's own id: the catalogue holds one rule per id and a rule belongs to one domain. The malefic-in-the-5th verses are excluded (section 14.2). ${SUPPORTS_ONLY} Base fact: (occupant, D1). ${MOON_FRAME}`,
   },
@@ -48,6 +65,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Each natural benefic whose glance falls on your fifth house, the house of learning, counts in favour, read from the lagna and from the Moon.',
+    shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One aspect-rung 'supports' match per natural benefic casting graha drishti on the sign of the 5th house (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt'). ${ASPECT} ${MALEFIC_BPHS} Reused from the children domain under education's own id (section 15.2). ${SUPPORTS_ONLY} Base fact: (aspecting graha, D1). ${MOON_FRAME}`,
   },
@@ -58,6 +76,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Parashara says the lord of the tenth house placed in the fifth gives a person all learning. We count it in favour, read from the lagna and from the Moon.',
+    shown: { ...LEARNING_11_6, 'BPHS 24.113': LEARNING_24_113 },
     sources: ['BPHS 24.113', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One placement-rung 'supports' match when the 10th lord of the frame occupies the 5th (24.113 'karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ'; the other clauses of the verse, joy, wealth and sons, are not used). Base fact: (10th lord, D1), the occupant being the subject (section 2.2 item 1). The rule is a bhava input because the 5th is the house read; it shares the base fact (10th lord, D1) with career's lord rules only across domains. ${SUPPORTS_ONLY} ${MOON_FRAME}`,
   },
@@ -69,6 +88,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Parashara gives learning to the fifth lord placed in the first, fourth, ninth or eleventh house. We count that placement in favour, from the lagna and from the Moon.',
+    shown: { ...LEARNING_11_6, 'BPHS 24.57': AUTHOR_24_57 },
     sources: ['BPHS 24.49', 'BPHS 24.52', 'BPHS 24.57', 'BPHS 24.59', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One placement-rung 'supports' match when the 5th lord is in the 1st (24.49a, learned), 4th (24.52, good intellect), 9th (24.57, an author) or 11th (24.59, learned, an author). The other clauses of these verses (24.49b, sons, wealth) are not used. The 5th lord in the 5th is its own rule (11.14). Base fact: (5th lord, D1). ${EDITORIAL_5TH} ${MOON_FRAME}`,
   },
@@ -79,6 +99,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'A house joined by its own lord prospers, and the fifth is the house of learning, so the fifth lord in the fifth counts in favour. This rests on the general rule for houses, not on a verse about learning.',
+    shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `One placement-rung 'supports' match when the 5th lord occupies the 5th (11.14 'bhāvo vā patidṛṣṭayuk', the house joined by its lord). No learning-specific verse was located (editorial; OQ-DT-18). A lord in its own house is one placement, and the same graha's benefic-occupant match moves under the lord (section 2.2 item 5, owner O1). Base fact: (5th lord, D1). ${MOON_FRAME}`,
     disputes: [
@@ -97,6 +118,7 @@ export const RECORDS = [
     exceptions: ['education.bhavesh.5th-lord-combust@1'],
     noteEn:
       'A house whose lord is in its own sign or exalted is well served, and the fifth is the house of learning. We count the fifth lord in its own sign, moolatrikona or exaltation in favour.',
+    shown: LEARNING_11_6,
     sources: ['BPHS 11.14', 'BPHS 11.15', 'BJ 20.11', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `Dignity-rung 'supports' when the 5th lord of the frame is exalted, in moolatrikona or in its own sign (BJ 20.11 grades these as the complete, three-quarters and half good; 11.14-15 is the general house rule; editorial for learning). ${EDITORIAL_5TH} Moolatrikona counts as own sign. Strength (bala) is not computed before M5; 'strong' is satisfied only by own sign, moolatrikona or exaltation (OQ-DT-5). Base fact: (5th lord, D1). ${MOON_FRAME}`,
   },
@@ -108,6 +130,7 @@ export const RECORDS = [
     noteEn:
       'A house whose lord is debilitated or in an enemy sign is not well served. We read that of the fifth lord as a weight against learning coming easily.',
     shown: {
+      ...LEARNING_11_6,
       'BPHS 11.16': {
         en: '… or afflicted: declare surely that the results of that house are lost.',
         omitted: true,
@@ -123,6 +146,7 @@ export const RECORDS = [
     direction: 'afflicts',
     noteEn:
       'A planet very close to the Sun gives little of its own, so a fifth lord that close counts against learning. We let the closeness decide, so such a lord is not also counted as well placed.',
+    shown: LEARNING_11_6,
     sources: ['BPHS 11.15', 'BJ 20.11', 'BPHS 11.6', 'BPHS 12.11'],
     interpretation: `Fires when the 5th lord is combust (BJ 20.11 'arkagaiḥ … niṣphalam'; the general house rule 11.15, editorial for learning). ${COMBUST} Exception-rung 'afflicts' with exceptionOf = ${FIFTH_OWN}. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. ${MOON_FRAME}`,
     disputes: [
@@ -248,6 +272,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'Parashara says the period of the fifth lord brings the gaining of learning. We apply it to the lord of the fifth house and to any planet sitting in it; the period of the fourth lord is not used, as the verse for it speaks of house and land.',
+    shown: LEARNING_11_6,
     sources: [
       'BPHS 48.4',
       'BPHS 11.15',

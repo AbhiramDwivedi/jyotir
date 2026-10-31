@@ -49,21 +49,6 @@ export const VERSES = {
     uncertain: ["'निधि' read as 'निधिं' (accusative, like the other objects of the verse)"],
     en: 'Vehicles, relatives, the mother’s happiness and the like, treasure, land and house: let one consider these from the 4th house.',
   },
-  'BPHS 11.6': {
-    src: BPHS,
-    chapter: 11,
-    verse: '6',
-    lines: '764-766',
-    verbatim:
-      'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः',
-    sa: 'यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥',
-    normalisation: "daṇḍas added; e-text 'भ्रांश' read as 'भ्रंश'",
-    uncertain: [
-      "'प्रबन्धकम्' (the working of the intellect) is of uncertain sense",
-      "'भ्रांश' read as 'भ्रंश' (loss of kingdom)",
-    ],
-    en: 'Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.',
-  },
   'BPHS 24.37': {
     src: BPHS,
     chapter: 24,
@@ -121,17 +106,6 @@ export const VERSES = {
     uncertain: [],
     en: 'The 5th lord in the 4th: happy, with the happiness of a mother, prosperous, of good intellect, a king’s minister or a teacher.',
   },
-  'BPHS 24.57': {
-    src: BPHS,
-    chapter: 24,
-    verse: '57',
-    lines: '1517-1519',
-    verbatim: 'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः',
-    sa: 'सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥',
-    normalisation: DANDA,
-    uncertain: [],
-    en: 'The 5th lord in the 9th: the son becomes a king or like one; or he himself is an author, famous, the lamp of the family.',
-  },
   'BPHS 24.59': {
     src: BPHS,
     chapter: 24,
@@ -142,29 +116,6 @@ export const VERSES = {
     normalisation: DANDA,
     uncertain: [],
     en: 'The 5th lord in the 11th: one born so is learned and liked by people, an author, very skilful, with many sons and wealth.',
-  },
-  'BPHS 24.113': {
-    src: BPHS,
-    chapter: 24,
-    verse: '113',
-    lines: '1647-1648',
-    verbatim: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः सर्वदा हृर्षसंयुक्तो धनवान् पुत्रवानपि',
-    sa: 'कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । सर्वदा हर्षसंयुक्तो धनवान् पुत्रवानपि ॥',
-    normalisation: "daṇḍas added; e-text 'हृर्ष' read as 'हर्ष'",
-    uncertain: [],
-    en: 'The 10th lord in the 5th: one born so is endowed with all learning, always joyful, wealthy, and has sons.',
-  },
-  'BPHS 48.4': {
-    src: BPHS,
-    chapter: 48,
-    verse: '4a',
-    lines: '4647',
-    verbatim: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
-    sa: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम् ।',
-    normalisation:
-      "daṇḍa added; only the first half, 48.4a, is quoted: 48.4b is another house's period",
-    uncertain: [],
-    en: 'In the ripening of the 5th lord: the gaining of learning and happiness from children.',
   },
   'PD 15.15': {
     src: PD,
@@ -194,10 +145,6 @@ export const SHOWN = {
     en: 'Jupiter: … intelligent, expert in all śāstras.',
     omitted: true,
   },
-  'BPHS 11.6': {
-    en: 'Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.',
-    omitted: true,
-  },
   'BPHS 24.37': {
     en: 'The 4th lord in the lagna: one born so is adorned with learning and virtues, …',
     omitted: true,
@@ -214,16 +161,8 @@ export const SHOWN = {
     en: 'The 5th lord in the lagna: one born so is learned …',
     omitted: true,
   },
-  'BPHS 24.57': {
-    en: 'The 5th lord in the 9th: … he himself is an author, famous, …',
-    omitted: true,
-  },
   'BPHS 24.59': {
     en: 'The 5th lord in the 11th: one born so is learned and liked by people, an author, …',
-    omitted: true,
-  },
-  'BPHS 24.113': {
-    en: 'The 10th lord in the 5th: one born so is endowed with all learning, …',
     omitted: true,
   },
   'PD 15.15': {
