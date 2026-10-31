@@ -1,0 +1,142 @@
+{
+  "rule": "health.karaka.sun-dignified@1",
+  "verse": "BPHS 32.34, 70.1, BJ 20.11",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.34 makes the Sun the kāraka of the 1st; 70.1 gives it self, nature and strength. BJ 20.11: grahas in exaltation, moolatrikona or own sign give good results. The Sun at Aries 10 is in its exaltation sign (the whole of Aries). One match, the Sun.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun at Leo 25 is past its moolatrikona range (Leo 0-20) but still in its own sign (Leo), which counts as dignified. Fires.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near miss: Pisces 29.9 is the last degree before Aries. Pisces is Jupiter's sign, a friend of the Sun (friendly, not own, exalted or moolatrikona), so the Sun is not dignified. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Pisces 29.9"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the Sun's own condition does not depend on the frame (Moon at Libra 25). The Sun at Aries 0 is the first degree of its exaltation sign and counts as exalted.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Aries 0"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown. The Sun's sign dignity needs no lagna, so it is still evaluated (as the existing marriage.karaka.venus-dignified fixture does for Venus). The Sun at Leo 5 is in moolatrikona (Leo 0-20): supports.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Leo 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

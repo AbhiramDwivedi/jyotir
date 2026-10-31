@@ -1,0 +1,141 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "bridge.role.health",
+      "text": "{rule, select, lordown {lord of {frame, select, moon {your Moon sign} other {your lagna}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} karaka {the Sun, karaka of bodily vigour, {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {part of the combination of benefics in the angles and houses of fortune} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.part.health",
+      "text": "{part, select, B {your lagna} L {your lagna lord} K {the Sun (karaka of bodily vigour)} Y {the combinations Parashara names for the body} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.goodFor.health",
+      "text": "for bodily ease",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family.health",
+      "text": "{family, select, bhava {{frame, select, moon {Moon sign} other {Lagna (rising sign)}}} bhavesh {{frame, select, moon {Lord of the Moon sign} other {Lagna lord}}} karaka {The Sun, karaka of bodily vigour} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame.health",
+      "text": "{family, select, karaka {in the birth chart} other {{frame, select, moon {read as a second lagna} other {in the birth chart}}}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.sameGraha.health",
+      "text": "{Graha} is also the lord of {frame, select, moon {your Moon sign} other {your lagna}}, so its condition is counted once, under that heading.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeNeeded.health",
+      "text": "The findings counted from the lagna need the birth time, so they are not shown.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.domain.health",
+      "text": "Health and bodily ease",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "timing.health.intro",
+      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara reads the results of a period by the houses its ruler owns and sits in (BPHS 48.2), and the Sun as the planet of bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods to look after bodily ease, not dates of events.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 48.2",
+        "verse:BPHS 70.1",
+        "verse:BPHS 34.2"
+      ]
+    },
+    {
+      "id": "timing.health.window",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period to look after bodily ease, read as {direction, select, supports {more supported} afflicts {asking more care} other {both supported and asking more care}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for bodily ease} afflicts {a stretch that asks for more care of the body} other {a stretch with both support and a call for care}}{approx, select, yes {; the years are approximate} other {}}.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
+      ]
+    },
+    {
+      "id": "timing.health.why",
+      "text": "{Lord} {why, select, owns {rules your lagna} occupies {sits in your lagna} other {is the karaka of bodily vigour}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 34.2"
+      ]
+    },
+    {
+      "id": "timing.health.rule",
+      "text": "{rule, select, lagna {it rules your lagna, which Parashara counts as especially good} lagnamixed {it rules your lagna, which Parashara counts as especially good, but also a house that counts against it} yogakaraka {it rules both an angle and a house of fortune, which makes it a yogakaraka} trikona {it rules a house of fortune, and Parashara says the rulers of the houses of fortune give good} kendrabenefic {a natural benefic, it rules an angle, and Parashara says a benefic ruling an angle does not give good results} kendramalefic {a natural malefic, it rules an angle, and Parashara says a malefic ruling an angle does no harm} trishadaya {it rules one of the third, sixth and eleventh houses, which Parashara holds to give difficult results} eighth {it rules a house that Parashara counts as not auspicious} eighthexempt {it rules a house that would count against it, but Parashara frees the Sun and the Moon from that fault} association {it rules a house whose ruler gives results by the company it keeps} mixed {it rules both a good and a difficult house} named {it rules houses for which Parashara names it a malefic for your rising sign} other {its rulership is neutral for your rising sign}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 34.3-4"
+      ]
+    },
+    {
+      "id": "timing.health.reasons",
+      "text": "{direction, select, supports {In the period's favour: {pos}.} afflicts {Against it: {neg}.} other {{side, select, both {In its favour: {pos}. Against it: {neg}.} pos {In its favour: {pos}.} neg {Against it: {neg}.} other {Nothing in its place or company tips it either way.}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
+      ]
+    },
+    {
+      "id": "timing.health.reason",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in a difficult house, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} karakahouse {its place in a house Parashara names as good for the Sun} maleficoccupant {a natural malefic in your lagna, which the texts read as less bodily ease (BPHS 12.3)} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 48.18-20",
+        "verse:BPHS 12.3",
+        "verse:BJ 20.11"
+      ]
+    },
+    {
+      "id": "timing.health.joined",
+      "text": "{Graha}, a ruler of one of the third, sixth and eleventh houses",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.dasha-of-lagna-lord-or-occupant@1"]
+    },
+    {
+      "id": "timing.health.none",
+      "text": "No periods for bodily ease are read without the birth time: the lagna and its lord are counted from the lagna.",
+      "impact": "Times to look after bodily ease need your birth time, so none are listed.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhava.dasha-of-lagna-lord-or-occupant@1"]
+    },
+    {
+      "id": "timing.health.empty",
+      "text": "No period ruled by the lord of your lagna, a planet in it, or the Sun falls within the thirty years from {from}.",
+      "impact": "No stretch in the thirty years from {from} stands out for bodily ease.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "rule": "health.bhava.dasha-of-lagna-lord-or-occupant@1",
+  "verse": "BPHS 48.2a",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.2a 'lagneśasya daśākāle': Venus rules the Libra lagna and stands in the 2nd (cruel by 32.35): a period asking more care.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "direction": "afflicts",
+            "reasons": ["owns"],
+            "karakaOnly": false
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Occupant activation (editorial, section 10.2): Mars in the lagna. A kendra place (+) and a natural malefic in the 1st (12.3, -) give mixed.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "mixed",
+            "reasons": ["occupies"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord in the 6th (exalted Venus in Pisces): a difficult place, reason code dusthana, worded without the house (decision D4); 48.19 even of benefics. Afflicts.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "direction": "afflicts",
+            "reasons": ["owns"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.dasha-of-lagna-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time there is no lagna, so no period is read.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": {
+        "none": true
+      }
+    }
+  ]
+}

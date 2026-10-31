@@ -1,0 +1,192 @@
+{
+  "rule": "health.karaka.sun-debilitated-or-enemy@1",
+  "verse": "BPHS 11.15-16, 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Editorial reading of 11.15-16 (the kāraka of a house in an enemy's sign or debilitated harms it) for the Sun, kāraka of the 1st (32.34). The Sun at Taurus 10 is in Venus's sign, and Venus is the Sun's natural enemy (natural friendship table: Venus and Saturn are enemies of the Sun). Afflicts.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near miss: the Sun in Gemini (Mercury's sign). Mercury is neither a friend nor an enemy of the Sun (neutral), so the Sun is not in an enemy's sign. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Gemini 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sagittarius 29.9 is the last degree before Capricorn (Saturn's sign, an enemy). Sagittarius is Jupiter's sign, a friend of the Sun, so no match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Sagittarius 29.9"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One sign past the previous case (Sagittarius 29.9 to Capricorn 0): the Sun at Capricorn 0 is in Saturn's sign. Saturn is the Sun's enemy: afflicts.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Capricorn 0"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun is debilitated in Libra (and Libra is also Venus's sign, an enemy's). One rule, one finding: exactly one match for the Sun.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (Moon at Libra 25): the Sun's condition is frame-independent. Aquarius is Saturn's sign (enemy of the Sun): afflicts.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Aquarius 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-debilitated-or-enemy/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: the Sun's sign dignity needs no lagna and is still evaluated. Taurus is Venus's sign (enemy of the Sun): afflicts.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Moon": "Libra 25",
+          "Mars": "Cancer 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aquarius 10",
+          "Sun": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

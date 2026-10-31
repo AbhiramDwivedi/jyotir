@@ -1,0 +1,30 @@
+{
+  "rule": "health.yoga.malefic-6th-lord-saturn-rahu@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 17,
+        "verse": "13b-14a"
+      },
+      "verseSa": "रोगस्थानगते पापे तदीशे पापसंयुते । राहुणा संयुते मन्दे सर्वदा रोगसंयुतः ॥",
+      "translationShownEn": "With a malefic in the sixth house, its lord joined with a malefic, and Saturn joined with Rahu, one is prone to ill health.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "11"
+      },
+      "verseSa": "तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः । क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ॥",
+      "translationShownEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel."
+    }
+  ],
+  "noteEn": "A malefic in the sixth house, the sixth lord joined with a malefic, and Saturn joined with Rahu together point to a tendency to need care of the body. All three parts must be present; the verse’s \"always\" is not used.",
+  "review": {
+    "status": "draft"
+  }
+}

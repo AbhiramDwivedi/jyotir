@@ -7,6 +7,9 @@
  */
 import enGlossary from '../../content/en/glossary.json';
 import enReport from '../../content/en/report.json';
+import enHealthReport from '../../content/en/health/report.json';
+import enHealthRows from '../../content/en/health/rows.json';
+import enHealthRules from '../../content/en/health/rules.json';
 import enMarriageReport from '../../content/en/marriage/report.json';
 import enPersonalityReport from '../../content/en/personality/report.json';
 import enCareerRows from '../../content/en/career/rows.json';
@@ -59,6 +62,9 @@ export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[
     enWealthRows,
     enWealthRules,
     enWealthReport,
+    enHealthRows,
+    enHealthRules,
+    enHealthReport,
   ],
 };
 
