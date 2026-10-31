@@ -1,5 +1,76 @@
 {
   "locale": "en",
   "kind": "rows",
-  "entries": []
+  "entries": [
+    {
+      "id": "row.WLT-00",
+      "text": "Without a birth time the lagna cannot be fixed, and Parashara counts the second house of wealth and the eleventh house of income from the lagna (BPHS 11.3). So no overall judgement is given here. What can be read without the time follows: the second and eleventh houses counted from your Moon sign, and the condition of Jupiter, the karaka (significator) of wealth. Take these as partial indications. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
+      "impact": "Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-00", "verse:BPHS 11.3", "verse:BPHS 11.12"]
+    },
+    {
+      "id": "row.WLT-01",
+      "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on wealth is given. It may be the lord of your second or eleventh house, or a condition this report does not yet read. The findings that could be read are listed below with their reasons. Take them as separate indications rather than a verdict until the missing part is available.",
+      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement is given. Take what can be read as single signs, not a verdict.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-01"]
+    },
+    {
+      "id": "row.WLT-02",
+      "text": "Your chart speaks well for wealth. The lords of your second house (savings and family wealth) and your eleventh house (income and gains) are both well disposed, and the houses themselves do not speak against them. Parashara says a house prospers when benefics support it (BPHS 11.14). In practice this tends to show as money that comes steadily and is well kept. The findings below give the reason for each part, and the periods show when these indications are most active.",
+      "impact": "Taken together, money matters look supported, with income and savings tending to be steady.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-02", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "row.WLT-03",
+      "text": "Your chart shows wealth as an area that asks for care. The lords of your second and eleventh houses are both under strain, and the houses themselves offer no support. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and the findings below show which kind of strain applies here. This describes a tendency, not a fixed outcome. The periods show when it is most likely to be felt.",
+      "impact": "Taken together, money matters may ask for care, and income may come slowly; this is a tendency, not a fixed outcome.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-03", "verse:BPHS 11.16"]
+    },
+    {
+      "id": "row.WLT-04",
+      "text": "Your chart is favourable for wealth. One of the two lords, of your second or eleventh house, is well disposed, the other is silent, and a house or Jupiter adds support, while none of the deciding findings speaks against it. Parashara says a house prospers when benefics support it (BPHS 11.14). In practice, money matters tend to run on a steady footing, in the ways the findings below describe. The periods listed show when these indications are most active.",
+      "impact": "Taken together, money matters tend to rest on a steady footing.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-04", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "row.WLT-05",
+      "text": "Your chart leans towards strain on wealth. One of the two lords, of your second or eleventh house, is under strain, the other is silent, and the second house or Jupiter adds to it, while none of the deciding findings speaks in favour. Parashara says the results of a house suffer when its lord is afflicted (BPHS 11.16). Such a placement is more a point of strain than a general obstacle, and the findings below show where it lies. With care in that area, money matters can run steadily.",
+      "impact": "Money matters may need extra care in one area; this is a tendency, not a fixed outcome.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-05", "verse:BPHS 11.16"]
+    },
+    {
+      "id": "row.WLT-97",
+      "text": "None of the classical indicators read here (the second and eleventh houses, their lords and Jupiter) points either way for wealth in your chart, so this reading gives no lean. That is not a poor sign. It means money matters are shaped more by the periods you pass through, and by your own choices, than by a marked indication at birth. The periods below show when they are most active, and each is read on its own merits.",
+      "impact": "Nothing in your chart pushes money matters either way. How they go rests more on the times you pass through and on your own choices.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-97"]
+    },
+    {
+      "id": "row.WLT-98",
+      "text": "Your chart leans favourably on wealth. {clauses}, and none of the deciding findings speaks against it, though not enough indicators align for a full favourable reading. The silent factors neither help nor hinder. Money matters tend to go well in the area where the support lies, and the findings below give the reasons. The periods listed show when that support is most active.",
+      "impact": "The support is real and nothing speaks against it, though it is not broad.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-98"]
+    },
+    {
+      "id": "row.WLT-98c",
+      "text": "Your chart leans towards strain on wealth. {clauses}, and none of the deciding findings speaks in favour, though the strain is not broad enough for a full challenging reading. Such a placement is a particular point of friction rather than a general obstacle, and the findings below show where it lies. With care in that area, money matters can run steadily. The periods listed show when the indication is most active.",
+      "impact": "The strain sits in one area rather than everywhere, and care there tends to keep things steady.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-98c"]
+    },
+    {
+      "id": "row.WLT-99",
+      "text": "Your chart gives a mixed picture of wealth. {clauses}. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.",
+      "impact": "Which side you feel more depends on the stretch of life you are in.",
+      "status": "draft",
+      "sourceRefs": ["row:WLT-99", "verse:BPHS 11.14"]
+    }
+  ]
 }
