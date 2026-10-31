@@ -4,10 +4,11 @@
  */
 import type { TimingRule } from '../timing/period-lines.js';
 import type { DomainSpec } from './spec.js';
+import { CAREER } from './specs/career.js';
 import { MARRIAGE } from './specs/marriage.js';
 import { PERSONALITY } from './specs/personality.js';
 
-export const DOMAIN_SPECS: readonly DomainSpec[] = [MARRIAGE, PERSONALITY];
+export const DOMAIN_SPECS: readonly DomainSpec[] = [MARRIAGE, PERSONALITY, CAREER];
 
 /** Every domain's timing rules, in registry order. */
 export const DOMAIN_TIMING_RULES: readonly TimingRule[] = DOMAIN_SPECS.flatMap(
