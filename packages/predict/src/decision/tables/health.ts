@@ -65,7 +65,7 @@ export const HEALTH_TABLE: DecisionTable<HealthInput> = {
       ),
       state: 'favourable',
       spec: 'Y = L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a}',
-      principle: ['BPHS 12.2', 'BPHS 11.14'],
+      principle: ['BPHS 12.2', 'BPHS 11.14', 'BPHS 12.4'],
       basis: 'classical',
       principleText: '12.2b with a well-placed lagna lord (11.14); 12.4b agrees or is silent',
       fixtures: [
