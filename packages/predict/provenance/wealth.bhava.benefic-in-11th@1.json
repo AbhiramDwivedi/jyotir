@@ -1,0 +1,95 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhava.benefic-in-11th@1",
+  "family": "bhava",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "782-783",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
+      "uncertainReadings": [
+        "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
+      ],
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "778-779",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "normalisation": "E-text verbatim (lines 778-779): «नानावस्तुभवस्यापि पुत्रजायादिकस्य च आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'भवस्थानात्' (from the 11th) is read from 'भवस्थानान्' as the ablative of the 11th house"
+      ],
+      "translationEn": "Of the arising of various things, of son, wife and the like, income, growth, and cattle: the examination is from the 11th house.",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 11th house of the frame (11.14 'yo yo śubhair yuto … bhāvo'; the 11th is the house of income, growth and gain, 11.12). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Supports-only input B11 (section 5, review D6): no located verse says a malefic in the 11th harms gains (21.5 is a moral judgment and is not used), so there is no afflicting counterpart. Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "Each natural benefic in your eleventh house counts in favour of income and gains, read from the lagna and from the Moon.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhava.benefic-in-11th/positive-1",
+    "V3/rules/wealth.bhava.benefic-in-11th/negative-1",
+    "V3/rules/wealth.bhava.benefic-in-11th/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-combust@1",
+  "verse": "BPHS 22.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "22.11 'aste': Saturn at Aquarius 12 is 10 degrees from the Sun at Aquarius 2, inside the 15 degree orb.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 12",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn at Aries 20 is 78 degrees from the Sun at Aquarius 2: not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aries 20",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn at Aquarius 16.5 is 14.5 degrees from the Sun at Aquarius 2, just inside the 15 degree orb.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 16.5",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

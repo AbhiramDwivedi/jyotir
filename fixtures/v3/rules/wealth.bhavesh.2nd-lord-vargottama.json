@@ -1,0 +1,79 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Taurus is fixed, its middle navamsha (Taurus 13 20 to 16 40) is vargottama; the 2nd lord Venus at Taurus 15 in its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Taurus 10 has its navamsha in Virgo: not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Venus"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Virgo is dual, its last navamsha is vargottama: Venus at Virgo 28 is vargottama but debilitated, so no match, only listed (OQ-DT-6).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Virgo 28",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Venus"
+      }
+    }
+  ]
+}

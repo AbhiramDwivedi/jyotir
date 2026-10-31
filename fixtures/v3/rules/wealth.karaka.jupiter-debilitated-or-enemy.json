@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.karaka.jupiter-debilitated-or-enemy@1",
+  "verse": "BPHS 11.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter debilitated in Capricorn (11.15-16 read as lacking dignity; BJ 20.11).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Leo, the Sun's sign (a friend), is not in an enemy's sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Gemini, Mercury's sign (an enemy).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "rule": "wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+  "verse": "BPHS 48.7",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-11th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.7a 'lābheśasya daśākāle lābhe bādhā': Saturn owns Aquarius, the 11th, and sits there; the line carries the caution.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "reasons": ["owns", "occupies"],
+            "caution": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-11th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury neither owns nor occupies the 11th here, so its mahadasha is not a window of this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-11th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Editorial occupant activation: Rahu in Aquarius occupies the 11th without owning it, so the caution (which belongs to the 11th lord) is absent.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Rahu",
+            "reasons": ["occupies"],
+            "caution": false
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhavesh.2nd-lord-with-benefic@1",
+  "family": "bhavesh",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "835-837",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "5"
+      },
+      "verseSa": "धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे । गुरुशुक्रयुते दृष्टे धनलाभमुदीरयेत् ॥",
+      "normalisation": "E-text verbatim (lines 835-837): «धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे गुरुश्क्रुयुते दृष्टे धनलाभमुदीरयेत्». e-text 'गुरुश्क्रुयुते' read as 'गुरुशुक्रयुते'; daṇḍas added",
+      "uncertainReadings": ["'तत्त्रिकोणगे' (in a trikona from it): from what, is not stated"],
+      "translationEn": "With the 2nd lord in a kendra sign and the 11th lord in a trikona from it, joined or aspected by Jupiter and Venus, declare gain of wealth.",
+      "translationShownEn": "With the 2nd lord in a kendra sign and the 11th lord in a trikona from it, joined or aspected by Jupiter and Venus, declare gain of wealth."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "756-758",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "normalisation": "E-text verbatim (lines 756-758): «धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'मृत्युजाल' and 'अमित्रक' are of uncertain sense and are not used by any rule; only the wealth clause (wealth, grain, metals, gems) is used"
+      ],
+      "translationEn": "Wealth and grain, family, [two items of uncertain sense], metals, gems and the like: let one examine all of these from the 2nd house.",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Association rule on the aspect rung ('supports'): one match per natural benefic in the 2nd lord's D1 sign or casting graha drishti on it (13.5 'yute dṛṣṭe'). The verse needs the 2nd lord in a kendra, the 11th lord in a trikona from it, and both Jupiter and Venus; applying it to the 2nd lord with any benefic is by analogy (editorial, owner O11). Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s). Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19). Base facts: [2nd lord, benefic], D1. Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "The lord of your second house sharing its sign with a benefic, or looked on by one, counts in favour of wealth. The verse asks for Jupiter and Venus together; applying it to any benefic is our reading.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/positive-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/negative-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "M6A-W3",
+      "choice": "13.5 applied by analogy to the 2nd lord with any benefic",
+      "why": "Editorial, owner O11: the verse names two conditions and two grahas that the rule does not require."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "rule": "wealth.karaka.jupiter-dignified@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "translationShownEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 70,
+        "verse": "3"
+      },
+      "verseSa": "गुरुणा देहपुष्टिञ्च विद्यापुत्रार्थसम्पदः । भृगोर्विवाहकर्माणि भोगस्थानं च वाहनम् ॥",
+      "translationShownEn": "By Jupiter [consider] nourishment of the body, learning, children and wealth; from Venus, the affairs of marriage, places of enjoyment and vehicles."
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "noteEn": "Jupiter signifies wealth, and a Jupiter in its own sign, its moolatrikona or its exaltation sign counts in favour. The grading of one half, three-quarters or the full good is Varahamihira’s.",
+  "review": {
+    "status": "draft"
+  }
+}

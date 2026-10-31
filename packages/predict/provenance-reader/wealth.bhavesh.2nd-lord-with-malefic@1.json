@@ -1,0 +1,40 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-with-malefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "6"
+      },
+      "verseSa": "धनेशो रिपुभावस्थो लाभेशस्तद्गतो यदि । धनायौ पापयुक्तौ वा दृष्टौ निर्धन एव सः ॥",
+      "translationShownEn": "If the 2nd lord is in the 6th and the 11th lord is there too, or the 2nd and 11th lords are joined or aspected by malefics: that person is poor."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your second house sharing its sign with a malefic, or looked on by one, counts against wealth. The verse names both lords together; applying it to the second lord alone is our reading, and we word it as financial strain.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhavesh.11th-lord-in-2nd@1",
+  "family": "bhavesh",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "833-834",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "4"
+      },
+      "verseSa": "धनेशे लाभभावस्थे लाभेशे वा धनं गते । तावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 833-834): «धनेशे लाभभावस्थे लाभेशे वा धनं गते तावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'तावुभौ केन्द्रकोणस्थौ' (both in kendras or trikonas): an alternative or an added condition; read as alternatives (editorial)"
+      ],
+      "translationEn": "The 2nd lord in the 11th, or the 11th lord in the 2nd, [or] both of them in kendras or trikonas: that man is wealthy.",
+      "translationShownEn": "The 2nd lord in the 11th, or the 11th lord in the 2nd, [or] both of them in kendras or trikonas: that man is wealthy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1347-1348",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 22,
+        "verse": "9"
+      },
+      "verseSa": "धनेशे लाभराशिस्थे लाभेशे धनराशिगे । विवाहात्परतश्चैव बहुभाग्यं समादिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 1347-1348): «धनेशे लाभराशिस्थे लाभेशे धनराशिगे विवाहात्परतश्चैव बहुभाग्यं समादिशेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": ["'विवाहात्परतः' (after marriage) is a timing clause and is not used"],
+      "translationEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too.",
+      "translationShownEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1667-1668",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "122"
+      },
+      "verseSa": "लाभेशे धनभावस्थे जातः सर्वधनान्वितः । सर्वसिद्धियुतो दाता धार्मिकश्च सुखी सदा ॥",
+      "normalisation": "E-text verbatim (lines 1667-1668): «लाभेशे धनभावस्थे जातः सर्वधनान्वितः सर्वसिद्धियुतो दाता धार्मिकश्च सुखी सदा». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "With the 11th lord in the 2nd, one is born endowed with every kind of wealth and accomplishment, generous, righteous and always happy.",
+      "translationShownEn": "With the 11th lord in the 2nd, one is born endowed with every kind of wealth and accomplishment, generous, righteous and always happy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "778-779",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "normalisation": "E-text verbatim (lines 778-779): «नानावस्तुभवस्यापि पुत्रजायादिकस्य च आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'भवस्थानात्' (from the 11th) is read from 'भवस्थानान्' as the ablative of the 11th house"
+      ],
+      "translationEn": "Of the arising of various things, of son, wife and the like, income, growth, and cattle: the examination is from the 11th house.",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' when the 11th lord is in the 2nd of the frame (13.4 'lābheśe vā dhanaṃ gate', 22.9, 24.122: all wealth and accomplishments). 13.4 is read as alternatives (editorial, as for the 2nd lord in the 11th). Base fact: (lord, D1). Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "The lord of your eleventh house in your second house counts in favour of wealth. The verse adds that both lords should be in kendras or trikonas; we read that as an alternative.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhavesh.11th-lord-in-2nd/positive-1",
+    "V3/rules/wealth.bhavesh.11th-lord-in-2nd/negative-1",
+    "V3/rules/wealth.bhavesh.11th-lord-in-2nd/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

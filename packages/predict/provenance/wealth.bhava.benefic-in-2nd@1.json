@@ -1,0 +1,91 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhava.benefic-in-2nd@1",
+  "family": "bhava",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "827-830",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "1-2"
+      },
+      "verseSa": "धनभावफलं वच्मि शृणु त्वं द्विजसत्तम । धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा ॥ धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् । धनदश्च धने सौम्यः पापो धनविनाशकृत् ॥",
+      "normalisation": "E-text verbatim (lines 827-830): «धनभावफलं वच्मि शृणु त्वं द्विजसत्तम धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् धनदश्च धने सौम्यः पापो धनविनाशकृत्». daṇḍas added; no letters changed",
+      "uncertainReadings": ["'त्रिकस्थ' (in a trika) is read as the 6th, 8th and 12th houses"],
+      "translationEn": "I tell the results of the 2nd house; listen, best of the twice-born. The 2nd lord in the 2nd, or in a kendra or a trikona, is known to increase wealth; in a trika it causes loss of wealth. A benefic in the 2nd gives wealth; a malefic destroys wealth.",
+      "translationShownEn": "A benefic in the 2nd gives wealth.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "756-758",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "normalisation": "E-text verbatim (lines 756-758): «धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'मृत्युजाल' and 'अमित्रक' are of uncertain sense and are not used by any rule; only the wealth clause (wealth, grain, metals, gems) is used"
+      ],
+      "translationEn": "Wealth and grain, family, [two items of uncertain sense], metals, gems and the like: let one examine all of these from the 2nd house.",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 2nd house of the frame (13.2b 'dhanadaś ca dhane saumyaḥ': a benefic in the 2nd gives wealth). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Only the wealth clauses of the 2nd house are used (11.3); its other significations are not. Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "Each natural benefic in your second house counts in favour of wealth, read from the lagna and from the Moon. Whether a planet is a benefic is judged in the birth chart.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhava.benefic-in-2nd/positive-1",
+    "V3/rules/wealth.bhava.benefic-in-2nd/negative-1",
+    "V3/rules/wealth.bhava.benefic-in-2nd/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

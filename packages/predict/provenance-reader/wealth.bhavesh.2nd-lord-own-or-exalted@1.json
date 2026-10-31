@@ -1,0 +1,40 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "10"
+      },
+      "verseSa": "स्वभोच्चस्थे धनाधीशे जातको जनपोषकः । परोपकारी ख्यातश्च विज्ञेयो द्विजसत्तम ॥",
+      "translationShownEn": "With the lord of the 2nd in its own sign or its exaltation sign, the person supports people, helps others and is famous, best of the twice-born."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your second house in its own sign or its exaltation sign counts in favour of wealth. A lord in its moolatrikona sign counts as in its own.",
+  "review": {
+    "status": "draft"
+  }
+}

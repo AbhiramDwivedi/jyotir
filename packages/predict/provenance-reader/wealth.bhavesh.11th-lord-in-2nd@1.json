@@ -1,0 +1,60 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-in-2nd@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "4"
+      },
+      "verseSa": "धनेशे लाभभावस्थे लाभेशे वा धनं गते । तावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत् ॥",
+      "translationShownEn": "The 2nd lord in the 11th, or the 11th lord in the 2nd, [or] both of them in kendras or trikonas: that man is wealthy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 22,
+        "verse": "9"
+      },
+      "verseSa": "धनेशे लाभराशिस्थे लाभेशे धनराशिगे । विवाहात्परतश्चैव बहुभाग्यं समादिशेत् ॥",
+      "translationShownEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "122"
+      },
+      "verseSa": "लाभेशे धनभावस्थे जातः सर्वधनान्वितः । सर्वसिद्धियुतो दाता धार्मिकश्च सुखी सदा ॥",
+      "translationShownEn": "With the 11th lord in the 2nd, one is born endowed with every kind of wealth and accomplishment, generous, righteous and always happy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your eleventh house in your second house counts in favour of wealth. The verse adds that both lords should be in kendras or trikonas; we read that as an alternative.",
+  "review": {
+    "status": "draft"
+  }
+}
