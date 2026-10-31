@@ -350,7 +350,7 @@ function familyReport(
     const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, 'label.sameGraha', { ...args, domain: spec.domain })
+        ? render(cat, `label.sameGraha.${spec.domain}`, args)
         : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
@@ -425,11 +425,10 @@ function familyReport(
   ].filter((s) => s !== v.state);
   return {
     ...v,
-    title: render(cat, 'label.family', { domain: spec.domain, family: v.family, frame: v.frame }),
-    frameLabel: render(cat, 'label.frame', {
+    title: render(cat, `label.family.${spec.domain}`, { family: v.family, frame: v.frame }),
+    frameLabel: render(cat, `label.frame.${spec.domain}`, {
       frame: v.frame,
       family: v.family,
-      domain: spec.domain,
     }),
     stateLabel:
       otherStates.length === 0
@@ -1044,9 +1043,8 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
       if (!s || !sa) continue;
       add(l, {
         hasBridge: 'yes',
-        bridge: render(cat, 'bridge.role', {
+        bridge: render(cat, `bridge.role.${d.domain}`, {
           rule: BRIDGE_ROLE[s.ruleKey] ?? 'other',
-          domain: d.domain,
           frame: String(sa.frame),
           dignity: String(sa.dignity),
           grahaKey: String(sa.grahaKey),
@@ -1179,13 +1177,13 @@ export function summaryClauses(
   const side = (state: FamilyState, key: string): string | undefined => {
     const syms = Object.keys(inputs).filter((s) => inputs[s] === state);
     if (syms.length === 0) return undefined;
-    const parts = syms.map((part) => render(cat, 'summary.part', { domain, part }).text);
+    const parts = syms.map((part) => render(cat, `summary.part.${domain}`, { part }).text);
     const plural = syms.length > 1 || several.has(syms[0] ?? '');
     return render(cat, 'summary.clause', {
       side: key,
       parts: listOf(parts, and),
       plural: plural ? 'yes' : 'no',
-      domain,
+      goodFor: render(cat, `summary.goodFor.${domain}`).text,
     }).text;
   };
   const clauses = [
@@ -1386,9 +1384,7 @@ export function buildReport(
             }),
           }
         : {}),
-      ...(needsTime
-        ? { timeNeeded: render(cat, 'label.timeNeeded', { domain: spec.domain }) }
-        : {}),
+      ...(needsTime ? { timeNeeded: render(cat, `label.timeNeeded.${spec.domain}`) } : {}),
       ...(v.families.some((f) => f.mergedFrames.includes('moon'))
         ? { mergeNote: render(cat, 'label.mergeNote') }
         : {}),

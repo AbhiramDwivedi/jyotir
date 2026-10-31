@@ -9,6 +9,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
 import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { fileURLToPath } from 'node:url';
+import { versesSource } from './verses-source';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
 import type { Graha, IsoDate, SignIndex } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
@@ -392,10 +393,7 @@ const GRADED =
   /^(marriage\.karaka\.venus-dignified|personality\.bhavesh\.lord-own-or-exalted|personality\.karaka\.sun-or-moon-dignified)@1$/;
 describe('S5: dignity wording follows BJ 20.11, once per placement', () => {
   it('BJ 20.11 grades, as read in the GRETIL file: full, three-quarters, half', () => {
-    const verses = readFileSync(
-      fileURLToPath(new URL('../scripts/provenance/verses.mjs', import.meta.url)),
-      'utf8',
-    );
+    const verses = versesSource();
     expect(verses).toContain('BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//');
     for (const r of ALL)
       for (const d of r.domains)

@@ -16,6 +16,8 @@ export * from './decision/validate.js';
 export * from './decision/tables/marriage.js';
 export * from './decision/tables/personality.js';
 export * from './domain/spec.js';
+export { MARRIAGE } from './domain/specs/marriage.js';
+export { PERSONALITY } from './domain/specs/personality.js';
 export * from './domain/registry.js';
 export * from './domain/evaluate.js';
 export * from './functional-nature/index.js';

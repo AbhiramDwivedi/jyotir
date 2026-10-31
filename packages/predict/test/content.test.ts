@@ -3,8 +3,9 @@
  * sources, and banned LLM-style and sensitive patterns. Every rule and every
  * decision-table row must have English text.
  */
-import { readFileSync, readdirSync } from 'node:fs';
+import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { versesSource } from './verses-source';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
 import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { describe, expect, it } from 'vitest';
@@ -30,12 +31,7 @@ const RECORDS = new Set(
     .map((f) => f.replace(/\.json$/, '')),
 );
 const VERSE_KEYS = new Set(
-  [
-    ...readFileSync(
-      fileURLToPath(new URL('../scripts/provenance/verses.mjs', import.meta.url)),
-      'utf8',
-    ).matchAll(/^ {2}'((?:BPHS|BJ) [0-9.-]+)': \{/gm),
-  ].map((m) => m[1] ?? ''),
+  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
 /** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
@@ -89,20 +85,21 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
     ['houses', 'frames', 'classical', 'reason', 'both', 'hasWeak', 'weak'],
   ],
   [/^popular\.mangal\.weak$/, ['Graha', 'why']],
-  [/^bridge\.role$/, ['rule', 'domain', 'frame', 'dignity', 'grahaKey']],
+  [/^bridge\.role\.[a-z]+$/, ['rule', 'frame', 'dignity', 'grahaKey']],
   [/^popular\.mangal\.absent$/, ['classical']],
   [/^popular\.mangal\.from$/, ['first', 'house', 'frame']],
   [/^popular\.mangal\.reason$/, ['conj', 'hasConj', 'asp', 'hasAsp', 'both']],
-  [/^summary\.part$/, ['domain', 'part']],
-  [/^summary\.clause$/, ['side', 'parts', 'plural', 'domain']],
-  [/^label\.family$/, ['domain', 'family', 'frame']],
-  [/^label\.frame$/, ['frame', 'family', 'domain']],
+  [/^summary\.part\.[a-z]+$/, ['part']],
+  [/^summary\.goodFor\.[a-z]+$/, []],
+  [/^summary\.clause$/, ['side', 'parts', 'plural', 'goodFor']],
+  [/^label\.family\.[a-z]+$/, ['family', 'frame']],
+  [/^label\.frame\.[a-z]+$/, ['frame', 'family']],
   [/^label\.(state|headline)$/, ['state']],
   [/^label\.stateAlts$/, ['state', 'alts']],
   [/^label\.outweighed$/, ['by']],
-  [/^label\.sameGraha$/, [...RULE_ARGS, 'domain']],
+  [/^label\.sameGraha\.[a-z]+$/, RULE_ARGS],
   [/^label\.timeSensitive$/, ['alts']],
-  [/^label\.timeNeeded$/, ['domain']],
+  [/^label\.timeNeeded\.[a-z]+$/, []],
   [/^label\.(dependsOnTime|alternative)$/, ['text']],
   [/^label\.unevaluated$/, ['count', 'code']],
   [timingId('none'), []],

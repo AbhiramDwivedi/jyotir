@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { NORTH_INDIAN_V1 } from '@jyotir/engine';
 import type { IsoDate } from '@jyotir/engine';
-import { buildReport, renderReportText } from '../src/index.js';
+import { DOMAIN_SPECS, buildReport, renderReportText } from '../src/index.js';
 import type { AssembledReport, ReportOptions } from '../src/index.js';
 import { lintProblems } from './lint.js';
 import { positionsChart } from './positions.js';
@@ -62,7 +62,7 @@ describe('buildReport: contract', () => {
     expect(r.asOf).toBe('2026-10-20');
     expect(r.contentVersion).toBe('en@0.4.1-r2');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
-    expect(r.domains.map((d) => d.domain)).toEqual(['marriage', 'personality']);
+    expect(r.domains.map((d) => d.domain)).toEqual(DOMAIN_SPECS.map((s) => s.domain));
   });
 
   it('is deterministic', () => {

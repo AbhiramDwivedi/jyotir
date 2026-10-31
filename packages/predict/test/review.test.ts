@@ -4,8 +4,7 @@
  * charts (real ephemeris facts, snapshotted by test/review/generate.review.ts),
  * schematic position charts, and a seeded sweep of random position charts.
  */
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { versesSource } from './verses-source';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
 import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
@@ -541,10 +540,7 @@ describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', 
       }
   });
   it('BPHS 3.11 is in the verse table at the lines checked against the e-text (L111-112)', () => {
-    const src = readFileSync(
-      fileURLToPath(new URL('../scripts/provenance/verses.mjs', import.meta.url)),
-      'utf8',
-    );
+    const src = versesSource();
     expect(src).toMatch(/'BPHS 3\.11': \{[^}]*lines: '111-112'/s);
     expect(src).toMatch(/क्रूरः क्रूरयुतो बुधः/);
   });
