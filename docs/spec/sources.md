@@ -103,7 +103,7 @@ Copyrighted modern translations remain cross-check only (plan §2):
 
 | Text | Accessible e-text | Basis stated | Terms verified | Verses located this session |
 |---|---|---|---|---|
-| BPHS | B1 (GitHub) | no | B1 has no licence (all rights reserved by default); primary sites not verified | 65: ch. 34 (46/46, 34.46 being the bridge verse) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md`) |
+| BPHS | B1 (GitHub) | no | B1 has no licence (all rights reserved by default); primary sites not verified | 146. M0b and M3, 65: ch. 34 (46/46, 34.46 being the bridge verse) + 11.2, 11.8, 11.14–16, 12.1–5, 12.11, 18.1, 18.2, 18.4, 18.5, 18.16, 18.18, 32.23, 32.34 (see `functional-nature.md`, `decision-tables.md` §1-§9). M6a, 81 more, cited in the principle tables of `decision-tables.md` §10-§15 with locators in `research-M6a-verses.md`: 3.13, 3.27; 6.10, 6.13; 7.2, 7.3; 11.3, 11.5, 11.6, 11.11, 11.12; 12.6; 13.1, 13.2, 13.4, 13.5, 13.6, 13.10; 16.1, 16.2, 16.7, 16.8, 16.12; 17.13, 17.14; 21.2, 21.3, 21.4, 21.14, 21.15, 21.18, 21.22; 22.2, 22.9, 22.11; 24.14, 24.16, 24.23, 24.24, 24.37, 24.40, 24.43, 24.49, 24.50, 24.52, 24.53, 24.55, 24.57, 24.59, 24.109–122, 24.131; 32.33, 32.35, 32.36; 48.2–4, 48.6–9, 48.17–20; 70.1–3. A half-verse counts as its verse |
 | Phaladīpikā | Canahai transliteration (restricted file, not copied) | no | file restricted; text public domain | 2 cited as our own reading, draft: PD 15.15, 15.17 (M6a, §1.2 update) |
 | Bṛhajjātaka | J1/J2 (GRETIL via GitHub mirror) | yes (OBRC 1979 reprint) | yes for the GRETIL file (CC BY-NC-SA 4.0) | 5 (BJ 1.13, 1.14, 2.1, 2.5, 20.10) |
 | Sārāvalī | none | — | no | 0 |
