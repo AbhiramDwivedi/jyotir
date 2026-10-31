@@ -81,8 +81,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       /traditional interpretations, not scientifically validated predictions/,
     );
     // sections in plan order
+    // periods: the marriage card's (every domain with period lines has its own)
     const order = ['readings', 'periods', 'popular', 'chart-details', 'glossary'].map((id) =>
-      screen.getByTestId(id),
+      id === 'periods' ? within(marriage).getByTestId(id) : screen.getByTestId(id),
     );
     for (let i = 1; i < order.length; i++)
       expect(
@@ -192,7 +193,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
 
   it('periods: the intro once, then one line per period, as years in a sentence', () => {
     show(cases.exact);
-    const periods = screen.getByTestId('periods');
+    const periods = within(screen.getByTestId('domain-marriage')).getByTestId('periods');
     expect(within(periods).getAllByTestId('periods-intro')).toHaveLength(1);
     expect(seen(periods).match(/These are periods, not dates of events/g)).toHaveLength(1);
     const lines = within(periods).getAllByTestId('period');

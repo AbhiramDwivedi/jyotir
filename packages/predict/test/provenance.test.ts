@@ -119,7 +119,7 @@ describe('provenance records', () => {
       { encoding: 'utf8' },
     );
     expect(out).toMatch(/up to date/);
-  });
+  }, 60_000); // spawns node; heavy: past the 5 s default under whole-suite load
 
   it('every record belongs to a production rule, a vargottama ref, a timing rule or the popular block', () => {
     const owners = new Set<string>([

@@ -1,0 +1,135 @@
+# M6a handoff: reading domains (career, wealth, health, children, education)
+
+Date: 2026-10-31. Branch `m6a/domains` from `5c685e6`, which already held the per-domain registries (`0bf3e9a`), domain-independent semantics (`a27ecb4`) and personality per-kāraka (`5c685e6`, owner decision O14). Scope: `packages/predict/**` (rules, decision tables, domain specs, timing, English content, provenance, tests, review outputs), `fixtures/v3/**`, this file. Spec: `docs/spec/decision-tables.md` v0.3.2-draft §2.2-§2.4, §10-§16, with the owner and coordinator decisions in `docs/spec/review-M6a.md`. `docs/spec/` was not edited. Defects and ambiguities found in it are in §6.
+
+`pnpm verify`: green on `m6a/domains`, 2026-10-31: format, lint, typecheck, depcruise, vitest, web build and budget, pytest
+
+## 0. What was recovered
+
+An earlier session was killed by a memory-pressure reaper while five domain crews were running. Their worktree branches were recovered, not redone. Each uncommitted diff was inspected before it was kept or dropped:
+
+| Domain               | Committed work recovered                              | Uncommitted diff       | Decision                                                                                                        |
+| -------------------- | ----------------------------------------------------- | ---------------------- | --------------------------------------------------------------------------------------------------------------- |
+| career               | `a523532`, `79c33cc` (fast-forwarded)                 | `aebe2fd`              | **dropped**: `79c33cc` supersedes it. The career independent fixtures `a3b4927` are byte-identical in `79c33cc` |
+| wealth               | `53b2c80`                                             | wealth content         | **kept**, committed as `5f527bf`, merged in `ce5cc70`                                                           |
+| health               | `e1179a8`, `55dffcb`                                  | `health.ts` 48.2a cite | **kept**, `5e5bbba`, merged in `623576f`                                                                        |
+| children             | `d2e951d`                                             | none                   | merged in `bf1f4d6`                                                                                             |
+| education            | `3fe7d40`, `adc7001`                                  | 7 review fixes         | **kept**, `c1152c8`, merged in `8731c4a`                                                                        |
+| independent fixtures | `a3b4927`, `8a8a15e`, `d159088`, `114b98a`, `e35b8c8` | none                   | in the domain merges above                                                                                      |
+
+Integration after the five merges:
+
+- `c4a417c`: the union conflict resolution had left duplicate `PARTS`/`MODULES` lists in `scripts/provenance/records.mjs` and `verses.mjs`. Fixed by hand.
+- `c0dc5d4`: the shared verses (BPHS 11.6, 24.57, 24.113, 48.4) were defined differently in several domain modules (`mergeKeyed` threw). They now live in `verses/common.mjs`, and each domain narrows what is shown through a record-level `shown`. This commit also fixed 12 cross-domain test failures (tests that assumed marriage was the only domain with period lines), and made two builder changes (§3).
+
+Then four finishing crews closed an independent audit of each domain against the spec: career; education; wealth and health; children with the shared fixture `marriage-unchanged-1`. They were merged as `ebb7cfa`, `244227e`, `0dbe902` and `e8f2a0b`, followed by `ac26a2b` (one spec-text check for all five tables), `f0a2c1e` and `17f4498` (review outputs).
+
+## 1. What the domains do
+
+Each domain is a decision table over evidence families, per spec §11-§15. Each row carries the spec's condition and principle cells word for word; `test/decision.test.ts` "M6a tables against the spec text" checks this for all five tables. Every cited verse must appear in the cell; a "Mirror of X" row may take X's verses and basis, and a range such as 13.1-2 covers its verses. Each row names exactly the §16 fixtures the spec gives it.
+
+| Domain    | Families                                                                         | Table           | Semantic fixtures                                                                 |
+| --------- | -------------------------------------------------------------------------------- | --------------- | --------------------------------------------------------------------------------- |
+| career    | B (10th), L (10th lord), K (Sun, Mercury, Jupiter, Saturn per §11.6), Y, N (D10) | CAR-00 … CAR-99 | all 30 of §16.1, `test/semantic-career.test.ts`                                   |
+| wealth    | B2, B11, L2, L11, K                                                              | WLT-00 … WLT-99 | §16.2, `test/semantic-wealth.test.ts`                                             |
+| health    | B (1st), L (lagna lord), K (Sun), Y                                              | HLT-00 … HLT-99 | §16.3, `test/semantic-health.test.ts`                                             |
+| children  | B (5th), L (5th lord), K (Jupiter), N (D7)                                       | CHI-00 … CHI-99 | §16.4, `test/semantic-children.test.ts`                                           |
+| education | B5, L5, L4, K (Jupiter, Mercury)                                                 | EDU-00 … EDU-99 | all of §16.5 incl. examples E1 and E1-contrast, `test/semantic-education.test.ts` |
+
+The §16.6 shared fixtures each live in exactly one file:
+
+- **career:** `karakas/virgo-mercury-1` (example C1), `periods/malefic-occupant-1` (career half), `periods/career-48-9-1`, `periods/karaka-only-1`
+- **education:** `counting/virgo-jupiter-1`, `two-house/libra-saturn-1` (E1), `periods/education-4th-lord-1`
+- **children:** `counting/marriage-unchanged-1`, in `test/semantic-shared.test.ts`
+- **`supports-only/validator-1`:** in each of the career, wealth, children and education files
+
+`asymmetric` and `mixedWithoutContradiction` are asserted empty, or labelled editorial in the row per D6, in `domains.test.ts` and in the validator fixtures.
+
+Fixed constraints, and how they are held:
+
+- **OQ-DT-20 deferred; no marriage or personality result may change.** Marriage and personality keep `counting: 'base-fact'`; the five new domains use `counting: 'subject-kind'`. `marriage-unchanged-1` pins the marriage and personality rows, inputs and family verdicts of the nine review charts literally. It is a regression pin read once from `5c685e6`, not correctness evidence, and it says so. The regenerated `test/review/__out__` marriage, personality and popular-tradition sections are byte-identical to `5c685e6` on all nine charts (CRLF-normalised).
+- **Strength before M5:** every strength clause returns `insufficient('FACT_NOT_COMPUTED', ['strength.shadbala'])` (O3), and none is proxied. The children 16.12 record says its "supports children's matters" is an inference from a verse about number.
+- **Health is tendencies only:** no death, no longevity, no timing of illness, and the 8th house is never named (D4). `test/health-forbidden.ts` lints every content entry, the rendered domain and period text of 65 charts (five planet sets × 12 lagnas, plus unknown time), and the provenance-reader shown text. It covers death and longevity, the 8th house, illness wording, named diseases, body parts, stigmatising absolutes and ages of illness. The research §8 verse map is enforced on sourceRefs and reader sources.
+- **Children are matters, not events:** period lines say only "children's matters come to the fore" (D5). `test/lint-children.ts` bans event words, child death, childlessness, a child's sex, number or age, adoption, and "birth"/"born" outside "birth time"/"birth chart"/"you were born" (and those too in period lines). It runs over every children entry in every select branch and over the provenance-reader `noteEn` and shown translations. Shown translations that said "sons" now say "children" (11.6, 7.2, 24.55, per OQ-DT-17), or are cut to the condition where the outcome states a sex (24.53a, 24.57).
+- **Content:** English, house style, status `draft`, verses in brackets. Content version is unchanged.
+
+## 2. Jyotish decisions taken from the texts
+
+Recorded in each rule's provenance record (`scripts/provenance/records/<domain>.mjs`):
+
+- **BPHS 24.109-120, the 10th lord by house** (pinned e-text l.1638-1663). Only six verses carry a work or status clause: 24.109 khyāta, 24.110 rājamānya, 24.116 karmahīna, 24.117 rājā/tatsamaḥ, 24.118 sarvakarmapaṭu, 24.120 rājagṛhe vyayaḥ. 24.111-115 and 24.119 have none. The old reader text "poor results for work (BPHS 24.114)" was wrong; 24.114 is poor results in general. The good-house text now cites each house's own verse; houses 3, 4, 5, 7 and 11 say "good results, though not for work by name". 24.116 is softened to difficulty in work; 24.120 is read (our reading) as costs of working life.
+- **Career malefic company** rests on the "otherwise the reverse" clause of BPHS 21.4. Debilitation and combustion of the 10th lord are worded as our reading, not Parashara's.
+- **Aspect clauses** cite BPHS 11.14 (_yo yo śubhair yuto dṛṣṭo bhāvo_), not 11.15, in career and wealth; 11.15a _tadīkṣaṇavaśāt_ stays a second source.
+- **Education kāraka basis** is BPHS 3.13 (Jupiter _jñānasukhada_), 3.27 and PD 15.15 (Mercury _vidyā_). BJ 20.11 supplies only the dignity grades the reader text prints. Combustion stays on BJ 20.11, as "the §2 encoding" the spec names, the same as career and children.
+- **Education 5th-lord texts** are worded per verse: 24.49a learned (24.49b unused), 24.52 of good intellect, 24.57 an author, 24.59 learned and an author. Only 70.3a (_guruṇā … vidyā_) is used for Jupiter's period.
+- **Virgo-Jupiter** is in an enemy's sign: BPHS 3.55 counts Mercury as Jupiter's enemy.
+- **Health:**
+  - 12.2 _rogakṛd_ / _sarvarogahara_ is softened to "needs care" / "bodily ease" (§13.2).
+  - K rests on 11.15b-16 (_naṣṭa_/_pīḍita_) for the Sun by analogy (editorial).
+  - The health timing intro no longer credits 48.2 with the period method: 48.2 gives fame and happiness, and reading that as bodily ease is ours, by 12.1.
+  - Shown text: 12.2 softened, 17.13-14 cut to the 6th in the yoga, 11.15b "ruined [naṣṭa]", 48.18-20 _pāpaphala_ "malefic results".
+- **Children:** BPHS 16.12 (_bahavaḥ putrāḥ_) is a verse about number, so the 5th-lord strength reading is labelled an editorial inference. The 5th-from-Jupiter K rules count from Jupiter, as marriage's 7th-from-Venus does, so they need no lagna (pinned by a test; the row is still CHI-00 without a lagna).
+- **Wealth:** the 48.7a 11th-lord caution keeps its draft flag (O5) and tells the reader that the verse can be read more than one way. The with-malefic single-lord reading is marked as ours (13.6b, V10).
+- **Period-line house mapping (V3):** kendra or trikoṇa +; 2, 3, 6, 8, 11, 12 −. This is labelled editorial in every M6a timing record and intro: 48.8 says a lord in a good house gives good results but defines no good or bad house, and 48.18b-20a supports the − for the 3rd, 6th and 11th (8th in wealth). BPHS 48.12 is not cited by any M6a domain: it speaks only of trikoṇa lords in kendras and the reverse, and §10-§15 do not list it. Marriage keeps it, frozen.
+- **Citations follow the records' locators:** 48.17b-18a, 48.18b-20, 48.4a, 70.3a, 24.49a. The registry keys (`BPHS 48.18-20`, `BPHS 70.3`, …) stay as they are; timing cites map to them in the r1a source check. PD 15.15 and 15.17 appear in records and table principles, and PD 15.17 in the career kāraka reader text. PD is not added to timing cites or content sourceRefs, because the citation matcher and VERSE_KEYS accept only BPHS and BJ, and the Phaladīpikā licence does not allow redistribution.
+
+## 3. Deviations from the spec, and build changes
+
+1. **Twinned rule ids.** Health's rules that §13.2 says to reuse from personality are `health.*` twins, and education's two B5 rules that §15.2 says to reuse from children are `education.bhava.benefic-in-5th` / `benefic-aspects-5th`. The reason: `src/domain/evaluate.ts` evaluates only the judged domain's rules, so a reused id would never fire, and the id also keys the reader text, so reuse would show the other domain's wording. Same logic, rung, direction and verse. Each twin's catalog header and record says this. The health twin `health.bhava.malefic-aspects-1st-without-benefic@1` was added in this pass; when it and the 12.3 joins-or-aspects rule fire on the same malefic, the reader sees two similar lines. **The spec agent should adopt twinning in §13.2 and §15.2 or change the evaluator contract.**
+2. **S4 bridge** (`src/report/build.ts` `finishLines`). When the domain impact already has a supports sentence, the bridge falls back to lower-rung supporting lines (before, it took only counted ones). `timingSource` also matches a cite with an `a` suffix. Checked on the nine review charts: no marriage or personality line changed, and two health lines changed.
+3. **`houseKey` rule argument** (`matchArgs`): the raw house number as a string, or `none`, so per-house reader texts can select on it. Review rule M1 forbids selecting on the display-only `house`.
+4. **Row basis, which is validator metadata and never rendered:** CAR-05 is `editorial`, as a mirror of the editorial CAR-04. WLT-03 is `classical`: its cell and its mirror WLT-02 carry no editorial label, and "softened" describes wording. CHI-05 stays `editorial` ("Exact mirror of" CHI-04).
+5. **`decision.test.ts`:** the marriage and personality checks now accept §16 fixture names as well as §8. In the M6a check, a state cell's trailing `, worded "…"` is the reader wording and is stripped before comparison.
+6. **Web tests.** Every domain card with period lines now renders its own `periods` chevron, so queries that assumed one (marriage) are scoped to `domain-marriage`: `readings.test.tsx` (plan order, periods), `r2.test.tsx` (closed chevrons; the chevron-name check now pins the marriage card exactly and requires the other cards' names to come from the same three), and the e2e `readings.spec.ts` (plan order, period Why?). The e2e suite is outside the gate and was not run in this pass.
+7. **Test timeouts.** Three heavy tests now carry an explicit timeout: engine `dasha.test.ts` ADs-partition (30 s), engine `uncertainty.test.ts` `[performance]` (60 s; it is labelled "reported, not gated") and predict `provenance.test.ts` `--check` (60 s; it spawns node). Each passes alone well inside 5 s, but under the whole-suite run, which M6a made larger, they crossed vitest's 5 s default (dasha was measured at 4961 ms; two `pnpm verify` runs each failed on two of the three). No engine code changed.
+
+## 4. Counts
+
+- vitest, whole repo: 71 files, 7780 tests, all passing. `@jyotir/predict`: 24 files, 7276 tests.
+- pytest (`reference/python`): 35 passed.
+- Provenance: 140 records in `packages/predict/provenance/`, `--check` up to date.
+- Web budget (gzip initial JS per page, limit 250 KB): compatibility 208.8 KB, report 194.0 KB, generate 182.8 KB, people 165.3 KB, the rest 146.0 KB. `swe.wasm` is 188.3 KB (limit 300 KB). The lazy engine worker chunk is 93.7 KB.
+
+## 5. Not done, or left as is
+
+- The malefic in the with-malefic texts (career 10th lord, wealth 2nd lord, children 5th lord, health lagna lord) is still not named. The text names the lord and says "with a malefic". The nature/bridge clause describes the lord. It is correct but less specific than it could be.
+- `collapseLowerRung` (`src/report/build.ts`) groups lower-rung lines by rule key only, so it can merge lines from different frames. Shared with marriage, so not changed here.
+- The period-line "lacking strength" lean (`src/timing/period-lines.ts` ~311-316) uses debilitation, an enemy's sign or combustion as a proxy. It is shared with marriage, so it is untouched until M5 brings strength.
+- The career and health yoga malefic texts lack the BPHS 3.11 nature clause that the other with-malefic texts gained in `c0dc5d4`.
+- Some career, wealth and education verse locators still omit a half-verse letter where the record holds only one half.
+
+## 6. For the owner and the spec agent
+
+Spec defects and ambiguities (not edited; `docs/spec/` belongs to the spec agent):
+
+1. **§16.5 `own-house-lord-1` is astronomically impossible.** Mercury in Virgo with the Sun in Aries puts them at least 120° apart, and Mercury is never more than about 28° from the Sun. The test uses a schematic chart.
+2. **§13.2 and §15.2 ask for rule-id reuse across domains**, which the per-domain evaluator cannot honour (§3 item 1).
+3. **§11.1** lists only 24.111, 24.114 and 24.119 as having no work clause; 24.112, 24.113 and 24.115 have none either (§2).
+4. **Mirror rows' principle cells:**
+   - CAR-05 ("Mirror of CAR-04. 21.3a, 21.18") lacks the editorial label of the row it mirrors.
+   - CHI-05 ("Exact mirror of CHI-04") omits 16.7 _kaṣṭāt_, on which it rests as CHI-03 does.
+   - WLT-05 ("Mirror of WLT-04") omits 22.11, which WLT-03 names.
+   - `SPEC_VERSE_GAPS` in `decision.test.ts` lists the two verse gaps; drop them when the cells are fixed.
+5. **§14.2 N** says "the 5th of D7 (the B rules)", but only benefic-in-5th has a D7 frame in code (following the marriage D9 precedent), while example C2 (§14.4) says "no benefic is in or aspects D7 Cancer". Which is meant?
+6. **§13.2** cites 11.15 for malefic-aspects-1st, but 11.15 has no malefic-aspect clause. The twin cites 12.3, as §7.2 does. §13.2 gives 11.14 for benefic-aspects where §7.2 gives 12.4; we follow §13.2 and keep 12.4 among the sources. HLT-02's principle omits 12.4.
+7. **§12.1 l.571** prints _mṛtyujāla_, contrary to V12.
+8. **EDU-03's state cell** mixes reader wording into the state value (`challenging, worded "…"`), as do the HLT and CHI lean rows. The test strips it, but a separate column would be cleaner.
+9. **§16** names fixtures per domain, but `decision.test.ts`'s fixture check knew only §8. It now accepts both.
+10. **research §8** names banned verses, not terms. The health lint's term list is our reading of it.
+
+Owner flags (no action taken):
+
+- **The "lacking strength" proxy** in period lines (§5): replace it with real strength in M5.
+- **24.114/24.115 (V18):** settled from the e-text as in §2. Please confirm against a printed edition.
+- **OQ-DT-20** (counting rule for marriage and personality) stays deferred. Adopting `subject-kind` for them would change their rows and needs your decision.
+
+## 7. Worktrees
+
+Merged and removed:
+
+- the four finishing crews
+- the integration builder and two auditors
+- the five recovered domain worktrees
+- four stale older worktrees (`agent-a2e26f50…`, `agent-abc3123f…`, `agent-ac95e115…`, `agent-aaa5f4b4…`). Their leftovers were older drafts of files that `m6a/domains` holds in newer form, plus one scratch script.
+
+Left alone: `r2/review-fixes` (`agent-a3074357…`) and `C:\sw\horoscope-r1b`, which are not M6a's.

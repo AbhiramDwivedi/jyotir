@@ -142,7 +142,7 @@ describe('Vimshottari properties', () => {
       }),
       { numRuns: 30 },
     );
-  });
+  }, 30_000); // heavy: past the 5 s default under whole-suite load
 
   it('current period: half-open, exactly one MD/AD/PD, nested', () => {
     fc.assert(

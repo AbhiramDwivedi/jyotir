@@ -41,8 +41,15 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
       await expect(card.getByTestId('domain-summary')).toBeHidden();
     }
     // predictions first, charts as the appendix
+    // periods: the marriage card's (every domain with period lines has its own)
     const top = async (id: string) =>
-      (await page.getByTestId(id).boundingBox())?.y ?? Number.POSITIVE_INFINITY;
+      (
+        await (
+          id === 'periods'
+            ? page.getByTestId('domain-marriage').getByTestId(id)
+            : page.getByTestId(id)
+        ).boundingBox()
+      )?.y ?? Number.POSITIVE_INFINITY;
     expect(await top('domain-marriage')).toBeLessThan(await top('periods'));
     expect(await top('periods')).toBeLessThan(await top('popular'));
     expect(await top('popular')).toBeLessThan(await top('chart-details'));
@@ -99,8 +106,9 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
   test('a period line has a Why? that opens to the verse in Devanagari', async ({ page }) => {
     const errors = watchConsole(page);
     await generateNehru(page);
-    await page.getByTestId('periods').locator('summary').first().click();
-    const why = page.getByTestId('periods').getByTestId('period').first().getByTestId('why');
+    const periods = page.getByTestId('domain-marriage').getByTestId('periods');
+    await periods.locator('summary').first().click();
+    const why = periods.getByTestId('period').first().getByTestId('why');
     await expect(why.getByTestId('why-source')).toHaveText(/^Parashara, BPHS \d+\.\d+/);
     await why.locator('summary').click();
     const verse = why.getByTestId('why-verse').first();

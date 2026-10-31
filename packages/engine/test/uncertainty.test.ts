@@ -805,5 +805,5 @@ describe('[performance] unknown-time full day (reported, not gated)', () => {
         `(${String(window.uncertainty.stats.ephemerisSamples)} samples)`,
     );
     expect(ms.length).toBe(10);
-  });
+  }, 60_000); // heavy: past the 5 s default under whole-suite load
 });

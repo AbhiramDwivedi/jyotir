@@ -79,24 +79,27 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       ...within(readings).getAllByTestId('why'),
       ...within(readings).getAllByTestId('domain-summary'),
       ...within(readings).getAllByTestId('period'),
-      screen.getByTestId('periods-intro'),
+      ...within(readings).getAllByTestId('periods-intro'),
       screen.getByTestId('popular-text'),
     ];
     expect(technical.length).toBeGreaterThan(10);
     for (const el of technical) expect(closedChevron(el), el.textContent).not.toBeNull();
     // any later plain lines wait behind the periods chevron
-    const later = screen.queryByTestId('when-later');
-    if (later) expect(closedChevron(later)).not.toBeNull();
+    for (const later of screen.queryAllByTestId('when-later'))
+      expect(closedChevron(later)).not.toBeNull();
     // and the chevrons are named for what they hold
     const summaries = [...readings.querySelectorAll('details.chevron > summary')].map(
       (s) => s.textContent,
     );
-    expect(summaries).toEqual([
-      'All periods and their reasons',
-      'Why we say this',
-      'Why we say this',
-      'How this is worked out',
-    ]);
+    // (each domain card brings its own; the marriage card's are pinned exactly)
+    expect(new Set(summaries)).toEqual(
+      new Set(['All periods and their reasons', 'Why we say this', 'How this is worked out']),
+    );
+    const marriage = screen.getByTestId('domain-marriage');
+    expect(
+      [...marriage.querySelectorAll('details.chevron > summary')].map((s) => s.textContent),
+    ).toEqual(['All periods and their reasons', 'Why we say this']);
+    expect(summaries.filter((s) => s === 'How this is worked out')).toHaveLength(1);
   });
 
   it('what a reader sees before opening anything has no technical word and no citation', () => {
