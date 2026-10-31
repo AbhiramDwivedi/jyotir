@@ -1,0 +1,76 @@
+{
+  "locale": "en",
+  "kind": "row",
+  "entries": [
+    {
+      "id": "row.CAR-00",
+      "text": "Without a birth time the lagna cannot be fixed, and Parashara counts the house of work and standing, the tenth, from the lagna (BPHS 11.11). So no overall judgement is given here. What can be read without the time follows: the tenth house counted from your Moon sign, and the condition of the Sun, Mercury, Jupiter and Saturn, the karakas (significators) of work. Take these as partial indications. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
+      "impact": "Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-00", "verse:BPHS 11.11"]
+    },
+    {
+      "id": "row.CAR-01",
+      "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on work is given. Most often this is the dashamsa (the tenth-division chart), which needs a reliable birth time, or a condition this report does not yet read. The findings that could be read are listed below with their reasons. Take them as separate indications rather than a verdict until the missing part is available.",
+      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement is given. Take what can be read as single signs, not a verdict.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-01"]
+    },
+    {
+      "id": "row.CAR-02",
+      "text": "Your chart speaks well for work and standing. The lord of your tenth house is well disposed, the tenth house itself or a combination of planets backs it, and neither the karakas (significators) nor the dashamsa (the tenth-division chart) read as challenging overall. Parashara says a tenth lord in strength gives a good name and good works (BPHS 21.2). In practice this tends to show as steady progress in your working life. The findings below give the reason for each part, and the periods show when these indications are most active.",
+      "impact": "Taken together, your working life is likely to bring you steady progress and good standing.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-02", "verse:BPHS 21.2", "verse:BPHS 11.14", "verse:BPHS 21.4"]
+    },
+    {
+      "id": "row.CAR-03",
+      "text": "Your chart shows work and standing as an area that asks for patience. The lord of your tenth house is under strain, the tenth house itself or a combination speaks the same way, and neither the karakas (significators) nor the dashamsa (the tenth-division chart) read as favourable overall. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and the findings below show which kind applies here. This describes a tendency, not a fixed outcome. The periods show when it is most likely to be felt.",
+      "impact": "Taken together, work is an area to meet with patience; this is a tendency, not a fixed outcome.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-03", "verse:BPHS 21.3", "verse:BPHS 21.18", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "row.CAR-04",
+      "text": "Your chart is favourable for work and standing. Among the tenth house, its lord and the combinations, at least one is well disposed and none is under strain, and either the karakas (significators) or the dashamsa (the tenth-division chart) adds support. Parashara says a house prospers when benefics or its own lord support it (BPHS 11.14). Work and standing tend to go well, in the ways the findings below describe. The periods listed show when these indications are most active.",
+      "impact": "Taken together, your working life is likely to bring you steadiness and good standing.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-04", "verse:BPHS 11.14", "verse:BPHS 21.4"]
+    },
+    {
+      "id": "row.CAR-05",
+      "text": "Your chart shows work and standing as an area that asks for patience. Among the tenth house, its lord and the combinations, at least one is under strain and none is well disposed, and either the karakas (significators) or the dashamsa (the tenth-division chart) points the same way. Parashara names a weak tenth lord as a deficiency in work (BPHS 21.3). This describes a tendency, not a fixed outcome. The findings below give the reason for each part, and the periods show when it is most likely to be felt.",
+      "impact": "Work is an area that may ask for patience and care; this is a tendency, not a fixed outcome.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-05", "verse:BPHS 21.3", "verse:BPHS 21.18"]
+    },
+    {
+      "id": "row.CAR-97",
+      "text": "None of the classical indicators read here (the tenth house, its lord, the combinations, the four karakas and the dashamsa) points either way for work in your chart, so this reading gives no lean. That is not a poor sign. It means your working life is shaped more by the periods you pass through, and by your own choices, than by a marked indication at birth. The periods below show when matters of work are most active, and each is read on its own merits.",
+      "impact": "Nothing in your chart pushes your working life either way. How it goes rests more on the times you pass through and on your own choices.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-97"]
+    },
+    {
+      "id": "row.CAR-98",
+      "text": "Your chart leans favourably on work and standing. {clauses}, though not enough indicators align for a full favourable reading. The silent factors neither help nor hinder. Work and standing tend to go well in the area where the support lies, and the findings below give the reasons. The periods listed show when that support is most active.",
+      "impact": "The support is real, though it is not broad.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-98"]
+    },
+    {
+      "id": "row.CAR-98c",
+      "text": "Your chart leans towards difficulty in work and standing. {clauses}, though the strain is not broad enough for a full challenging reading. Such a placement is a particular point of friction rather than a general obstacle, and the findings below show where it lies. With patience in that area, your working life can run steadily. The periods listed show when the indication is most active.",
+      "impact": "The strain sits in one area rather than everywhere, and patience there tends to keep things steady.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-98c"]
+    },
+    {
+      "id": "row.CAR-99",
+      "text": "Your chart gives a mixed picture of work and standing. {clauses}. The findings below give the reasons, and the periods show which side is more active when.",
+      "impact": "Which side you feel more depends on the stretch of life you are in.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-99"]
+    }
+  ]
+}

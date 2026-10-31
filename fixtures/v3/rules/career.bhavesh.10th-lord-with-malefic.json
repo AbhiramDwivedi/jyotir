@@ -1,0 +1,118 @@
+{
+  "rule": "career.bhavesh.10th-lord-with-malefic@1",
+  "verse": "BPHS 21.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.4 'anyathā': Saturn joins the Moon (10th lord) in Aquarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Rahu is a malefic; Rahu joins the Moon in Aquarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Rahu"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter, a benefic, joins the Moon: no malefic company.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Base: Mars in Leo aspects Aquarius (7th) but does not join the Moon; section 11.2 'aspects are not association'.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the Sun is a malefic. The Sun at Aquarius 5 joins the Moon at Aquarius 22 (17 deg, not combust; Moon 17 deg ahead, waxing).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Sun": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-malefic/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Rahu in Aquarius puts Ketu in Leo with Mars, the 10th lord from the Moon.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

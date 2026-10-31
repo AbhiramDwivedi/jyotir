@@ -1,0 +1,62 @@
+{
+  "rule": "career.bhavesh.10th-lord-debilitated@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "3"
+      },
+      "verseSa": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत् । सैंहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत् ॥",
+      "translationShownEn": "If the lord of the 10th lacks strength, declare deficiency in work.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "22"
+      },
+      "verseSa": "इति कर्मफलं प्रोक्तं सङ्क्षेपेण द्विजोत्तम । लग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम् ॥",
+      "translationShownEn": "Thus the results of the 10th are told in brief, best of the twice-born; infer the rest yourself from the relation of the lagna lord and the 10th lord."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 6,
+        "verse": "13"
+      },
+      "verseSa": "दशमांशाः स्वतश्चौजे युग्मे तन्नवमात् स्मृताः । दश पूर्वादिदिक्पाला इन्द्राग्नियमराक्षसाः ॥",
+      "translationShownEn": "The daśāṃśas in an odd sign are [counted] from the sign itself; in an even sign, from the 9th from it.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara says that when the lord of the tenth house lacks strength, your work may meet obstacles. We read a debilitated tenth lord as the clearest case of that. This is read from the lagna, the Moon and the tenth-part chart.",
+  "review": {
+    "status": "draft"
+  }
+}

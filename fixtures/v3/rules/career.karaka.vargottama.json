@@ -1,0 +1,90 @@
+{
+  "rule": "career.karaka.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Gemini is dual, its last navamsha (26.67-30) is Gemini; Saturn (kāraka) at Gemini 28, a friend sign, is vargottama.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Gemini 28"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Aries is movable, its first navamsha is Aries; Jupiter at Aries 2 (a friend sign) is vargottama.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 2"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: Saturn at Gemini 10 is in the 4th navamsha (Sagittarius).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Saturn"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy: Jupiter at Capricorn 2 is vargottama but debilitated: listed, no match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Capricorn 2"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 item 2 ('if the graha is both lord and kāraka the match counts under bhavesh only'): Scorpio lagna, the Sun vargottama at Leo 15 gives no kāraka match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Sun": "Leo 15"
+        },
+        "lagna": "Scorpio 10"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

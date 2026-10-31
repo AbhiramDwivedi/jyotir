@@ -1,0 +1,115 @@
+{
+  "rule": "career.yoga.10th-lord-with-lagna-lord-in-lagna@1",
+  "verse": "BPHS 21.15",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.15 'karmeśe lagnabhāvasthe lagneśena samanvite kendratrikoṇage candre': the Moon (10th lord) in Libra with Venus (lagna lord); the Moon itself is in the 1st, a kendra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.15: Aries lagna, Saturn (10th lord) and Mars (lagna lord) in Aries, the Moon in Leo (5th, a trikona).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 20",
+          "Mars": "Aries 5",
+          "Moon": "Leo 10"
+        },
+        "lagna": "Aries 10"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon (10th lord) in Aquarius, not in the lagna.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "21.15 three joint conditions: Aries lagna, both lords in Aries, but the Moon in Aquarius (11th) is neither kendra nor trikona.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 20",
+          "Mars": "Aries 5"
+        },
+        "lagna": "Aries 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: Pisces lagna, Jupiter holds both lordships and sits in Pisces; the Moon in Cancer (5th): no yoga.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Pisces 15",
+          "Moon": "Cancer 10"
+        },
+        "lagna": "Pisces 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: Virgo lagna, Mercury holds both lordships and sits in Virgo; the Moon in Capricorn (5th): no yoga.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Virgo 20",
+          "Moon": "Capricorn 10"
+        },
+        "lagna": "Virgo 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

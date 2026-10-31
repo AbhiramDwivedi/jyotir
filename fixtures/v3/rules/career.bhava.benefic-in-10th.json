@@ -1,0 +1,201 @@
+{
+  "rule": "career.bhava.benefic-in-10th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'śubhair yuto': Jupiter (benefic, BPHS 3.11) in Cancer, the 10th from Libra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14: Venus and Mercury in Cancer; Mercury joined only by a benefic is a benefic (3.11): one match per benefic.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Cancer 10",
+          "Mercury": "Cancer 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: Cancer, the 10th, holds no graha.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: B is supports-only; Saturn (malefic) in the 10th gives no B match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with Mars is a malefic, so Mercury in the 10th with Mars is not a benefic in the 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Cancer 10",
+          "Mars": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the waning Moon is a malefic. The Moon at Cancer 10 is 200 deg ahead of the Sun at Sagittarius 20 (krishna paksha).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the waxing Moon is a benefic. The Sun at Aries 10 puts the Moon (Cancer 10) 90 deg ahead: shukla, so a benefic in the 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Cancer 10",
+          "Sun": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (section 11.2 frames L, M, D10): the Moon in Aquarius, the 10th from it is Scorpio, where Mercury (alone, a benefic) sits.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/positive-4",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Jupiter at Aries 19 (odd sign, 7th part, 18-21) is in D10 Libra; the D10 lagna (Libra 10, 4th part) is Capricorn, whose 10th is Libra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 19"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/negative-3",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: lagna Capricorn, the D10 10th (Libra) is empty.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/boundary-4",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13 part edge: Jupiter at Aries 17.5 is in the 6th part (15-18), D10 Virgo, one sign before the D10 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 17.5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "rule": "career.karaka.with-malefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "16"
+      },
+      "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
+      "translationShownEn": "A house is afflicted when its planets are afflicted, and its results suffer.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 2,
+        "verse": "5b"
+      },
+      "verseSa": "prāg-ādyā ravi-śukra-lohita-tamaḥ-saurendu-vit-sūrayaḥ kṣīṇendv-arka-mahīsutārka-tanayāḥ pāpā budhas tair yutaḥ //",
+      "translationShownEn": "The lords of the directions from the east onwards are the Sun, Venus, Mars, Rahu, Saturn, the Moon, Mercury and Jupiter. The waning Moon, the Sun, Mars and Saturn are malefic, and Mercury joined with them."
+    },
+    {
+      "text": "Phaladeepika",
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 15,
+        "verse": "17"
+      },
+      "verseSa": "द्युमणिरमरमन्त्री भूसुतः सोमसौम्यौ । गुरुरिनतनयारौ भार्गवो भानुपुत्रः । दिनकरेज्यौ जीवभानुज्ञमन्दाः । सुरगुरुरिनसूनुः कारकाः स्युर्विलग्नात् ॥",
+      "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "A planet that signifies work counts against when it shares a sign with a malefic. Parashara says a planet afflicted in this way gives less; Mercury with a malefic is itself counted as one.",
+  "review": {
+    "status": "draft"
+  }
+}

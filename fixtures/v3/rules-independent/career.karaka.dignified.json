@@ -1,0 +1,185 @@
+{
+  "rule": "career.karaka.dignified@1",
+  "verse": "PD 15.17; BJ 20.11",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 15.17: the Sun, Mercury, Jupiter, Saturn are the 10th's kārakas; each is judged on its own (spec 2.4). The Sun in Aries 10 is exalted and Jupiter in Sagittarius 10 is in own sign: two supports matches. Mercury in Taurus (a friend's sign) and Saturn in Gemini (a friend's sign) are not dignified.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "A friend's sign is not dignity. Sun in Cancer, Mercury in Taurus, Jupiter in Aries, Saturn in Gemini: all friends' signs. No match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury is exalted only in Virgo 0-15, but Virgo is also its own sign: Mercury at Virgo 25 is in own sign and dignified. Saturn in Libra 10 is exalted. Two supports matches: Mercury and Saturn. (The Sun in Gemini and Jupiter in Taurus are not.)",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Virgo 25",
+          "Jupiter": "Taurus 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11 grades exaltation, moolatrikona and own sign alike as strength. DECISION: the Sun at Leo 10 (moolatrikona range 0-20) is dignified. One supports match on the Sun.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (the rule reads dignity in both D1 frames). Moon in Pisces; Jupiter in Cancer 10 is exalted, Saturn in Aquarius 10 is in own sign. Two supports matches.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Pisces 10",
+          "Mars": "Taurus 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Dignity needs no lagna (as marriage's Venus rule): with no birth time the Sun in Aries 10 (exalted) is still dignified, in the lagna frame as well. One supports match on the Sun.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

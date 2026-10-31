@@ -1,0 +1,95 @@
+{
+  "rule": "career.yoga.10th-and-lagna-lords-exchange@1",
+  "verse": "BPHS 48.17",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-and-lagna-lords-exchange/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.17b-18a 'karmeśo lagnarāśistho lagneśaḥ karmabhāvagaḥ': the Moon (10th lord) in Libra and Venus (lagna lord) in Cancer.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Libra 20",
+          "Venus": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-and-lagna-lords-exchange/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.17b-18a: Aries lagna, Saturn (10th lord) in Aries and Mars (lagna lord) in Capricorn.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5",
+          "Mars": "Capricorn 5"
+        },
+        "lagna": "Aries 10"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-and-lagna-lords-exchange/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon in Aquarius, Venus in Libra.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-and-lagna-lords-exchange/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The two conditions are joint (section 10.1): the 10th lord in the lagna, but the lagna lord stays in the lagna, not the 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-and-lagna-lords-exchange/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: no relation yoga when one graha holds both lordships; Pisces lagna, Jupiter lord of the 1st and the 10th, in Pisces.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Pisces 15"
+        },
+        "lagna": "Pisces 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

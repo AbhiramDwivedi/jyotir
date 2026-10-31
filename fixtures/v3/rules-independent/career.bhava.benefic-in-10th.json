@@ -1,0 +1,254 @@
+{
+  "rule": "career.bhava.benefic-in-10th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 'a house prospers when joined by benefics' (here: the 10th, 11.11). Aries lagna: the 10th is Capricorn. Venus (a natural benefic) is in Capricorn, the only occupant of the 10th: one supports match on Venus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 (benefics only: malefics on the house count only inside 21.18's combination, spec 11.2). Aries lagna: the 10th is Capricorn. Only Saturn, a malefic, is in Capricorn; Venus is one sign off, in Sagittarius (the 9th). No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 11.14 and 12.11 (the same reading from the Moon). Moon in Cancer: the 10th from the Moon is Aries. Jupiter in Aries 10 is the only occupant, so in the Moon frame it supports. (From the Gemini lagna the 10th is Pisces, which holds only Saturn.)",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-4",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13 (D10: an odd sign counts the 3-degree parts from itself, an even sign from its 9th) and 7.3. Taurus 7 lagna: Taurus is even, 7 deg is part index 2, counted from the 9th from Taurus (Capricorn): Pisces. The D10 lagna is Pisces and its 10th is Sagittarius. Jupiter at Leo 13 (odd sign, part index 4 from Leo) is in Sagittarius in D10. So in the D10 frame the benefic Jupiter is in the 10th. (Interpretation of 7.3, spec 11.)",
+      "chart": {
+        "lagna": "Taurus 7",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 13",
+          "Venus": "Libra 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 (the waning Moon is cruel, otherwise gentle). Aries lagna: Moon in Capricorn 20 (the 10th) is 160 deg ahead of the Sun at Leo 10, so waxing, so a benefic. One supports match on the Moon.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11. Same chart but the Sun at Aries 10: the Moon at Capricorn 20 is 280 deg ahead of the Sun (waning), a malefic, so it does not count as a benefic in the 10th. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Capricorn 20",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'Mercury joined with a cruel one is cruel'. Mercury in Capricorn 10 (the 10th from Aries) with Mars in the same sign is malefic, as is Mars: no benefic in the 10th, no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 20",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-8",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11. Mercury alone in Capricorn 10 (the 10th from Aries), with no malefic in its sign, is a benefic: one supports match on Mercury.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-9",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 10th is counted from the lagna (11.11); with no birth time there is no lagna, so the lagna frame cannot be judged.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-in-10th/independent-10",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "The D10 lagna needs the birth time (spec 3.4: with unknown time the varga lagna is absent), so the D10 frame cannot be judged.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

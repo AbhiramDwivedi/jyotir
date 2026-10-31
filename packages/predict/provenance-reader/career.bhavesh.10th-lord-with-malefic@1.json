@@ -1,0 +1,29 @@
+{
+  "rule": "career.bhavesh.10th-lord-with-malefic@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "4"
+      },
+      "verseSa": "कर्मेशे शुभसंयुक्ते शुभस्थानगते तथा । राजद्वारे च वाणिज्ये सदा लाभोऽन्यथान्यथा ॥",
+      "translationShownEn": "When the lord of the 10th is joined with benefics and placed in a good house, there is always gain at the royal court and in trade; otherwise, otherwise."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of the tenth house sharing a sign with a malefic reads as the other side of Parashara’s rule that benefic company brings gain; work may need more effort. This is read from the lagna, from the Moon and in the tenth-part chart.",
+  "review": {
+    "status": "draft"
+  }
+}

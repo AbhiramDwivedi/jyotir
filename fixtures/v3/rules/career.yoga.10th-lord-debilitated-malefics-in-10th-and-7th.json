@@ -1,0 +1,126 @@
+{
+  "rule": "career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
+  "verse": "BPHS 21.18",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.18 'karmeśe nīcarāśisthe karmasthe pāpakhecare karmabhāt karmage pāpe': the Moon (10th lord) debilitated in Scorpio, Saturn in the 10th (Cancer), Mars in the 10th from the 10th (Aries, the 7th).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 10",
+          "Saturn": "Cancer 10",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "21.18 is one conjunctive verse (owner O12): the lord debilitated and a malefic in the 10th, but only Jupiter (a benefic) in the 7th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 10",
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "21.18: malefics in the 10th and 7th but the 10th lord (the Moon in Aquarius) is not debilitated.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Cancer 10",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "21.18 'karmasthe pāpakhecare': the lord debilitated and Mars in the 7th, but the 10th holds only Jupiter, a benefic.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 10",
+          "Mars": "Aries 10",
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2 base facts: the 10th lord and every malefic in the 10th and the 7th; Saturn and Rahu both in Cancer give one match naming both.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 10",
+          "Saturn": "Cancer 10",
+          "Mars": "Aries 10",
+          "Rahu": "Cancer 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Moon", "Rahu", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (Aquarius): Mars, the 10th lord, debilitated in Cancer; Saturn in Scorpio (the 10th) with Mercury, which joined with Saturn is a malefic (BPHS 3.11); Ketu (Rahu in Aquarius) in Leo, the 7th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Cancer 5",
+          "Saturn": "Scorpio 5",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Mars", "Mercury", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

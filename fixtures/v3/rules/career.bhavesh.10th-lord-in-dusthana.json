@@ -1,0 +1,118 @@
+{
+  "rule": "career.bhavesh.10th-lord-in-dusthana@1",
+  "verse": "BPHS 24.114",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.114: the 10th lord (the Moon) in the 6th, Pisces.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Pisces 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.116: the 10th lord in the 8th, Taurus.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Taurus 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon in the 5th.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.120: the 12th (Virgo), at the last degree before the lagna sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Virgo 29.5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Whole-sign: Libra 2 is the 1st, not the 12th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Libra 2"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-dusthana/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Mars (10th lord from the Moon) in Cancer, the 6th from Aquarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

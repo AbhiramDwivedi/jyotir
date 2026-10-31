@@ -1,0 +1,170 @@
+{
+  "rule": "career.bhavesh.10th-lord-own-or-exalted@1",
+  "verse": "BPHS 21.2, 21.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.2 'the 10th lord in exaltation, own aṃśa or own sign'. Gemini lagna: the 10th is Pisces, lord Jupiter. Jupiter in Cancer 10 is in its exaltation sign. One supports match on Jupiter.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.2. Gemini lagna, 10th lord Jupiter. Jupiter in Gemini 10 is in Mercury's sign, an enemy's: neither exalted nor own. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 21.2 with 12.11 (Moon frame). Moon in Leo: the 10th from the Moon is Taurus, lord Venus. Venus in Taurus 20 is in its own sign. One supports match on Venus in the Moon frame.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Gemini 25",
+          "Moon": "Leo 20",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.2 'own sign'. Scorpio lagna: the 10th is Leo, lord the Sun. The Sun at Leo 10 is in its moolatrikona range (0-20 of Leo), which is part of its own sign. DECISION: the moolatrikona part of an own sign counts as own sign; one supports match.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.2 'own sign'. Aries lagna: the 10th is Capricorn, lord Saturn. Saturn in Aquarius 10 (its other own sign, not the 10th) is in own sign. One supports match on Saturn.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.11 (the Moon frame needs no birth time) and 21.2. With no lagna the Moon frame still works: Moon in Leo, 10th from the Moon is Taurus, lord Venus, in Taurus 20, own sign. One supports match.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Gemini 25",
+          "Moon": "Leo 20",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

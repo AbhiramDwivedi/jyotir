@@ -1,0 +1,147 @@
+{
+  "rule": "career.bhavesh.10th-lord-debilitated@1",
+  "verse": "BPHS 21.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.3a 'karmādhipo balonaḥ', read as debilitation: the Moon (10th lord for Libra) in Scorpio.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon in Aquarius, neither debilitated nor weak by this reading.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Owner O3: no enemy-sign proxy. Aries lagna, the 10th lord Saturn in Leo (the Sun is its enemy) gives no match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Leo 5"
+        },
+        "lagna": "Aries 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.3a: Aries lagna, the 10th lord Saturn debilitated in Aries.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5"
+        },
+        "lagna": "Aries 10"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th from the Moon (Aquarius) is Scorpio, lord Mars; Mars in Cancer is debilitated.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/positive-4",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "Section 11.2 N: the D10 10th lord Venus; Venus at Taurus 25 (even sign, counted from Capricorn, 9th part) is in D10 Virgo, its debilitation.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Taurus 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/boundary-2",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "Part edge: Venus at Taurus 27.5 (10th part) is in D10 Libra, its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Taurus 27.5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/negative-2",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: Venus in D10 Sagittarius.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "career.strength.10th-lord-weak@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "3"
+      },
+      "verseSa": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत् । सैंहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत् ॥",
+      "translationShownEn": "If the lord of the 10th lacks strength, declare deficiency in work.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says that when the lord of the tenth house lacks strength, your work may meet obstacles. Strength is not yet measured here, so this finding is listed but not applied.",
+  "review": {
+    "status": "draft"
+  }
+}

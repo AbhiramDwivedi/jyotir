@@ -1,0 +1,30 @@
+{
+  "rule": "career.karaka.vargottama@1",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 1,
+        "verse": "14a"
+      },
+      "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+    },
+    {
+      "text": "Phaladeepika",
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 15,
+        "verse": "17"
+      },
+      "verseSa": "द्युमणिरमरमन्त्री भूसुतः सोमसौम्यौ । गुरुरिनतनयारौ भार्गवो भानुपुत्रः । दिनकरेज्यौ जीवभानुज्ञमन्दाः । सुरगुरुरिनसूनुः कारकाः स्युर्विलग्नात् ॥",
+      "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when the planet is debilitated or in an enemy's sign in the birth chart, because that would contradict the weakness already counted; this is our choice and is open to review. When a planet that signifies work also rules your tenth house, it is counted once, as the tenth lord.",
+  "review": {
+    "status": "draft"
+  }
+}

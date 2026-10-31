@@ -1,0 +1,19 @@
+{
+  "rule": "career.strength.10th-lord-strong@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "2"
+      },
+      "verseSa": "सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे । जातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत् ॥",
+      "translationShownEn": "When the lord of the 10th is strong, in exaltation, in his own amsha or in his own sign, one is rich in happiness from the father, famous, a doer of good works."
+    }
+  ],
+  "noteEn": "Parashara reads a strong lord of the tenth house as good for work and standing. Strength is not yet measured here, so this finding is listed but not applied.",
+  "review": {
+    "status": "draft"
+  }
+}

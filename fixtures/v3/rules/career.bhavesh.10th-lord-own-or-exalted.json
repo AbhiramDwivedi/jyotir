@@ -1,0 +1,193 @@
+{
+  "rule": "career.bhavesh.10th-lord-own-or-exalted@1",
+  "verse": "BPHS 21.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.2 'svarāśige': the 10th lord (the Moon for Libra) in Cancer, its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.2 'svocce', 21.14 'svoccasamāśrite': the Moon in Taurus, its exaltation sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Taurus 2"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon in Aquarius (Saturn is neutral to it).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon in Scorpio is debilitated, the opposite of 21.2.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon in Taurus past 3 deg is in moolatrikona; section 11 and the catalogue read own as including moolatrikona, and Taurus is its exaltation sign in any case.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th from the Moon (Aquarius) is Scorpio, lord Mars; Mars in Scorpio is in its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/positive-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Mars exalted in Capricorn.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/positive-5",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "Section 11.2 N ('its lord's D10 dignity'): the D10 10th is Libra, lord Venus; Venus at Libra 22 (8th part) is in D10 Taurus, its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Libra 22"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/boundary-3",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Venus at Libra 16 (6th part) is in D10 Pisces, its exaltation.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Libra 16"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/negative-2",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: Venus in D10 Sagittarius (Jupiter neutral to Venus).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

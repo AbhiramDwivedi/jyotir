@@ -1,0 +1,98 @@
+{
+  "rule": "career.karaka.dasha-of-karaka@1",
+  "verse": "PD 15.17; BPHS 32.34, 70.2b",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 15.17 and BPHS 70.2b: the Sun, Mercury, Jupiter, Saturn are the 10th's kārakas. Libra lagna: the 10th is Cancer (lord the Moon, empty of occupants), so none of the four owns or occupies it: each line is 'kāraka period only' (reasons exactly [karaka]). Directions: the Sun in Leo (house 11, -; functional malefic for Libra, -) afflicts; Mercury in Libra 20 (house 1 +; functional benefic +) supports; Jupiter in Aquarius (house 5 +; functional malefic -) mixed; Saturn in Capricorn (house 4 +; functional benefic +; own sign) supports. The Moon, Mars and Venus are not kārakas: no window.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "afflicts",
+            "reasons": ["karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "direction": "mixed",
+            "reasons": ["karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 10.3: a lord with several roles gets one line listing every role (order assumed: owns, occupies, karaka). Aries lagna: the 10th is Capricorn, lord Saturn, in Capricorn 10 (own sign, so also an occupant) and a kāraka. Saturn is in a kendra (+) but a functional malefic for Aries (-): mixed, reasons owns, occupies, karaka (not 'kāraka period only').",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "direction": "mixed",
+            "reasons": ["owns", "occupies", "karaka"]
+          }
+        ]
+      }
+    }
+  ]
+}

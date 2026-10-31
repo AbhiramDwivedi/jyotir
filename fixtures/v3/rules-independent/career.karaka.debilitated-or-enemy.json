@@ -1,0 +1,129 @@
+{
+  "rule": "career.karaka.debilitated-or-enemy@1",
+  "verse": "PD 15.17; BPHS 11.15-16",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.15-16 (a house is hurt when it is pīḍita) read as afflicted kāraka (spec 11.2, editorial). The Sun in Libra 10 is debilitated; Mercury in Cancer 10 is in the Moon's sign, an enemy's. Two afflicts matches. (Jupiter in Leo is a friend's sign; Saturn in Pisces is neutral.)",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Aries 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Leo 20",
+          "Venus": "Scorpio 15",
+          "Saturn": "Pisces 20",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Neutral signs are not afflicted. Sun in Gemini (neutral), Mercury in Aries (neutral), Jupiter in Cancer (exalted), Saturn in Sagittarius (neutral). No match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Debilitation: Jupiter in Capricorn 10 and Saturn in Aries 10. The Sun in Gemini and Mercury in Aries are neutral. Two afflicts matches: Jupiter and Saturn.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Aries 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame. Enemy signs: Jupiter in Taurus 10 (Venus's sign, an enemy's), Saturn in Scorpio 10 (Mars's sign, an enemy's); the Sun in Leo is own sign, Mercury in Virgo own. Two afflicts matches.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Leo 20",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

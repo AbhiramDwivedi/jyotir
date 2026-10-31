@@ -1,0 +1,217 @@
+{
+  "rule": "career.bhava.dasha-of-10th-lord-or-occupant@1",
+  "verse": "BPHS 48.6b, 48.9, 48.17b-18a",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.6b 'in the period of the 10th lord, honour'. Libra lagna: the 10th is Cancer, lord the Moon (not a kāraka). The Moon in Capricorn 15 is house 4 (kendra +); functionally neutral for Libra; alone, in a neutral sign. Direction supports, reason owns. Other lords neither own nor occupy the 10th (the Sun and Saturn are only kārakas, which this rule does not list).",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Capricorn 15",
+          "Mars": "Aquarius 10",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Moon",
+            "direction": "supports",
+            "reasons": ["owns"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Spec 10.2: occupants of the 10th also activate (editorial). Capricorn lagna: the 10th is Libra, lord Venus. Venus in Taurus 10 (house 5, trikona +; functionally benefic for Capricorn +; own sign, alone): supports, owns. Mars in Libra 10 occupies the 10th (kendra +) but is a functional malefic (-): mixed, occupies.",
+      "chart": {
+        "lagna": "Capricorn 10",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Scorpio 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "direction": "supports",
+            "reasons": ["owns"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "mixed",
+            "reasons": ["occupies"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 10.2 (leans): Aquarius lagna, the 10th is Scorpio, lord Mars (also the 3rd lord). Mars in Virgo 10 is house 8 (-), and a functional malefic for Aquarius (-); alone in its sign. Both leans point one way: afflicts, owns.",
+      "chart": {
+        "lagna": "Aquarius 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "afflicts",
+            "reasons": ["owns"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.9 'the 10th lord's period joined with the 5th lord is auspicious'. Same chart as the previous case, with Mercury (the 5th lord of Aquarius, Gemini) in Virgo 20 with Mars: the + of 48.9 meets the - of house 8 and functional nature, so mixed (previously afflicts), reason owns.",
+      "chart": {
+        "lagna": "Aquarius 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "mixed",
+            "reasons": ["owns"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.9 'joined with the 9th lord, very auspicious'. Same chart with Venus (the 9th lord of Aquarius, Libra) in Virgo 5 with Mars (Mercury moved to Taurus): the + of 48.9 meets the -: mixed, owns.",
+      "chart": {
+        "lagna": "Aquarius 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Virgo 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "mixed",
+            "reasons": ["owns"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.17b-18a: the 10th lord in the lagna sign and the lagna lord in the 10th, + for both. Scorpio lagna: the 10th is Leo, lord the Sun (also a kāraka, so its reasons are not asserted); lagna lord Mars. The Sun in Scorpio 20 (lagna sign) and Mars in Leo 10 (the 10th): the Sun supports; Mars (neutral functionally, house 10 +, alone) supports and occupies the 10th.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Scorpio 20",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Libra 10",
+          "Jupiter": "Cancer 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "supports"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "direction": "supports",
+            "reasons": ["occupies"]
+          }
+        ]
+      }
+    }
+  ]
+}

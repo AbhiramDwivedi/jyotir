@@ -1,0 +1,136 @@
+{
+  "rule": "career.bhavesh.10th-lord-combust@1",
+  "verse": "BPHS 21.3a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Spec 11.2: combustion read as loss of strength under 21.3a. Cancer lagna: the 10th is Aries, lord Mars. Mars at Sagittarius 20 is 15 deg from the Sun at Sagittarius 5, under Mars's orb of 17. One afflicts match with base facts Mars and the Sun.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 5",
+          "Moon": "Gemini 10",
+          "Mars": "Sagittarius 20",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Cancer lagna, 10th lord Mars. Mars at Sagittarius 22.5 is 17.5 deg from the Sun at Sagittarius 5, outside Mars's orb of 17. Not combust: no match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 5",
+          "Moon": "Gemini 10",
+          "Mars": "Sagittarius 22.5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Cancer lagna, 10th lord Mars. Mars at Sagittarius 21.5 is 16.5 deg from the Sun at Sagittarius 5, just inside the orb of 17: combust, one afflicts match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Sagittarius 5",
+          "Moon": "Gemini 10",
+          "Mars": "Sagittarius 21.5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame (12.11). Moon in Pisces: the 10th from the Moon is Sagittarius, lord Jupiter. The Sun at Leo 25 and Jupiter at Virgo 3 are 8 deg apart (different signs), under Jupiter's orb of 11: combust. One afflicts match on Jupiter and the Sun.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Pisces 10",
+          "Mars": "Libra 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Virgo 3",
+          "Venus": "Scorpio 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun is never combust. Scorpio lagna: the 10th is Leo, lord the Sun; Mercury sits with the Sun but the 10th lord is the Sun itself, which has no combustion orb. No match.",
+      "chart": {
+        "lagna": "Scorpio 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Leo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

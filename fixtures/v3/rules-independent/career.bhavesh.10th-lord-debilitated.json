@@ -1,0 +1,86 @@
+{
+  "rule": "career.bhavesh.10th-lord-debilitated@1",
+  "verse": "BPHS 21.3a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.3a 'if the 10th lord lacks strength' read as debilitation (spec 11.2). Aries lagna: the 10th is Capricorn, lord Saturn. Saturn in Aries 10 is in its debilitation sign. One afflicts match on Saturn.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Aries 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Spec 11.2 and owner O3: debilitation only, no enemy-sign proxy. Aries lagna, 10th lord Saturn. Saturn in Leo 10 is in the Sun's sign, an enemy's, but not debilitated. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-debilitated/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 21.3a with 12.11 (Moon frame). Moon in Aquarius: the 10th from the Moon is Scorpio, lord Mars. Mars in Cancer 10 is in its debilitation sign. One afflicts match on Mars in the Moon frame.",
+      "chart": {
+        "lagna": "Sagittarius 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aquarius 10",
+          "Mars": "Cancer 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

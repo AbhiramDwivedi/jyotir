@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.karaka.vargottama@1",
+  "family": "karaka",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "183",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 1,
+        "verse": "14a"
+      },
+      "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
+      "normalisation": "E-text verbatim (lines 183): «BJ_01.14a/.varga.uttamāś.cara.gṛha.ādiṣu.pūrva.madhya.paryantataḥ.śubha.phalā.nava.bhāga.saṃjñāḥ/». GRETIL IAST; '.' separators resolved by sandhi; 'varga.uttamāś' joined as 'vargottamāś'",
+      "uncertainReadings": [],
+      "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results.",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "lines": "1430-1433",
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 15,
+        "verse": "17"
+      },
+      "verseSa": "द्युमणिरमरमन्त्री भूसुतः सोमसौम्यौ । गुरुरिनतनयारौ भार्गवो भानुपुत्रः । दिनकरेज्यौ जीवभानुज्ञमन्दाः । सुरगुरुरिनसूनुः कारकाः स्युर्विलग्नात् ॥",
+      "normalisation": "E-text verbatim (lines 1430-1433): «dyumaNiramantrI bhUsutaH saumasaumyau gururinatanayArau bhArgavo bhAnuputraH dinakaradvijejau jIvabhAnuj~namandAH suragururinasUnuH kArakAH syuvilagnAt». ITRANS in the .itx, read as Devanagari by us: 'dyumaNiramantrI' as द्युमणिरमरमन्त्री (pāda 1 then scans as mālinī); 'saumasaumyau' as सोमसौम्यौ; 'syuvilagnAt' as स्युर्विलग्नात्; 'dinakaradvijejau' as दिनकरेज्यौ; pāda marks added",
+      "uncertainReadings": [
+        "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
+        "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
+        "the file is unproofed in places and its licence does not allow redistribution; cited as a cross-check, not as a primary source (research-M6a-verses.md section 7)"
+      ],
+      "translationEn": "The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.",
+      "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "As career.bhavesh.vargottama@1, for each career kāraka (the Sun, Mercury, Jupiter, Saturn; per-karaka mode, section 2.4). If the kāraka is also the 10th lord, the match counts under bhavesh only (section 2.2, subject-kind counting). Editorial choice (OQ-DT-6): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
+  "noteEn": "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when the planet is debilitated or in an enemy's sign in the birth chart, because that would contradict the weakness already counted; this is our choice and is open to review. When a planet that signifies work also rules your tenth house, it is counted once, as the tenth lord.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.karaka.vargottama/positive-1",
+    "V3/rules/career.karaka.vargottama/positive-2",
+    "V3/rules/career.karaka.vargottama/negative-1",
+    "V3/rules/career.karaka.vargottama/boundary-1",
+    "V3/rules/career.karaka.vargottama/boundary-2",
+    "V3/rules/career.karaka.vargottama/independent-1"
+  ],
+  "independentFixture": "V3/rules/career.karaka.vargottama/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-6",
+      "choice": "no vargottama match for a debilitated or enemy-sign graha",
+      "why": "Editorial (decision-tables.md section 3.3, OQ-DT-6): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer."
+    }
+  ]
+}

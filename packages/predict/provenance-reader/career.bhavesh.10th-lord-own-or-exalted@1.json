@@ -1,0 +1,61 @@
+{
+  "rule": "career.bhavesh.10th-lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "2"
+      },
+      "verseSa": "सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे । जातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत् ॥",
+      "translationShownEn": "When the lord of the 10th is strong, in exaltation, in his own amsha or in his own sign, one is rich in happiness from the father, famous, a doer of good works."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "14"
+      },
+      "verseSa": "केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते । गुरुणा सहिते दृष्टे स कर्मसहितो भवेत् ॥",
+      "translationShownEn": "The lord of the 10th in a kendra or a trikona, in exaltation, joined or aspected by Jupiter: he is endowed with work."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 6,
+        "verse": "13"
+      },
+      "verseSa": "दशमांशाः स्वतश्चौजे युग्मे तन्नवमात् स्मृताः । दश पूर्वादिदिक्पाला इन्द्राग्नियमराक्षसाः ॥",
+      "translationShownEn": "The daśāṃśas in an odd sign are [counted] from the sign itself; in an even sign, from the 9th from it.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara reads the lord of your tenth house in its own sign or exalted as good for your standing and work. This is read from the lagna, from the Moon and in the tenth-part chart.",
+  "review": {
+    "status": "draft"
+  }
+}

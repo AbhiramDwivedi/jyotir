@@ -1,0 +1,60 @@
+{
+  "rule": "career.bhavesh.10th-lord-in-dusthana@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "114"
+      },
+      "verseSa": "कर्मेशे रिपुभावस्थे पितृसौख्यविवर्जितः । चतुरोऽपि धनैर्हीनः शत्रुभिः परिपीडितः ॥",
+      "translationShownEn": "The lord of the 10th in the 6th: without happiness from the father; clever, yet without wealth; harassed by enemies."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "116"
+      },
+      "verseSa": "कर्मेशे रन्ध्रभावस्थे कर्महीनो भवेन्नरः । दीर्घायुरप्यसौ जातः परनिन्दापरायणः ॥",
+      "translationShownEn": "The lord of the 10th in the 8th: the man is without work; given to blaming others.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "120"
+      },
+      "verseSa": "राज्येशे व्ययभावस्थे तस्य राजगृहे व्ययः । शत्रुतोऽपि भयं नित्यं चतुरश्चापि चिन्तितः ॥",
+      "translationShownEn": "The lord of the 10th in the 12th: his spending is at the royal house; constant fear even from enemies; clever but anxious."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "4"
+      },
+      "verseSa": "कर्मेशे शुभसंयुक्ते शुभस्थानगते तथा । राजद्वारे च वाणिज्ये सदा लाभोऽन्यथान्यथा ॥",
+      "translationShownEn": "When the lord of the 10th is joined with benefics and placed in a good house, there is always gain at the royal court and in trade; otherwise, otherwise."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara reads the lord of the tenth house in the 6th, 8th or 12th house as a pointer to difficulty in work, to be met with patience. This is read from the lagna, from the Moon and in the tenth-part chart.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -339,7 +339,7 @@ export const LORDS_EXCHANGE: Rule = {
   kind: 'combination',
   precedence: 'placement',
   direction: 'supports',
-  provenanceRef: draftRef('career.yoga.10th-and-lagna-lords-exchange', 'BPHS', '48.17'),
+  provenanceRef: draftRef('career.yoga.10th-and-lagna-lords-exchange', 'BPHS', '48.17b-18a'),
   evaluate: (facts, frame) => {
     const missing = frameMissing(facts, frame);
     if (missing) return missing;

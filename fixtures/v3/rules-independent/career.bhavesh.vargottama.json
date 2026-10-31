@@ -1,0 +1,128 @@
+{
+  "rule": "career.bhavesh.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: in a movable sign the first navamsa is vargottama. Cancer lagna: the 10th is Aries, lord Mars. Mars at Capricorn 2 (movable, first navamsa 0-3.33 deg = Capricorn) is vargottama, in its exaltation sign, so the match is added and Mars is listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 2",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a. Mars at Capricorn 10: the 4th navamsa of a movable sign (10-13.33) is Aries, not Capricorn. Not vargottama: no match, not listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 3.3 (OQ-DT-6): a debilitated graha gets no vargottama match but is listed. Mars at Cancer 2 (movable, first navamsa = Cancer) is vargottama and debilitated.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Cancer 2",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsa edge: the first navamsa of a movable sign ends at 3 deg 20 min. Mars at Capricorn 3.2 is still in it (vargottama, one match); at 3.5 it is not (see the next case).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 3.2",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mars"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsa edge, just beyond: Mars at Capricorn 3.5 is in the 2nd navamsa (Aquarius): not vargottama.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Capricorn 3.5",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mars"
+      }
+    }
+  ]
+}

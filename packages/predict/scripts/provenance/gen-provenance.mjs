@@ -54,7 +54,7 @@ function source(key, own) {
       commit: v.src.commit,
       lines: v.lines,
       licence: v.src.licence,
-      retrieved: RETRIEVED,
+      retrieved: v.retrieved ?? RETRIEVED,
     },
     locator: { scheme: v.src.scheme, chapter: v.chapter, verse: v.verse },
     verseSa: v.sa,

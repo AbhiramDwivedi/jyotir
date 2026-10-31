@@ -13,6 +13,20 @@
         "Saturn": "Gemini 5",
         "Rahu": "Gemini 20"
       }
+    },
+    "career": {
+      "note": "Career base: Libra lagna (10th Cancer, lord the Moon; lagna lord Venus). Quiet for the 10th: Cancer is empty and unaspected; every graha alone in its sign; the kārakas Sun (Sagittarius, friend), Mercury (Scorpio, neutral), Jupiter (Aries, friend), Saturn (Gemini, friend), none combust or vargottama. The Moon (waxing, 62 deg ahead of the Sun) in Aquarius, the 5th. D10 (BPHS 6.13): lagna Capricorn, the D10 10th Libra empty and unaspected, its lord Venus in Sagittarius; kārakas in Gemini, Capricorn, Leo, Virgo (none dignified or ill). Moon frame: the 10th from the Moon is Scorpio, holding Mercury. Schematic positions, not an astronomical chart.",
+      "lagna": "Libra 10",
+      "planets": {
+        "Sun": "Sagittarius 20",
+        "Moon": "Aquarius 22",
+        "Mars": "Leo 10",
+        "Mercury": "Scorpio 19",
+        "Jupiter": "Aries 13",
+        "Venus": "Libra 7",
+        "Saturn": "Gemini 10",
+        "Rahu": "Pisces 10"
+      }
     }
   }
 }

@@ -1,0 +1,197 @@
+{
+  "rule": "career.bhava.benefic-aspects-10th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'dṛṣṭo': Jupiter in Pisces casts its 5th aspect (BPHS 26.3-4) on Cancer, the 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Pisces 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14: Mercury alone in Capricorn (a benefic, 3.11) aspects Cancer by its 7th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: B is supports-only; Saturn in Capricorn aspects the 10th but is a malefic.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with Saturn in Capricorn is a malefic, so its 7th aspect on the 10th is not a benefic aspect.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Capricorn 5",
+          "Saturn": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Occupation is not aspect: Jupiter in Cancer aspects Scorpio, Capricorn and Pisces, not its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th from the Moon (Aquarius) is Scorpio; Venus in Taurus aspects it by its 7th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/negative-2",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Base, Moon frame: no benefic aspects Scorpio (Mercury occupies it; Jupiter in Aries aspects Leo, Libra, Sagittarius).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/positive-4",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Venus at Libra 19 is in D10 Aries and aspects the D10 10th (Libra) by its 7th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Libra 19"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/positive-5",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Jupiter at Aries 7 (3rd part) is in D10 Gemini; its 5th aspect falls on Libra, the D10 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 7"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/negative-3",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: no benefic aspects D10 Libra.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/boundary-3",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "Part edge: Jupiter at Aries 9.5 (4th part) is in D10 Cancer and aspects Scorpio, Capricorn and Pisces, not Libra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 9.5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

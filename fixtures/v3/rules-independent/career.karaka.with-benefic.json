@@ -1,0 +1,180 @@
+{
+  "rule": "career.karaka.with-benefic@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 (benefics on a house prosper it), read for the kāraka (spec 11.2); with = same sign. The Sun in Taurus 10 with Venus in Taurus 25: one supports match on the Sun and Venus. Mercury, Jupiter, Saturn are alone.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 25",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aspects are not association. The Sun in Taurus 10 alone; Venus in Scorpio 10 aspects Taurus by its 7th aspect. Mercury, Jupiter and Saturn are alone too. No match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 10",
+          "Mars": "Pisces 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Cancer 20",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Each kāraka counts once for itself (spec 2.4). Mercury and Jupiter alone together in Gemini (no malefic): Mercury is a benefic. Mercury has a benefic companion (Jupiter) and Jupiter has one (Mercury): two supports matches, each on Jupiter and Mercury.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Gemini 5",
+          "Venus": "Scorpio 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury with Saturn is malefic. Mercury (5), Saturn (15) and Jupiter (25) all in Libra. Mercury has a benefic companion (Jupiter): supports on Mercury and Jupiter. Saturn has Jupiter: supports on Saturn and Jupiter. Jupiter's companions are Mercury (malefic here) and Saturn (malefic): none. Two matches.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 10",
+          "Mercury": "Libra 5",
+          "Jupiter": "Libra 25",
+          "Venus": "Scorpio 15",
+          "Saturn": "Libra 15",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the waxing Moon is gentle. Saturn in Leo 10 with the Moon in Leo 20, 130 deg ahead of the Sun at Aries 10 (waxing): one supports match on Saturn and the Moon.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 20",
+          "Mars": "Pisces 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Leo 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame; Moon in Cancer. The Sun in Taurus 10 with Venus in Taurus 25: one supports match on the Sun and Venus.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Aries 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 25",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

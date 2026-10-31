@@ -1,0 +1,120 @@
+{
+  "rule": "career.bhavesh.10th-lord-in-good-house@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "109"
+      },
+      "verseSa": "कर्मेशे लग्नगे जातो विद्वान् ख्यातो धनी कविः । बाल्ये रोगी सुखी पश्चाद् धनवृद्धिर्दिने दिने ॥",
+      "translationShownEn": "The lord of the 10th in the lagna: one is learned, famous, wealthy, a poet; happy later, with wealth growing day by day.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "110"
+      },
+      "verseSa": "राज्येशे धनभावस्थे धनवान् गुणसंयुतः । राजमान्यो वदान्यश्च पित्रादिसुखसंयुतः ॥",
+      "translationShownEn": "The lord of the 10th in the 2nd: wealthy, virtuous, honoured by the king, generous, happy through the father and others."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "111"
+      },
+      "verseSa": "कर्मेशे सहजे जातो भ्रातृभृत्यसुखान्वितः । विक्रमी गुणसम्पन्नः वाग्मी सत्यरतो नरः ॥",
+      "translationShownEn": "The lord of the 10th in the 3rd: happiness from brothers and servants, valorous, virtuous, eloquent, devoted to truth."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "112"
+      },
+      "verseSa": "कर्मेशे सुखभावस्थे सुखी मातृहिते रतः । यानभूमिगृहाधीशो गुणवान् धनवानपि ॥",
+      "translationShownEn": "The lord of the 10th in the 4th: happy, devoted to the mother’s welfare, owner of vehicles, land and house, virtuous, wealthy too."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "113"
+      },
+      "verseSa": "कर्मेशे सुतभावस्थे सर्वविद्यासमन्वितः । सर्वदा हर्षसंयुक्तो धनवान् पुत्रवानपि ॥",
+      "translationShownEn": "The lord of the 10th in the 5th: endowed with all learning, always joyful, wealthy, with sons too."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "115"
+      },
+      "verseSa": "राज्येशे दारभावस्थे जातो दारसुखान्वितः । मनस्वी गुणवान् वाग्मी सत्यधर्मरतः सदा ॥",
+      "translationShownEn": "The lord of the 10th in the 7th: happiness from the wife; high-minded, virtuous, eloquent, always devoted to truth and dharma."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "117"
+      },
+      "verseSa": "राज्येशे भाग्यभे जातो राजा राजकुलोद्भवः । तत्समोऽन्यकुलोत्पन्नो धनपुत्रादिसंयुतः ॥",
+      "translationShownEn": "The lord of the 10th in the 9th: a king if born of a royal family, equal to one if born in another; with wealth, sons and the like."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "118"
+      },
+      "verseSa": "कर्मेशे राज्यभावस्थे सर्वकर्मपटुः सुखी । विक्रमी सत्यवक्ता च गुरुभक्तिरतो नरः ॥",
+      "translationShownEn": "The lord of the 10th in the 10th: skilled in all work, happy, valorous, truthful, devoted to his elders."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "119"
+      },
+      "verseSa": "राज्येशे लाभभावस्थे जातो धनसुतान्वितः । हर्षवान् गुणवांश्चापि सत्यवक्ता सदा सुखी ॥",
+      "translationShownEn": "The lord of the 10th in the 11th: endowed with wealth and sons, joyful, virtuous, truthful, always happy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "14"
+      },
+      "verseSa": "केन्द्रत्रिकोणगे कर्मनाथे स्वोच्चसमाश्रिते । गुरुणा सहिते दृष्टे स कर्मसहितो भवेत् ॥",
+      "translationShownEn": "The lord of the 10th in a kendra or a trikona, in exaltation, joined or aspected by Jupiter: he is endowed with work."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara describes the lord of the tenth house in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th or 11th house as giving good results for work and standing. This is read from the lagna, from the Moon and in the tenth-part chart.",
+  "review": {
+    "status": "draft"
+  }
+}

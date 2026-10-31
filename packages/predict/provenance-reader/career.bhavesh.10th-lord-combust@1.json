@@ -1,0 +1,30 @@
+{
+  "rule": "career.bhavesh.10th-lord-combust@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "3"
+      },
+      "verseSa": "कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत् । सैंहिः केन्द्रत्रिकोणस्थो ज्योतिष्टोमादियागकृत् ॥",
+      "translationShownEn": "If the lord of the 10th lacks strength, declare deficiency in work.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "A tenth lord close enough to the Sun to be combust is read as losing strength, which Parashara links with obstacles in work. Combustion outweighs the lord’s own-sign or exalted dignity.",
+  "review": {
+    "status": "draft"
+  }
+}
