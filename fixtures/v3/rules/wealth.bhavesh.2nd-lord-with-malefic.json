@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-with-malefic@1",
+  "verse": "BPHS 13.6",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.6b 'pāpayuktau': Saturn joins Venus in Taurus (single lord, editorial).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Taurus 20",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Gemini does not join Venus in Taurus; its aspects fall on Libra, Sagittarius and Pisces.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Gemini 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "13.6b 'dṛṣṭau': Mars in Scorpio aspects Venus in Taurus from the 7th.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.karaka.vargottama@1",
+  "family": "karaka",
+  "domain": "wealth",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "183",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 1,
+        "verse": "14a"
+      },
+      "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
+      "normalisation": "E-text verbatim (lines 183): «BJ_01.14a/.varga.uttamāś.cara.gṛha.ādiṣu.pūrva.madhya.paryantataḥ.śubha.phalā.nava.bhāga.saṃjñāḥ/». GRETIL IAST; '.' separators resolved by sandhi; 'varga.uttamāś' joined as 'vargottamāś'",
+      "uncertainReadings": [],
+      "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results.",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+    }
+  ],
+  "interpretation": "As wealth.bhavesh.2nd-lord-vargottama@1, for Jupiter as the karaka. If Jupiter is also the 2nd or 11th lord, the match counts under the lord only (section 2.3(b)). OQ-DT-6 applies.",
+  "noteEn": "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when Jupiter is debilitated or in an enemy's sign in the birth chart.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.karaka.vargottama/positive-1",
+    "V3/rules/wealth.karaka.vargottama/negative-1",
+    "V3/rules/wealth.karaka.vargottama/boundary-1",
+    "V3/rules/wealth.karaka.vargottama/independent-1"
+  ],
+  "independentFixture": "V3/rules/wealth.karaka.vargottama/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-6",
+      "choice": "no vargottama match for a debilitated or enemy-sign graha",
+      "why": "Editorial (decision-tables.md section 3.3, OQ-DT-6), as for the 2nd lord."
+    }
+  ]
+}

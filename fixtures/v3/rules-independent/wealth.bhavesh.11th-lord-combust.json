@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-combust@1",
+  "verse": "BPHS 22.11 (aste)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 22.11 'lābheśe ... aste vā': the 11th lord combust, no gain. Aries lagna, 11th lord Saturn (orb 15 deg). Saturn at Gemini 22 (82 deg) is 12 deg from the Sun at Gemini 10 (70 deg), inside the orb.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Leo 10",
+          "Saturn": "Gemini 22",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn at Gemini 26 (86 deg) is 16 deg from the Sun at Gemini 10 (70 deg), outside the 15 deg orb. Not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Leo 10",
+          "Saturn": "Gemini 26",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Combustion ignores sign: Saturn at Cancer 8 (98 deg) is 13 deg from the Sun at Gemini 25 (85 deg), inside the 15 deg orb although in the next sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 25",
+          "Moon": "Leo 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Leo 20",
+          "Saturn": "Cancer 8",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun cannot be combust. Libra lagna: the 11th is Leo, lord the Sun, at Leo 10 beside Mercury and the Moon. No match.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 20",
+          "Mars": "Virgo 20",
+          "Mercury": "Leo 15",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Virgo 5",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-combust/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Leo 10",
+          "Saturn": "Gemini 22",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

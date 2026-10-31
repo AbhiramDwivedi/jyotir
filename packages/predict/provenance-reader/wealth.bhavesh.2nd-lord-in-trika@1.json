@@ -1,0 +1,52 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-in-trika@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "1-2"
+      },
+      "verseSa": "धनभावफलं वच्मि शृणु त्वं द्विजसत्तम । धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा ॥ धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् । धनदश्च धने सौम्यः पापो धनविनाशकृत् ॥",
+      "translationShownEn": "[The 2nd lord] in a trika causes loss of wealth.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "24"
+      },
+      "verseSa": "धनेशे व्ययभावस्थे साहसी धनवर्जितः । परभाग्यरतस्तस्य ज्येष्ठापत्यसुखं नहि ॥",
+      "translationShownEn": "With the 2nd lord in the 12th, one is without wealth.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your second house in the sixth, eighth or twelfth house counts against wealth. The verse speaks of loss of wealth; we read it as strain on finances.",
+  "review": {
+    "status": "draft"
+  }
+}

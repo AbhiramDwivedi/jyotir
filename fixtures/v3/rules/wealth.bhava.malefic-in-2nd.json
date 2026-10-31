@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhava.malefic-in-2nd@1",
+  "verse": "BPHS 13.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.2b 'pāpo dhanavināśakṛt': Saturn, a malefic, in Taurus, the 2nd of an Aries lagna.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Taurus 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Gemini is in the 3rd, so no malefic is in the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Gemini 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'kṣīṇendu': the Moon in Taurus 10 is 215 degrees ahead of the Sun in Libra 5, so it is waning and counts as a malefic occupant of the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 5",
+          "Moon": "Taurus 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

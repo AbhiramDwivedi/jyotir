@@ -1,0 +1,41 @@
+{
+  "rule": "wealth.bhava.benefic-in-11th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Each natural benefic in your eleventh house counts in favour of income and gains, read from the lagna and from the Moon.",
+  "review": {
+    "status": "draft"
+  }
+}

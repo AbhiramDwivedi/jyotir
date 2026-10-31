@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-debilitated-or-enemy@1",
+  "verse": "BPHS 11.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.15-16 'pīḍito vāsya bhāvasya', read as lacking dignity: Venus in Leo, the Sun's sign (an enemy).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Leo 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Gemini is in a friend’s sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Virgo is in its sign of debilitation.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
+  "verse": "BPHS 13.1b, 24.14a, 24.16a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.1b 'dhanesho dhanabhavastha kendrakonagato 'pi va': the 2nd lord in the 2nd, or in a kendra or kona, increases wealth. Aries lagna, 2nd lord Venus at Cancer 10: Cancer is the 4th house, a kendra.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Gemini 10 is in the 3rd house: not the 2nd, not a kendra (1, 4, 7, 10), not a kona (5, 9).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 2nd lord in its own house: Venus at Taurus 10 is in the 2nd, which 13.1b names ('dhanabhavastha'). Match, although the 2nd is neither kendra nor kona.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Aquarius 10 is in the 11th house, which has its own rule (2nd-lord-in-11th, 13.4). It is not in the 2nd, a kendra or a kona, so this rule does not match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aquarius 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon at Leo 10, so the 2nd from the Moon is Virgo, lord Mercury. Mercury at Scorpio 10 is the 4th from Leo (Leo, Virgo, Libra, Scorpio), a kendra from the Moon.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 10",
+          "Mars": "Libra 20",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

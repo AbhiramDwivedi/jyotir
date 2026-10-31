@@ -1,0 +1,128 @@
+{
+  "rule": "wealth.bhava.benefic-aspects-2nd@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14: a house joined or looked at by benefics prospers. Aries lagna, 2nd = Taurus. Venus at Scorpio 10 aspects the 7th sign from itself, Taurus, so a benefic aspects the 2nd. Jupiter (Gemini 10) aspects Libra, Sagittarius and Aquarius (5th, 7th, 9th), not Taurus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Near misses. Jupiter at Libra 10 aspects Aquarius, Aries and Gemini (5th, 7th, 9th), not Taurus. Venus at Sagittarius aspects Gemini. Saturn at Scorpio 10 does aspect Taurus (7th) but a malefic aspect is not what the rule reads. No benefic aspects the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Libra 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter's 5th-sign aspect: Jupiter at Capricorn 10 aspects the 5th sign from itself, Taurus (Capricorn, Aquarius, Pisces, Aries, Taurus). So the 2nd is aspected by the benefic Jupiter. Venus (Libra 10) aspects Aries; Saturn (Cancer 25) aspects Virgo, Capricorn and Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Cancer 25",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A graha does not aspect its own sign: Jupiter sits in Taurus (the 2nd) and aspects Virgo, Scorpio and Capricorn, not Taurus. No other benefic aspects Taurus (Venus at Libra aspects Aries, Mercury at Cancer aspects Capricorn). An occupant is not an aspect.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Cancer 25",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-2nd/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the 2nd house is unknown (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

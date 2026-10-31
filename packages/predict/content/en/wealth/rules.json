@@ -1,0 +1,234 @@
+{
+  "locale": "en",
+  "kind": "rules",
+  "entries": [
+    {
+      "id": "rule.wealth.bhava.benefic-in-2nd@1",
+      "text": "{Graha} occupies your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara says a benefic in the second house gives wealth.",
+      "impact": "Your chart gives some support to how money comes and stays.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-in-2nd@1", "verse:BPHS 13.1-2"]
+    },
+    {
+      "id": "rule.wealth.bhava.malefic-in-2nd@1",
+      "text": "{Graha} occupies your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara says a malefic in the second house takes from wealth, which we read as strain on finances.",
+      "impact": "Money matters may need more careful handling than usual.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.malefic-in-2nd@1", "verse:BPHS 13.1-2", "verse:BPHS 3.11"]
+    },
+    {
+      "id": "rule.wealth.bhava.benefic-aspects-2nd@1",
+      "text": "{Graha} aspects your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15).",
+      "impact": "Your finances have a protecting influence that tends to ease their difficulties.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-aspects-2nd@1", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "rule.wealth.bhava.benefic-in-11th@1",
+      "text": "{Graha} occupies your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara counts a benefic in a house as support for its affairs, here income and gains (BPHS 11.14).",
+      "impact": "Income and gains have real support in your chart.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-in-11th@1", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "rule.wealth.bhava.benefic-aspects-11th@1",
+      "text": "{Graha} aspects your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on, here income and gains (BPHS 11.15).",
+      "impact": "Income and gains have a protecting influence that tends to smooth their way.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-aspects-11th@1", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-own-or-exalted@1",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara says one whose second lord is so placed supports others and is well known (BPHS 13.10).",
+      "impact": "Your wealth tends to be well kept and to bring you standing among others.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-own-or-exalted@1", "verse:BPHS 13.10"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-debilitated-or-enemy@1",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}. Parashara says the results of a house are lost when its lord is afflicted, and we read a weak lord that way (BPHS 11.16).",
+      "impact": "Money matters may need more care, and what you build may come slowly.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-debilitated-or-enemy@1", "verse:BPHS 11.16"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-combust@1",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and here this outweighs any dignity the lord has.",
+      "impact": "Money matters may be weaker than they would otherwise be.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-combust@1", "verse:BPHS 11.16"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
+      "text": "{Lord}, lord of your second house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, which is the second house itself, a kendra or a trikona. Parashara says a second lord there increases wealth.",
+      "impact": "Your wealth tends to grow, and money is well placed in your life.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1", "verse:BPHS 13.1-2"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-in-11th@1",
+      "text": "{Lord}, lord of your second house, sits in your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara reads the second lord in the eleventh as a sign of a wealthy person (BPHS 13.4).",
+      "impact": "Money and income tend to work together in your chart.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-11th@1", "verse:BPHS 13.4"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-in-trika@1",
+      "text": "{Lord}, lord of your second house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara says a second lord in the sixth, eighth or twelfth loses wealth, which we read as strain on finances.",
+      "impact": "Money may be harder to build and keep than you would like.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-trika@1", "verse:BPHS 13.1-2"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-with-benefic@1",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, has a benefic in its sign or looking on it. Parashara links such company with gain of wealth, though his verse asks for Jupiter and Venus (BPHS 13.5).",
+      "impact": "Money matters are likely to have kindly company and a helping hand.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-with-benefic@1", "verse:BPHS 13.5"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-with-malefic@1",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords as a source of want, which we read as financial strain (BPHS 13.6).",
+      "impact": "Money matters may feel weighed down at times and need steady handling.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-with-malefic@1", "verse:BPHS 13.6"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-own-or-exalted@1",
+      "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara says an exalted eleventh lord gives much gain (BPHS 22.2), and we count its own sign the same way.",
+      "impact": "Income and gains tend to come with reasonable steadiness.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-own-or-exalted@1", "verse:BPHS 22.2"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-debilitated@1",
+      "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is in its sign of debilitation. Parashara says gain fails when this lord is so placed, which we read as gains coming slowly (BPHS 22.11).",
+      "impact": "Income and gains may come slowly and ask for steady effort.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-debilitated@1", "verse:BPHS 22.11"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-combust@1",
+      "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara names this among the afflictions that hold back gain (BPHS 22.11), and here it outweighs any dignity the lord has.",
+      "impact": "Income and gains may come more slowly than they otherwise would.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-combust@1", "verse:BPHS 22.11"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-in-11th-kendra-or-trikona@1",
+      "text": "{Lord}, lord of your eleventh house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2).",
+      "impact": "Income and gains tend to come readily.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-in-11th-kendra-or-trikona@1", "verse:BPHS 22.2"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-in-2nd@1",
+      "text": "{Lord}, lord of your eleventh house, sits in your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara reads the eleventh lord in the second as a sign of a wealthy person (BPHS 13.4).",
+      "impact": "Gains tend to flow into what you keep and hold.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-in-2nd@1", "verse:BPHS 13.4"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-in-trika-with-malefic@1",
+      "text": "{Lord}, lord of your eleventh house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, joined by a malefic. Parashara says gain fails when this lord is so placed, which we read as gains coming slowly (BPHS 22.11).",
+      "impact": "Income and gains may come slowly, and steady effort may be needed.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-in-trika-with-malefic@1", "verse:BPHS 22.11"]
+    },
+    {
+      "id": "rule.wealth.karaka.jupiter-dignified@1",
+      "text": "Jupiter, the karaka (significator) of wealth, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
+      "impact": "Money matters have a steady backing in your chart.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.jupiter-dignified@1", "verse:BJ 20.11", "verse:BPHS 32.34"]
+    },
+    {
+      "id": "rule.wealth.karaka.jupiter-debilitated-or-enemy@1",
+      "text": "Jupiter, the karaka (significator) of wealth, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), so wealth takes less support from it.",
+      "impact": "The general backing for money matters may be thinner than usual.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.karaka.jupiter-debilitated-or-enemy@1",
+        "verse:BJ 20.11",
+        "verse:BPHS 11.16",
+        "verse:BPHS 32.34"
+      ]
+    },
+    {
+      "id": "rule.wealth.karaka.jupiter-combust@1",
+      "text": "Jupiter is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Jupiter holds.",
+      "impact": "Support for money matters may be weaker than it would otherwise be.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.jupiter-combust@1", "verse:BJ 20.11"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-vargottama@1",
+      "text": "{Graha}, lord of your second house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
+      "impact": "There is a steady, auspicious sign for your money matters.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-vargottama@1",
+      "text": "{Graha}, lord of your eleventh house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
+      "impact": "There is a steady, auspicious sign for your income and gains.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "rule.wealth.karaka.vargottama@1",
+      "text": "Jupiter holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
+      "impact": "Money matters have steady, auspicious support.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.vargottama@1", "verse:BJ 1.14"]
+    },
+    {
+      "id": "collapse.wealth.bhava.benefic-in-2nd@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}, as well.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-in-2nd@1"]
+    },
+    {
+      "id": "collapse.wealth.bhava.malefic-in-2nd@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}, as well.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.malefic-in-2nd@1"]
+    },
+    {
+      "id": "collapse.wealth.bhava.benefic-aspects-2nd@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}, as well (BPHS 11.15).",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-aspects-2nd@1", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "collapse.wealth.bhava.benefic-in-11th@1",
+      "text": "{Grahas} {plural, select, yes {occupy} other {occupies}} your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}, as well (BPHS 11.14).",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-in-11th@1", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "collapse.wealth.bhava.benefic-aspects-11th@1",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}, as well (BPHS 11.15).",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhava.benefic-aspects-11th@1", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "cause.wealth.bhavesh.2nd-lord-combust@1",
+      "text": "{lord}'s combustion",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-combust@1"]
+    },
+    {
+      "id": "cause.wealth.bhavesh.11th-lord-combust@1",
+      "text": "{lord}'s combustion",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-combust@1"]
+    },
+    {
+      "id": "cause.wealth.karaka.jupiter-combust@1",
+      "text": "the combustion of Jupiter",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.jupiter-combust@1"]
+    }
+  ]
+}

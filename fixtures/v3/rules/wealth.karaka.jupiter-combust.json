@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.karaka.jupiter-combust@1",
+  "verse": "BPHS 32.34",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "The section 2 encoding: Jupiter at Pisces 10 is 8 degrees from the Sun at Pisces 2, inside the 11 degree orb.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Aries 20 is 48 degrees from the Sun at Pisces 2: not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Aries 20",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Pisces 12.5 is 10.5 degrees from the Sun at Pisces 2, inside the 11 degree orb.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 2",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 12.5",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

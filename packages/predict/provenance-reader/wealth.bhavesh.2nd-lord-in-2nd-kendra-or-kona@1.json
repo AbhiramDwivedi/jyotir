@@ -1,0 +1,63 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "1-2"
+      },
+      "verseSa": "धनभावफलं वच्मि शृणु त्वं द्विजसत्तम । धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा ॥ धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् । धनदश्च धने सौम्यः पापो धनविनाशकृत् ॥",
+      "translationShownEn": "The 2nd lord in the 2nd, or in a kendra or a trikona, is known to increase wealth.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "14"
+      },
+      "verseSa": "धनेशे धनगे जातो धनवान् गर्वसंयुतः । द्विभार्यो बहुभार्यो वा सुतहीनः प्रजायते ॥",
+      "translationShownEn": "With the 2nd lord in the 2nd, the person is born wealthy.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "16"
+      },
+      "verseSa": "धनेशे सुखभावस्थे सर्वसम्पत्समन्वितः । गुरुणा संयुते स्वोच्चे राजतुल्यो नरो भवेत् ॥",
+      "translationShownEn": "With the 2nd lord in the 4th, one is endowed with every kind of wealth.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your second house in the second house, or in a kendra or a trikona, counts in favour of wealth.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "rule": "wealth.bhava.benefic-in-2nd@1",
+  "verse": "BPHS 13.2b",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.2b 'dhanadaś ca dhane saumyaḥ': a benefic in the 2nd gives wealth. Aries lagna, so the 2nd is Taurus. Jupiter (a natural benefic, BPHS 3.11) at Taurus 10 is its only occupant. The Moon (Gemini 20) is 50 deg behind the Sun (Leo 10), so waning, and is anyway not in Taurus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "13.2b needs a benefic IN the 2nd (Taurus). Jupiter is in Aries (the 1st) and Venus in Gemini (the 3rd), one sign either side. The only occupant of Taurus is Saturn, a malefic. No benefic in the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 10",
+          "Mars": "Libra 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Aries 20",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 makes only the waning Moon a malefic, so a waxing Moon is a benefic. Sun Aries 5, Moon Taurus 10: the Moon is 35 deg ahead of the Sun (waxing), so a benefic, and the only occupant of Taurus (the 2nd).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Taurus 10",
+          "Mars": "Cancer 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with a malefic is malefic. Mercury (Taurus 20) shares Taurus with Saturn (Taurus 10), so Mercury is a malefic and Taurus (the 2nd) holds no benefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Libra 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: houses are counted from the Moon's sign. Moon at Gemini 10, so the 2nd from the Moon is Cancer; Venus (a benefic) at Cancer 10 is its only occupant. Jupiter in Taurus is the 2nd from the lagna but the 12th from the Moon, so it does not count in this frame.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: with no lagna the 2nd house is unknown, so a lagna-frame rule cannot be evaluated (spec 2 step 1, TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "rule": "wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+  "verse": "BPHS 48.18-20",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.20b: periods are inferred from the house lords; Venus owns Taurus, the 2nd of an Aries lagna, and sits in it, so its mahadasha is a wealth window.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "reasons": ["owns", "occupies"],
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury neither owns nor occupies the 2nd here, so its mahadasha is not a window of this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.dasha-of-2nd-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Editorial occupant activation: Mars in Taurus occupies the 2nd without owning it.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Taurus 10",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mars",
+            "reasons": ["occupies"]
+          }
+        ]
+      }
+    }
+  ]
+}

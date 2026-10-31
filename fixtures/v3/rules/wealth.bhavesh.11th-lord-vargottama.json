@@ -1,0 +1,79 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Aquarius is fixed, its middle navamsha is vargottama; the 11th lord Saturn at Aquarius 15 in its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn at Aquarius 10 has its navamsha in Capricorn: not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Saturn"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aries is movable, its first navamsha is vargottama: Saturn at Aries 2 is vargottama but debilitated, so no match, only listed (OQ-DT-6).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aries 2",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    }
+  ]
+}

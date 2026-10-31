@@ -1,0 +1,139 @@
+{
+  "rule": "wealth.bhava.malefic-in-2nd@1",
+  "verse": "BPHS 13.2b",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.2b 'pāpo dhanavināśakṛt': a malefic in the 2nd destroys wealth (softened). Aries lagna: the 2nd is Taurus; Saturn (a malefic) at Taurus 10 is its only occupant.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Cancer 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Malefics one sign off do not count: Saturn Aries 20 (the 1st), Mars Gemini 10 (the 3rd), Sun Pisces 10 (the 12th). Taurus holds only Jupiter, a benefic. The Moon (Cancer 10) is 120 deg ahead of the Sun (Pisces 10): waxing, not a malefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aries 20",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the waning Moon is a malefic. Sun Libra 10, Moon Taurus 10: the Moon is 210 deg ahead of the Sun (krishna paksha), so waning and a malefic, and the only occupant of Taurus (the 2nd).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with a malefic is malefic. Mars (Taurus 10) and Mercury (Taurus 20) share the 2nd, so both are malefics in the 2nd: two matches, one per malefic. The Moon (Leo 10) is 30 deg ahead of the Sun (Cancer 10): waxing, so not a malefic.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Leo 10",
+          "Mars": "Taurus 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.malefic-in-2nd/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the 2nd house is unknown (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Cancer 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
