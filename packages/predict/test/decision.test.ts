@@ -128,17 +128,39 @@ describe('transcription against the spec text', () => {
 /** The M6a tables: [rows heading, table, fixtures heading] (decision-tables.md sections 11-16). */
 const M6A: readonly (readonly [string, DecisionTable<string>, string])[] = [
   ['### 11.3 Rows', CAREER_TABLE, '### 16.1 Career'],
+  ['### 12.3 Rows', WEALTH_TABLE, '### 16.2 Wealth'],
+  ['### 13.3 Rows', HEALTH_TABLE, '### 16.3 Health'],
   ['### 14.3 Rows', CHILDREN_TABLE, '### 16.4 Children'],
   ['### 15.3 Rows', EDUCATION_TABLE, '### 16.5 Education'],
 ];
 
 /**
- * Rows whose spec principle cell is known to be short of the row's label: CHI-05's cell (section
- * 14.3) is a mirror of the editorial CHI-04 worded "delay or effort" (16.7), but states neither the
- * editorial label nor 16.7. The table keeps basis editorial and the 16.7 cite; drop the entry once
- * the spec cell is fixed.
+ * A row whose principle cell opens "Mirror of X" is the other side of row X: its cited verses may
+ * stand in X's cell and it takes X's basis label. A range such as '13.1-2' or '11.15-16' covers
+ * every verse in it.
  */
-const SPEC_CELL_GAPS = new Set(['CHI-05']);
+const principleOf = (table: DecisionTable<string>, id: string): string => {
+  const row = table.rows.find((r) => r.id === id);
+  if (row === undefined) return '';
+  const mirror = /^(?:Exact )?[Mm]irror of ([A-Z]+-\d+[a-z]?)/.exec(row.principleText)?.[1];
+  return mirror === undefined
+    ? row.principleText
+    : `${row.principleText} ${principleOf(table, mirror)}`;
+};
+const covers = (text: string, num: string): boolean => {
+  if (text.includes(num)) return true;
+  const [ch, v] = num.split('.').map((x) => Number.parseInt(x, 10));
+  return [...text.matchAll(/(\d+)\.(\d+)[a-z]?-(\d+)/g)].some(
+    ([, c, lo, hi]) => Number(c) === ch && Number(lo) <= (v ?? 0) && (v ?? 0) <= Number(hi),
+  );
+};
+
+/**
+ * Verses a challenging mirror row cites that its spec cell leaves out (a spec gap, reported in
+ * docs/handoff/M6a.md): CHI-05 rests on 16.7 *kaṣṭāt* as CHI-03 does, WLT-05 on 22.11 as WLT-03
+ * does. Drop an entry once the spec cell names the verse.
+ */
+const SPEC_VERSE_GAPS = new Set(['CHI-05 BPHS 16.7', 'WLT-05 BPHS 22.11']);
 
 describe('M6a tables against the spec text', () => {
   it.each(M6A)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
@@ -155,10 +177,10 @@ describe('M6a tables against the spec text', () => {
   });
 
   it.each(M6A)('%s: every cited verse appears in the row text', (_h, table) => {
-    for (const r of table.rows.filter((row) => !SPEC_CELL_GAPS.has(row.id)))
-      for (const ref of r.principle) {
+    for (const r of table.rows)
+      for (const ref of r.principle.filter((x) => !SPEC_VERSE_GAPS.has(`${r.id} ${x}`))) {
         const num = ref.replace(/^(BPHS|BJ|PD) /, '');
-        expect(r.principleText, `${r.id} ${ref}`).toContain(num);
+        expect(covers(principleOf(table, r.id), num), `${r.id} ${ref}`).toBe(true);
       }
   });
 
@@ -169,8 +191,8 @@ describe('M6a tables against the spec text', () => {
       'leans-challenging',
       'mixed',
     ]);
-    for (const r of table.rows.filter((row) => !SPEC_CELL_GAPS.has(row.id))) {
-      const expected = /editorial/i.test(r.principleText)
+    for (const r of table.rows) {
+      const expected = /editorial/i.test(principleOf(table, r.id))
         ? 'editorial'
         : structuralStates.has(r.state) || r.principleText.startsWith('plan §6.4')
           ? 'structural'
@@ -184,55 +206,6 @@ describe('M6a tables against the spec text', () => {
     const named = tableAfter(fx).map(([row, id]) => [row, (id ?? '').replace(/`/g, '')] as const);
     for (const r of table.rows)
       expect(r.fixtures, r.id).toEqual(named.filter(([row]) => row === r.id).map(([, id]) => id));
-  });
-});
-
-/**
- * The M6a tables (sections 12.3 and 13.3). A state cell may add the wording ('challenging,
- * worded "needs care"'); the verdict is the part before the comma. A row whose principle cell
- * is only 'Mirror of X' cites no verse of its own, and a range such as '13.1-2' or '11.15-16'
- * covers every verse in it. The basis-label check above is marriage and personality only: the
- * M6a rows mark editorial choices in other words ('softened', 'Mirror of').
- */
-describe('transcription against the spec text (M6a)', () => {
-  const cases = [
-    ['### 12.3 Rows', '### 16.2 Wealth', WEALTH_TABLE],
-    ['### 13.3 Rows', '### 16.3 Health', HEALTH_TABLE],
-  ] as const;
-  const covers = (text: string, num: string): boolean => {
-    if (text.includes(num)) return true;
-    const [ch, v] = num.split('.').map(Number);
-    return [...text.matchAll(/(\d+)\.(\d+)[a-z]?-(\d+)/g)].some(
-      ([, c, a, b]) => Number(c) === ch && Number(a) <= (v ?? 0) && (v ?? 0) <= Number(b),
-    );
-  };
-
-  it.each(cases)(
-    '%s: ids, states, condition and principle cells verbatim',
-    (heading, _f, table) => {
-      const rows = tableAfter(heading);
-      expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
-        rows.map(([id, cond, state, principle]) => [id, cond, state?.split(',')[0], principle]),
-      );
-    },
-  );
-
-  it.each(cases)('%s: every cited verse appears in the row text', (_h, _f, table) => {
-    for (const r of table.rows) {
-      if (!/\d+\.\d+/.test(r.principleText)) continue;
-      for (const ref of r.principle) {
-        const num = ref.replace(/^(BPHS|BJ) /, '');
-        expect(covers(r.principleText, num), `${r.id} ${ref}`).toBe(true);
-      }
-    }
-  });
-
-  it.each(cases)('%s: every fixture id is listed for its row in section 16', (_h, f, table) => {
-    const listed = new Set(
-      tableAfter(f).map(([row, id]) => `${row ?? ''} ${(id ?? '').replace(/`/g, '')}`),
-    );
-    for (const r of table.rows)
-      for (const fx of r.fixtures) expect(listed, `${r.id} ${fx}`).toContain(`${r.id} ${fx}`);
   });
 });
 

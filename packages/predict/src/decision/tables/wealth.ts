@@ -83,7 +83,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       state: 'challenging',
       spec: 'L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a}',
       principle: ['BPHS 13.2', 'BPHS 13.6', 'BPHS 22.11'],
-      basis: 'editorial',
+      basis: 'classical',
       principleText:
         'Mirror of WLT-02. 13.2a, 13.6 and 22.11, softened. B11 must be n/a because it cannot be challenging (asymmetry above), so a favourable B11 blocks the row',
       fixtures: [

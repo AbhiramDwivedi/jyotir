@@ -145,7 +145,7 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       state: 'challenging',
       spec: 'at least one of G = challenging **and** none of G is favourable or mixed **and** at least one of {K, N} = challenging **and** K ≠ favourable **and** N ∉ {favourable, mixed}',
       principle: ['BPHS 21.3a', 'BPHS 21.18'],
-      basis: 'classical',
+      basis: 'editorial',
       principleText: 'Mirror of CAR-04. 21.3a, 21.18',
       fixtures: [
         'V3/semantic/career/one-house-input-challenging-1',
