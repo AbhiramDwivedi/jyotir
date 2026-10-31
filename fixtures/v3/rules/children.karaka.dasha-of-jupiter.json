@@ -1,0 +1,130 @@
+{
+  "rule": "children.karaka.dasha-of-jupiter@1",
+  "verse": "BPHS 32.34",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.dasha-of-jupiter/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.34, 70.3a: Jupiter is the karaka, so its period activates; it neither owns nor occupies the 5th (karaka only).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "ruleIds": ["children.karaka.dasha-of-jupiter@1"],
+            "roles": [
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": true
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.dasha-of-jupiter/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "No other graha gets a window from the karaka rule.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.dasha-of-jupiter/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Leo lagna: Jupiter owns the 5th (Sagittarius) and is the karaka: one line listing both rule keys (10.3), not karaka only.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "ruleIds": [
+              "children.bhava.dasha-of-5th-lord-or-occupant@1",
+              "children.karaka.dasha-of-jupiter@1"
+            ],
+            "karakaOnly": false
+          }
+        ]
+      }
+    }
+  ]
+}

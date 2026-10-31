@@ -1,0 +1,151 @@
+{
+  "rule": "children.bhavesh.5th-lord-debilitated@1",
+  "verse": "BPHS 16.7",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.7 'suteśo nīcago': Mars debilitated in Cancer.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Virgo, not debilitated: Cancer lagna 10 (5th Scorpio, lord Mars; D7 lagna Pisces, D7 5th Cancer, lord Moon), quiet: the 5th is empty and no benefic aspects it, Mars in Virgo (3rd), Jupiter in Leo, nothing in the 5th from Jupiter (Sagittarius), waxing Moon in Libra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Owner O3: only the dignity the verse names; Mars in Gemini (an enemy's sign) is no match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Gemini 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars exalted in Capricorn, the opposite of debilitation.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/positive-2",
+      "kind": "positive",
+      "frame": "D7",
+      "derivedFrom": "7.2, O10: Moon, the D7 5th lord, at Libra 5 is in D7 Scorpio (debilitated).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 5",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-debilitated/negative-2",
+      "kind": "negative",
+      "frame": "D7",
+      "derivedFrom": "Moon at Libra 20 is in D7 Aquarius, not debilitated.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

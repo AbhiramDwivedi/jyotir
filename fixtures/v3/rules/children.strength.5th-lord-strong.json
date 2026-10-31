@@ -1,0 +1,67 @@
+{
+  "rule": "children.strength.5th-lord-strong@1",
+  "verse": "BPHS 16.12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.strength.5th-lord-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.12 'suteśe hi balānvite' (O3): strength is not computed before M5, so the rule is insufficient.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/children.strength.5th-lord-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Even a 5th lord in its own sign (Mars in Aries) does not make it computable.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Aries 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/children.strength.5th-lord-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "The Moon frame, too, is insufficient (FACT_NOT_COMPUTED).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

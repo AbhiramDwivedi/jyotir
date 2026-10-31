@@ -1,0 +1,185 @@
+{
+  "rule": "children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1",
+  "verse": "BPHS 16.1",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.1b-2a: the 5th lord Mars in the 5th itself (Scorpio).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.1b-2a, 24.55: Mars in the 7th (Capricorn), a kendra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Capricorn 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "16.1b-2a, 24.57: Mars in the 9th (Pisces), a trikona.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Pisces 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in the 3rd (Virgo) is in no such house: Cancer lagna 10 (5th Scorpio, lord Mars; D7 lagna Pisces, D7 5th Cancer, lord Moon), quiet: the 5th is empty and no benefic aspects it, Mars in Virgo (3rd), Jupiter in Leo, nothing in the 5th from Jupiter (Sagittarius), waxing Moon in Libra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in the 6th (Sagittarius) is a dusthana; no match (and no dusthana rule, O16).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in the 2nd (Leo) belongs to the 2nd-house rule, not to this one.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Leo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11: from the Moon (Libra) the 5th is Aquarius, lord Saturn, who is in Libra: the 1st from the Moon, a kendra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

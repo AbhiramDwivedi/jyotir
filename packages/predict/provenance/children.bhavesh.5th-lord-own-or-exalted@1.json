@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.bhavesh.5th-lord-own-or-exalted@1",
+  "family": "bhavesh",
+  "domain": "children",
+  "frames": ["lagna", "moon", "D7"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "782-783",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
+      "uncertainReadings": [
+        "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
+      ],
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "784-786",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "509-511",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "2"
+      },
+      "verseSa": "द्रेष्काणे भ्रातृजं सौख्यं तुर्यांशे भाग्यचिन्तनम् । पुत्रपौत्रादिकानां वै चिन्तनं सप्तमांशके ॥",
+      "normalisation": "E-text verbatim (lines 509-511): «द्रेष्काणे भ्रातृजं सौख्यं तुर्यांशे भाग्यचिन्तनम् पुत्रपौत्रादिकानां वै चिन्तनं सप्तमांशके २». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "In the dreṣkāṇa, happiness from siblings; in the turyāṃśa, consideration of fortune; in the saptamāṃśa, consideration of sons, grandsons and the like.",
+      "translationShownEn": "… in the saptamāṃśa, consideration of sons, grandsons and the like.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "A dignity-rung 'supports' match when the 5th lord is in own sign, moolatrikona or exaltation (11.14-15 by analogy, editorial; 16.16's svocce is not cited without its Jupiter clause). Also read in the D7 frame (BPHS 7.2, rule 6.10; owner O10): the D7 5th is the varga input N, by analogy with the D9 for marriage (editorial).",
+  "noteEn": "The lord of your fifth house is in its own sign or exalted, which counts in favour for children’s matters.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/positive-1",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/positive-2",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/negative-1",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/boundary-1",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/boundary-2",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/positive-3",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/negative-2",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/boundary-3",
+    "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-1"
+  ],
+  "independentFixture": "V3/rules/children.bhavesh.5th-lord-own-or-exalted/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}
