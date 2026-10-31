@@ -51,6 +51,7 @@ function subjectProblems(spec: DomainSpec, rule: Rule, charts: readonly Position
         }
         if (
           rule.family === 'karaka' &&
+          (rule.kind === 'dignity' || rule.kind === 'combustion') &&
           !(rule.karaka ? [rule.karaka] : spec.karakas).some((k) => k === subject)
         )
           out.push(`${frame}: subject ${subject} is not a karaka`);

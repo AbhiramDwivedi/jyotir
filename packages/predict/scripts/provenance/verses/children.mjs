@@ -177,7 +177,7 @@ export const VERSES = {
   'BPHS 48.4': {
     src: BPHS,
     chapter: 48,
-    verse: '4a',
+    verse: '4',
     lines: '4647',
     verbatim: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
     sa: 'पञ्चमेशस्य पाके च विद्याप्तिः पुत्रजं सुखम्',
