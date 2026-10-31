@@ -7,6 +7,50 @@
   "direction": "afflicts",
   "sources": [
     {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "784-786",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
+      "translationShownEn": "… Whatever house lord is ruined [naṣṭa], or joined with the lords of the trika houses and the like —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "787-789",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "16"
+      },
+      "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 787-789): «भावं न वीक्षते सम्यक् सुप्तो वृद्धोमृतोऽथवा पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् १६». e-text 'वृद्धोमृतोऽथवा' divided as 'वृद्धो मृतोऽथवा'",
+      "uncertainReadings": ["'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"],
+      "translationEn": "— or does not aspect the house properly, or is asleep, old or \"dead\" [avasthas], or afflicted: declare surely that the results of that house are lost.",
+      "translationShownEn": "— declare surely that the results of that house are lost when [its lord] is afflicted.",
+      "omitted": true
+    },
+    {
       "text": "Brihat Jataka",
       "edition": null,
       "etext": {
@@ -75,32 +119,10 @@
       "translationEn": "Self, nature, strength and thought of the father are the result of the Sun; mind, intellect, clarity and thought of the mother are from the Moon.",
       "translationShownEn": "Self, nature and strength are the result of the Sun …",
       "omitted": true
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "784-786",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 11,
-        "verse": "15"
-      },
-      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
-      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
-      "uncertainReadings": [],
-      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
-      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
-      "omitted": true
     }
   ],
-  "interpretation": "Dignity-rung 'afflicts' when the Sun is debilitated or in an enemy's sign (BJ 20.11 'little', 'fruitless'; 11.15-16 by analogy, editorial, decision-tables.md section 13.2). Mirror of health.karaka.sun-dignified@1. Base fact (Sun, D1).",
-  "noteEn": "Varahamihira grades a planet that is debilitated as giving none of its good and one in an enemy’s sign as giving little. For the Sun, the planet of bodily vigour, we read that as a tendency to need more care.",
+  "interpretation": "Dignity-rung 'afflicts' when the Sun is debilitated or in an enemy's sign (decision-tables.md section 13.2 cites 11.15-16, editorial: 11.15b 'yad yad bhāvapatir naṣṭaḥ' and 11.16 'pīḍitaḥ … tadbhāvaphalaṃ naśyet', a weakened or afflicted lord, read as lacking dignity and applied to the kāraka by analogy; BJ 20.11 'little', 'fruitless' grades the two signs). Mirror of health.karaka.sun-dignified@1. Base fact (Sun, D1).",
+  "noteEn": "Parashara says a house’s results are lost when its lord is weakened or afflicted, and Varahamihira grades a debilitated planet as giving none of its good and one in an enemy’s sign as giving little. Applying this to the Sun, the planet of bodily vigour, is our reading, and we take it only as a tendency to need more care.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [

@@ -58,27 +58,6 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "4664-4665",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
-      "uncertainReadings": [],
-      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "787-789",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -182,7 +161,7 @@
       "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates wealth when its lord owns the 2nd from the lagna or occupies it. The 2nd lord's line is editorial: 48.2b, the verse for the 2nd lord's period, is cut for bodily-harm content and is not used; 48.20b ('evaṃ bhāveśasambandhād ūhanīyaṃ daśāphalam') gives the method of inferring a period from the house lords, which is what is applied. Occupant activation is editorial (as marriage timing). Direction: the leans of timing/period-lines.ts, which hold for every domain (owner O4): functional nature (BPHS 34), natal house (kendra or trikona +; 2, 3, 6, 8, 11, 12 -; no own-house exception, 48.18b-19a), company of a 3rd, 6th or 11th lord -, lacking strength -, and a natural malefic other than the nodes in the 2nd - (13.2b, section 10.2 change 1; the wealth bhava input has a malefic-occupant rule). 48.19 'śubhānām api' cancels a functional-benefic lean for a 3rd/6th/8th/11th placement or such company. Any + with any - gives mixed. One line per period lord lists every role (section 10.3). Periods are windows with a direction, never events.",
+  "interpretation": "Timing, not a table input. A Vimshottari mahadasha or antardasha (MD/AD) activates wealth when its lord owns the 2nd from the lagna or occupies it. The 2nd lord's line is editorial: 48.2b, the verse for the 2nd lord's period, is cut for bodily-harm content and is not used; 48.20b ('evaṃ bhāveśasambandhād ūhanīyaṃ daśāphalam') gives the method of inferring a period from the house lords, which is what is applied. Occupant activation is editorial (as marriage timing). Direction: the leans of timing/period-lines.ts, which hold for every domain (owner O4): functional nature (BPHS 34), natal house (kendra or trikona +; 2, 3, 6, 8, 11, 12 -; no own-house exception), company of a 3rd, 6th or 11th lord -, lacking strength -, and a natural malefic other than the nodes in the 2nd - (13.2b, section 10.2 change 1; the wealth bhava input has a malefic-occupant rule). 48.19 'śubhānām api' cancels a functional-benefic lean for a 3rd/6th/8th/11th placement or such company. Any + with any - gives mixed. One line per period lord lists every role (section 10.3). The house mapping is editorial (decision-tables.md section 10.2): 48.8 says a graha in a good house gives good results and defines no house; 48.18b-20a supports the - for the 3rd, 6th, 8th and 11th. The + for a kendra or trikona, and reading 32.35-36's 'cruel' 2nd and 12th as a - for a period, are ours. 48.12 (trikona lords in kendras) is not used: section 12.5 does not list it. Periods are windows with a direction, never events.",
   "noteEn": "The period of the planet that rules or occupies your second house is when money matters come forward. Whether it reads as supported or as asking patience weighs the planet’s role for your rising sign, the house it sits in and its company; this weighing is ours, drawn from Parashara’s chapter on periods, which gives the method but no verse for the second lord.",
   "exceptions": [],
   "crossChecks": [],

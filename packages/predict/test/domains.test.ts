@@ -110,6 +110,7 @@ describe('the domain registry', () => {
       expect(r.unreachable).toEqual([]);
       expect(r.mixedWithoutContradiction).toEqual([]);
       expect(r.insufficientLeaks).toEqual([]);
+      expect(r.asymmetric).toEqual([]);
     },
   );
 

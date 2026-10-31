@@ -59,27 +59,6 @@
       "etext": {
         "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
         "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
-        "lines": "4664-4665",
-        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
-        "retrieved": "2026-10-20"
-      },
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "normalisation": "E-text verbatim (lines 4664-4665): «एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः श्भुआः\\! तथा कोणस्थितानां च केन्द्रेशानां दशाः श्भुआः\\! १२». e-text 'श्भुआः\\!' read as 'शुभाः' (twice)",
-      "uncertainReadings": [],
-      "translationEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas.",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "edition": null,
-      "etext": {
-        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
-        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
         "lines": "787-789",
         "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
         "retrieved": "2026-10-20"
@@ -205,7 +184,7 @@
       "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
     }
   ],
-  "interpretation": "Timing, not a table input. A Vimshottari MD/AD activates wealth when its lord owns the 11th from the lagna or occupies it. 48.7a 'lābheśasya daśākāle lābhe bādhā' (obstruction in gain) is carried as a caution on every 11th-lord period, worded as 'gains may meet obstruction' and draft-flagged (owner O5); the rest of the line is cut for bodily-harm content and never used. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts, no own-house exception: a lord in the 11th leans - by 48.18b-19a, which gives the 3rd, 6th and 11th evil results even for benefics). Occupant activation is editorial.",
+  "interpretation": "Timing, not a table input. A Vimshottari MD/AD activates wealth when its lord owns the 11th from the lagna or occupies it. 48.7a 'lābheśasya daśākāle lābhe bādhā' (obstruction in gain) is carried as a caution on every 11th-lord period, worded as 'gains may meet obstruction' and draft-flagged (owner O5); the rest of the line is cut for bodily-harm content and never used. Direction as wealth.bhava.dasha-of-2nd-lord-or-occupant@1 (leans of timing/period-lines.ts, no own-house exception: a lord in the 11th leans - by 48.18b-19a, which gives the 3rd, 6th and 11th evil results even for benefics). The house mapping is editorial (decision-tables.md section 10.2): 48.8 says a graha in a good house gives good results and defines no house; 48.18b-20a supports the - for the 3rd, 6th, 8th and 11th. The + for a kendra or trikona, and reading 32.35-36's 'cruel' 2nd and 12th as a - for a period, are ours. Occupant activation is editorial.",
   "noteEn": "The period of the planet that rules or occupies your eleventh house is when income and gains come forward. Parashara adds that in the eleventh lord’s period gains may meet obstruction, which we carry as a caution on every such period; the wording rests on one reading of the verse and is open to review.",
   "exceptions": [],
   "crossChecks": [],

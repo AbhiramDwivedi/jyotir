@@ -16,6 +16,17 @@
       "text": "Brihat Parashara Hora Shastra",
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "1"
+      },
+      "verseSa": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् । केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् ॥",
+      "translationShownEn": "The lord of the body (the lagna lord) …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 48,
         "verse": "8"
       },
@@ -27,20 +38,10 @@
       "locator": {
         "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
         "chapter": 48,
-        "verse": "12"
-      },
-      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
-      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
-    },
-    {
-      "text": "Brihat Parashara Hora Shastra",
-      "locator": {
-        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
-        "chapter": 48,
         "verse": "18b-20"
       },
       "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
-      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives malefic results [pāpaphala]; and of those in a place the text counts as unwanted, likewise. Thus the results of a period are to be inferred from the relations of the house lords.",
       "omitted": true
     },
     {
