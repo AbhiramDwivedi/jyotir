@@ -1,0 +1,144 @@
+{
+  "rule": "health.bhava.malefic-aspects-1st-without-benefic@1",
+  "verse": "BPHS 12.3, 12.11a, BJ 2.5b",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code); cases designed from the verse and spec section 13.2, transcribed and hand-checked by the builder",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne'. Aries lagna. Mars in Capricorn aspects Cancer, Aries (4th) and Leo; Saturn in Aquarius aspects Aries (3rd), Leo and Scorpio. The Sun (Taurus) aspects Scorpio; the waxing Moon (Cancer, 50 deg ahead of the Sun) aspects Capricorn; Mercury alone in Leo aspects Aquarius; Jupiter (Cancer) aspects Scorpio, Capricorn, Pisces; Venus (Virgo) aspects Pisces; Rahu (Gemini) and Ketu (Sagittarius) aspect each other's signs. No benefic aspects Aries: one match each for Mars and Saturn.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Cancer 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          { "direction": "afflicts", "grahas": ["Mars"], "varga": "D1" },
+          { "direction": "afflicts", "grahas": ["Saturn"], "varga": "D1" }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "As independent-1, but Jupiter is in Sagittarius, so it aspects Aries by its 5th (and Gemini, Leo). 12.3 needs the lagna to be without a benefic aspect (śubhadṛṣṭivihīna); one is present, so nothing fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Sagittarius 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "This rule reads 12.3's aspect clause only ('dṛṣṭe'); a graha in the lagna joins it and casts no aspect on its own sign. Taurus lagna with Mars and Saturn in Taurus. Mars aspects Scorpio, Leo, Sagittarius; Saturn aspects Cancer, Scorpio, Aquarius; the Sun (Sagittarius) aspects Gemini; the waning Moon (Virgo, 270 deg ahead of the Sun) aspects Pisces; Mercury alone in Libra aspects Aries; Jupiter (Leo) aspects Sagittarius, Aquarius, Aries; Venus (Gemini) aspects Sagittarius; Rahu (Cancer) and Ketu (Capricorn) aspect each other's signs. No malefic aspects Taurus: no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Virgo 10",
+          "Mars": "Taurus 20",
+          "Mercury": "Libra 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Gemini 5",
+          "Saturn": "Taurus 25",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 12.3 'lagne candre 'thavā' (the lagna or the Moon). The waxing Moon is in Gemini (100 deg ahead of the Sun). Mars in Scorpio aspects Taurus, Aquarius and Gemini (8th); Saturn in Aries aspects Gemini (3rd), Libra and Capricorn. The Sun (Pisces) aspects Virgo; Mercury alone in Cancer aspects Capricorn; Jupiter (Leo) aspects Sagittarius, Aquarius, Aries; Venus (Virgo) aspects Pisces; Rahu (Taurus) and Ketu (Scorpio) aspect each other's signs. No benefic aspects Gemini: Mars and Saturn match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Gemini 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Leo 5",
+          "Venus": "Virgo 5",
+          "Saturn": "Aries 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          { "direction": "afflicts", "grahas": ["Mars"], "varga": "D1" },
+          { "direction": "afflicts", "grahas": ["Saturn"], "varga": "D1" }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BJ 2.5b makes the waning Moon cruel. Capricorn lagna. The Moon (Cancer 10) is 270 deg ahead of the Sun (Libra 10), so waning, and its 7th aspect falls on Capricorn. The Sun aspects Aries; Mars (Leo) aspects Aquarius, Scorpio, Pisces; Mercury alone in Scorpio aspects Taurus; Jupiter (Gemini) aspects Libra, Sagittarius, Aquarius; Venus (Aries) aspects Libra; Saturn (Taurus) aspects Cancer, Scorpio, Aquarius; Rahu (Virgo) and Ketu (Pisces) aspect each other's signs. One match, the Moon.",
+      "chart": {
+        "lagna": "Capricorn 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 5",
+          "Saturn": "Taurus 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [{ "direction": "afflicts", "grahas": ["Moon"], "varga": "D1" }]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: the lagna sign is not available, so the 1st house in the lagna frame cannot be judged (HLT-00; BPHS 11.2 judges the body from the lagna). The rule returns insufficient.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 10",
+          "Mercury": "Leo 15",
+          "Jupiter": "Cancer 20",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
