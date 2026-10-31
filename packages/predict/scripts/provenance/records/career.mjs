@@ -6,7 +6,7 @@ const D10_FRAME =
 const STRONG_NOT_COMPUTED =
   'Strength (bala) is not computed before M5 (FACT_NOT_COMPUTED); this rule is listed as unevaluated and no table row reads the strength family (OQ-DT-5).';
 const KARAKAS =
-  'The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4; Phaladeepika is a cross-check, not a primary source (research-M6a-verses.md section 7).';
+  'The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4. Taking Phaladeepika’s four is an owner decision (decision-tables.md section 11.6); BPHS stays primary for the house and lord rules. The Phaladeepika e-text is unproofed and its licence does not allow redistribution, so the reading stays at review status draft until checked against a printed public-domain edition (OQ-DT-16).';
 const DIGNITY_BJ =
   'BJ 20.11 grades a graha in exaltation, moolatrikona or own sign as complete, three-quarters and half good; a friend’s sign (a quarter) does not fire.';
 const VARGOTTAMA_DISPUTE = [
@@ -51,7 +51,7 @@ export const RECORDS = [
     noteEn:
       'Each natural benefic whose glance falls on your tenth house counts in favour, read from the lagna, from the Moon and in the tenth-part chart.',
     sources: ['BPHS 11.14', 'BPHS 11.15', 'BPHS 11.11', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'supports' match per natural benefic that aspects the 10th house of the frame (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt'). ${MALEFIC_BPHS} Aspect = graha drishti of the engine (BPHS 26, whole-sign). Read in the lagna and Moon frames; the D10 aspect is not read here, because no D10 judging rule is located (OQ-DT-16). ${MOON_FRAME} Base fact: (aspecting benefic, D1).`,
+    interpretation: `Aspect-rung 'supports' match per natural benefic that aspects the 10th house of the frame (11.14 'dṛṣṭo'; 11.15 'tadīkṣaṇavaśāt'). ${MALEFIC_BPHS} Aspect = graha drishti of the engine (BPHS 26, whole-sign). Read in the lagna, Moon and D10 frames; in the D10 the aspect is counted between D10 signs. ${MOON_FRAME} ${D10_FRAME} Base fact: (aspecting benefic, D1).`,
   },
   // ------------------------------------------------------------------ career: bhavesh (10th lord)
   {
@@ -91,9 +91,9 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'supports',
     noteEn:
-      'Parashara describes the lord of the tenth house in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th or 11th house as giving good results for work and standing. This is read from the lagna, from the Moon and in the tenth-part chart.',
+      'Parashara describes the lord of the tenth house in the 1st, 2nd, 3rd, 4th, 5th, 7th, 9th, 10th or 11th house as giving good results, for work and standing in some of these houses and in general in the others. This is read from the lagna and from the Moon.',
     sources: [...GOOD_HOUSE_VERSES, 'BPHS 21.14', 'BPHS 12.11'],
-    interpretation: `Placement-rung 'supports' when the lord of the 10th stands in house 1, 2, 3, 4, 5, 7, 9, 10 or 11 of the frame (24.109-113, 115, 117-119; 21.14 for the kendra or trikona). 24.111 (3rd), 24.115 (7th) and 24.119 (11th) carry no work or status clause of their own: they are read as general good results, not as career content (decision-tables.md section 11.1). Not used: '24.109 sickly in childhood'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
+    interpretation: `Placement-rung 'supports' when the lord of the 10th stands in house 1, 2, 3, 4, 5, 7, 9, 10 or 11 of the frame (24.109-113, 115, 117-119; 21.14 for the kendra or trikona). Checked in the pinned e-text (lines 1638-1663): only 24.109 (khyāta, famous), 24.110 (rājamānya, honoured by the king), 24.117 (rājā … tatsamaḥ, a king or his equal) and 24.118 (sarvakarmapaṭu, skilled in all work) carry a work or status clause; 24.111 (3rd: brothers, servants, valour), 24.112 (4th: mother, vehicles, land, house), 24.113 (5th: learning, joy, wealth, sons), 24.115 (7th: wife, high-minded, truthful) and 24.119 (11th: wealth, sons, happiness) do not, and are read as general good results, not as career content. Section 11.1 names only 24.111, 24.114 and 24.119 as clause-free; the e-text adds 24.112, 24.113 and 24.115 (reported as a spec defect). Not used: '24.109 sickly in childhood'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
   },
   {
     rule: 'career.bhavesh.10th-lord-in-dusthana@1',
@@ -101,9 +101,9 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'Parashara reads the lord of the tenth house in the 6th, 8th or 12th house as a pointer to difficulty in work, to be met with patience. This is read from the lagna, from the Moon and in the tenth-part chart.',
+      'Parashara gives the lord of the tenth house in the 6th, 8th or 12th house poor results; we read them as difficulty in work, to be met with patience. This is read from the lagna and from the Moon.',
     sources: ['BPHS 24.114', 'BPHS 24.116', 'BPHS 24.120', 'BPHS 21.4', 'BPHS 12.11'],
-    interpretation: `Placement-rung 'afflicts' when the lord of the 10th stands in house 6, 8 or 12 of the frame (24.114 the 6th, 24.116 the 8th, 24.120 the 12th; 21.4 'anyathā', otherwise). Tendencies only (24.114 and 24.120 are poor results, 24.116 'karmahīna', without work, softened to difficulty in work). Not used: '24.116 long-lived'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
+    interpretation: `Placement-rung 'afflicts' when the lord of the 10th stands in house 6, 8 or 12 of the frame (24.114 the 6th, 24.116 the 8th, 24.120 the 12th; 21.4 'anyathā', otherwise). Tendencies only, and our reading: 24.114 (6th: no happiness from the father, without wealth, harassed by enemies) carries no work clause and is read as poor results in general; 24.116 (8th) 'karmahīna', without work, is softened to difficulty in work; 24.120 (12th) 'rājagṛhe vyayaḥ', spending at the royal house, is read as costs that come with working life. Checked in the pinned e-text (lines 1649-1663). Not used: '24.116 long-lived'. Base fact: (10th lord, D1). ${MOON_FRAME}`,
   },
   {
     rule: 'career.bhavesh.10th-lord-with-benefic@1',
@@ -111,7 +111,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'supports',
     noteEn:
-      'Parashara says the lord of the tenth house sharing a sign with a benefic brings gain in work and in dealings with authority. This is read from the lagna, from the Moon and in the tenth-part chart.',
+      'Parashara says the lord of the tenth house sharing a sign with a benefic brings gain in work and in dealings with authority. This is read from the lagna and from the Moon.',
     sources: ['BPHS 21.4', 'BPHS 11.14', 'BPHS 12.11'],
     interpretation: `Aspect-rung 'supports' per natural benefic in the same sign as the 10th lord (21.4 'karmeśe śubhasaṃyukte': saṃyukta means in the same sign; aspects are not association). ${MALEFIC_BPHS} ${ASSOC} ${MOON_FRAME}`,
   },
@@ -121,7 +121,7 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'The lord of the tenth house sharing a sign with a malefic reads as the other side of Parashara’s rule that benefic company brings gain; work may need more effort. This is read from the lagna, from the Moon and in the tenth-part chart.',
+      'We read the lord of the tenth house sharing a sign with a malefic as the other side of Parashara’s rule that benefic company brings gain; work may need more effort. This is read from the lagna and from the Moon.',
     sources: ['BPHS 21.4', 'BPHS 12.11'],
     interpretation: `Aspect-rung 'afflicts' per natural malefic in the same sign as the 10th lord, read from 21.4's 'anyathā' ('otherwise, otherwise') after the benefic clause (editorial reading of the converse). ${MALEFIC_BPHS} ${ASSOC} ${MOON_FRAME}`,
   },
@@ -143,7 +143,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'When the lord of your tenth house stands in the lagna and the lagna lord stands in the tenth house, Parashara reads their periods as bringing gain of position. This is counted only when they are two different planets.',
-    sources: ['BPHS 48.17-18', 'BPHS 21.22'],
+    sources: ['BPHS 48.17', 'BPHS 21.22'],
     interpretation: `Placement-rung 'supports' when the 10th lord is in the lagna sign and the lagna lord in the 10th (48.17b-18a, both conditions joint; 21.22 'lagnakarmeśasambandhād', from the relation of the lagna and 10th lords). The verse is about their periods (rājya-lābha, "gain of rulership" read as gain of position); we use the natal relation as a supporting finding (editorial). Not fired when one graha holds both lordships (Virgo: Mercury; Pisces: Jupiter). Lagna frame only. Base facts: the two lords and their houses.`,
   },
   {
@@ -282,7 +282,7 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       "A Vimshottari period whose lord rules or sits in your tenth house is a period in which work and standing come to the fore. Parashara says the tenth lord's period brings honour in the king's assembly. Whether it reads as supported or as asking more patience depends on how that planet is placed; no dates of events are given.",
-    sources: ['BPHS 48.6', 'BPHS 48.9', 'BPHS 48.17-18', 'BPHS 48.18-20', 'BJ 20.11'],
+    sources: ['BPHS 48.6', 'BPHS 48.9', 'BPHS 48.17', 'BPHS 48.18-20', 'BJ 20.11'],
     interpretation:
       "Timing, not a table input (decision-tables.md section 10). A Vimshottari mahadasha or antardasha (MD/AD) activates career when its lord owns the 10th from the lagna (48.6b 'daśameśadaśākāle sammānaṃ nṛpasaṃsadi') or occupies it (editorial, as marriage timing). Direction, from the leans of timing/period-lines.ts (functional nature; natal house: kendra or trikona +, 2, 3, 6, 8, 11, 12 -; company of a 3rd/6th/11th lord -; 48.18b-20; 'śubhānām api', 48.19; lacking strength -), with career's two additions (section 10.2 item 2): the 10th lord joined by the 5th or 9th lord is + (48.9), and the 10th lord in the lagna with the lagna lord in the 10th is + for both (48.17b-18a, joint). There is no malefic-occupant lean for career and no caution. The house mapping is editorial: 48.8 defines no good or bad house. Not used: the maraka clause of 48.19. Periods are windows with a direction, never events or dates.",
   },
@@ -293,8 +293,8 @@ export const RECORDS = [
     direction: 'supports',
     noteEn:
       'A Vimshottari period of the Sun, Mercury, Jupiter or Saturn, the planets that signify work, brings work matters forward. When the planet neither rules nor sits in your tenth house, the line says it is a period of that planet only. No dates of events are given.',
-    sources: ['BPHS 32.34', 'BPHS 70.2', 'BPHS 48.9', 'BPHS 48.17-18', 'BJ 20.11', 'PD 15.17'],
+    sources: ['BPHS 32.34', 'BPHS 70.2', 'BPHS 48.9', 'BPHS 48.17', 'BJ 20.11', 'PD 15.17'],
     interpretation:
-      "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. Phaladeepika is a cross-check, not a primary source (research-M6a-verses.md section 7).",
+      "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. The four kārakas are an owner decision on Phaladeepika 15.17 (decision-tables.md section 11.6), at review status draft (OQ-DT-16).",
   },
 ];

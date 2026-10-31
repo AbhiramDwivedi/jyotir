@@ -408,6 +408,7 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   dignity: 'debilitated',
   house: 'sixth',
   houseKind: 'none',
+  houseKey: '6',
   frame: 'lagna',
   gender: 'other',
   bj: 'first',

@@ -11,10 +11,10 @@
     },
     {
       "id": "rule.career.bhava.benefic-aspects-10th@1",
-      "text": "{Graha} aspects the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15).",
+      "text": "{Graha} aspects the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).",
       "impact": "Your working life has a protecting influence that tends to ease its difficulties.",
       "status": "draft",
-      "sourceRefs": ["rule:career.bhava.benefic-aspects-10th@1", "verse:BPHS 11.15"]
+      "sourceRefs": ["rule:career.bhava.benefic-aspects-10th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-own-or-exalted@1",
@@ -25,31 +25,47 @@
     },
     {
       "id": "rule.career.bhavesh.10th-lord-debilitated@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}, is in its sign of debilitation. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3).",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}, is in its sign of debilitation. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and we read debilitation as that lack of strength.",
       "impact": "What your work brings may fall short of your hopes and ask more of you.",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-debilitated@1", "verse:BPHS 21.3"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-combust@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and here combustion outweighs any dignity the lord has.",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3); we read combustion as that lack of strength, and it outweighs any dignity the lord has.",
       "impact": "The good your work could bring may be weaker than it would otherwise be.",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-combust@1", "verse:BPHS 21.3"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-in-good-house@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}. Parashara counts a tenth lord in this house as giving good results (BPHS 24.109).",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}. {houseKey, select, 1 {Parashara says a tenth lord here makes one learned and famous (BPHS 24.109)} 2 {Parashara says a tenth lord here makes one wealthy and honoured by those in power (BPHS 24.110)} 9 {Parashara says a tenth lord here gives the standing of a ruler, or of one equal to a ruler (BPHS 24.117)} 10 {Parashara says a tenth lord here makes one skilled in every kind of work (BPHS 24.118)} 3 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.111)} 4 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.112)} 5 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.113)} 7 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.115)} other {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.119)}}.",
       "impact": "Your work tends to go well and to give good results.",
       "status": "draft",
-      "sourceRefs": ["rule:career.bhavesh.10th-lord-in-good-house@1", "verse:BPHS 24.109"]
+      "sourceRefs": [
+        "rule:career.bhavesh.10th-lord-in-good-house@1",
+        "verse:BPHS 24.109",
+        "verse:BPHS 24.110",
+        "verse:BPHS 24.111",
+        "verse:BPHS 24.112",
+        "verse:BPHS 24.113",
+        "verse:BPHS 24.115",
+        "verse:BPHS 24.117",
+        "verse:BPHS 24.118",
+        "verse:BPHS 24.119"
+      ]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-in-dusthana@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}. Parashara counts a tenth lord in this house as giving poor results for work (BPHS 24.114).",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}. {houseKey, select, 6 {Parashara gives a tenth lord here want of wealth and trouble from enemies (BPHS 24.114), which we read as poor results in general rather than a verdict on work} 8 {Parashara says a tenth lord here leaves one without work (BPHS 24.116), which we read as difficulty in work} other {Parashara says a tenth lord here brings spending at the royal court (BPHS 24.120), which we read as costs that come with your working life}}.",
       "impact": "Your work may ask more patience from you, and its results may come slowly.",
       "status": "draft",
-      "sourceRefs": ["rule:career.bhavesh.10th-lord-in-dusthana@1", "verse:BPHS 24.114"]
+      "sourceRefs": [
+        "rule:career.bhavesh.10th-lord-in-dusthana@1",
+        "verse:BPHS 24.114",
+        "verse:BPHS 24.116",
+        "verse:BPHS 24.120"
+      ]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-with-benefic@1",
@@ -60,7 +76,7 @@
     },
     {
       "id": "rule.career.bhavesh.10th-lord-with-malefic@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a tenth lord with a malefic beside it as a deficiency in work (BPHS 21.4).",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.",
       "impact": "Your work may meet obstacles and ask for steady handling.",
       "status": "draft",
       "sourceRefs": [
@@ -81,10 +97,14 @@
     },
     {
       "id": "rule.career.yoga.10th-and-lagna-lords-exchange@1",
-      "text": "{Lord}, lord of the tenth house, sits in your lagna, and the lord of your lagna sits in your tenth house. Parashara links this exchange of places with gain of standing in the periods of the two lords.",
+      "text": "{Lord}, lord of the tenth house, sits in your lagna, and the lord of your lagna sits in your tenth house. Parashara links this exchange of places with a gain of standing in the periods of the two lords (BPHS 48.17b-18a), and asks that work be judged from the bond between these two lords (BPHS 21.22).",
       "impact": "Your own nature and your working life support each other.",
       "status": "draft",
-      "sourceRefs": ["rule:career.yoga.10th-and-lagna-lords-exchange@1", "verse:BPHS 48.17-18"]
+      "sourceRefs": [
+        "rule:career.yoga.10th-and-lagna-lords-exchange@1",
+        "verse:BPHS 48.17",
+        "verse:BPHS 21.22"
+      ]
     },
     {
       "id": "rule.career.yoga.10th-lord-with-lagna-lord-in-lagna@1",
@@ -95,7 +115,7 @@
     },
     {
       "id": "rule.career.karaka.dignified@1",
-      "text": "{Graha}, a karaka (significator) of work, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D10 { in your dashamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
+      "text": "{Graha}, a karaka (significator) of work (Phaladeepika 15.17), is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D10 { in your dashamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
       "impact": "Your working life has real strength of its own to draw on.",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.dignified@1", "verse:BJ 20.11"]
@@ -168,9 +188,9 @@
     },
     {
       "id": "collapse.career.bhava.benefic-aspects-10th@1",
-      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}} as well (BPHS 11.15).",
+      "text": "{Grahas} {plural, select, yes {aspect} other {aspects}} the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}} as well (BPHS 11.14).",
       "status": "draft",
-      "sourceRefs": ["rule:career.bhava.benefic-aspects-10th@1", "verse:BPHS 11.15"]
+      "sourceRefs": ["rule:career.bhava.benefic-aspects-10th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "cause.career.bhavesh.10th-lord-combust@1",

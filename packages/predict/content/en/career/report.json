@@ -108,13 +108,13 @@
     },
     {
       "id": "timing.career.reason",
-      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} trikonaLordJoins {being joined by the lord of your fifth or ninth house, which Parashara calls auspicious for the period of the tenth lord (BPHS 48.9)} lagnaExchange {the tenth lord in your lagna with the lagna lord in your tenth house, which Parashara links with gain of standing in their periods} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} trikonaLordJoins {being joined by the lord of your fifth or ninth house, which Parashara calls auspicious for the period of the tenth lord (BPHS 48.9)} lagnaExchange {the tenth lord in your lagna with the lagna lord in your tenth house, which Parashara links with gain of standing in their periods (BPHS 48.17b-18a)} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
         "rule:career.karaka.dasha-of-karaka@1",
         "verse:BPHS 48.9",
-        "verse:BPHS 48.17-18",
+        "verse:BPHS 48.17",
         "verse:BJ 20.11",
         "verse:BPHS 48.18-20"
       ]

@@ -290,6 +290,7 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     how: joins ? 'joins' : 'aspects',
     dignity: String(dignity ?? 'none'),
     house: typeof house === 'number' ? ordinal(house) : '',
+    houseKey: typeof house === 'number' ? String(house) : 'none',
     houseKind: houseKind(typeof house === 'number' ? house : undefined),
     frame: m.frame,
     gender,
