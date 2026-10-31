@@ -74,6 +74,9 @@ export function tara(fromNak: number, toNak: number): number {
   return (pyMod(toNak - fromNak, 27) % 9) + 1;
 }
 
+/** The inclusive nakshatra count (1-27) from one Moon's nakshatra to the other's (MC 6.24). */
+const count = (fromNak: number, toNak: number): number => pyMod(toNak - fromNak, 27) + 1;
+
 const lord7 = (g: Graha): SevenGraha => g as SevenGraha;
 const article = (r: string): string =>
   r === 'enemy' ? 'an enemy' : r === 'friend' ? 'a friend' : r;
@@ -150,8 +153,9 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
     taraScore,
     'Tara counts the nakshatras from one Moon to the other in groups of nine; the third, fifth ' +
       `and seventh are unfavourable. Counted from the bride's nakshatra, the groom's is number ` +
-      `${String(t1)}, ${taraWord(t1)}; counted from the groom's, the bride's is number ` +
-      `${String(t2)}, ${taraWord(t2)}.`,
+      `${String(count(b.nakshatra, g.nakshatra))} and falls in tara ${String(t1)}, ${taraWord(t1)}; ` +
+      `counted from the groom's, the bride's is number ${String(count(g.nakshatra, b.nakshatra))} ` +
+      `and falls in tara ${String(t2)}, ${taraWord(t2)}.`,
     taraScore === 0,
   );
 

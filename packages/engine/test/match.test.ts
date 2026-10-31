@@ -97,6 +97,17 @@ describe('V3: hand-checked pair and textbook facts', () => {
     expect(tara(26, 0)).toBe(2); // wraps
   });
 
+  it('tara text gives the nakshatra count (1-27) and the tara it falls in, apart', () => {
+    // groom Magha (10th nakshatra), bride Uttara Bhadrapada (26th): from the bride the groom is
+    // the 12th (tara 3), from the groom the bride is the 17th (tara 8)
+    const r = ashtakoota(at(125), at(340), P);
+    expect(koota(r, 'Tara').detail).toContain(
+      "Counted from the bride's nakshatra, the groom's is number 12 and falls in tara 3, an " +
+        "unfavourable tara; counted from the groom's, the bride's is number 17 and falls in " +
+        'tara 8, a favourable tara.',
+    );
+  });
+
   it('koota maxima are 1..8 in the MC 6.21 order, 36 in all', () => {
     expect(KOOTAS.map(([k]) => k)).toEqual([
       'Varna',
