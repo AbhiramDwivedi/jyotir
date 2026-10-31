@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.karaka.vargottama@1",
+  "family": "karaka",
+  "domain": "children",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "183",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 1,
+        "verse": "14a"
+      },
+      "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
+      "normalisation": "E-text verbatim (lines 183): «BJ_01.14a/.varga.uttamāś.cara.gṛha.ādiṣu.pūrva.madhya.paryantataḥ.śubha.phalā.nava.bhāga.saṃjñāḥ/». GRETIL IAST; '.' separators resolved by sandhi; 'varga.uttamāś' joined as 'vargottamāś'",
+      "uncertainReadings": [],
+      "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results.",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2403-2404",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "normalisation": "E-text verbatim (lines 2403-2404): «सूर्यो गुरुः कुजः सोमो गुरुर्भौभः सितः शनिः गुरुश्चन्द्रसुतो जीवो मन्दश्च भवकारकाः ३४». e-text 'भौभः' read as 'भौमः'; 'भवकारकाः' as 'भावकारकाः'",
+      "uncertainReadings": [
+        "'भवकारकाः' / 'भावकारकाः': the metre allows either; the sense (house karakas) needs bhava"
+      ],
+      "translationEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12].",
+      "translationShownEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    }
+  ],
+  "interpretation": "As children.bhavesh.vargottama@1, for Jupiter, the only kāraka (32.34). If Jupiter is also the 5th lord (Leo and Scorpio lagnas), the match counts under bhavesh only and Jupiter is listed there (section 2.3(b): once per graha, in its highest input). Vargottama is read from the D9 (BJ 1.14a), not the D7; the match is added in the lagna frame only. Editorial choice (OQ-DT-6): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",
+  "noteEn": "Varahamihira calls a planet that stands in the same sign in the birth chart and the navamsa auspicious, and names no exception. We do not count it in favour when the planet is debilitated or in an enemy's sign in the birth chart, because that would contradict the weakness already counted; this is our choice and is open to review. When Jupiter, the significator of children, also rules your fifth house, it is counted once, as the fifth lord.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.karaka.vargottama/positive-1",
+    "V3/rules/children.karaka.vargottama/positive-2",
+    "V3/rules/children.karaka.vargottama/negative-1",
+    "V3/rules/children.karaka.vargottama/boundary-1",
+    "V3/rules/children.karaka.vargottama/boundary-2",
+    "V3/rules/children.karaka.vargottama/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-6",
+      "choice": "no vargottama match for a debilitated or enemy-sign graha",
+      "why": "Editorial (decision-tables.md section 3.3, OQ-DT-6): BJ 1.14a calls vargottama navamshas auspicious (śubha-phalāḥ) without exception, so a debilitated or enemy-sign vargottama graha could also get the match; we give none, because it would contradict the D1 dignity match on the same rung and base fact, and BJ 1.14 is silent on the case. The graha is still listed and the D1 affliction decides. Open for the human reviewer."
+    }
+  ]
+}
