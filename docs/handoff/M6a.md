@@ -133,3 +133,135 @@ Merged and removed:
 - four stale older worktrees (`agent-a2e26f50…`, `agent-abc3123f…`, `agent-ac95e115…`, `agent-aaa5f4b4…`). Their leftovers were older drafts of files that `m6a/domains` holds in newer form, plus one scratch script.
 
 Left alone: `r2/review-fixes` (`agent-a3074357…`) and `C:\sw\horoscope-r1b`, which are not M6a's.
+
+## M6a.1 status (paused 2026-10-31)
+
+M6a.1 is the follow-up on the owner's decisions 1-10 on this report and on an independent review. It started from `069c70a`. The owner paused it while the Truss UI is fixed, and a new session resumes it from this section. Nothing is pushed.
+
+`m6a/domains` holds every merged item below. `pnpm verify` at 1696e46 (plus this section) is **not yet green**. Format, lint, typecheck, depcruise, the web build and budget, and pytest all pass. Vitest passed 8016 of 8018; the two failures were 5 s timeouts. In the last run they were `engine/test/facts.test.ts` "a point stays in its sign/nakshatra/pada…" and `places/test/places.test.ts` "shards are contiguous…". Run alone, these take about 1.0 s and 0.85 s and pass. Which tests time out changes from run to run under whole-suite load. Item 1 accepted the timeouts as they are, but the gate still needs one green run: run it on a quiet machine, or give those heavy tests explicit timeouts (that needs the owner to revisit item 1).
+
+Items 2 and 3 are finished but **not merged**. They are on `wip/m6a1-items-2-3` (= `worktree-agent-a1651d978d62b36f2`, both at `29b7ee6`), in the worktree `.claude/worktrees/agent-a1651d978d62b36f2`. The branch is unreviewed and has not had a full `pnpm verify`. In its worktree these passed: predict vitest (7538 tests), the web tests (135), typecheck, lint and provenance `--check`.
+
+| #   | Item                                                     | Status                                       | Where                                                                                                         |
+| --- | -------------------------------------------------------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| 1   | Test timeouts accepted                                   | done (no change)                             | -                                                                                                             |
+| 2   | Twin factory and parity test                             | done on branch, **not merged, not reviewed** | `wip/m6a1-items-2-3`: `8e0b5fd`                                                                               |
+| 3   | OQ-DT-20: marriage and personality on subject-kind       | done on branch, **not merged, not reviewed** | `wip/m6a1-items-2-3`: `bbe201f` (subject first, @2), `30ad6e9` (merge of `612cbad`), `29b7ee6` (switch)       |
+| 4   | Review-output gate test, fired-id pin                    | done, merged                                 | `ecddc76`                                                                                                     |
+| 5   | Children vargottama L and K                              | done, merged                                 | `4eed6ee` and the §16.4 named tests `fb4e529`; merge `41d5404`                                                |
+| 6   | Health 12.3: one line per malefic                        | done, merged                                 | `b03199d`; merge `a354abf`                                                                                    |
+| 7   | §2.3(b) highest input                                    | done, merged                                 | `31509ea`; merge `41d5404`                                                                                    |
+| 8   | V18 e-text note                                          | done, merged                                 | `45b0e94`; merge `a354abf`                                                                                    |
+| 9   | Spec agent: defects, twins, OQ-DT-20, vargottama, 2.3(b) | done, merged                                 | `5ac014c`, `5c57108`; merge `612cbad`; prettier fix `1696e46`. Spec v0.4.0-draft, `docs/spec/review-M6a.1.md` |
+| 10  | Done criteria                                            | **in progress**                              | see "To finish M6a.1" below                                                                                   |
+
+All other M6a.1 worktrees are merged and removed. `r2/review-fixes` and `C:\sw\horoscope-r1b` are not M6a's.
+
+### Merged items, in brief
+
+- **4.**
+  - `test/review-output.test.ts` renders the nine review reports from the committed facts and compares them with `test/review/__out__`, CRLF-normalised. It uses `test/review/render.ts`, the function the generator also uses.
+  - The `marriage-unchanged-1` pin in `test/semantic-shared.test.ts` also records the judged and counted-under `ruleId@version` per family and frame, unioned over birth-time segments.
+- **5.** Children vargottama.
+  - Rules: `children.bhavesh.vargottama@1` and `children.karaka.vargottama@1`. Both cite BJ 1.14; K also cites BPHS 32.34, where career's K cites PD 15.17.
+  - Provenance records, content lines, 6 fixtures per rule, and the four §16.4 named tests.
+  - Review output:
+    - indira-gandhi: a Mars vargottama line under L. Row and state unchanged.
+    - synthetic-b: children goes from CHI-99 mixed to **CHI-02 favourable**. Jupiter, the kāraka, is vargottama, and its dignity match outranks the Saturn placement affliction.
+  - Not written: `fixtures/v3/rules-independent/` files for the two rules, because the builder had seen the rule code.
+- **6.** Health 12.3.
+  - `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2` states only a malefic joining the 1st. A malefic aspecting the 1st is stated only by the twin `malefic-aspects-1st-without-benefic`. @1's aspect matches were always duplicates of the twin's, on the same rung and with the same direction.
+  - Tests:
+    - Against a frozen @1, on the 65-chart set and the nine charts: health state, row, inputs and family verdicts are unchanged.
+    - One line per malefic.
+  - Review output: five duplicate lines removed (m-gandhi, synthetic-a-window, synthetic-b ×2, tendulkar), and one synthetic-b summary sentence that read the same Saturn aspect.
+  - The id still says "joins-or-aspects".
+- **7.**
+  - In `vargottamaStep`, a graha's vargottama goes to its highest role in the §2.2 order.
+  - If that input has no ref, the graha is listed there and no match is added. It never falls through to a lower input.
+  - No current domain's output changed. The test is in `test/domains.test.ts`.
+- **8.**
+  - "Read from the e-text only; printed edition not checked." is on these records:
+    - `career.bhavesh.10th-lord-in-good-house@1`
+    - `career.bhavesh.10th-lord-in-dusthana@1`
+    - `education.bhava.10th-lord-in-5th@1`, which cites the shared 24.113.
+  - The test is in `provenance.test.ts`.
+- **9.** Spec v0.4.0-draft.
+  - The ten §6 defects are fixed. The code cells and `decision.test.ts` are updated, and `SPEC_VERSE_GAPS` is dropped.
+  - Added: twins (§2.5, 11 pairs), OQ-DT-20 adopted and closed, children vargottama (§16.4), the exact §2.3(b) wording, 12.3@2.
+  - Renamed: `marriage-unchanged-1` is now `marriage-personality-pin-1`. The code carries the new name only on the WIP branch.
+  - **Until the WIP branch merges, the spec is ahead of `m6a/domains`:** it already states `marriage@0.3.0-draft`, `personality@0.3.0-draft` and subject-kind counting for all seven domains.
+
+### On the WIP branch (items 2 and 3)
+
+- **`bbe201f`**: the lord comes first in `marriage.bhavesh.7th-lord-with-malefic@2` and `personality.bhavesh.lord-with-malefic@2`.
+  - Touched: provenance (@1 deleted, @2 added), content keys, 6 fixtures and test literals. The health twin stays @1.
+  - `src/report/build.ts` gives the companion its own message args. `collapseAlternatives` ignores `associate`; without that, wealth lines doubled.
+  - The subject-convention test in `m6a-generic.test.ts` now covers all seven domains.
+- **`8e0b5fd`**: `src/rules/twins.ts`, one factory per pair.
+  - `test/twins.test.ts` (`V3/semantic/twins/equivalence-1`) checks the 11 pairs on 74 charts.
+  - Children's benefic-in-5th is also read in D7; education's is not.
+  - `education.bhavesh.5th-lord-own-or-exalted` is not a twin: it reads D1 dignity, where children's reads the frame's varga dignity.
+  - No twin's output changed.
+- **`29b7ee6`**: `counting: 'subject-kind'` for marriage and personality; tables `@0.3.0-draft`.
+  - The pin is renamed and regenerated, and `__out__` is regenerated.
+  - Tests edited: `semantic.test.ts`, `mutation-gaps.test.ts`, `r1a.test.ts` (the S4 example is now M. Gandhi's career Moon), `r2.test.ts` (the synthetic-a-window lead) and `review.test.ts`.
+  - The marriage counted-once text (`content/en/marriage/report.json`) now chooses its wording by family. Otherwise it would claim "Jupiter is also the lord of the seventh house".
+
+**Changed lines from item 3, per review chart.** This is the builder's list and has not been checked independently. Only the marriage and personality sections change. Popular tradition is byte-identical on all nine charts (CRLF-normalised).
+
+- **synthetic-b:** no change.
+- **indira-gandhi, personality:** "The Moon aspects your lagna… (BPHS 12.4)" becomes "The Moon is also the lord of your lagna, so its condition is counted once…". Reason: the Moon rules the Cancer lagna; the lord input outranks the house (§2.2 item 3).
+- **m-gandhi, marriage:** "Jupiter occupies the seventh house… (BPHS 11.14)" becomes "Jupiter is also read from Venus… counted once". Reason: Jupiter in Aries is the 7th from both the Libra lagna and Venus; the kāraka outranks the house. The summary's opening clause "There is real support…" goes, and "Affection and the pleasures…" is added.
+- **m-gandhi, personality:**
+  - "Venus occupies your lagna" and the 12.5 yoga line both become the counted-once line. Reason: Venus rules Libra.
+  - The lagna family goes from Mixed to Challenging; its summary "pulls both ways" becomes "is under strain".
+  - The yoga family goes from Favourable to Counted elsewhere.
+  - In the domain summary, "pleasing presence" becomes "mind and feelings tend to be steady".
+- **nehru, personality:**
+  - The waning-Moon malefic-in-1st line becomes the counted-once line. Reason: the Moon rules Cancer.
+  - The domain goes from "Some real support, some strain" to "Well supported".
+  - The lagna family becomes Counted elsewhere, and the summary loses "run down".
+- **synthetic-a, personality:**
+  - Mercury's malefic-in-1st line and the yoga become the counted-once line, under Mercury as lagna lord.
+  - The summary drops "quick-minded" and adds "well-being may feel some pressure".
+- **synthetic-a-window, personality:**
+  - Everything listed for synthetic-a.
+  - Two "at another time" lines are now counted under the lagna lord: Venus in the lagna, and the Moon aspecting the lagna with no benefic aspect.
+  - The state note "mixed or no deciding finding" becomes "no deciding finding".
+  - The summary loses its "Each of these points depends…" lead.
+- **synthetic-c, personality:** the Moon-sign yoga becomes "Venus is also the lord of your Moon sign…".
+- **tagore, personality:** the benefic-aspect line and the yoga become the counted-once line, under Jupiter as lagna lord.
+- **tendulkar, personality:** as tagore, under Mercury as lagna lord.
+
+Pin diff (rows and states):
+
+- Nehru personality: PER-99 mixed → PER-02 favourable (B c → n).
+- M. Gandhi personality: B m → c.
+- synthetic-a-window personality: B m → c in the first run, c → n in the 12× run.
+- Everything else changes only which line is counted under which family.
+
+Two effects the owner expected did not appear on the nine charts, and no fixture shows them yet:
+
+- Venus's dignity is kept when Venus is only the 7th lord's companion.
+- Marriage occupant matches move under bhavesh.
+
+### To finish M6a.1 (resume here)
+
+1. Get an independent review (`kit:reviewer`, opus) of `612cbad..29b7ee6` on `wip/m6a1-items-2-3`.
+2. Merge the branch into `m6a/domains`. It lacks only the test-only commits `fb4e529` and `1696e46`.
+3. Bump the content version `0.4.1-r3` → `0.4.1-r4` (`content/en/report.json`) and update the tests that pin it.
+4. Regenerate `__out__` (`pnpm --filter @jyotir/predict review`) and run `pnpm verify`.
+5. Add semantic fixtures for the two unobserved effects above.
+6. Clean up:
+   - With the owner's agreement, remove the now-unused `'base-fact'` counting mode from `evaluate.ts` and `spec.ts`.
+   - Fix the stale "marriage, personality today" comment on `KarakaMode` in `src/domain/spec.ts`.
+   - Fix the stale `marriage@0.2.0-draft` example at `docs/spec/contracts.ts:432`.
+7. Replace this section with the final M6a.1 section. Keep the changed-line list, re-checked against the merged `__out__` diff `ecddc76..HEAD`, CRLF-normalised.
+
+Owner decisions open:
+
+- Rename the 12.3 id to drop "or-aspects"?
+- Is item 8's education record in scope?
+- Should children K cite BPHS 32.34, not PD 15.17?
+- Independent fixtures for children vargottama.
