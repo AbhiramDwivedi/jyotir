@@ -228,6 +228,11 @@ function Family({
           {f.stateLabel.text}
         </span>
       </h4>
+      {f.stateNote ? (
+        <p className="text-sm text-muted-foreground" data-testid="state-note">
+          <GlossaryText segments={segOf(f.stateNote)} />
+        </p>
+      ) : null}
       {deciding.length > 0 || f.notes.length > 0 || f.unevaluatedLabels.length > 0 ? (
         <ul className="flex flex-col gap-3" data-testid="deciding-lines">
           {deciding.map((l, li) => (

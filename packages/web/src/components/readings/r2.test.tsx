@@ -9,6 +9,7 @@ import { cleanup, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { ReadingResult } from '../../lib/engine-client';
+import type { ShareV1 } from '../../lib/share-link';
 import { computeFixture, NEHRU_SHARE } from '../../test/nehru-facts';
 import { CITATION, JARGON } from '../../test/jargon';
 import { readingFor } from '../../worker/reading';
@@ -124,4 +125,36 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     summary.focus();
     expect(document.activeElement).toBe(summary);
   });
+});
+
+describe('R2 review fixes: a family state that depends on the birth time', () => {
+  // synthetic-a-window of the predict review set: Delhi 1996-07-04 05:36 IST, +-120 min
+  const WINDOW: ShareV1 = {
+    gender: 'female',
+    localDate: '1996-07-04',
+    localTime: '05:36',
+    timeAccuracy: { plusMinusMin: 120 },
+    lat: 28.6519,
+    lon: 77.2314,
+    tz: 'Asia/Kolkata',
+    offsetOverride: 19_800,
+    asOf: '2026-10-20',
+  };
+
+  it('shows the states at each birth time inside the closed chevron', async () => {
+    const f = await computeFixture(WINDOW);
+    const r = readingFor(f, { asOf: WINDOW.asOf as never, gender: WINDOW.gender });
+    render(<ReportView share={WINDOW} facts={f} diagnostics={[]} reading={r} />);
+    const fams = within(screen.getByTestId('domain-marriage'))
+      .getAllByTestId('family')
+      .filter((x) => x.textContent.includes('Depends on your exact birth time'));
+    expect(fams.length).toBeGreaterThan(0);
+    for (const fam of fams) {
+      const note = within(fam).getByTestId('state-note');
+      expect(note.textContent).toMatch(
+        /^At the time you gave: [a-z ]+\. At another time within your birth-time range: [a-z ]+\.$/,
+      );
+      expect(closedChevron(note)).not.toBeNull();
+    }
+  }, 60_000);
 });
