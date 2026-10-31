@@ -492,9 +492,19 @@ describe('S10: labels', () => {
 });
 
 describe('S11: no stock sentences', () => {
-  it('no summary carries "Parashara weighs each factor on its own"', () => {
+  it('no summary carries the stock advice; the -99 citation stays in the technical text', () => {
+    let cited = 0;
     for (const r of ALL)
-      for (const d of r.domains) expect(d.summary.text).not.toMatch(/weighs each factor/);
+      for (const d of r.domains) {
+        expect(d.summary.text).not.toMatch(/expect (support|ease) where/);
+        const cites = /Parashara weighs each factor on its own \(BPHS (11\.14|12\.1)\)/.test(
+          d.summary.text,
+        );
+        expect(cites, d.summary.text).toBe(d.decisionRow.endsWith('-99'));
+        if (cites) cited++;
+        for (const i of d.impact) expect(i.text.text).not.toMatch(/weighs each factor/);
+      }
+    expect(cited).toBeGreaterThan(0);
   });
 
   it('Varahamihira’s grading is said in full at most once per report', () => {

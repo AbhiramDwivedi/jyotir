@@ -27,7 +27,7 @@ The periods below are those whose ruling planet owns or occupies your seventh ho
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of marriage. Your navamsa speaks well for marriage; the lord of your seventh house and Venus are under strain; your seventh house pulls both ways. The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of marriage. Your navamsa speaks well for marriage; the lord of your seventh house and Venus are under strain; your seventh house pulls both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Seventh house, from the lagna: Favourable
 - The Moon occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
@@ -53,7 +53,7 @@ What this means for you: Life tends to give you physical comfort without much st
 ▸ Why we say this
 Overall: Mixed.
 
-Your lagna gives a mixed picture. Your lagna and your lagna lord pull both ways. The findings below give the reason for each.
+Your lagna gives a mixed picture. Your lagna and your lagna lord pull both ways. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 #### Lagna (rising sign), in the birth chart: Challenging
 - Saturn occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
@@ -75,4 +75,4 @@ By the classical rule you do not have mangal dosha. The popular method, which co
 ▸ How this is worked out
 Mars is in the second house from your lagna, the eighth from your Moon and the ninth from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the Moon. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).
 
-Content en@0.4.0-r2; as of 1940-01-01.
+Content en@0.4.1-r2; as of 1940-01-01.

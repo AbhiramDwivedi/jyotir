@@ -47,7 +47,7 @@
     {
       "id": "rule.marriage.bhavesh.7th-lord-combust@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara counts combustion as an affliction of the seventh lord (BPHS 18.5), and here it outweighs any dignity the lord has.",
-      "impact": "Things may take longer to settle in your marriage, so give them time.",
+      "impact": "The good that marriage brings you may be weaker than it would otherwise be.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-combust@1", "verse:BPHS 18.5"]
     },
@@ -79,7 +79,7 @@
     {
       "id": "rule.marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the seventh house of your navamsa, is {dignity, select, exalted {exalted} other {in its own sign}} there, in the navamsa. Parashara reads marriage in the navamsa (BPHS 7.3), and a dignified seventh lord there supports married happiness.",
-      "impact": "Your chart also supports happiness in marriage over the longer run.",
+      "impact": "Your chart also supports happiness in marriage.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhavesh.d9-7th-lord-own-or-exalted@1",

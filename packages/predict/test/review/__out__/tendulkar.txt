@@ -27,7 +27,7 @@ The periods below are those whose ruling planet owns or occupies your seventh ho
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of marriage. The lord of your seventh house and Venus are under strain; your seventh house and your navamsa pull both ways. The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of marriage. The lord of your seventh house and Venus are under strain; your seventh house and your navamsa pull both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Seventh house, from the lagna: Favourable
 - Mercury occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
@@ -59,7 +59,7 @@ What this means for you: You tend to enjoy bodily comfort and good health. Your 
 ▸ Why we say this
 Overall: Mixed.
 
-Your lagna gives a mixed picture. The Sun (karaka of the self) speaks well of your constitution; your lagna lord is under strain; your lagna pulls both ways. The findings below give the reason for each.
+Your lagna gives a mixed picture. The Sun (karaka of the self) speaks well of your constitution; your lagna lord is under strain; your lagna pulls both ways. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 #### Lagna (rising sign), in the birth chart: Favourable
 - Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
@@ -89,4 +89,4 @@ Neither the classical rule nor the popular method finds mangal dosha in your cha
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.
 
-Content en@0.4.0-r2; as of 2026-10-20.
+Content en@0.4.1-r2; as of 2026-10-20.

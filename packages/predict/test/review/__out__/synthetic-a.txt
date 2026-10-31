@@ -48,7 +48,7 @@ Overall: Challenging.
 Your lagna lord is under strain, and nothing on the lagna itself outweighs it. Parashara links an afflicted lagna lord with less bodily comfort and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care and steady habits. This is a tendency, not a diagnosis. The findings below say where the strain lies, and which placements, if any, ease it.
 
 #### Lagna (rising sign), in the birth chart: Challenging
-- Mercury occupies your lagna; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as lord of your lagna placed in a kendra or a trikona, it also counts in favour. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
+- Mercury occupies your lagna; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as a lagna lord the verse names in a kendra or a trikona, it also counts in favour. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
 - The Sun occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
 - Jupiter aspects your lagna. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4). (already outweighed by the finding above)
 
@@ -70,4 +70,4 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47).
 
-Content en@0.4.0-r2; as of 2026-10-20.
+Content en@0.4.1-r2; as of 2026-10-20.

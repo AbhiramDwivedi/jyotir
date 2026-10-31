@@ -22,7 +22,7 @@ The periods below are those whose ruling planet owns or occupies your seventh ho
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of marriage. The lord of your seventh house and Venus are under strain; your navamsa pulls both ways. The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of marriage. The lord of your seventh house and Venus are under strain; your navamsa pulls both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are one, shown under the lagna.
 
@@ -48,7 +48,7 @@ What this means for you: You tend to have a sound constitution and to carry your
 ▸ Why we say this
 Overall: Mixed.
 
-Your lagna gives a mixed picture. Your lagna lord and the Sun (karaka of the self) speak well of your constitution; your lagna is under strain. The findings below give the reason for each.
+Your lagna gives a mixed picture. Your lagna lord and the Sun (karaka of the self) speak well of your constitution; your lagna is under strain. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are one, shown under the lagna.
 
@@ -72,4 +72,4 @@ By the classical rule you have mangal dosha, and the popular method agrees. In m
 ▸ How this is worked out
 Mars is in the fourth house from your lagna, the fourth from your Moon and the third from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and the Moon. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).
 
-Content en@0.4.0-r2; as of 1880-01-01.
+Content en@0.4.1-r2; as of 1880-01-01.

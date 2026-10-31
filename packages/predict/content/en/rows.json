@@ -54,23 +54,23 @@
     {
       "id": "row.MAR-98",
       "text": "Your chart leans favourably on marriage. {clauses}, and none of the deciding findings speaks against it, though not enough indicators align for a full favourable reading. The silent factors neither help nor hinder. Married life tends to go well in the area where the support lies, and the findings below give the reasons. The periods listed show when that support is most active.",
-      "impact": "On balance the support is stronger, though it is not broad.",
+      "impact": "The support is real and nothing speaks against it, though it is not broad.",
       "status": "draft",
       "sourceRefs": ["row:MAR-98"]
     },
     {
       "id": "row.MAR-98c",
       "text": "Your chart leans towards difficulty in marriage. {clauses}, and none of the deciding findings speaks in favour, though the strain is not broad enough for a full challenging reading. Such a placement is a particular point of friction rather than a general obstacle, and the findings below show where it lies. With patience in that area, married life can run steadily. The periods listed show when the indication is most active.",
-      "impact": "The strain sits in one area rather than everywhere, and patience there keeps things steady.",
+      "impact": "The strain sits in one area rather than everywhere, and patience there tends to keep things steady.",
       "status": "draft",
       "sourceRefs": ["row:MAR-98c"]
     },
     {
       "id": "row.MAR-99",
-      "text": "Your chart gives a mixed picture of marriage. {clauses}. The findings below give the reasons, and the periods show which side is more active when.",
+      "text": "Your chart gives a mixed picture of marriage. {clauses}. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.",
       "impact": "Which side you feel more depends on the stretch of life you are in.",
       "status": "draft",
-      "sourceRefs": ["row:MAR-99"]
+      "sourceRefs": ["row:MAR-99", "verse:BPHS 11.14"]
     },
     {
       "id": "row.PER-00",
@@ -123,10 +123,10 @@
     },
     {
       "id": "row.PER-99",
-      "text": "Your lagna gives a mixed picture. {clauses}. The findings below give the reason for each.",
+      "text": "Your lagna gives a mixed picture. {clauses}. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.",
       "impact": "You may notice both sides in your health and temperament, at different times.",
       "status": "draft",
-      "sourceRefs": ["row:PER-99"]
+      "sourceRefs": ["row:PER-99", "verse:BPHS 12.1"]
     }
   ]
 }

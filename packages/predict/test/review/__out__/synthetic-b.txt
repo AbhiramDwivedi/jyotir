@@ -4,7 +4,7 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Marriage: Asks for patience and care
 
-What this means for you: There may be some friction at home, which patience on both sides eases. Things may take longer to settle in your marriage, so give them time. Warmth in married life may need more care to keep. Agreement may come slowly, and married life may ask for patience and practical care; this is a tendency, not a fixed outcome.
+What this means for you: There may be some friction at home, which patience on both sides eases. The good that marriage brings you may be weaker than it would otherwise be. Warmth in married life may need more care to keep. Agreement may come slowly, and married life may ask for patience and practical care; this is a tendency, not a fixed outcome.
 
 When:
 - 2017 to 2037 (current): a stretch that asks for more patience in marriage matters.
@@ -58,7 +58,7 @@ What this means for you: Your constitution and bearing have steady, auspicious s
 ▸ Why we say this
 Overall: Mixed.
 
-Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mind) speak well of your constitution; your lagna is under strain. The findings below give the reason for each.
+Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mind) speak well of your constitution; your lagna is under strain. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 #### Lagna (rising sign), in the birth chart: Challenging
 - Saturn aspects your lagna, and no benefic aspects it. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).
@@ -78,4 +78,4 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47). The rule asks only for a benefic's company or aspect, so this holds though Venus is combust.
 
-Content en@0.4.0-r2; as of 2026-10-20.
+Content en@0.4.1-r2; as of 2026-10-20.

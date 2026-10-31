@@ -35,7 +35,7 @@ The periods below are those whose ruling planet owns or occupies your seventh ho
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of marriage. Venus speaks well for marriage; the lord of your seventh house is under strain; your seventh house and your navamsa pull both ways. The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of marriage. Venus speaks well for marriage; the lord of your seventh house is under strain; your seventh house and your navamsa pull both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Seventh house, from the lagna: Favourable
 - Jupiter occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
@@ -73,7 +73,7 @@ What this means for you: You tend to have a pleasing presence and to enjoy bodil
 ▸ Why we say this
 Overall: Mixed.
 
-Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mind) speak well of your constitution; your lagna pulls both ways. The findings below give the reason for each.
+Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mind) speak well of your constitution; your lagna pulls both ways. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 #### Lagna (rising sign), in the birth chart: Mixed
 - Venus occupies your lagna. Parashara links a benefic there with good looks and bodily comfort (BPHS 12.4).
@@ -106,4 +106,4 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the first house from your lagna, the fourth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna, the Moon and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it and the aspect of Jupiter set it aside (BPHS 80.47).
 
-Content en@0.4.0-r2; as of 1890-01-01.
+Content en@0.4.1-r2; as of 1890-01-01.
