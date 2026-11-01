@@ -83,6 +83,48 @@
           }
         ]
       }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'krūraḥ krūrayuto budhaḥ': Mercury joins Mars, the 7th lord, alone in Leo; it is cruel only through Mars, so no malefic joins the lord.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Saturn and Mercury join Mars in Leo. Saturn makes Mercury cruel apart from Mars, so two malefics join the 7th lord.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 25",
+          "Saturn": "Leo 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
     }
   ]
 }

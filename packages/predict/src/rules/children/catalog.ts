@@ -29,6 +29,7 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
+  maleficTo,
   single,
   vargaOf,
 } from '../common.js';
@@ -164,7 +165,7 @@ export const LORD_WITH_MALEFIC: Rule = {
     const l = lordOf(facts, frame, 5);
     if (isInsufficientLord(l)) return l;
     return companyOf(facts, frame, l.lord)
-      .filter((g) => facts.nature(g) === 'malefic')
+      .filter((g) => maleficTo(facts, g, l.lord))
       .map((g) =>
         matchOf(
           LORD_WITH_MALEFIC,

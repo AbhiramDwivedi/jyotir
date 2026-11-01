@@ -32,6 +32,7 @@ import {
   companyOf,
   isInsufficientLord,
   lordOf,
+  maleficTo,
   occupantRule,
   single,
 } from './common.js';
@@ -235,7 +236,7 @@ export function lagnaLordWithMalefic(i: TwinIdentity): Rule {
       const l = lordOf(facts, frame, 1);
       if (isInsufficientLord(l)) return l;
       return companyOf(facts, frame, l.lord)
-        .filter((g) => facts.nature(g) === 'malefic')
+        .filter((g) => maleficTo(facts, g, l.lord))
         .map((g) =>
           matchOf(
             rule,

@@ -1,5 +1,5 @@
 /** The children provenance records (M6a, decision-tables.md section 14; see ../records.mjs). */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
 
 /**
  * What Why? shows of BPHS 11.6, which education shares: only the clause on children. 'putra' is
@@ -108,7 +108,7 @@ export const RECORDS = [
     noteEn:
       'A natural malefic shares a sign with the lord of your fifth house, which counts against ease in children’s matters.',
     sources: ['BPHS 11.15'],
-    interpretation: `One aspect-rung 'afflicts' association match per malefic in the same D1 sign as the 5th lord (11.15-16 by analogy, editorial). Base facts [lord, malefic]: the lord is the subject (Rule.kind). ${MALEFIC_BPHS} ${MOON_FRAME}`,
+    interpretation: `One aspect-rung 'afflicts' association match per malefic in the same D1 sign as the 5th lord (11.15-16 by analogy, editorial). Base facts [lord, malefic]: the lord is the subject (Rule.kind). ${MALEFIC_BPHS} ${MALEFIC_BESIDE} ${MOON_FRAME}`,
   },
   {
     rule: 'children.karaka.jupiter-dignified@1',

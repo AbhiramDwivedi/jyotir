@@ -85,6 +85,39 @@
           }
         ]
       }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 and 12.3: Mars and Mercury in Libra aspect Aries, Mars's own sign, by their 7th. Mercury is cruel through Mars, and the house, not Mars, is what it looks on, so it counts; no benefic aspects Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 20",
+          "Moon": "Taurus 10",
+          "Mars": "Libra 20",
+          "Mercury": "Libra 15",
+          "Jupiter": "Gemini 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Taurus 20",
+          "Rahu": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
     }
   ]
 }

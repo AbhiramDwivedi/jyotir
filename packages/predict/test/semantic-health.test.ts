@@ -554,7 +554,9 @@ describe('the lagna lord with a malefic explains the companion, not the lord (BP
   it('Cancer lagna, the waning Moon joined by Saturn: the Moon is not called a malefic', () => {
     const t = texts({ lagna: 'Cancer 10', planets });
     expect(t).toEqual([
-      expect.stringMatching(/^The Moon, lord of your lagna, shares a sign with a malefic\. /),
+      expect.stringMatching(
+        /^The Moon, lord of your lagna, shares a sign with Saturn, a malefic\. /,
+      ),
     ]);
   });
   it('Aries lagna, Mars joined by the waning Moon and Saturn: the Moon is', () => {

@@ -47,10 +47,6 @@ At the time you gave: favourable. At another time within your birth-time range: 
 At the time you gave: no deciding finding. At another time within your birth-time range: favourable.
 - At another time within your birth-time range, Jupiter aspects the seventh house counted from your Moon. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15).
 
-#### Lord of the seventh, from the Moon: Depends on your exact birth time
-At the time you gave: no deciding finding. At another time within your birth-time range: challenging.
-- At another time within your birth-time range, Mercury shares a sign with the Sun, lord of the seventh house counted from your Moon; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).
-
 #### Seventh house, in the navamsa: Depends on your exact birth time
 At the time you gave: mixed. At another time within your birth-time range: no deciding finding or challenging.
 - Depending on your exact birth time, Jupiter occupies the seventh house of your navamsa. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
@@ -145,15 +141,14 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 - Depending on your exact birth time, Jupiter, lord of the tenth house from your lagna, is in its own sign. Parashara says a strong tenth lord, in its own sign or exalted, gives a good name and good works (BPHS 21.2).
 - Depending on your exact birth time, Jupiter, lord of the tenth house from your lagna, sits in the seventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.115). (already outweighed by the finding above)
 - At another time within your birth-time range, Saturn or Mars, lord of the tenth house from your lagna, sits in the eleventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.119).
-- At another time within your birth-time range, Saturn, lord of the tenth house from your lagna, shares a sign with a malefic. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.
+- At another time within your birth-time range, Saturn, lord of the tenth house from your lagna, shares a sign with Ketu, a malefic. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.
 - At another time within your birth-time range, Mars, lord of the tenth house from your lagna, shares a sign with a benefic. Parashara reads a tenth lord with a benefic beside it as bringing steady gain in work (BPHS 21.4).
 
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the birth chart: Depends on your exact birth time
 At the time you gave: challenging. At another time within your birth-time range: mixed.
 - Mercury, a karaka (significator) of work, is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Mercury holds.
-- Saturn, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Mercury, a karaka (significator) of work, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as lord of the tenth house of your dashamsa exalted, it also counts in favour. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Saturn, a karaka (significator) of work, shares a sign with Ketu, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Mercury, a karaka (significator) of work, shares a sign with the Sun, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - Mercury, a karaka (significator) of work (Phaladeepika 15.17), is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11). (outweighed by the combustion of Mercury)
 - Jupiter also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
@@ -167,16 +162,15 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 #### Lord of the tenth, from the Moon: Favourable
 - Depending on your exact birth time, Venus, lord of the tenth house counted from your Moon, is in its own sign. Parashara says a strong tenth lord, in its own sign or exalted, gives a good name and good works (BPHS 21.2).
 - Depending on your exact birth time, Venus, lord of the tenth house counted from your Moon, sits in the fifth house counted from your Moon. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.113). (already outweighed by the finding above)
-- Depending on your exact birth time, Venus, lord of the tenth house counted from your Moon, shares a sign with a malefic. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse. (already outweighed by the finding above)
+- Depending on your exact birth time, Venus, lord of the tenth house counted from your Moon, shares a sign with Mars, a malefic. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse. (already outweighed by the finding above)
 - At another time within your birth-time range, Mars, lord of the tenth house counted from your Moon, sits in the fourth house counted from your Moon. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.112).
 - At another time within your birth-time range, Mars, lord of the tenth house counted from your Moon, shares a sign with a benefic. Parashara reads a tenth lord with a benefic beside it as bringing steady gain in work (BPHS 21.4).
 
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the birth chart: Mixed
 - Mercury, a karaka (significator) of work, is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Mercury holds.
 - Jupiter, a karaka (significator) of work (Phaladeepika 15.17), is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11). (already outweighed by the finding above)
-- Saturn, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- Mercury, a karaka (significator) of work, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11), though, as lord of the tenth house of your dashamsa exalted, it also counts in favour. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
-- The Sun, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Saturn, a karaka (significator) of work, shares a sign with Ketu, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Mercury, a karaka (significator) of work, shares a sign with the Sun, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - Mercury, a karaka (significator) of work (Phaladeepika 15.17), is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11). (outweighed by the combustion of Mercury)
 
 #### Strength, from the Moon: Not enough data
@@ -237,8 +231,7 @@ At the time you gave: favourable. At another time within your birth-time range: 
 - At another time within your birth-time range, Mercury, lord of your second house, sits in the second house from your lagna, which is the second house itself, a kendra or a trikona. Parashara says a second lord there increases wealth.
 - At another time within your birth-time range, Mercury, lord of your second house from your lagna, has a benefic in its sign or looking on it. Parashara links such company with gain of wealth, though his verse asks for Jupiter and Venus (BPHS 13.5).
 - At another time within your birth-time range, the Sun, lord of your second house from your lagna, has a benefic in its sign or looking on it. Parashara links such company with gain of wealth, though his verse asks for Jupiter and Venus (BPHS 13.5).
-- At another time within your birth-time range, Mercury, lord of your second house from your lagna, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
-- At another time within your birth-time range, the Sun, lord of your second house from your lagna, has a malefic in its sign or looking on it; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
+- At another time within your birth-time range, Mercury, lord of your second house from your lagna, shares a sign with the Sun, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
 - At another time within your birth-time range, the Sun, lord of your second house, sits in the twelfth house from your lagna. Parashara says a second lord in the sixth, eighth or twelfth loses wealth, which we read as strain on finances.
 
 #### Lords of the houses of wealth and gains, from the lagna: Depends on your exact birth time
@@ -260,12 +253,12 @@ At the time you gave: favourable. At another time within your birth-time range: 
 
 #### Lords of the houses of wealth and gains, from the Moon: Depends on your exact birth time
 At the time you gave: challenging. At another time within your birth-time range: favourable.
-- Depending on your exact birth time, Saturn, lord of your second house counted from your Moon, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
-- Depending on your exact birth time, Saturn, lord of your second house counted from your Moon, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
+- Depending on your exact birth time, Saturn, lord of your second house counted from your Moon, shares a sign with Ketu, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
+- Depending on your exact birth time, Saturn, lord of your second house counted from your Moon, is aspected by Rahu, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
 - At another time within your birth-time range, Jupiter, lord of your second house counted from your Moon, is in its own sign. Parashara says one whose second lord is so placed supports others and is well known (BPHS 13.10).
 - At another time within your birth-time range, Jupiter, lord of your second house, sits in your eleventh house, counted from your Moon. Parashara reads the second lord in the eleventh as a sign of a wealthy person (BPHS 13.4).
-- At another time within your birth-time range, Jupiter, lord of your second house counted from your Moon, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
-- At another time within your birth-time range, Jupiter, lord of your second house counted from your Moon, has a malefic in its sign or looking on it; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
+- At another time within your birth-time range, Jupiter, lord of your second house counted from your Moon, is aspected by Mars, Saturn or the Sun, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
+- At another time within your birth-time range, Jupiter, lord of your second house counted from your Moon, is aspected by Mercury; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).
 
 #### Lords of the houses of wealth and gains, from the Moon: Depends on your exact birth time
 At the time you gave: favourable. At another time within your birth-time range: no deciding finding.
@@ -310,16 +303,16 @@ At the time you gave: favourable. At another time within your birth-time range: 
 At the time you gave: challenging. At another time within your birth-time range: favourable.
 - Depending on your exact birth time, Mercury, lord of your lagna, is combust, too close to the Sun. Parashara counts this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.
 - Depending on your exact birth time, Mercury, lord of your lagna, sits in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
-- Depending on your exact birth time, Mercury, lord of your lagna, shares a sign with a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Depending on your exact birth time, Mercury, lord of your lagna, shares a sign with the Sun, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 - Depending on your exact birth time, Mercury, lord of your lagna, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your constitution and bearing. (outweighed by Mercury's combustion)
 - At another time within your birth-time range, Venus, lord of your lagna, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your constitution and bearing.
 - At another time within your birth-time range, Venus, lord of your lagna, sits in the first house from it, both a kendra (one of the four angles) and a trikona (one of the houses of fortune). Parashara says this always gives bodily comfort (BPHS 12.1).
 - At another time within your birth-time range, the Moon, lord of your lagna, sits in the seventh house from it, a kendra, one of the four angles. Parashara says this always gives bodily comfort (BPHS 12.1).
-- At another time within your birth-time range, Venus, lord of your lagna, shares a sign with a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
+- At another time within your birth-time range, Venus, lord of your lagna, shares a sign with Mars, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
 - At another time within your birth-time range, the Moon, lord of your lagna, sits in one of the difficult houses from it. Parashara reads this as taking away some bodily comfort (BPHS 12.1).
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
-- Saturn, lord of your Moon sign, shares a sign with a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
+- Saturn, lord of your Moon sign, shares a sign with Ketu, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
 
 ## Children: Well supported
 Depending on your exact birth time, this reading may instead be: mixed.
@@ -355,10 +348,10 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 #### Lord of the fifth, from the lagna: Depends on your exact birth time
 At the time you gave: favourable. At another time within your birth-time range: no deciding finding.
 - Depending on your exact birth time, Venus, lord of the fifth house from your lagna, is in its own sign. A fifth lord so placed counts as support for children's matters (BPHS 11.14).
-- Depending on your exact birth time, Venus, lord of the fifth house from your lagna, shares a sign with a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15). (already outweighed by the finding above)
+- Depending on your exact birth time, Venus, lord of the fifth house from your lagna, shares a sign with Mars, a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15). (already outweighed by the finding above)
 - At another time within your birth-time range, Mercury, lord of the fifth house from your lagna, is in its own sign. A fifth lord so placed counts as support for children's matters (BPHS 11.14).
 - At another time within your birth-time range, Mercury, lord of the fifth house from your lagna, sits in the second house counted from your lagna. Parashara links a fifth lord in the second with good standing for the family (BPHS 24.50).
-- At another time within your birth-time range, Mercury, lord of the fifth house from your lagna, shares a sign with a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).
+- At another time within your birth-time range, Mercury, lord of the fifth house from your lagna, shares a sign with the Sun, a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).
 
 #### Jupiter, karaka of children, in the birth chart: Favourable
 - Jupiter, the karaka (significator) of children, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11).
@@ -374,10 +367,10 @@ At the time you gave: counted elsewhere. At another time within your birth-time 
 #### Lord of the fifth, from the Moon: Favourable
 - Depending on your exact birth time, Venus, lord of the fifth house counted from your Moon, is in its own sign. A fifth lord so placed counts as support for children's matters (BPHS 11.14).
 - Depending on your exact birth time, Venus, lord of the fifth house counted from your Moon, sits in the fifth house counted from your Moon, which is the fifth itself, an angle or a house of fortune. Parashara reads a fifth lord so placed as happiness from children (BPHS 16.1). (already outweighed by the finding above)
-- Depending on your exact birth time, Venus, lord of the fifth house counted from your Moon, shares a sign with a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15). (already outweighed by the finding above)
+- Depending on your exact birth time, Venus, lord of the fifth house counted from your Moon, shares a sign with Mars, a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15). (already outweighed by the finding above)
 - At another time within your birth-time range, Mercury, lord of the fifth house counted from your Moon, is in its own sign. A fifth lord so placed counts as support for children's matters (BPHS 11.14).
 - At another time within your birth-time range, Mercury, lord of the fifth house counted from your Moon, sits in the fifth house counted from your Moon, which is the fifth itself, an angle or a house of fortune. Parashara reads a fifth lord so placed as happiness from children (BPHS 16.1).
-- At another time within your birth-time range, Mercury, lord of the fifth house counted from your Moon, shares a sign with a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).
+- At another time within your birth-time range, Mercury, lord of the fifth house counted from your Moon, shares a sign with the Sun, a malefic. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).
 
 #### Jupiter, karaka of children, in the birth chart: Favourable
 - Jupiter, the karaka (significator) of children, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11).
@@ -441,7 +434,7 @@ At the time you gave: favourable. At another time within your birth-time range: 
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Mixed
 - Mercury, the planet of learning, is combust, too close to the Sun. Varahamihira says a planet so close to the Sun gives none of its good (Brihat Jataka 20.11), and it outweighs the sign the planet holds.
 - Jupiter, the planet of knowledge, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your learning. (already outweighed by the finding above)
-- Mercury, the planet of learning, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Mercury, the planet of learning, shares a sign with the Sun, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
 - Mercury, the planet of learning, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your learning. (outweighed by Mercury's combustion)
 
 #### Fifth house, from the Moon sign, counted from your Moon sign: Depends on your exact birth time
@@ -464,7 +457,7 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Mixed
 - Mercury, the planet of learning, is combust, too close to the Sun. Varahamihira says a planet so close to the Sun gives none of its good (Brihat Jataka 20.11), and it outweighs the sign the planet holds.
 - Jupiter, the planet of knowledge, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your learning. (already outweighed by the finding above)
-- Mercury, the planet of learning, shares a sign with a malefic; Mercury, in the company of the Sun, takes on its nature and counts as a malefic here (BPHS 3.11). Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Mercury, the planet of learning, shares a sign with the Sun, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
 - Mercury, the planet of learning, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11), here to your learning. (outweighed by Mercury's combustion)
 
 ## Popular tradition, not in classical texts

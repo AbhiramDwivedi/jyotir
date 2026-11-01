@@ -9,6 +9,10 @@
  * correctness evidence: BASELINE and RULE_IDS were read once from the evaluator when OQ-DT-20
  * closed and are written here literally; nothing in them is computed at test time. A change
  * that moves a marriage or personality row on purpose must say so and update the pin by hand.
+ * Moved on purpose since: M6a.1 G1 (BPHS 3.11: a Mercury cruel only through the 7th lord's own
+ * company is no malefic beside that lord) takes 7th-lord-with-malefic out of m-gandhi
+ * bhavesh/lagna (Mars with Mercury) and synthetic-a-window bhavesh/moon (the Sun with Mercury,
+ * two segments), both c to n; no row or row state moves.
  *
  * V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2): a graha with no lord or karaka
  * role in the domain is stated by the bhava input, and the karaka input's reading of the same
@@ -80,7 +84,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
   },
   'm-gandhi': {
     marriage: [
-      '1x MAR-99 mixed | B=m L=c K=f N=m | bhava/lagna=f:3/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/1 bhava/moon=m:2/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:3/0 bhavesh/D9=f:1/0 karaka/D9=n:0/1',
+      '1x MAR-99 mixed | B=m L=c K=f N=m | bhava/lagna=f:3/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/1 bhava/moon=m:2/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:3/0 bhavesh/D9=f:1/0 karaka/D9=n:0/1',
     ],
     personality: [
       '1x PER-99 mixed | B=c L=f K=f | bhava/lagna=c:3/1 bhavesh/lagna=f:4/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1 bhava/moon=c:2/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
@@ -146,7 +150,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '3x MAR-99 mixed | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
       '3x MAR-99 mixed | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
       '1x MAR-99 mixed | B=c L=c K=f N=n | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
-      '2x MAR-99 mixed | B=f L=c K=f N=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=f:1/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
+      '2x MAR-99 mixed | B=f L=c K=f N=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=f:1/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
       '6x PER-99 mixed | B=c L=m K=n | bhava/lagna=c:2/1 bhavesh/lagna=f:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
@@ -201,7 +205,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   'm-gandhi': {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-aspects-7th@1 marriage.bhava.benefic-in-7th@1 marriage.bhava.lord-in-or-aspecting-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
+      'bhavesh/lagna | judged:  | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: marriage.karaka.benefic-in-7th-from-venus@1',
       'bhava/moon | judged: marriage.bhava.lord-in-or-aspecting-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -336,7 +340,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-own-or-exalted@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-dignified@1 | under: ',
       'bhava/moon | judged: marriage.bhava.benefic-aspects-7th@1 | under: ',
-      'bhavesh/moon | judged: marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
+      'bhavesh/moon | judged:  | under: ',
       'karaka/moon | judged:  | under: ',
       'bhava/D9 | judged: marriage.bhava.benefic-in-7th@1 marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/D9 | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',

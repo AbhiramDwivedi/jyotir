@@ -88,6 +88,26 @@ export function companyOf(facts: FactsView, frame: Frame, g: Graha): readonly Gr
   return frame === 'moon' ? c.filter((x) => x !== 'Moon') : c;
 }
 
+/**
+ * Whether `g` acts as a malefic on `subject` (BPHS 3.11 'krūraḥ krūrayuto budhaḥ'). Mercury is
+ * cruel only through cruel company: it takes on that company's nature and does not act back on
+ * it, so it is a malefic beside `subject` only when a cruel graha other than `subject` joins it.
+ * Every other graha's nature does not depend on its company.
+ */
+export function maleficTo(facts: FactsView, g: Graha, subject: Graha): boolean {
+  if (facts.nature(g) !== 'malefic') return false;
+  if (g !== 'Mercury') return true;
+  return facts.conjunctWith('Mercury').some((x) => x !== subject && facts.nature(x) === 'malefic');
+}
+
+/** `g` beside `subject` has `nature`; a malefic is read through `maleficTo`. */
+export const besideHasNature = (
+  facts: FactsView,
+  g: Graha,
+  subject: Graha,
+  nature: Nature,
+): boolean => (nature === 'malefic' ? maleficTo(facts, g, subject) : facts.nature(g) === nature);
+
 /** Grahas aspecting `g`, without the Moon in the Moon frame. */
 export function aspectorsOfLord(facts: FactsView, frame: Frame, g: Graha): readonly Graha[] {
   const a = facts.aspectorsOfGraha(g);

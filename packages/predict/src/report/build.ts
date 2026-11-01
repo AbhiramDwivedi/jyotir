@@ -316,10 +316,27 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     gender,
     nature,
     companionNature,
+    // Whether the companion shares the subject's sign or aspects it (one association fact
+    // covers both in the wealth second-lord rule).
+    companionHow:
+      companion === undefined || graha === 'Lagna' || !view
+        ? 'none'
+        : view.conjunctWith(graha).includes(companion)
+          ? 'joins'
+          : 'aspects',
+    // A Mercury companion is malefic through the company other than the subject (BPHS 3.11,
+    // `maleficTo`), so the subject is not named as the reason.
     associate:
-      (nature === 'mercury' || companionNature === 'mercury') && view
+      nature === 'mercury' && view
         ? listOf(mercuryAssociates(view).map(grahaName), and)
-        : '',
+        : companionNature === 'mercury' && view
+          ? listOf(
+              mercuryAssociates(view)
+                .filter((x) => x !== graha)
+                .map(grahaName),
+              and,
+            )
+          : '',
     // R1a S11: Varahamihira's grading is said in full once per report, then referred back.
     bj: 'first',
     hasBridge: 'no',

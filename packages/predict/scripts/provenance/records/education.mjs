@@ -1,5 +1,5 @@
 /** The education provenance records (see ../records.mjs). Table: decision-tables.md section 15. */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
 
 const LAGNA_MOON = ['lagna', 'moon'];
 const FIFTH_OWN = 'education.bhavesh.5th-lord-own-or-exalted@1';
@@ -234,7 +234,7 @@ export const RECORDS = [
     noteEn:
       'A planet joined by malefics is weighed down, so we count Jupiter or Mercury in the same sign as a natural malefic against learning. For Mercury, Varahamihira adds that it takes the nature of its company.',
     sources: ['BPHS 11.15', 'BJ 2.5', 'BPHS 3.13', 'PD 15.15'],
-    interpretation: `One aspect-rung 'afflicts' association match per kāraka and per natural malefic in the same sign (11.15 by analogy, editorial; BJ 2.5b for Mercury taking the nature of its company). 'With' means the same D1 sign. ${MALEFIC_BPHS} Below placement and dignity (D3). Base facts: (kāraka, D1) then (associate, D1). ${KARAKA_BASIS}`,
+    interpretation: `One aspect-rung 'afflicts' association match per kāraka and per natural malefic in the same sign (11.15 by analogy, editorial; BJ 2.5b for Mercury taking the nature of its company). 'With' means the same D1 sign. ${MALEFIC_BPHS} ${MALEFIC_BESIDE} Below placement and dignity (D3). Base facts: (kāraka, D1) then (associate, D1). ${KARAKA_BASIS}`,
   },
   // ------------------------------------------------------------------ vargottama (section 3.3)
   {

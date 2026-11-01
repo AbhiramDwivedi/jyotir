@@ -352,13 +352,29 @@ describe('S3: summaries are built from the findings shown', () => {
 // ------------------------------------------------------------ S4: one bridging clause
 
 describe('S4: a planet malefic for a reason of the chart, and also in favour, says so in the line', () => {
-  it('Mahatma Gandhi: Mercury, karaka of work, is a malefic by company and has a benefic beside it', () => {
-    // Libra lagna, Mercury, Mars and Venus in Libra: Mars makes Mercury a malefic (BPHS 3.11),
-    // and Venus beside it counts in favour.
-    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+  it('Synthetic B: Mercury beside the Sun is a malefic by company and, exalted, also in favour', () => {
+    // The Sun, Mercury, Mars and Rahu in Virgo: Mars and Rahu make Mercury a malefic beside the
+    // Sun (BPHS 3.11; the Sun, the planet Mercury is beside, is not named as the reason), and
+    // Mercury, a karaka of work exalted, counts in favour.
+    const lines = dom(rev('synthetic-b'), 'career').families.flatMap((f) => f.lines);
     expect(lines.map((l) => l.text.text).join('\n')).toMatch(
-      /Mercury, in the company of Mars, takes on its nature and counts as a malefic here \(BPHS 3\.11\), though, as a karaka of work with a benefic beside it, it also counts in favour\./,
+      /The Sun, a karaka \(significator\) of work, shares a sign with Mercury; Mercury, in the company of Mars and Rahu, takes on its nature and counts as a malefic here \(BPHS 3\.11\), though, as a karaka of work exalted, it also counts in favour\./,
     );
+  });
+
+  it("Mahatma Gandhi: Mercury, karaka of work, beside Mars names Mars, not Mercury's own nature", () => {
+    // Libra lagna, Mercury, Mars and Venus in Libra: the karaka line names the malefic beside
+    // Mercury, so Mercury's own BPHS 3.11 nature, and a clause about it, does not belong there.
+    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+    const merc = lines.filter(
+      (l) =>
+        l.ruleKey === 'career.karaka.with-malefic@1' && l.match.baseFacts[0].graha === 'Mercury',
+    );
+    expect(merc.length).toBeGreaterThan(0);
+    for (const l of merc)
+      expect(l.text.text).toMatch(
+        /^Mercury, a karaka \(significator\) of work, shares a sign with Mars, a malefic\. /,
+      );
   });
 
   it('Mahatma Gandhi: the waning Moon, lord of the tenth, is the lord, not the malefic beside it', () => {
@@ -366,7 +382,7 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
     const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
     const moon = lines.find((l) => l.ruleKey === 'career.bhavesh.10th-lord-with-malefic@1');
     expect(moon?.text.text).toMatch(
-      /^The Moon, lord of the tenth house from your lagna, shares a sign with a malefic\. /,
+      /^The Moon, lord of the tenth house from your lagna, shares a sign with Rahu, a malefic\. /,
     );
   });
 

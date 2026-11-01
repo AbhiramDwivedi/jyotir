@@ -28,7 +28,7 @@
       "id": "V3/rules/career.karaka.with-malefic/positive-2",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BJ 2.5b, BPHS 3.11: Mercury joined with the Sun is a malefic; the Sun (kāraka) has malefic Mercury and Mercury (kāraka) has the Sun: one match per kāraka.",
+      "derivedFrom": "BJ 2.5b, BPHS 3.11: Mercury joined with the Sun is cruel only through the Sun, so it is no malefic beside the Sun (kāraka); Mercury (kāraka) has the Sun beside it: one match.",
       "chart": {
         "base": "career",
         "set": {
@@ -37,11 +37,6 @@
       },
       "expect": {
         "matches": [
-          {
-            "direction": "afflicts",
-            "grahas": ["Mercury", "Sun"],
-            "varga": "D1"
-          },
           {
             "direction": "afflicts",
             "grahas": ["Mercury", "Sun"],

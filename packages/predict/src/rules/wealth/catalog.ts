@@ -26,11 +26,13 @@ import {
   KENDRA_TRIKONA,
   aspectRule,
   aspectorsOfLord,
+  besideHasNature,
   companyOf,
   draftRef,
   frameMissing,
   isInsufficientLord,
   lordOf,
+  maleficTo,
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
@@ -225,7 +227,7 @@ function withRule(o: {
       const company = [
         ...new Set([...companyOf(facts, frame, l.lord), ...aspectorsOfLord(facts, frame, l.lord)]),
       ]
-        .filter((g) => g !== l.lord && facts.nature(g) === o.nature)
+        .filter((g) => g !== l.lord && besideHasNature(facts, g, l.lord, o.nature))
         .sort();
       return company.map((g) =>
         matchOf(
@@ -419,7 +421,7 @@ export const L11_IN_TRIKA_WITH_MALEFIC: Rule = {
     const h = facts.houseOf(frame, l.lord);
     if (h === undefined || !DUSTHANA.includes(h)) return [];
     return companyOf(facts, frame, l.lord)
-      .filter((g) => facts.nature(g) === 'malefic')
+      .filter((g) => maleficTo(facts, g, l.lord))
       .map((g) =>
         matchOf(
           L11_IN_TRIKA_WITH_MALEFIC,

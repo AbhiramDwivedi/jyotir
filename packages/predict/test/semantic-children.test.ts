@@ -500,7 +500,7 @@ describe('the 5th lord with a malefic names the lord, never the lord twice (audi
   it('one malefic: the line is about Venus as 5th lord sharing a sign with a malefic', () => {
     const t = only(lines({ Saturn: 'Aries 12' }));
     expect(t).toMatch(
-      /^Venus, lord of the fifth house from your lagna, shares a sign with a malefic\./,
+      /^Venus, lord of the fifth house from your lagna, shares a sign with Saturn, a malefic\./,
     );
     expect(t).not.toMatch(doubled);
   });

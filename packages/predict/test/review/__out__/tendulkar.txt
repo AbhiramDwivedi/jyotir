@@ -125,7 +125,7 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 - Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
-- Jupiter, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Jupiter, a karaka (significator) of work, shares a sign with Mars, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Not enough data
@@ -143,7 +143,7 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 - Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
-- Jupiter, a karaka (significator) of work, shares a sign with a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Jupiter, a karaka (significator) of work, shares a sign with Mars, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
 - Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
 
 #### Strength, from the Moon: Not enough data
@@ -184,8 +184,8 @@ Your chart gives a mixed picture of wealth. Your eleventh house speaks well for 
 #### Lords of the houses of wealth and gains, from the lagna: Challenging
 - Venus, lord of your second house from your lagna, is combust, too close to the Sun. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and here this outweighs any dignity the lord has.
 - Venus, lord of your second house, sits in the eighth house from your lagna. Parashara says a second lord in the sixth, eighth or twelfth loses wealth, which we read as strain on finances. (already outweighed by the finding above)
-- Venus, lord of your second house from your lagna, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6). (already outweighed by the finding above)
-- Venus, lord of your second house from your lagna, has a malefic in its sign or looking on it. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6). (already outweighed by the finding above)
+- Venus, lord of your second house from your lagna, is aspected by Mars, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6). (already outweighed by the finding above)
+- Venus, lord of your second house from your lagna, shares a sign with the Sun, a malefic. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6). (already outweighed by the finding above)
 
 #### Lords of the houses of wealth and gains, from the lagna: Favourable
 - The Moon, lord of your eleventh house, sits in the fourth house from your lagna, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2).
@@ -252,7 +252,7 @@ Your chart gives a mixed picture for bodily ease. The Sun (karaka of bodily vigo
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
 - Jupiter, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency to need more care, not a diagnosis.
-- Jupiter, lord of your Moon sign, shares a sign with a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Jupiter, lord of your Moon sign, shares a sign with Mars, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 #### The Sun, karaka of bodily vigour, in the birth chart: Favourable
 - The Sun, karaka (significator) of the self and of bodily vigour, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
@@ -350,7 +350,7 @@ Your reading for learning gives a mixed picture. Your fifth house and the lord o
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Challenging
 - Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
 - Mercury, the planet of learning, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
-- Jupiter, the planet of knowledge, shares a sign with a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Jupiter, the planet of knowledge, shares a sign with Mars, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
 
 #### Fifth house, from the Moon sign, counted from your Moon sign: Favourable
 - Venus occupies the fifth house counted from your Moon sign. Parashara counts a benefic joining a house as a good sign for it (BPHS 11.14), and the fifth is the house of learning.
@@ -361,7 +361,7 @@ Your reading for learning gives a mixed picture. Your fifth house and the lord o
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Challenging
 - Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
 - Mercury, the planet of learning, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
-- Jupiter, the planet of knowledge, shares a sign with a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Jupiter, the planet of knowledge, shares a sign with Mars, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
 
 ## Popular tradition, not in classical texts
 Neither the classical rule nor the popular method finds mangal dosha in your chart.

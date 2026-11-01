@@ -424,6 +424,7 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   Companion: 'Saturn',
   companionKey: 'Saturn',
   companionNature: 'natural',
+  companionHow: 'joins',
   associate: '',
   ...over,
 });
@@ -516,9 +517,12 @@ describe('M6: uncertain birth time is carried to each line', () => {
 describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', () => {
   it('Mercury in a malefic company names it (M. Gandhi: Mercury with Mars)', () => {
     const lines = review('m-gandhi').domains.flatMap((d) => d.families.flatMap((f) => f.lines));
-    const merc = lines.filter(
-      (l) => l.match.baseFacts[0].graha === 'Mercury' && /malefic/.test(l.text.text),
-    );
+    // The planet the clause explains: the subject, or the companion of a text that names it.
+    const merc = lines.filter((l) => {
+      const names = cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{companionNature,');
+      const g = names ? companionOf(l.match) : l.match.baseFacts[0].graha;
+      return g === 'Mercury' && /malefic/.test(l.text.text);
+    });
     expect(merc.length).toBeGreaterThan(0);
     for (const l of merc)
       expect(l.text.text).toMatch(

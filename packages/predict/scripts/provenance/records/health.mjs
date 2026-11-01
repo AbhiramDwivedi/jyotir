@@ -6,7 +6,7 @@
  * only: no record shows the 8th house, death, longevity or the timing of an illness.
  */
 import { RECORDS as PERSONALITY } from './personality.mjs';
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
 
 /** BPHS 12.1, the clause each twin uses, worded without the house numbers (decision D4). */
 const AFFLICT_12_1 = {
@@ -198,7 +198,7 @@ export const RECORDS = [
     noteEn:
       'A malefic in the sixth house, the sixth lord joined with a malefic, and Saturn joined with Rahu together point to a tendency to need care of the body. All three parts must be present; the verse’s "always" is not used.',
     sources: ['BPHS 17.13-14', 'BPHS 3.11'],
-    interpretation: `Placement-rung 'afflicts', a combination: one match when all three hold in the lagna frame: a natural malefic occupies the 6th house, the 6th lord shares a D1 sign with a malefic, and Saturn shares a D1 sign with Rahu (17.13b-14a 'rogasthānagate pāpe tadīśe pāpasaṃyute rāhuṇā saṃyute mande'). A partial match does not count (editorial, decision-tables.md section 13.6). Base facts: the malefics in the 6th, the 6th lord, Saturn and Rahu (Ketu is a malefic, BPHS 3.11). The 6th house enters health only through this yoga (OQ-DT-15). The verse's 'sarvadā' (always) is not used; the result is rendered only as a tendency. ${MALEFIC_BPHS}`,
+    interpretation: `Placement-rung 'afflicts', a combination: one match when all three hold in the lagna frame: a natural malefic occupies the 6th house, the 6th lord shares a D1 sign with a malefic, and Saturn shares a D1 sign with Rahu (17.13b-14a 'rogasthānagate pāpe tadīśe pāpasaṃyute rāhuṇā saṃyute mande'). A partial match does not count (editorial, decision-tables.md section 13.6). Base facts: the malefics in the 6th, the 6th lord, Saturn and Rahu (Ketu is a malefic, BPHS 3.11). The 6th house enters health only through this yoga (OQ-DT-15). The verse's 'sarvadā' (always) is not used; the result is rendered only as a tendency. ${MALEFIC_BPHS} ${MALEFIC_BESIDE}`,
   },
   // ------------------------------------------------------------------ timing
   {
