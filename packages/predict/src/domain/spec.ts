@@ -1,6 +1,5 @@
 /**
- * Per-domain configuration: the houses, the karakas and how they combine, the counting order,
- * the frames, the table, the vargottama rules, the period lines and the report's data. A new
+ * Per-domain configuration: the houses, the karakas and how they combine, the frames, the table, the vargottama rules, the period lines and the report's data. A new
  * domain is a new DomainSpec file in domain/specs/, listed in domain/registry.ts (with its
  * rules, table and content); the evaluation and report code read only these fields.
  */
@@ -23,23 +22,6 @@ export const vargottamaRef = (ruleId: string): VargottamaRuleRef => ({
  * frame, then the section 2.4 combination table (review-M6a D9: before frames merge).
  */
 export type KarakaMode = 'ladder' | 'per-karaka';
-
-/**
- * How a domain counts one graha's condition once across its inputs (decision-tables.md 2.2).
- *
- * - 'base-fact': no domain since spec v0.4.0-draft (marriage and personality used it until
- *   OQ-DT-20 closed). In each frame a karaka match sharing any base fact with a match of any
- *   lord input goes to the karaka input's `countedUnder`; nothing else moves.
- * - 'subject-kind': all seven domains. A match is identified by its subject (the first base
- *   fact; see `Rule.kind`) and its rule's `kind`. In each frame the inputs rank: lord of the
- *   primary house > lord of each further house (in `houses` order) > karaka > yoga > bhava of
- *   the primary house > bhava of each further house. A lower match goes to its input's
- *   `countedUnder`, naming the first higher match (in that order) with the same subject and
- *   kind, whatever either direction (OQ-DT-19). 'combination' matches neither move nor are
- *   moved; strength matches are outside the order. The vargottama match (section 2.3(b)) is
- *   then added once per graha, in the highest input where the graha has a role and a ref.
- */
-export type CountingMode = 'base-fact' | 'subject-kind';
 
 /** Report data of one domain: rule keys and summary parts the report treats specially. */
 export interface DomainPresentation {
@@ -68,7 +50,6 @@ export interface DomainSpec<S extends string = string> {
   readonly houses: NonEmpty<HouseNumber>;
   readonly karakas: readonly Graha[];
   readonly karakaMode: KarakaMode;
-  readonly counting: CountingMode;
   /** Frames evaluated for this domain (D7, D9, D10 among them when its table reads a varga). */
   readonly frames: readonly Frame[];
   readonly table: DecisionTable<S>;

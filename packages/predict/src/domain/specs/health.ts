@@ -8,7 +8,6 @@ export const HEALTH: DomainSpec = {
   houses: [1], // BPHS 11.2; the 6th is read only inside the 17.13b-14a yoga, the 8th never
   karakas: ['Sun'], // BPHS 32.34, 70.1 (editorial, OQ-DT-15)
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon'],
   table: HEALTH_TABLE,
   // Section 13.2: L reuses personality's vargottama rule; K has none in the spec.

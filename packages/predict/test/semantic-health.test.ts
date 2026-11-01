@@ -526,3 +526,46 @@ describe('the rendered health section has one line per malefic on the 1st', () =
     expect(lines).toBeGreaterThan(20);
   });
 });
+
+describe('the lagna lord with a malefic explains the companion, not the lord (BPHS 3.11)', () => {
+  // A waning Moon at 130 degrees, the Sun at 170: Moon minus Sun is 320, the dark half.
+  const planets = {
+    Sun: 'Virgo 20',
+    Moon: 'Leo 10',
+    Mars: 'Aries 10',
+    Mercury: 'Virgo 5',
+    Jupiter: 'Pisces 10',
+    Venus: 'Libra 5',
+    Saturn: 'Leo 20',
+    Rahu: 'Gemini 10',
+  } as const;
+  const texts = (spec: PositionSpec): string[] => {
+    const r = buildReport(positionsChart(spec), NORTH_INDIAN_V1, 'en', {
+      asOf: '2026-10-20' as NonNullable<ReportOptions['asOf']>,
+      gender: 'unspecified',
+    });
+    if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+    return (r.value.domains.find((d) => d.domain === 'health')?.families ?? [])
+      .filter((f) => f.family === 'bhavesh' && f.frame === 'lagna')
+      .flatMap((f) => f.lines)
+      .filter((l) => l.ruleKey === 'health.bhavesh.lord-with-malefic@1')
+      .map((l) => l.text.text);
+  };
+  it('Cancer lagna, the waning Moon joined by Saturn: the Moon is not called a malefic', () => {
+    const t = texts({ lagna: 'Cancer 10', planets });
+    expect(t).toEqual([
+      expect.stringMatching(
+        /^The Moon, lord of your lagna, shares a sign with Saturn, a malefic\. /,
+      ),
+    ]);
+  });
+  it('Aries lagna, Mars joined by the waning Moon and Saturn: the Moon is', () => {
+    const t = texts({ lagna: 'Aries 10', planets: { ...planets, Mars: 'Leo 5' } });
+    expect(t).toHaveLength(2);
+    expect(
+      t.filter((x) =>
+        x.includes('; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)'),
+      ),
+    ).toHaveLength(1);
+  });
+});

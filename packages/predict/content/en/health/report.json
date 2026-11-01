@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.health",
-      "text": "{Graha} is also the lord of {frame, select, moon {your Moon sign} other {your lagna}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules {frame, select, moon {your Moon sign} other {your lagna}}} karaka {is also the karaka of bodily vigour} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} {frame, select, moon {your Moon sign} other {your lagna}}}}, so it is read under \"{heading}\" and not counted again here.",
       "status": "draft",
       "sourceRefs": []
     },

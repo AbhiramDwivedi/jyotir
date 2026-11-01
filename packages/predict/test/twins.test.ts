@@ -175,6 +175,9 @@ describe('V3/semantic/twins/equivalence-1', () => {
     // The provenance locator is identity: health's benefic aspect leads with BPHS 11.14
     // (section 13.2) where personality cites 12.4.
     expect(shape(t)).toEqual(shape(o));
+    // The twin's exception points into its own domain, not back at the rule it copies.
+    for (const r of [o, t])
+      if (r.exceptionOf !== undefined) expect(r.exceptionOf.split('.')[0], r.id).toBe(r.domain);
     // children's benefic-in-5th alone is also read in the D7 frame (owner O10).
     const extra = o.frames.filter((f) => !t.frames.includes(f));
     expect(extra).toEqual(a === 'children.bhava.benefic-in-5th' ? ['D7'] : []);

@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.wealth",
-      "text": "{Graha} is also {byFamily, select, bhavesh {the lord of your {byHouse, select, 2 {second} 11 {eleventh} other {second or eleventh}} house} other {the karaka of wealth}}{frame, select, moon { counted from your Moon} other {}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the {byHouse, select, 2 {second} 11 {eleventh} other {second or eleventh}} house} karaka {is also the karaka of wealth} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the {byHouse, select, 2 {second} 11 {eleventh} other {second or eleventh}} house}}, so it is read under \"{heading}\" and not counted again here.",
       "status": "draft",
       "sourceRefs": []
     },

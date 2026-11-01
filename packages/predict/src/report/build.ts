@@ -316,10 +316,27 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     gender,
     nature,
     companionNature,
+    // Whether the companion shares the subject's sign or aspects it (one association fact
+    // covers both in the wealth second-lord rule).
+    companionHow:
+      companion === undefined || graha === 'Lagna' || !view
+        ? 'none'
+        : view.conjunctWith(graha).includes(companion)
+          ? 'joins'
+          : 'aspects',
+    // A Mercury companion is malefic through the company other than the subject (BPHS 3.11,
+    // `maleficTo`), so the subject is not named as the reason.
     associate:
-      (nature === 'mercury' || companionNature === 'mercury') && view
+      nature === 'mercury' && view
         ? listOf(mercuryAssociates(view).map(grahaName), and)
-        : '',
+        : companionNature === 'mercury' && view
+          ? listOf(
+              mercuryAssociates(view)
+                .filter((x) => x !== graha)
+                .map(grahaName),
+              and,
+            )
+          : '',
     // R1a S11: Varahamihira's grading is said in full once per report, then referred back.
     bj: 'first',
     hasBridge: 'no',
@@ -378,15 +395,25 @@ function familyReport(
       : render(cat, 'label.outweighedFallback').text;
   };
   // Section 2.2 item 3: a moved match names the higher match: its rule text (by), its family
-  // (byFamily) and, in a several-house domain, the house of its input (byHouse, else 'none').
-  const byArgs = (m: RuleMatch): Args => {
+  // (byFamily), in a several-house domain the house of its input (byHouse, else 'none'), the
+  // heading it is printed under (heading; a frame label is cut before its first parenthesis, as
+  // the dashamsa's carries a whole note) and, for a house input, whether the planet occupies or
+  // aspects the house (byHow).
+  const byArgs = (m: RuleMatch, at: FactsView | undefined): Args => {
     const by = counted.countedUnderBy.get(countedUnderKey(m));
-    if (!by) return { by: '', byFamily: 'none', byHouse: 'none' };
+    if (!by) return { by: '', byFamily: 'none', byHouse: 'none', heading: '', byHow: 'none' };
     const id = `rule.${ruleKey(by.match)}`;
+    const where = { family: by.family, frame: by.match.frame };
+    const frameLabel = render(cat, `label.frame.${spec.domain}`, where).text;
+    const subject = by.match.baseFacts[0].graha;
+    const inHouse =
+      subject !== 'Lagna' && at?.houseOf(by.match.frame, subject) === (by.house ?? spec.houses[0]);
     return {
       by: cat.entries.has(id) ? render(cat, id, argsOf(by.match)).text : '',
       byFamily: by.family,
       byHouse: by.house !== undefined ? String(by.house) : 'none',
+      heading: `${render(cat, `label.family.${spec.domain}`, where).text}, ${frameLabel.split(' (')[0] ?? frameLabel}`,
+      byHow: inHouse ? 'in' : 'aspects',
     };
   };
   const line = (m: RuleMatch, role: FindingRole, at: FactsView | undefined = view): FindingLine => {
@@ -395,7 +422,7 @@ function familyReport(
     const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m) })
+        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m, at) })
         : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
@@ -533,7 +560,10 @@ function dropLordAsOccupant(spec: DomainSpec, lines: readonly FindingLine[]): Fi
  * R1a S11: findings of one rule that hold only at another time within the birth-time window,
  * differing only in the planet, are brought together and said once: "At another time within your birth-time
  * range, the Sun, Rahu or Mars occupies ...". Lines with a BPHS 3.11 nature reason, or whose text
- * selects on the planet itself, stay separate.
+ * selects on the planet itself, stay separate. Only one named planet may vary within a group: the
+ * subject, or the companion of a text that prints its name; "Saturn or Rahu shares a sign with
+ * Venus" would pair each companion with the wrong lord. A line that stays separate does not split
+ * the lines of its rule around it.
  */
 function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): FindingLine[] {
   // Findings of one rule are brought together, in the order each rule first appears.
@@ -571,29 +601,59 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
       ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
     return Object.keys(x).every((k) => skip.has(k) || x[k] === y[k]);
   };
+  // The printed planet slots in which a line differs from its group's first line.
+  const printsCompanion = (ruleKey: string): boolean =>
+    /\{[Cc]ompanion\}/.test(cat.entries.get(`rule.${ruleKey}`)?.text ?? '');
+  const varying = (a: FindingLine, b: FindingLine): string[] => {
+    const slots: string[] = [];
+    if (a.match.baseFacts[0].graha !== b.match.baseFacts[0].graha) slots.push('subject');
+    if (printsCompanion(a.ruleKey) && companionOf(a.match) !== companionOf(b.match))
+      slots.push('companion');
+    return slots;
+  };
   const out: FindingLine[] = [];
-  for (let i = 0; i < lines.length;) {
-    const first = lines[i];
-    if (!first) break;
-    let j = i + 1;
-    while (j < lines.length && same(first, lines[j] as FindingLine)) j++;
-    const run = lines.slice(i, j);
+  const grouped = new Set<FindingLine>();
+  for (const [i, first] of lines.entries()) {
+    if (grouped.has(first)) continue;
+    const run = [first];
+    const slots = new Set<string>();
+    for (const next of lines.slice(i + 1)) {
+      if (next.ruleKey !== first.ruleKey) break;
+      if (grouped.has(next) || !same(first, next)) continue;
+      const more = new Set([...slots, ...varying(first, next)]);
+      if (more.size > 1) continue;
+      more.forEach((v) => slots.add(v));
+      run.push(next);
+    }
+    run.forEach((l) => grouped.add(l));
     const later = LATER.get(first);
     if (run.length > 1 && later) {
+      // The slot that does not vary names one planet, once.
       const names = listOf(
-        run.map((l) => grahaName(l.match.baseFacts[0].graha)),
+        [...new Set(run.map((l) => grahaName(l.match.baseFacts[0].graha)))],
         'or',
       );
       const companions = listOf(
-        run.map((l) => {
-          const c = companionOf(l.match);
-          return c === undefined ? '' : grahaName(c);
-        }),
+        [
+          ...new Set(
+            run.map((l) => {
+              const c = companionOf(l.match);
+              return c === undefined ? '' : grahaName(c);
+            }),
+          ),
+        ],
         'or',
       );
+      // Where every line's lord is its subject (a lord rule, or a rule without a lord fact),
+      // the lord varies with the subject.
+      const lordIsSubject = run.every((l) => {
+        const a = LATER.get(l)?.args;
+        return a !== undefined && a.lordKey === a.grahaKey;
+      });
       const named = {
         graha: names,
         Graha: capitalise(names),
+        ...(lordIsSubject ? { lord: names, Lord: capitalise(names) } : {}),
         companion: companions,
         Companion: capitalise(companions),
       };
@@ -608,7 +668,6 @@ function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): F
       });
       out.push(merged);
     } else out.push(...run);
-    i = j;
   }
   return out;
 }

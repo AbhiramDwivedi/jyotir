@@ -242,7 +242,9 @@ describe('V3/semantic/counting (children share of section 16.6)', () => {
     expect(by?.family).toBe('bhavesh');
     expect(by?.match.ruleId).toBe('children.bhavesh.5th-lord-in-5th-kendra-or-trikona');
   });
-  it('karaka-over-bhava-1 (O2): Aquarius lagna, Jupiter in Aquarius, Venus in Gemini; B moves under K', () => {
+  it('no-role-to-bhava-2 (O2): Aquarius lagna, Jupiter in Aquarius, Venus in Gemini; K moves under B', () => {
+    // Venus is neither the 5th lord (Mercury) nor the karaka, so its placement is stated by the
+    // house itself and K's 5th-from-Jupiter reading of it is counted under B (section 2.2 item 2).
     const e = evaluate({
       lagna: 'Aquarius 10',
       planets: {
@@ -256,13 +258,13 @@ describe('V3/semantic/counting (children share of section 16.6)', () => {
         Rahu: 'Cancer 5',
       },
     });
-    const b = find(e, 'bhava');
-    const moved = b.countedUnder ?? [];
-    expect(moved.map((m) => m.ruleId)).toEqual(['children.bhava.benefic-in-5th']);
+    expect(find(e, 'bhava').countedUnder).toBeUndefined();
+    const moved = find(e, 'karaka').countedUnder ?? [];
+    expect(moved.map((m) => m.ruleId)).toEqual(['children.karaka.benefic-in-5th-from-jupiter']);
     expect(moved[0]?.baseFacts[0]?.graha).toBe('Venus');
     const by = e.stated.countedUnderBy.get(countedUnderKey(only(moved)));
-    expect(by?.family).toBe('karaka');
-    expect(by?.match.ruleId).toBe('children.karaka.benefic-in-5th-from-jupiter');
+    expect(by?.family).toBe('bhava');
+    expect(by?.match.ruleId).toBe('children.bhava.benefic-in-5th');
   });
 });
 
@@ -498,7 +500,7 @@ describe('the 5th lord with a malefic names the lord, never the lord twice (audi
   it('one malefic: the line is about Venus as 5th lord sharing a sign with a malefic', () => {
     const t = only(lines({ Saturn: 'Aries 12' }));
     expect(t).toMatch(
-      /^Venus, lord of the fifth house from your lagna, shares a sign with a malefic\./,
+      /^Venus, lord of the fifth house from your lagna, shares a sign with Saturn, a malefic\./,
     );
     expect(t).not.toMatch(doubled);
   });

@@ -195,6 +195,7 @@ const DISPLAY_ARGS = new Set([
   'frames',
   'reason',
   'by',
+  'heading',
   'text',
   'alts',
   'clauses',
@@ -313,7 +314,9 @@ describe('M3: the counted-once label follows the reason the match was dropped', 
     const f = karakaD9(fromPositions(D9_SAME_GRAHA));
     const l = f?.lines.find((x) => x.role === 'counted-under');
     expect(l, 'a counted-under line').toBeDefined();
-    expect(l?.text.text).toMatch(/Venus is also the lord of the seventh house of your navamsa/);
+    expect(l?.text.text).toMatch(
+      /Venus also rules the seventh house, so it is read under "Lord of the seventh, in the navamsa"/,
+    );
     expect(l?.roleLabel).toBeUndefined();
     expect(JSON.stringify(f?.lines)).not.toMatch(/vargottama/);
   });
@@ -421,6 +424,7 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   Companion: 'Saturn',
   companionKey: 'Saturn',
   companionNature: 'natural',
+  companionHow: 'joins',
   associate: '',
   ...over,
 });
@@ -513,9 +517,12 @@ describe('M6: uncertain birth time is carried to each line', () => {
 describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', () => {
   it('Mercury in a malefic company names it (M. Gandhi: Mercury with Mars)', () => {
     const lines = review('m-gandhi').domains.flatMap((d) => d.families.flatMap((f) => f.lines));
-    const merc = lines.filter(
-      (l) => l.match.baseFacts[0].graha === 'Mercury' && /malefic/.test(l.text.text),
-    );
+    // The planet the clause explains: the subject, or the companion of a text that names it.
+    const merc = lines.filter((l) => {
+      const names = cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{companionNature,');
+      const g = names ? companionOf(l.match) : l.match.baseFacts[0].graha;
+      return g === 'Mercury' && /malefic/.test(l.text.text);
+    });
     expect(merc.length).toBeGreaterThan(0);
     for (const l of merc)
       expect(l.text.text).toMatch(
@@ -898,20 +905,26 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     )?.[2];
     expect(f?.state).toBe('n/a');
     expect(f?.stateLabel.text).toBe('Counted elsewhere');
-    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
+    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(
+      /read under "Lagna lord, in the birth chart" and not counted again here/,
+    );
   });
 
-  it('Mahatma Gandhi: Jupiter in the seventh is counted under Venus, not called its lord', () => {
+  it('Mahatma Gandhi: Jupiter in the seventh is stated by the house and counted once, not called its lord', () => {
     // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Aries is a benefic in the 7th from
-    // the lagna and, with Venus in Libra, in the 7th from Venus; section 2.2 counts the bhava
-    // match once, under the karaka input, which ranks above it.
-    const f = families.find(
-      ([id, d, x]) =>
-        id === 'm-gandhi' && d === 'marriage' && x.family === 'bhava' && x.frame === 'lagna',
-    )?.[2];
-    const moved = f?.lines.find((l) => l.role === 'counted-under');
+    // the lagna and, with Venus in Libra, in the 7th from Venus. Jupiter is neither the 7th lord
+    // nor the karaka, so section 2.2 counts it under the bhava input, the house itself.
+    const of = (family: string) =>
+      families.find(
+        ([id, d, x]) =>
+          id === 'm-gandhi' && d === 'marriage' && x.family === family && x.frame === 'lagna',
+      )?.[2];
+    expect(of('bhava')?.lines.map((l) => l.text.text)).toContain(
+      'Jupiter occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).',
+    );
+    const moved = of('karaka')?.lines.find((l) => l.role === 'counted-under');
     expect(moved?.text.text).toBe(
-      'Jupiter is also read from Venus, karaka of marriage, so its condition is counted once, under that heading.',
+      'Jupiter also occupies the seventh house, so it is read under "Seventh house, from the lagna" and not counted again here.',
     );
   });
 

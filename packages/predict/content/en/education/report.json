@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.education",
-      "text": "{Graha} is also {byFamily, select, bhavesh {the lord of your {byHouse, select, 4 {fourth} 5 {fifth} other {fifth}} house} karaka {one of the planets of learning} other {counted under another heading}}{frame, select, moon { counted from your Moon sign} other {}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the {byHouse, select, 4 {fourth} other {fifth}} house} karaka {is also a planet of learning} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the {byHouse, select, 4 {fourth} other {fifth}} house}}, so it is read under \"{heading}\" and not counted again here.",
       "status": "draft",
       "sourceRefs": []
     },

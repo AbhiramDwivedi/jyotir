@@ -1,5 +1,5 @@
 /** The career provenance records (see ../records.mjs). Table: docs/spec/decision-tables.md section 11. */
-import { MALEFIC_BPHS, MOON_FRAME, ASSOC } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, MOON_FRAME, ASSOC } from './shared.mjs';
 
 const D10_FRAME =
   'The D10 frame is an interpretation of BPHS 7.3 (daśāṃśe mahat phalam, "in the daśāṃśa, the great result"; BPHS 6.13 gives how the D10 signs are counted): the text does not say career, and no D10 judging rules are located (OQ-DT-16). The same house, lord and occupants are read in the D10 chart.';
@@ -123,7 +123,7 @@ export const RECORDS = [
     noteEn:
       'We read the lord of the tenth house sharing a sign with a malefic as the other side of Parashara’s rule that benefic company brings gain; work may need more effort. This is read from the lagna and from the Moon.',
     sources: ['BPHS 21.4', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'afflicts' per natural malefic in the same sign as the 10th lord, read from 21.4's 'anyathā' ('otherwise, otherwise') after the benefic clause (editorial reading of the converse). ${MALEFIC_BPHS} ${ASSOC} ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts' per natural malefic in the same sign as the 10th lord, read from 21.4's 'anyathā' ('otherwise, otherwise') after the benefic clause (editorial reading of the converse). ${MALEFIC_BPHS} ${MALEFIC_BESIDE} ${ASSOC} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ career: yoga
   {
@@ -226,7 +226,7 @@ export const RECORDS = [
         omitted: true,
       },
     },
-    interpretation: `Aspect-rung 'afflicts' per (career kāraka, natural malefic) in the same sign (11.15-16 read as pīḍita, editorial). Mercury joined with a malefic counts as a malefic itself (BJ 2.5b, and BPHS 3.11), so Mercury's own company can make a conjoined kāraka afflicted by Mercury. ${MALEFIC_BPHS} ${KARAKAS} ${ASSOC} ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts' per (career kāraka, natural malefic) in the same sign (11.15-16 read as pīḍita, editorial). Mercury joined with a malefic counts as a malefic itself (BJ 2.5b, and BPHS 3.11), so Mercury made cruel by a malefic other than the kāraka afflicts a conjoined kāraka; the kāraka whose own company made Mercury cruel is not afflicted by it. ${MALEFIC_BPHS} ${MALEFIC_BESIDE} ${KARAKAS} ${ASSOC} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ career: strength (until M5)
   {

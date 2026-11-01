@@ -16,6 +16,7 @@ import type { Rule } from '../../types.js';
 import {
   DIGNIFIED,
   ILL_PLACED,
+  besideHasNature,
   companyOf,
   draftRef,
   isInsufficientLord,
@@ -288,7 +289,7 @@ function karakaCompany(rule: Rule, nature: 'benefic' | 'malefic'): Rule['evaluat
   return (facts, frame) =>
     KARAKAS.flatMap((k) =>
       companyOf(facts, frame, k)
-        .filter((g) => facts.nature(g) === nature)
+        .filter((g) => besideHasNature(facts, g, k, nature))
         .map((g) =>
           matchOf(
             rule,

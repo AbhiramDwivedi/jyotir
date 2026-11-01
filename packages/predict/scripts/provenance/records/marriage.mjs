@@ -1,5 +1,5 @@
 /** The marriage provenance records (see ../records.mjs). */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
 
 const D9_FRAME =
   'The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.';
@@ -107,7 +107,7 @@ export const RECORDS = [
     noteEn:
       "The verse speaks of the lord 'joined' with malefics, so only a malefic sharing its sign counts, not one that merely glances at it.",
     sources: ['BPHS 18.16', 'BPHS 12.11'],
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} Base facts: (7th lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 7th lord's sign (18.16 'tatpatau vāpi pāpagrahasamanvite'; samanvita = joined, so conjunction only). ${MALEFIC_BPHS} ${MALEFIC_BESIDE} Base facts: (7th lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. When the lord is a malefic itself it is not its own company. ${MOON_FRAME}`,
   },
   {
     rule: 'marriage.bhavesh.d9-7th-lord-own-or-exalted@1',

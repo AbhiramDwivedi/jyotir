@@ -11,7 +11,15 @@ import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { fileURLToPath } from 'node:url';
 import { versesSource } from './verses-source';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
-import type { Graha, IsoDate, SignIndex } from '@jyotir/engine';
+import type {
+  Graha,
+  IsoDate,
+  IsoUtc,
+  PlanetFact,
+  Segmented,
+  SignIndex,
+  TimeSegment,
+} from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import { buildReport, catalog, glossary, renderReportText } from '../src/index.js';
 import { snapshotAt } from '../src/facts/segments.js';
@@ -21,7 +29,7 @@ import { DOMAIN_TIMING_RULES } from '../src/domain/registry.js';
 import { functionalClass, functionalRule } from '../src/timing/period-lines.js';
 import { lintProblems } from './lint.js';
 import { positionsChart } from './positions.js';
-import type { PositionSpec } from './positions.js';
+import type { PositionFacts, PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
 import { repoFile } from './spec-text.js';
@@ -344,11 +352,37 @@ describe('S3: summaries are built from the findings shown', () => {
 // ------------------------------------------------------------ S4: one bridging clause
 
 describe('S4: a planet malefic for a reason of the chart, and also in favour, says so in the line', () => {
-  it('Mahatma Gandhi: the waning Moon is the lord of the tenth in its own sign', () => {
-    // Libra lagna, Moon in Cancer: Cancer is the 10th from Libra and the Moon's own sign.
-    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+  it('Synthetic B: Mercury beside the Sun is a malefic by company and, exalted, also in favour', () => {
+    // The Sun, Mercury, Mars and Rahu in Virgo: Mars and Rahu make Mercury a malefic beside the
+    // Sun (BPHS 3.11; the Sun, the planet Mercury is beside, is not named as the reason), and
+    // Mercury, a karaka of work exalted, counts in favour.
+    const lines = dom(rev('synthetic-b'), 'career').families.flatMap((f) => f.lines);
     expect(lines.map((l) => l.text.text).join('\n')).toMatch(
-      /the Moon, waning at your birth, counts as a malefic here \(BPHS 3\.11\), though, as lord of your tenth house in its own sign, it also counts in favour\./,
+      /The Sun, a karaka \(significator\) of work, shares a sign with Mercury; Mercury, in the company of Mars and Rahu, takes on its nature and counts as a malefic here \(BPHS 3\.11\), though, as a karaka of work exalted, it also counts in favour\./,
+    );
+  });
+
+  it("Mahatma Gandhi: Mercury, karaka of work, beside Mars names Mars, not Mercury's own nature", () => {
+    // Libra lagna, Mercury, Mars and Venus in Libra: the karaka line names the malefic beside
+    // Mercury, so Mercury's own BPHS 3.11 nature, and a clause about it, does not belong there.
+    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+    const merc = lines.filter(
+      (l) =>
+        l.ruleKey === 'career.karaka.with-malefic@1' && l.match.baseFacts[0].graha === 'Mercury',
+    );
+    expect(merc.length).toBeGreaterThan(0);
+    for (const l of merc)
+      expect(l.text.text).toMatch(
+        /^Mercury, a karaka \(significator\) of work, shares a sign with Mars, a malefic\. /,
+      );
+  });
+
+  it('Mahatma Gandhi: the waning Moon, lord of the tenth, is the lord, not the malefic beside it', () => {
+    // Moon in Cancer, the 10th from Libra: the 3.11 clause explains the companion, never the lord.
+    const lines = dom(rev('m-gandhi'), 'career').families.flatMap((f) => f.lines);
+    const moon = lines.find((l) => l.ruleKey === 'career.bhavesh.10th-lord-with-malefic@1');
+    expect(moon?.text.text).toMatch(
+      /^The Moon, lord of the tenth house from your lagna, shares a sign with Rahu, a malefic\. /,
     );
   });
 
@@ -360,7 +394,34 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
     const moon = lines.find((l) => l.ruleKey === 'personality.bhava.malefic-in-1st@1');
     expect(moon?.role).toBe('counted-under');
     expect(moon?.text.text).toBe(
-      'The Moon is also the lord of your lagna, so its condition is counted once, under that heading.',
+      'The Moon also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.',
+    );
+  });
+
+  it('a planet counted under a house it only aspects says so, and names that heading', () => {
+    // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Leo aspects Aries by its ninth
+    // aspect and stands in the 7th from Venus in Aquarius. Jupiter is neither the 7th lord nor the
+    // karaka, so its karaka match is counted under the house (section 2.2), which it aspects.
+    const r = fromPositions({
+      lagna: 'Libra 10',
+      planets: {
+        Sun: 'Aquarius 20',
+        Moon: 'Taurus 10',
+        Mars: 'Capricorn 10',
+        Mercury: 'Capricorn 20',
+        Jupiter: 'Leo 10',
+        Venus: 'Aquarius 10',
+        Saturn: 'Gemini 10',
+        Rahu: 'Cancer 10',
+      },
+    });
+    const moved = dom(r, 'marriage')
+      .families.filter((f) => f.family === 'karaka')
+      .flatMap((f) => f.lines)
+      .filter((l) => l.role === 'counted-under')
+      .map((l) => l.text.text);
+    expect(moved).toContain(
+      'Jupiter also aspects the seventh house, so it is read under "Seventh house, from the lagna" and not counted again here.',
     );
   });
 
@@ -370,12 +431,11 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
         const lines = d.families.flatMap((f) => f.lines);
         for (const l of lines) {
           if (l.role === 'alternative') continue;
-          const m =
-            /^(?:Depending on your exact birth time, )?(?:the |The )?(Moon|Mercury)\b[^;]*; (?:the Moon, waning|Mercury, in the company)/.exec(
-              l.text.text,
-            );
+          // The planet the BPHS 3.11 clause explains: the subject, or the companion of a text
+          // that names it.
+          const m = /; (the Moon, waning|Mercury, in the company)/.exec(l.text.text);
           if (!m) continue;
-          const g = m[1];
+          const g = m[1]?.startsWith('the Moon') ? 'Moon' : 'Mercury';
           const favour = lines.some(
             (x) =>
               x !== l &&
@@ -570,6 +630,118 @@ describe('S11: no stock sentences', () => {
             seen.add(k);
           }
         }
+  });
+});
+
+/**
+ * A birth-time window over position charts: each spec holds for an equal share of an hour from
+ * 06:00 UTC, the first at the time given. The dasha is the first chart's.
+ */
+function windowChart(specs: readonly Omit<PositionSpec, 'birth'>[]): ReportFacts {
+  const start = Date.parse('2000-01-01T06:00:00Z');
+  const step = 3_600_000 / specs.length;
+  const t = (i: number) => new Date(start + i * step).toISOString().replace('.000Z', 'Z') as IsoUtc;
+  const charts = specs.map((s, i) => positionsChart({ ...s, birth: t(i) }));
+  const base = charts[0];
+  if (!base) throw new Error('no chart');
+  const spliced = <T>(pick: (c: PositionFacts) => Segmented<T> | undefined): Segmented<T> => {
+    const segs = charts.map((c, i): TimeSegment<T> => {
+      const v = pick(c)?.[0]?.value;
+      if (v === undefined) throw new Error('missing series');
+      return { fromUtc: t(i), toUtc: t(i + 1), value: v };
+    });
+    const [first, ...rest] = segs;
+    if (!first) throw new Error('no segment');
+    return [first, ...rest];
+  };
+  return {
+    ...base,
+    resolved: { ...base.resolved, window: [t(0), t(specs.length)] },
+    lagnaFrame: spliced((c) => c.lagnaFrame),
+    planets: Object.fromEntries(GRAHAS.map((g) => [g, spliced((c) => c.planets[g])])) as Record<
+      Graha,
+      Segmented<PlanetFact>
+    >,
+    vargas: {
+      D7: spliced((c) => c.vargas.D7),
+      D9: spliced((c) => c.vargas.D9),
+      D10: spliced((c) => c.vargas.D10),
+    },
+    aspects: spliced((c) => c.aspects),
+    conjunctions: spliced((c) => c.conjunctions),
+    paksha: spliced((c) => c.paksha),
+  };
+}
+
+describe('R1a S11: an alternative names one varying planet', () => {
+  // Venus with Saturn in Capricorn, Mars with Rahu in Leo, all fixed; only the lagna moves. At
+  // the time given (Pisces lagna) the 7th lord is Mercury, with the Sun. Later in the window: Aries
+  // lagna, 7th lord Venus joined by Saturn; Taurus lagna, 7th lord Mars joined by Rahu. Both
+  // the lord and the companion differ, so the two are said apart, never as "Saturn or Rahu
+  // shares a sign with Venus".
+  const planets = {
+    Sun: 'Sagittarius 5',
+    Moon: 'Gemini 10',
+    Mars: 'Leo 10',
+    Mercury: 'Sagittarius 20',
+    Jupiter: 'Pisces 10',
+    Venus: 'Capricorn 10',
+    Saturn: 'Capricorn 20',
+    Rahu: 'Leo 20',
+  } as const;
+  const r = build(
+    windowChart([
+      { lagna: 'Pisces 25', planets },
+      { lagna: 'Aries 15', planets },
+      { lagna: 'Taurus 5', planets },
+    ]),
+  );
+  const lines = dom(r, 'marriage')
+    .families.filter((f) => f.family === 'bhavesh' && f.frame === 'lagna')
+    .flatMap((f) => f.lines)
+    .filter((l) => l.ruleKey === 'marriage.bhavesh.7th-lord-with-malefic@2');
+  it('says each lord with its own companion', () => {
+    const texts = lines.map((l) => l.text.text);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^At another time within your birth-time range, Saturn shares a sign with Venus, lord of the seventh house from your lagna/,
+        ),
+        expect.stringMatching(
+          /^At another time within your birth-time range, Rahu shares a sign with Mars, lord of the seventh house from your lagna/,
+        ),
+      ]),
+    );
+    for (const x of texts) expect(x).not.toMatch(/ or /);
+  });
+  it('names every lord, and the one companion once, when only the lord varies', () => {
+    // Venus, Jupiter and Rahu in Capricorn: Aries lagna, 7th lord Venus; Virgo lagna, 7th lord
+    // Jupiter; Rahu joins both.
+    const p = {
+      ...planets,
+      Jupiter: 'Capricorn 5',
+      Saturn: 'Libra 10',
+      Rahu: 'Capricorn 20',
+    } as const;
+    const w = build(
+      windowChart([
+        { lagna: 'Pisces 25', planets: p },
+        { lagna: 'Aries 15', planets: p },
+        { lagna: 'Virgo 5', planets: p },
+      ]),
+    );
+    const texts = dom(w, 'marriage')
+      .families.filter((f) => f.family === 'bhavesh' && f.frame === 'lagna')
+      .flatMap((f) => f.lines)
+      .filter((l) => l.ruleKey === 'marriage.bhavesh.7th-lord-with-malefic@2')
+      .map((l) => l.text.text);
+    expect(texts).toEqual(
+      expect.arrayContaining([
+        expect.stringMatching(
+          /^At another time within your birth-time range, Rahu shares a sign with Venus or Jupiter, lord of the seventh house from your lagna/,
+        ),
+      ]),
+    );
   });
 });
 

@@ -88,7 +88,7 @@
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-with-malefic@1",
-      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, has a malefic in its sign or looking on it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).",
+      "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, {companionHow, select, joins {shares a sign with} other {is aspected by}} {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).",
       "impact": "Money matters may feel weighed down at times and need steady handling.",
       "status": "draft",
       "sourceRefs": [
@@ -134,7 +134,7 @@
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-in-trika-with-malefic@1",
-      "text": "{Lord}, lord of your eleventh house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, joined by a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara says gain fails when this lord is so placed, which we read as gains coming slowly (BPHS 22.11).",
+      "text": "{Lord}, lord of your eleventh house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, joined by {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara says gain fails when this lord is so placed, which we read as gains coming slowly (BPHS 22.11).",
       "impact": "Income and gains may come slowly, and steady effort may be needed.",
       "status": "draft",
       "sourceRefs": [

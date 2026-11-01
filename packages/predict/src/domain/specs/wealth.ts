@@ -9,7 +9,6 @@ export const WEALTH: DomainSpec = {
   houses: [2, 11],
   karakas: ['Jupiter'], // BPHS 32.34, 70.3a
   karakaMode: 'per-karaka',
-  counting: 'subject-kind',
   frames: ['lagna', 'moon'],
   table: WEALTH_TABLE,
   // Section 2.3(b): a graha lording both houses and kāraka gets one vargottama match, in the

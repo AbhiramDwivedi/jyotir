@@ -13,6 +13,7 @@ The owner's decisions of 2026-10-31 on the spec defects listed in `docs/handoff/
 | 5 | §2.3(b) stated exactly: a vargottama match goes to the graha's highest role; with no vargottama rule there, the graha is listed and no match is added; it never falls through; health's K has no vargottama rule. | §2.3(b), §3.3 | editorial |
 | 6 | The health 12.3 rule moves to @2: it states only a malefic joining the 1st with no benefic aspect; a malefic aspecting the 1st is stated only by the malefic-aspect twin. The health state is unchanged on every chart. | §13 | classical in substance (12.3); the split editorial |
 | 7 | V18: the 24.109-120 readings are e-text only; printed edition not checked. Defect 3 fixed in the same row. | §11.1, §15.1, research §1.3 | editorial (a provenance note) |
+| 8 | M6a.1 follow-up F2: a §2.2 subject with no lord or kāraka role in the domain ranks the bhava inputs above karaka and yoga, so a kāraka-relative reading of a placement the house states (Venus in the lagna, the 7th from Venus = the 7th) counts under B, as a coinciding frame merges (plan §6.3). Reverses the K-over-B direction of the O2 example; O2's single count stands. | §2.2 item 2, §16.6 `no-role-to-bhava-1`, `-2` | editorial |
 
 ## B. Version changes
 
@@ -39,4 +40,5 @@ The owner's decisions of 2026-10-31 on the spec defects listed in `docs/handoff/
 ## D. Renames
 
 - `V3/semantic/counting/marriage-unchanged-1` → `V3/semantic/counting/marriage-personality-pin-1`.
+- `V3/semantic/counting/karaka-over-bhava-1` → `V3/semantic/counting/no-role-to-bhava-2` (decision 8 reverses its assertion).
 - New fixtures: `V3/semantic/children/vargottama-lord-1`, `vargottama-none-1`, `vargottama-jupiter-both-roles-1`, `vargottama-debilitated-1`; `V3/semantic/review/outputs-pinned-1`; `V3/semantic/twins/equivalence-1`.

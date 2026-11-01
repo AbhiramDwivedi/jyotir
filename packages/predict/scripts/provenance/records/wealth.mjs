@@ -1,5 +1,5 @@
 /** The wealth provenance records (see ../records.mjs). decision-tables.md section 12. */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
 
 const TWO_HOUSES =
   'Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house.';
@@ -194,7 +194,7 @@ export const RECORDS = [
     noteEn:
       'The lord of your second house sharing its sign with a malefic, or looked on by one, counts against wealth. The verse names both lords together; applying it to the second lord alone is our reading, and we word it as financial strain.',
     sources: ['BPHS 13.6', 'BPHS 11.3', 'BPHS 12.11'],
-    interpretation: `Association rule on the aspect rung ('afflicts'): one match per natural malefic in the 2nd lord's D1 sign or casting graha drishti on it (13.6b 'pāpayuktau vā dṛṣṭau'). 13.6b is dual (the 2nd and 11th lords both with malefics); the single-lord rule is editorial. The result 'nirdhana' is softened to financial strain. ${ASPECT} ${MALEFIC_BPHS} ${ASSOC} Base facts: [2nd lord, malefic], D1. ${TWO_HOUSES} ${MOON_FRAME} ${SUBJECT}`,
+    interpretation: `Association rule on the aspect rung ('afflicts'): one match per natural malefic in the 2nd lord's D1 sign or casting graha drishti on it (13.6b 'pāpayuktau vā dṛṣṭau'). 13.6b is dual (the 2nd and 11th lords both with malefics); the single-lord rule is editorial. The result 'nirdhana' is softened to financial strain. ${ASPECT} ${MALEFIC_BPHS} ${MALEFIC_BESIDE} ${ASSOC} Base facts: [2nd lord, malefic], D1. ${TWO_HOUSES} ${MOON_FRAME} ${SUBJECT}`,
     disputes: [
       {
         id: 'M6A-W4',
@@ -269,7 +269,7 @@ export const RECORDS = [
     noteEn:
       'The lord of your eleventh house in the sixth, eighth or twelfth house together with a malefic counts against gains: they come slowly. The lord in such a house without a malefic is not counted, because the verse needs both.',
     sources: ['BPHS 22.11', 'BPHS 11.12', 'BPHS 12.11'],
-    interpretation: `Placement-rung 'afflicts': one match per natural malefic sharing the D1 sign of the 11th lord when that lord is in the 6th, 8th or 12th of the frame (22.11 'trike pāpasamanvite'), softened to gains coming slowly. 'Samanvita' is joining, so conjunction only, no aspect. The trika placement is the verse's condition, so the rule stays on the placement rung (decision D3). The 11th lord in a trika without a malefic has no rule (22.11 needs the malefic; 24.126 is not used). ${MALEFIC_BPHS} ${ASSOC} Base facts: [11th lord, malefic], D1. ${TWO_HOUSES} ${MOON_FRAME} ${SUBJECT}`,
+    interpretation: `Placement-rung 'afflicts': one match per natural malefic sharing the D1 sign of the 11th lord when that lord is in the 6th, 8th or 12th of the frame (22.11 'trike pāpasamanvite'), softened to gains coming slowly. 'Samanvita' is joining, so conjunction only, no aspect. The trika placement is the verse's condition, so the rule stays on the placement rung (decision D3). The 11th lord in a trika without a malefic has no rule (22.11 needs the malefic; 24.126 is not used). ${MALEFIC_BPHS} ${MALEFIC_BESIDE} ${ASSOC} Base facts: [11th lord, malefic], D1. ${TWO_HOUSES} ${MOON_FRAME} ${SUBJECT}`,
   },
   // ------------------------------------------------------------------ wealth: karaka (Jupiter)
   {

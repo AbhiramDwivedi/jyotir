@@ -28,6 +28,7 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
+  maleficTo,
   occupantsOf,
   single,
 } from '../common.js';
@@ -326,7 +327,7 @@ export const MALEFIC_6TH_LORD_SATURN_RAHU: Rule = {
     if (isInsufficientLord(l6)) return l6;
     const inSixth = (facts.occupants(frame, 6) ?? []).filter((g) => facts.nature(g) === 'malefic');
     if (inSixth.length === 0) return [];
-    if (!companyOf(facts, frame, l6.lord).some((g) => facts.nature(g) === 'malefic')) return [];
+    if (!companyOf(facts, frame, l6.lord).some((g) => maleficTo(facts, g, l6.lord))) return [];
     if (!companyOf(facts, frame, 'Saturn').includes('Rahu')) return [];
     const grahas = [...new Set([...inSixth, l6.lord, 'Saturn' as const, 'Rahu' as const])];
     const [first, ...rest] = grahas;

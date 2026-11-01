@@ -79,7 +79,7 @@
       "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/boundary-1",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "BPHS 3.11: Mercury sharing a sign with Mars becomes a malefic, so it counts.",
+      "derivedFrom": "BPHS 3.11 'krūraḥ krūrayuto budhaḥ': Mercury is cruel only through a cruel companion; joined by Mars alone, it is cruel through the 5th lord itself and is no malefic beside it.",
       "chart": {
         "lagna": "Cancer 10",
         "planets": {
@@ -94,13 +94,7 @@
         }
       },
       "expect": {
-        "matches": [
-          {
-            "direction": "afflicts",
-            "grahas": ["Mars", "Mercury"],
-            "varga": "D1"
-          }
-        ]
+        "matches": []
       }
     },
     {
@@ -148,6 +142,39 @@
           {
             "direction": "afflicts",
             "grahas": ["Rahu", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mars, Mercury and Saturn in Virgo. Saturn makes Mercury cruel apart from Mars, so both Saturn and Mercury are malefics beside the 5th lord.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Virgo 25",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
             "varga": "D1"
           }
         ]

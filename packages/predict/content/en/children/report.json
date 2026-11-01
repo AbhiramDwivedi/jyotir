@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.children",
-      "text": "{Graha} is also the lord of the fifth house{frame, select, D7 { of your saptamsa} moon { counted from your Moon} other {}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the fifth house} karaka {is also the karaka of children} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the fifth house}}, so it is read under \"{heading}\" and not counted again here.",
       "status": "draft",
       "sourceRefs": []
     },

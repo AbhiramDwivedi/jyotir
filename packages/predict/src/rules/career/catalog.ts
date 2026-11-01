@@ -24,6 +24,7 @@ import {
   ILL_PLACED,
   KENDRA_TRIKONA,
   aspectRule,
+  besideHasNature,
   companyOf,
   draftRef,
   frameMissing,
@@ -234,7 +235,7 @@ function lordWith(rule: () => Rule, nature: 'benefic' | 'malefic'): Rule['evalua
     const l = lordOf(facts, frame, 10);
     if (isInsufficientLord(l)) return l;
     return companyOf(facts, frame, l.lord)
-      .filter((g) => facts.nature(g) === nature)
+      .filter((g) => besideHasNature(facts, g, l.lord, nature))
       .map((g) =>
         matchOf(
           rule(),
@@ -483,7 +484,7 @@ function karakaWith(rule: () => Rule, nature: 'benefic' | 'malefic'): Rule['eval
   return (facts, frame) =>
     CAREER_KARAKAS.flatMap((k) =>
       companyOf(facts, frame, k)
-        .filter((g) => facts.nature(g) === nature)
+        .filter((g) => besideHasNature(facts, g, k, nature))
         .map((g) =>
           matchOf(
             rule(),

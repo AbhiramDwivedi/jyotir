@@ -1,5 +1,5 @@
 /** The personality provenance records (see ../records.mjs). */
-import { MALEFIC_BPHS, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
 
 /** BPHS 12.1 is two rules; each record shows only its own half (R1a B1). */
 const AFFLICT_12_1 = {
@@ -126,7 +126,7 @@ export const RECORDS = [
       'Each malefic sharing a sign with the lagna lord counts against; this is the first of the two conditions the verse names, read on its own. When counting from the Moon, the Moon itself is not counted as company.',
     sources: ['BPHS 12.1', 'BPHS 12.11'],
     shown: { 'BPHS 12.1': AFFLICT_12_1 },
-    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} In the Moon frame the Moon itself (the anchor) is not counted as company. Base facts: (1st lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. ${MOON_FRAME}`,
+    interpretation: `Aspect-rung 'afflicts', one match per natural malefic sharing the 1st lord's sign (12.1a 'sapāpo dehapaḥ', the lord of the body with a malefic). ${MALEFIC_BPHS} ${MALEFIC_BESIDE} In the Moon frame the Moon itself (the anchor) is not counted as company. Base facts: (1st lord, D1) then (malefic, D1), the lord first as the subject (decision-tables.md section 2.2 item 1); version 1 listed the malefic only. ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ personality: yoga
   {

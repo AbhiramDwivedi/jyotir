@@ -76,7 +76,7 @@
     },
     {
       "id": "rule.career.bhavesh.10th-lord-with-malefic@1",
-      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara promises gain when the tenth lord is joined with benefics, and otherwise the reverse (BPHS 21.4); we read a malefic beside it as that reverse.",
       "impact": "Your work may meet obstacles and ask for steady handling.",
       "status": "draft",
       "sourceRefs": [
@@ -147,7 +147,7 @@
     },
     {
       "id": "rule.career.karaka.with-malefic@1",
-      "text": "{Graha}, a karaka (significator) of work, shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16).",
+      "text": "{Graha}, a karaka (significator) of work, shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16).",
       "impact": "Your working life may meet some strain that asks for steady handling.",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.with-malefic@1", "verse:BPHS 11.16", "verse:BPHS 3.11"]

@@ -50,6 +50,7 @@ const RULE_ARGS = [
   'Companion',
   'companionKey',
   'companionNature',
+  'companionHow',
   'dignity',
   'house',
   'houseKind',
@@ -119,7 +120,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.(state|headline)$/, ['state']],
   [/^label\.stateAlts$/, ['state', 'alts']],
   [/^label\.outweighed$/, ['by']],
-  [/^label\.sameGraha\.[a-z]+$/, [...RULE_ARGS, 'by', 'byFamily', 'byHouse']],
+  [/^label\.sameGraha\.[a-z]+$/, [...RULE_ARGS, 'by', 'byFamily', 'byHouse', 'heading', 'byHow']],
   [/^label\.timeSensitive$/, ['alts']],
   [/^label\.timeNeeded\.[a-z]+$/, []],
   [/^label\.timeSensitiveInput\.[a-z]+$/, ['input', 'varga']],
@@ -166,6 +167,7 @@ const SAMPLE_RULE_ARGS = {
   Companion: 'Mercury',
   companionKey: 'Mercury',
   companionNature: 'mercury',
+  companionHow: 'joins',
   dignity: 'own',
   house: 'sixth',
   houseKind: 'none',
@@ -378,7 +380,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r3');
+    expect(cat.contentVersion).toBe('en@0.4.1-r5');
   });
 });
 

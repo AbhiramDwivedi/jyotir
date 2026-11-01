@@ -138,7 +138,7 @@
     },
     {
       "id": "rule.education.karaka.with-malefic@1",
-      "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with a malefic{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way.",
+      "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way.",
       "impact": "{grahaKey, select, Jupiter {Your capacity for knowledge may be held back at times.} Mercury {Your quickness in learning may be held back at times.} other {Your learning may be held back at times.}}",
       "status": "draft",
       "sourceRefs": [

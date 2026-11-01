@@ -34,7 +34,7 @@
     },
     {
       "id": "label.sameGraha.career",
-      "text": "{Graha} is also the lord of the tenth house{frame, select, D10 { of your dashamsa} moon { counted from your Moon} other {}}, so its condition is counted once, under that heading.",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the tenth house} karaka {is also a karaka of work} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the tenth house}}, so it is read under \"{heading}\" and not counted again here.",
       "status": "draft",
       "sourceRefs": []
     },

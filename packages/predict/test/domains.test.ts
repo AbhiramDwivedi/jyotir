@@ -69,7 +69,6 @@ const spec = (s: Partial<DomainSpec> & Pick<DomainSpec, 'domain' | 'table'>): Do
   houses: [1],
   karakas: [],
   karakaMode: 'ladder',
-  counting: 'subject-kind',
   frames: ['lagna'],
   vargottama: {},
   report: { bridgeRoles: {}, summaryByKaraka: false, moonOwnSignNote: false },
@@ -217,14 +216,12 @@ describe('section 2.4: several karakas judged one by one (per-karaka mode)', () 
 
 describe('section 2.2: a finding (subject, kind) counts once, in the highest input', () => {
   // Aries lagna: the 5th is Leo; Jupiter in Leo occupies the 5th and is the children karaka.
-  const CHILDREN = (counting: DomainSpec['counting']) =>
-    spec({
-      domain: 'children',
-      houses: [5],
-      karakas: ['Jupiter'],
-      counting,
-      table: table('children', { B: d1('bhava'), K: d1('karaka') }),
-    });
+  const CHILDREN = spec({
+    domain: 'children',
+    houses: [5],
+    karakas: ['Jupiter'],
+    table: table('children', { B: d1('bhava'), K: d1('karaka') }),
+  });
   const beneficIn5th = testRule({
     id: 'children.bhava.test-jupiter-in-5th',
     domain: 'children',
@@ -244,7 +241,7 @@ describe('section 2.2: a finding (subject, kind) counts once, in the highest inp
   const C: ChartSpec = { lagna: SIGN.Aries, planets: { Jupiter: { sign: SIGN.Leo } } };
 
   it('item 3: a lower match with the subject and kind of a higher one moves, naming it', () => {
-    const e = run(CHILDREN('subject-kind'), [beneficIn5th, karakaInTrikona], C);
+    const e = run(CHILDREN, [beneficIn5th, karakaInTrikona], C);
     const b = verdict(e, 'bhava');
     expect(b.state).toBe('n/a');
     expect(ids(b.countedUnder)).toEqual(['children.bhava.test-jupiter-in-5th']);
@@ -256,18 +253,12 @@ describe('section 2.2: a finding (subject, kind) counts once, in the highest inp
   });
 
   it('item 4: the same subject with another kind stays', () => {
-    const e = run(CHILDREN('subject-kind'), [beneficIn5th, karakaOwn], {
+    const e = run(CHILDREN, [beneficIn5th, karakaOwn], {
       lagna: SIGN.Aries,
       planets: { Jupiter: { sign: SIGN.Leo, dignity: 'own' } },
     });
     expect(verdict(e, 'bhava').state).toBe('favourable');
     expect(verdict(e, 'bhava').countedUnder).toBeUndefined();
-    expect(verdict(e, 'karaka').state).toBe('favourable');
-  });
-
-  it('base-fact mode (marriage, personality): only karaka matches move, so B stays', () => {
-    const e = run(CHILDREN('base-fact'), [beneficIn5th, karakaInTrikona], C);
-    expect(verdict(e, 'bhava').state).toBe('favourable');
     expect(verdict(e, 'karaka').state).toBe('favourable');
   });
 });
