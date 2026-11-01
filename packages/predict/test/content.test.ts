@@ -380,7 +380,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r4');
+    expect(cat.contentVersion).toBe('en@0.4.1-r5');
   });
 });
 

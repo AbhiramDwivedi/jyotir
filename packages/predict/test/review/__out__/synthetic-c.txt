@@ -258,4 +258,4 @@ The popular method does not find mangal dosha in your chart. The classical rule 
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).
 
-Content en@0.4.1-r4; as of 2026-10-20.
+Content en@0.4.1-r5; as of 2026-10-20.
