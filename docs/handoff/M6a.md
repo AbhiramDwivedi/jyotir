@@ -138,7 +138,7 @@ Left alone: `r2/review-fixes` (`agent-a3074357…`) and `C:\sw\horoscope-r1b`, w
 
 M6a.1 is the follow-up on the owner's decisions 1-10 on this report and on an independent review. It started from `069c70a`. The owner paused it while the Truss UI is fixed, and a new session resumes it from this section. Nothing is pushed.
 
-Items 2 and 3 were merged into `m6a/domains` at `9631d68`. The review fixes F1-F8 follow, in "M6a.1 follow-up" at the end of this file. `pnpm verify` is green on `worktree-agent-a5d0b9477f3c3a269` at `203e539` (2026-10-31, 8056 vitest tests and 35 pytest tests, plus format, lint, typecheck, depcruise, the web build and budget).
+Items 2 and 3 were merged into `m6a/domains` at `9631d68`. The review fixes F1-F8 and G1-G3 follow, in "M6a.1 follow-up" at the end of this file. `pnpm verify` is green on `worktree-agent-a5d0b9477f3c3a269` at `5ed295a` (2026-10-31, 8061 vitest tests and 35 pytest tests, plus format, lint, typecheck, depcruise, the web build and budget).
 
 | #   | Item                                                     | Status           | Where                                                                                                         |
 | --- | -------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -250,7 +250,7 @@ Two effects the owner expected did not appear on the nine charts, and no fixture
 2. Merge the branch into `m6a/domains`. It lacks only the test-only commits `fb4e529` and `1696e46`.
 3. Bump the content version `0.4.1-r3` → `0.4.1-r4` (`content/en/report.json`) and update the tests that pin it.
 4. Regenerate `__out__` (`pnpm --filter @jyotir/predict review`) and run `pnpm verify`.
-5. Add semantic fixtures for the two unobserved effects above.
+5. Add semantic fixtures for the two unobserved effects above. (The first is done, F5. ~~The second~~: superseded by F2, no fixture needed.)
 6. Clean up:
    - With the owner's agreement, remove the now-unused `'base-fact'` counting mode from `evaluate.ts` and `spec.ts`.
    - Fix the stale "marriage, personality today" comment on `KarakaMode` in `src/domain/spec.ts`.
@@ -287,4 +287,17 @@ These are on `worktree-agent-a5d0b9477f3c3a269`, from `9631d68`. `pnpm verify` i
 - **F5** (`7f7a0bd`): `V3/semantic/counting/venus-companion-1` covers the first unobserved effect: Venus as the 7th lord's benefic companion keeps its own dignity match under K. No marriage rule can make Venus a malefic companion.
 - **F7** (`0a3d888`): every same-graha counted-under line names the heading it is read under and how the planet stands there, e.g. "The Moon also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here." The dashamsa frame label is cut before its parenthetical note. All 53 such lines on the nine charts change wording only; m-gandhi marriage reads "Jupiter also occupies the seventh house…". New test for the aspect wording in `r1a.test.ts`.
 
-Still open: the second unobserved effect (marriage occupant matches move under bhavesh) has no fixture, and F2 now sends a no-role occupant to bhava instead. The owner decisions listed above remain open.
+~~Still open: the second unobserved effect (marriage occupant matches move under bhavesh) has no fixture~~: superseded by F2, no fixture needed (F2 sends a no-role occupant to bhava instead). The owner decisions listed above remain open.
+
+### M6a.1 follow-up (review fixes G1-G3)
+
+These follow F1-F8 on the same branch: `cd6ae49`, then the content bump to `en@0.4.1-r5` (`5ed295a`). `pnpm verify` is green at `5ed295a`: 8061 vitest tests and 35 pytest tests. Review-output changes against `69d9e2f`: 122 text lines on the nine charts (synthetic-b 30, synthetic-a-window 28, synthetic-a 16, m-gandhi 14, synthetic-c 14, indira-gandhi 12, tendulkar 8, tagore 6, nehru 3), mostly career and wealth, plus the version line on each.
+
+- **G1**: BPHS 3.11 'krūraḥ krūrayuto budhaḥ' makes Mercury cruel through its company, so a Mercury whose only malefic companion is the subject graha is no malefic beside it. `src/rules/common.ts` gains `maleficTo` and `besideHasNature`. They are used by career (10th lord, karaka), education karaka, children 5th lord, marriage 7th lord, wealth 2nd lord and 11th lord in trika, the health 6th-lord yoga and the lagna-lord twin. Bhava occupant and aspect rules still count such a Mercury, because the house is the subject (new fixture health `boundary-2`). Other fixtures: children `boundary-1` is now empty, plus `positive-3`; career karaka `positive-2` has one match; marriage gains `negative-2` and `positive-3`. Provenance interpretations cite the new `MALEFIC_BESIDE`. The Moon's nature depends only on paksha (`src/facts/nature.ts`), so company never changes it.
+  - m-gandhi marriage loses the family "Lord of the seventh, from the lagna: Challenging" (Mars with Mercury only). The summary sentence "At times married life may feel weighed down…" becomes "There may be some friction at home, which patience on both sides eases."
+  - synthetic-a-window marriage loses the family "Lord of the seventh, from the Moon: Depends on your exact birth time" (the Sun with Mercury only).
+  - No domain or row state moves. The `semantic-shared.test.ts` pins for those two families are moved on purpose.
+  - Lines removed: the Sun's karaka-of-work line with Mercury on every chart where they are joined (indira-gandhi, synthetic-a and its window, synthetic-c, tagore); the Sun 2nd-lord Mercury line (indira-gandhi, synthetic-a-window); m-gandhi Mars as 2nd lord and as 5th lord from the Moon with Mercury.
+  - Mercury's "in the company of" list leaves out the subject (synthetic-b: "in the company of Mars and Rahu" for the Sun).
+- **G2**: `career.karaka.with-malefic@1` and `education.karaka.with-malefic@1` name the companion, as F3 did ("Mercury, a karaka (significator) of work, shares a sign with Mars, a malefic."). The Mercury self-nature clause and its bridge go (m-gandhi, tagore, synthetic-a, -b, -c). The S4 bridge test now uses synthetic-b.
+- **G3**: the with-malefic texts name the malefic, about 50 lines. The wealth 2nd lord uses a new `companionHow` argument ("shares a sign with" / "is aspected by"). Known rough edges: an alternative group can read "is aspected by Mars, Saturn or the Sun, a malefic", and the children collapse line "shares its sign with more than one malefic" still names none.
