@@ -17,6 +17,7 @@ export const SEVENTH_LORD_OWN_OR_EXALTED: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
+  kind: 'dignity',
   precedence: 'dignity',
   direction: 'supports',
   provenanceRef: {

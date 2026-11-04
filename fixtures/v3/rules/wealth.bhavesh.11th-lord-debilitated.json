@@ -1,0 +1,79 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-debilitated@1",
+  "verse": "BPHS 22.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-debilitated/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "22.11 'nīcabhe': Saturn, the 11th lord, debilitated in Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Aries 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-debilitated/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Gemini is in a friend’s sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Gemini 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-debilitated/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Owner O3: Saturn in Leo, the Sun’s sign (an enemy), gives no match, because 22.11 names only debilitation.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Leo 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

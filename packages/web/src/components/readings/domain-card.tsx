@@ -6,6 +6,7 @@ import type {
   FindingLine,
   GlossaryEntry,
   Text,
+  TimingReport,
 } from '@jyotir/predict/src/api';
 import {
   familyLines,
@@ -15,6 +16,7 @@ import {
   type Segment,
 } from '../../lib/readings-model';
 import { Card, CardContent, CardHeader } from '../ui/card';
+import { Chevron } from '../ui/chevron';
 import { JumpLink } from '../ui/jump-link';
 import { Toggletip } from '../ui/toggletip';
 import { GlossaryText } from './glossary-text';
@@ -22,15 +24,23 @@ import { VerdictLabel } from './verdict';
 import { Why } from './why';
 import { t, tn } from '../../i18n';
 
+/**
+ * One domain, impact first (R2): the plain headline under the title and verdict badge, "What
+ * this means for you", for marriage "When"; the technical text (summary, family findings with
+ * their citations and Why? panels, the period reasons) behind closed chevrons.
+ */
 export function DomainCard({
   domain: d,
   glossary,
   timeExact,
+  timing,
 }: {
   domain: DomainReport;
   glossary: readonly GlossaryEntry[];
   /** False when the birth time is uncertain or unknown: link the uncertainty panel. */
   timeExact: boolean;
+  /** The domain's periods (marriage). */
+  timing?: TimingReport | undefined;
 }) {
   // predict marks each glossary term at its first use in the card (Text.terms)
   const segOf = (x: Text): readonly Segment[] => segmentsOf(x, glossary);
@@ -59,6 +69,9 @@ export function DomainCard({
             </>
           ) : null}
         </div>
+        <p className="font-serif text-xl leading-snug" data-testid="domain-headline">
+          {d.headline.text}
+        </p>
         {!timeExact || d.timeSensitive ? (
           <div
             className="flex flex-col gap-1 border-l-2 border-gold pl-3 text-sm"
@@ -81,26 +94,119 @@ export function DomainCard({
         ) : null}
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        <p className="text-base leading-relaxed" data-testid="domain-summary">
-          <GlossaryText segments={segOf(d.summary)} />
-        </p>
-        {d.mergeNote ? (
-          <p className="text-sm text-muted-foreground">
-            <GlossaryText segments={segOf(d.mergeNote)} />
+        <section aria-labelledby={`${headingId}-impact`} className="flex flex-col gap-1.5">
+          <h4 id={`${headingId}-impact`} className="font-serif text-lg font-semibold">
+            {t('readings.impactHeading')}
+          </h4>
+          <p className="text-base leading-relaxed" data-testid="domain-impact">
+            {d.impact.map((i) => i.text.text).join(' ')}
           </p>
-        ) : null}
-        {d.timeNeeded ? (
-          <p className="text-sm">
-            <GlossaryText segments={segOf(d.timeNeeded)} />
+        </section>
+        {timing ? <When timing={timing} glossary={glossary} headingId={headingId} /> : null}
+        <Chevron summary={t('readings.whyChevron')} testId="why-we-say">
+          <p className="text-sm text-muted-foreground" data-testid="overall-state">
+            {t('readings.overall', { state: d.stateLabel.text })}
           </p>
-        ) : null}
-        {d.families.map((f) =>
-          familyShown(f) ? (
-            <Family key={`${f.family}-${f.frame}`} family={f} segOf={segOf} />
-          ) : null,
-        )}
+          <p className="text-base leading-relaxed" data-testid="domain-summary">
+            <GlossaryText segments={segOf(d.summary)} />
+          </p>
+          {d.mergeNote ? (
+            <p className="text-sm text-muted-foreground">
+              <GlossaryText segments={segOf(d.mergeNote)} />
+            </p>
+          ) : null}
+          {d.timeNeeded ? (
+            <p className="text-sm">
+              <GlossaryText segments={segOf(d.timeNeeded)} />
+            </p>
+          ) : null}
+          {d.families.map((f) =>
+            familyShown(f) ? (
+              <Family key={`${f.family}-${f.frame}`} family={f} segOf={segOf} />
+            ) : null,
+          )}
+          {timing?.none ? (
+            <p className="text-sm" data-testid="periods-none">
+              <GlossaryText segments={segmentsOf(timing.none, glossary)} />
+            </p>
+          ) : null}
+        </Chevron>
       </CardContent>
     </Card>
+  );
+}
+
+/**
+ * "When": the periods in plain words (current and next shown), then behind a chevron the later
+ * ones and the full list with each period's reasons and Why?.
+ */
+function When({
+  timing,
+  glossary,
+  headingId,
+}: {
+  timing: TimingReport;
+  glossary: readonly GlossaryEntry[];
+  headingId: string;
+}) {
+  const seg = (x: Text) => segmentsOf(x, glossary);
+  const shown = timing.when.filter((w) => w.shown);
+  const later = timing.when.filter((w) => !w.shown);
+  return (
+    <section aria-labelledby={`${headingId}-when`} className="flex flex-col gap-2">
+      <h4 id={`${headingId}-when`} className="font-serif text-lg font-semibold">
+        {t('readings.when')}
+      </h4>
+      {timing.whenNone ? (
+        <p className="text-base" data-testid="when-none">
+          {timing.whenNone.text}
+        </p>
+      ) : null}
+      {shown.length > 0 ? (
+        <ul className="flex flex-col gap-1.5" data-testid="when">
+          {shown.map((w) => (
+            <li key={w.startUtc + w.direction} className="text-base" data-testid="when-line">
+              {w.text.text}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {timing.lines.length > 0 ? (
+        <Chevron summary={t('readings.periodsChevron')} testId="periods">
+          {later.length > 0 ? (
+            <ul className="flex flex-col gap-1.5" data-testid="when-later">
+              {later.map((w) => (
+                <li key={w.startUtc + w.direction} className="text-base" data-testid="when-line">
+                  {w.text.text}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {timing.intro ? (
+            <p className="text-base leading-relaxed" data-testid="periods-intro">
+              <GlossaryText segments={seg(timing.intro)} />
+            </p>
+          ) : null}
+          <ul className="flex flex-col gap-3">
+            {timing.lines.map((l, i) => (
+              <li
+                key={i}
+                className="print-avoid border-l-2 border-border pl-3"
+                data-testid="period"
+              >
+                <p className="text-base leading-relaxed">
+                  <GlossaryText segments={seg(l.text)} />
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  <GlossaryText segments={seg(l.why)} />
+                </p>
+                <Why ruleKey={l.ruleKey} locator={l.locator} />
+              </li>
+            ))}
+          </ul>
+        </Chevron>
+      ) : null}
+    </section>
   );
 }
 
@@ -122,6 +228,11 @@ function Family({
           {f.stateLabel.text}
         </span>
       </h4>
+      {f.stateNote ? (
+        <p className="text-sm text-muted-foreground" data-testid="state-note">
+          <GlossaryText segments={segOf(f.stateNote)} />
+        </p>
+      ) : null}
       {deciding.length > 0 || f.notes.length > 0 || f.unevaluatedLabels.length > 0 ? (
         <ul className="flex flex-col gap-3" data-testid="deciding-lines">
           {deciding.map((l, li) => (

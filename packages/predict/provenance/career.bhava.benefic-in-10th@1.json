@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.bhava.benefic-in-10th@1",
+  "family": "bhava",
+  "domain": "career",
+  "frames": ["lagna", "moon", "D10"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "782-783",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "normalisation": "E-text verbatim (lines 782-783): «यो यो श्भुऐ\\!र्युतो दृष्टो भावो वा पतिदृष्टयुक् युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः १४». e-text 'श्भुऐ\\!र्युतो' read as 'शुभैर्युतो'",
+      "uncertainReadings": [
+        "the avastha names 'युवा प्रवृद्धो राज्यस्थः कुमारो' are not used by any rule",
+        "'पतिदृष्टयुक्' read as 'aspected by or joined with its lord'",
+        "'राज्यस्थः' read as 'placed in the 10th (rājya, the house of kingship)'; it stands among the avastha names, so it could also be one of them"
+      ],
+      "translationEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord, or whose lord is youthful, mature, placed in the 10th (rājya) or adolescent —",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "784-786",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "normalisation": "E-text verbatim (lines 784-786): «तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः यद्यद् भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः १५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "— by virtue of that aspect the wise declare the well-being of that house. Whatever house lord is \"destroyed\", or joined with the lords of the trika houses (6, 8, 12) and the like —",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "776-777",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "11"
+      },
+      "verseSa": "राज्यं चाकाशवृत्तिं च मानं चैव पितुस्तथा । प्रवासस्य ऋणस्यापि व्योमस्थानान्निरीक्षणम् ॥",
+      "normalisation": "E-text verbatim (lines 776-777): «राज्यं चाकाशंवृत्तिं च मानं चैव पितुस्तथा प्रवासस्य ऋणस्यापि व्योमस्थानान्निरीक्षणम्». e-text 'चाकाशंवृत्तिं' read as 'चाकाशवृत्तिं'; daṇḍas added",
+      "uncertainReadings": [
+        "'चाकाशवृत्तिं' (ākāśa-vṛtti, 'sky-livelihood', perhaps an elevated occupation) is an emendation of the e-text 'चाकाशंवृत्तिं'"
+      ],
+      "translationEn": "Rulership, livelihood [ākāśa-vṛtti, uncertain] and honour, likewise of the father, of living abroad and of debt: let one examine these from the 10th house (vyoma).",
+      "translationShownEn": "Rulership, livelihood and honour: let one examine these from the 10th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "408-409",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 6,
+        "verse": "13"
+      },
+      "verseSa": "दशमांशाः स्वतश्चौजे युग्मे तन्नवमात् स्मृताः । दश पूर्वादिदिक्पाला इन्द्राग्नियमराक्षसाः ॥",
+      "normalisation": "E-text verbatim (lines 408-409): «दशमांशाः स्वतश्चौजे युग्म तन्नवमात् स्मृताः दश पूर्वादिदिक्पाला इन्द्राऽग्नियमराक्षसाः». e-text 'युग्म' read as 'युग्मे'; 'इन्द्राऽग्नि' written 'इन्द्राग्नि'; daṇḍas added",
+      "uncertainReadings": [
+        "'युग्म' read as the locative 'युग्मे' (the verse's sense is the even sign)"
+      ],
+      "translationEn": "The daśāṃśas in an odd sign are [counted] from the sign itself; in an even sign, from the 9th from it. The ten guardians of the directions from the east [are their deities]: Indra, Agni, Yama, the Rākṣasa, …",
+      "translationShownEn": "The daśāṃśas in an odd sign are [counted] from the sign itself; in an even sign, from the 9th from it.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "512",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "normalisation": "E-text verbatim (lines 512): «नवमांशे कलत्राणां दशमांशे महत्फलम्». daṇḍa added; no letters changed",
+      "uncertainReadings": [
+        "the verb is carried over from 7.2 ('चिन्तनं ... सप्तमांशके'): '[the consideration] of wives in the navamsha'"
+      ],
+      "translationEn": "In the navamsha [is the consideration] of wives; in the dashamsha, of great results.",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match per natural benefic occupying the 10th house of the frame (11.14 'yo yo śubhair yuto … bhāvo'; 11.15 declares the house's well-being). BPHS 11.11 gives the 10th rulership, livelihood (ākāśa-vṛtti, uncertain) and honour; its father, living abroad and debt are not used. Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. The nature is always judged in D1, also in the D10 frame. Base fact: (occupant, varga of the frame). Supports-only: malefics in the 10th count only inside career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1 (21.18). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. The D10 frame is an interpretation of BPHS 7.3 (daśāṃśe mahat phalam, \"in the daśāṃśa, the great result\"; BPHS 6.13 gives how the D10 signs are counted): the text does not say career, and no D10 judging rules are located (OQ-DT-16). The same house, lord and occupants are read in the D10 chart.",
+  "noteEn": "Each natural benefic in your tenth house, the house of work and standing, counts in favour. It is read from the lagna, from the Moon and in the tenth-part chart. Whether a planet is a benefic is always judged in the birth chart.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.bhava.benefic-in-10th/positive-1",
+    "V3/rules/career.bhava.benefic-in-10th/positive-2",
+    "V3/rules/career.bhava.benefic-in-10th/negative-1",
+    "V3/rules/career.bhava.benefic-in-10th/negative-2",
+    "V3/rules/career.bhava.benefic-in-10th/boundary-1",
+    "V3/rules/career.bhava.benefic-in-10th/boundary-2",
+    "V3/rules/career.bhava.benefic-in-10th/boundary-3",
+    "V3/rules/career.bhava.benefic-in-10th/positive-3",
+    "V3/rules/career.bhava.benefic-in-10th/positive-4",
+    "V3/rules/career.bhava.benefic-in-10th/negative-3",
+    "V3/rules/career.bhava.benefic-in-10th/boundary-4",
+    "V3/rules/career.bhava.benefic-in-10th/independent-1"
+  ],
+  "independentFixture": "V3/rules/career.bhava.benefic-in-10th/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

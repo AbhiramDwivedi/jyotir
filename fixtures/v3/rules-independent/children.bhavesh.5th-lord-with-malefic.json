@@ -1,0 +1,141 @@
+{
+  "rule": "children.bhavesh.5th-lord-with-malefic@1",
+  "verse": "11.15-16 by analogy (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Spec 14.2: 'with' = in the same sign. Gemini lagna, 5th = Libra, lord Venus. Venus at Capricorn 10 shares the sign with Saturn (Capricorn 20), a malefic: one match with base facts {Venus, Saturn}. Jupiter is in Cancer, Mars in Aries.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Leo 5",
+          "Mars": "Aries 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Capricorn 20",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Association is conjunction (the same sign), not aspect. Venus is in Capricorn with Jupiter (a benefic). Saturn is in the next sign back (Sagittarius) and Mars in Libra aspects Capricorn (4th aspect) but neither shares the sign: no match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Leo 5",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Capricorn 15",
+          "Venus": "Capricorn 10",
+          "Saturn": "Sagittarius 20",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with a cruel graha is cruel. Venus in Capricorn shares the sign with Mars (malefic) and Mercury; Mercury is joined with Mars so is malefic too: two matches, {Venus, Mars} and {Venus, Mercury}. Sun (Gemini 5) is far from Mercury, so no combustion matters here.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Leo 5",
+          "Mars": "Capricorn 20",
+          "Mercury": "Capricorn 25",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Venus"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 the waning Moon is cruel. Sun at Gemini 5 (65), Moon at Capricorn 20 (290): 225 degrees ahead, waning (krishna paksha). The Moon shares Capricorn with Venus, the 5th lord: afflicts, base facts {Venus, Moon}.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Gemini 5",
+          "Moon": "Capricorn 20",
+          "Mars": "Aries 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Same sign as the previous case but the Moon is waxing: Sun at Sagittarius 5 (245), Moon at Capricorn 20 (290), 45 degrees ahead. A waxing Moon is benefic, so a benefic company: nothing fires.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Sagittarius 5",
+          "Moon": "Capricorn 20",
+          "Mars": "Aries 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Scorpio 10",
+          "Rahu": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

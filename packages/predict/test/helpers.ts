@@ -25,8 +25,15 @@ import type {
   Precedence,
   RuleMatch,
 } from '@jyotir/engine';
-import type { FactsSource, FactsView, Insufficient, Rule } from '../src/index.js';
-import { matchOf } from '../src/index.js';
+import type {
+  DomainSpec,
+  FactsSource,
+  FactsView,
+  Insufficient,
+  Rule,
+  RuleKind,
+} from '../src/index.js';
+import { DOMAIN_SPECS, matchOf } from '../src/index.js';
 
 export const utc = (s: string): IsoUtc => s as IsoUtc;
 const deg = (n: number): Degrees => n as Degrees;
@@ -66,6 +73,16 @@ export interface ChartSpec {
   /** Moon segments over the window (overrides planets.Moon). */
   readonly moon?: readonly Seg<PlanetSpec>[];
   readonly d9?: { readonly lagna?: SignIndex; readonly signs?: Partial<Record<Graha, SignIndex>> };
+  /** D10 segments over the window (a time-sensitive varga, owner O8); absent: no D10. */
+  readonly d10?: readonly Seg<{
+    readonly lagna: SignIndex;
+    readonly signs?: Partial<Record<Graha, SignIndex>>;
+  }>[];
+  /** D7 segments over the window (a time-sensitive varga, owner O8); absent: no D7. */
+  readonly d7?: readonly Seg<{
+    readonly lagna: SignIndex;
+    readonly signs?: Partial<Record<Graha, SignIndex>>;
+  }>[];
   readonly aspects?: readonly Aspect[];
   readonly paksha?: Paksha;
   readonly window?: readonly [string, string];
@@ -223,10 +240,47 @@ export function chart(spec: ChartSpec): FactsSource {
     },
     ...(lagnaSegs ? { lagnaFrame: lagnaSegs } : {}),
     planets,
-    vargas: { D9: segmented(undefined, d9, window) },
+    vargas: {
+      D9: segmented(undefined, d9, window),
+      ...(spec.d7
+        ? {
+            D7: segmented(
+              spec.d7.map((s) => ({ ...s, value: d10Chart(s.value, base, 'D7') })),
+              d10Chart({ lagna: SIGN.Aries }, base, 'D7'),
+              window,
+            ),
+          }
+        : {}),
+      ...(spec.d10
+        ? {
+            D10: segmented(
+              spec.d10.map((s) => ({ ...s, value: d10Chart(s.value, base) })),
+              d10Chart({ lagna: SIGN.Aries }, base),
+              window,
+            ),
+          }
+        : {}),
+    },
     aspects: segmented(undefined, spec.aspects ?? [], window),
     conjunctions: segmented(undefined, [], window),
     paksha: segmented(undefined, spec.paksha ?? 'shukla', window),
+  };
+}
+
+function d10Chart(
+  v: { readonly lagna: SignIndex; readonly signs?: Partial<Record<Graha, SignIndex>> },
+  base: (g: Graha) => PlanetSpec,
+  varga: 'D7' | 'D10' = 'D10',
+): VargaChart {
+  return {
+    varga,
+    lagnaSign: v.lagna,
+    signs: Object.fromEntries(GRAHAS.map((g) => [g, v.signs?.[g] ?? base(g).sign])) as Record<
+      Graha,
+      SignIndex
+    >,
+    vargottama: [],
+    margins: {},
   };
 }
 
@@ -240,11 +294,32 @@ export interface TestRuleSpec {
   readonly family: FamilyId;
   readonly frames?: NonEmpty<Frame>;
   readonly precedence: Precedence;
+  /**
+   * Section 2.2 kind. Default: 'combination' for a yoga, else by rung: exception 'combustion',
+   * dignity 'dignity', placement 'placement', aspect 'placement' for bhava, else 'association'.
+   */
+  readonly kind?: RuleKind;
   readonly direction?: 'supports' | 'afflicts' | 'modifies';
   readonly exceptionOf?: string;
+  readonly house?: HouseNumber;
+  readonly karaka?: Graha;
   readonly domain?: Rule['domain'];
   /** Return base facts when the rule fires, null when not, or Insufficient. */
   readonly fire: (v: FactsView, frame: Frame) => NonEmpty<BaseFact> | null | Insufficient;
+}
+
+function defaultKind(s: TestRuleSpec): RuleKind {
+  if (s.family === 'yoga') return 'combination';
+  switch (s.precedence) {
+    case 'exception':
+      return 'combustion';
+    case 'dignity':
+      return 'dignity';
+    case 'placement':
+      return 'placement';
+    default:
+      return s.family === 'bhava' ? 'placement' : 'association';
+  }
 }
 
 /** A schematic rule for tests; its id is test-only and never enters the production catalogue. */
@@ -254,6 +329,9 @@ export function testRule(s: TestRuleSpec): Rule {
     version: 1,
     domain: s.domain ?? 'marriage',
     family: s.family,
+    ...(s.house !== undefined ? { house: s.house } : {}),
+    ...(s.karaka !== undefined ? { karaka: s.karaka } : {}),
+    kind: s.kind ?? defaultKind(s),
     frames: s.frames ?? (['lagna'] as NonEmpty<Frame>),
     direction: s.direction ?? 'supports',
     provenanceRef: { ruleId: s.id, ruleVersion: 1, ...TEST_PROVENANCE },
@@ -301,4 +379,28 @@ export function m(
   return precedence === 'exception'
     ? { ...common, precedence, exceptionOf: opts.exceptionOf ?? '' }
     : { ...common, precedence };
+}
+
+/**
+ * The table input a vargottama fixture tests: the input whose `spec.vargottama` ref is the
+ * fixture's rule (file.rule, `<id>@<version>`), so wealth.bhavesh.11th-lord-vargottama@1 reads
+ * the L11 input, the bhavesh verdict with house 11. A fixture names its input only by its rule.
+ */
+export function vargottamaInput(
+  file: { readonly rule: string },
+  specs: readonly DomainSpec[] = DOMAIN_SPECS,
+): { readonly spec: DomainSpec; readonly family: FamilyId; readonly house?: HouseNumber } {
+  for (const spec of specs)
+    for (const [sym, ref] of Object.entries(spec.vargottama)) {
+      if (`${ref.ruleId}@${String(ref.ruleVersion)}` !== file.rule) continue;
+      const inp = spec.table.inputs[sym];
+      if (inp?.kind !== 'd1') throw new Error(`${file.rule}: input ${sym} is not a d1 input`);
+      const housed = (inp.family === 'bhava' || inp.family === 'bhavesh') && spec.houses.length > 1;
+      return {
+        spec,
+        family: inp.family,
+        ...(housed ? { house: inp.house ?? spec.houses[0] } : {}),
+      };
+    }
+  throw new Error(`no domain registers vargottama rule ${file.rule}`);
 }

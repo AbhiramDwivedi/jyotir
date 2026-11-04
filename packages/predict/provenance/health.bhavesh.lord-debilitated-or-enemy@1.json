@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.bhavesh.lord-debilitated-or-enemy@1",
+  "family": "bhavesh",
+  "domain": "health",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "794-795",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "2"
+      },
+      "verseSa": "लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 794-795): «लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् श्भुआः\\! केन्द्रत्रिकोणस्था सर्वरोगहराः स्मृताः २». e-text 'श्भुआः\\!' read as 'शुभाः'",
+      "uncertainReadings": [],
+      "translationEn": "The lagna lord combust, in debilitation, or in an enemy’s sign causes illness. Benefics placed in kendras and trikonas are held to remove all illness.",
+      "translationShownEn": "The lagna lord combust, in debilitation, or in an enemy’s sign …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Health twin of personality.bhavesh.lord-debilitated-or-enemy@1 (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. Dignity-rung 'afflicts' when the 1st lord of the frame is debilitated or in an enemy's sign (12.2 'nīce śatrubhe'). The verse's result ('rogakṛd', causes illness) is rendered only as a tendency (plan section 2). Base fact: (lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "Parashara counts a lagna lord so placed against the body. We read it only as a tendency to need more care, never as a diagnosis.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.bhavesh.lord-debilitated-or-enemy/positive-1",
+    "V3/rules/health.bhavesh.lord-debilitated-or-enemy/negative-1",
+    "V3/rules/health.bhavesh.lord-debilitated-or-enemy/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

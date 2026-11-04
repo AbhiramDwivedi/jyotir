@@ -1,0 +1,92 @@
+{
+  "rule": "wealth.karaka.dasha-of-jupiter@1",
+  "verse": "BPHS 32.34",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.34 and 70.3a: Jupiter, the karaka, neither owns nor occupies the 2nd or 11th here, so its period is labelled karaka only.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": ["karaka"],
+            "karakaOnly": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury is not a karaka of wealth, so its mahadasha is not a window of this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.dasha-of-jupiter/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Taurus occupies the 2nd and is the karaka: one line with both roles, not karaka only.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Taurus 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": ["occupies", "karaka"],
+            "karakaOnly": false
+          }
+        ]
+      }
+    }
+  ]
+}

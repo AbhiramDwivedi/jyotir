@@ -131,7 +131,7 @@ export const EXCEPTION_RULES: readonly ExceptionRule[] = [
         ? undefined
         : {
             unevaluated:
-              'needs the strength (balitva) of the Moon-navamsa lords, which is not computed before Shadbala (M5)',
+              'it needs the strength (balitva) of the Moon-navamsa lords, which this site does not yet weigh',
           },
   },
   {
@@ -166,7 +166,7 @@ export const EXCEPTION_RULES: readonly ExceptionRule[] = [
     source: MC_6_33,
     test: ({ g, b }) => {
       if (g.moonNavamsa === undefined || b.moonNavamsa === undefined)
-        return { unevaluated: "needs both partners' Moon navamsa sign" };
+        return { unevaluated: "it needs both partners' Moon navamsa sign" };
       const gl = SIGN_LORDS[g.moonNavamsa] ?? 'Sun';
       const bl = SIGN_LORDS[b.moonNavamsa] ?? 'Sun';
       return lordsFriendly(gl, bl)

@@ -1,0 +1,90 @@
+{
+  "rule": "health.karaka.dasha-of-sun@1",
+  "verse": "BPHS 70.1",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "70.1 'raveḥ phalam': the Sun's period activates health as the karaka only (it neither rules nor occupies the lagna); in the 3rd it afflicts.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "afflicts",
+            "reasons": ["karaka"],
+            "karakaOnly": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "The Sun in the lagna, debilitated: occupies and karaka, one line, not karaka-only; a kendra place (+) against weakness and a malefic in the 1st (-) is mixed.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "mixed",
+            "reasons": ["occupies", "karaka"],
+            "karakaOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury is neither the Sun nor related to the lagna: its period does not carry the Sun rule.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Sun in Cancer, the 10th (a kendra, +) against its role as a functional malefic: mixed, karaka only.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "mixed",
+            "reasons": ["karaka"],
+            "karakaOnly": true
+          }
+        ]
+      }
+    }
+  ]
+}

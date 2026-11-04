@@ -1,0 +1,184 @@
+{
+  "rule": "children.bhavesh.5th-lord-with-malefic@1",
+  "verse": "BPHS 11.15",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.15-16 by analogy: Saturn, a malefic, in Mars's sign Virgo; base facts [Mars, Saturn].",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Virgo 20",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars alone in Virgo: Cancer lagna 10 (5th Scorpio, lord Mars; D7 lagna Pisces, D7 5th Cancer, lord Moon), quiet: the 5th is empty and no benefic aspects it, Mars in Virgo (3rd), Jupiter in Leo, nothing in the 5th from Jupiter (Sagittarius), waxing Moon in Libra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter, a benefic, with Mars is not a malefic company.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Virgo 20",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 'krūraḥ krūrayuto budhaḥ': Mercury is cruel only through a cruel companion; joined by Mars alone, it is cruel through the 5th lord itself and is no malefic beside it.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "'With' is the same sign: Saturn in the next sign (Libra) is not with Mars.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.11: Moon-frame 5th lord Saturn (Libra); Rahu in Libra joins it.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Rahu", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-with-malefic/positive-3",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mars, Mercury and Saturn in Virgo. Saturn makes Mercury cruel apart from Mars, so both Saturn and Mercury are malefics beside the 5th lord.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Virgo 25",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

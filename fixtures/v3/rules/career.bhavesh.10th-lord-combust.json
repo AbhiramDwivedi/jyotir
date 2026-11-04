@@ -1,0 +1,111 @@
+{
+  "rule": "career.bhavesh.10th-lord-combust@1",
+  "verse": "BPHS 21.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: combustion read as loss of strength under 21.3a. The Moon (10th lord) at Sagittarius 25, 5 deg from the Sun (orb 12).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon is 62 deg from the Sun.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge: the Moon at Capricorn 3 is 13 deg from the Sun at Sagittarius 20; the orb is 12.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Capricorn 3"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Combustion is by degrees, not by sign: the Moon at Capricorn 1 is 11 deg from the Sun in Sagittarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Capricorn 1"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Scorpio lagna: the 10th lord is the Sun itself, which cannot be combust.",
+      "chart": {
+        "base": "career",
+        "set": {},
+        "lagna": "Scorpio 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-combust/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th lord from the Moon is Mars; Mars at Sagittarius 25 is 5 deg from the Sun (orb 17).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

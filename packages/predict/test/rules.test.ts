@@ -6,21 +6,21 @@
 import { describe, expect, it } from 'vitest';
 import type { RuleMatch } from '@jyotir/engine';
 import {
-  MARRIAGE,
-  PERSONALITY,
+  DOMAIN_SPECS,
+  DOMAIN_TIMING_RULES,
   RULES,
-  TIMING_RULES,
   evaluateDomain,
   factsView,
   MANGAL_POPULAR,
   isInsufficient,
-  marriageTiming,
+  periodLines,
   popularMangal,
   ruleKey,
   snapshotAt,
 } from '../src/index.js';
 import { FIXTURE_FILES, INDEPENDENT2_FILES, INDEPENDENT_FILES, chartOf } from './fixtures/load.js';
 import type { ExpectedMatch, FixtureCase, FixtureFile } from './fixtures/load.js';
+import { vargottamaInput } from './helpers.js';
 import { positionsChart } from './positions.js';
 
 const norm = (ms: readonly ExpectedMatch[]) =>
@@ -76,11 +76,12 @@ function runRule(file: FixtureFile, c: FixtureCase): void {
 
 function runVargottama(file: FixtureFile, c: FixtureCase): void {
   if (typeof c.expect !== 'object' || !('match' in c.expect)) throw new Error('needs `match`');
-  const [domain, family] = file.rule.split('.');
-  const spec = domain === 'marriage' ? MARRIAGE : PERSONALITY;
+  const { spec, family, house } = vargottamaInput(file);
   const r = evaluateDomain(spec, RULES, positionsChart(chartOf(c)));
   if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
-  const v = r.value.verdict.families.find((x) => x.family === family && x.frame === 'lagna');
+  const v = r.value.stated.families.find(
+    (x) => x.family === family && x.frame === 'lagna' && x.house === house,
+  );
   const all = [...(v?.because ?? []), ...(v?.countedUnder ?? []), ...(v?.overriddenBy ?? [])];
   const hit = all.filter((m) => ruleKey(m) === file.rule);
   expect(hit.length > 0, 'vargottama match').toBe(c.expect.match);
@@ -100,14 +101,24 @@ function runTiming(file: FixtureFile, c: FixtureCase): void {
     'present' in c.expect
   )
     throw new Error('needs windows');
-  const t = marriageTiming(positionsChart(chartOf(c)));
+  const spec = DOMAIN_SPECS.find((s) => s.timing?.rules.some((r) => r.key === file.rule))?.timing;
+  if (!spec) throw new Error(`no domain has timing rule ${file.rule}`);
+  const t = periodLines(positionsChart(chartOf(c)), spec);
   const mine = t.windows.filter((w) => w.ruleIds.includes(file.rule));
   if (c.expect.none) expect(mine).toEqual([]);
   for (const w of c.expect.windows ?? []) {
     const hit = mine.find((x) => x.period.level === w.level && x.period.lord === w.lord);
     expect(hit, `${w.level} ${w.lord}`).toBeDefined();
     if (w.direction) expect(hit?.direction).toBe(w.direction);
+    // `reasons` are the activations, in the order owns, occupies, karaka (section 10.3).
     if (w.reasons) expect(hit?.activates).toEqual(w.reasons);
+    // One line per lord listing every role: the rule keys of all its roles, in order.
+    if (w.ruleIds) expect(hit?.ruleIds).toEqual(w.ruleIds);
+    if (w.roles) expect(hit?.roles).toEqual(w.roles);
+    if (w.karakaOnly !== undefined) expect(hit?.karakaOnly).toBe(w.karakaOnly);
+    if (w.caution !== undefined) expect(hit?.caution).toBe(w.caution);
+    // ...and no second line for the same period.
+    expect(t.windows.filter((x) => x.period === hit?.period).length, 'one line per lord').toBe(1);
   }
   for (const w of c.expect.absent ?? [])
     expect(mine.some((x) => x.period.level === w.level && x.period.lord === w.lord)).toBe(false);
@@ -162,10 +173,10 @@ describe('fixture coverage', () => {
   it('every production rule, vargottama ref and timing rule has a fixture file', () => {
     const keys = new Set(FIXTURE_FILES.map((f) => f.rule));
     for (const r of RULES) expect(keys, r.id).toContain(`${r.id}@${String(r.version)}`);
-    for (const spec of [MARRIAGE, PERSONALITY])
+    for (const spec of DOMAIN_SPECS)
       for (const ref of Object.values(spec.vargottama))
         expect(keys).toContain(`${ref.ruleId}@${String(ref.ruleVersion)}`);
-    for (const t of TIMING_RULES) expect(keys).toContain(t.key);
+    for (const t of DOMAIN_TIMING_RULES) expect(keys).toContain(t.key);
     expect(keys).toContain(`${MANGAL_POPULAR}@1`);
   });
   it('fixture files are named after their rule id', () => {

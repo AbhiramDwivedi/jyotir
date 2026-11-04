@@ -11,7 +11,7 @@ import { describe, expect, it } from 'vitest';
 import type { Rule } from '../src/index.js';
 import { RULES, formatLocator } from '../src/index.js';
 import { execFileSync } from 'node:child_process';
-import { MANGAL_POPULAR, MARRIAGE, PERSONALITY, TIMING_RULES } from '../src/index.js';
+import { DOMAIN_SPECS, DOMAIN_TIMING_RULES, MANGAL_POPULAR } from '../src/index.js';
 import { FIXTURE_CASES } from './fixtures/load.js';
 import { lintProblems, sentences } from './lint.js';
 import { repoFile } from './spec-text.js';
@@ -81,6 +81,26 @@ describe('provenance records', () => {
     expect([...records.keys()]).toContain('marriage.bhavesh.7th-lord-own-or-exalted@1');
   });
 
+  it('V18: a record citing BPHS 24.109-120 stays draft and says the e-text was not checked in print', () => {
+    const cites = [...records.values()].filter((r) =>
+      r.sources.some((s) => {
+        const v = Number.parseInt(s.locator.verse, 10);
+        return (
+          s.text.startsWith('Brihat Parashara') && s.locator.chapter === 24 && v >= 109 && v <= 120
+        );
+      }),
+    );
+    expect(cites.map((r) => r.rule).sort()).toEqual([
+      'career.bhavesh.10th-lord-in-dusthana@1',
+      'career.bhavesh.10th-lord-in-good-house@1',
+      'education.bhava.10th-lord-in-5th@1',
+    ]);
+    for (const r of cites) {
+      expect(r.review.status, r.rule).toBe('draft');
+      expect(r.noteEn, r.rule).toContain('e-text only; printed edition not checked');
+    }
+  });
+
   it.each([...records.entries()])('%s validates against provenance.schema.json', (_f, rec) => {
     const ok = validate(rec);
     expect(ok, ajv.errorsText(validate.errors)).toBe(true);
@@ -119,24 +139,22 @@ describe('provenance records', () => {
       { encoding: 'utf8' },
     );
     expect(out).toMatch(/up to date/);
-  });
+  }, 60_000); // spawns node; heavy: past the 5 s default under whole-suite load
 
   it('every record belongs to a production rule, a vargottama ref, a timing rule or the popular block', () => {
     const owners = new Set<string>([
       ...RULES.map((r) => `${r.id}@${String(r.version)}`),
-      ...[MARRIAGE, PERSONALITY].flatMap((s) =>
+      ...DOMAIN_SPECS.flatMap((s) =>
         Object.values(s.vargottama).map((v) => `${v.ruleId}@${String(v.ruleVersion)}`),
       ),
-      ...TIMING_RULES.map((t) => t.key),
+      ...DOMAIN_TIMING_RULES.map((t) => t.key),
       `${MANGAL_POPULAR}@1`,
     ]);
     expect([...records.keys()].filter((k) => !owners.has(k))).toEqual([]);
   });
 
   it.each(
-    [MARRIAGE, PERSONALITY].flatMap((s) =>
-      Object.values(s.vargottama).map((v) => [v.ruleId, v] as const),
-    ),
+    DOMAIN_SPECS.flatMap((s) => Object.values(s.vargottama).map((v) => [v.ruleId, v] as const)),
   )('vargottama ref %s has a record that agrees with it', (_id, ref) => {
     const rec = records.get(`${ref.ruleId}@${String(ref.ruleVersion)}`);
     expect(rec).toBeDefined();
@@ -147,7 +165,7 @@ describe('provenance records', () => {
     expect(rec.direction).toBe('supports');
   });
 
-  it.each(TIMING_RULES.map((t) => [t.key, t] as const))(
+  it.each(DOMAIN_TIMING_RULES.map((t) => [t.key, t] as const))(
     'timing rule %s has a record that agrees with it',
     (key, t) => {
       const rec = records.get(key);
@@ -281,5 +299,127 @@ describe('reader text of the Why? panel', () => {
     ])
       expect(whyTextProblems(bad), bad).not.toEqual([]);
     expect(whyTextProblems('The verse can be read two ways; we follow the first.')).toEqual([]);
+  });
+});
+
+/**
+ * R1a B1: what the Why? panel shows. Each source carries translationShownEn (only the clause the
+ * rule uses) and the reader files under provenance-reader/ carry nothing else of the verse; no
+ * shown text or note states or hints at death, killing, widowhood, longevity, a sickly spouse or
+ * several spouses (plan section 2).
+ */
+const SENSITIVE: readonly RegExp[] = [
+  /\b(death|deaths|die|dies|dying|dead|kill\w*|widow\w*|longevity|long-lived|lifespan|fatal|maraka\w*|destroy\w*)\b/i,
+  /\bsickly\b/i,
+  /\b(several|many|more than one) (wives|husbands|spouses)\b/i,
+  /\bfear of\b/i,
+  /\bno bodily happiness\b/i,
+];
+/** Notes that only point at an out-of-policy clause ("what it says of the husband"). */
+const HINTS: readonly RegExp[] = [
+  /\bwhat (it|the verse|the verses) says? of the (husband|wife|spouse)\b/i,
+  /\bharm to the (husband|wife|spouse)\b/i,
+  /\bharsher outcomes?\b/i,
+  /\bon principle\b/i,
+  /\bleft out\b/i,
+  /\b(husband|wife|wives)\b/i,
+];
+
+export function sensitiveProblems(text: string, note = false): string[] {
+  return [...SENSITIVE, ...(note ? HINTS : [])]
+    .filter((re) => re.test(text))
+    .map((re) => `sensitive ${String(re)}`);
+}
+
+interface ReaderRecord_ {
+  rule: string;
+  sources: { translationShownEn: string; omitted?: boolean; [k: string]: unknown }[];
+  noteEn: string;
+  [k: string]: unknown;
+}
+const READER_DIR = dir('../provenance-reader/');
+const readers = new Map<string, ReaderRecord_>(
+  readdirSync(READER_DIR)
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [
+      f.replace(/\.json$/, ''),
+      JSON.parse(readFileSync(READER_DIR + f, 'utf8')) as ReaderRecord_,
+    ]),
+);
+const EXAMPLE = 'marriage.bhavesh.7th-lord-own-or-exalted@1';
+
+describe('what the Why? panel shows (R1a B1)', () => {
+  it('every record has a reader file and nothing else is there', () => {
+    expect([...readers.keys()].sort()).toEqual([...records.keys()].sort());
+  });
+
+  it.each([...records.entries()].filter(([k]) => k !== EXAMPLE))(
+    '%s: every source has a shown translation',
+    (_f, rec) => {
+      for (const s of rec.sources as { translationShownEn?: string }[])
+        expect(s.translationShownEn?.length ?? 0).toBeGreaterThan(0);
+    },
+  );
+
+  it.each([...readers.entries()])(
+    '%s: the reader file holds no full translation, interpretation or uncertain readings',
+    (_f, r) => {
+      expect(Object.keys(r).sort()).toEqual(
+        [
+          'noteEn',
+          'review',
+          'rule',
+          'sources',
+          ...(r.popularTradition ? ['popularTradition'] : []),
+        ].sort(),
+      );
+      for (const s of r.sources) {
+        expect(
+          Object.keys(s).filter(
+            (k) => !['text', 'locator', 'verseSa', 'translationShownEn', 'omitted'].includes(k),
+          ),
+        ).toEqual([]);
+        expect(s.translationShownEn.length).toBeGreaterThan(0);
+        expect(whyTextProblems(s.translationShownEn)).toEqual([]);
+      }
+    },
+  );
+
+  it.each([...readers.entries()])('%s: shown text and note are within policy', (_f, r) => {
+    for (const s of r.sources) expect(sensitiveProblems(s.translationShownEn)).toEqual([]);
+    expect(sensitiveProblems(r.noteEn, true)).toEqual([]);
+  });
+
+  it('a shown clause shorter than the verse is flagged omitted', () => {
+    for (const [, rec] of records)
+      for (const s of rec.sources as {
+        translationEn: string;
+        translationShownEn?: string;
+        omitted?: true;
+      }[])
+        if (
+          s.translationShownEn !== undefined &&
+          s.translationShownEn.length <
+            s.translationEn.replace(/ \[the connective[^\]]*\]/, '').length - 10
+        )
+          expect(s.omitted, s.translationShownEn).toBe(true);
+  });
+
+  it('the lint catches the M4b and R1a review examples', () => {
+    for (const bad of [
+      '[the girl] kills the husband, no doubt.',
+      'trouble concerning the wife and fear of death',
+      'his wife too is sickly, and the man may have several wives.',
+      'one born with this placement is long-lived, wealthy',
+      'the person has no bodily happiness.',
+      'of those in the maraka places',
+    ])
+      expect(sensitiveProblems(bad), bad).not.toEqual([]);
+    for (const bad of [
+      'The verse is quoted for its definition only; what it says of the husband is not taken up here.',
+      'Where the verse speaks of harm to the wife, we say only that married life may meet strain.',
+      'One promise of the verse is left out on principle.',
+    ])
+      expect(sensitiveProblems(bad, true), bad).not.toEqual([]);
   });
 });

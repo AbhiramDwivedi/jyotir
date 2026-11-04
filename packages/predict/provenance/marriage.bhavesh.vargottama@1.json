@@ -24,7 +24,8 @@
       "verseSa": "vargottamāś cara-gṛhādiṣu pūrva-madhya-paryantataḥ śubha-phalā nava-bhāga-saṃjñāḥ /",
       "normalisation": "E-text verbatim (lines 183): «BJ_01.14a/.varga.uttamāś.cara.gṛha.ādiṣu.pūrva.madhya.paryantataḥ.śubha.phalā.nava.bhāga.saṃjñāḥ/». GRETIL IAST; '.' separators resolved by sandhi; 'varga.uttamāś' joined as 'vargottamāś'",
       "uncertainReadings": [],
-      "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
+      "translationEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results.",
+      "translationShownEn": "The navamshas called vargottama, in movable, [fixed and dual] signs the first, middle and last respectively, give auspicious results."
     }
   ],
   "interpretation": "Emitted by the framework (frames/dedupe.ts applyVargottama, decision-tables.md section 3.3), not by a rule function: when the 7th lord (lagna frame) has the same sign in D9 and D1, one dignity-rung 'supports' match with base facts {(lord, D1), (lord, D9)} is added to the lagna frame and the lord's D9 dignity match is dropped. BJ 1.14a calls vargottama navamshas auspicious. No match when the D1 dignity is debilitated or enemy (OQ-DT-6); the graha is still listed. Editorial choice (OQ-DT-6, finding F02): a vargottama graha that is debilitated or in an enemy's sign in D1 gets no vargottama match and is listed only, although BJ 1.14a states no such exception.",

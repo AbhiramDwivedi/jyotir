@@ -1,0 +1,79 @@
+{
+  "rule": "wealth.karaka.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Pisces is dual, its last navamsha is vargottama; Jupiter at Pisces 28 in its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 28",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Pisces 10 has its navamsha in Cancer: not vargottama.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Capricorn is movable, its first navamsha is vargottama: Jupiter at Capricorn 2 is vargottama but debilitated, so no match, only listed (OQ-DT-6).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Capricorn 2",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    }
+  ]
+}

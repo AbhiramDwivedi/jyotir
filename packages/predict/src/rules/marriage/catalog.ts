@@ -19,6 +19,7 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
+  maleficTo,
   occupantRule,
   single,
   vargaOf,
@@ -69,6 +70,7 @@ export const LORD_IN_OR_ASPECTING_7TH: Rule = {
   domain: 'marriage',
   family: 'bhava',
   frames: ['lagna', 'moon', 'D9'],
+  kind: 'placement',
   precedence: 'placement',
   direction: 'supports',
   provenanceRef: draftRef('marriage.bhava.lord-in-or-aspecting-7th', 'BPHS', '11.14'),
@@ -100,6 +102,7 @@ export const LORD_DEBILITATED_OR_ENEMY: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon', 'D9'],
+  kind: 'dignity',
   precedence: 'dignity',
   direction: 'afflicts',
   provenanceRef: draftRef('marriage.bhavesh.7th-lord-debilitated-or-enemy', 'BPHS', '18.5'),
@@ -125,6 +128,7 @@ export const LORD_COMBUST: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
+  kind: 'combustion',
   precedence: 'exception',
   exceptionOf: OWN_OR_EXALTED,
   direction: 'afflicts',
@@ -149,6 +153,7 @@ export const LORD_IN_DUSTHANA: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
+  kind: 'placement',
   precedence: 'placement',
   direction: 'afflicts',
   provenanceRef: draftRef('marriage.bhavesh.7th-lord-in-dusthana', 'BPHS', '18.2'),
@@ -174,6 +179,7 @@ export const LORD_WITH_BENEFIC: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
+  kind: 'association',
   precedence: 'aspect',
   direction: 'supports',
   provenanceRef: draftRef('marriage.bhavesh.7th-lord-with-benefic', 'BPHS', '18.4'),
@@ -205,27 +211,34 @@ export const LORD_WITH_BENEFIC: Rule = {
   },
 };
 
-/** BPHS 18.16 'tatpatau vāpi pāpagrahasamanvite': malefics join the 7th lord. */
+/**
+ * BPHS 18.16 'tatpatau vāpi pāpagrahasamanvite': malefics join the 7th lord. Base facts [lord,
+ * malefic], the lord first as the subject (section 2.2); version 1 listed the malefic only.
+ */
 export const LORD_WITH_MALEFIC: Rule = {
   id: 'marriage.bhavesh.7th-lord-with-malefic',
-  version: 1,
+  version: 2,
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['lagna', 'moon'],
+  kind: 'association',
   precedence: 'aspect',
   direction: 'afflicts',
-  provenanceRef: draftRef('marriage.bhavesh.7th-lord-with-malefic', 'BPHS', '18.16'),
+  provenanceRef: draftRef('marriage.bhavesh.7th-lord-with-malefic', 'BPHS', '18.16', 2),
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 7);
     if (isInsufficientLord(l)) return l;
     return companyOf(facts, frame, l.lord)
-      .filter((g) => facts.nature(g) === 'malefic')
+      .filter((g) => maleficTo(facts, g, l.lord))
       .map((g) =>
         matchOf(
           LORD_WITH_MALEFIC,
           frame,
           [...l.refs, { path: `association.${l.lord}`, value: g }],
-          [{ graha: g, varga: 'D1' }],
+          [
+            { graha: l.lord, varga: 'D1' },
+            { graha: g, varga: 'D1' },
+          ],
         ),
       );
   },
@@ -238,6 +251,7 @@ export const D9_LORD_OWN_OR_EXALTED: Rule = {
   domain: 'marriage',
   family: 'bhavesh',
   frames: ['D9'],
+  kind: 'dignity',
   precedence: 'dignity',
   direction: 'supports',
   provenanceRef: draftRef('marriage.bhavesh.d9-7th-lord-own-or-exalted', 'BPHS', '18.1'),
@@ -282,6 +296,7 @@ export const VENUS_DIGNIFIED: Rule = {
   domain: 'marriage',
   family: 'karaka',
   frames: ['lagna', 'D9'],
+  kind: 'dignity',
   precedence: 'dignity',
   direction: 'supports',
   provenanceRef: draftRef('marriage.karaka.venus-dignified', 'BJ', '20.11'),
@@ -295,6 +310,7 @@ export const VENUS_DEBILITATED_OR_ENEMY: Rule = {
   domain: 'marriage',
   family: 'karaka',
   frames: ['lagna', 'D9'],
+  kind: 'dignity',
   precedence: 'dignity',
   direction: 'afflicts',
   provenanceRef: draftRef('marriage.karaka.venus-debilitated-or-enemy', 'BJ', '20.11'),
@@ -308,6 +324,7 @@ export const VENUS_COMBUST: Rule = {
   domain: 'marriage',
   family: 'karaka',
   frames: ['lagna'],
+  kind: 'combustion',
   precedence: 'exception',
   exceptionOf: 'marriage.karaka.venus-dignified@1',
   direction: 'afflicts',
@@ -349,6 +366,7 @@ export const BENEFIC_7TH_FROM_VENUS: Rule = {
   domain: 'marriage',
   family: 'karaka',
   frames: ['lagna'],
+  kind: 'placement',
   precedence: 'placement',
   direction: 'supports',
   provenanceRef: draftRef('marriage.karaka.benefic-in-7th-from-venus', 'BPHS', '32.23'),
@@ -362,6 +380,7 @@ export const MALEFIC_7TH_FROM_VENUS: Rule = {
   domain: 'marriage',
   family: 'karaka',
   frames: ['lagna'],
+  kind: 'placement',
   precedence: 'placement',
   direction: 'afflicts',
   provenanceRef: draftRef('marriage.karaka.malefic-in-7th-from-venus', 'BPHS', '32.23'),
@@ -377,6 +396,7 @@ export const MOON_7TH_LORD_12TH_WEAK_KARAKA: Rule = {
   domain: 'marriage',
   family: 'yoga',
   frames: ['lagna'],
+  kind: 'combination',
   precedence: 'placement',
   direction: 'afflicts',
   provenanceRef: draftRef('marriage.yoga.moon-7th-lord-12th-weak-karaka', 'BPHS', '18.18'),

@@ -1,0 +1,53 @@
+{
+  "rule": "children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "1b-2a"
+      },
+      "verseSa": "लग्नपे सुतभावस्थे सुतपे च सुते स्थिते । केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत् ॥",
+      "translationShownEn": "The 5th lord in the 5th, or placed in a kendra or a trikoṇa: one should declare full happiness from children.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "53a"
+      },
+      "verseSa": "सुतेशे सुतभावस्थे शुभाढ्ये पुत्रवान् नरः",
+      "translationShownEn": "With the 5th lord in the 5th, joined by a benefic …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "55"
+      },
+      "verseSa": "सुतेशे सप्तमे मानी सर्वधर्मसमन्वितः । पुत्रादिसुखयुक्तश्च परोपकरणे रतः ॥",
+      "translationShownEn": "With the 5th lord in the 7th, the person is … possessed of happiness from children …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "57"
+      },
+      "verseSa": "सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥",
+      "translationShownEn": "With the 5th lord in the 9th …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "The lord of your fifth house sits in the fifth, or in an angle or a house of fortune. Parashara reads this as happiness from children.",
+  "review": {
+    "status": "draft"
+  }
+}

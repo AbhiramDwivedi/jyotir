@@ -1,0 +1,133 @@
+{
+  "rule": "career.karaka.combust@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.combust/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2 (kāraka combust, section 2 encoding): Mercury at Sagittarius 25, 5 deg from the Sun (orb 14).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Sagittarius 12, 8 deg from the Sun (orb 11).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Sagittarius 12"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: no kāraka near the Sun; the Sun itself is never combust ('not for the Sun').",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge: Mercury at Sagittarius 6 is exactly 14 deg from the Sun; the orb is under 14.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Sagittarius 6"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Combustion is by degrees across a sign boundary: Saturn at Capricorn 3 is 13 deg from the Sun at Sagittarius 20 (orb 15).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Capricorn 3"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is combust (5 deg) but is not a career kāraka.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Mercury combust.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

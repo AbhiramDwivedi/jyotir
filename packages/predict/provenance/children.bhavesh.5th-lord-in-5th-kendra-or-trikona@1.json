@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1",
+  "family": "bhavesh",
+  "domain": "children",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "925-929",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "1b-2a"
+      },
+      "verseSa": "लग्नपे सुतभावस्थे सुतपे च सुते स्थिते । केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत् ॥",
+      "normalisation": "E-text verbatim (lines 925-929): «लग्नपे सुतभावस्थे सुतपे च सुते स्थिते केन्द्रत्रिकोणसंस्थे वा पूर्णं पुत्रसुखं वदेत्». daṇḍas added; no letters changed. Only the clause 16.1b-2a is stored: the second half of verse 2 (the e-text lines 925-929 span both verses) is not used and not stored",
+      "uncertainReadings": [
+        "'वा' (or) after 'केन्द्रत्रिकोणसंस्थे': read as 'the 5th lord in the 5th, or in a kendra or trikoṇa' (editorial, decision-tables section 14.6)",
+        "the line range 925-929 covers verses 1-2 whole; the clause alone is not given a finer range"
+      ],
+      "translationEn": "The lagna lord in the 5th and the 5th lord in the 5th, or placed in a kendra or a trikoṇa: one should declare full happiness from children.",
+      "translationShownEn": "The 5th lord in the 5th, or placed in a kendra or a trikoṇa: one should declare full happiness from children.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1507-1508",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "53a"
+      },
+      "verseSa": "सुतेशे सुतभावस्थे शुभाढ्ये पुत्रवान् नरः",
+      "normalisation": "E-text verbatim (lines 1507-1508): «सुतेशे सुतभावस्ते श्भुआ\\!ढ्ये पुत्रवान् नरः». e-text 'सुतभावस्ते' read as 'सुतभावस्थे'; 'श्भुआ\\!ढ्ये' as 'शुभाढ्ये'. Only 24.53a is stored; 24.53b is not used",
+      "uncertainReadings": [
+        "'सुतभावस्ते' is emended to 'सुतभावस्थे'",
+        "the second half of the verse (a malefic in the 5th) is omitted: it is not used"
+      ],
+      "translationEn": "With the 5th lord in the 5th, joined by a benefic, the man has sons.",
+      "translationShownEn": "With the 5th lord in the 5th, joined by a benefic …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1512-1513",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "55"
+      },
+      "verseSa": "सुतेशे सप्तमे मानी सर्वधर्मसमन्वितः । पुत्रादिसुखयुक्तश्च परोपकरणे रतः ॥",
+      "normalisation": "E-text verbatim (lines 1512-1513): «सुतेशे सप्तमे मानी सर्वधर्मसमन्वितः पुत्रादिसुखयुक्तश्च परोपकरणे रतः ५५». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "With the 5th lord in the 7th, the person is honoured, endowed with all dharma, possessed of happiness from sons and the like, and given to helping others.",
+      "translationShownEn": "With the 5th lord in the 7th, the person is … possessed of happiness from children …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1517-1519",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "57"
+      },
+      "verseSa": "सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् । स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ॥",
+      "normalisation": "E-text verbatim (lines 1517-1519): «सुतेशे भाग्यगे पुत्रो भपो वा तत्समो भवेत् स्वयं वा ग्रन्थकर्ता च विख्यातः कुलदीपकः ५७». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "With the 5th lord in the 9th, the son becomes a king or like one; or he himself is an author, famous, the lamp of the family.",
+      "translationShownEn": "With the 5th lord in the 9th …",
+      "omitted": true
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match when the 5th lord is in houses 1, 4, 5, 7, 9 or 10 of the frame. 16.1b-2a's 'vā' is read as 'in the 5th, or in a kendra or trikona' (editorial, section 14.6). 16.1b's lagna-lord clause and 16.2b (aputratā) are not encoded. The 5th lord in its own house is a placement of the lord input, so the occupant match of the same graha moves under it (section 2.2 item 5, owner O1). 24.55 and 24.57 (the 7th, 9th) fall inside the set.",
+  "noteEn": "The lord of your fifth house sits in the fifth, or in an angle or a house of fortune. Parashara reads this as happiness from children.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-1",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-2",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-3",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/negative-1",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/boundary-1",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/boundary-2",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/positive-4",
+    "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-1"
+  ],
+  "independentFixture": "V3/rules/children.bhavesh.5th-lord-in-5th-kendra-or-trikona/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

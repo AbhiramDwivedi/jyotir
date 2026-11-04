@@ -1,16 +1,21 @@
 /** Decision tables: transcription, validator findings, first-match semantics, properties. */
 import fc from 'fast-check';
 import { describe, expect, it } from 'vitest';
-import type { FamilyState, TableContext } from '../src/index.js';
-import { tableAfter } from './spec-text.js';
+import type { DecisionTable, FamilyState, TableContext } from '../src/index.js';
+import { CAREER_TABLE } from '../src/decision/tables/career.js';
+import { CHILDREN_TABLE } from '../src/decision/tables/children.js';
+import { SPEC, tableAfter } from './spec-text.js';
 import {
   FAMILY_STATES,
+  HEALTH_TABLE,
   MARRIAGE_TABLE,
   PERSONALITY_TABLE,
+  WEALTH_TABLE,
   allContexts,
   decide,
   validateTable,
 } from '../src/index.js';
+import { EDUCATION_TABLE } from '../src/decision/tables/education.js';
 
 const S = (s: string): FamilyState =>
   ({ f: 'favourable', c: 'challenging', m: 'mixed', n: 'n/a', i: 'insufficient' })[
@@ -72,9 +77,8 @@ describe('transcription against the spec text', () => {
   ] as const;
   it.each(cases)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
     const rows = tableAfter(heading);
-    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
-      rows.map(([id, cond, state, principle]) => [id, cond, state, principle]),
-    );
+    // Four columns (section 5): the state cell holds the state only.
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(rows);
   });
 
   it.each(cases)('%s: every cited verse appears in the row text', (_h, table) => {
@@ -103,12 +107,91 @@ describe('transcription against the spec text', () => {
     }
   });
 
-  it.each(cases)('%s: every fixture id is one of section 8', (_h, table) => {
-    const section8 = new Set(
+  it.each(cases)('%s: every fixture id is one of section 8 or section 16', (_h, table) => {
+    const named = new Set(
       tableAfter('## 8. Semantic fixtures').map(([id]) => (id ?? '').replace(/`/g, '')),
     );
+    const section16 = SPEC.slice(SPEC.indexOf('## 16. Semantic fixtures'));
+    for (const m of section16.matchAll(/`(V3\/semantic\/[^`]+)`/g)) named.add(m[1] ?? '');
     for (const r of table.rows)
-      for (const f of r.fixtures) expect(section8, `${r.id} ${f}`).toContain(f);
+      for (const f of r.fixtures) expect(named, `${r.id} ${f}`).toContain(f);
+  });
+});
+
+/** The M6a tables: [rows heading, table, fixtures heading] (decision-tables.md sections 11-16). */
+const M6A: readonly (readonly [string, DecisionTable<string>, string])[] = [
+  ['### 11.3 Rows', CAREER_TABLE, '### 16.1 Career'],
+  ['### 12.3 Rows', WEALTH_TABLE, '### 16.2 Wealth'],
+  ['### 13.3 Rows', HEALTH_TABLE, '### 16.3 Health'],
+  ['### 14.3 Rows', CHILDREN_TABLE, '### 16.4 Children'],
+  ['### 15.3 Rows', EDUCATION_TABLE, '### 16.5 Education'],
+];
+
+/**
+ * A row whose principle cell opens "Mirror of X" is the other side of row X: its cited verses may
+ * stand in X's cell and it takes X's basis label. A range such as '13.1-2' or '11.15-16' covers
+ * every verse in it.
+ */
+const principleOf = (table: DecisionTable<string>, id: string): string => {
+  const row = table.rows.find((r) => r.id === id);
+  if (row === undefined) return '';
+  const mirror = /^(?:Exact )?[Mm]irror of ([A-Z]+-\d+[a-z]?)/.exec(row.principleText)?.[1];
+  return mirror === undefined
+    ? row.principleText
+    : `${row.principleText} ${principleOf(table, mirror)}`;
+};
+const covers = (text: string, num: string): boolean => {
+  if (text.includes(num)) return true;
+  const [ch, v] = num.split('.').map((x) => Number.parseInt(x, 10));
+  return [...text.matchAll(/(\d+)\.(\d+)[a-z]?-(\d+)/g)].some(
+    ([, c, lo, hi]) => Number(c) === ch && Number(lo) <= (v ?? 0) && (v ?? 0) <= Number(hi),
+  );
+};
+
+describe('M6a tables against the spec text', () => {
+  it.each(M6A)('%s: ids, states, condition and principle cells verbatim', (heading, table) => {
+    const rows = tableAfter(heading);
+    // Id | Condition | State | Wording | Principle encoded (section 5): the reader wording has its
+    // own column, so the state cell is the state alone. The wording is presentation, not compared.
+    expect(
+      rows.every((r) => r.length === 5),
+      heading,
+    ).toBe(true);
+    expect(table.rows.map((r) => [r.id, r.spec, r.state, r.principleText])).toEqual(
+      rows.map(([id, cond, state, , principle]) => [id, cond, state, principle]),
+    );
+  });
+
+  it.each(M6A)('%s: every cited verse appears in the row text', (_h, table) => {
+    for (const r of table.rows)
+      for (const ref of r.principle) {
+        const num = ref.replace(/^(BPHS|BJ|PD) /, '');
+        expect(covers(principleOf(table, r.id), num), `${r.id} ${ref}`).toBe(true);
+      }
+  });
+
+  it.each(M6A)('%s: basis label follows the row text', (_h, table) => {
+    const structuralStates = new Set([
+      'no-indication',
+      'leans-favourable',
+      'leans-challenging',
+      'mixed',
+    ]);
+    for (const r of table.rows) {
+      const expected = /editorial/i.test(principleOf(table, r.id))
+        ? 'editorial'
+        : structuralStates.has(r.state) || r.principleText.startsWith('plan §6.4')
+          ? 'structural'
+          : 'classical';
+      expect(r.basis, r.id).toBe(expected);
+      if (r.basis === 'classical') expect(r.principle.length, r.id).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(M6A)('%s: each row names exactly the fixtures section 16 gives it', (_h, table, fx) => {
+    const named = tableAfter(fx).map(([row, id]) => [row, (id ?? '').replace(/`/g, '')] as const);
+    for (const r of table.rows)
+      expect(r.fixtures, r.id).toEqual(named.filter(([row]) => row === r.id).map(([, id]) => id));
   });
 });
 

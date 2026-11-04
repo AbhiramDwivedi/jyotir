@@ -87,16 +87,32 @@ export function parseCoord(s: string, axis: 'lat' | 'lon'): number | undefined {
 }
 
 /**
- * The as-of date for the "current dasha" (ADR 0010: explicit, never read inside the engine).
- * Today, but at most 100 years after birth: Vimshottari periods computed from birth cover at
- * least 100 years, and the engine rejects an as-of date beyond them.
+ * The last as-of date the Vimshottari periods cover for a birth on this date: the engine lists
+ * them from birth to 120 years after it (and rejects an as-of beyond them), less 2 days for the
+ * time zone and the birth-time window.
+ */
+export function dashaCycleEnd(birthDate: string): string {
+  const [y, m, d] = birthDate.split('-').map(Number) as [number, number, number];
+  // Date.UTC reads years 0-99 as 1900-1999; birth years here are 1800 or later.
+  return new Date(Date.UTC(y + 120, m - 1, d) - 2 * 86_400_000).toISOString().slice(0, 10);
+}
+
+/**
+ * The as-of date for the "current dasha" (ADR 0010: explicit, never read inside the engine):
+ * today while the 120-year cycle from birth lasts, else its last date (the report says so).
  */
 export function chooseAsOf(birthDate: string, today: string): string {
-  const [y, m, d] = birthDate.split('-').map(Number) as [number, number, number];
-  const limitY = y + 100;
-  const lastDay = new Date(Date.UTC(limitY, m, 0)).getUTCDate();
-  const limit = `${String(limitY).padStart(4, '0')}-${String(m).padStart(2, '0')}-${String(Math.min(d, lastDay)).padStart(2, '0')}`;
+  const limit = dashaCycleEnd(birthDate);
   return today < limit ? today : limit;
+}
+
+/**
+ * A share whose as-of date lies beyond the dasha cycle (an old link, or one edited by hand)
+ * moved to the cycle's last date, with the date it asked for; otherwise the share unchanged.
+ */
+export function withinDashaCycle(share: ShareV1): { share: ShareV1; askedAsOf?: string } {
+  const end = dashaCycleEnd(share.localDate);
+  return share.asOf > end ? { share: { ...share, asOf: end }, askedAsOf: share.asOf } : { share };
 }
 
 /** Today's date in the browser's own calendar (the user's "today"). */

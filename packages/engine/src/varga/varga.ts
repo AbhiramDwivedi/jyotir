@@ -1,8 +1,10 @@
 /**
  * Divisional signs. D9 as reference/python/horoscope/chart.py navamsa_sign;
- * D10 per BPHS 6.13 (dashamsha: from the sign itself in odd signs, from its
- * 9th in even signs). Both work on whole units of the division so that exact
- * boundaries (lon a multiple of the span) land in the later division.
+ * D7 per BPHS 6.10 (saptamsha: from the sign itself in odd signs, from its
+ * 7th in even signs); D10 per BPHS 6.13 (dashamsha: from the sign itself in
+ * odd signs, from its 9th in even signs). All work on whole units of the
+ * division so that exact boundaries (lon a multiple of the span) land in the
+ * later division.
  */
 import type { Graha, SignIndex, VargaChart, VargaId } from '../contracts.js';
 import { marginOf, type MarginKind } from '../chart/margin.js';
@@ -20,6 +22,21 @@ export function navamsaSign(lon: number): SignIndex {
 }
 
 /**
+ * D7 sign. BPHS 6.10: "सप्तांशपास्त्वोजगृहे गणनीया निजेशतः युग्मराशौ तु
+ * विज्ञेयाः सप्तमर्क्षादिनायकात्" - in an odd sign the saptamshas (30/7 deg
+ * each) count from the sign itself, in an even sign from its 7th. Saptamsha n
+ * (0..83) counted from 0 Aries is found as floor(lon * 7 / 30), so the span
+ * 30/7 (not exact in floating point) is never formed.
+ */
+export function saptamsaSign(lon: number): SignIndex {
+  const l = norm(lon);
+  const s = signIndex(l);
+  const part = Math.max(0, Math.min(Math.trunc(pyFloorDiv(l * 7, 30)) - s * 7, 6));
+  const start = s % 2 === 0 ? s : s + 6;
+  return ((start + part) % 12) as SignIndex;
+}
+
+/**
  * D10 sign. BPHS 6.13: "दशमांशाः स्वतश्चौजे युग्म तन्नवमात्" - in an odd sign
  * the dashamshas count from the sign itself, in an even sign from its 9th.
  * Sign index 0 (Aries) is odd.
@@ -33,6 +50,7 @@ export function dasamsaSign(lon: number): SignIndex {
 }
 
 export function vargaSign(varga: VargaId, lon: number): SignIndex {
+  if (varga === 'D7') return saptamsaSign(lon);
   if (varga === 'D9') return navamsaSign(lon);
   if (varga === 'D10') return dasamsaSign(lon);
   return signIndex(lon);
@@ -40,6 +58,7 @@ export function vargaSign(varga: VargaId, lon: number): SignIndex {
 
 const VARGA_MARGIN: Readonly<Record<VargaId, MarginKind>> = {
   D1: 'sign',
+  D7: 'saptamsa',
   D9: 'navamsa',
   D10: 'dasamsa',
 };

@@ -1,0 +1,193 @@
+{
+  "rule": "career.karaka.dignified@1",
+  "verse": "BJ 20.11",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 15.17 'jīva-bhānu-jña-mandāḥ': Jupiter, a career kāraka, exalted in Cancer.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 15.17, per kāraka (section 11.2 K): Saturn exalted in Libra and the Sun in its own Leo: one match each.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Libra 20",
+          "Sun": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: Sun, Mercury, Jupiter and Saturn in friendly or neutral signs.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.34 (Mercury): Mercury in Virgo, its exaltation and own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter debilitated in Capricorn: not dignified.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: kāraka dignity is the same graha state; Jupiter exalted.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/positive-4",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "Section 11.2 N ('each kāraka's D10 dignity'), BPHS 6.13: Jupiter at Aries 25 (9th part) is in D10 Sagittarius, its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/positive-5",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Saturn at Gemini 22 (8th part) is in D10 Capricorn, its own sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Gemini 22"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/negative-2",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: Sun in Gemini, Mercury in Capricorn, Jupiter in Leo, Saturn in Virgo: none dignified.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dignified/boundary-3",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "Part edge: Jupiter at Aries 27.5 (10th part) is in D10 Capricorn, its debilitation.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aries 27.5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

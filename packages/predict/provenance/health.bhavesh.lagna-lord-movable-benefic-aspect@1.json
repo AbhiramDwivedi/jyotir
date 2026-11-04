@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.bhavesh.lagna-lord-movable-benefic-aspect@1",
+  "family": "bhavesh",
+  "domain": "health",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "804-805",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "6"
+      },
+      "verseSa": "लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते । कीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः ॥",
+      "normalisation": "E-text verbatim (lines 804-805): «लग्नेशे चरराशिस्थे श्भुग्रहनिरीक्षिते कीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः ६». e-text 'श्भुग्रह' read as 'शुभग्रह'; daṇḍas added",
+      "uncertainReadings": [],
+      "translationEn": "With the lagna lord in a movable sign and aspected by benefic grahas, one is famous, prosperous, a great enjoyer, and endowed with bodily ease.",
+      "translationShownEn": "With the lagna lord in a movable sign and aspected by benefic grahas, … endowed with bodily ease.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Aspect-rung 'supports': the 1st lord of the frame is in a movable sign (Aries, Cancer, Libra, Capricorn) and at least one natural benefic casts graha drishti on it (12.6 'lagneśe cararāśisthe śubhagrahanirīkṣite … dehasaukhyasamanvitaḥ'). Only the last clause (bodily ease) is used. One match per aspecting benefic, base facts (lord, D1) then (benefic, D1); the subject is the lord. 'Aspected by benefics' is read as at least one benefic aspect (editorial, decision-tables.md section 13.2). In the Moon frame the Moon is the anchor and is not an aspector. Aspect = graha drishti of the engine (BPHS 26, whole-sign; node aspects are the profile’s). Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "A lagna lord that stands in a movable sign and is looked at by a benefic counts in favour of bodily ease. The verse also lists fame and prosperity; only the bodily ease is used here.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/positive-1",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-1",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/negative-2",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-1",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/boundary-2",
+    "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-1"
+  ],
+  "independentFixture": "V3/rules/health.bhavesh.lagna-lord-movable-benefic-aspect/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

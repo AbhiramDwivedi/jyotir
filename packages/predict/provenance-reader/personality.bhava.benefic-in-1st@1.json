@@ -1,0 +1,29 @@
+{
+  "rule": "personality.bhava.benefic-in-1st@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "4"
+      },
+      "verseSa": "लग्ने सौम्ये सुरूपः स्यात् क्रूरे रूपविवर्जितः । सौम्यखेटैर्युते दृष्टे लग्ने देहसुखान्वितः ॥",
+      "translationShownEn": "With a gentle graha in the lagna one is good-looking; with a cruel one, lacking in looks. With the lagna joined or aspected by gentle grahas, one is endowed with bodily happiness."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Each natural benefic in your first house counts in favour, read from the lagna and from the Moon. When counting from the Moon, the Moon itself is the starting point and is not counted as sitting there.",
+  "review": {
+    "status": "draft"
+  }
+}

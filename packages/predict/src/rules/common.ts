@@ -23,12 +23,20 @@ import { matchOf } from './match.js';
 export const BPHS_SCHEME = 'etext:sanskrit/raw_etexts@1ee0342b';
 export const BJ_SCHEME = 'etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm';
 
-/** ProvenanceRef of a draft M3b rule; `locator` is the first source of its record. */
-export function draftRef(ruleId: string, text: 'BPHS' | 'BJ', locator: string): ProvenanceRef {
+/**
+ * ProvenanceRef of a draft M3b rule; `locator` is the first source of its record. `version` is
+ * the rule's version (1 unless the rule's matches have changed since).
+ */
+export function draftRef(
+  ruleId: string,
+  text: 'BPHS' | 'BJ',
+  locator: string,
+  version = 1,
+): ProvenanceRef {
   const scheme = text === 'BPHS' ? BPHS_SCHEME : BJ_SCHEME;
   return {
     ruleId,
-    ruleVersion: 1,
+    ruleVersion: version,
     locator: `${text} ${locator} (${scheme})`,
     reviewStatus: 'draft',
   };
@@ -43,8 +51,8 @@ export const DIGNIFIED: ReadonlySet<DignityState> = new Set(['own', 'moolatrikon
 /** Debilitation and an enemy's sign (BPHS 12.2, 18.5; BJ 20.11 'little', 'fruitless'). */
 export const ILL_PLACED: ReadonlySet<DignityState> = new Set(['debilitated', 'enemy']);
 
-export const vargaOf = (frame: Frame): 'D1' | 'D9' | 'D10' =>
-  frame === 'D9' || frame === 'D10' ? frame : 'D1';
+export const vargaOf = (frame: Frame): 'D1' | 'D7' | 'D9' | 'D10' =>
+  frame === 'D7' || frame === 'D9' || frame === 'D10' ? frame : 'D1';
 
 /** Insufficient when the frame's anchor is absent (no lagna, or no varga lagna). */
 export function frameMissing(facts: FactsView, frame: Frame): Insufficient | undefined {
@@ -80,6 +88,26 @@ export function companyOf(facts: FactsView, frame: Frame, g: Graha): readonly Gr
   return frame === 'moon' ? c.filter((x) => x !== 'Moon') : c;
 }
 
+/**
+ * Whether `g` acts as a malefic on `subject` (BPHS 3.11 'krūraḥ krūrayuto budhaḥ'). Mercury is
+ * cruel only through cruel company: it takes on that company's nature and does not act back on
+ * it, so it is a malefic beside `subject` only when a cruel graha other than `subject` joins it.
+ * Every other graha's nature does not depend on its company.
+ */
+export function maleficTo(facts: FactsView, g: Graha, subject: Graha): boolean {
+  if (facts.nature(g) !== 'malefic') return false;
+  if (g !== 'Mercury') return true;
+  return facts.conjunctWith('Mercury').some((x) => x !== subject && facts.nature(x) === 'malefic');
+}
+
+/** `g` beside `subject` has `nature`; a malefic is read through `maleficTo`. */
+export const besideHasNature = (
+  facts: FactsView,
+  g: Graha,
+  subject: Graha,
+  nature: Nature,
+): boolean => (nature === 'malefic' ? maleficTo(facts, g, subject) : facts.nature(g) === nature);
+
 /** Grahas aspecting `g`, without the Moon in the Moon frame. */
 export function aspectorsOfLord(facts: FactsView, frame: Frame, g: Graha): readonly Graha[] {
   const a = facts.aspectorsOfGraha(g);
@@ -100,10 +128,11 @@ export function occupantRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,
+    kind: 'placement',
     precedence: 'placement',
     direction: o.direction,
     provenanceRef: o.ref,
@@ -145,10 +174,11 @@ export function aspectRule(o: {
 }): Rule {
   const rule: Rule = {
     id: o.id,
-    version: 1,
+    version: o.ref.ruleVersion,
     domain: o.domain,
     family: 'bhava',
     frames: o.frames,
+    kind: 'placement',
     precedence: 'aspect',
     direction: o.direction,
     provenanceRef: o.ref,

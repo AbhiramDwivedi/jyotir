@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-in-2nd@1",
+  "verse": "BPHS 13.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-2nd/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.4 'lābheśe vā dhanaṃ gate': Saturn, the 11th lord, in Taurus, the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Taurus 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-2nd/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in Gemini is in the 3rd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 15",
+          "Saturn": "Gemini 10",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.11th-lord-in-2nd/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11 and 13.4: counted from the Moon in Taurus the 11th is Pisces (lord Jupiter) and the 2nd is Gemini, where Jupiter stands.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Taurus 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

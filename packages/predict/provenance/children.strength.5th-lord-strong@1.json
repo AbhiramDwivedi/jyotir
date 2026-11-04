@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.strength.5th-lord-strong@1",
+  "family": "strength",
+  "domain": "children",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "949-951",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "12"
+      },
+      "verseSa": "सुते ज्ञजीवशुक्रैश्च सबलैरवलोकिते । भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते ॥",
+      "normalisation": "E-text verbatim (lines 949-951): «सुते ज्ञजीवश्क्रुऐ\\!श्च सबलैरवलोकिते भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते १२». e-text 'श्क्रुऐ\\!श्च' read as 'शुक्रैश्च'; daṇḍas added",
+      "uncertainReadings": [
+        "a verse about the number of sons; the rules read it only as the 5th being well supported by strong benefics and a strong 5th lord (editorial, owner O11), never as a number"
+      ],
+      "translationEn": "When the 5th is looked upon by strong Mercury, Jupiter and Venus, and the 5th lord is endowed with strength, sons are many.",
+      "translationShownEn": "When the 5th is looked upon by strong Mercury, Jupiter and Venus, and the 5th lord is endowed with strength …",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5). Editorial: 16.12 gives only a count ('bahavaḥ putrāḥ'), and the children reading of a strong 5th lord is an inference from it (review V7, V8, as 24.50); the text never states a number or a sex.",
+  "noteEn": "Parashara’s verse ties a strong lord of the fifth house to a count of children. This report takes from it only that a strong fifth lord supports children’s matters, which is our inference, and never a count.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.strength.5th-lord-strong/positive-1",
+    "V3/rules/children.strength.5th-lord-strong/negative-1",
+    "V3/rules/children.strength.5th-lord-strong/boundary-1",
+    "V3/rules/children.strength.5th-lord-strong/independent-1"
+  ],
+  "independentFixture": "V3/rules/children.strength.5th-lord-strong/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

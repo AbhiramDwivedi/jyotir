@@ -1,0 +1,106 @@
+{
+  "rule": "health.yoga.benefics-in-kendra-trikona@1",
+  "verse": "BPHS 12.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.2b: Jupiter in the 1st, Venus in the 5th, Mercury (alone, so benefic) in the 4th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 20",
+          "Venus": "Aquarius 10",
+          "Mercury": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Pisces, the 6th: not a kendra or trikona.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus and Jupiter placed, a benefic Mercury in the 2nd (Scorpio): all benefics must be placed.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 20",
+          "Venus": "Aquarius 10",
+          "Mercury": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in Sagittarius with the Sun is a malefic and is not counted, so Jupiter and Venus alone decide (editorial, section 13.2).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 20",
+          "Venus": "Aquarius 10",
+          "Mercury": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.benefics-in-kendra-trikona/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is left out: it stands in Pisces (the 6th) and the yoga still holds.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Libra 20",
+          "Venus": "Aquarius 10",
+          "Mercury": "Capricorn 5",
+          "Moon": "Pisces 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

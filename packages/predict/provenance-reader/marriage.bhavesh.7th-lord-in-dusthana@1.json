@@ -1,0 +1,30 @@
+{
+  "rule": "marriage.bhavesh.7th-lord-in-dusthana@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "2"
+      },
+      "verseSa": "कलत्रपो विना स्वर्क्षं व्ययषष्ठाष्टमस्थितः । रोगिणीं कुरुते नारीं तथा तुङ्गादिकं विना ॥",
+      "translationShownEn": "The lord of the 7th placed in the 12th, 6th or 8th, unless in its own sign, or likewise unless in exaltation and the like, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The verse makes its own exception: a lord in the sixth, eighth or twelfth house that is in its own sign or exalted is not counted against.",
+  "review": {
+    "status": "draft"
+  }
+}

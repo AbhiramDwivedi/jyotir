@@ -1,0 +1,123 @@
+{
+  "rule": "marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "1"
+      },
+      "verseSa": "स्थानस्थितिवशेनैवं फलं प्रोक्तं पुरातनैः । मिथो भावेशसम्बन्धात् फलानि कथयाम्यहम् ॥",
+      "translationShownEn": "Thus the results [of periods] by virtue of placement in the houses have been told by the ancients; now I shall tell the results from the mutual relations of the house lords."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "5"
+      },
+      "verseSa": "सप्तमेशस्य पाके तु स्त्रीपीडा मृत्युतो भयम् । अष्टमेशदशाकाले मृत्युभीतिर्धनक्षतिः ॥",
+      "translationShownEn": "In the ripening [period] of the 7th lord, trouble concerning the wife …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "8"
+      },
+      "verseSa": "दशारम्भे शुभस्थाने स्थितस्यापि शुभं फलम् । अशुभस्थानगस्यैवं शुभस्यापि न शोभनम् ॥",
+      "translationShownEn": "At the start of the period, the result of [a graha] standing in an auspicious place is good, even [of a malefic: supplied, not in the text]; likewise for one gone to an inauspicious place, even of a benefic, it is not good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "12"
+      },
+      "verseSa": "एवं त्रिकोणनाथानां केन्द्रस्थानां दशाः शुभाः । तथा कोणस्थितानां च केन्द्रेशानां दशाः शुभाः ॥",
+      "translationShownEn": "So the periods of trikona lords standing in kendras are good; likewise the periods of kendra lords standing in konas."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "18b-20"
+      },
+      "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
+      "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "35-37"
+      },
+      "verseSa": "पुनस्तन्वादयो भावाः स्थाप्यास्तेषां शुभाशुभम् । लाभस्तृतीयो रन्ध्रश्च शत्रुसञ्ज्ञधनव्ययाः ॥ एते भावाः समाख्याताः क्रूराख्या द्विजसत्तम । एषां योगेन यो भावस्तस्य हानिः प्रजायते ॥ भावा भद्राश्च केन्द्राख्याः कोणाख्यौ द्विजसत्तम । एषां संयोगमात्रेण ह्यशुभोऽपि शुभो भवेत् ॥",
+      "translationShownEn": "Again, the houses beginning with the body are to be set out as auspicious and inauspicious. The 11th, the 3rd, the 8th, and those called enemy (6th), wealth (2nd) and loss (12th): these houses are declared \"cruel\", best of the twice-born; the house joined with these suffers loss. The houses called kendras are auspicious, and the two called konas, best of the twice-born; by mere association with them even the inauspicious becomes auspicious."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "2"
+      },
+      "verseSa": "केन्द्राधिपतयः सौम्या न दिशन्ति शुभं फलम् । क्रूरा नैवाशुभं कुर्युः शुभदाश्च त्रिकोणपाः ॥",
+      "translationShownEn": "Gentle grahas that rule kendras do not give good results; cruel ones [ruling kendras] do no harm; and the lords of trikonas give good."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "3-4"
+      },
+      "verseSa": "लग्नं केन्द्रत्रिकोणत्वाद् विशेषेण शुभप्रदम् । पञ्चमं नवमं चैव विशेषधनमुच्यते ॥ सप्तमं दशमं चैव विशेषसुखमुच्यते । त्रिषडायाधिपाः सर्वे ग्रहाः पापफलाः स्मृताः ॥",
+      "translationShownEn": "The lagna, being both a kendra and a trikona, gives especially good; the 5th and the 9th are called especially [houses of] wealth; the 7th and the 10th especially [of] happiness. All grahas ruling the 3rd, 6th and 11th are held to give evil results."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "5"
+      },
+      "verseSa": "नीचे शत्रुगृहेऽस्ते वा निर्बले च कलत्रपे । तस्यापि रोगिणी भार्या बहुभार्यो नरो भवेत् ॥",
+      "translationShownEn": "When the lord of the 7th is in debilitation, in an enemy’s house, or set (combust), or without strength, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "16"
+      },
+      "verseSa": "कलत्रे तत्पतौ वापि पापग्रहसमन्विते । भार्याहानिं वदेत् तस्य निर्बले च विशेषतः ॥",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "noteEn": "The period of the planet that rules or occupies your seventh house is when marriage matters come forward. Whether it reads as supported or as asking patience weighs the planet's role for your rising sign, the house it sits in and the planets it sits with; this weighing is ours, drawn from Parashara's chapters on periods.",
+  "review": {
+    "status": "draft"
+  }
+}

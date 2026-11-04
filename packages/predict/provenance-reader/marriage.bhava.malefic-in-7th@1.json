@@ -1,0 +1,41 @@
+{
+  "rule": "marriage.bhava.malefic-in-7th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 18,
+        "verse": "16"
+      },
+      "verseSa": "कलत्रे तत्पतौ वापि पापग्रहसमन्विते । भार्याहानिं वदेत् तस्य निर्बले च विशेषतः ॥",
+      "translationShownEn": "When the 7th house or its lord is joined with malefic grahas, especially when [the lord is] weak, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "3a"
+      },
+      "verseSa": "नवमांशे कलत्राणां दशमांशे महत्फलम् ।",
+      "translationShownEn": "In the navamsha [is the consideration] of wives.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Only a malefic actually sitting in the seventh house counts; the verse says nothing of a malefic's glance, so that is not counted.",
+  "review": {
+    "status": "draft"
+  }
+}

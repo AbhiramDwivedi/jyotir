@@ -44,6 +44,7 @@ export function anchorKey(frame: Frame): string {
       return 'Lagna/D1';
     case 'moon':
       return 'Moon/D1';
+    case 'D7':
     case 'D9':
     case 'D10':
       return `Lagna/${frame}`;

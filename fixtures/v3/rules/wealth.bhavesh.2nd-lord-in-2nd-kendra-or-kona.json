@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
+  "verse": "BPHS 13.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.1b 'dhanabhāvastho': the 2nd lord Venus in Taurus, the 2nd itself.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Gemini is in the 3rd, neither the 2nd nor a kendra or trikona.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "13.1b 'kendrakoṇagato': Venus in Cancer, the 4th, a kendra.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

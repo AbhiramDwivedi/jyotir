@@ -1,0 +1,236 @@
+{
+  "rule": "education.bhavesh.5th-lord-combust@1",
+  "verse": "BPHS 12.2 (combustion as affliction), spec section 2 encoding",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna: 5th Libra, lord Venus. Sun at Taurus 20, Venus at Taurus 28: 8 degrees apart, under Venus's 10 degree orb, so combust. The match reads the lord and the Sun.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 28",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge, inside: Sun Taurus 20 and Venus Taurus 29.9 are 9.9 degrees apart, under 10. Combust.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 29.9",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Orb edge, outside (and across a sign boundary): Sun Taurus 20 and Venus Gemini 0.1 are 10.1 degrees apart, over 10. Not combust.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Taurus 20",
+          "Moon": "Leo 10",
+          "Mars": "Aries 10",
+          "Mercury": "Scorpio 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 0.1",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the 5th lord is the Sun itself, which is never combust (no orb). Sun at Aries 10 with Mercury at Aries 15 gives nothing.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Aries 15",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-5",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Saturn's orb is 15 degrees (review R4). Libra lagna: 5th Aquarius, lord Saturn. Sun Aquarius 5 and Saturn Aquarius 18 are 13 degrees apart, within 15, so Saturn is combust.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Aquarius 5",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 18",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-6",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn 16 degrees from the Sun (Sun Aquarius 20, Saturn Pisces 6), outside the 15 degree orb. Not combust.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Aquarius 20",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Pisces 6",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury's orb is 14 degrees direct. Taurus lagna: 5th Virgo, lord Mercury. Sun Leo 25 and Mercury Virgo 8.9 are 13.9 apart: combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Aries 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 8.9",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-8",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Virgo 9.1 with the Sun at Leo 25 is 14.1 apart, over 14. Not combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Aries 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 9.1",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-combust/independent-9",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Taurus, so the 5th from it is Virgo (lord Mercury). Sun Leo 20 and Mercury Leo 28 are 8 apart, combust. From the Aries lagna the 5th lord is the Sun, never combust, so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 20",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Leo 28",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

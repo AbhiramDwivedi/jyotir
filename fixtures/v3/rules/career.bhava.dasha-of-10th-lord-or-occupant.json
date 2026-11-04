@@ -1,0 +1,204 @@
+{
+  "rule": "career.bhava.dasha-of-10th-lord-or-occupant@1",
+  "verse": "BPHS 48.6",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.6b 'daśameśadaśākāle sammānaṃ nṛpasaṃsadi': the Moon owns the 10th (Libra lagna); its period is one line, no caution (section 10.2 defines none for career).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Moon",
+            "ruleIds": ["career.bhava.dasha-of-10th-lord-or-occupant@1"],
+            "roles": [
+              {
+                "activation": "owns",
+                "house": 10
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.2: occupant activation (editorial): Venus in Cancer, the 10th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "ruleIds": ["career.bhava.dasha-of-10th-lord-or-occupant@1"],
+            "roles": [
+              {
+                "activation": "occupies",
+                "house": 10
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: Mars, Venus, Rahu and Ketu neither own nor occupy the 10th and are not kārakas.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: no lagna, no 10th house, so no lord or occupant line.",
+      "chart": {
+        "base": "career",
+        "set": {},
+        "lagna": null
+      },
+      "expect": {
+        "windows": [],
+        "none": true
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.3: Saturn occupies the 10th and is a kāraka: one line with both roles, house role first.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "ruleIds": [
+              "career.bhava.dasha-of-10th-lord-or-occupant@1",
+              "career.karaka.dasha-of-karaka@1"
+            ],
+            "roles": [
+              {
+                "activation": "occupies",
+                "house": 10
+              },
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.3: the Moon owns and occupies the 10th: one line, both roles, the rule key once.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Moon",
+            "ruleIds": ["career.bhava.dasha-of-10th-lord-or-occupant@1"],
+            "roles": [
+              {
+                "activation": "owns",
+                "house": 10
+              },
+              {
+                "activation": "occupies",
+                "house": 10
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.dasha-of-10th-lord-or-occupant/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Scorpio lagna: the Sun owns the 10th (Leo) and is a kāraka: one line, owns then kāraka.",
+      "chart": {
+        "base": "career",
+        "set": {},
+        "lagna": "Scorpio 10"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "ruleIds": [
+              "career.bhava.dasha-of-10th-lord-or-occupant@1",
+              "career.karaka.dasha-of-karaka@1"
+            ],
+            "roles": [
+              {
+                "activation": "owns",
+                "house": 10
+              },
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    }
+  ]
+}

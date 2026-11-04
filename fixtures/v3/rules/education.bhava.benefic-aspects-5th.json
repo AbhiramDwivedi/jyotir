@@ -1,0 +1,135 @@
+{
+  "rule": "education.bhava.benefic-aspects-5th@1",
+  "verse": "BPHS 11.14 (reused from children; spec 15.2)",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 a house aspected by benefics: Jupiter at Pisces 10 casts its 7th aspect on Virgo, the 5th.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "No benefic aspects Virgo in the quiet chart (Jupiter in Aquarius aspects Gemini, Leo and Libra).",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A malefic aspect (Mars at Pisces, 7th aspect on Virgo) is not a benefic aspect: no match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Pisces 10",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Venus at Pisces 10 casts its 7th aspect on Virgo: the benefic aspect counts.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-aspects-5th/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 5th from Aries is Leo; Jupiter at Aquarius 10 casts its 7th aspect on Leo.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

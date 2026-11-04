@@ -1,0 +1,113 @@
+{
+  "rule": "education.bhava.dasha-of-5th-lord-or-occupant@1",
+  "verse": "BPHS 48.4a; spec 15.5",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "48.4a pancamesasya pake ca vidyaptih: Taurus lagna, Mercury owns the 5th (Virgo) and is also a karaka; its MD carries both roles on one line.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "reasons": ["owns", "karaka"],
+            "karakaOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Occupants of the 5th activate (editorial, 10.2): Venus at Virgo 10 occupies the 5th, so its MD is a window with reason occupies.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Venus",
+            "reasons": ["occupies"],
+            "karakaOnly": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "15.5: the 4th lord does not activate. The Sun owns the 4th and neither owns nor occupies the 5th and is no karaka: no window for its MD.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Unknown birth time: the houses cannot be found, so no house-rule window.",
+      "chart": {
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "none": true
+      }
+    }
+  ]
+}

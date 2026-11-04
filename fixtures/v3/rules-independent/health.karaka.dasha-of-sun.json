@@ -1,0 +1,143 @@
+{
+  "rule": "health.karaka.dasha-of-sun@1",
+  "verse": "BPHS 32.34, 70.1, 48.8, 48.18b-20a, 48.20b",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 32.34 (the Sun is the kāraka of the 1st) with 70.1 (the Sun's result is self, nature and strength): the Sun's period activates health as kāraka. Aries lagna: the Sun is the 5th lord (functionally benefic, BPHS 34), stands in Leo, its own sign and the 5th (trikoṇa, +), with no companion. It owns and occupies nothing of the 1st (Aries), so the only reason is karaka. Supports. Other grahas get no window from this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 20",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "supports",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna: the Sun is the 3rd lord, functionally malefic (BPHS 34.25). It is in Capricorn, a difficult house for Gemini lagna (-), and in the sign of its enemy Saturn (lacking strength, -). No + factor: afflicts. The reason is karaka only.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Pisces 10",
+          "Mars": "Aries 10",
+          "Mercury": "Sagittarius 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 10",
+          "Saturn": "Libra 20",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "afflicts",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the Sun is functionally benefic (5th lord, +) but stands in Virgo, the 6th (a difficult house, -). The spec: any + with any - gives mixed. Mixed. CORRECTED by the health builder: spec section 10.2 lists BPHS 48.19a (shubhanam api) among the leans, so a placement in the 3rd, 6th, 8th or 11th cancels a functional-benefic lean; only the - remains: afflicts.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Libra 10",
+          "Mars": "Taurus 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 20"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "afflicts",
+            "reasons": ["karaka"]
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.dasha-of-sun/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Leo lagna: the Sun is both the lagna lord and the kāraka; one line with both roles (spec 10.3; the reasons order is not asserted). It is exalted in Aries, the 9th (trikoṇa, +), functionally benefic, with no companion and not in the 1st (no malefic-occupant lean): supports.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Cancer 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "direction": "supports"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          }
+        ]
+      }
+    }
+  ]
+}

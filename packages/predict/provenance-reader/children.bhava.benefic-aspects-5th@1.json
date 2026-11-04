@@ -1,0 +1,42 @@
+{
+  "rule": "children.bhava.benefic-aspects-5th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "14"
+      },
+      "verseSa": "यो यो शुभैर्युतो दृष्टो भावो वा पतिदृष्टयुक् । युवा प्रवृद्धो राज्यस्थः कुमारो वाऽपि यत्पतिः ॥",
+      "translationShownEn": "Whatever house is joined or aspected by benefics, or is aspected by or joined with its own lord —",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "12"
+      },
+      "verseSa": "सुते ज्ञजीवशुक्रैश्च सबलैरवलोकिते । भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते ॥",
+      "translationShownEn": "When the 5th is looked upon by strong Mercury, Jupiter and Venus, and the 5th lord is endowed with strength …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "6"
+      },
+      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
+      "translationShownEn": "… children … the wise see from the 5th house.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Each natural benefic whose glance falls on your fifth house counts in favour for children’s matters.",
+  "review": {
+    "status": "draft"
+  }
+}

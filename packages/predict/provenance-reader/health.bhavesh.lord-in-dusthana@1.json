@@ -1,0 +1,30 @@
+{
+  "rule": "health.bhavesh.lord-in-dusthana@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "1"
+      },
+      "verseSa": "सपापो देहपोऽष्टारिव्ययगो देहसौख्यहृत् । केन्द्रे कोणे स्थितोऽङ्गेशः सदा देहसुखं दिशेत् ॥",
+      "translationShownEn": "The lord of the body (the lagna lord) with a malefic, or gone to one of the difficult places, takes away bodily happiness.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The verse can be read two ways: the lagna lord with a malefic, or in one of the difficult houses, as two separate conditions, or as one joint condition. We read them as separate. Unlike the lagna lord with a malefic, a lord placed in a difficult house is not softened by a benefic that joins it.",
+  "review": {
+    "status": "draft"
+  }
+}

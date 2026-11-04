@@ -12,6 +12,10 @@
  *    segment takes its value from the elementary interval holding its
  *    midpoint. Discrete content is constant across the segment; continuous
  *    content (longitudes, speeds, margins) is that of the representative.
+ *    The representative is the interval's midpoint, except for the segment
+ *    holding the anchor (the stated instant, or the window midpoint for an
+ *    unknown time): it is evaluated at the anchor itself, so a report that
+ *    shows "the chart at the stated time" prints that instant's degrees.
  * 4. Dasha bounds (balance years, Period start/end) are evaluated at both
  *    ends of each segment and reported as [min, max] / TimeBounds.
  * Adjacent segments whose discrete content is equal are merged, so adjacent
@@ -184,11 +188,17 @@ function piecesOf(t0: number, t1: number, edges: readonly Edge[]): Piece[] {
   return out;
 }
 
+/** Whether instant t lies in the piece (the window end belongs to the last piece). */
+const holds = (p: Piece, t: number, t1: number): boolean =>
+  t >= p.from && (t < p.to || (p.to === t1 && t <= t1));
+
 function toSegmented<T>(
   pieces: readonly Piece[],
   value: (p: Piece) => T,
   discrete: (v: T) => string,
-  merge: (a: T, b: T) => T = (a) => a,
+  merge?: (a: T, b: T) => T,
+  /** Without `merge`, a merged segment keeps the value of the piece this returns true for. */
+  preferred: (p: Piece) => boolean = () => false,
 ): Segmented<T> {
   const segs: { from: number; to: number; value: T; key: string }[] = [];
   for (const p of pieces) {
@@ -197,7 +207,7 @@ function toSegmented<T>(
     const last = segs[segs.length - 1];
     if (last !== undefined && last.key === k) {
       last.to = p.to;
-      last.value = merge(last.value, v);
+      last.value = merge !== undefined ? merge(last.value, v) : preferred(p) ? v : last.value;
     } else {
       segs.push({ from: p.from, to: p.to, value: v, key: k });
     }
@@ -344,12 +354,19 @@ export function segmentChartFacts(
     t1,
     edgesFor((id) => !id.startsWith('dasha.')),
   );
+  const anchor = w.stated ?? (t0 + t1) / 2;
+  const hasAnchor = (p: Piece): boolean => holds(p, anchor, t1);
   const representativeAt = (t: number): { utcSec: number; chart: ChartFacts } => {
     const p = elementary.find((q) => t >= q.from && t < q.to) ?? elementary[elementary.length - 1];
-    const mid = p === undefined ? t0 : (p.from + p.to) / 2;
-    return { utcSec: mid, chart: evaluate(mid) };
+    const at = p === undefined ? t0 : hasAnchor(p) ? anchor : (p.from + p.to) / 2;
+    return { utcSec: at, chart: evaluate(at) };
   };
-  const rep = (p: Piece): ChartFacts => representativeAt((p.from + p.to) / 2).chart;
+  /** A family piece is represented at the anchor when it holds it, else at its midpoint. */
+  const repOf = (p: Piece): { utcSec: number; chart: ChartFacts } =>
+    hasAnchor(p)
+      ? { utcSec: anchor, chart: evaluate(anchor) }
+      : representativeAt((p.from + p.to) / 2);
+  const rep = (p: Piece): ChartFacts => repOf(p).chart;
   const single = <T>(s: Segmented<T>): T => s[0].value;
 
   // ---- 3. families
@@ -358,12 +375,23 @@ export function segmentChartFacts(
     deps: (id: string) => boolean,
     value: (c: ChartFacts) => T,
     discrete: (v: T) => string,
-  ): Segmented<T> => toSegmented(piecesOf(t0, t1, edgesFor(deps)), (p) => value(rep(p)), discrete);
+  ): Segmented<T> =>
+    toSegmented(
+      piecesOf(t0, t1, edgesFor(deps)),
+      (p) => value(rep(p)),
+      discrete,
+      undefined,
+      hasAnchor,
+    );
 
   const planets = {} as Record<Graha, Segmented<PlanetFact>>;
   for (const g of GRAHAS) {
     planets[g] = segs(
-      (id) => id.startsWith(`${g}.`) && !id.endsWith('.D9') && !id.endsWith('.D10'),
+      (id) =>
+        id.startsWith(`${g}.`) &&
+        !id.endsWith('.D7') &&
+        !id.endsWith('.D9') &&
+        !id.endsWith('.D10'),
       (c) => single(c.planets[g]),
       planetKey,
     );
@@ -380,11 +408,12 @@ export function segmentChartFacts(
     : undefined;
   const vargaDeps: Readonly<Record<VargaId, (id: string) => boolean>> = {
     D1: (id) => id.endsWith('.sign'),
+    D7: (id) => id.endsWith('.D7'),
     D9: (id) => id.endsWith('.D9') || signFields(id),
     D10: (id) => id.endsWith('.D10'),
   };
   const vargas = {} as Record<VargaId, Segmented<VargaChart>>;
-  for (const v of ['D1', 'D9', 'D10'] as const) {
+  for (const v of ['D1', 'D7', 'D9', 'D10'] as const) {
     vargas[v] = segs(vargaDeps[v], (c) => single(c.vargas[v]), vargaKey);
   }
   const aspects = segs(
@@ -501,11 +530,13 @@ export function segmentChartFacts(
       for (const margin of Object.values(detail)) {
         if (margin.minutes < profile.timeSensitiveMinutes) {
           const varga =
-            margin.boundary === 'navamsa'
-              ? 'D9'
-              : margin.boundary === 'dasamsa'
-                ? 'D10'
-                : undefined;
+            margin.boundary === 'saptamsa'
+              ? 'D7'
+              : margin.boundary === 'navamsa'
+                ? 'D9'
+                : margin.boundary === 'dasamsa'
+                  ? 'D10'
+                  : undefined;
           timeSensitive.push({
             point,
             path:
@@ -563,8 +594,10 @@ export function segmentChartFacts(
     segmentBy: (deps, value, discrete) =>
       toSegmented(
         piecesOf(t0, t1, edgesFor(deps)),
-        (p) => value(representativeAt((p.from + p.to) / 2)),
+        (p) => value(repOf(p)),
         discrete,
+        undefined,
+        hasAnchor,
       ),
     diagnostics,
     sampler,

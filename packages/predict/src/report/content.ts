@@ -4,27 +4,25 @@
  * MessageFormat (FormatJS intl-messageformat). STYLE.md governs the text.
  */
 import { IntlMessageFormat } from 'intl-messageformat';
-import enGlossary from '../../content/en/glossary.json';
-import enReport from '../../content/en/report.json';
-import enRows from '../../content/en/rows.json';
-import enRules from '../../content/en/rules.json';
 import type { ReviewStatus } from '../types.js';
+import { CONTENT_FILES, GLOSSARY_FILES } from './content-registry.js';
+import type { ContentLocale } from './content-registry.js';
 
-export type ContentLocale = 'en';
+export type { ContentLocale };
 export const CONTENT_LOCALES: readonly ContentLocale[] = ['en'];
 
 export interface ContentEntry {
   readonly id: string;
   readonly text: string;
+  /**
+   * R2: the plain reading of the same entry, for the impact layer ("What this means for you",
+   * the periods' plain lines, the popular block's first sentence): life terms, no technical
+   * words and no citations (STYLE.md section 6). Set on every rule line, row summary, period
+   * line and popular block entry.
+   */
+  readonly impact?: string;
   readonly status: ReviewStatus;
   readonly sourceRefs: readonly string[];
-}
-
-interface CatalogFile {
-  readonly locale: string;
-  readonly kind: string;
-  readonly contentVersion?: string;
-  readonly entries: readonly { id: string; text: string; status: string; sourceRefs: string[] }[];
 }
 
 export interface Catalog {
@@ -33,22 +31,20 @@ export interface Catalog {
   readonly entries: ReadonlyMap<string, ContentEntry>;
 }
 
-const FILES: Readonly<Record<ContentLocale, readonly CatalogFile[]>> = {
-  en: [enRows, enRules, enReport],
-};
-
 const asStatus = (s: string): ReviewStatus =>
   s === 'reviewed' || s === 'verse-checked' ? s : 'draft';
 
 export function catalog(locale: ContentLocale): Catalog {
-  const files = FILES[locale];
+  const files = CONTENT_FILES[locale];
   const entries = new Map<string, ContentEntry>();
   for (const f of files)
     for (const e of f.entries) {
       if (entries.has(e.id)) throw new Error(`duplicate content id ${e.id}`);
       entries.set(e.id, { ...e, status: asStatus(e.status) });
     }
-  const version = files.find((f) => f.contentVersion)?.contentVersion ?? '0.0.0';
+  const versions = files.flatMap((f) => (f.contentVersion ? [f.contentVersion] : []));
+  if (versions.length > 1) throw new Error('contentVersion is set in more than one content file');
+  const version = versions[0] ?? '0.0.0';
   return { locale, contentVersion: `${locale}@${version}`, entries };
 }
 
@@ -88,6 +84,15 @@ export function render(cat: Catalog, id: string, args: Args = {}): Text {
   return { id, text: String(out), status: e.status };
 }
 
+/** The plain reading of an entry (ContentEntry.impact), with the same arguments as its text. */
+export function renderImpact(cat: Catalog, id: string, args: Args = {}): Text {
+  tracer?.(id, args);
+  const e = cat.entries.get(id);
+  if (!e?.impact) throw new Error(`no ${cat.locale} impact for ${id}`);
+  const out = new IntlMessageFormat(e.impact, cat.locale).format(args);
+  return { id, text: String(out), status: e.status };
+}
+
 /** A glossary entry (content/<locale>/glossary.json): a term the report uses, explained once. */
 export interface GlossaryEntry {
   readonly id: string;
@@ -102,8 +107,19 @@ export interface GlossaryEntry {
   readonly sourceRefs: readonly string[];
 }
 
+function loadGlossary(locale: ContentLocale): readonly GlossaryEntry[] {
+  const ids = new Set<string>();
+  return GLOSSARY_FILES[locale].flatMap((f) =>
+    f.entries.map((e) => {
+      if (ids.has(e.id)) throw new Error(`duplicate glossary id ${e.id}`);
+      ids.add(e.id);
+      return { ...e, status: asStatus(e.status) };
+    }),
+  );
+}
+
 const GLOSSARY: Readonly<Record<ContentLocale, readonly GlossaryEntry[]>> = {
-  en: enGlossary.entries.map((e) => ({ ...e, status: asStatus(e.status) })),
+  en: loadGlossary('en'),
 };
 
 export function glossary(locale: ContentLocale): readonly GlossaryEntry[] {

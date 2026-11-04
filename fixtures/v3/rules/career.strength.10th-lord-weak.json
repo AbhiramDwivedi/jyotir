@@ -1,0 +1,40 @@
+{
+  "rule": "career.strength.10th-lord-weak@1",
+  "verse": "BPHS 21.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.3a 'balonaḥ': section 11.2 (strength) returns FACT_NOT_COMPUTED until M5 (shadbala), so the runner reports insufficient.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "21.3a 'balonaḥ': the Moon frame is likewise not computed until M5 (section 11.2).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "21.3a 'balonaḥ': even the 10th lord exalted (the Moon in Taurus) gives no strength fact before M5; dignity is not shadbala (OQ-DT-5).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Taurus 2"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

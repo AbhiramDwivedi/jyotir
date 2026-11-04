@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.bhavesh.5th-lord-combust@1",
+  "family": "bhavesh",
+  "domain": "education",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "764-766",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "6"
+      },
+      "verseSa": "यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् । पुत्रराज्यापभ्रंशादीन् पश्येत् पुत्रालयाद् बुधः ॥",
+      "normalisation": "E-text verbatim (lines 764-766): «यन्त्रमन्त्रौ तथा विद्यां बुद्धेश्चैव प्रबन्धकम् पुत्रराज्यापभ्रांशादीन् पश्येत् पुत्रालयाद् बुधः ६». e-text 'भ्रांश' read as 'भ्रंश'; daṇḍas added",
+      "uncertainReadings": [
+        "'भ्रंश' (loss of kingdom): the e-text reading 'भ्रांश' is emended",
+        "'प्रबन्धकम्' (the working of the intellect): sense uncertain"
+      ],
+      "translationEn": "Yantra and mantra, learning, the working of the intellect, sons, loss of kingdom and the like: the wise see from the 5th house.",
+      "translationShownEn": "Yantra and mantra, learning, the working of the intellect, sons … and the like: the wise see from the 5th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Fires when the 5th lord is combust. Decision-tables.md section 15.2 cites the section 2 encoding, which career and children ground in BJ 20.11 'arkagaiḥ … niṣphalam' (a planet with the Sun gives nothing); the reading for learning is editorial. Combustion is encoded once (decision-tables.md section 2): an exception-rung afflicts match that removes the dignified rule’s supports match for the same graha. Exception-rung 'afflicts' with exceptionOf = education.bhavesh.5th-lord-own-or-exalted@1. Base facts: (5th lord, D1) then (Sun, D1); the lord is the subject. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "A planet very close to the Sun gives little of its own, so a fifth lord that close counts against learning. We let the closeness decide, so such a lord is not also counted as well placed.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.bhavesh.5th-lord-combust/positive-1",
+    "V3/rules/education.bhavesh.5th-lord-combust/negative-1",
+    "V3/rules/education.bhavesh.5th-lord-combust/boundary-1",
+    "V3/rules/education.bhavesh.5th-lord-combust/boundary-2",
+    "V3/rules/education.bhavesh.5th-lord-combust/boundary-3",
+    "V3/rules/education.bhavesh.5th-lord-combust/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.bhavesh.5th-lord-combust/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-2",
+      "choice": "combustion on the exception rung, overriding own-sign or exalted dignity",
+      "why": "BJ 20.11 names closeness to the Sun as a weakness but says nothing on how it meets own sign; decision-tables.md section 2 fixes one encoding"
+    }
+  ]
+}

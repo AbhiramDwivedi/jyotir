@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhava.benefic-aspects-11th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-11th/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 'dṛṣṭo': Jupiter in Leo casts its 7th aspect on Aquarius, the 11th.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-11th/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Virgo aspects Pisces, Capricorn and Taurus, not Aquarius.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Virgo 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-aspects-11th/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter's 9th aspect: from Gemini it falls on Aquarius (BPHS 26).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

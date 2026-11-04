@@ -4,8 +4,10 @@
  * 1. Computes the facts of every REVIEW_CHARTS birth with the engine and the
  *    Moshier ephemeris, and writes them to test/review/facts/<id>.json
  *    (only the fields buildReport reads).
- * 2. Renders each full report to test/review/__out__/<id>.txt for human
- *    reading. The outputs are regenerated, never asserted byte for byte.
+ * 2. Renders each full report to test/review/__out__/<id>.txt (the
+ *    shared step is render.ts). test/review-output.test.ts, in the merge gate,
+ *    asserts the committed outputs equal a fresh render, so a deliberate change
+ *    needs a run of this and a commit of __out__.
  *
  * The ephemeris: predict may not import @jyotir/swe-wasm (dependency-cruiser
  * predict-no-skip-level), so the loader is resolved through the engine's own
@@ -19,9 +21,9 @@ import { NORTH_INDIAN_V1, computeFacts } from '@jyotir/engine';
 import type { FullFacts } from '@jyotir/engine';
 import { format } from 'prettier';
 import { it } from 'vitest';
-import { buildReport, renderReportText } from '../../src/index.js';
 import { REVIEW_CHARTS } from './charts.js';
-import { FACTS_DIR, REPORT_FACT_KEYS, reviewFacts, reviewOptions } from './facts.js';
+import { FACTS_DIR, REPORT_FACT_KEYS } from './facts.js';
+import { renderReviewOutput } from './render.js';
 
 type Swe = Parameters<typeof computeFacts>[1]['swe'];
 
@@ -56,8 +58,6 @@ it('regenerates the review facts and reports', async () => {
     );
     const json = await format(JSON.stringify(kept), { parser: 'json', printWidth: 100 });
     writeFileSync(new URL(`${c.id}.json`, FACTS_DIR), json);
-    const rep = buildReport(reviewFacts(c.id), NORTH_INDIAN_V1, 'en', reviewOptions(c.id));
-    if (!rep.ok) throw new Error(`${c.id}: ${rep.diagnostics.map((d) => d.message).join('; ')}`);
-    writeFileSync(new URL(`${c.id}.txt`, OUT), `# ${c.label}\n\n${renderReportText(rep.value)}\n`);
+    writeFileSync(new URL(`${c.id}.txt`, OUT), renderReviewOutput(c.id));
   }
 }, 120_000);

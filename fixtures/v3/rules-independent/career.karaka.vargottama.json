@@ -1,0 +1,128 @@
+{
+  "rule": "career.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.vargottama/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: in a dual sign the last navamsa is vargottama. Cancer lagna (10th lord Mars, so Jupiter is a kāraka only). Jupiter at Pisces 28 (the 9th navamsa of Pisces, 26.67-30, is Pisces) is vargottama, in own sign: match added, listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Pisces 28",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: in a fixed sign the middle (5th) navamsa is vargottama. The Sun at Leo 15 (13.33-16.67) is in the Leo navamsa, in own sign: match added, listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Leo 15",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a. Mercury at Gemini 10: the navamsas of Gemini run Libra, Scorpio, ...; the 4th (10-13.33) is Capricorn. Not vargottama: no match.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 25",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mercury"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 3.3 (OQ-DT-6): Saturn at Aries 2 (movable, first navamsa = Aries) is vargottama but debilitated: no match, listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Aries 2",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.vargottama/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 3.3 (OQ-DT-6): Saturn at Cancer 1 (movable, first navamsa = Cancer) is vargottama in the Moon's sign, an enemy's: no match, listed.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Aries 20",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Taurus 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Cancer 1",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Saturn"
+      }
+    }
+  ]
+}

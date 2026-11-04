@@ -86,12 +86,16 @@
       "toUtc": "1996-07-03T22:27:01.993Z",
       "value": {
         "lagna": {
-          "lon": 55.33860251116305,
+          "lon": 54.859339648827806,
           "sign": 1,
-          "degInSign": 25.338602511163053,
+          "degInSign": 24.859339648827806,
           "nakshatra": 4,
           "pada": 1,
-          "margin": { "deg": 1.3280641555036137, "minutes": 5.4507873275047745, "boundary": "pada" }
+          "margin": {
+            "deg": 1.5260063154944703,
+            "minutes": 6.24537502574559,
+            "boundary": "nakshatra"
+          }
         },
         "houses": [
           { "num": 1, "sign": 1, "lord": "Venus", "occupants": ["Mars", "Venus"] },
@@ -236,12 +240,16 @@
       "toUtc": "1996-07-03T23:09:32.131Z",
       "value": {
         "lagna": {
-          "lon": 64.6709665495073,
+          "lon": 65.14461320664803,
           "sign": 2,
-          "degInSign": 4.670966549507298,
+          "degInSign": 5.144613206648032,
           "nakshatra": 4,
           "pada": 4,
-          "margin": { "deg": 1.337633216173965, "minutes": 5.774065683052092, "boundary": "pada" }
+          "margin": {
+            "deg": 1.5220534600186397,
+            "minutes": 6.585098683136473,
+            "boundary": "nakshatra"
+          }
         },
         "houses": [
           { "num": 1, "sign": 2, "lord": "Mercury", "occupants": ["Sun", "Mercury"] },
@@ -286,14 +294,14 @@
       "toUtc": "1996-07-03T23:24:10.029Z",
       "value": {
         "lagna": {
-          "lon": 67.83633411821856,
+          "lon": 67.6210619605347,
           "sign": 2,
-          "degInSign": 7.836334118218559,
+          "degInSign": 7.621061960534703,
           "nakshatra": 5,
           "pada": 1,
           "margin": {
-            "deg": 1.169667451551888,
-            "minutes": 5.123394984577092,
+            "deg": 0.9543952938680297,
+            "minutes": 4.176482961064862,
             "boundary": "nakshatra"
           }
         },
@@ -440,14 +448,14 @@
       "toUtc": "1996-07-04T00:09:10.908Z",
       "value": {
         "lagna": {
-          "lon": 79.0013935174592,
+          "lon": 79.30343884943747,
           "sign": 2,
-          "degInSign": 19.001393517459206,
+          "degInSign": 19.30343884943747,
           "nakshatra": 5,
           "pada": 4,
           "margin": {
-            "deg": 0.9986064825407936,
-            "minutes": 4.55338656524052,
+            "deg": 0.6965611505625329,
+            "minutes": 3.178784529654509,
             "boundary": "nakshatra"
           }
         },
@@ -494,12 +502,12 @@
       "toUtc": "1996-07-04T00:24:29.103Z",
       "value": {
         "lagna": {
-          "lon": 82.16824856097554,
+          "lon": 82.3819941026133,
           "sign": 2,
-          "degInSign": 22.16824856097554,
+          "degInSign": 22.381994102613305,
           "nakshatra": 6,
           "pada": 1,
-          "margin": { "deg": 1.165084772357794, "minutes": 5.355539279326404, "boundary": "pada" }
+          "margin": { "deg": 0.9513392307200282, "minutes": 4.375170841027345, "boundary": "pada" }
         },
         "houses": [
           { "num": 1, "sign": 2, "lord": "Mercury", "occupants": ["Sun", "Mercury"] },
@@ -544,12 +552,12 @@
       "toUtc": "1996-07-04T00:39:53.918Z",
       "value": {
         "lagna": {
-          "lon": 85.33500128857798,
+          "lon": 84.85785893192367,
           "sign": 2,
-          "degInSign": 25.335001288577985,
+          "degInSign": 24.857858931923673,
           "nakshatra": 6,
           "pada": 2,
-          "margin": { "deg": 1.3316653780886867, "minutes": 6.162010297196575, "boundary": "pada" }
+          "margin": { "deg": 1.5245255985903348, "minutes": 7.048017519459689, "boundary": "pada" }
         },
         "houses": [
           { "num": 1, "sign": 2, "lord": "Mercury", "occupants": ["Sun", "Mercury"] },
@@ -694,16 +702,12 @@
       "toUtc": "1996-07-04T01:26:34.498Z",
       "value": {
         "lagna": {
-          "lon": 94.66728330337698,
+          "lon": 95.1430932333072,
           "sign": 3,
-          "degInSign": 4.667283303376976,
+          "degInSign": 5.143093233307198,
           "nakshatra": 7,
           "pada": 1,
-          "margin": {
-            "deg": 1.3339499700436384,
-            "minutes": 6.2457161461658055,
-            "boundary": "nakshatra"
-          }
+          "margin": { "deg": 1.5235734333594784, "minutes": 7.13580704664207, "boundary": "pada" }
         },
         "houses": [
           { "num": 1, "sign": 3, "lord": "Moon", "occupants": [] },
@@ -748,12 +752,12 @@
       "toUtc": "1996-07-04T01:42:12.562Z",
       "value": {
         "lagna": {
-          "lon": 97.83357340031958,
+          "lon": 97.61921806923762,
           "sign": 3,
-          "degInSign": 7.83357340031958,
+          "degInSign": 7.619218069237618,
           "nakshatra": 7,
           "pada": 2,
-          "margin": { "deg": 1.1669067336529082, "minutes": 5.472535199911818, "boundary": "pada" }
+          "margin": { "deg": 0.952551402570947, "minutes": 4.4669120649893355, "boundary": "pada" }
         },
         "houses": [
           { "num": 1, "sign": 3, "lord": "Moon", "occupants": [] },
@@ -950,19 +954,19 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 78.49298860555068,
+          "lon": 78.49390045058054,
           "sign": 2,
-          "degInSign": 18.49298860555068,
+          "degInSign": 18.49390045058054,
           "nakshatra": 5,
           "pada": 4,
           "graha": "Sun",
-          "speed": 0.9529909824877862,
+          "speed": 0.9529910304567343,
           "retro": false,
           "combust": false,
           "dignity": { "state": "neutral", "basis": "naisargika" },
           "margin": {
-            "deg": 1.507011394449324,
-            "minutes": 2277.142646556825,
+            "deg": 1.506099549419465,
+            "minutes": 2275.764704862552,
             "boundary": "nakshatra"
           }
         }
@@ -973,17 +977,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:02:22.326Z",
         "value": {
-          "lon": 298.7862048875809,
+          "lon": 298.80042112753085,
           "sign": 9,
-          "degInSign": 28.78620488758088,
+          "degInSign": 28.800421127530853,
           "nakshatra": 22,
           "pada": 2,
           "graha": "Moon",
-          "speed": 14.857930902145796,
+          "speed": 14.857605068226626,
           "retro": false,
           "combust": false,
           "dignity": { "state": "neutral", "basis": "naisargika" },
-          "margin": { "deg": 1.2137951124191382, "minutes": 117.63851732754597, "boundary": "sign" }
+          "margin": { "deg": 1.1995788724691536, "minutes": 116.26325833964029, "boundary": "sign" }
         }
       },
       {
@@ -1009,17 +1013,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 51.28144985043547,
+          "lon": 51.2821150206361,
           "sign": 1,
-          "degInSign": 21.28144985043547,
+          "degInSign": 21.2821150206361,
           "nakshatra": 3,
           "pada": 4,
           "graha": "Mars",
-          "speed": 0.6951858240769946,
+          "speed": 0.6951849449430259,
           "retro": false,
           "combust": false,
           "dignity": { "state": "neutral", "basis": "naisargika" },
-          "margin": { "deg": 1.281449850435467, "minutes": 2654.3806284845928, "boundary": "pada" }
+          "margin": { "deg": 1.2821150206360936, "minutes": 2655.7618129478974, "boundary": "pada" }
         }
       }
     ],
@@ -1028,17 +1032,21 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 69.68745252077764,
+          "lon": 69.6894595990239,
           "sign": 2,
-          "degInSign": 9.68745252077764,
+          "degInSign": 9.689459599023905,
           "nakshatra": 5,
           "pada": 1,
           "graha": "Mercury",
-          "speed": 2.097635424724554,
+          "speed": 2.09765966751327,
           "retro": false,
           "combust": true,
           "dignity": { "state": "own", "basis": "naisargika" },
-          "margin": { "deg": 0.31254747922236703, "minutes": 214.559863346753, "boundary": "pada" }
+          "margin": {
+            "deg": 0.31054040097609226,
+            "minutes": 213.17956593773516,
+            "boundary": "pada"
+          }
         }
       }
     ],
@@ -1047,17 +1055,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 259.0163139707645,
+          "lon": 259.0161911964671,
           "sign": 8,
-          "degInSign": 19.016313970764486,
+          "degInSign": 19.016191196467105,
           "nakshatra": 19,
           "pada": 2,
           "graha": "Jupiter",
-          "speed": -0.12831430078648914,
+          "speed": -0.1283143766005753,
           "retro": true,
           "combust": false,
           "dignity": { "state": "own", "basis": "naisargika" },
-          "margin": { "deg": 0.9836860292355236, "minutes": 11039.360955223357, "boundary": "pada" }
+          "margin": { "deg": 0.9838088035328951, "minutes": 11040.732259466999, "boundary": "pada" }
         }
       }
     ],
@@ -1066,17 +1074,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 48.02291637339147,
+          "lon": 48.0229792989096,
           "sign": 1,
-          "degInSign": 18.022916373391467,
+          "degInSign": 18.022979298909597,
           "nakshatra": 3,
           "pada": 3,
           "graha": "Venus",
-          "speed": 0.06574488843389155,
+          "speed": 0.06578095830464883,
           "retro": false,
           "combust": false,
           "dignity": { "state": "own", "basis": "naisargika" },
-          "margin": { "deg": 1.3562497067247985, "minutes": 29705.725026022505, "boundary": "pada" }
+          "margin": { "deg": 1.356312632242928, "minutes": 29690.813888489498, "boundary": "pada" }
         }
       }
     ],
@@ -1085,17 +1093,21 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 343.403602954951,
+          "lon": 343.40362692225943,
           "sign": 11,
-          "degInSign": 13.403602954950998,
+          "degInSign": 13.403626922259434,
           "nakshatra": 25,
           "pada": 4,
           "graha": "Saturn",
-          "speed": 0.02504966086920794,
+          "speed": 0.025048086898310964,
           "retro": false,
           "combust": false,
           "dignity": { "state": "neutral", "basis": "naisargika" },
-          "margin": { "deg": 0.07026962161764536, "minutes": 4039.505990030948, "boundary": "pada" }
+          "margin": {
+            "deg": 0.07029358892609139,
+            "minutes": 4041.1376910544504,
+            "boundary": "pada"
+          }
         }
       }
     ],
@@ -1104,17 +1116,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 168.83155886855246,
+          "lon": 168.83150816456802,
           "sign": 5,
-          "degInSign": 18.831558868552463,
+          "degInSign": 18.83150816456802,
           "nakshatra": 12,
           "pada": 3,
           "graha": "Rahu",
-          "speed": -0.052992022358722135,
+          "speed": -0.052992024552898316,
           "retro": true,
           "combust": false,
           "dignity": { "state": "none", "basis": "naisargika" },
-          "margin": { "deg": 1.168441131447556, "minutes": 31751.104305751094, "boundary": "pada" }
+          "margin": { "deg": 1.1684918354319982, "minutes": 31752.480816097614, "boundary": "pada" }
         }
       }
     ],
@@ -1123,17 +1135,17 @@
         "fromUtc": "1996-07-03T22:06:00Z",
         "toUtc": "1996-07-04T02:06:00Z",
         "value": {
-          "lon": 348.83155886855246,
+          "lon": 348.83150816456805,
           "sign": 11,
-          "degInSign": 18.831558868552463,
+          "degInSign": 18.83150816456805,
           "nakshatra": 26,
           "pada": 1,
           "graha": "Ketu",
-          "speed": -0.052992022358722135,
+          "speed": -0.052992024552898316,
           "retro": true,
           "combust": false,
           "dignity": { "state": "none", "basis": "naisargika" },
-          "margin": { "deg": 1.168441131447556, "minutes": 31751.104305751094, "boundary": "pada" }
+          "margin": { "deg": 1.1684918354319507, "minutes": 31752.48081609632, "boundary": "pada" }
         }
       }
     ]
@@ -1159,40 +1171,28 @@
           },
           "vargottama": [],
           "margins": {
-            "Sun": { "deg": 11.57521711431864, "minutes": 17490.595749829517, "boundary": "sign" },
-            "Moon": { "deg": 2.278044884117758, "minutes": 220.42591268349946, "boundary": "sign" },
-            "Mars": { "deg": 8.768307160374661, "minutes": 18160.85100627667, "boundary": "sign" },
+            "Sun": { "deg": 11.572895594655627, "minutes": 17487.085403061188, "boundary": "sign" },
+            "Moon": { "deg": 2.241792667703635, "minutes": 216.92993154606154, "boundary": "sign" },
+            "Mars": { "deg": 8.766613499072044, "minutes": 18157.40135724318, "boundary": "sign" },
             "Mercury": {
-              "deg": 9.537389433386853,
-              "minutes": 6552.998068322506,
+              "deg": 9.542494992536534,
+              "minutes": 6556.310501123646,
               "boundary": "sign"
             },
             "Jupiter": {
-              "deg": 10.97450275094424,
-              "minutes": 123166.75098114702,
+              "deg": 10.974815315451636,
+              "minutes": 123170.0524532953,
               "boundary": "sign"
             },
             "Venus": {
-              "deg": 11.981692521372253,
-              "minutes": 273676.4897488226,
+              "deg": 11.98153882658956,
+              "minutes": 273274.13056457357,
               "boundary": "sign"
             },
-            "Saturn": {
-              "deg": 13.401805935932014,
-              "minutes": 766811.0250314529,
-              "boundary": "sign"
-            },
-            "Rahu": {
-              "deg": 11.164648481543127,
-              "minutes": 303387.03474153776,
-              "boundary": "sign"
-            },
-            "Ketu": {
-              "deg": 11.164648481543153,
-              "minutes": 303387.03474153846,
-              "boundary": "sign"
-            },
-            "Lagna": { "deg": 4.661397488836945, "minutes": 19.131821497719702, "boundary": "sign" }
+            "Saturn": { "deg": 13.40186723969163, "minutes": 766936.349910077, "boundary": "sign" },
+            "Rahu": { "deg": 11.16477757230614, "minutes": 303390.5430004778, "boundary": "sign" },
+            "Ketu": { "deg": 11.16477757230614, "minutes": 303390.5430004778, "boundary": "sign" },
+            "Lagna": { "deg": 3.808858183990238, "minutes": 15.711319103443804, "boundary": "sign" }
           }
         }
       },
@@ -1215,36 +1215,36 @@
           },
           "vargottama": [],
           "margins": {
-            "Sun": { "deg": 11.516523781569607, "minutes": 17401.847427704764, "boundary": "sign" },
+            "Sun": { "deg": 11.506099549419467, "minutes": 17386.085305780067, "boundary": "sign" },
             "Moon": {
-              "deg": 1.3621178592508087,
-              "minutes": 131.98350440775997,
+              "deg": 1.1995788724691536,
+              "minutes": 116.26325833964029,
               "boundary": "sign"
             },
-            "Mars": { "deg": 8.725489271813636, "minutes": 18073.640274386882, "boundary": "sign" },
+            "Mars": { "deg": 8.717884979363903, "minutes": 18058.150513188786, "boundary": "sign" },
             "Mercury": {
-              "deg": 9.666516014211401,
-              "minutes": 6636.741111218885,
+              "deg": 9.68945959902391,
+              "minutes": 6651.613719176476,
               "boundary": "sign"
             },
             "Jupiter": {
-              "deg": 10.982405248578218,
-              "minutes": 123250.24126695697,
+              "deg": 10.983808803532877,
+              "minutes": 123265.10166762116,
               "boundary": "sign"
             },
             "Venus": {
-              "deg": 11.977738008118518,
-              "minutes": 263857.41994422546,
+              "deg": 11.977020701090401,
+              "minutes": 262186.9649526117,
               "boundary": "sign"
             },
             "Saturn": {
-              "deg": 13.403352837593552,
-              "minutes": 769997.8687407678,
+              "deg": 13.403626922259448,
+              "minutes": 770566.7441354622,
               "boundary": "sign"
             },
-            "Rahu": { "deg": 11.167912186200244, "minutes": 303475.7468720182, "boundary": "sign" },
-            "Ketu": { "deg": 11.167912186200297, "minutes": 303475.7468720196, "boundary": "sign" },
-            "Lagna": { "deg": 14.165536821715738, "minutes": 63.97792747310326, "boundary": "sign" }
+            "Rahu": { "deg": 11.168491835431977, "minutes": 303491.4853454572, "boundary": "sign" },
+            "Ketu": { "deg": 11.16849183543195, "minutes": 303491.4853454565, "boundary": "sign" },
+            "Lagna": { "deg": 10.69656115056253, "minutes": 48.81418247120446, "boundary": "sign" }
           }
         }
       },
@@ -1267,36 +1267,40 @@
           },
           "vargottama": [],
           "margins": {
-            "Sun": { "deg": 11.449154025977876, "minutes": 17299.978502949063, "boundary": "sign" },
+            "Sun": { "deg": 11.449819297366467, "minutes": 17300.984500155377, "boundary": "sign" },
             "Moon": {
-              "deg": 0.31238533657280243,
-              "minutes": 30.31832177568548,
+              "deg": 0.32274293320687875,
+              "minutes": 31.323059162159428,
               "boundary": "sign"
             },
-            "Mars": { "deg": 8.67634625866685, "minutes": 17973.52925230151, "boundary": "sign" },
+            "Mars": { "deg": 8.676831518837842, "minutes": 17974.518145058217, "boundary": "sign" },
             "Mercury": {
-              "deg": 9.814848978096142,
-              "minutes": 6732.85724563851,
+              "deg": 9.813383588892375,
+              "minutes": 6731.908141778347,
               "boundary": "sign"
             },
             "Jupiter": {
-              "deg": 10.99147630697587,
-              "minutes": 123346.45808891802,
+              "deg": 10.99138672906097,
+              "minutes": 123345.50739451917,
               "boundary": "sign"
             },
             "Venus": {
-              "deg": 11.973022580447466,
-              "minutes": 253423.5268987742,
+              "deg": 11.973070065500535,
+              "minutes": 253522.5301349799,
               "boundary": "sign"
             },
             "Saturn": {
-              "deg": 13.405120715566898,
-              "minutes": 773688.5963472014,
+              "deg": 13.405103298127408,
+              "minutes": 773652.1277257581,
               "boundary": "sign"
             },
-            "Rahu": { "deg": 11.171658338351689, "minutes": 303577.5318379985, "boundary": "sign" },
-            "Ketu": { "deg": 11.171658338351662, "minutes": 303577.5318379977, "boundary": "sign" },
-            "Lagna": { "deg": 7.833573400319582, "minutes": 36.73773142103848, "boundary": "sign" }
+            "Rahu": {
+              "deg": 11.171621345450786,
+              "minutes": 303576.52663070295,
+              "boundary": "sign"
+            },
+            "Ketu": { "deg": 11.17162134545076, "minutes": 303576.5266307022, "boundary": "sign" },
+            "Lagna": { "deg": 7.619218069237621, "minutes": 35.72970133412551, "boundary": "sign" }
           }
         }
       },
@@ -1349,6 +1353,1016 @@
             "Rahu": { "deg": 11.172835004279502, "minutes": 303609.5303828388, "boundary": "sign" },
             "Ketu": { "deg": 11.172835004279502, "minutes": 303609.5303828388, "boundary": "sign" },
             "Lagna": { "deg": 14.648487746377125, "minutes": 68.71126409946305, "boundary": "sign" }
+          }
+        }
+      }
+    ],
+    "D7": [
+      {
+        "fromUtc": "1996-07-03T22:06:00Z",
+        "toUtc": "1996-07-03T22:23:06.283Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 0,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.2774079224591668,
+              "minutes": 1930.2127399895653,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 1.9371146799028338,
+              "minutes": 187.41730764064562,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.20017457458304172,
+              "minutes": 414.5974530692295,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 0.9560255636946633,
+              "minutes": 656.9090551361991,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.883248374817847,
+              "minutes": 21135.75095714807,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8751518786181275,
+              "minutes": 20046.465977239157,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5445437498955487,
+              "minutes": 31147.49994097906,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6927455942327996,
+              "minutes": 45998.50031916975,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6927455942328606,
+              "minutes": 45998.500319171406,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 2.047278984863447,
+              "minutes": 8.318744980009946,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T22:23:06.283Z",
+        "toUtc": "1996-07-03T22:40:57.132Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 1,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.2906096532725593,
+              "minutes": 1950.1595566284202,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 2.1424494754988035,
+              "minutes": 207.3478809074374,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.19054328380784977,
+              "minutes": 394.6565555558763,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 0.9850595677907086,
+              "minutes": 676.7442944199678,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8814709199022823,
+              "minutes": 21115.59696243539,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8760263973578601,
+              "minutes": 19900.88766424921,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5448923424628406,
+              "minutes": 31195.66521719761,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.692011496892109,
+              "minutes": 45978.5520259232,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6920114968921698,
+              "minutes": 45978.55202592485,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.4937085740645146,
+              "minutes": 6.243536682881074,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T22:40:57.132Z",
+        "toUtc": "1996-07-03T22:59:13.107Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 2,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.2989758002190501,
+              "minutes": 1962.800150472479,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 2.0118420820506953,
+              "minutes": 194.74600834036255,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.1844398768191015,
+              "minutes": 382.0195112384973,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.0034614125643668,
+              "minutes": 689.312607287523,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8803445102952614,
+              "minutes": 21102.825933776447,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8765843445709085,
+              "minutes": 19809.97950016181,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5451130876552668,
+              "minutes": 31226.223119049813,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6915462880151872,
+              "minutes": 45965.91048619978,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6915462880152177,
+              "minutes": 45965.910486200606,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.5058942345019561,
+              "minutes": 6.397565341979135,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T22:59:13.107Z",
+        "toUtc": "1996-07-03T23:17:52.238Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 3,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.3127153914742198,
+              "minutes": 1983.5595789605707,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 1.7974037716754154,
+              "minutes": 174.04501246906233,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.17441650812826687,
+              "minutes": 361.26559341700727,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.0336867286117624,
+              "minutes": 709.9506803522988,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8784946117398553,
+              "minutes": 21081.85518115609,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8775069643500518,
+              "minutes": 19662.892488261514,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5454753388283555,
+              "minutes": 31276.470023266265,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.690782283311023,
+              "minutes": 45945.151400798175,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.690782283311023,
+              "minutes": 45945.151400798175,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 2.0478796541020396,
+              "minutes": 8.909610297280484,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T23:17:52.238Z",
+        "toUtc": "1996-07-03T23:36:52.165Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 4,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.326295688056897,
+              "minutes": 2004.0782697494217,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 1.58552049498279,
+              "minutes": 153.57767943833204,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.16450954483986177,
+              "minutes": 340.75191581720725,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.0635668049061968,
+              "minutes": 730.3462351408295,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8766661442450479,
+              "minutes": 21061.130413777446,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8784265957064744,
+              "minutes": 19520.16220464905,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5458330539391909,
+              "minutes": 31326.216410373963,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6900271369650202,
+              "minutes": 45924.6328041702,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6900271369650202,
+              "minutes": 45924.6328041702,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.855163996712947,
+              "minutes": 8.23423331352049,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T23:36:52.165Z",
+        "toUtc": "1996-07-03T23:56:10.218Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 5,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.340619075573259,
+              "minutes": 2025.71965762197,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 1.3621178592508238,
+              "minutes": 131.98350440776142,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.15406070038506517,
+              "minutes": 319.1153633268986,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.0950874427828339,
+              "minutes": 751.854322820289,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8747376085646394,
+              "minutes": 21039.276673727098,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8794048490243459,
+              "minutes": 19372.396891026492,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5462099804507099,
+              "minutes": 31378.75469877539,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6892306709426208,
+              "minutes": 45902.98803897136,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6892306709425904,
+              "minutes": 45902.98803897053,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.30839396457287,
+              "minutes": 5.909294877082555,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T23:56:10.218Z",
+        "toUtc": "1996-07-04T00:15:43.520Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 6,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.3510433077234043,
+              "minutes": 2041.4697525424695,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 1.1995788724691383,
+              "minutes": 116.26325833963881,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.14645640793532827,
+              "minutes": 303.36851935732994,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.1180310275953431,
+              "minutes": 767.505189078585,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.873334053609972,
+              "minutes": 21023.373285720074,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8801221560524525,
+              "minutes": 19266.607501307324,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5464840651165608,
+              "minutes": 31417.052206925713,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6886510217108759,
+              "minutes": 45887.23476372004,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6886510217109063,
+              "minutes": 45887.23476372086,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 2.125132579133958,
+              "minutes": 9.69812709273306,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:15:43.520Z",
+        "toUtc": "1996-07-04T00:35:29.092Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 7,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.364294119208179,
+              "minutes": 2061.4904957851186,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.9930256756452138,
+              "minutes": 96.27486611031512,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.13679034186326178,
+              "minutes": 283.3515340036361,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.1472002271461281,
+              "minutes": 787.397164530297,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8715499047595228,
+              "minutes": 21003.161002206758,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8810404764897989,
+              "minutes": 19134.213614547807,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5468321848192862,
+              "minutes": 31465.79122584165,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6879141984041113,
+              "minutes": 45867.214157250055,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6879141984041113,
+              "minutes": 45867.214157250055,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 2.047500437032294,
+              "minutes": 9.44299751462242,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:35:29.092Z",
+        "toUtc": "1996-07-04T00:55:23.966Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 8,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.3791184182433571,
+              "minutes": 2083.888582587138,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.7620236053933483,
+              "minutes": 73.90551811848097,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.1259766842683417,
+              "minutes": 260.95717821899757,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.1798389299042051,
+              "minutes": 809.647687691199,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8695538772816076,
+              "minutes": 20980.55077740726,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8820764815676694,
+              "minutes": 18988.793607421194,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5472212652926649,
+              "minutes": 31520.408064381703,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6870898806000918,
+              "minutes": 45844.814324797626,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6870898806001222,
+              "minutes": 45844.81432479845,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.4983683873941596,
+              "minutes": 6.96989247915334,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:55:23.966Z",
+        "toUtc": "1996-07-04T01:15:25.291Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 9,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.3883707834237313,
+              "minutes": 2097.8679912631956,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.6178893446698501,
+              "minutes": 59.94002431840428,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.11922761894743822,
+              "minutes": 246.97985239916125,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.200212966685678,
+              "minutes": 823.5331266185707,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8683080773244243,
+              "minutes": 20966.441356998424,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8827277105362491,
+              "minutes": 18899.440500299137,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5474639021526326,
+              "minutes": 31554.545952420576,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6865753953173115,
+              "minutes": 45830.83365404987,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.686575395317342,
+              "minutes": 45830.8336540507,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.5012020146853087,
+              "minutes": 7.009375662782906,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T01:15:25.291Z",
+        "toUtc": "1996-07-04T01:35:30.423Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 10,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.4033340167873172,
+              "minutes": 2120.475918268701,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.3848595983174822,
+              "minutes": 37.347995434950604,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.10831299720428383,
+              "minutes": 224.37489532528872,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.2331675308955983,
+              "minutes": 845.9860656369336,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.866293313555088,
+              "minutes": 20943.62458911618,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8837884153013066,
+              "minutes": 18757.179695162795,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.547855974097798,
+              "minutes": 31609.819241384674,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6857433531820982,
+              "minutes": 45808.222161696605,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6857433531820982,
+              "minutes": 45808.222161696605,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 2.0476506603719207,
+              "minutes": 9.596890581824505,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T01:35:30.423Z",
+        "toUtc": "1996-07-04T01:55:36.998Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 11,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.4178203623611805,
+              "minutes": 2142.3632483352944,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.15933820683406857,
+              "minutes": 15.468185041675316,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.09774645713081906,
+              "minutes": 202.48993788895785,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.2650776760722187,
+              "minutes": 867.7198351865028,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.86434274464781,
+              "minutes": 20921.540731926467,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8848241609528833,
+              "minutes": 18622.027522460197,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5482351637311516,
+              "minutes": 31663.42922349174,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6849378294891844,
+              "minutes": 45786.33297983267,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6849378294891233,
+              "minutes": 45786.33297983101,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.8571186633059051,
+              "minutes": 8.714778030860382,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T01:55:36.998Z",
+        "toUtc": "1996-07-04T02:02:22.326Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 0,
+          "signs": {
+            "Sun": 6,
+            "Moon": 9,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.4265625222119738,
+              "minutes": 2155.5717177401407,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.023280461962075703,
+              "minutes": 2.2605004384514698,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.09136991272503638,
+              "minutes": 189.2826897828975,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.2843374627260369,
+              "minutes": 880.8339451811502,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8631656154171492,
+              "minutes": 20908.21446612254,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8854534181040157,
+              "minutes": 18541.666631975284,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5484638114009093,
+              "minutes": 31695.822330880936,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.684451715741072,
+              "minutes": 45773.12518055366,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6844517157410417,
+              "minutes": 45773.12518055284,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 0.9580058111564124,
+              "minutes": 4.4945552519755205,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T02:02:22.326Z",
+        "toUtc": "1996-07-04T02:06:00Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 0,
+          "signs": {
+            "Sun": 6,
+            "Moon": 10,
+            "Mars": 11,
+            "Mercury": 4,
+            "Jupiter": 0,
+            "Venus": 11,
+            "Saturn": 8,
+            "Rahu": 3,
+            "Ketu": 9
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 1.4291497205881345,
+              "minutes": 2159.4806784265265,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.016979506235433713,
+              "minutes": 1.6487917600870508,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 0.08948282190471295,
+              "minutes": 185.37404330586412,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 1.2900377013140942,
+              "minutes": 884.7147607627196,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.8628172488415473,
+              "minutes": 20904.272039661755,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 0.8856402510791865,
+              "minutes": 18518.06110326785,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 0.5485314519676722,
+              "minutes": 31705.411521094356,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 1.6843078528633473,
+              "minutes": 45769.21757388335,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 1.6843078528634081,
+              "minutes": 45769.217573885,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.7913448892342743,
+              "minutes": 8.402612877758743,
+              "boundary": "saptamsa"
+            }
           }
         }
       }
@@ -1446,53 +2460,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.5752171143186544,
-              "minutes": 2380.2133033581854,
+              "deg": 1.5765170495563652,
+              "minutes": 2382.1777368576445,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 1.0552884492155576,
-              "minutes": 102.11077103196783,
+              "deg": 1.0349881512195225,
+              "minutes": 100.14343819048752,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.2316928396253366,
-              "minutes": 2551.07282817608,
+              "deg": 1.2307444712486593,
+              "minutes": 2549.1039240750906,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.4626105666131508,
-              "minutes": 317.85282236556804,
+              "deg": 0.4654693589736662,
+              "minutes": 319.8223982236366,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9745027509442158,
-              "minutes": 10936.836080856781,
+              "deg": 0.9743277304175517,
+              "minutes": 10934.882354541165,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3516408119610783,
-              "minutes": 30873.126827359993,
+              "deg": 1.351554848424481,
+              "minutes": 30896.405670474585,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.06847260259869851,
-              "minutes": 3917.796365376775,
+              "deg": 0.06843827127364459,
+              "minutes": 3915.48273245185,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1646484815431535,
-              "minutes": 31648.040680880884,
+              "deg": 1.1645761971463031,
+              "minutes": 31646.076431952242,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1646484815431772,
-              "minutes": 31648.04068088153,
+              "deg": 1.1645761971463269,
+              "minutes": 31646.076431952886,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.3280641555036137,
-              "minutes": 5.4507873275047745,
+              "deg": 1.5260063154944703,
+              "minutes": 6.24537502574559,
               "boundary": "navamsa"
             }
           }
@@ -1661,54 +2675,50 @@
           },
           "vargottama": [],
           "margins": {
-            "Sun": {
-              "deg": 1.5491960058995484,
-              "minutes": 2340.8908353691404,
-              "boundary": "navamsa"
-            },
+            "Sun": { "deg": 1.5478413760725, "minutes": 2338.843759200749, "boundary": "navamsa" },
             "Moon": {
-              "deg": 1.461513313908256,
-              "minutes": 141.5042904488737,
+              "deg": 1.4826540725914583,
+              "minutes": 143.55575472807595,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.2506761760125507,
-              "minutes": 2590.484571421724,
+              "deg": 1.2516644077061776,
+              "minutes": 2592.5363592230683,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.40537546789410095,
-              "minutes": 278.4345745313209,
+              "deg": 0.40239535285785166,
+              "minutes": 276.38287905780885,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9780062072681991,
-              "minutes": 10975.946763590731,
+              "deg": 0.978188594853909,
+              "minutes": 10977.982605731922,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3533763419853293,
-              "minutes": 30415.406774200535,
+              "deg": 1.353467462451524,
+              "minutes": 30392.002713284735,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.06915917645827108,
-              "minutes": 3964.1507528630273,
+              "deg": 0.06919488512645937,
+              "minutes": 3966.566184590028,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1660954141091888,
-              "minutes": 31687.361979677917,
+              "deg": 1.1661707397411902,
+              "minutes": 31689.406375585233,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1660954141091888,
-              "minutes": 31687.361979677917,
+              "deg": 1.166170739741214,
+              "minutes": 31689.40637558588,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.337633216173965,
-              "minutes": 5.774065683052092,
+              "deg": 1.5220534600186397,
+              "minutes": 6.585098683136473,
               "boundary": "navamsa"
             }
           }
@@ -1734,53 +2744,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.5400858888159283,
-              "minutes": 2327.1238666900113,
+              "deg": 1.5407096289185063,
+              "minutes": 2328.066455914258,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 1.6036754203747705,
-              "minutes": 155.30205014544228,
+              "deg": 1.5939430256450748,
+              "minutes": 154.35726220930187,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.2573221657107503,
-              "minutes": 2604.283209833082,
+              "deg": 1.2568671392087913,
+              "minutes": 2603.338426763911,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.3853326965356274,
-              "minutes": 264.63728474626134,
+              "deg": 0.38670503393865613,
+              "minutes": 265.58188703420797,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9792327988068432,
-              "minutes": 10989.640375056773,
+              "deg": 0.9791488178287485,
+              "minutes": 10988.703001135318,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3539906104559545,
-              "minutes": 30258.83699811846,
+              "deg": 1.3539484435464586,
+              "minutes": 30269.49418034784,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.0693992593450806,
-              "minutes": 3980.4027101245683,
+              "deg": 0.06938282644265807,
+              "minutes": 3979.289155005275,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1666019917415347,
-              "minutes": 31701.12638821919,
+              "deg": 1.1665673080265768,
+              "minutes": 31700.183964409924,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1666019917415347,
-              "minutes": 31701.12638821919,
+              "deg": 1.1665673080266004,
+              "minutes": 31700.183964410564,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.169667451551888,
-              "minutes": 5.123394984577092,
+              "deg": 0.9543952938680297,
+              "minutes": 4.176482961064862,
               "boundary": "navamsa"
             }
           }
@@ -1950,53 +2960,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.507011394449324,
-              "minutes": 2277.142646556825,
+              "deg": 1.506099549419465,
+              "minutes": 2275.764704862552,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 1.2137951124191204,
-              "minutes": 117.63851732754425,
+              "deg": 1.1995788724691656,
+              "minutes": 116.26325833964147,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.281449850435467,
-              "minutes": 2654.3806284845928,
+              "deg": 1.2821150206360936,
+              "minutes": 2655.7618129478974,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.31254747922236703,
-              "minutes": 214.559863346753,
+              "deg": 0.31054040097609226,
+              "minutes": 213.17956593773516,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9836860292355236,
-              "minutes": 11039.360955223357,
+              "deg": 0.9838088035328951,
+              "minutes": 11040.732259466999,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3562497067247985,
-              "minutes": 29705.725026022505,
+              "deg": 1.356312632242928,
+              "minutes": 29690.813888489498,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07026962161764536,
-              "minutes": 4039.505990030948,
+              "deg": 0.07029358892609139,
+              "minutes": 4041.1376910544504,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.168441131447556,
-              "minutes": 31751.104305751094,
+              "deg": 1.1684918354319982,
+              "minutes": 31752.480816097614,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.168441131447556,
-              "minutes": 31751.104305751094,
+              "deg": 1.1684918354319507,
+              "minutes": 31752.48081609632,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 0.9986064825407936,
-              "minutes": 4.55338656524052,
+              "deg": 0.6965611505625329,
+              "minutes": 3.178784529654509,
               "boundary": "navamsa"
             }
           }
@@ -2021,50 +3031,54 @@
           },
           "vargottama": [],
           "margins": {
-            "Sun": { "deg": 1.497415123712571, "minutes": 2262.64105802814, "boundary": "navamsa" },
+            "Sun": {
+              "deg": 1.4967647281370233,
+              "minutes": 2261.658204779587,
+              "boundary": "navamsa"
+            },
             "Moon": {
-              "deg": 1.0641988674243428,
-              "minutes": 103.1638043148605,
+              "deg": 1.0540611075389943,
+              "minutes": 102.18264904432459,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.2884500674068693,
-              "minutes": 2668.9163904000834,
+              "deg": 1.2889245096541835,
+              "minutes": 2669.901572402919,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.29142380105604104,
-              "minutes": 200.03441553090164,
+              "deg": 0.28999203303085846,
+              "minutes": 199.05000616453185,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.984978111889016,
-              "minutes": 11053.788889835134,
+              "deg": 0.9850656842757626,
+              "minutes": 11054.76648301025,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3569136655056369,
-              "minutes": 29549.615345034876,
+              "deg": 1.356958804236926,
+              "minutes": 29539.10365219191,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07052177842084006,
-              "minutes": 4056.683193295605,
+              "deg": 0.07053886252577968,
+              "minutes": 4057.84793449396,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1689747408133164,
-              "minutes": 31765.604523632526,
+              "deg": 1.1690109066409586,
+              "minutes": 31766.586001888387,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.168974740813269,
-              "minutes": 31765.60452363123,
+              "deg": 1.1690109066409586,
+              "minutes": 31766.586001888387,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.165084772357794,
-              "minutes": 5.355539279326404,
+              "deg": 0.9513392307200282,
+              "minutes": 4.375170841027345,
               "boundary": "navamsa"
             }
           }
@@ -2090,53 +3104,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4877483768280797,
-              "minutes": 2248.0329879880346,
+              "deg": 1.4892088941886665,
+              "minutes": 2250.240075060896,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 0.9135390780561181,
-              "minutes": 88.57948592678366,
+              "deg": 0.9362995118926184,
+              "minutes": 90.78319743444537,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.2955015963267158,
-              "minutes": 2683.559058912467,
+              "deg": 1.2944362100887652,
+              "minutes": 2681.346750378805,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.27014240729271205,
-              "minutes": 185.40412859048354,
+              "deg": 0.2733579098293859,
+              "minutes": 187.61445312223185,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9862796917451533,
-              "minutes": 11068.323220382299,
+              "deg": 0.9860830398532036,
+              "minutes": 11066.126752216003,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3575863653668208,
-              "minutes": 29394.266474343418,
+              "deg": 1.357484480619,
+              "minutes": 29417.617986058067,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07077561831503469,
-              "minutes": 4074.000378283172,
+              "deg": 0.07073727733470037,
+              "minutes": 4071.3835269037404,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1695122687552366,
-              "minutes": 31780.209996590023,
+              "deg": 1.169431055427547,
+              "minutes": 31778.001835571467,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1695122687552366,
-              "minutes": 31780.209996590023,
+              "deg": 1.169431055427547,
+              "minutes": 31778.001835571467,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.3316653780886867,
-              "minutes": 6.162010297196575,
+              "deg": 1.5245255985903348,
+              "minutes": 7.048017519459689,
               "boundary": "navamsa"
             }
           }
@@ -2306,53 +3320,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4589741298052772,
-              "minutes": 2204.5503465105044,
+              "deg": 1.4574995297057451,
+              "minutes": 2202.32198881723,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 0.4652915211302874,
-              "minutes": 45.14765620905567,
+              "deg": 0.4423285699595662,
+              "minutes": 42.921088649998744,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.3164907443546645,
-              "minutes": 2727.1459071462677,
+              "deg": 1.3175663562093003,
+              "minutes": 2729.3797128123515,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.20678046857693033,
-              "minutes": 141.86615394576572,
+              "deg": 0.20353273076144282,
+              "minutes": 139.63538963554694,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9901540476617754,
-              "minutes": 11111.589554727714,
+              "deg": 0.9903525994387982,
+              "minutes": 11113.806655837694,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3596116879669395,
-              "minutes": 28942.961514998955,
+              "deg": 1.3597164053188968,
+              "minutes": 28920.27073754345,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07153020104392264,
-              "minutes": 4125.626954316038,
+              "deg": 0.07156883086935295,
+              "minutes": 4128.275957372461,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.171112284144371,
-              "minutes": 31823.68990852188,
+              "deg": 1.171194280403943,
+              "minutes": 31825.91687843321,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1711122841443475,
-              "minutes": 31823.68990852124,
+              "deg": 1.1711942804039666,
+              "minutes": 31825.916878433847,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.3339499700436384,
-              "minutes": 6.2457161461658055,
+              "deg": 1.5235734333594784,
+              "minutes": 7.13580704664207,
               "boundary": "navamsa"
             }
           }
@@ -2378,53 +3392,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4491540259778783,
-              "minutes": 2189.7105620201596,
+              "deg": 1.4498192973664814,
+              "minutes": 2190.715900427614,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 0.3123853365727788,
-              "minutes": 30.31832177568318,
+              "deg": 0.32274293320687286,
+              "minutes": 31.32305916215886,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.3236537413331522,
-              "minutes": 2742.021644883646,
+              "deg": 1.3231684811621551,
+              "minutes": 2741.01390835854,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.18515102190386065,
-              "minutes": 127.01116462869854,
+              "deg": 0.18661641110761926,
+              "minutes": 128.01746980998556,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9914763069758692,
-              "minutes": 11126.357127016527,
+              "deg": 0.991386729060982,
+              "minutes": 11125.356802968807,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3603107528858693,
-              "minutes": 28792.624949829515,
+              "deg": 1.3602632678327946,
+              "minutes": 28802.75346457092,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07178738223354723,
-              "minutes": 4143.273318771033,
+              "deg": 0.07176996479406247,
+              "minutes": 4142.078187303907,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1716583383516859,
-              "minutes": 31838.527078218463,
+              "deg": 1.1716213454507833,
+              "minutes": 31837.521840388494,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1716583383516859,
-              "minutes": 31838.527078218463,
+              "deg": 1.1716213454507833,
+              "minutes": 31837.521840388494,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.1669067336529082,
-              "minutes": 5.472535199911818,
+              "deg": 0.952551402570947,
+              "minutes": 4.4669120649893355,
               "boundary": "navamsa"
             }
           }
@@ -2740,53 +3754,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.42478288568135625,
-              "minutes": 641.8631859361013,
+              "deg": 0.4234829504436419,
+              "minutes": 639.8989828682883,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.72195511588221,
-              "minutes": 69.85710266041954,
+              "deg": 0.7016548178862223,
+              "minutes": 67.89075392143607,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.23169283962533527,
-              "minutes": 479.8804447308021,
+              "deg": 0.23074447124866282,
+              "minutes": 477.91531943413474,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.5373894333868456,
-              "minutes": 369.2322667032367,
+              "deg": 0.5345306410263326,
+              "minutes": 367.27416797961826,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0254972490557606,
-              "minutes": 11509.146899200949,
+              "deg": 1.025672269582472,
+              "minutes": 11511.122235423878,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.018307478627743734,
-              "minutes": 418.16516974170094,
+              "deg": 0.018221515091145335,
+              "minutes": 416.54197226473696,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.401805935932046,
-              "minutes": 80207.1192319853,
+              "deg": 1.4017716046070205,
+              "minutes": 80198.00048330214,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8353515184568678,
-              "minutes": 22699.75813125121,
+              "deg": 0.835423802853704,
+              "minutes": 22701.72238017946,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8353515184568465,
-              "minutes": 22699.75813125063,
+              "deg": 0.8354238028537253,
+              "minutes": 22701.72238018004,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.3386025111630566,
-              "minutes": 5.49404000866719,
+              "deg": 0.8593396488278096,
+              "minutes": 3.5169568611406143,
               "boundary": "dasamsa"
             }
           }
@@ -2956,53 +3970,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.450803994100454,
-              "minutes": 681.1810347553803,
+              "deg": 0.45215862392750594,
+              "minutes": 683.2278759888325,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 1.1281799805749273,
-              "minutes": 109.2308267948495,
+              "deg": 1.1493207392581581,
+              "minutes": 111.28125514838021,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.2506761760125542,
-              "minutes": 519.2173472544036,
+              "deg": 0.25166440770618337,
+              "minutes": 521.265223556455,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.5946245321058932,
-              "minutes": 408.42143078584513,
+              "deg": 0.5976046471421519,
+              "minutes": 410.4612335665325,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0219937927317773,
-              "minutes": 11469.609679755364,
+              "deg": 1.0218114051460816,
+              "minutes": 11467.55123812038,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.020043008651992267,
-              "minutes": 450.4410504434352,
+              "deg": 0.02013412911819401,
+              "minutes": 452.1102455476975,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4024925097916139,
-              "minutes": 80389.79096186551,
+              "deg": 1.402528218459807,
+              "minutes": 80399.30977714204,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8339045858908278,
-              "minutes": 22660.44111821008,
+              "deg": 0.833829260258824,
+              "minutes": 22658.39244265356,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8339045858908065,
-              "minutes": 22660.4411182095,
+              "deg": 0.833829260258824,
+              "minutes": 22658.39244265356,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.3290334504927053,
-              "minutes": 5.736943689293233,
+              "deg": 0.8553867933519719,
+              "minutes": 3.700794088011481,
               "boundary": "dasamsa"
             }
           }
@@ -3028,53 +4042,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.45991411118407655,
-              "minutes": 694.9463744433464,
+              "deg": 0.4592903710814902,
+              "minutes": 694.0039098670333,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 1.270342087041442,
-              "minutes": 123.02160898461044,
+              "deg": 1.2606096923117462,
+              "minutes": 122.07729993423231,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.25732216571075384,
-              "minutes": 532.9897252702767,
+              "deg": 0.25686713920879356,
+              "minutes": 532.046763905473,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.6146673034643726,
-              "minutes": 422.1388106266713,
+              "deg": 0.6132949660613498,
+              "minutes": 421.1996744293528,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0207672011931663,
-              "minutes": 11455.768701206342,
+              "deg": 1.0208511821712847,
+              "minutes": 11456.716532746826,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.020657277122619888,
-              "minutes": 461.6466144235866,
+              "deg": 0.02061511021312512,
+              "minutes": 460.8808862684056,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4027325926784329,
-              "minutes": 80453.89340128572,
+              "deg": 1.4027161597759914,
+              "minutes": 80449.49288366594,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8333980082584844,
-              "minutes": 22646.674511546462,
+              "deg": 0.8334326919734352,
+              "minutes": 22647.61705195101,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8333980082584844,
-              "minutes": 22646.674511546462,
+              "deg": 0.8334326919734139,
+              "minutes": 22647.61705195043,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.1636658817814407,
-              "minutes": 5.097106818294699,
+              "deg": 1.378938039465293,
+              "minutes": 6.03430388141387,
               "boundary": "dasamsa"
             }
           }
@@ -3312,53 +4326,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.4929886055506749,
-              "minutes": 744.921625742739,
+              "deg": 0.49390045058053644,
+              "minutes": 746.2994153209521,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 1.2137951124191062,
-              "minutes": 117.63851732754287,
+              "deg": 1.1995788724691323,
+              "minutes": 116.26325833963823,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.2814498504354752,
-              "minutes": 582.9920153581801,
+              "deg": 0.28211502063610183,
+              "minutes": 584.3705803342457,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.6874525207776365,
-              "minutes": 471.9273989424483,
+              "deg": 0.6894595990239054,
+              "minutes": 473.29976257368406,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.016313970764486,
-              "minutes": 11405.526187888156,
+              "deg": 1.0161911964670907,
+              "minutes": 11404.141622163716,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.02291637339146746,
-              "minutes": 501.93373918179515,
+              "deg": 0.022979298909596935,
+              "minutes": 503.03600437941714,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4036029549510118,
-              "minutes": 80687.25024592983,
+              "deg": 1.4036269222594484,
+              "minutes": 80693.69833549643,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8315588685524631,
-              "minutes": 22596.69885043471,
+              "deg": 0.831508164568028,
+              "minutes": 22595.32008977513,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8315588685524631,
-              "minutes": 22596.69885043471,
+              "deg": 0.8315081645680493,
+              "minutes": 22595.32008977571,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.0013935174592028,
-              "minutes": 4.566094721632667,
+              "deg": 1.303438849437466,
+              "minutes": 5.9482950586554795,
               "boundary": "dasamsa"
             }
           }
@@ -3384,53 +4398,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.502584876287429,
-              "minutes": 759.4214578336328,
+              "deg": 0.5032352718629802,
+              "minutes": 760.4041972314585,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 1.064198867424352,
-              "minutes": 103.1638043148614,
+              "deg": 1.0540611075389847,
+              "minutes": 102.18264904432368,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.28845006740687396,
-              "minutes": 597.5001532373007,
+              "deg": 0.28892450965418703,
+              "minutes": 598.4834618735133,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.7085761989439625,
-              "minutes": 486.36942247420205,
+              "deg": 0.7100079669691475,
+              "minutes": 487.3481823793301,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0150218881110078,
-              "minutes": 11390.951265123293,
+              "deg": 1.014934315724247,
+              "minutes": 11389.96316187218,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.02358033217230826,
-              "minutes": 513.5107436184672,
+              "deg": 0.023625470903599677,
+              "minutes": 514.2936039577995,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4038551117541829,
-              "minutes": 80755.1307581939,
+              "deg": 1.403872195859151,
+              "minutes": 80759.73564471069,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8310252591867027,
-              "minutes": 22582.198580362427,
+              "deg": 0.830989093359058,
+              "minutes": 22581.214897877224,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8310252591867453,
-              "minutes": 22582.198580363587,
+              "deg": 0.8309890933590367,
+              "minutes": 22581.21489787664,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.1682485609755453,
-              "minutes": 5.370082250461083,
+              "deg": 1.3819941026133087,
+              "minutes": 6.355735267691202,
               "boundary": "dasamsa"
             }
           }
@@ -3456,53 +4470,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.5122516231719167,
-              "minutes": 774.0277623397843,
+              "deg": 0.5107911058113395,
+              "minutes": 771.8209451787827,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.9135390780560897,
-              "minutes": 88.57948592678092,
+              "deg": 0.9362995118926136,
+              "minutes": 90.7831974344449,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.29550159632671225,
-              "minutes": 612.1150201544452,
+              "deg": 0.2944362100887723,
+              "minutes": 609.9068992061356,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.7298575927072868,
-              "minutes": 500.9158403790281,
+              "deg": 0.7266420901706141,
+              "minutes": 498.71817664995905,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0137203082548467,
-              "minutes": 11376.269957436605,
+              "deg": 1.0139169601468012,
+              "minutes": 11378.48755504036,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.02425303203348861,
-              "minutes": 525.1231925937361,
+              "deg": 0.02415114728567147,
+              "minutes": 523.3718947939201,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4041089516483538,
-              "minutes": 80823.60191759742,
+              "deg": 1.4040706106680432,
+              "minutes": 80813.25957507975,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.83048773124478,
-              "minutes": 22567.59095536641,
+              "deg": 0.8305689445724695,
+              "minutes": 22569.79693047654,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8304877312447587,
-              "minutes": 22567.59095536583,
+              "deg": 0.8305689445724482,
+              "minutes": 22569.79693047596,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.3350012885779812,
-              "minutes": 6.177446543511743,
+              "deg": 0.8578589319236691,
+              "minutes": 3.965958188575954,
               "boundary": "dasamsa"
             }
           }
@@ -3600,53 +4614,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.5410258701947335,
-              "minutes": 817.5050847324712,
+              "deg": 0.5425004702942537,
+              "minutes": 819.7331733712008,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.4652915211302684,
-              "minutes": 45.14765620905382,
+              "deg": 0.4423285699595567,
+              "minutes": 42.92108864999782,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.3164907443546703,
-              "minutes": 655.6190704854587,
+              "deg": 0.31756635620930496,
+              "minutes": 657.8485903382689,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.7932195314230768,
-              "minutes": 544.2051898426203,
+              "deg": 0.7964672692385584,
+              "minutes": 546.4232561319062,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0098459523382672,
-              "minutes": 11332.573716568702,
+              "deg": 1.0096474005612208,
+              "minutes": 11330.334273636608,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.026278354633614498,
-              "minutes": 559.404875354891,
+              "deg": 0.026383071985566886,
+              "minutes": 561.1505323654187,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4048635343772844,
-              "minutes": 81027.91240588936,
+              "deg": 1.4049021642027242,
+              "minutes": 81038.40396004333,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8288877158556502,
-              "minutes": 22524.11318325936,
+              "deg": 0.8288057195960548,
+              "minutes": 22521.884184011302,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8288877158556716,
-              "minutes": 22524.11318325994,
+              "deg": 0.8288057195960761,
+              "minutes": 22521.88418401188,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.3327166966230273,
-              "minutes": 6.2399418098797925,
+              "deg": 0.8569067666928056,
+              "minutes": 4.013407696797941,
               "boundary": "dasamsa"
             }
           }
@@ -3672,53 +4686,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.5508459740221205,
-              "minutes": 832.3430261656207,
+              "deg": 0.5501807026335293,
+              "minutes": 831.3378195179586,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.31238533657280243,
-              "minutes": 30.31832177568548,
+              "deg": 0.3227429332068681,
+              "minutes": 31.323059162158394,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.3236537413331533,
-              "minutes": 670.4665551651333,
+              "deg": 0.3231684811621527,
+              "minutes": 669.4607030168586,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.814848978096137,
-              "minutes": 558.9756763980205,
+              "deg": 0.8133835888923748,
+              "minutes": 557.9750913488441,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0085236930241308,
-              "minutes": 11317.663065363771,
+              "deg": 1.0086132709390085,
+              "minutes": 11318.673315341186,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.026977419552537185,
-              "minutes": 571.0097649691744,
+              "deg": 0.02692993449946357,
+              "minutes": 570.2251046158788,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.405120715566909,
-              "minutes": 81097.80562161561,
+              "deg": 1.405103298127429,
+              "minutes": 81093.08314115118,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8283416616483166,
-              "minutes": 22509.27387373759,
+              "deg": 0.8283786545492191,
+              "minutes": 22510.27911767444,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8283416616483379,
-              "minutes": 22509.273873738173,
+              "deg": 0.8283786545492404,
+              "minutes": 22510.279117675018,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.1664265996804204,
-              "minutes": 5.470283477482479,
+              "deg": 1.3807819307623816,
+              "minutes": 6.475064179208288,
               "boundary": "dasamsa"
             }
           }
@@ -3816,53 +4830,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.5658533401597801,
-              "minutes": 855.0187664283219,
+              "deg": 0.5671842703691716,
+              "minutes": 857.0297648541136,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.0787810596271612,
-              "minutes": 7.648858323678291,
+              "deg": 0.0580680103376352,
+              "minutes": 5.638011970734348,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.33460024292125823,
-              "minutes": 693.1572835141626,
+              "deg": 0.33557102332929745,
+              "minutes": 695.1696374904659,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.8479088377549004,
-              "minutes": 581.5450970476952,
+              "deg": 0.8508410537096687,
+              "minutes": 583.5464782583736,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0065029635886589,
-              "minutes": 11294.877581858316,
+              "deg": 1.0063237540706922,
+              "minutes": 11292.856880798929,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.028053475738953892,
-              "minutes": 588.654640879448,
+              "deg": 0.0281493566894504,
+              "minutes": 590.2143510591349,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.405513409482353,
-              "minutes": 81204.80516028806,
+              "deg": 1.4055482158823764,
+              "minutes": 81214.29721627246,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8275071664933122,
-              "minutes": 22486.60004658188,
+              "deg": 0.8274331592162696,
+              "minutes": 22484.586364777926,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8275071664933336,
-              "minutes": 22486.60004658246,
+              "deg": 0.8274331592163122,
+              "minutes": 22484.586364779083,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 0.6666469311706749,
-              "minutes": 3.12816602324388,
+              "deg": 1.0952379397962133,
+              "minutes": 5.139013867781481,
               "boundary": "dasamsa"
             }
           }

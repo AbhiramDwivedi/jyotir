@@ -1,0 +1,151 @@
+{
+  "rule": "career.bhavesh.10th-lord-in-good-house@1",
+  "verse": "BPHS 24.109",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.113 (10th lord in the 5th, good): base, the Moon in Aquarius, the 5th from Libra.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.118: the 10th lord in the 10th (the Moon in Cancer).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.114: the 10th lord in the 6th (Pisces) is a poor placement.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Pisces 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.120: the 12th (Virgo) is poor, the sign just before the lagna sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Virgo 29.5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.109: whole-sign houses; the Moon at Libra 5, before the lagna degree, is still in the 1st.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.6: the 2nd, 3rd and 11th count as good (24.110, 24.111, 24.119) although 32.35-36 calls them cruel; the Moon in Leo, the 11th.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th lord from the Moon (Aquarius) is Mars, in Leo, the 7th from the Moon (24.115).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/negative-2",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Mars in Capricorn is the 12th from the Moon.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

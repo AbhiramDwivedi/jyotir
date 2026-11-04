@@ -2,7 +2,7 @@
 import type { Degrees, Margin } from '../contracts.js';
 import { NAK_SPAN, PADA_SPAN, norm } from './zodiac.js';
 
-export type MarginKind = 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'dasamsa';
+export type MarginKind = 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa';
 
 /** Every boundary kind of one point (lagna or graha), each with its own distance. */
 export type MarginDetail = Readonly<Record<MarginKind, Margin>>;
@@ -12,6 +12,7 @@ export const SPANS: Readonly<Record<MarginKind, number>> = {
   nakshatra: NAK_SPAN,
   pada: PADA_SPAN,
   navamsa: PADA_SPAN,
+  saptamsa: 30 / 7,
   dasamsa: 3,
 };
 
@@ -39,6 +40,7 @@ export function marginDetail(lon: number, ratePerDay: number): MarginDetail {
     nakshatra: marginOf(lon, ratePerDay, 'nakshatra'),
     pada: marginOf(lon, ratePerDay, 'pada'),
     navamsa: marginOf(lon, ratePerDay, 'navamsa'),
+    saptamsa: marginOf(lon, ratePerDay, 'saptamsa'),
     dasamsa: marginOf(lon, ratePerDay, 'dasamsa'),
   };
 }

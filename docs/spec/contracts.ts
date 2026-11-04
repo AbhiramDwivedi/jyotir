@@ -41,7 +41,7 @@ export type NakshatraIndex =
   | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13
   | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26;
 export type Pada = 1 | 2 | 3 | 4;
-export type VargaId = 'D1' | 'D9' | 'D10';
+export type VargaId = 'D1' | 'D7' | 'D9' | 'D10';
 
 /** One stretch of the birth-time window over which a fact is constant. */
 export interface TimeSegment<T> {
@@ -149,7 +149,7 @@ export interface Resolved {
 export interface Margin {
   readonly deg: Degrees;
   readonly minutes: number;               // birth-time minutes until the fact would change (either direction)
-  readonly boundary: 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'dasamsa' | 'house';
+  readonly boundary: 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa' | 'house';
 }
 
 /** Lagna-independent position. Houses live in LagnaFrame, so a placement never carries one. */
@@ -300,7 +300,7 @@ export interface MatchInput {
   readonly bride: Segmented<KootaInputs>;
 }
 
-export type BoundaryKind = 'lagna-sign' | 'moon-sign' | 'moon-nakshatra' | 'moon-pada' | 'navamsa-sign' | 'dasamsa-sign' | 'dasha-lord' | 'planet-sign' | 'tithi' | 'karana' | 'yoga' | 'vara';
+export type BoundaryKind = 'lagna-sign' | 'moon-sign' | 'moon-nakshatra' | 'moon-pada' | 'saptamsa-sign' | 'navamsa-sign' | 'dasamsa-sign' | 'dasha-lord' | 'planet-sign' | 'tithi' | 'karana' | 'yoga' | 'vara';
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {
@@ -344,7 +344,7 @@ export interface Provenance {
 // ---------------------------------------------------------------- predict
 
 export type FamilyId = 'bhava' | 'bhavesh' | 'karaka' | 'yoga' | 'strength';
-export type Frame = 'lagna' | 'moon' | 'D9' | 'D10';
+export type Frame = 'lagna' | 'moon' | 'D7' | 'D9' | 'D10';
 export type Domain = 'marriage' | 'personality' | 'career' | 'wealth' | 'health' | 'children' | 'education';
 export type FamilyState = 'favourable' | 'challenging' | 'mixed' | 'insufficient' | 'n/a';
 /**

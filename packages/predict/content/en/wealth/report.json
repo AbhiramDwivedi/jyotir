@@ -1,0 +1,158 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "bridge.role.wealth",
+      "text": "{rule, select, lordown {lord of your second or eleventh house {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of your second or eleventh house, well placed in a kendra, a trikona or its own house} lordexchange {lord of your second or eleventh house placed in the other of the two} lordstrong {a strong lord of your second house with a benefic beside it} karaka {karaka of wealth {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.part.wealth",
+      "text": "{part, select, B2 {your second house} L2 {the lord of your second house} B11 {your eleventh house} L11 {the lord of your eleventh house} K {Jupiter} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.goodFor.wealth",
+      "text": "for wealth",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family.wealth",
+      "text": "{family, select, bhava {Houses of wealth and gains} bhavesh {Lords of the houses of wealth and gains} karaka {Jupiter, karaka of wealth} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame.wealth",
+      "text": "{family, select, karaka {in the birth chart} other {{frame, select, moon {from the Moon} other {from the lagna}}}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.sameGraha.wealth",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the {byHouse, select, 2 {second} 11 {eleventh} other {second or eleventh}} house} karaka {is also the karaka of wealth} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the {byHouse, select, 2 {second} 11 {eleventh} other {second or eleventh}} house}}, so it is read under \"{heading}\" and not counted again here.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeNeeded.wealth",
+      "text": "The findings counted from the lagna need the birth time, so they are not shown.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.domain.wealth",
+      "text": "Wealth and income",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "timing.wealth.intro",
+      "text": "The periods below are those whose ruling planet owns or occupies your second or eleventh house, or is Jupiter, within the thirty years from {from}. Parashara says a period whose ruler stands in a good house gives good results, and one in a bad house does not (BPHS 48.8); which houses count as good or difficult here is our reading. How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 48.8",
+        "verse:BPHS 34.2",
+        "verse:BPHS 70.3"
+      ]
+    },
+    {
+      "id": "timing.wealth.window",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which money matters are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for money matters} afflicts {a stretch that asks for more patience in money matters} other {a stretch with both support and strain for money matters}}{approx, select, yes {; the years are approximate} other {}}.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    },
+    {
+      "id": "timing.wealth.why",
+      "text": "{Lord}{hasOwned, select, yes { rules your {owned} and sits in your {house} house} other {{occupies, select, yes { sits in your {house} house} other {{isKaraka, select, yes { is the karaka of wealth and sits in your {house} house} other { sits in your {house} house}}}}}}{isKaraka, select, yes {{hasOwned, select, yes {; it is also the karaka of wealth} other {{occupies, select, yes {; it is also the karaka of wealth} other {}}}}} other {}}. For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}{caution, select, yes { Parashara adds that gains may meet obstruction in the period of the eleventh lord (BPHS 48.7). The verse can be read more than one way here; we follow the reading that asks for care, not the one that foretells loss.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 48.7"
+      ]
+    },
+    {
+      "id": "timing.wealth.rule",
+      "text": "{rule, select, lagna {it rules your lagna{hasOthers, select, yes { and your {others}} other {}}, and Parashara counts the lagna as especially good} lagnamixed {it rules your lagna, which Parashara counts as especially good, but also your {others}} yogakaraka {it rules both an angle and a house of fortune, your {houses}, which makes it a yogakaraka} trikona {it rules your {houses}, and Parashara says the rulers of the houses of fortune give good} kendrabenefic {a natural benefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a benefic ruling an angle does not give good results} kendramalefic {a natural malefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a malefic ruling an angle does no harm} trishadaya {it rules your {houses}, and Parashara holds the rulers of the third, sixth and eleventh to give difficult results} eighth {it rules your {houses}, and Parashara counts the ruler of the eighth as not auspicious} eighthexempt {it rules your {houses}, but Parashara frees the Sun and the Moon from the fault of ruling the eighth} association {it rules your {houses}, whose ruler gives results by the company it keeps} mixed {it rules both a good and a difficult house, your {houses}} named {it rules your {houses}, and Parashara names it a malefic for your rising sign} other {it rules your {houses}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 34.3-4"
+      ]
+    },
+    {
+      "id": "timing.wealth.reasons",
+      "text": "{direction, select, supports {In the period's favour: {pos}.} afflicts {Against it: {neg}.} other {{side, select, both {In its favour: {pos}. Against it: {neg}.} pos {In its favour: {pos}.} neg {Against it: {neg}.} other {Nothing in its place or company tips it either way.}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    },
+    {
+      "id": "timing.wealth.reason",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} maleficoccupant {a natural malefic in your second house, which the texts read as strain on finances} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, {cite, select, karaka {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)} lord {which Parashara counts as a weakness of a house lord (BPHS 11.16)} other {which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 48.18-20",
+        "verse:BPHS 11.16",
+        "verse:BJ 20.11",
+        "verse:BPHS 13.1-2"
+      ]
+    },
+    {
+      "id": "timing.wealth.joined",
+      "text": "{Graha}, ruler of your {houses}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    },
+    {
+      "id": "timing.wealth.none",
+      "text": "No periods for wealth are read without the birth time: the second and eleventh houses and their lords are counted from the lagna.",
+      "impact": "Times for money matters need your birth time, so none are listed.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    },
+    {
+      "id": "timing.wealth.empty",
+      "text": "No period ruled by the lord of your second or eleventh house, a planet in either, or Jupiter falls within the thirty years from {from}.",
+      "impact": "No stretch in the thirty years from {from} stands out for money matters.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    }
+  ]
+}

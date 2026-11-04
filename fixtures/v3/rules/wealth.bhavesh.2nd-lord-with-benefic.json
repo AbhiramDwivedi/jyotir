@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-with-benefic@1",
+  "verse": "BPHS 13.5",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.5 'yute' by analogy (editorial): Jupiter joins Venus in Taurus.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Taurus 20",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Gemini neither joins Venus in Taurus nor aspects it (its aspects fall on Libra, Sagittarius and Aquarius).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "13.5 'dṛṣṭe': Jupiter in Scorpio aspects Venus in Taurus from the 7th.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

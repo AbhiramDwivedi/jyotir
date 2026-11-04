@@ -1,0 +1,119 @@
+{
+  "rule": "career.karaka.with-malefic@1",
+  "verse": "BPHS 11.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.with-malefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.15-16: Saturn (kāraka) joined by Mars in Gemini.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-malefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 2.5b, BPHS 3.11: Mercury joined with the Sun is cruel only through the Sun, so it is no malefic beside the Sun (kāraka); Mercury (kāraka) has the Sun beside it: one match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-malefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: every kāraka is alone.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-malefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect is not association: Mars in Virgo aspects the Sun in Sagittarius (its 4th) but joins only Ketu, which is not a kāraka.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Virgo 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-malefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: the waning Moon is a malefic. Jupiter in Libra with Venus (benefic) and the Moon at Libra 25, 305 deg ahead of the Sun (krishna).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Libra 20",
+          "Moon": "Libra 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-malefic/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Saturn joined by Mars.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

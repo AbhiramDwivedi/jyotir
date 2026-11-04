@@ -1,0 +1,79 @@
+{
+  "rule": "education.karaka.vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Jupiter (not a lord of the 4th or 5th for Taurus lagna) at Pisces 28 is in the last navamsa of a dual sign, Pisces itself: vargottama, in its own sign.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Pisces 28",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Aquarius 10 is in the 4th navamsa of a fixed sign, Capricorn: not vargottama.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Jupiter"
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Capricorn 1 is in the first navamsa of a movable sign, Capricorn: vargottama but debilitated, no match, still listed (OQ-DT-6).",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Capricorn 1",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Jupiter"
+      }
+    }
+  ]
+}

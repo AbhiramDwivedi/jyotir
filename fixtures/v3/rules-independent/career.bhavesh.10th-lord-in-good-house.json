@@ -1,0 +1,162 @@
+{
+  "rule": "career.bhavesh.10th-lord-in-good-house@1",
+  "verse": "BPHS 24.109-113, 24.115, 24.117-119; 21.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.112 (the 10th lord in the 4th) among 24.109-113, 115, 117-119. Gemini lagna: the 10th is Pisces, lord Jupiter. Jupiter in Virgo 10 is in house 4 from Gemini. One supports match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.114 (the 6th is poor). Gemini lagna, 10th lord Jupiter in Scorpio 10, house 6. Not a good house: no match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Scorpio 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.118 (the 10th lord in the 10th). Gemini lagna, 10th lord Jupiter in Pisces 10, its own sign and house 10. A lord in its own house counts as good (spec 2.2 item 5 treats it as a placement match of the lord input): one supports match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Spec 11.6: the 2nd, 3rd and 11th count as good here (the specific verses win over 32.35-36). Gemini lagna, 10th lord Jupiter in Aries 10, house 11 from Gemini: one supports match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11 (Moon frame). Moon in Aries: the 10th from the Moon is Capricorn, lord Saturn. Saturn in Gemini 10 is the 3rd from Aries (good, 24.111). One supports match in the Moon frame. (From the Cancer lagna Gemini is house 12.)",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 20",
+          "Venus": "Taurus 15",
+          "Saturn": "Gemini 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 10th lord's house is counted from the lagna (11.11); with no birth time the lagna frame cannot be judged.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Virgo 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

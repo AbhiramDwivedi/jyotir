@@ -1,0 +1,136 @@
+{
+  "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
+  "verse": "BPHS 12.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'krūragrahair … yute': Mars joins the lagna (Libra) and no benefic aspects it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Quiet lagna: no malefic joins or aspects Libra.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'śubhadṛṣṭivihīne': Mars joins Libra but Jupiter in Aquarius aspects it (its 9th), so the rule is silent.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5",
+          "Jupiter": "Aquarius 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A benefic that only joins the lagna is not an aspect (the verse says dṛṣṭi): Jupiter joins Mars in Libra, the match stands.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5",
+          "Jupiter": "Libra 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect without conjunction: Saturn in Aries casts its 7th on Libra and no benefic aspects it. 12.3's aspect clause is stated by health.bhava.malefic-aspects-1st-without-benefic@1, which fires on exactly this condition, so @2 is silent (one line per malefic).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.3 'candre': the Moon's sign (Aquarius) joined by Mars, no benefic aspect.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars joins Libra and Saturn in Aries aspects it, no benefic aspect: only the joining malefic matches here; Saturn's aspect is health.bhava.malefic-aspects-1st-without-benefic@1's match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Libra 5",
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

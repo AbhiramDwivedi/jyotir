@@ -1,0 +1,136 @@
+{
+  "rule": "career.bhava.benefic-aspects-10th@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 'a house prospers when ... aspected by benefics'. Aries lagna: the 10th is Capricorn. Jupiter in Cancer 10 (4th) aspects Capricorn by its 7th aspect (Cancer + 6 signs). One supports match on Jupiter. (Venus in Taurus aspects Scorpio, the Moon in Gemini aspects Sagittarius, Mercury in Virgo aspects Pisces.)",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14. Aries lagna, 10th Capricorn. Jupiter in Gemini (aspects Sagittarius, Libra, Aquarius) misses Capricorn. Mars in Cancer aspects Capricorn by its 7th aspect, but it is a malefic and B is supports-only (spec 11.2). No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Cancer 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Gemini 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspects are not occupation (spec 11.2). Aries lagna: Jupiter sits in Capricorn 10, the 10th itself; its aspects fall on Cancer, Virgo and Taurus, never on its own sign. The aspect rule gives no match (the occupant rule does).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 11.14 and 12.11. Moon in Libra: the 10th from the Moon is Cancer. Venus in Capricorn 10 aspects Cancer by its 7th aspect. One supports match in the Moon frame. (From the Aries lagna the 10th is Capricorn, which Venus occupies.)",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 10",
+          "Mars": "Taurus 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Capricorn 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhava.benefic-aspects-10th/independent-5",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13 and 7.3 (D10, an interpretation). Aries 5 lagna: Aries is odd, part index 1, so the D10 lagna is Taurus and its 10th is Aquarius. Jupiter at Sagittarius 25 (odd sign, part index 8) is in Leo in D10; Leo aspects Aquarius by the 7th aspect. One supports match on Jupiter in D10.",
+      "chart": {
+        "lagna": "Aries 5",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Sagittarius 25",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D10"
+          }
+        ]
+      }
+    }
+  ]
+}

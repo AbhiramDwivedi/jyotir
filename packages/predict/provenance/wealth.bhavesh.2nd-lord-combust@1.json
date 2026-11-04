@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhavesh.2nd-lord-combust@1",
+  "family": "bhavesh",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "787-789",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "16"
+      },
+      "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 787-789): «भावं न वीक्षते सम्यक् सुप्तो वृद्धोमृतोऽथवा पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् १६». e-text 'वृद्धोमृतोऽथवा' divided as 'वृद्धो मृतोऽथवा'",
+      "uncertainReadings": ["'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"],
+      "translationEn": "— or does not aspect the house properly, or is asleep, old or \"dead\" [avasthas], or afflicted: declare surely that the results of that house are lost.",
+      "translationShownEn": "— declare surely that the results of that house are lost when [its lord] is afflicted.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "756-758",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "normalisation": "E-text verbatim (lines 756-758): «धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'मृत्युजाल' and 'अमित्रक' are of uncertain sense and are not used by any rule; only the wealth clause (wealth, grain, metals, gems) is used"
+      ],
+      "translationEn": "Wealth and grain, family, [two items of uncertain sense], metals, gems and the like: let one examine all of these from the 2nd house.",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Exception-rung 'afflicts' when the 2nd lord is combust (11.16 'pīḍito vāsya bhāvasya'; combustion as an affliction is the section 2 encoding). Encoded once as the exception rung (section 2): it removes the own-sign or exaltation match of the same graha if that fired, and otherwise still decides the family on the exception rung. Base facts: (the graha, D1) and (Sun, D1), as the section 12.2 table lists them. exceptionOf = wealth.bhavesh.2nd-lord-own-or-exalted@1. Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "The lord of your second house too close to the Sun counts against wealth, and outweighs any dignity it has. The verse names a lord afflicted; combustion as one such affliction is our encoding.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhavesh.2nd-lord-combust/positive-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-combust/negative-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-combust/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-1"
+  ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-combust/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "OQ-DT-2",
+      "choice": "combustion on the exception rung, overriding own-sign or exalted dignity",
+      "why": "The verse names affliction but not how it meets dignity; decision-tables.md section 2 fixes one encoding for every domain."
+    }
+  ]
+}

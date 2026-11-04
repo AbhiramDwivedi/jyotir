@@ -1,0 +1,164 @@
+{
+  "rule": "education.bhavesh.5th-lord-debilitated-or-enemy@1",
+  "verse": "BPHS 11.15-16 (editorial, read as pidita)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: 5th Leo, lord Sun. Sun at Libra 10 is in its debilitation sign; afflicts.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Scorpio 25",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Pisces 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Sun at Aquarius 10: Aquarius is ruled by Saturn, a natural enemy of the Sun (enemies: Venus, Saturn). Enemy sign; afflicts.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Pisces 20",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun at Virgo 10: Mercury is neutral to the Sun (friends Moon, Mars, Jupiter). Neutral sign, no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun at Scorpio 10: Mars is the Sun's friend. Friend sign, no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Cancer 10",
+          "Mars": "Taurus 10",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Enemy sign for a non-Sun lord: Taurus lagna, 5th Virgo, lord Mercury. Mercury at Cancer 10: Cancer is the Moon's sign and the Moon is Mercury's natural enemy. Afflicts.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Leo 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-debilitated-or-enemy/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Cancer, so the 5th from it is Scorpio (lord Mars). Mars at Cancer 20 is in its debilitation sign. From the lagna the 5th lord Sun is at Leo 10 (own sign), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Cancer 20",
+          "Mercury": "Taurus 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

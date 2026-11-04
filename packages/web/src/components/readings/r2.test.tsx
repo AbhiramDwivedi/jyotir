@@ -1,0 +1,163 @@
+// @vitest-environment jsdom
+/**
+ * R2: the report reads impact first. The plain layer (headline, "What this means for you",
+ * "When", the popular block's first sentence) sits outside any <details>; everything technical
+ * (family findings with their citations, Why? panels, the summary, the period reasons) sits
+ * inside a closed chevron.
+ */
+import { cleanup, render, screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { afterEach, beforeAll, describe, expect, it } from 'vitest';
+import type { ReadingResult } from '../../lib/engine-client';
+import type { ShareV1 } from '../../lib/share-link';
+import { computeFixture, NEHRU_SHARE } from '../../test/nehru-facts';
+import { CITATION, JARGON } from '../../test/jargon';
+import { readingFor } from '../../worker/reading';
+import { ReportView } from '../report/report-view';
+import type { FullFacts } from '@jyotir/predict/src/api';
+
+afterEach(cleanup);
+
+let facts: FullFacts;
+let reading: ReadingResult;
+beforeAll(async () => {
+  facts = await computeFixture(NEHRU_SHARE);
+  reading = readingFor(facts, { asOf: NEHRU_SHARE.asOf as never, gender: NEHRU_SHARE.gender });
+}, 60_000);
+
+const show = () =>
+  render(<ReportView share={NEHRU_SHARE} facts={facts} diagnostics={[]} reading={reading} />);
+
+/** The text a reader sees before opening anything: closed <details> keep only their summary. */
+function visibleText(el: Element): string {
+  const c = el.cloneNode(true) as Element;
+  c.querySelectorAll('[hidden]').forEach((n) => {
+    n.remove();
+  });
+  c.querySelectorAll('details:not([open])').forEach((d) => {
+    for (const child of [...d.children]) if (child.tagName !== 'SUMMARY') child.remove();
+  });
+  return c.textContent;
+}
+
+const closedChevron = (el: Element): HTMLDetailsElement | null => {
+  const d = el.closest('details.chevron');
+  return d instanceof HTMLDetailsElement && !d.open ? d : null;
+};
+
+describe('R2: impact first, the technical text behind closed chevrons', () => {
+  it('the plain layer is outside every <details>', () => {
+    show();
+    for (const id of ['domain-marriage', 'domain-personality']) {
+      const card = screen.getByTestId(id);
+      for (const tid of ['domain-headline', 'domain-impact'])
+        expect(within(card).getByTestId(tid).closest('details'), `${id} ${tid}`).toBeNull();
+    }
+    const m = screen.getByTestId('domain-marriage');
+    expect(within(m).getByTestId('domain-headline').textContent).toBe(
+      'Some real support, some strain',
+    );
+    const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
+    expect(lines.map((l) => l.textContent)).toEqual([
+      '1989 to 2008 (current): a stretch that asks for more patience in marriage matters.',
+      '1995 to 1999 (inside the stretch above): a stretch with both support and strain for marriage matters.',
+      '2011 to 2014: a stretch with both support and strain for marriage matters.',
+    ]);
+    for (const l of lines) expect(l.closest('details')).toBeNull();
+    expect(screen.getByTestId('popular-impact').closest('details')).toBeNull();
+    expect(screen.getByTestId('popular-impact').textContent).toMatch(
+      /^By the classical rule you do not have mangal dosha\./,
+    );
+  });
+
+  it('every finding, summary, Why? and period reason is inside a closed chevron', () => {
+    show();
+    const readings = screen.getByTestId('readings');
+    const technical = [
+      ...within(readings).getAllByTestId('family'),
+      ...within(readings).getAllByTestId('finding'),
+      ...within(readings).getAllByTestId('why'),
+      ...within(readings).getAllByTestId('domain-summary'),
+      ...within(readings).getAllByTestId('period'),
+      ...within(readings).getAllByTestId('periods-intro'),
+      screen.getByTestId('popular-text'),
+    ];
+    expect(technical.length).toBeGreaterThan(10);
+    for (const el of technical) expect(closedChevron(el), el.textContent).not.toBeNull();
+    // any later plain lines wait behind the periods chevron
+    for (const later of screen.queryAllByTestId('when-later'))
+      expect(closedChevron(later)).not.toBeNull();
+    // and the chevrons are named for what they hold
+    const summaries = [...readings.querySelectorAll('details.chevron > summary')].map(
+      (s) => s.textContent,
+    );
+    // (each domain card brings its own; the marriage card's are pinned exactly)
+    expect(new Set(summaries)).toEqual(
+      new Set(['All periods and their reasons', 'Why we say this', 'How this is worked out']),
+    );
+    const marriage = screen.getByTestId('domain-marriage');
+    expect(
+      [...marriage.querySelectorAll('details.chevron > summary')].map((s) => s.textContent),
+    ).toEqual(['All periods and their reasons', 'Why we say this']);
+    expect(summaries.filter((s) => s === 'How this is worked out')).toHaveLength(1);
+  });
+
+  it('what a reader sees before opening anything has no technical word and no citation', () => {
+    show();
+    const text = visibleText(screen.getByTestId('readings'));
+    expect(text).toMatch(/What this means for you/);
+    expect(JARGON.exec(text)?.[0]).toBeUndefined();
+    expect(CITATION.exec(text)?.[0]).toBeUndefined();
+    // the technical text is all there once opened
+    const all = screen.getByTestId('readings').textContent;
+    expect(all).toMatch(/lord of the seventh house/);
+    expect(all).toMatch(/\(BPHS 18\.5\)/);
+  });
+
+  it('a chevron opens from its summary, by click or keyboard', async () => {
+    show();
+    const user = userEvent.setup();
+    const why = within(screen.getByTestId('domain-marriage')).getByTestId('why-we-say');
+    if (!(why instanceof HTMLDetailsElement)) throw new Error('not a details');
+    expect(why.open).toBe(false);
+    const summary = why.querySelector('summary');
+    if (!summary) throw new Error('no summary');
+    await user.click(summary);
+    expect(why.open).toBe(true);
+    expect(within(why).getAllByTestId('finding').length).toBeGreaterThan(0);
+    summary.focus();
+    expect(document.activeElement).toBe(summary);
+  });
+});
+
+describe('R2 review fixes: a family state that depends on the birth time', () => {
+  // synthetic-a-window of the predict review set: Delhi 1996-07-04 05:36 IST, +-120 min
+  const WINDOW: ShareV1 = {
+    gender: 'female',
+    localDate: '1996-07-04',
+    localTime: '05:36',
+    timeAccuracy: { plusMinusMin: 120 },
+    lat: 28.6519,
+    lon: 77.2314,
+    tz: 'Asia/Kolkata',
+    offsetOverride: 19_800,
+    asOf: '2026-10-20',
+  };
+
+  it('shows the states at each birth time inside the closed chevron', async () => {
+    const f = await computeFixture(WINDOW);
+    const r = readingFor(f, { asOf: WINDOW.asOf as never, gender: WINDOW.gender });
+    render(<ReportView share={WINDOW} facts={f} diagnostics={[]} reading={r} />);
+    const fams = within(screen.getByTestId('domain-marriage'))
+      .getAllByTestId('family')
+      .filter((x) => x.textContent.includes('Depends on your exact birth time'));
+    expect(fams.length).toBeGreaterThan(0);
+    for (const fam of fams) {
+      const note = within(fam).getByTestId('state-note');
+      expect(note.textContent).toMatch(
+        /^At the time you gave: [a-z ]+\. At another time within your birth-time range: [a-z ]+\.$/,
+      );
+      expect(closedChevron(note)).not.toBeNull();
+    }
+  }, 60_000);
+});

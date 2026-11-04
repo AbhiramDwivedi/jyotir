@@ -1,0 +1,52 @@
+{
+  "rule": "education.karaka.dignified@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "13"
+      },
+      "verseSa": "देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः । ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः ॥",
+      "translationShownEn": "Jupiter gives knowledge and happiness, Venus potency; …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "27"
+      },
+      "verseSa": "बृहद्गात्रो गुरुश्चैव पिङ्गलो मूर्द्धजेक्षणे । कफप्रकृतिको धीमान् सर्वशास्त्रविशारदः ॥",
+      "translationShownEn": "Jupiter: … intelligent, expert in all śāstras.",
+      "omitted": true
+    },
+    {
+      "text": "Phaladeepika",
+      "locator": {
+        "scheme": "etext:sanskritdocuments/phaladIpika.itx",
+        "chapter": 15,
+        "verse": "15"
+      },
+      "verseSa": "सूर्यादात्मपितृप्रभावनिविजां शक्तिं श्रियं चिन्तयेत् । चेतोबुद्धिनृपप्रसादजननीसम्पत्करश्चन्द्रमाः । सत्त्वं रोगगुणानुजावनिरिपुज्ञातीन्धरासूनुना । विद्याबन्धुविवेकमातुलसुहृद्वाक्कर्मकृद्बोधनः ॥",
+      "translationShownEn": "… Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "noteEn": "Parashara makes Jupiter the giver of knowledge and Phaladeepika makes Mercury the giver of learning. We count each in favour when it stands in its own sign, moolatrikona or exaltation.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "bridge.role.career",
+      "text": "{rule, select, lordown {lord of {frame, select, D10 {the tenth house of your dashamsa} moon {the tenth house counted from your Moon} other {your tenth house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordgood {lord of your tenth house placed in a house Parashara counts as good for it} lordstrong {lord of your tenth house with a benefic beside it} karaka {a karaka of work {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} karakastrong {a karaka of work with a benefic beside it} vargottama {a planet in the same sign in the navamsa as in the birth chart} yoga {a lord named in one of Parashara's combinations for the tenth house} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.part.career",
+      "text": "{part, select, B {your tenth house} L {your tenth lord} Y {your tenth-house combinations} K {the four karakas (the Sun, Mercury, Jupiter and Saturn)} KSun {the Sun (a karaka)} KMercury {Mercury (a karaka)} KJupiter {Jupiter (a karaka)} KSaturn {Saturn (a karaka)} N {your dashamsa} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.goodFor.career",
+      "text": "for work and standing",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family.career",
+      "text": "{family, select, bhava {Tenth house} bhavesh {Lord of the tenth} karaka {Sun, Mercury, Jupiter and Saturn, karakas of work} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame.career",
+      "text": "{family, select, karaka {{frame, select, D10 {in the dashamsa (the tenth-division chart), an interpretation of BPHS 7.3, \"daśāṃśe mahat phalam\" (in the dashamsa, a great result), and not a classical rule set} other {in the birth chart}}} other {{frame, select, lagna {from the lagna} moon {from the Moon} other {in the dashamsa (the tenth-division chart), an interpretation of BPHS 7.3, \"daśāṃśe mahat phalam\" (in the dashamsa, a great result), and not a classical rule set}}}}",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 7.3"]
+    },
+    {
+      "id": "label.sameGraha.career",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the tenth house} karaka {is also a karaka of work} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the tenth house}}, so it is read under \"{heading}\" and not counted again here.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeNeeded.career",
+      "text": "The findings counted from the lagna or read in the dashamsa need the birth time, so they are not shown.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.domain.career",
+      "text": "Career and standing",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeSensitiveInput.career",
+      "text": "{varga, select, D10 {The reading from the dashamsa (the tenth-division chart) is only a few minutes of birth time wide, so a small change in your birth time could change it. Take it as less settled than the rest.} other {This reading depends closely on your exact birth time.}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "timing.career.intro",
+      "text": "The periods below are those whose ruling planet owns or occupies your tenth house, or is one of the four karakas of work (the Sun, Mercury, Jupiter and Saturn), within the thirty years from {from}. Parashara reads matters of work as more active in them (BPHS 48.6). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1",
+        "verse:BPHS 48.6",
+        "verse:BPHS 34.2"
+      ]
+    },
+    {
+      "id": "timing.career.window",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which work and standing are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for work and standing} afflicts {a stretch that asks for more patience in work and standing} other {a stretch with both support and strain for work and standing}}{approx, select, yes {; the years are approximate} other {}}.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
+      "id": "timing.career.why",
+      "text": "{Lord} {hasOwned, select, yes {rules your {owned}{occupies, select, yes {{isKaraka, select, yes {, sits in your tenth house and is a karaka of work} other { and sits in your tenth house}}} other {{isKaraka, select, yes { and is a karaka of work} other {}}}}} other {{occupies, select, yes {sits in your tenth house{isKaraka, select, yes { and is a karaka of work} other {}}} other {is a karaka of work}}}}.{karakaOnly, select, yes { This is a karaka period only: the planet neither rules nor sits in your tenth house.} other {}}{occupies, select, yes {} other { It sits in your {house} house.}} For your rising sign it is {fn, select, benefic {a functional benefic} malefic {a functional malefic} mixed {mixed by rulership} conditional {a node, whose role follows the planets it sits with} other {neither benefic nor malefic by rulership}}{hasRule, select, yes {: {ruleText}} other {{again, select, yes {, as said above} other {}}}}. {reasons}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1",
+        "verse:BPHS 34.2"
+      ]
+    },
+    {
+      "id": "timing.career.rule",
+      "text": "{rule, select, lagna {it rules your lagna{hasOthers, select, yes { and your {others}} other {}}, and Parashara counts the lagna as especially good} lagnamixed {it rules your lagna, which Parashara counts as especially good, but also your {others}} yogakaraka {it rules both an angle and a house of fortune, your {houses}, which makes it a yogakaraka} trikona {it rules your {houses}, and Parashara says the rulers of the houses of fortune give good} kendrabenefic {a natural benefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a benefic ruling an angle does not give good results} kendramalefic {a natural malefic, it rules {plural, select, yes {angles} other {an angle}}, your {houses}, and Parashara says a malefic ruling an angle does no harm} trishadaya {it rules your {houses}, and Parashara holds the rulers of the third, sixth and eleventh to give difficult results} eighth {it rules your {houses}, and Parashara counts the ruler of the eighth as not auspicious} eighthexempt {it rules your {houses}, but Parashara frees the Sun and the Moon from the fault of ruling the eighth} association {it rules your {houses}, whose ruler gives results by the company it keeps} mixed {it rules both a good and a difficult house, your {houses}} named {it rules your {houses}, and Parashara names it a malefic for your rising sign} other {it rules your {houses}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "verse:BPHS 34.2",
+        "verse:BPHS 34.3-4"
+      ]
+    },
+    {
+      "id": "timing.career.reasons",
+      "text": "{direction, select, supports {In the period's favour: {pos}.} afflicts {Against it: {neg}.} other {{side, select, both {In its favour: {pos}. Against it: {neg}.} pos {In its favour: {pos}.} neg {Against it: {neg}.} other {Nothing in its place or company tips it either way.}}}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
+      "id": "timing.career.reason",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in your {house} house{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} trikonaLordJoins {being joined by the lord of your fifth or ninth house, which Parashara calls auspicious for the period of the tenth lord (BPHS 48.9)} lagnaExchange {the tenth lord in your lagna with the lagna lord in your tenth house, which Parashara links with gain of standing in their periods (BPHS 48.17b-18a)} other {{weak, select, debilitated {its debilitation} enemy {its place in an enemy's sign} other {its combustion, too close to the Sun}}, which Varahamihira grades as giving {weak, select, enemy {little} other {none}} of its good (Brihat Jataka 20.11)}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1",
+        "verse:BPHS 48.9",
+        "verse:BPHS 48.17",
+        "verse:BJ 20.11",
+        "verse:BPHS 48.18-20"
+      ]
+    },
+    {
+      "id": "timing.career.joined",
+      "text": "{Graha}, ruler of your {houses}",
+      "status": "draft",
+      "sourceRefs": ["rule:career.bhava.dasha-of-10th-lord-or-occupant@1"]
+    },
+    {
+      "id": "timing.career.none",
+      "text": "No periods for work are read without the birth time: the tenth house and its lord are counted from the lagna.",
+      "impact": "Times for work need your birth time, so none are listed.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.bhava.dasha-of-10th-lord-or-occupant@1"]
+    },
+    {
+      "id": "timing.career.empty",
+      "text": "No period ruled by the lord of your tenth house, a planet in it, or one of the four karakas of work falls within the thirty years from {from}.",
+      "impact": "No stretch in the thirty years from {from} stands out for work and standing.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "rule": "education.karaka.debilitated-or-enemy@1",
+  "verse": "BPHS 11.15-16 (editorial)",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Capricorn 10 is in its debilitation sign; Mercury at Leo 10 (friend sign) is not afflicted. One match, Jupiter.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Leo 10",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Enemy signs: Jupiter at Libra 10 (Venus's sign; Venus is Jupiter's enemy) and Mercury at Cancer 10 (the Moon's sign; the Moon is Mercury's enemy). Two matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Libra 10",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Leo 10 (friend sign) and Mercury at Gemini 10 (own sign): no affliction.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Leo 10",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Neutral signs are not enemy signs: Jupiter at Aquarius 10 (Saturn is neutral to Jupiter) and Mercury at Aries 25 (Mars is neutral to Mercury). No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Aries 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Libra 20",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Pisces 10 is debilitated (its sign is Jupiter's, which does not matter: debilitation is by sign). Jupiter at Pisces 20 is in own sign. One match, Mercury.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Pisces 10",
+          "Jupiter": "Pisces 20",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.debilitated-or-enemy/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Debilitated and vargottama still afflicts here: Jupiter at Capricorn 1 (movable sign, first navamsha = Capricorn). The vargottama policy (spec 3.3) adds no vargottama match, but this dignity rule reads the sign and fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Leo 10",
+          "Jupiter": "Capricorn 1",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

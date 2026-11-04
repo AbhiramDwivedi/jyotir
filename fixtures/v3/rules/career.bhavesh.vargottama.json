@@ -1,0 +1,90 @@
+{
+  "rule": "career.bhavesh.vargottama@1",
+  "verse": "BJ 1.14",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: Aquarius is fixed, its middle navamsha (13.33-16.67) is Aquarius; the Moon (10th lord) at Aquarius 15 is vargottama in a neutral sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Aquarius 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Moon at Aquarius 22 is in the 7th navamsha (Capricorn).",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 policy (OQ-DT-6): the Moon at Scorpio 15 is vargottama but debilitated: listed, no match.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Navamsha edge: the Moon at Aquarius 13 is in the 4th navamsha (Capricorn), not vargottama.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Aquarius 13"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Moon"
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.vargottama/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 3.3 item 2: the Sun is both 10th lord (Scorpio lagna) and kāraka; vargottama in Leo 15 (moolatrikona), it counts under bhavesh.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Sun": "Leo 15"
+        },
+        "lagna": "Scorpio 10"
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

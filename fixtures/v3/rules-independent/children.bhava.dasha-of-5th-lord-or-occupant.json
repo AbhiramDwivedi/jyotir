@@ -1,0 +1,155 @@
+{
+  "rule": "children.bhava.dasha-of-5th-lord-or-occupant@1",
+  "verse": "BPHS 48.4a, 48.20b",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 48.4a 'in the ripening of the 5th lord, happiness from children' (wording: children's matters come to the fore); occupants are editorial (spec 10.2). Aries lagna: 5th = Leo, lord Sun (in Pisces, so a 'lord' period); Mars occupies Leo. Jupiter (karaka only), Venus, Saturn, Mercury, the Moon and Rahu neither own nor occupy the 5th: no window from this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Leo 5",
+          "Mercury": "Aquarius 25",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 5",
+          "Saturn": "Libra 5",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury"
+          },
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 5th lord in its own house is both lord and occupant: one window for the Sun (spec 10.3, roles do not multiply). Mars has moved to Capricorn so it no longer activates.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Aquarius 25",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 5",
+          "Saturn": "Libra 5",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhava.dasha-of-5th-lord-or-occupant/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Ketu is Rahu + 180: Rahu in Aquarius puts Ketu in Leo, the 5th. Ketu is a Vimshottari lord and an occupant, so it gets a window (editorial occupant rule, nodes included). Rahu in Aquarius does not occupy Leo.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 10",
+          "Mercury": "Aquarius 25",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 5",
+          "Saturn": "Libra 5",
+          "Rahu": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu"
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter"
+          }
+        ]
+      }
+    }
+  ]
+}

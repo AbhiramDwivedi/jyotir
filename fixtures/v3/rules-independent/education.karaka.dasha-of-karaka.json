@@ -1,0 +1,173 @@
+{
+  "rule": "education.karaka.dasha-of-karaka@1",
+  "verse": "BPHS 3.13, 70.3a (Jupiter); PD 15.15 (Mercury)",
+  "runner": "timing",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter (BPHS 3.13, 70.3a) and Mercury (PD 15.15) activate education as karakas, 'karaka period only' when they neither own nor occupy the 5th. Aries lagna: 5th Leo (lord Sun in Libra); Jupiter at Sagittarius (9th), Mercury at Virgo (6th). Windows: MD Jupiter ['karaka'], MD Mercury ['karaka']. The Sun (5th lord), the Moon (4th lord) and the rest are absent from this rule.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Gemini 10",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": ["karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Rahu"
+          },
+          {
+            "level": "MD",
+            "lord": "Ketu"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/independent-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A karaka that is also the 5th lord gets one line with every role (spec 10.3): Leo lagna, 5th Sagittarius, lord Jupiter at Aries 10. MD Jupiter ['owns','karaka']. Mercury (Virgo 20) karaka only ['karaka'].",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Taurus 10",
+          "Mars": "Scorpio 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Aries 10",
+          "Venus": "Libra 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": ["owns", "karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Sun"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.dasha-of-karaka/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A karaka occupying the 5th: Aries lagna, Mercury at Leo 20 (the 5th). MD Mercury ['occupies','karaka']. Jupiter at Sagittarius ['karaka']. The 4th lord Moon (Gemini) is absent: the Moon is no karaka of education here.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Gemini 10",
+          "Mars": "Aries 20",
+          "Mercury": "Leo 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "reasons": ["occupies", "karaka"]
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "reasons": ["karaka"]
+          }
+        ],
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "rule": "career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
+  "verse": "BPHS 21.18",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.18 'the 10th lord debilitated, a malefic in the 10th, a malefic in the 10th from the 10th (the 7th)'. Aries lagna: 10th Capricorn, lord Saturn; Saturn in Aries 10 is debilitated. Mars in Capricorn 5 (malefic in the 10th) and the Sun in Libra 10 (malefic in the 7th). One afflicts match on Saturn, Mars and the Sun.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Aries 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.18, all three clauses. Same chart but the Sun in Leo 10: no malefic in the 7th (Libra). Two of three clauses hold: no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Aries 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.18. Both malefics are placed but Saturn (10th lord) is in Leo 10, an enemy's sign, not debilitated. One clause fails: no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Cancer 10",
+          "Mars": "Capricorn 5",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Leo 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th/independent-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 21.18 with 12.11 (Moon frame). Moon in Gemini: the 10th from the Moon is Pisces (lord Jupiter) and the 7th from the Moon is Sagittarius (the 10th from the 10th). Jupiter in Capricorn 10 is debilitated; Saturn in Pisces 10 is a malefic in the 10th; Mars in Sagittarius 10 a malefic in the 7th. One afflicts match on Jupiter, Mars and Saturn.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Gemini 10",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Pisces 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.bhavesh.5th-lord-in-2nd@1",
+  "family": "bhavesh",
+  "domain": "children",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1500-1501",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "50"
+      },
+      "verseSa": "सुतेशे धनगे जातो बहुपुत्रो धनान्वितः । कुटुम्बपोषको मानी स्त्रीप्रियः सुयशा भुवि ॥",
+      "normalisation": "E-text verbatim (lines 1500-1501): «सुतेशे धनगे जातो बहुपुत्रो धनान्वितः कुटुम्बपोषको मानी स्त्रीप्रियः सुयशा भुवि ५०». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "the verse states a count (बहुपुत्रः); the children reading of the 5th lord in the 2nd is an inference from it (editorial), and no count is ever used"
+      ],
+      "translationEn": "With the 5th lord in the 2nd, the person has many sons, is wealthy, supports the family, is honoured, dear to women and well known on earth.",
+      "translationShownEn": "With the 5th lord in the 2nd …",
+      "omitted": true
+    }
+  ],
+  "interpretation": "One placement-rung 'supports' match when the 5th lord is in the 2nd. Editorial: 24.50 gives only a count ('many sons'), and the children reading is an inference from it (review V7, V8); the text never states a number or a sex.",
+  "noteEn": "The lord of your fifth house sits in your second house, which the texts connect with a family that grows.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.bhavesh.5th-lord-in-2nd/positive-1",
+    "V3/rules/children.bhavesh.5th-lord-in-2nd/negative-1",
+    "V3/rules/children.bhavesh.5th-lord-in-2nd/boundary-1",
+    "V3/rules/children.bhavesh.5th-lord-in-2nd/positive-2",
+    "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-1"
+  ],
+  "independentFixture": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

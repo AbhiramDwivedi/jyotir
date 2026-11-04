@@ -9,7 +9,12 @@ import { t } from '../../i18n';
 
 export type ChartStyle = 'north' | 'south';
 
-const VARGA_TITLE = { D1: 'chart.D1', D9: 'chart.D9', D10: 'chart.D10' } as const;
+const VARGA_TITLE = {
+  D1: 'chart.D1',
+  D7: 'chart.D7',
+  D9: 'chart.D9',
+  D10: 'chart.D10',
+} as const;
 
 /**
  * One divisional chart as an accessible figure: the SVG (role=img with a summary label) and a
@@ -64,25 +69,28 @@ export function ChartView({
           label={summary}
         />
       </div>
-      <table className="sr-only">
-        <caption>{t('chart.placements', { title })}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{hasLagna ? t('chart.house') : t('chart.fromMoonCol')}</th>
-            <th scope="col">{t('chart.sign')}</th>
-            <th scope="col">{t('chart.planets')}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.house}>
-              <td>{r.house === 1 && hasLagna ? t('chart.house1') : r.house}</td>
-              <td>{signName(r.sign)}</td>
-              <td>{r.grahas.join(', ') || '—'}</td>
+      {/* A table ignores sr-only's 1px box, so the wrapper is the hidden one (no phone scroll). */}
+      <div className="sr-only">
+        <table>
+          <caption>{t('chart.placements', { title })}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{hasLagna ? t('chart.house') : t('chart.fromMoonCol')}</th>
+              <th scope="col">{t('chart.sign')}</th>
+              <th scope="col">{t('chart.planets')}</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.house}>
+                <td>{r.house === 1 && hasLagna ? t('chart.house1') : r.house}</td>
+                <td>{signName(r.sign)}</td>
+                <td>{r.grahas.join(', ') || '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </figure>
   );
 }

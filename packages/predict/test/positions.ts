@@ -2,7 +2,7 @@
  * Rule-fixture charts from positions. A fixture states only where things are
  * (sidereal longitudes as "Sign deg", optional retrogression, the birth
  * instant); every derived fact (sign, dignity, combustion, aspects,
- * conjunctions, paksha, D9/D10, houses, Vimshottari periods) is computed here
+ * conjunctions, paksha, D7/D9/D10, houses, Vimshottari periods) is computed here
  * with the engine's own functions, so fixtures never hand-assert a fact the
  * engine would compute differently. No ephemeris is involved.
  */
@@ -138,6 +138,7 @@ export function positionsChart(spec: PositionSpec): PositionFacts {
     { lon: number; rate: number }
   >;
   const lagnaPoint = lagnaLon === undefined ? undefined : { lon: lagnaLon, rate: 360 };
+  const d7 = vargaChart('D7', points, lagnaPoint);
   const d9 = vargaChart('D9', points, lagnaPoint);
   const d10 = vargaChart('D10', points, lagnaPoint);
 
@@ -186,7 +187,7 @@ export function positionsChart(spec: PositionSpec): PositionFacts {
     },
     ...(lagnaFrame ? { lagnaFrame } : {}),
     planets,
-    vargas: { D9: one(d9, birth), D10: one(d10, birth) },
+    vargas: { D7: one(d7, birth), D9: one(d9, birth), D10: one(d10, birth) },
     aspects: one(grahaDrishti(signs, profile), birth),
     conjunctions: one(conjunctions(signs), birth),
     paksha: one(norm(lon.Moon - lon.Sun) >= 180 ? 'krishna' : 'shukla', birth),

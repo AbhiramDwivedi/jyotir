@@ -76,28 +76,28 @@ export interface FactsView {
   readonly timeKnown: boolean;
   lagnaSign(): SignIndex | undefined;
   planet(g: Graha): PlanetView;
-  vargaSign(varga: 'D9' | 'D10', g: Graha): SignIndex | undefined;
-  vargaLagnaSign(varga: 'D9' | 'D10'): SignIndex | undefined;
+  vargaSign(varga: 'D7' | 'D9' | 'D10', g: Graha): SignIndex | undefined;
+  vargaLagnaSign(varga: 'D7' | 'D9' | 'D10'): SignIndex | undefined;
   /** Grahas whose D9 sign equals their D1 sign. */
   vargottama(): readonly Graha[];
   aspects(): readonly Aspect[];
   conjunctions(): readonly (readonly Graha[])[];
   paksha(): Paksha;
-  /** The sign houses are counted from in a frame: lagna, Moon sign, D9/D10 lagna. */
+  /** The sign houses are counted from in a frame: lagna, Moon sign, D7/D9/D10 lagna. */
   anchorSign(frame: Frame): SignIndex | undefined;
   houseSign(frame: Frame, house: HouseNumber): SignIndex | undefined;
   houseLord(frame: Frame, house: HouseNumber): Graha | undefined;
-  /** Whole-sign house of a graha in a frame (D9/D10 frames use the graha's varga sign). */
+  /** Whole-sign house of a graha in a frame (D7/D9/D10 frames use the graha's varga sign). */
   houseOf(frame: Frame, g: Graha): HouseNumber | undefined;
   occupants(frame: Frame, house: HouseNumber): readonly Graha[] | undefined;
 
   // --- Helpers added for the M3b rules (docs/handoff/M3b.md section 2) ---
 
-  /** A graha's sign in a frame: D1 for lagna/moon, the varga sign for D9/D10. */
+  /** A graha's sign in a frame: D1 for lagna/moon, the varga sign for D7/D9/D10. */
   signIn(frame: Frame, g: Graha): SignIndex | undefined;
   /**
    * Dignity in a frame: the D1 dignity (Facts) for lagna/moon, the sign-level
-   * dignity of the varga sign for D9/D10 (facts/dignity.ts, engine tables).
+   * dignity of the varga sign for D7/D9/D10 (facts/dignity.ts, engine tables).
    */
   dignityIn(frame: Frame, g: Graha): DignityState | undefined;
   /** Grahas casting graha drishti (D1, BPHS 26) on a sign. */
@@ -129,13 +129,45 @@ export const insufficient = (
 export const isInsufficient = (x: readonly RuleMatch[] | Insufficient): x is Insufficient =>
   !Array.isArray(x);
 
+/**
+ * Section 2.2 item 1: the five kinds of finding. A 'combination' (a yoga reading several
+ * grahas together) is never moved by the counting rule and never moves anything.
+ */
+export type RuleKind = 'dignity' | 'combustion' | 'placement' | 'association' | 'combination';
+export const RULE_KINDS: readonly RuleKind[] = [
+  'dignity',
+  'combustion',
+  'placement',
+  'association',
+  'combination',
+];
+
 interface RuleBase {
   /** `<domain>.<family>.<slug>`, without the version. */
   readonly id: string;
   readonly version: number;
   readonly domain: Domain;
   readonly family: FamilyId;
+  /**
+   * A bhava or bhavesh rule of a domain with several houses (decision-tables.md section 2.3):
+   * the house whose input the rule feeds. Absent: the domain's primary house.
+   */
+  readonly house?: HouseNumber;
+  /**
+   * A karaka rule of a 'per-karaka' domain (section 2.4): the karaka whose slot the rule feeds.
+   * Absent: the karaka named in each match's base facts (and every karaka when unevaluated).
+   */
+  readonly karaka?: Graha;
   readonly frames: NonEmpty<Frame>;
+  /**
+   * What kind of finding the rule makes (decision-tables.md section 2.2 item 1). With the
+   * subject, the graha the finding is about, it is the finding's identity in the 'subject-kind'
+   * counting mode. Subject convention: for every rule except a 'combination', the FIRST base
+   * fact of each match is its subject (the lord for a bhavesh rule, the karaka for a karaka
+   * dignity or combustion rule, the occupant or aspecting graha for a placement or association
+   * read from a house). A catalogue test enforces this for subject-kind domains.
+   */
+  readonly kind: RuleKind;
   readonly direction: 'supports' | 'afflicts' | 'modifies';
   /** Static pointer to the rule's provenance record (`packages/predict/provenance/<id>@<version>.json`). */
   readonly provenanceRef: ProvenanceRef;

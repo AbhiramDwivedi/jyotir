@@ -60,7 +60,7 @@ describe('BirthForm', () => {
       lat: 25.44478,
       lon: 81.84322,
       tz: 'LMT',
-      asOf: '1989-11-14',
+      asOf: '2009-11-12', // 120 years less 2 days (dasha cycle end)
       place: 'Prayagraj, Uttar Pradesh, India',
     });
   });

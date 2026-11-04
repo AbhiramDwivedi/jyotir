@@ -1,0 +1,20 @@
+{
+  "rule": "children.strength.5th-lord-strong@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "12"
+      },
+      "verseSa": "सुते ज्ञजीवशुक्रैश्च सबलैरवलोकिते । भवन्ति बहवः पुत्राः सुतेशे हि बलान्विते ॥",
+      "translationShownEn": "When the 5th is looked upon by strong Mercury, Jupiter and Venus, and the 5th lord is endowed with strength …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara’s verse ties a strong lord of the fifth house to a count of children. This report takes from it only that a strong fifth lord supports children’s matters, which is our inference, and never a count.",
+  "review": {
+    "status": "draft"
+  }
+}

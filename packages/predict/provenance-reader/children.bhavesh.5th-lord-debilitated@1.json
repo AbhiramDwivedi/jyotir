@@ -1,0 +1,42 @@
+{
+  "rule": "children.bhavesh.5th-lord-debilitated@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "7"
+      },
+      "verseSa": "भाग्येशो मूर्तिवर्ती चेत् सुतेशो नीचगो यदि । सुते केतुबुधौ स्यातां सुतं कष्टाद् विनिर्दिशेत् ॥",
+      "translationShownEn": "… the 5th lord has gone to debilitation … one should declare children with difficulty.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 16,
+        "verse": "8"
+      },
+      "verseSa": "षष्ठाष्टमव्ययस्थो वा नीचो वा शत्रुराशिगः । सुतेशश्च सुते तस्य कष्टात् पुत्रं विनिर्दिशेत् ॥",
+      "translationShownEn": "… or debilitated, or gone to an enemy’s sign … one should declare children with difficulty.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 7,
+        "verse": "2"
+      },
+      "verseSa": "द्रेष्काणे भ्रातृजं सौख्यं तुर्यांशे भाग्यचिन्तनम् । पुत्रपौत्रादिकानां वै चिन्तनं सप्तमांशके ॥",
+      "translationShownEn": "… in the saptamāṃśa, consideration of children …",
+      "omitted": true
+    }
+  ],
+  "noteEn": "The lord of your fifth house is debilitated. The texts word this only as children’s matters coming with delay or needing effort.",
+  "review": {
+    "status": "draft"
+  }
+}

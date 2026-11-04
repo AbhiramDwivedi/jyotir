@@ -1,0 +1,30 @@
+{
+  "rule": "personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "5"
+      },
+      "verseSa": "लग्नेशो ज्ञो गुरुर्वाऽपि शुक्रो वा केन्द्रकोणगः । दीर्घायुर्धनवान् जातो बुद्धिमान् राजवल्लभः ॥",
+      "translationShownEn": "If the lagna lord is Mercury, Jupiter or Venus and is in a kendra or a trikona, one born with this placement is wealthy, intelligent and dear to the king.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The verse names Mercury, Jupiter and Venus outright, so they count here whatever company Mercury keeps.",
+  "review": {
+    "status": "draft"
+  }
+}

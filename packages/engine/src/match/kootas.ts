@@ -23,7 +23,6 @@ import {
   BAD_TARAS,
   GANA_TABLE,
   KOOTAS,
-  TARA_NAMES,
   VASHYA_TABLE,
   YONI_TABLE,
   type KootaName,
@@ -38,24 +37,49 @@ export interface RawKoota {
   readonly dosha: boolean;
 }
 
-/** How each koota's dosha is defined; documented in docs/handoff/M2b.md. */
+/**
+ * How each koota's dosha is defined, as reader text (one sentence, no final full stop), citing
+ * the verse by work and number only; documented in docs/handoff/M2b.md.
+ */
 export const DOSHA_RULES: Readonly<Record<KootaName, string>> = {
-  Varna: "score 0: the bride's varna is higher (MC 6.22)",
-  Vashya: 'score 0: no vashya relation',
-  Tara: 'score 0: both taras inauspicious (MC 6.24)',
-  Yoni: 'score 0: enemy yonis (MC 6.26)',
-  'Graha Maitri': 'either rashi lord counts the other an enemy (kheṭāritva, MC 6.33)',
-  Gana: 'one partner Rakshasa, the other not (MC 6.30)',
-  Bhakoot: 'signs 2/12, 5/9 or 6/8 from each other (MC 6.31; match.py)',
-  Nadi: 'same nadi (MC 6.34; match.py)',
+  Varna: "the bride's varna is higher than the groom's (Muhurta Chintamani 6.22)",
+  Vashya: 'neither Moon sign belongs to a group drawn to the other (no vashya)',
+  Tara: 'both taras are unfavourable (Muhurta Chintamani 6.24)',
+  Yoni: 'the two yonis are enemies (Muhurta Chintamani 6.26)',
+  'Graha Maitri': 'one Moon-sign lord counts the other an enemy (Muhurta Chintamani 6.33)',
+  Gana: "one partner's gana is Rakshasa and the other's is not (Muhurta Chintamani 6.30)",
+  Bhakoot:
+    'the Moon signs are second and twelfth, fifth and ninth, or sixth and eighth from each other (Muhurta Chintamani 6.31)',
+  Nadi: 'both Moons are in nakshatras of the same nadi (Muhurta Chintamani 6.34)',
 };
+
+const ORDINAL = [
+  'first',
+  'second',
+  'third',
+  'fourth',
+  'fifth',
+  'sixth',
+  'seventh',
+  'eighth',
+  'ninth',
+  'tenth',
+  'eleventh',
+  'twelfth',
+] as const;
+const ordinal = (n: number): string => ORDINAL[n - 1] ?? String(n);
 
 /** match.py _tara(): tara 1..9 of `to` counted inclusively from `from`. */
 export function tara(fromNak: number, toNak: number): number {
   return (pyMod(toNak - fromNak, 27) % 9) + 1;
 }
 
+/** The inclusive nakshatra count (1-27) from one Moon's nakshatra to the other's (MC 6.24). */
+const count = (fromNak: number, toNak: number): number => pyMod(toNak - fromNak, 27) + 1;
+
 const lord7 = (g: Graha): SevenGraha => g as SevenGraha;
+const article = (r: string): string =>
+  r === 'enemy' ? 'an enemy' : r === 'friend' ? 'a friend' : r;
 
 /** match.py _maitri(): Graha Maitri points from the two rashi lords. */
 export function maitri(a: Graha, b: Graha): number {
@@ -102,31 +126,48 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
   push(
     0,
     gv >= bv ? 1 : 0,
-    `groom ${VARNA_NAMES[gv] ?? ''}, bride ${VARNA_NAMES[bv] ?? ''}` +
-      (gv >= bv ? '' : " (bride's varna higher)"),
+    `The groom's varna is ${VARNA_NAMES[gv] ?? ''} and the bride's ${VARNA_NAMES[bv] ?? ''}` +
+      (gv >= bv ? '.' : "; the bride's varna is the higher one."),
     gv < bv,
   );
 
   const gw = vashyaIdx(g);
   const bw = vashyaIdx(b);
   const vashya = VASHYA_TABLE[gw]?.[bw] ?? 0;
-  push(1, vashya, `groom ${g.vashya}, bride ${b.vashya}`, vashya === 0);
+  push(
+    1,
+    vashya,
+    `The groom's Moon sign is in the ${g.vashya} vashya group and the bride's in ${b.vashya}.`,
+    vashya === 0,
+  );
 
   const t1 = tara(b.nakshatra, g.nakshatra);
   const t2 = tara(g.nakshatra, b.nakshatra);
   const taraScore = 1.5 * [t1, t2].filter((t) => !BAD_TARAS.includes(t)).length;
+  // Reader text gives the count and whether it is favourable; the tara names (TARA_NAMES) stay
+  // out of it, as some of them are bare words for misfortune (tables.ts keeps them).
+  const taraWord = (t: number): string =>
+    BAD_TARAS.includes(t) ? 'an unfavourable tara' : 'a favourable tara';
   push(
     2,
     taraScore,
-    `bride->groom ${String(t1)} (${TARA_NAMES[t1 - 1] ?? ''}), groom->bride ${String(t2)} ` +
-      `(${TARA_NAMES[t2 - 1] ?? ''}); 3/5/7 inauspicious`,
+    'Tara counts the nakshatras from one Moon to the other in groups of nine; the third, fifth ' +
+      `and seventh are unfavourable. Counted from the bride's nakshatra, the groom's is number ` +
+      `${String(count(b.nakshatra, g.nakshatra))} and falls in tara ${String(t1)}, ${taraWord(t1)}; ` +
+      `counted from the groom's, the bride's is number ${String(count(g.nakshatra, b.nakshatra))} ` +
+      `and falls in tara ${String(t2)}, ${taraWord(t2)}.`,
     taraScore === 0,
   );
 
   const gy = NAK_YONI[g.nakshatra] ?? 0;
   const by = NAK_YONI[b.nakshatra] ?? 0;
   const yoni = YONI_TABLE[gy]?.[by] ?? 0;
-  push(3, yoni, `groom ${YONI_ANIMALS[gy] ?? ''}, bride ${YONI_ANIMALS[by] ?? ''}`, yoni === 0);
+  push(
+    3,
+    yoni,
+    `The groom's yoni is ${YONI_ANIMALS[gy] ?? ''} and the bride's ${YONI_ANIMALS[by] ?? ''}.`,
+    yoni === 0,
+  );
 
   const gl = g.rashiLord;
   const bl = b.rashiLord;
@@ -135,8 +176,10 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
   push(
     4,
     m,
-    `lords ${gl} / ${bl}: ` +
-      (gl === bl ? 'same lord' : `${gl}->${bl} ${rel(gl, bl)}, ${bl}->${gl} ${rel(bl, gl)}`),
+    gl === bl
+      ? `Both Moon signs have the same lord, ${gl}.`
+      : `The Moon-sign lords are ${gl} (groom) and ${bl} (bride): ${gl} counts ${bl} ` +
+          `${article(rel(gl, bl))}, and ${bl} counts ${gl} ${article(rel(bl, gl))}.`,
     gl !== bl && (rel(gl, bl) === 'enemy' || rel(bl, gl) === 'enemy'),
   );
 
@@ -145,7 +188,7 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
   push(
     5,
     GANA_TABLE[gg]?.[bg] ?? 0,
-    `groom ${GANA_NAMES[gg] ?? ''}, bride ${GANA_NAMES[bg] ?? ''}`,
+    `The groom's gana is ${GANA_NAMES[gg] ?? ''} and the bride's ${GANA_NAMES[bg] ?? ''}.`,
     (gg === 2) !== (bg === 2),
   );
 
@@ -154,8 +197,10 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
   push(
     6,
     bhakootBad ? 0 : 7,
-    `signs ${SIGNS[g.rashi]} / ${SIGNS[b.rashi]}: ${String(dist)}/${String(back)}` +
-      (bhakootBad ? ' -> Bhakoot dosha' : ''),
+    `The Moon signs are ${SIGNS[g.rashi]} (groom) and ${SIGNS[b.rashi]} (bride): the bride's ` +
+      `is the ${ordinal(dist)} sign from the groom's, and the groom's the ${ordinal(back)} from ` +
+      "the bride's" +
+      (bhakootBad ? ', a pairing that gives Bhakoot dosha.' : '.'),
     bhakootBad,
   );
 
@@ -164,8 +209,9 @@ export function rawKootas(groom: KootaInputs, bride: KootaInputs): readonly RawK
   push(
     7,
     gn === bn ? 0 : 8,
-    `groom ${NADI_NAMES[gn] ?? ''}, bride ${NADI_NAMES[bn] ?? ''}` +
-      (gn === bn ? ' -> Nadi dosha' : ''),
+    gn === bn
+      ? `Both Moons are in nakshatras of the ${NADI_NAMES[gn] ?? ''} nadi, which gives Nadi dosha.`
+      : `The groom's nadi is ${NADI_NAMES[gn] ?? ''} and the bride's ${NADI_NAMES[bn] ?? ''}.`,
     gn === bn,
   );
   return out;

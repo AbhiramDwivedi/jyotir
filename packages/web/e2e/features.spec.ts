@@ -1,7 +1,13 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { expectVisibleFocus, generateNehru, tabTo, watchConsole } from './helpers';
+import {
+  compareNehruWith,
+  expectVisibleFocus,
+  generateNehru,
+  tabTo,
+  watchConsole,
+} from './helpers';
 
 async function axe(page: Page): Promise<void> {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
@@ -104,30 +110,6 @@ test.describe('saved people', () => {
   });
 });
 
-async function compareNehruWith(
-  page: Page,
-  bride: { date: string; time?: string; place: string; option: RegExp },
-): Promise<void> {
-  await generateNehru(page);
-  await page.getByRole('button', { name: 'Save this person' }).click();
-  await page.goto('compatibility/');
-  const groom = page.getByTestId('partner-groom');
-  await groom.getByLabel('Choose a saved person').selectOption({ index: 1 });
-  await expect(page.getByTestId('chosen-groom')).toHaveText('Jawaharlal Nehru');
-  const b = page.getByTestId('partner-bride');
-  await b.getByRole('button', { name: 'Enter details' }).click();
-  await b.getByLabel('Name (optional)').fill('Test Bride');
-  await b.getByLabel('Female', { exact: true }).check();
-  await b.getByLabel('Date of birth').fill(bride.date);
-  if (bride.time === undefined)
-    await b.getByLabel('How accurate is the birth time?').selectOption('unknown');
-  else await b.getByLabel('Time of birth (local clock)').fill(bride.time);
-  await b.getByLabel('Town or city').fill(bride.place);
-  await b.getByRole('option', { name: bride.option }).click();
-  await b.getByRole('button', { name: 'Use these details for the Bride' }).click();
-  await expect(page.getByTestId('compat-result')).toBeVisible();
-}
-
 test.describe('compatibility', () => {
   test('8 kootas, total of 36, exceptions, mangal blocks, pair link', async ({ page }) => {
     const errors = watchConsole(page);
@@ -143,7 +125,10 @@ test.describe('compatibility', () => {
     await expect(rows).toHaveCount(8);
     await expect(rows.first()).toContainText('Varna');
     await expect(rows.first()).toContainText(/of 1/);
-    await expect(rows.first()).toContainText('Why:');
+    await expect(rows.first()).toContainText("The groom's varna is");
+    // R2: the table, exceptions and mangal cards wait behind the chevron
+    await expect(page.getByTestId('exceptions')).toBeHidden();
+    await page.getByTestId('compat-detail').locator('summary').first().click();
     await expect(page.getByTestId('exceptions')).toBeVisible();
     await expect(page.getByTestId('mangal-classical')).toContainText('BPHS 80.47');
     await expect(page.getByTestId('mangal-popular')).toContainText(
@@ -204,7 +189,8 @@ test.describe('print', () => {
       await expect(hidden).toBeHidden();
     await expect(page.getByTestId('print-header')).toBeVisible();
     await expect(page.getByTestId('print-header')).toContainText('Jawaharlal Nehru');
-    await expect(page.getByTestId('print-header')).toContainText('fingerprint');
+    await expect(page.getByTestId('print-header')).not.toContainText('fingerprint');
+    await expect(page.getByTestId('provenance')).toContainText('fingerprint');
     await expect(page.getByTestId('print-footer')).toBeVisible();
     await expect(page.getByTestId('print-footer')).toContainText('GeoNames');
     await expect(page.getByTestId('chart-D1')).toBeVisible();

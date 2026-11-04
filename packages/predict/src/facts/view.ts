@@ -30,7 +30,7 @@ export type FactsSource = Pick<
 export interface FactsSnapshot {
   readonly lagnaFrame: LagnaFrame | undefined;
   readonly planets: Readonly<Record<Graha, PlanetFact>>;
-  readonly vargas: Readonly<Partial<Record<'D9' | 'D10', VargaChart>>>;
+  readonly vargas: Readonly<Partial<Record<'D7' | 'D9' | 'D10', VargaChart>>>;
   readonly aspects: readonly Aspect[];
   readonly conjunctions: readonly (readonly Graha[])[];
   readonly paksha: Paksha;
@@ -39,7 +39,7 @@ export interface FactsSnapshot {
 const mod12 = (n: number): SignIndex => (((n % 12) + 12) % 12) as SignIndex;
 
 export function factsView(s: FactsSnapshot): FactsView {
-  const vargaSign = (varga: 'D9' | 'D10', g: Graha): SignIndex | undefined =>
+  const vargaSign = (varga: 'D7' | 'D9' | 'D10', g: Graha): SignIndex | undefined =>
     s.vargas[varga]?.signs[g];
   const anchorSign = (frame: Frame): SignIndex | undefined => {
     switch (frame) {
@@ -47,13 +47,14 @@ export function factsView(s: FactsSnapshot): FactsView {
         return s.lagnaFrame?.lagna.sign;
       case 'moon':
         return s.planets.Moon.sign;
+      case 'D7':
       case 'D9':
       case 'D10':
         return s.vargas[frame]?.lagnaSign;
     }
   };
   const signIn = (frame: Frame, g: Graha): SignIndex | undefined =>
-    frame === 'D9' || frame === 'D10' ? vargaSign(frame, g) : s.planets[g].sign;
+    frame === 'D7' || frame === 'D9' || frame === 'D10' ? vargaSign(frame, g) : s.planets[g].sign;
   const houseSign = (frame: Frame, house: HouseNumber): SignIndex | undefined => {
     const a = anchorSign(frame);
     return a === undefined ? undefined : mod12(a + house - 1);

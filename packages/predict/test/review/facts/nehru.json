@@ -330,6 +330,80 @@
         }
       }
     ],
+    "D7": [
+      {
+        "fromUtc": "1889-11-14T18:02:36Z",
+        "toUtc": "1889-11-14T18:02:36Z",
+        "value": {
+          "varga": "D7",
+          "lagnaSign": 3,
+          "signs": {
+            "Sun": 1,
+            "Moon": 1,
+            "Mars": 1,
+            "Mercury": 10,
+            "Jupiter": 11,
+            "Venus": 7,
+            "Saturn": 6,
+            "Rahu": 4,
+            "Ketu": 10
+          },
+          "vargottama": [],
+          "margins": {
+            "Sun": {
+              "deg": 0.28289754755233176,
+              "minutes": 404.1252812118652,
+              "boundary": "saptamsa"
+            },
+            "Moon": {
+              "deg": 0.9588920684021218,
+              "minutes": 115.89570396226752,
+              "boundary": "saptamsa"
+            },
+            "Mars": {
+              "deg": 1.419501520015883,
+              "minutes": 3387.216859063773,
+              "boundary": "saptamsa"
+            },
+            "Mercury": {
+              "deg": 0.024183004581581305,
+              "minutes": 22.190995657775712,
+              "boundary": "saptamsa"
+            },
+            "Jupiter": {
+              "deg": 1.9652474945866263,
+              "minutes": 14463.514378989186,
+              "boundary": "saptamsa"
+            },
+            "Venus": {
+              "deg": 1.1937795767397879,
+              "minutes": 1378.248289607443,
+              "boundary": "saptamsa"
+            },
+            "Saturn": {
+              "deg": 2.0619821084857444,
+              "minutes": 55937.843314359605,
+              "boundary": "saptamsa"
+            },
+            "Rahu": {
+              "deg": 0.13023172077123288,
+              "minutes": 3538.8975038686494,
+              "boundary": "saptamsa"
+            },
+            "Ketu": {
+              "deg": 0.13023172077123288,
+              "minutes": 3538.8975038686494,
+              "boundary": "saptamsa"
+            },
+            "Lagna": {
+              "deg": 1.1340407893094147,
+              "minutes": 5.166274773580765,
+              "boundary": "saptamsa"
+            }
+          }
+        }
+      }
+    ],
     "D9": [
       {
         "fromUtc": "1889-11-14T18:02:36Z",

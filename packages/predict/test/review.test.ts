@@ -4,19 +4,18 @@
  * charts (real ephemeris facts, snapshotted by test/review/generate.review.ts),
  * schematic position charts, and a seeded sweep of random position charts.
  */
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+import { versesSource } from './verses-source';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
 import type { MessageFormatElement } from '@formatjs/icu-messageformat-parser';
 import { GRAHAS, NORTH_INDIAN_V1, SIGNS } from '@jyotir/engine';
 import type { DignityState, FamilyState, IsoDate, RuleMatch } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import {
-  MARRIAGE_TABLE,
-  PERSONALITY_TABLE,
+  DOMAIN_SPECS,
   allContexts,
   buildReport,
   catalog,
+  companionOf,
   decide,
   glossary,
   houseKind,
@@ -24,6 +23,7 @@ import {
   render,
   renderReportText,
   summaryClauses,
+  reachableStates,
   traceRenders,
 } from '../src/index.js';
 import type {
@@ -195,6 +195,7 @@ const DISPLAY_ARGS = new Set([
   'frames',
   'reason',
   'by',
+  'heading',
   'text',
   'alts',
   'clauses',
@@ -313,7 +314,9 @@ describe('M3: the counted-once label follows the reason the match was dropped', 
     const f = karakaD9(fromPositions(D9_SAME_GRAHA));
     const l = f?.lines.find((x) => x.role === 'counted-under');
     expect(l, 'a counted-under line').toBeDefined();
-    expect(l?.text.text).toMatch(/Venus is also the lord of the seventh house of your navamsa/);
+    expect(l?.text.text).toMatch(
+      /Venus also rules the seventh house, so it is read under "Lord of the seventh, in the navamsa"/,
+    );
     expect(l?.roleLabel).toBeUndefined();
     expect(JSON.stringify(f?.lines)).not.toMatch(/vargottama/);
   });
@@ -375,12 +378,12 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
 ];
 
 describe('M4: row summaries claim only what every firing context guarantees', () => {
-  for (const table of [MARRIAGE_TABLE, PERSONALITY_TABLE] as const) {
+  for (const { table } of DOMAIN_SPECS) {
     const symbols = Object.keys(table.inputs);
     it.each(table.rows.map((r) => [r.id] as const))('%s', (id) => {
       const text = render(cat, `row.${id}`, { gender: 'other', clauses: 'X speaks well' }).text;
-      for (const ctx of allContexts(symbols)) {
-        const d = decide(table as typeof MARRIAGE_TABLE, ctx as never);
+      for (const ctx of allContexts(symbols, (s) => reachableStates(table.inputs[s]))) {
+        const d = decide(table, ctx as never);
         if (!d.ok || d.value.row.id !== id) continue;
         for (const [re, ok] of CLAIMS)
           if (re.test(text))
@@ -409,10 +412,19 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   dignity: 'debilitated',
   house: 'sixth',
   houseKind: 'none',
+  houseKey: '6',
   frame: 'lagna',
   gender: 'other',
+  bj: 'first',
+  hasBridge: 'no',
+  bridge: '',
   how: 'joins',
   nature: 'natural',
+  companion: 'Saturn',
+  Companion: 'Saturn',
+  companionKey: 'Saturn',
+  companionNature: 'natural',
+  companionHow: 'joins',
   associate: '',
   ...over,
 });
@@ -495,7 +507,8 @@ describe('M6: uncertain birth time is carried to each line', () => {
         for (const u of f.unevaluatedLabels) expect(u.text).not.toMatch(/birth time/);
     }
     const text = renderReportText(c);
-    expect(text.match(/need the birth time/g)?.length).toBe(2);
+    expect(c.domains.length).toBe(DOMAIN_SPECS.length);
+    expect(text.match(/need the birth time/g)?.length).toBe(c.domains.length);
   });
 });
 
@@ -504,9 +517,12 @@ describe('M6: uncertain birth time is carried to each line', () => {
 describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', () => {
   it('Mercury in a malefic company names it (M. Gandhi: Mercury with Mars)', () => {
     const lines = review('m-gandhi').domains.flatMap((d) => d.families.flatMap((f) => f.lines));
-    const merc = lines.filter(
-      (l) => l.match.baseFacts[0].graha === 'Mercury' && /malefic/.test(l.text.text),
-    );
+    // The planet the clause explains: the subject, or the companion of a text that names it.
+    const merc = lines.filter((l) => {
+      const names = cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{companionNature,');
+      const g = names ? companionOf(l.match) : l.match.baseFacts[0].graha;
+      return g === 'Mercury' && /malefic/.test(l.text.text);
+    });
     expect(merc.length).toBeGreaterThan(0);
     for (const l of merc)
       expect(l.text.text).toMatch(
@@ -533,15 +549,14 @@ describe('M7: the Moon and Mercury say why they count as malefics (BPHS 3.11)', 
   it('natural malefics carry no BPHS 3.11 clause', () => {
     for (const [, r] of REVIEW)
       for (const l of r.domains.flatMap((d) => d.families.flatMap((f) => f.lines))) {
-        const g = l.match.baseFacts[0].graha;
+        // A text that names the companion (the malefic beside the lord) gives its reason.
+        const names = cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{companionNature,');
+        const g = names ? companionOf(l.match) : l.match.baseFacts[0].graha;
         if (g !== 'Moon' && g !== 'Mercury') expect(l.text.text).not.toMatch(/BPHS 3\.11/);
       }
   });
   it('BPHS 3.11 is in the verse table at the lines checked against the e-text (L111-112)', () => {
-    const src = readFileSync(
-      fileURLToPath(new URL('../scripts/provenance/verses.mjs', import.meta.url)),
-      'utf8',
-    );
+    const src = versesSource();
     expect(src).toMatch(/'BPHS 3\.11': \{[^}]*lines: '111-112'/s);
     expect(src).toMatch(/क्रूरः क्रूरयुतो बुधः/);
   });
@@ -680,9 +695,7 @@ const LORD_WITH_TWO_MALEFICS: PositionSpec = {
 
 describe('S1: lower-rung and outweighed lines', () => {
   it('lower rung reads "Counted for less"', () => {
-    expect(render(cat, 'label.lowerRung').text).toBe(
-      'Counted for less: a stronger finding above settles this group',
-    );
+    expect(render(cat, 'label.lowerRung').text).toBe('Already outweighed by the finding above.');
   });
   it('an outweighed line names what outweighs it', () => {
     const f = domain(fromPositions(COMBUST_LORD), 'marriage').families.find(
@@ -695,7 +708,7 @@ describe('S1: lower-rung and outweighed lines', () => {
     const f = domain(fromPositions(LORD_WITH_TWO_MALEFICS), 'personality').families.find(
       (x) => x.family === 'bhavesh' && x.frame === 'lagna',
     );
-    const l = f?.lines.filter((x) => x.ruleKey === 'personality.bhavesh.lord-with-malefic@1');
+    const l = f?.lines.filter((x) => x.ruleKey === 'personality.bhavesh.lord-with-malefic@2');
     expect(l?.length).toBe(1);
     expect(l?.[0]?.collapsed?.length).toBe(2);
     expect(l?.[0]?.text.text).toMatch(
@@ -709,8 +722,16 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
   const timingText = g.timing
     .flatMap((t) => t.lines.map((l) => `${l.text.text} ${l.why.text}`))
     .join('\n');
-  it('S2: "functional" is glossed once, and the intro says a period depends on its ruler’s role', () => {
-    expect(timingText.match(/it rules difficult houses whatever its nature/g)?.length).toBe(1);
+  it("S2: each ruler's functional rule is said once, and the intro says a period depends on its ruler’s role", () => {
+    // R1a S11: the rule is said the first time a planet rules a period, then referred back
+    for (const lord of new Set(g.timing[0]?.lines.map((l) => l.window.period.lord))) {
+      const whys = (g.timing[0]?.lines ?? [])
+        .filter((l) => l.window.period.lord === lord)
+        .map((l) => l.why.text);
+      expect(whys.filter((t) => /For your rising sign it is [^.]*: /.test(t)).length).toBe(1);
+      expect(whys.slice(1).every((t) => /, as said above\./.test(t))).toBe(true);
+    }
+    expect(timingText).not.toMatch(/whatever its nature/);
     expect(g.timing[0]?.intro?.text).toMatch(/depends on its ruler's role for your rising sign/);
   });
   it('S3: headings per domain; karaka families "in the birth chart"; merge note once per domain', () => {
@@ -737,7 +758,8 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
     for (const d of merged.domains)
       expect(d.mergeNote?.text).toMatch(/readings from the lagna and from the Moon are one/);
     const text = renderReportText(merged);
-    expect(text.match(/are one, shown under the lagna/g)?.length).toBe(2);
+    expect(merged.domains.length).toBe(DOMAIN_SPECS.length);
+    expect(text.match(/are one, shown under the lagna/g)?.length).toBe(merged.domains.length);
     for (const d of merged.domains)
       for (const f of d.families) expect(f.frameLabel.text).not.toMatch(/both readings/);
   });
@@ -865,8 +887,12 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     expect(na.length).toBeGreaterThan(0);
     for (const [id, d, f] of na) {
       const elsewhere = f.notes.length > 0 || f.lines.some((l) => l.role === 'counted-under');
-      expect(f.stateLabel.text.split(', or ')[0], `${id} ${d} ${f.family} ${f.frame}`).toBe(
-        elsewhere ? 'Counted elsewhere' : 'No deciding finding',
+      // R1a S10: a state that depends on the birth time is said under the label
+      const own = f.stateNote
+        ? (/^At the time you gave: ([^.]+)\./.exec(f.stateNote.text)?.[1] ?? '')
+        : f.stateLabel.text.toLowerCase();
+      expect(own, `${id} ${d} ${f.family} ${f.frame}`).toBe(
+        elsewhere ? 'counted elsewhere' : 'no deciding finding',
       );
     }
     for (const [, , f] of families) expect(f.stateLabel.text).not.toMatch(/Silent/);
@@ -879,7 +905,27 @@ describe('M3e item 3: a family with no deciding finding is never "Silent"', () =
     )?.[2];
     expect(f?.state).toBe('n/a');
     expect(f?.stateLabel.text).toBe('Counted elsewhere');
-    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(/counted once, under that heading/);
+    expect(f?.lines.map((l) => l.text.text).join(' ')).toMatch(
+      /read under "Lagna lord, in the birth chart" and not counted again here/,
+    );
+  });
+
+  it('Mahatma Gandhi: Jupiter in the seventh is stated by the house and counted once, not called its lord', () => {
+    // Libra lagna: the 7th is Aries, ruled by Mars. Jupiter in Aries is a benefic in the 7th from
+    // the lagna and, with Venus in Libra, in the 7th from Venus. Jupiter is neither the 7th lord
+    // nor the karaka, so section 2.2 counts it under the bhava input, the house itself.
+    const of = (family: string) =>
+      families.find(
+        ([id, d, x]) =>
+          id === 'm-gandhi' && d === 'marriage' && x.family === family && x.frame === 'lagna',
+      )?.[2];
+    expect(of('bhava')?.lines.map((l) => l.text.text)).toContain(
+      'Jupiter occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).',
+    );
+    const moved = of('karaka')?.lines.find((l) => l.role === 'counted-under');
+    expect(moved?.text.text).toBe(
+      'Jupiter also occupies the seventh house, so it is read under "Seventh house, from the lagna" and not counted again here.',
+    );
   });
 
   it('a family with no finding at all reads "No deciding finding"', () => {
@@ -967,7 +1013,9 @@ describe('M3e item 6: glossary terms marked by predict at their first use', () =
     const lord = byId.get('glossary.lord');
     const hit = (e: GlossaryEntry | undefined, s: string) =>
       e?.match.some((m) => new RegExp(m, 'i').test(s)) ?? false;
-    expect(hit(house, 'Saturn sits in your seventh house')).toBe(true);
+    // R1a S14: a numbered house is glossed by its own entry; the general entry marks nothing
+    expect(hit(byId.get('glossary.house-7'), 'Saturn sits in your seventh house')).toBe(true);
+    expect(hit(house, 'Saturn sits in your seventh house')).toBe(false);
     expect(hit(house, 'it rules good houses whatever its nature')).toBe(false);
     expect(hit(house, 'Mars is in such a house from it')).toBe(false);
     expect(hit(lord, 'the lord of your seventh house is under strain')).toBe(true);

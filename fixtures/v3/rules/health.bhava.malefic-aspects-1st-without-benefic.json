@@ -1,0 +1,123 @@
+{
+  "rule": "health.bhava.malefic-aspects-1st-without-benefic@1",
+  "verse": "BPHS 12.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "12.3 'krūragrahair dṛṣṭe … śubhadṛṣṭivihīne' (no bodily ease): Saturn in Leo aspects Libra by its 3rd, and no benefic aspects it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "12.3 needs the benefic aspect to be absent ('śubhadṛṣṭivihīne'): Jupiter in Aquarius also aspects Libra by its 9th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10",
+          "Jupiter": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two cruel aspects and no benefic one: Saturn in Leo and the waning Moon in Aries (cruel, BPHS 3.11) both aspect Libra, one match each.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 10",
+          "Sun": "Leo 10",
+          "Moon": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "12.3 'lagne candre 'thavā' (the lagna or the Moon): the Moon in Aquarius is aspected by Mars from Leo and by no benefic.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.bhava.malefic-aspects-1st-without-benefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11 and 12.3: Mars and Mercury in Libra aspect Aries, Mars's own sign, by their 7th. Mercury is cruel through Mars, and the house, not Mars, is what it looks on, so it counts; no benefic aspects Aries.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Virgo 20",
+          "Moon": "Taurus 10",
+          "Mars": "Libra 20",
+          "Mercury": "Libra 15",
+          "Jupiter": "Gemini 10",
+          "Venus": "Cancer 10",
+          "Saturn": "Taurus 20",
+          "Rahu": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

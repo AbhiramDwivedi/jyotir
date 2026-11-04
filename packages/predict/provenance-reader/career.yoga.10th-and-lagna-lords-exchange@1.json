@@ -1,0 +1,30 @@
+{
+  "rule": "career.yoga.10th-and-lagna-lords-exchange@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "17b-18a"
+      },
+      "verseSa": "कर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः । तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम् ॥",
+      "translationShownEn": "The 10th lord in the lagna sign and the lagna lord in the 10th house: in the ripening of their periods, surely a gain of position.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "22"
+      },
+      "verseSa": "इति कर्मफलं प्रोक्तं सङ्क्षेपेण द्विजोत्तम । लग्नकर्मेशसम्बन्धादूह्यमन्यदपि स्वयम् ॥",
+      "translationShownEn": "Thus the results of the 10th are told in brief, best of the twice-born; infer the rest yourself from the relation of the lagna lord and the 10th lord."
+    }
+  ],
+  "noteEn": "When the lord of your tenth house stands in the lagna and the lagna lord stands in the tenth house, Parashara reads their periods as bringing gain of position. This is counted only when they are two different planets.",
+  "review": {
+    "status": "draft"
+  }
+}

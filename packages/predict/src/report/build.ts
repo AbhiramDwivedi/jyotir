@@ -8,11 +8,13 @@ import { NORTH_INDIAN_V1 } from '@jyotir/engine';
 import type {
   ConventionProfile,
   Diagnostic,
+  Domain,
   DomainState,
   Facts,
   FamilyState,
   FamilyVerdict,
   Graha,
+  HouseNumber,
   IsoDate,
   Report,
   Result,
@@ -20,8 +22,8 @@ import type {
   TimeSegment,
 } from '@jyotir/engine';
 import type { DomainSpec } from '../domain/spec.js';
-import { MARRIAGE, PERSONALITY } from '../domain/spec.js';
-import type { CountedUnderReason, SegmentEvaluation } from '../domain/evaluate.js';
+import { DOMAIN_SPECS } from '../domain/registry.js';
+import type { DomainFamilyVerdict, SegmentEvaluation } from '../domain/evaluate.js';
 import { countedUnderKey, evaluateDomain } from '../domain/evaluate.js';
 import { snapshotAt } from '../facts/segments.js';
 import type { FactsSource } from '../facts/view.js';
@@ -29,12 +31,13 @@ import { factsView } from '../facts/view.js';
 import type { PopularMangal } from '../popular/mangal.js';
 import { popularMangal } from '../popular/mangal.js';
 import { RULES } from '../rules/catalog.js';
-import type { TimingReading } from '../timing/marriage.js';
-import { DASHA_OF_VENUS, TIMING_RULES, marriageTiming } from '../timing/marriage.js';
+import { BJ_SCHEME, BPHS_SCHEME } from '../rules/common.js';
+import type { PeriodLineSpec, PeriodLines, TimingReading } from '../timing/period-lines.js';
+import { periodLines } from '../timing/period-lines.js';
 import type { DomainVerdict, FactsView, Rule } from '../types.js';
 import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
-import { catalog, glossary, render, termUses } from './content.js';
+import { catalog, glossary, render, renderImpact, termUses } from './content.js';
 import { familyLineOrder } from './order.js';
 
 export type ReportFacts = FactsSource & Pick<Facts, 'dasha' | 'provenance'>;
@@ -63,6 +66,8 @@ export interface FindingLine {
   readonly text: Text;
   /** Set unless the finding decided: lower rung, outweighed, or counted once elsewhere. */
   readonly roleLabel?: Text;
+  /** Set when several alternative matches of one rule are said in one sentence (match is the first). */
+  readonly alternatives?: readonly RuleMatch[];
   /** 'time-sensitive': the match holds in only part of the birth-time window. */
   readonly certainty: 'stable' | 'time-sensitive';
   /** Data and Why panels only; the reader-facing text never prints it. */
@@ -70,9 +75,16 @@ export interface FindingLine {
 }
 
 export interface FamilyReport extends FamilyVerdict {
+  /** The house the family reads, set only in a domain with several houses (section 2.3). */
+  readonly house?: HouseNumber;
   readonly title: Text;
   readonly frameLabel: Text;
   readonly stateLabel: Text;
+  /**
+   * Set when the state depends on the exact birth time (stateLabel then says so): the state at
+   * the time given and the others within the birth-time range, shown under the label.
+   */
+  readonly stateNote?: Text;
   readonly lines: readonly FindingLine[];
   /** Notes shown in place of lines that would only repeat another heading. */
   readonly notes: readonly Text[];
@@ -80,14 +92,36 @@ export interface FamilyReport extends FamilyVerdict {
   readonly unevaluatedLabels: readonly Text[];
 }
 
+/**
+ * R2: one sentence of the impact layer ("What this means for you"), in plain words and without
+ * citations: the plain reading (ContentEntry.impact) of a deciding finding, or of the row.
+ */
+export interface ImpactLine {
+  readonly text: Text;
+  /** 'supports' / 'afflicts': from deciding findings; 'overall': the row's own plain line. */
+  readonly side: 'supports' | 'afflicts' | 'overall';
+  /** The rule keys whose deciding findings say this (several when they say the same), or the row id. */
+  readonly from: readonly string[];
+}
+
 export interface DomainReport extends DomainVerdict {
   readonly title: Text;
   readonly summary: Text;
   readonly stateLabel: Text;
+  /** R2: the state in plain words ("Some real support, some strain"), shown as the headline. */
+  readonly headline: Text;
+  /** R2: two to four plain sentences, what helps first, then what needs care, then the row's line. */
+  readonly impact: readonly ImpactLine[];
   /** Set when other instants of the birth-time window give another state. */
   readonly timeSensitive?: Text;
   /** Set once when findings could not be read for want of the birth time. */
   readonly timeNeeded?: Text;
+  /**
+   * Owner O8 (plan section 7): one note per varga table input whose reading changes within the
+   * birth-time window, from `label.timeSensitiveInput.<domain>` {input, varga}; absent when the
+   * domain supplies no such entry or nothing changes.
+   */
+  readonly timeSensitiveInputs?: readonly Text[];
   /** Set when the Moon frame merged into the lagna frame. */
   readonly mergeNote?: Text;
   readonly families: readonly FamilyReport[];
@@ -103,13 +137,36 @@ export interface TimingLine {
   readonly locator: string;
 }
 
+/**
+ * R2: one plain line of 'When' ("1912 to 1932: a supportive stretch for marriage matters"). Periods
+ * read the same way are merged: one nested in another, or one following straight on.
+ */
+export interface WhenLine {
+  readonly text: Text;
+  readonly startUtc: string;
+  readonly endUtc: string;
+  readonly direction: TimingReading['direction'];
+  /** Running at asOf. */
+  readonly current: boolean;
+  /** Inside an earlier line of the list that reads differently. */
+  readonly within: boolean;
+  /** Shown before the chevron: the current lines and the next ones, at most three in all. */
+  readonly shown: boolean;
+  /** Indices into TimingReport.lines of the periods this line stands for. */
+  readonly periods: readonly number[];
+}
+
 export interface TimingReport {
-  readonly domain: 'marriage';
+  readonly domain: Domain;
   /** Absent when no period is listed. */
   readonly intro?: Text;
   /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
   readonly lines: readonly TimingLine[];
   readonly none?: Text;
+  /** R2: the periods in plain words, merged where they read the same. */
+  readonly when: readonly WhenLine[];
+  /** R2: the plain form of `none`. */
+  readonly whenNone?: Text;
 }
 
 export interface PopularBlock {
@@ -117,6 +174,8 @@ export interface PopularBlock {
   readonly mangal: PopularMangal;
   /** popular.mangal.present, or popular.mangal.absent when no point counted has it. */
   readonly text: Text;
+  /** R2: the plain reading of the same entry, shown first. */
+  readonly impact: Text;
 }
 
 export interface AssembledReport extends Report {
@@ -201,18 +260,40 @@ export function mercuryAssociates(view: FactsView): readonly Graha[] {
 }
 
 /**
+ * The one graha an association match records beside its subject (an `association.<subject>`
+ * fact), e.g. the malefic of "the lagna lord with a malefic", whose base facts are [lord,
+ * malefic] (decision-tables.md section 2.2). Undefined when the match records none or several.
+ */
+export function companionOf(m: RuleMatch): Graha | undefined {
+  const a = m.facts.filter((f) => f.path.startsWith('association.'));
+  return a.length === 1 ? (a[0]?.value as Graha) : undefined;
+}
+
+/** A rule text that names the companion (`{Companion}`, `{companionNature, select, ...}`). */
+const namesCompanion = (cat: Catalog, ruleKey: string): boolean =>
+  cat.entries.get(`rule.${ruleKey}`)?.text.includes('{companionNature,') ?? false;
+
+/**
  * ICU arguments for a rule line, read from the match itself (and from the
  * chart, for the BPHS 3.11 nature reason). Select arguments are raw keys
- * (`grahaKey`, `lordKey`, `dignity`, `frame`, ...); `graha`, `Graha`, `lord`
- * and `Lord` are display names and are never select keys.
+ * (`grahaKey`, `lordKey`, `companionKey`, `dignity`, `frame`, ...); `graha`, `Graha`, `lord`,
+ * `Lord`, `companion` and `Companion` are display names and are never select keys. `graha` is
+ * the match's subject (its first base fact); `companion` is `companionOf(m)`, '' when none.
  */
 export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 'and'): Args {
   const lordFact = m.facts.find((f) => f.path.endsWith('.lord'))?.value;
   const graha = m.baseFacts[0].graha;
+  const companion = companionOf(m);
+  const companionNature = companion === undefined ? 'none' : natureReason(companion, view);
   const lord = String(lordFact ?? graha);
-  const dignity = m.facts.find(
+  const rawDignity = m.facts.find(
     (f) => f.path.startsWith('dignity.') || f.path.endsWith('.dignity'),
   )?.value;
+  // R1a S5: moolatrikona is a degree range of the birth chart; in a varga it is the own sign.
+  const dignity =
+    rawDignity === 'moolatrikona' && (m.frame === 'D7' || m.frame === 'D9' || m.frame === 'D10')
+      ? 'own'
+      : rawDignity;
   const house = m.facts.find((f) => f.path.includes('planetHouses'))?.value;
   const joins = m.facts.some((f) => f.path.endsWith('.occupants') && f.value === lord);
   const nature = graha === 'Lagna' ? 'benefic' : natureReason(graha, view);
@@ -226,12 +307,40 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     how: joins ? 'joins' : 'aspects',
     dignity: String(dignity ?? 'none'),
     house: typeof house === 'number' ? ordinal(house) : '',
+    houseKey: typeof house === 'number' ? String(house) : 'none',
     houseKind: houseKind(typeof house === 'number' ? house : undefined),
+    companion: companion === undefined ? '' : grahaName(companion),
+    Companion: companion === undefined ? '' : capitalise(grahaName(companion)),
+    companionKey: companion ?? 'none',
     frame: m.frame,
     gender,
     nature,
+    companionNature,
+    // Whether the companion shares the subject's sign or aspects it (one association fact
+    // covers both in the wealth second-lord rule).
+    companionHow:
+      companion === undefined || graha === 'Lagna' || !view
+        ? 'none'
+        : view.conjunctWith(graha).includes(companion)
+          ? 'joins'
+          : 'aspects',
+    // A Mercury companion is malefic through the company other than the subject (BPHS 3.11,
+    // `maleficTo`), so the subject is not named as the reason.
     associate:
-      nature === 'mercury' && view ? listOf(mercuryAssociates(view).map(grahaName), and) : '',
+      nature === 'mercury' && view
+        ? listOf(mercuryAssociates(view).map(grahaName), and)
+        : companionNature === 'mercury' && view
+          ? listOf(
+              mercuryAssociates(view)
+                .filter((x) => x !== graha)
+                .map(grahaName),
+              and,
+            )
+          : '',
+    // R1a S11: Varahamihira's grading is said in full once per report, then referred back.
+    bj: 'first',
+    hasBridge: 'no',
+    bridge: '',
   };
 }
 
@@ -254,15 +363,18 @@ function familyReport(
   spec: DomainSpec,
   v: FamilyVerdict,
   ctx: SegmentContext,
-  reasons: ReadonlyMap<string, CountedUnderReason>,
+  counted: Pick<SegmentEvaluation, 'countedUnderReasons' | 'countedUnderBy'>,
   gender: string,
   wanted: (k: string) => boolean,
 ): FamilyReport {
+  const reasons = counted.countedUnderReasons;
   const and = render(cat, 'label.and').text;
   const view = ctx.views[ctx.statedIndex];
   const others = ctx.segments.filter((_, i) => i !== ctx.statedIndex);
+  // A several-house domain has one verdict per house in each family and frame (section 2.3).
+  const house = (v as DomainFamilyVerdict).house;
   const findIn = (s: SegmentEvaluation) =>
-    s.families.find((f) => f.family === v.family && f.frame === v.frame);
+    s.families.find((f) => f.family === v.family && f.frame === v.frame && f.house === house);
   const otherKeys = others.map((s) => new Set(familyMatches(findIn(s.value)).map(lineKey)));
   const certaintyOf = (m: RuleMatch): FindingLine['certainty'] =>
     otherKeys.every((ks) => ks.has(lineKey(m))) ? 'stable' : 'time-sensitive';
@@ -282,13 +394,36 @@ function familyReport(
       ? render(cat, id, argsOf(exc)).text
       : render(cat, 'label.outweighedFallback').text;
   };
+  // Section 2.2 item 3: a moved match names the higher match: its rule text (by), its family
+  // (byFamily), in a several-house domain the house of its input (byHouse, else 'none'), the
+  // heading it is printed under (heading; a frame label is cut before its first parenthesis, as
+  // the dashamsa's carries a whole note) and, for a house input, whether the planet occupies or
+  // aspects the house (byHow).
+  const byArgs = (m: RuleMatch, at: FactsView | undefined): Args => {
+    const by = counted.countedUnderBy.get(countedUnderKey(m));
+    if (!by) return { by: '', byFamily: 'none', byHouse: 'none', heading: '', byHow: 'none' };
+    const id = `rule.${ruleKey(by.match)}`;
+    const where = { family: by.family, frame: by.match.frame };
+    const frameLabel = render(cat, `label.frame.${spec.domain}`, where).text;
+    const subject = by.match.baseFacts[0].graha;
+    const inHouse =
+      subject !== 'Lagna' && at?.houseOf(by.match.frame, subject) === (by.house ?? spec.houses[0]);
+    return {
+      by: cat.entries.has(id) ? render(cat, id, argsOf(by.match)).text : '',
+      byFamily: by.family,
+      byHouse: by.house !== undefined ? String(by.house) : 'none',
+      heading: `${render(cat, `label.family.${spec.domain}`, where).text}, ${frameLabel.split(' (')[0] ?? frameLabel}`,
+      byHow: inHouse ? 'in' : 'aspects',
+    };
+  };
   const line = (m: RuleMatch, role: FindingRole, at: FactsView | undefined = view): FindingLine => {
     const certainty = role === 'alternative' ? 'time-sensitive' : certaintyOf(m);
     const reason = role === 'counted-under' ? reasons.get(countedUnderKey(m)) : undefined;
+    const args = argsOf(m, at);
     const base =
       reason === 'same-graha'
-        ? render(cat, 'label.sameGraha', { ...argsOf(m, at), domain: spec.domain })
-        : render(cat, `rule.${ruleKey(m)}`, argsOf(m, at));
+        ? render(cat, `label.sameGraha.${spec.domain}`, { ...args, ...byArgs(m, at) })
+        : render(cat, `rule.${ruleKey(m)}`, args);
     const label =
       role === 'lower-rung'
         ? render(cat, 'label.lowerRung')
@@ -297,7 +432,7 @@ function familyReport(
           : role === 'counted-under' && reason !== 'same-graha'
             ? render(cat, 'label.countedUnder')
             : undefined;
-    return {
+    const out: FindingLine = {
       ruleKey: ruleKey(m),
       role,
       match: m,
@@ -306,6 +441,13 @@ function familyReport(
       certainty,
       locator: m.provenance.locator,
     };
+    if (reason !== 'same-graha')
+      LATER.set(out, {
+        args,
+        render: (extra) =>
+          wrap(render(cat, `rule.${ruleKey(m)}`, { ...args, ...extra }), role, certainty),
+      });
+    return out;
   };
 
   // The rung that decided (decision-tables.md section 2 step 3); lower rungs are display only.
@@ -323,14 +465,15 @@ function familyReport(
     ...v.because.map((m) => line(m, rungRank(m.precedence) > top ? 'lower-rung' : 'counted')),
     ...(v.overriddenBy ?? []).map((m) => line(m, 'outweighed')),
     ...(v.countedUnder ?? []).map((m) => line(m, 'counted-under')),
-    ...alternatives.values(),
+    ...collapseAlternatives(cat, [...alternatives.values()]),
   ].filter((l) => wanted(l.ruleKey));
+  lines = dropLordAsOccupant(spec, lines);
   lines = collapseLowerRung(cat, lines, argsOf, and);
 
   // S4: the Moon ruling its own sign makes the Moon-frame lord lines repeat the Moon's own condition.
   const notes: Text[] = [];
   if (
-    spec.domain === 'personality' &&
+    spec.report.moonOwnSignNote &&
     v.frame === 'moon' &&
     v.family === 'bhavesh' &&
     view?.houseLord('moon', 1) === 'Moon' &&
@@ -354,28 +497,179 @@ function familyReport(
   ].filter((s) => s !== v.state);
   return {
     ...v,
-    title: render(cat, 'label.family', { domain: spec.domain, family: v.family, frame: v.frame }),
-    frameLabel: render(cat, 'label.frame', {
+    title: render(cat, `label.family.${spec.domain}`, { family: v.family, frame: v.frame }),
+    frameLabel: render(cat, `label.frame.${spec.domain}`, {
       frame: v.frame,
       family: v.family,
-      domain: spec.domain,
     }),
     stateLabel:
       otherStates.length === 0
         ? render(cat, 'label.state', { state: ownState })
-        : render(cat, 'label.stateAlt', {
-            state: render(cat, 'label.state', { state: ownState }).text,
+        : render(cat, 'label.stateAlt'),
+    ...(otherStates.length > 0
+      ? {
+          stateNote: render(cat, 'label.stateAlts', {
+            state: render(cat, 'label.state', { state: ownState }).text.toLowerCase(),
             alts: listOf(
               otherStates.map((s) => stateText(s).toLowerCase()),
               'or',
             ),
           }),
+        }
+      : {}),
     lines,
     notes,
     unevaluatedLabels: [...codes].map(([code, count]) =>
       render(cat, 'label.unevaluated', { code, count }),
     ),
   };
+}
+
+/** What a later pass needs to render a finding line again: its arguments and the renderer. */
+interface Later {
+  readonly args: Args;
+  readonly render: (extra: Args) => Text;
+}
+/** Per finding line, until the report is assembled (never part of the report data). */
+const LATER = new WeakMap<FindingLine, Later>();
+
+/**
+ * R1a S5: a house's lord sitting in its own house is one placement, so it is not also counted
+ * as a benefic occupant of that house (BPHS 11.14 names the two separately): the lord's line
+ * stays, the occupant's line of the same graha in the same frame goes. The rule keys are the
+ * domain's (DomainPresentation.lordAsOccupant); a domain without them keeps every line.
+ */
+function dropLordAsOccupant(spec: DomainSpec, lines: readonly FindingLine[]): FindingLine[] {
+  const keys = spec.report.lordAsOccupant;
+  if (!keys) return [...lines];
+  const lordIn = new Set(
+    lines
+      .filter((l) => l.ruleKey === keys.lord && LATER.get(l)?.args.how === 'joins')
+      .map((l) => `${l.match.frame}|${String(LATER.get(l)?.args.lordKey)}|${l.role}`),
+  );
+  return lines.filter(
+    (l) =>
+      !(
+        l.ruleKey === keys.occupant &&
+        lordIn.has(`${l.match.frame}|${l.match.baseFacts[0].graha}|${l.role}`)
+      ),
+  );
+}
+
+/**
+ * R1a S11: findings of one rule that hold only at another time within the birth-time window,
+ * differing only in the planet, are brought together and said once: "At another time within your birth-time
+ * range, the Sun, Rahu or Mars occupies ...". Lines with a BPHS 3.11 nature reason, or whose text
+ * selects on the planet itself, stay separate. Only one named planet may vary within a group: the
+ * subject, or the companion of a text that prints its name; "Saturn or Rahu shares a sign with
+ * Venus" would pair each companion with the wrong lord. A line that stays separate does not split
+ * the lines of its rule around it.
+ */
+function collapseAlternatives(cat: Catalog, unsorted: readonly FindingLine[]): FindingLine[] {
+  // Findings of one rule are brought together, in the order each rule first appears.
+  const firstAt = new Map<string, number>();
+  unsorted.forEach((l, i) => {
+    if (!firstAt.has(l.ruleKey)) firstAt.set(l.ruleKey, i);
+  });
+  const lines = [...unsorted].sort(
+    (a, b) => (firstAt.get(a.ruleKey) ?? 0) - (firstAt.get(b.ruleKey) ?? 0),
+  );
+  const same = (a: FindingLine, b: FindingLine): boolean => {
+    const x = LATER.get(a)?.args;
+    const y = LATER.get(b)?.args;
+    if (!x || !y || a.ruleKey !== b.ruleKey) return false;
+    if (cat.entries.get(`rule.${a.ruleKey}`)?.text.includes('{grahaKey')) return false;
+    const plain = (n: unknown) => n === 'natural' || n === 'benefic';
+    // A text naming the companion gives the companion's nature reason, not the subject's.
+    const n = namesCompanion(cat, a.ruleKey) ? 'companionNature' : 'nature';
+    if (!plain(x[n]) || !plain(y[n])) return false;
+    // `associate` is read only in a nature select's mercury branch, which a plain nature skips;
+    // it is set whenever either the subject or the companion is a Mercury in malefic company.
+    const skip = new Set([
+      'graha',
+      'Graha',
+      'grahaKey',
+      'nature',
+      'associate',
+      'companion',
+      'Companion',
+      'companionKey',
+      'companionNature',
+    ]);
+    // Rules without a lord fact name the planet itself as 'lord'.
+    if (x.lordKey === x.grahaKey && y.lordKey === y.grahaKey)
+      ['lord', 'Lord', 'lordKey'].forEach((k) => skip.add(k));
+    return Object.keys(x).every((k) => skip.has(k) || x[k] === y[k]);
+  };
+  // The printed planet slots in which a line differs from its group's first line.
+  const printsCompanion = (ruleKey: string): boolean =>
+    /\{[Cc]ompanion\}/.test(cat.entries.get(`rule.${ruleKey}`)?.text ?? '');
+  const varying = (a: FindingLine, b: FindingLine): string[] => {
+    const slots: string[] = [];
+    if (a.match.baseFacts[0].graha !== b.match.baseFacts[0].graha) slots.push('subject');
+    if (printsCompanion(a.ruleKey) && companionOf(a.match) !== companionOf(b.match))
+      slots.push('companion');
+    return slots;
+  };
+  const out: FindingLine[] = [];
+  const grouped = new Set<FindingLine>();
+  for (const [i, first] of lines.entries()) {
+    if (grouped.has(first)) continue;
+    const run = [first];
+    const slots = new Set<string>();
+    for (const next of lines.slice(i + 1)) {
+      if (next.ruleKey !== first.ruleKey) break;
+      if (grouped.has(next) || !same(first, next)) continue;
+      const more = new Set([...slots, ...varying(first, next)]);
+      if (more.size > 1) continue;
+      more.forEach((v) => slots.add(v));
+      run.push(next);
+    }
+    run.forEach((l) => grouped.add(l));
+    const later = LATER.get(first);
+    if (run.length > 1 && later) {
+      // The slot that does not vary names one planet, once.
+      const names = listOf(
+        [...new Set(run.map((l) => grahaName(l.match.baseFacts[0].graha)))],
+        'or',
+      );
+      const companions = listOf(
+        [
+          ...new Set(
+            run.map((l) => {
+              const c = companionOf(l.match);
+              return c === undefined ? '' : grahaName(c);
+            }),
+          ),
+        ],
+        'or',
+      );
+      // Where every line's lord is its subject (a lord rule, or a rule without a lord fact),
+      // the lord varies with the subject.
+      const lordIsSubject = run.every((l) => {
+        const a = LATER.get(l)?.args;
+        return a !== undefined && a.lordKey === a.grahaKey;
+      });
+      const named = {
+        graha: names,
+        Graha: capitalise(names),
+        ...(lordIsSubject ? { lord: names, Lord: capitalise(names) } : {}),
+        companion: companions,
+        Companion: capitalise(companions),
+      };
+      const merged: FindingLine = {
+        ...first,
+        alternatives: run.map((l) => l.match),
+        text: later.render(named),
+      };
+      LATER.set(merged, {
+        args: later.args,
+        render: (extra) => later.render({ ...named, ...extra }),
+      });
+      out.push(merged);
+    } else out.push(...run);
+  }
+  return out;
 }
 
 /**
@@ -393,7 +687,8 @@ function collapseLowerRung(
   for (const l of lines) {
     if (l.role !== 'lower-rung' || l.certainty !== 'stable') continue;
     if (!cat.entries.has(`collapse.${l.ruleKey}`)) continue;
-    const n = argsOf(l.match).nature;
+    const a = argsOf(l.match);
+    const n = namesCompanion(cat, l.ruleKey) ? a.companionNature : a.nature;
     if (n === 'waningmoon' || n === 'mercury') continue;
     const g = groups.get(l.ruleKey) ?? [];
     g.push(l);
@@ -409,7 +704,12 @@ function collapseLowerRung(
     }
     if (done.has(l.ruleKey)) continue;
     done.add(l.ruleKey);
-    const names = g.map((x) => grahaName(x.match.baseFacts[0].graha));
+    const names = g.map((x) =>
+      grahaName(
+        (namesCompanion(cat, l.ruleKey) ? companionOf(x.match) : undefined) ??
+          x.match.baseFacts[0].graha,
+      ),
+    );
     const grahas = listOf(names, and);
     out.push({
       ...l,
@@ -447,8 +747,237 @@ export function timingArgs(w: TimingReading): Args {
   };
 }
 
+/** "fourth and seventh houses", "sixth house". */
+function housesPhrase(cat: Catalog, houses: readonly number[], and: string): string {
+  return render(cat, 'label.houses', {
+    plural: houses.length > 1 ? 'yes' : 'no',
+    list: listOf(houses.map(ordinal), and),
+  }).text;
+}
+
+/** Reasons as a list; when an item before the last holds a comma, items are set off with semicolons. */
+function reasonList(items: readonly string[], and: string): string {
+  if (!items.slice(0, -1).some((x) => x.includes(','))) return listOf(items, and);
+  return items.length <= 1
+    ? items.join('')
+    : `${items.slice(0, -1).join('; ')}; ${and} ${items[items.length - 1] ?? ''}`;
+}
+
+/** The verse a period line cites first ("BPHS 60.1"), as a locator, with the rule whose record holds it. */
+const CITE = /\((BPHS|Brihat Jataka) (\d+\.\d+)\)/;
+
+/** One period's reason: its activation, its functional role and the leans for and against. */
+function timingWhy(
+  cat: Catalog,
+  spec: PeriodLineSpec,
+  w: TimingReading,
+  firstForGraha: boolean,
+  and: string,
+): Text {
+  const key = `timing.${spec.domain}`;
+  const g = w.period.lord;
+  const lord = capitalise(grahaName(g));
+  const others = w.ruledHouses.filter((h) => h !== 1);
+  const hasRule = firstForGraha && w.functionalRule !== 'node';
+  const ruleText = hasRule
+    ? render(cat, `${key}.rule`, {
+        rule: w.functionalRule,
+        houses: housesPhrase(cat, w.ruledHouses, and),
+        others: housesPhrase(cat, others, and),
+        hasOthers: others.length > 0 ? 'yes' : 'no',
+        plural: w.ruledHouses.length > 1 ? 'yes' : 'no',
+      }).text
+    : '';
+  const kind = houseKind(w.house);
+  const owned = w.roles.flatMap((r) => (r.activation === 'owns' ? [r.house] : []));
+  const occupied = w.roles.some((r) => r.activation === 'occupies');
+  const reason = (k: string): string =>
+    render(cat, `${key}.reason`, {
+      kind: k,
+      fn: w.functional,
+      house: ordinal(w.house),
+      good: kind !== 'none' ? 'yes' : 'no',
+      houseKind: kind,
+      api: [3, 6, 8, 11].includes(w.house) ? 'yes' : 'no',
+      benefic: w.evenBenefic ? 'yes' : 'no',
+      joined: listOf(
+        w.joinedBy.map(
+          (x, i) =>
+            render(cat, `${key}.joined`, {
+              Graha: capitalise(grahaName(x)),
+              houses: housesPhrase(cat, w.joinedHouses[i] ?? [], and),
+            }).text,
+        ),
+        and,
+      ),
+      weak: w.weak || 'none',
+      cite: w.activates.includes('karaka')
+        ? 'karaka'
+        : w.activates.includes('owns')
+          ? 'lord'
+          : 'other',
+    }).text;
+  const pos = w.reasons.for.map(reason);
+  const neg = w.reasons.against.map(reason);
+  const reasons = render(cat, `${key}.reasons`, {
+    direction: w.direction,
+    side:
+      pos.length > 0 && neg.length > 0
+        ? 'both'
+        : pos.length > 0
+          ? 'pos'
+          : neg.length > 0
+            ? 'neg'
+            : 'none',
+    pos: reasonList(pos, and),
+    neg: reasonList(neg, and),
+  }).text;
+  return render(cat, `${key}.why`, {
+    Lord: lord,
+    why: w.activates[0] ?? 'karaka',
+    fn: w.functional,
+    house: ordinal(w.house),
+    inHouse: spec.houses.includes(w.house) ? 'yes' : 'no',
+    hasRule: hasRule ? 'yes' : 'no',
+    ruleText,
+    again: firstForGraha ? 'no' : 'yes',
+    reasons,
+    caution: w.caution ? 'yes' : 'no',
+    // Section 10.3, one line per lord listing every role: the houses it owns, the house it
+    // occupies, whether it is a karaka, and whether it is only a karaka.
+    owned: housesPhrase(cat, owned, and),
+    hasOwned: owned.length > 0 ? 'yes' : 'no',
+    ownedPlural: owned.length > 1 ? 'yes' : 'no',
+    occupies: occupied ? 'yes' : 'no',
+    isKaraka: w.activates.includes('karaka') ? 'yes' : 'no',
+    karakaOnly: w.karakaOnly ? 'yes' : 'no',
+  });
+}
+
+/**
+ * The Why? of a period line opens the verse the line cites (R1a S6): its first citation, read
+ * from the rule whose record holds it; a line citing nothing opens its rule's own verse. A line
+ * citing a verse by its number ('BPHS 48.4') opens the first half its record holds ('48.4a').
+ */
+export function timingSource(
+  spec: PeriodLineSpec,
+  w: TimingReading,
+  why: string,
+): { readonly ruleKey: string; readonly locator: string } {
+  const m = CITE.exec(why);
+  const cite = m ? `${m[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${m[2] ?? ''}` : undefined;
+  const fallback = spec.karakaRule ?? spec.rules[0]?.key ?? '';
+  const rules = w.ruleIds.length > 0 ? w.ruleIds : [fallback];
+  const holder = cite
+    ? spec.rules.find(
+        (r) => rules.includes(r.key) && (r.cites.includes(cite) || r.cites.includes(`${cite}a`)),
+      )
+    : undefined;
+  const rule = holder ?? spec.rules.find((r) => r.key === rules[0]);
+  if (!rule) return { ruleKey: rules[0] ?? fallback, locator: '' };
+  if (!holder || !cite) return { ruleKey: rule.key, locator: rule.provenanceRef.locator };
+  return {
+    ruleKey: rule.key,
+    locator: `${cite} (${cite.startsWith('BJ') ? BJ_SCHEME : BPHS_SCHEME})`,
+  };
+}
+
+/** R2: how many plain period lines show before the chevron. */
+export const WHEN_SHOWN = 3;
+
+/**
+ * R2: the plain 'When' lines. A period nested in a listed one that reads the same is part of it;
+ * a period of the same reading that starts by the year the previous line ends (the precision the
+ * lines are given in) extends it, unless either sits inside a line that reads otherwise. The current lines
+ * and the next ones show (at most WHEN_SHOWN); the rest wait behind the chevron.
+ */
+export function whenLines(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+): WhenLine[] {
+  interface Item {
+    start: number;
+    end: number;
+    direction: TimingReading['direction'];
+    approx: boolean;
+    within: boolean;
+    periods: number[];
+  }
+  const order = lines
+    .map((l, i) => ({
+      l,
+      i,
+      start: Date.parse(l.window.startUtc),
+      end: Date.parse(l.window.endUtc),
+    }))
+    .sort((a, b) => a.start - b.start || b.end - a.end);
+  const items: Item[] = [];
+  for (const { l, i, start, end } of order) {
+    const direction = l.window.direction;
+    const outer = items.filter((x) => x.start <= start && end <= x.end);
+    const same = outer.find((x) => x.direction === direction);
+    if (same) {
+      same.periods.push(i);
+      same.approx ||= l.window.approximate;
+      continue;
+    }
+    const last = items[items.length - 1];
+    // A line inside another ends with the stretch it sits in: a period running past it starts
+    // its own line rather than stretching one marked "inside the stretch above".
+    if (
+      last &&
+      outer.length === 0 &&
+      !last.within &&
+      last.direction === direction &&
+      new Date(start).getUTCFullYear() <= new Date(last.end).getUTCFullYear()
+    ) {
+      last.end = Math.max(last.end, end);
+      last.periods.push(i);
+      last.approx ||= l.window.approximate;
+      continue;
+    }
+    items.push({
+      start,
+      end,
+      direction,
+      approx: l.window.approximate,
+      within: outer.length > 0,
+      periods: [i],
+    });
+  }
+  const isCurrent = (x: Item) => x.start <= asOfMs && asOfMs < x.end;
+  const current = items.filter(isCurrent);
+  const next = items.filter((x) => x.start > asOfMs);
+  const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
+  return items.map((x) => {
+    const start = year(new Date(x.start).toISOString());
+    const end = year(new Date(x.end).toISOString());
+    return {
+      text: renderImpact(cat, `timing.${domain}.window`, {
+        start,
+        end,
+        single: start === end ? 'yes' : 'no',
+        current: isCurrent(x) ? 'yes' : 'no',
+        within: x.within ? 'yes' : 'no',
+        direction: x.direction,
+        approx: x.approx ? 'yes' : 'no',
+      }),
+      startUtc: new Date(x.start).toISOString(),
+      endUtc: new Date(x.end).toISOString(),
+      direction: x.direction,
+      current: isCurrent(x),
+      within: x.within,
+      shown: shown.has(x),
+      periods: [...x.periods].sort((a, b) => a - b),
+    };
+  });
+}
+
 function timingReport(
   cat: Catalog,
+  spec: PeriodLineSpec,
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
@@ -459,41 +988,28 @@ function timingReport(
   );
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
-  // S2: 'functional' is glossed the first time each class is named.
-  const glossed = new Set<string>();
+  // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
+  const said = new Set<string>();
+  const key = `timing.${spec.domain}`;
   const lines = current.map((w) => {
-    const gloss = glossed.has(w.functional) ? 'no' : 'yes';
-    glossed.add(w.functional);
-    const key = w.ruleIds[0] ?? DASHA_OF_VENUS;
+    const first = !said.has(w.period.lord);
+    said.add(w.period.lord);
+    const why = timingWhy(cat, spec, w, first, and);
     return {
       window: w,
-      ruleKey: key,
-      locator: TIMING_RULES.find((r) => r.key === key)?.provenanceRef.locator ?? '',
-      text: render(cat, 'timing.marriage.window', timingArgs(w)),
-      why: render(cat, 'timing.marriage.why', {
-        Lord: capitalise(grahaName(w.period.lord)),
-        why: w.activates[0] ?? 'karaka',
-        fn: w.functional,
-        gloss,
-        house: ordinal(w.house),
-        inSeventh: w.house === 7 ? 'yes' : 'no',
-        hasJoined: w.joinedBy.length > 0 ? 'yes' : 'no',
-        joined: listOf(w.joinedBy.map(grahaName), and),
-        joinedPlural: w.joinedBy.length > 1 ? 'yes' : 'no',
-        weak: w.weakKaraka || 'no',
-        caution: w.caution ? 'yes' : 'no',
-      }),
+      ...timingSource(spec, w, why.text),
+      text: render(cat, `${key}.window`, timingArgs(w)),
+      why,
     };
   });
+  const noneId = !timeKnown ? `${key}.none` : lines.length === 0 ? `${key}.empty` : undefined;
   return {
-    domain: 'marriage',
-    ...(lines.length > 0 ? { intro: render(cat, 'timing.marriage.intro', { from }) } : {}),
+    domain: spec.domain,
+    ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
-    ...(!timeKnown
-      ? { none: render(cat, 'timing.marriage.none') }
-      : lines.length === 0
-        ? { none: render(cat, 'timing.marriage.empty', { from }) }
-        : {}),
+    ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
+    when: whenLines(cat, spec.domain, lines, asOfMs),
+    ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
 
@@ -508,7 +1024,7 @@ function frameList(frames: readonly string[], and: string): string {
  * The popular-tradition block (M9): the houses counted, and the classical state with its reason;
  * when no point has it, the neutral popular.mangal.absent ('absent', or the lagna not known).
  */
-export function popularText(cat: Catalog, mangal: PopularMangal): Text {
+export function popularText(cat: Catalog, mangal: PopularMangal, view?: FactsView): Text {
   if (!mangal.present)
     return render(cat, 'popular.mangal.absent', {
       classical: mangal.classical === 'absent' ? 'absent' : 'unknown',
@@ -536,7 +1052,18 @@ export function popularText(cat: Catalog, mangal: PopularMangal): Text {
   }).text;
   const classical =
     mangal.classical === 'absent' && mangal.inMangalHouse ? 'cancelled' : mangal.classical;
+  // R1a S4: a combust or debilitated benefic still sets it aside; the line says so.
+  const weak = [...mangal.beneficConjunct, ...asp].flatMap((g) => {
+    const p = view?.planet(g);
+    if (!p) return [];
+    const why = p.combust ? 'combust' : p.dignity === 'debilitated' ? 'debilitated' : undefined;
+    return why
+      ? [render(cat, 'popular.mangal.weak', { Graha: capitalise(grahaName(g)), why }).text]
+      : [];
+  });
   return render(cat, 'popular.mangal.present', {
+    hasWeak: classical === 'cancelled' && weak.length > 0 ? 'yes' : 'no',
+    weak: listOf(weak, and),
     both: conj.length + asp.length > 1 ? 'yes' : 'no',
     houses,
     frames: frameList(mangal.frames, and),
@@ -545,23 +1072,277 @@ export function popularText(cat: Catalog, mangal: PopularMangal): Text {
   });
 }
 
+/** R2: the popular block's plain first sentence, from the same entry as its text. */
+export function popularImpact(cat: Catalog, mangal: PopularMangal): Text {
+  if (!mangal.present)
+    return renderImpact(cat, 'popular.mangal.absent', {
+      classical: mangal.classical === 'absent' ? 'absent' : 'unknown',
+    });
+  return renderImpact(cat, 'popular.mangal.present', {
+    classical:
+      mangal.classical === 'absent' && mangal.inMangalHouse ? 'cancelled' : mangal.classical,
+  });
+}
+
+/** The table input a family's verdict feeds: a D1 input of its family and house, or the varga input of its frame. */
+function inputOf(spec: DomainSpec, f: FamilyReport): string | undefined {
+  const house = f.house ?? spec.houses[0];
+  const housed = f.family === 'bhava' || f.family === 'bhavesh';
+  const sameHouse = (h: HouseNumber | undefined) => !housed || (h ?? spec.houses[0]) === house;
+  const isVarga = f.frame === 'D7' || f.frame === 'D9' || f.frame === 'D10';
+  return Object.entries(spec.table.inputs).find(([, inp]) =>
+    inp.kind === 'd1'
+      ? !isVarga && inp.family === f.family && sameHouse(inp.house)
+      : inp.varga === f.frame && inp.families.includes(f.family) && sameHouse(inp.house),
+  )?.[0];
+}
+
+/**
+ * R1a S3: the summary's parts as the reader will see them, from the deciding lines shown (role
+ * 'counted'): a part speaks well only when its shown findings are all in favour, is under
+ * strain when all are against, and pulls both ways only when it shows both. With
+ * summaryByKaraka (personality), the karakas are named by planet (KSun, KMoon), and together
+ * only when all agree. A part with no shown finding is left out; with none at all, the
+ * table's inputs are used. Parts follow the table's input order.
+ */
+export function shownInputs(
+  spec: DomainSpec,
+  families: readonly FamilyReport[],
+  inputs: Readonly<Record<string, FamilyState>>,
+): Record<string, FamilyState> {
+  const byKaraka = spec.report.summaryByKaraka;
+  const dirs = new Map<string, Set<string>>();
+  for (const f of families) {
+    const base = inputOf(spec, f);
+    if (!base || !(base in inputs)) continue;
+    const perKaraka =
+      byKaraka && f.family === 'karaka' && !(spec.table.inputs[base]?.kind === 'varga');
+    for (const l of f.lines) {
+      if (l.role !== 'counted' || l.match.direction === 'modifies') continue;
+      const sym = perKaraka ? `${base}${l.match.baseFacts[0].graha}` : base;
+      const set = dirs.get(sym) ?? new Set<string>();
+      set.add(l.match.direction);
+      dirs.set(sym, set);
+    }
+  }
+  if (dirs.size === 0) return { ...inputs };
+  const out = new Map<string, FamilyState>();
+  for (const [sym, d] of dirs)
+    out.set(sym, d.size > 1 ? 'mixed' : d.has('supports') ? 'favourable' : 'challenging');
+  const order: string[] = [];
+  for (const [sym, inp] of Object.entries(spec.table.inputs)) {
+    order.push(sym);
+    if (!byKaraka || inp.kind !== 'd1' || inp.family !== 'karaka') continue;
+    const each = spec.karakas.map((g) => `${sym}${g}`);
+    order.push(...each);
+    const first = out.get(each[0] ?? '');
+    if (first !== undefined && each.every((k) => out.get(k) === first)) {
+      out.set(sym, first);
+      for (const k of each) out.delete(k);
+    }
+  }
+  return Object.fromEntries(
+    order.flatMap((k) => {
+      const s = out.get(k);
+      return s === undefined ? [] : [[k, s] as const];
+    }),
+  );
+}
+
+/** Rule key -> how a supporting finding names the planet's role, for a bridging clause (S4). */
+const BRIDGE_ROLE: Readonly<Record<string, string>> = Object.assign(
+  {},
+  ...DOMAIN_SPECS.map((d) => d.report.bridgeRoles),
+) as Record<string, string>;
+
+/**
+ * The finding lines' last pass, in reading order (R1a):
+ * - S11: Varahamihira's grading (BJ 20.11) is said in full once per report, then referred back;
+ * - S4: a line that counts a planet as a malefic for a reason of the chart (the waning Moon,
+ *   Mercury in a malefic's company) says, in one clause, that the planet also counts in favour
+ *   when a counted line of the same domain says so (as lord in dignity, as karaka, ...). When no
+ *   counted line does, a lower-rung one may, as it is still shown beside it; but only while
+ *   "What this means for you" (domainImpact, counted lines only) has a favourable sentence, so the
+ *   clause's "in favour" is never the only favour the domain shows (R2).
+ */
+function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainReport[] {
+  const extra = new Map<FindingLine, Record<string, string>>();
+  const add = (l: FindingLine, x: Record<string, string>) =>
+    extra.set(l, { ...(extra.get(l) ?? {}), ...x });
+  let bjSaid = false;
+  for (const d of domains) {
+    const ordered = d.families.flatMap((f) => {
+      const o = familyLineOrder(f);
+      return [...o.deciding, ...o.more];
+    });
+    for (const l of ordered) {
+      if (!cat.entries.get(`rule.${l.ruleKey}`)?.text.includes('{bj,')) continue;
+      if (bjSaid) add(l, { bj: 'again' });
+      bjSaid = true;
+    }
+    const supporting = ordered.filter(
+      (l) => l.match.direction === 'supports' && BRIDGE_ROLE[l.ruleKey] !== undefined,
+    );
+    const plainFavour = d.impact.some((i) => i.side === 'supports');
+    const support = [
+      ...supporting.filter((l) => l.role === 'counted'),
+      ...(plainFavour ? supporting.filter((l) => l.role === 'lower-rung') : []),
+    ];
+    for (const l of ordered) {
+      const a = LATER.get(l)?.args;
+      if (!a || l.role === 'alternative') continue;
+      // The planet the clause is about: the companion, when the text names it.
+      const c = namesCompanion(cat, l.ruleKey);
+      const nature = c ? a.companionNature : a.nature;
+      if (nature !== 'waningmoon' && nature !== 'mercury') continue;
+      const s = support.find(
+        (x) => LATER.get(x)?.args.lordKey === (c ? a.companionKey : a.grahaKey),
+      );
+      const sa = s && LATER.get(s)?.args;
+      if (!s || !sa) continue;
+      add(l, {
+        hasBridge: 'yes',
+        bridge: render(cat, `bridge.role.${d.domain}`, {
+          rule: BRIDGE_ROLE[s.ruleKey] ?? 'other',
+          frame: String(sa.frame),
+          dignity: String(sa.dignity),
+          grahaKey: String(sa.grahaKey),
+        }).text,
+      });
+    }
+  }
+  const redo = (l: FindingLine): FindingLine => {
+    const x = extra.get(l);
+    const later = LATER.get(l);
+    return x && later ? { ...l, text: later.render(x) } : l;
+  };
+  return domains.map((d) => ({
+    ...d,
+    families: d.families.map((f) => ({ ...f, lines: f.lines.map(redo) })),
+  }));
+}
+
+/** R2: at most this many sentences in a domain's impact layer. */
+export const IMPACT_MAX_SENTENCES = 4;
+
+/** "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ". */
+const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
+
+/**
+ * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
+ * for or against), each said once however many findings share it, what helps first and then
+ * what needs care, then the row's own plain line. A finding that holds over only part of the
+ * birth-time window says so. With findings on both sides, both sides are said.
+ */
+export function domainImpact(
+  cat: Catalog,
+  row: string,
+  families: readonly FamilyReport[],
+  gender: string,
+): ImpactLine[] {
+  interface Said {
+    /** The plain sentence: the key it is said once by. */
+    readonly text: Text;
+    stable: boolean;
+    readonly from: string[];
+  }
+  const overall = renderImpact(cat, `row.${row}`, { gender });
+  const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
+  for (const f of families)
+    for (const l of familyLineOrder(f).deciding) {
+      const side = l.match.direction;
+      if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
+      const text = renderImpact(cat, `rule.${l.ruleKey}`, LATER.get(l)?.args ?? { gender });
+      const stable = l.certainty === 'stable';
+      const prior = sides[side].find((x) => x.text.text === text.text);
+      if (!prior) {
+        sides[side].push({ text, stable, from: [l.ruleKey] });
+        continue;
+      }
+      if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
+      prior.stable ||= stable;
+    }
+  type Picked = ImpactLine & { readonly stable: boolean };
+  const pickFor = (room: number): Picked[] => {
+    const [s, a] = [sides.supports, sides.afflicts];
+    if (room <= 0) return [];
+    // Never more than the room: with one place and both sides, what helps is said.
+    let nS = Math.min(s.length, room);
+    let nA = Math.min(a.length, room - nS);
+    if (s.length > 0 && a.length > 0 && room >= 2) {
+      // Both sides: one of each, and any place left to the side with more to say.
+      const spare = room - 2;
+      const toA = a.length > s.length;
+      nS = Math.min(s.length, 1 + (toA ? 0 : spare));
+      nA = Math.min(a.length, 1 + (toA ? spare : 0));
+    }
+    const pick = (xs: readonly Said[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
+      xs.slice(0, n).map((x) => ({ text: x.text, side, from: x.from, stable: x.stable }));
+    return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
+  };
+  // A finding holding over only part of the birth-time window says so. When every sentence is
+  // such a finding, one lead sentence says it for all of them rather than each in turn.
+  const allUnsure = (xs: readonly Picked[]) => xs.length >= 2 && xs.every((x) => !x.stable);
+  const room = Math.min(3, IMPACT_MAX_SENTENCES - sentenceCount(overall.text));
+  let picked = pickFor(room);
+  let lead = false;
+  // The lead takes a place of its own, so it is used only when the sentences left still say
+  // every side the room would (IMPACT_MAX_SENTENCES holds either way).
+  const fewer = pickFor(room - 1);
+  const sidesOf = (xs: readonly Picked[]) => new Set(xs.map((x) => x.side)).size;
+  if (allUnsure(picked) && allUnsure(fewer) && sidesOf(fewer) === sidesOf(picked)) {
+    picked = fewer;
+    lead = true;
+  }
+  const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
+    side,
+    from,
+    text:
+      lead || stable
+        ? text
+        : {
+            ...text,
+            text: render(cat, 'label.dependsOnTime', { text: lowerInitial(text.text) }).text,
+          },
+  });
+  return [
+    ...(lead
+      ? [{ text: render(cat, 'label.impactDependsOnTime'), side: 'overall' as const, from: [] }]
+      : []),
+    ...picked.map(said),
+    { text: overall, side: 'overall', from: [row] },
+  ];
+}
+
+const sentenceCount = (t: string): number =>
+  t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
+
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
 export function summaryClauses(
   cat: Catalog,
-  domain: string,
+  domain: Domain,
   inputs: Readonly<Record<string, FamilyState>>,
 ): string {
+  // The karaka input of a summaryByKaraka domain names several planets.
+  const spec = DOMAIN_SPECS.find((d) => d.domain === domain);
+  const several = new Set(
+    spec?.report.summaryByKaraka
+      ? Object.entries(spec.table.inputs)
+          .filter(([, inp]) => inp.kind === 'd1' && inp.family === 'karaka')
+          .map(([sym]) => sym)
+      : [],
+  );
   const and = render(cat, 'label.and').text;
   const side = (state: FamilyState, key: string): string | undefined => {
     const syms = Object.keys(inputs).filter((s) => inputs[s] === state);
     if (syms.length === 0) return undefined;
-    const parts = syms.map((part) => render(cat, 'summary.part', { domain, part }).text);
-    const plural = syms.length > 1 || (domain === 'personality' && syms[0] === 'K');
+    const parts = syms.map((part) => render(cat, `summary.part.${domain}`, { part }).text);
+    const plural = syms.length > 1 || several.has(syms[0] ?? '');
     return render(cat, 'summary.clause', {
       side: key,
       parts: listOf(parts, and),
       plural: plural ? 'yes' : 'no',
-      domain,
+      goodFor: render(cat, `summary.goodFor.${domain}`).text,
     }).text;
   };
   const clauses = [
@@ -588,6 +1369,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     if (t) run.push(t);
   };
   add(d.timeSensitive);
+  d.timeSensitiveInputs?.forEach(add);
   add(d.summary);
   add(d.mergeNote);
   add(d.timeNeeded);
@@ -603,6 +1385,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     ...d,
     summary: at(d.summary),
     ...(d.timeSensitive ? { timeSensitive: at(d.timeSensitive) } : {}),
+    ...(d.timeSensitiveInputs ? { timeSensitiveInputs: d.timeSensitiveInputs.map(at) } : {}),
     ...(d.mergeNote ? { mergeNote: at(d.mergeNote) } : {}),
     ...(d.timeNeeded ? { timeNeeded: at(d.timeNeeded) } : {}),
     families: d.families.map((f) => ({
@@ -639,7 +1422,13 @@ function usedGlossary(
   const ids = new Set<string>();
   const note = (x: Text | undefined) => x?.terms?.forEach((u) => ids.add(u.id));
   for (const x of d) {
-    [x.timeSensitive, x.summary, x.mergeNote, x.timeNeeded].forEach(note);
+    [
+      x.timeSensitive,
+      ...(x.timeSensitiveInputs ?? []),
+      x.summary,
+      x.mergeNote,
+      x.timeNeeded,
+    ].forEach(note);
     for (const f of x.families) {
       f.lines.forEach((l) => {
         note(l.text);
@@ -699,11 +1488,14 @@ export function buildReport(
     });
 
   const statedMs = Date.parse(facts.resolved.utc);
-  const timing = marriageTiming(facts);
-  diagnostics.push(...timing.diagnostics);
+  // Period lines of every domain that has them, read before the domains (diagnostics order).
+  const timings: { spec: PeriodLineSpec; lines: PeriodLines }[] = [];
+  for (const s of DOMAIN_SPECS)
+    if (s.timing) timings.push({ spec: s.timing, lines: periodLines(facts, s.timing) });
+  for (const t of timings) diagnostics.push(...t.lines.diagnostics);
   const known = new Set(rules.map((r) => `${r.id}@${String(r.version)}`));
   const domains: DomainReport[] = [];
-  for (const spec of [MARRIAGE, PERSONALITY] as readonly DomainSpec[]) {
+  for (const spec of DOMAIN_SPECS) {
     const r = evaluateDomain(spec, rules, facts);
     if (!r.ok) return r;
     diagnostics.push(...r.diagnostics);
@@ -729,20 +1521,33 @@ export function buildReport(
       (s) => s !== v.state,
     );
     const families = v.families.map((f) =>
-      familyReport(cat, spec, f, ctx, r.value.stated.countedUnderReasons, gender, wanted),
+      familyReport(cat, spec, f, ctx, r.value.stated, gender, wanted),
     );
+    const tsId = `label.timeSensitiveInput.${spec.domain}`;
+    const tsNotes = cat.entries.has(tsId)
+      ? r.value.timeSensitiveInputs.flatMap((sym) => {
+          const inp = spec.table.inputs[sym];
+          return inp?.kind === 'varga' ? [render(cat, tsId, { input: sym, varga: inp.varga })] : [];
+        })
+      : [];
     const needsTime = v.families.some((f) =>
       (f.unevaluated ?? []).some((u) => u.code === 'TIME_UNKNOWN'),
     );
     domains.push({
       ...v,
-      timing: spec.domain === 'marriage' ? timing.windows : [],
+      timing: timings.find((t) => t.spec.domain === spec.domain)?.lines.windows ?? [],
       title: render(cat, `label.domain.${spec.domain}`),
       summary: render(cat, `row.${v.decisionRow}`, {
         gender,
-        clauses: summaryClauses(cat, spec.domain, r.value.stated.inputs),
+        clauses: summaryClauses(
+          cat,
+          spec.domain,
+          shownInputs(spec, families, r.value.stated.inputs),
+        ),
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
+      headline: render(cat, 'label.headline', { state: stateKey(v.state) }),
+      impact: domainImpact(cat, v.decisionRow, families, gender),
       ...(altStates.length > 0
         ? {
             timeSensitive: render(cat, 'label.timeSensitive', {
@@ -753,9 +1558,8 @@ export function buildReport(
             }),
           }
         : {}),
-      ...(needsTime
-        ? { timeNeeded: render(cat, 'label.timeNeeded', { domain: spec.domain }) }
-        : {}),
+      ...(needsTime ? { timeNeeded: render(cat, `label.timeNeeded.${spec.domain}`) } : {}),
+      ...(tsNotes.length > 0 ? { timeSensitiveInputs: tsNotes } : {}),
       ...(v.families.some((f) => f.mergedFrames.includes('moon'))
         ? { mergeNote: render(cat, 'label.mergeNote') }
         : {}),
@@ -765,16 +1569,25 @@ export function buildReport(
 
   const snapshot = snapshotAt(facts, statedMs);
   const mangal = popularMangal(snapshot, profile);
-  const popular = popularText(cat, mangal);
+  const popular = popularText(cat, mangal, factsView(snapshot));
   const popularBlock: PopularBlock = {
     label: render(cat, 'popular.label'),
     mangal,
     text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
+    impact: popularImpact(cat, mangal),
   };
-  const timingReports = [
-    timingReport(cat, timing.windows, Date.parse(asOf), snapshot.lagnaFrame !== undefined),
-  ].map((t) => glossTiming(contentLocale, t));
-  const glossedDomains = domains.map((d) => glossDomain(contentLocale, d));
+  const timingReports = timings
+    .map((t) =>
+      timingReport(
+        cat,
+        t.spec,
+        t.lines.windows,
+        Date.parse(asOf),
+        snapshot.lagnaFrame !== undefined,
+      ),
+    )
+    .map((t) => glossTiming(contentLocale, t));
+  const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
 
   return {
     ok: true,

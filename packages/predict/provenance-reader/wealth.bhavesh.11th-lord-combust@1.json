@@ -1,0 +1,40 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-combust@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 22,
+        "verse": "11"
+      },
+      "verseSa": "लाभेशे नीचभेऽस्ते वा त्रिके पापसमन्विते । कृते भूरिप्रयत्नेऽपि नैव लाभः कदाचन ॥",
+      "translationShownEn": "With the 11th lord in a debilitation sign, or combust, or in a trika joined by malefics, even with great effort there is never gain."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your eleventh house too close to the Sun counts against gains, and outweighs any dignity it has.",
+  "review": {
+    "status": "draft"
+  }
+}

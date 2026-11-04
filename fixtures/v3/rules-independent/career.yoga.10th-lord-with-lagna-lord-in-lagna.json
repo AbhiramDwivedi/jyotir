@@ -1,0 +1,108 @@
+{
+  "rule": "career.yoga.10th-lord-with-lagna-lord-in-lagna@1",
+  "verse": "BPHS 21.15",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.15 'the 10th lord in the lagna, joined with the lagna lord, the Moon in a kendra or trikona'. Taurus lagna: lagna lord Venus, 10th lord Saturn, both in Taurus (20 and 25). The Moon in Virgo 10 is the 5th house, a trikona. One supports match on Saturn, Venus and the Moon.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 20",
+          "Saturn": "Taurus 25",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.15. Same chart but the Moon in Libra 10, the 6th house (neither kendra nor trikona). No match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 20",
+          "Saturn": "Taurus 25",
+          "Rahu": "Gemini 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.15. The Moon in the lagna itself (house 1, both a kendra and a trikona), in Taurus 4 with Venus and Saturn. One supports match on the Moon, Saturn and Venus.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 4",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 20",
+          "Saturn": "Taurus 25",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-with-lagna-lord-in-lagna/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.15, 'joined' = the same sign. Saturn in Taurus 25 (the lagna sign) but the lagna lord Venus in Aries 28, one sign off: not joined. No match.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 10",
+          "Mars": "Libra 10",
+          "Mercury": "Gemini 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Aries 28",
+          "Saturn": "Taurus 25",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

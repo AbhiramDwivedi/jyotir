@@ -90,7 +90,7 @@ describe('V3/semantic/marriage/vargottama-1 (section 6.4)', () => {
     });
     expect(e().verdict.decisionRow).toBe('MAR-02');
     expect(e().verdict.state).toBe('favourable');
-    expect(e().verdict.tableVersion).toBe('marriage@0.2.0-draft');
+    expect(e().verdict.tableVersion).toBe('marriage@0.3.0-draft');
     expect(e().verdict.certainty).toBe('stable');
   });
   it('family verdicts as in the worked example', () => {
@@ -285,11 +285,13 @@ describe('V3/semantic/marriage/same-graha-1', () => {
     expect(fv(e, 'bhavesh', 'lagna').because.map((x) => x.ruleId)).toContain(
       'marriage.bhavesh.vargottama',
     );
+    // Scorpio lagna: Taurus is the 7th, so Venus is the 7th lord and the karaka (BPHS 32.34).
+    // Since OQ-DT-20 (section 2.2, marriage@0.3.0-draft) the vargottama match is added once per
+    // graha, in its highest role (section 2.3(b)): under L, so K has no vargottama copy to move.
+    // K's own-sign copy has L's subject and kind (Venus, dignity) and moves under L.
     const k = fv(e, 'karaka', 'lagna');
-    expect(k.countedUnder?.map((x) => x.ruleId)).toEqual([
-      'marriage.karaka.test-venus-own',
-      'marriage.karaka.vargottama',
-    ]);
+    expect(k.countedUnder?.map((x) => x.ruleId)).toEqual(['marriage.karaka.test-venus-own']);
+    expect(k.because).toEqual([]);
     expect(k.state).toBe('n/a');
   });
 });

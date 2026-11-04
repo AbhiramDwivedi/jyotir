@@ -1,4 +1,4 @@
-/** DRAFT table personality@0.2.0-draft, transcribed from decision-tables.md section 7.3. Not reviewed. */
+/** DRAFT table personality@0.3.0-draft, transcribed from decision-tables.md section 7.3. Not reviewed. */
 import type { DecisionTable } from '../types.js';
 import { and, anyIn, allIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
@@ -7,7 +7,7 @@ const ALL = ['B', 'L', 'K'] as const;
 
 export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
   domain: 'personality',
-  version: 'personality@0.2.0-draft',
+  version: 'personality@0.3.0-draft',
   inputs: {
     B: {
       kind: 'd1',

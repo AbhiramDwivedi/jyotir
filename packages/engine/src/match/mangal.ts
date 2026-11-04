@@ -217,8 +217,8 @@ export function mangalMatch(groom: MangalDosha, bride: MangalDosha): MangalMatch
     ...(n === 2
       ? {
           note:
-            'Popular practice treats the dosha as matched when both partners have it in any frame; ' +
-            'BPHS 80.49 states this only for the classical (lagna) yoga',
+            'Popular practice treats the dosha as matched when both partners have it, counted ' +
+            'from any of the three points; BPHS 80.49 states this only for the classical (lagna) yoga.',
         }
       : {}),
   };

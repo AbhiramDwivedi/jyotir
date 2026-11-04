@@ -48,7 +48,7 @@ describe('form validation', () => {
         lat: 25.44478,
         lon: 81.84322,
         tz: 'Asia/Kolkata',
-        asOf: '1989-11-14',
+        asOf: '2009-11-12', // 120 years less 2 days (dasha cycle end)
         place: 'Prayagraj, Uttar Pradesh, India',
       },
     });
@@ -114,11 +114,16 @@ describe('form validation', () => {
     expect(parseCoord('-0.1278', 'lon')).toBe(-0.1278);
   });
 
-  it('as-of is today, capped at 100 years after birth (dasha range)', () => {
+  it('as-of is today while the 120-year dasha cycle lasts, else its last date', () => {
     expect(chooseAsOf('1990-05-01', TODAY)).toBe(TODAY);
-    expect(chooseAsOf('1889-11-14', TODAY)).toBe('1989-11-14');
-    expect(chooseAsOf('1904-02-29', TODAY)).toBe('2004-02-29');
-    expect(chooseAsOf('1900-02-28', TODAY)).toBe('2000-02-28');
-    expect(chooseAsOf('1896-02-29', TODAY)).toBe('1996-02-29');
+    // R1b N5: more than 100 years ago but inside the 120-year cycle -> today
+    expect(chooseAsOf('1910-01-01', TODAY)).toBe(TODAY);
+    expect(chooseAsOf('1906-10-23', TODAY)).toBe(TODAY);
+    // beyond the cycle -> its last date (120 years less 2 days)
+    expect(chooseAsOf('1906-10-22', TODAY)).toBe('2026-10-20');
+    expect(chooseAsOf('1889-11-14', TODAY)).toBe('2009-11-12');
+    expect(chooseAsOf('1904-02-29', TODAY)).toBe('2024-02-27');
+    expect(chooseAsOf('1900-03-01', TODAY)).toBe('2020-02-28');
+    expect(chooseAsOf('1896-02-29', TODAY)).toBe('2016-02-27');
   });
 });

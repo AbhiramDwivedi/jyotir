@@ -79,18 +79,27 @@ export type Segment = string | { readonly entry: GlossaryEntry; readonly text: s
  * Splits one text into segments at the glossary terms predict marked on it (Text.terms: each
  * term at its first use in its part of the report), so the web never re-runs the patterns.
  */
+/**
+ * A no-break space before every opening parenthesis, so a citation such as "(BPHS 18.4)" never
+ * starts a line on its own, leaving "strong (" behind on a phone. Same length, so term offsets hold.
+ */
+export const keepParenWithWord = (s: string): string => s.replace(/ \(/g, '\u00a0(');
+
 export function segmentsOf(text: Text, entries: readonly GlossaryEntry[]): Segment[] {
   const byId = new Map(entries.map((e) => [e.id, e]));
   const out: Segment[] = [];
+  const plain = (s: string): void => {
+    out.push(keepParenWithWord(s));
+  };
   let at = 0;
   for (const u of text.terms ?? []) {
     const entry = byId.get(u.id);
     if (!entry || u.start < at) continue;
-    if (u.start > at) out.push(text.text.slice(at, u.start));
+    if (u.start > at) plain(text.text.slice(at, u.start));
     out.push({ entry, text: text.text.slice(u.start, u.end) });
     at = u.end;
   }
-  if (at < text.text.length) out.push(text.text.slice(at));
+  if (at < text.text.length) plain(text.text.slice(at));
   return out;
 }
 

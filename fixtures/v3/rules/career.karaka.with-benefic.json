@@ -1,0 +1,150 @@
+{
+  "rule": "career.karaka.with-benefic@1",
+  "verse": "BPHS 11.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.with-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "11.14 by the kāraka: Saturn (kāraka) joined by Jupiter, a benefic, in Gemini. Jupiter (also a kāraka) is joined only by Saturn, a malefic.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "The Sun (kāraka) joined by Venus in Sagittarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: every kāraka is alone in its sign.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with Saturn is a malefic. In Gemini, Saturn and Mercury are each joined by Jupiter (two matches); Jupiter is joined only by malefics.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Gemini 20",
+          "Mercury": "Gemini 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect is not association: the waxing Moon in Taurus aspects Mercury in Scorpio but does not join it.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two kārakas together, both benefic: Mercury (alone with Jupiter) and Jupiter in Aries; one match per kāraka slot.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Aries 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.with-benefic/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Saturn joined by Jupiter.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

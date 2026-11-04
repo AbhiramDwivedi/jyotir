@@ -4,9 +4,13 @@ import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
 import { NAKSHATRAS, SIGNS } from '@jyotir/predict/src/api';
 import { useState } from 'react';
 import {
+  changingPositions,
   chartModel,
+  currentOptions,
   dashaTree,
   displayInstant,
+  fmtBalance,
+  fmtClock,
   fmtDate,
   fmtLocal,
   fmtOffset,
@@ -15,6 +19,7 @@ import {
   planetRows,
   segmentAt,
   utcToLocalIso,
+  type Notice,
 } from '../../lib/report-model';
 import { LMT, type ShareV1 } from '../../lib/share-link';
 import { ChartView, type ChartStyle } from '../chart/chart-view';
@@ -33,6 +38,7 @@ import type { ReadingResult } from '../../lib/engine-client';
 import { GlossaryList } from '../readings/glossary-list';
 import { Readings } from '../readings/readings';
 import { Alert } from '../ui/alert';
+import { JumpLink } from '../ui/jump-link';
 import { t } from '../../i18n';
 
 export function accuracyBadge(s: ShareV1): string {
@@ -62,7 +68,8 @@ export function provenanceLine(facts: FullFacts): string {
       facts.resolved.offsetSource === 'tzdb'
         ? facts.provenance.tzdbVersion
         : t('report.tzdbNotUsed'),
-    profile: facts.provenance.profile,
+    // "north-indian@1" -> "north-indian v1" (reader text carries no "@" locators)
+    profile: facts.provenance.profile.replace(/@(\d+)$/, ' v$1'),
     fingerprint: facts.provenance.fingerprint,
   });
 }
@@ -72,30 +79,38 @@ export function ReportView({
   facts,
   diagnostics,
   reading,
+  extraNotices = [],
 }: {
   share: ShareV1;
   facts: FullFacts;
   diagnostics: readonly Diagnostic[];
   /** The readings built in the worker; absent while a caller has only facts. */
   reading?: ReadingResult | undefined;
+  /** Notices from the page itself (e.g. an as-of date moved into the dasha cycle). */
+  extraNotices?: readonly Notice[];
 }) {
   const [style, setStyle] = useState<ChartStyle>('north');
   const at = displayInstant(facts);
   const moonSign = segmentAt(facts.planets.Moon, at).value.sign;
   const lagna = lagnaRow(facts, at);
-  const current = segmentAt(facts.dasha.currentAsOf, at).value;
   const panchang = segmentAt(facts.panchang, at).value;
   const avakhada = segmentAt(facts.avakhada, at).value;
   const off = facts.resolved.offsetSec;
   const localSunrise = utcToLocalIso(panchang.sunriseUtc, off);
   const timeKnown = share.timeAccuracy !== 'unknown';
+  const atLocal = fmtClock(utcToLocalIso(at, off));
+  const changing = timeKnown ? [] : changingPositions(facts);
+  const options = currentOptions(facts);
+  const asOfText = fmtDate(share.asOf);
+  const periodsSeg = segmentAt(facts.dasha.periods, at);
+  const balance = fmtBalance(segmentAt(facts.dasha.balance, at).value);
+  const window = facts.uncertainty.window;
 
   return (
     <article className="flex flex-col gap-6" data-testid="report">
       <PrintHeader
         title={share.name ?? t('report.birthChart')}
         details={`${birthLine(share)} · ${accuracyBadge(share)} · ${zoneText(share, facts)}`}
-        provenance={provenanceLine(facts)}
       />
       <header className="screen-only flex flex-col gap-2">
         <h1 className="font-serif text-3xl font-semibold sm:text-4xl">
@@ -112,16 +127,13 @@ export function ReportView({
           ) : null}
           <Badge variant="outline">{t('report.moonBadge', { sign: SIGNS[moonSign] })}</Badge>
         </div>
-        <p className="text-sm text-muted-foreground">
-          {t('report.method', { zone: zoneText(share, facts), utc: facts.resolved.utc })}
-        </p>
         <div className="no-print flex flex-wrap items-start gap-3 pt-1">
           <SavePerson share={share} />
           <PrintButton />
         </div>
       </header>
 
-      <Notices items={notices(diagnostics)} />
+      <Notices items={[...extraNotices, ...notices(diagnostics)]} />
 
       {reading?.ok ? (
         <Readings
@@ -145,6 +157,9 @@ export function ReportView({
             {t('readings.appendix')}
           </h2>
           <p className="text-sm text-muted-foreground">{t('readings.appendixNote')}</p>
+          <p className="text-sm text-muted-foreground" data-testid="method-line">
+            {t('report.method', { zone: zoneText(share, facts), utc: facts.resolved.utc })}
+          </p>
         </div>
 
         {share.timeAccuracy !== 'exact' ? (
@@ -195,6 +210,24 @@ export function ReportView({
         <Card>
           <CardHeader>
             <CardTitle>{t('report.planets')}</CardTitle>
+            <CardDescription data-testid="planets-note">
+              {timeKnown
+                ? t('report.planets.stated', { time: share.localTime ?? atLocal })
+                : changing.length > 0
+                  ? t('report.planets.unknown', { time: atLocal, list: changing.join('; ') })
+                  : t('report.planets.unknownSteady', { time: atLocal })}
+              {timeKnown ? null : (
+                <>
+                  {' '}
+                  <JumpLink
+                    to="uncertainty"
+                    className="no-print text-primary underline underline-offset-2"
+                  >
+                    {t('report.seeUncertainty')}
+                  </JumpLink>
+                </>
+              )}
+            </CardDescription>
           </CardHeader>
           <CardContent>
             <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
@@ -204,14 +237,50 @@ export function ReportView({
         <Card>
           <CardHeader>
             <CardTitle>{t('report.dasha')}</CardTitle>
-            <CardDescription>{t('report.dasha.note')}</CardDescription>
+            <CardDescription>
+              {t('report.dasha.note')}{' '}
+              <span className="screen-only">{t('report.dasha.openHint')}</span>
+            </CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex flex-col gap-3">
+            {facts.dasha.periods.length > 1 ? (
+              <p className="text-sm" data-testid="dasha-periods-for">
+                {t('report.dasha.periodsFor', {
+                  from: fmtLocal(utcToLocalIso(periodsSeg.fromUtc, off)),
+                  to: fmtLocal(utcToLocalIso(periodsSeg.toUtc, off)),
+                })}
+              </p>
+            ) : null}
+            {options.md.length > 1 ? (
+              <p className="text-sm font-medium" data-testid="dasha-current-depends">
+                {t('report.dasha.currentDepends', {
+                  date: asOfText,
+                  lords: options.md
+                    .map((l) => t('dasha.md', { lord: l }))
+                    .join(` ${t('compat.or')} `),
+                })}{' '}
+                <JumpLink
+                  to="uncertainty"
+                  className="no-print text-primary underline underline-offset-2"
+                >
+                  {t('report.seeUncertainty')}
+                </JumpLink>
+              </p>
+            ) : options.mdAd.length > 1 ? (
+              <p className="text-sm font-medium" data-testid="dasha-current-depends">
+                {t('report.dasha.adDepends', {
+                  date: asOfText,
+                  list: options.mdAd.join(`, `),
+                })}
+              </p>
+            ) : null}
             <DashaTimeline
               tree={dashaTree(facts, at)}
-              current={current}
-              asOf={fmtDate(share.asOf)}
+              current={facts.dasha.currentAsOf.map((s) => s.value)}
+              asOf={asOfText}
               asOfIso={share.asOf}
+              birthWindow={window}
+              balance={balance}
             />
           </CardContent>
         </Card>
@@ -296,9 +365,9 @@ export function ReportView({
 
       <ShareCard share={share} />
 
-      <p className="text-sm text-muted-foreground" data-testid="provenance">
+      <footer className="text-sm text-muted-foreground print-keep" data-testid="provenance">
         {provenanceLine(facts)}
-      </p>
+      </footer>
     </article>
   );
 }

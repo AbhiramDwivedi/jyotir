@@ -1,0 +1,147 @@
+{
+  "rule": "career.karaka.combust@1",
+  "verse": "PD 15.17; BJ 20.11",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Spec 11.2: combustion encoded as exception/afflicts per kāraka; not for the Sun. Mercury at Aries 20 is 10 deg from the Sun at Aries 10, under its orb of 14 (direct); Jupiter at Leo 10 and Saturn at Libra 10 are far. One afflicts match on Mercury and the Sun.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Just outside the orbs, all three in Aries with the Sun at 5: Mercury at 20 is 15 (orb 14), Jupiter at 17 is 12 (orb 11), Saturn at 21 is 16 (orb 15). Nothing combust: no match.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Aries 17",
+          "Venus": "Scorpio 15",
+          "Saturn": "Aries 21",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Just inside: Sun at Aries 5; Jupiter at Aries 15.5 is 10.5 deg away (orb 11); Saturn at Aries 19 is 14 deg away (orb 15). Mercury at Aries 20 is 15 deg (orb 14): not combust. Two afflicts matches: Jupiter with the Sun, Saturn with the Sun.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Aries 15.5",
+          "Venus": "Scorpio 15",
+          "Saturn": "Aries 19",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Combustion is by angular distance, not by sign. Mercury at Pisces 25 is 10 deg behind the Sun at Aries 5, under its orb of 14. One afflicts match on Mercury and the Sun.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 5",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Pisces 25",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.combust/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame. Same chart as the first: Mercury is combust in the Moon frame too, since combustion does not depend on the frame anchor.",
+      "chart": {
+        "lagna": "Leo 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Aries 20",
+          "Jupiter": "Leo 10",
+          "Venus": "Scorpio 15",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

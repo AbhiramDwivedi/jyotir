@@ -52,6 +52,7 @@
         "enum": [
           "lagna",
           "moon",
+          "D7",
           "D9",
           "D10"
         ]
@@ -650,6 +651,15 @@
             "string",
             "null"
           ]
+        },
+        "translationShownEn": {
+          "description": "What the reader's Why? panel shows (CC BY-SA 4.0): a faithful translation of only the clause the rule uses. Never a clause on death, longevity, the spouse's health or several spouses (plan section 2). The full translationEn stays for developers.",
+          "type": "string",
+          "minLength": 1
+        },
+        "omitted": {
+          "description": "true when the verse says more than translationShownEn; the panel then adds that the rest of the verse is not used here.",
+          "const": true
         }
       },
       "allOf": [
@@ -699,7 +709,12 @@
             }
           }
         }
-      ]
+      ],
+      "dependentRequired": {
+        "omitted": [
+          "translationShownEn"
+        ]
+      }
     },
     "crossCheck": {
       "type": "object",

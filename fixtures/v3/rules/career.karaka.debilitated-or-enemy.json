@@ -1,0 +1,193 @@
+{
+  "rule": "career.karaka.debilitated-or-enemy@1",
+  "verse": "BPHS 11.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.15-16 read as pīḍita: Saturn, a career kāraka (PD 15.17), debilitated in Aries.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Per kāraka: the Sun debilitated in Libra and Mercury in Cancer, the sign of its enemy the Moon (BPHS 3.55).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Sun": "Libra 10",
+          "Mercury": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          },
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: no kāraka debilitated or in an enemy sign.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.55: Jupiter regards Venus as an enemy; Jupiter in Taurus is in an enemy sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.55: Saturn is neutral to Jupiter; Saturn in Pisces is neither debilitated nor in an enemy sign.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Saturn debilitated.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/positive-4",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "Section 11.2 N, BPHS 6.13: Mercury at Scorpio 25 (even sign, counted from Cancer, 9th part) is in D10 Pisces, its debilitation.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Scorpio 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mercury"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/positive-5",
+      "kind": "positive",
+      "frame": "D10",
+      "derivedFrom": "BPHS 6.13: Saturn at Gemini 5 (2nd part) is in D10 Cancer, the Moon, its enemy.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Gemini 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn"],
+            "varga": "D10"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/negative-2",
+      "kind": "negative",
+      "frame": "D10",
+      "derivedFrom": "Base D10: no kāraka debilitated or in an enemy sign.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.debilitated-or-enemy/boundary-3",
+      "kind": "boundary",
+      "frame": "D10",
+      "derivedFrom": "Part edge: Saturn at Gemini 2.9 (1st part) is in D10 Gemini, a friend (Mercury).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Gemini 2.9"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

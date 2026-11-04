@@ -1,0 +1,68 @@
+{
+  "rule": "career.strength.10th-lord-weak@1",
+  "verse": "BPHS 21.3a",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Spec 11.2: 21.3a 'balona' (10th lord lacking strength) needs Shadbala, not computed until M5, so the rule returns FACT_NOT_COMPUTED. Gemini lagna, Jupiter in Cancer 10: the lagna frame is insufficient.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/independent-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Same rule, Moon frame: strength is not computed there either. Moon in Aries; the 10th lord is Saturn.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.strength.10th-lord-weak/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "With no birth time the lagna frame is insufficient as well (TIME_UNKNOWN or FACT_NOT_COMPUTED).",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 10",
+          "Mars": "Libra 10",
+          "Mercury": "Virgo 20",
+          "Jupiter": "Cancer 10",
+          "Venus": "Taurus 15",
+          "Saturn": "Pisces 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

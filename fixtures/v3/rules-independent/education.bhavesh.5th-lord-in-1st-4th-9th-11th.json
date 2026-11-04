@@ -1,0 +1,184 @@
+{
+  "rule": "education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
+  "verse": "BPHS 24.49a, 24.52, 24.57, 24.59",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.57 the 5th lord in the 9th. Aries lagna: the 5th is Leo, lord the Sun. Sun at Sagittarius 10 is the 9th house (Aries 1, ... Sagittarius 9), so it fires.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.59 the 5th lord in the 11th. Aries lagna, Sun (5th lord) at Aquarius 10 = the 11th house.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Aquarius 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-3",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The 5th lord in its own 5th house is not in the list 1/4/9/11; that placement belongs to education.bhavesh.5th-lord-in-5th (spec section 2.2 item 5). Sun at Leo 10 is the 5th house, so no match here.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-4",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun (5th lord) at Capricorn 10 is the 10th house, one sign past the 9th, and not in 1/4/9/11. No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-5",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.52 the 5th lord in the 4th, two roles: Libra lagna, the 4th is Capricorn and the 5th is Aquarius, both lorded by Saturn. Saturn at Capricorn 10 is the 5th lord in the 4th, so the rule fires.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Pisces 20",
+          "Moon": "Taurus 10",
+          "Mars": "Leo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-6",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Moon in Libra, so the 5th from it is Aquarius (lord Saturn) and the 9th from it is Gemini. Saturn at Gemini 10 is the 5th lord in the 9th from the Moon. From the lagna the 5th lord Sun is in Capricorn (the 10th), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Capricorn 25",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Gemini 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-7",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the 5th lord and its house cannot be found; insufficient. Positions as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Libra 10",
+          "Mars": "Aries 15",
+          "Mercury": "Capricorn 10",
+          "Jupiter": "Taurus 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Cancer 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

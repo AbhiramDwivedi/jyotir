@@ -26,3 +26,5 @@ packages/swe-wasm/.build/
 # Legacy Python outputs from before the move (may contain personal birth data)
 /charts/
 /data/
+
+.vercel

@@ -1,0 +1,85 @@
+{
+  "rule": "wealth.bhava.benefic-in-2nd@1",
+  "verse": "BPHS 13.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "13.2b 'dhanadaś ca dhane saumyaḥ': Jupiter, a benefic, in Taurus, the 2nd of an Aries lagna.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Taurus 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Gemini is in the 3rd of an Aries lagna, so no benefic is in the 2nd.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Virgo 20",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 15",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhava.benefic-in-2nd/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "12.11 and 13.2b: counted from the Moon in Gemini the 2nd is Cancer; Venus there is a benefic occupant (the Sun, Mars and Saturn there are malefics and do not count).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Cancer 5",
+          "Moon": "Gemini 10",
+          "Mars": "Cancer 25",
+          "Mercury": "Sagittarius 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Cancer 12",
+          "Saturn": "Cancer 15",
+          "Rahu": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

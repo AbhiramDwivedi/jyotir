@@ -1,0 +1,156 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-own-or-exalted@1",
+  "verse": "BPHS 13.10",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 13.10 'svabhoccasthe dhanādhīśe': the 2nd lord in its own or exaltation sign. Aries lagna, so the 2nd is Taurus and its lord Venus. Venus at Pisces 10 is in its exaltation sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus (the 2nd lord) at Gemini 10 is in Mercury's sign, a friend's sign: neither own (Taurus, Libra) nor exalted (Pisces). No match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 20",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Own sign past the moolatrikona range: Venus at Libra 20 (moolatrikona is Libra 0-15) is still in its own sign Libra, so the 2nd lord is in its own sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One sign before the exaltation sign: Venus at Aries 29 (Pisces is the exaltation sign, Aries is Mars's sign, a neutral sign for Venus). Not own, not exalted.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 29",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-5",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the Moon is at Cancer 10, so the 2nd from the Moon is Leo, ruled by the Sun. The Sun at Leo 25 is in its own sign (past its moolatrikona range 0-20).",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 25",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Gemini 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-own-or-exalted/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: no lagna, so the lord of the house cannot be named (TIME_UNKNOWN). Same planets as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Gemini 10",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Pisces 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Gemini 20"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

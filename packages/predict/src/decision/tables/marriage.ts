@@ -1,4 +1,4 @@
-/** DRAFT table marriage@0.2.0-draft, transcribed from decision-tables.md section 6.3. Not reviewed. */
+/** DRAFT table marriage@0.3.0-draft, transcribed from decision-tables.md section 6.3. Not reviewed. */
 import type { DecisionTable } from '../types.js';
 import { allIn, and, anyIn, count, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
@@ -8,7 +8,7 @@ const ALL = ['B', 'L', 'K', 'N'] as const;
 
 export const MARRIAGE_TABLE: DecisionTable<MarriageInput> = {
   domain: 'marriage',
-  version: 'marriage@0.2.0-draft',
+  version: 'marriage@0.3.0-draft',
   inputs: {
     B: { kind: 'd1', family: 'bhava', meaning: 'D1(bhava) for house 7' },
     L: { kind: 'd1', family: 'bhavesh', meaning: 'D1(bhavesh) for the 7th lord' },

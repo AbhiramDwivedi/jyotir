@@ -1,0 +1,79 @@
+{
+  "rule": "education.bhavesh.5th-lord-vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: the 5th lord Mercury at Virgo 28 is in the last (9th) navamsa of a dual sign, which is Virgo itself: vargottama, and in its own sign.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Virgo 28",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Mercury"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Libra 25 is in the 8th navamsa of a movable sign, which is Aries: not vargottama.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Mercury"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.5th-lord-vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury at Pisces 28 is vargottama but debilitated: no match, still listed (decision-tables 3.3, OQ-DT-6).",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Pisces 28",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Mercury"
+      }
+    }
+  ]
+}

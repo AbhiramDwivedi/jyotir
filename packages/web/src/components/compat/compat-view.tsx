@@ -10,7 +10,7 @@ import {
   type MangalDosha,
   type MangalMatch,
 } from '@jyotir/predict/src/api';
-import { t } from '../../i18n';
+import { t, tn, type MessageKey } from '../../i18n';
 import {
   fmtScore,
   fmtSpan,
@@ -18,8 +18,14 @@ import {
   type MangalSpan,
   type PairView,
 } from '../../lib/compat-model';
+import { keepParenWithWord } from '../../lib/readings-model';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { Chevron } from '../ui/chevron';
+
+/** "MC 6.33" -> "Muhurta Chintamani 6.33": the work by name and the verse; no e-text locator. */
+export const citeMc = (text: string, locator: string): string =>
+  `${text} ${locator.replace(/^MC\s+/, '')}`;
 
 /** Score of max as a bar (decorative) plus text. Never a percentage. */
 function ScoreBar({ score, max }: { score: number; max: number }) {
@@ -49,13 +55,13 @@ function KootaRow({ k }: { k: KootaResult }) {
         <span className="font-semibold">{k.koota}</span>
         <ScoreBar score={k.score} max={k.max} />
       </div>
-      <p className="text-sm">{t('compat.reason', { detail: k.detail })}</p>
+      <p className="text-sm">{keepParenWithWord(t('compat.reason', { detail: k.detail }))}</p>
       {k.dosha ? (
         <p className="text-sm" data-testid="raw-dosha">
           <Badge variant="warning" className="mr-2">
             {t('compat.doshaBadge')}
-          </Badge>
-          {t('compat.doshaRule', { rule: DOSHA_RULES[k.koota] })}
+          </Badge>{' '}
+          {keepParenWithWord(t('compat.doshaRule', { rule: DOSHA_RULES[k.koota] }))}
           {k.doshaCancelled ? ` ${t('compat.doshaCancelledNote')}` : ''}
         </p>
       ) : null}
@@ -93,13 +99,13 @@ function Exceptions({ r }: { r: AshtakootaResult }) {
               data-testid="exception"
             >
               <p className="font-semibold">
-                {t('compat.exceptionTitle', { koota: e.koota, locator: e.source.locator })}
+                {t('compat.exceptionTitle', {
+                  koota: e.koota,
+                  source: citeMc(e.source.text, e.source.locator),
+                })}
               </p>
               <p>{t('compat.exceptionCondition', { condition: e.condition })}</p>
-              <p className="text-muted-foreground">
-                {t('compat.exceptionSource', { text: e.source.text, etext: e.source.etext })}{' '}
-                {t('compat.draft')}
-              </p>
+              <p className="text-muted-foreground">{t('compat.draft')}</p>
               {e.reading ? (
                 <p className="mt-1" data-testid="interpretation-note">
                   <span className="font-semibold">{t('compat.interpretationNote')}</span>{' '}
@@ -119,7 +125,7 @@ function Exceptions({ r }: { r: AshtakootaResult }) {
               {t('compat.unevaluated', {
                 koota: u.koota,
                 reason: u.reason,
-                locator: u.source.locator,
+                source: citeMc(u.source.text, u.source.locator),
               })}
             </li>
           ))}
@@ -214,7 +220,7 @@ function Mangal({ model, names }: { model: CompatModel; names: readonly [string,
             ))}
           </ul>
           <p className="text-xs text-muted-foreground">
-            {t('mangal.source', { etext: BPHS_80_47.etext })}
+            {t('mangal.source', { locator: BPHS_80_47.locator })}
           </p>
         </CardContent>
       </Card>
@@ -269,6 +275,77 @@ function PairDetail({ pair, names }: { pair: PairView; names: readonly [string, 
   );
 }
 
+const and = (xs: readonly string[]): string =>
+  xs.length <= 1 ? xs.join('') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1] ?? ''}`;
+
+/** R2: what the doshas of one pair mean, in one or two plain sentences. */
+function doshaPlain(r: AshtakootaResult): string {
+  const dosha = r.kootas.filter((k) => k.dosha);
+  if (dosha.length === 0) return t('compat.plain.noDosha');
+  const stands = dosha.filter((k) => !k.doshaCancelled).map((k) => k.koota);
+  const aside = dosha.filter((k) => k.doshaCancelled).map((k) => k.koota);
+  if (stands.length === 0) return tn('compat.plain.setAside', aside.length, { list: and(aside) });
+  const first = tn('compat.plain.stands', stands.length, { list: and(stands) });
+  return aside.length === 0
+    ? first
+    : `${first} ${tn('compat.plain.alsoSetAside', aside.length, { list: and(aside) })}`;
+}
+
+const MANGAL_PLAIN = {
+  none: 'compat.plain.mangal.none',
+  'one-sided': 'compat.plain.mangal.oneSided',
+  'cancelled-both': 'compat.plain.mangal.both',
+  insufficient: 'compat.plain.mangal.insufficient',
+} as const;
+const POPULAR_PLAIN = {
+  none: 'compat.plain.popular.none',
+  'one-sided': 'compat.plain.popular.oneSided',
+  both: 'compat.plain.popular.both',
+} as const;
+
+/** One plain line, or the lines for each birth time when they differ. */
+function Plain({ lines, testId }: { lines: readonly string[]; testId: string }) {
+  const unique = [...new Set(lines)];
+  if (unique.length <= 1) return <p data-testid={testId}>{unique[0]}</p>;
+  return (
+    <div data-testid={testId}>
+      <p>{t('compat.plain.depends')}</p>
+      <ul className="list-disc pl-5">
+        {unique.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** The line after the total, in the tiers of compat.plain.threshold: below 18, 18 to 24, 25 up. */
+function scoreNote(total: number): MessageKey {
+  if (total < 18) return 'compat.lowScore';
+  return total < 25 ? 'compat.acceptableScore' : 'compat.goodScore';
+}
+
+/**
+ * R2: the match in plain words first: what the score means, whether a dosha stands, and mangal
+ * dosha by the classical rule and the popular count. The koota table, the exceptions and their
+ * citations, and the mangal cards follow behind a chevron.
+ */
+function CompatImpact({ model }: { model: CompatModel }) {
+  return (
+    <div className="flex flex-col gap-2 text-base" data-testid="compat-impact">
+      <p data-testid="compat-verdict-note">{t(scoreNote(Math.min(...model.totals)))}</p>
+      <p>{t('compat.plain.threshold')}</p>
+      <Plain lines={model.pairs.map((p) => doshaPlain(p.result))} testId="compat-dosha-plain" />
+      <Plain
+        lines={model.mangal.matches.map(
+          (m) => `${t(MANGAL_PLAIN[m.classical.state])} ${t(POPULAR_PLAIN[m.popular.state])}`,
+        )}
+        testId="compat-mangal-plain"
+      />
+    </div>
+  );
+}
+
 /** The match: total of 36, eight kootas, raw doshas, cited exceptions, mangal (classical vs popular). */
 export function CompatView({
   model,
@@ -291,80 +368,84 @@ export function CompatView({
               ? t('compat.totalUncertain', { total: totalText, max: 36 })
               : t('compat.total', { total: totalText, max: 36 })}
           </p>
-          <p className="text-base">{t('compat.explain')}</p>
-          <p className="text-sm text-muted-foreground">{t('compat.roles')}</p>
+          <h3 className="font-serif text-lg font-semibold">{t('compat.impactTitle')}</h3>
+          <CompatImpact model={model} />
         </CardContent>
       </Card>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>{t('compat.kootasTitle')}</CardTitle>
-          {several ? <CardDescription>{t('compat.severalPairs')}</CardDescription> : null}
-        </CardHeader>
-        <CardContent className="flex flex-col gap-4">
-          {several ? (
-            <>
-              <table className="w-full border-collapse text-sm" data-testid="pair-table">
-                <caption className="sr-only">{t('compat.pairCaption')}</caption>
-                <thead>
-                  <tr className="border-b border-border text-left text-muted-foreground">
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      {t('compat.timeOf', { name: names[0] })}
-                    </th>
-                    <th scope="col" className="py-2 pr-3 font-medium">
-                      {t('compat.timeOf', { name: names[1] })}
-                    </th>
-                    <th scope="col" className="py-2 font-medium">
-                      {t('compat.totalCol')}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {model.pairs.map((p) => (
-                    <tr
-                      key={`${p.groom.fromLocal}-${p.bride.fromLocal}`}
-                      className="border-b border-border last:border-0"
-                    >
-                      <td className="py-2 pr-3 tabular-nums">{fmtSpan(p.groom)}</td>
-                      <td className="py-2 pr-3 tabular-nums">{fmtSpan(p.bride)}</td>
-                      <td className="py-2 font-semibold tabular-nums">
-                        {t('compat.scoreOf', { score: fmtScore(p.result.total), max: 36 })}
-                      </td>
+      <Chevron summary={t('compat.detailChevron')} testId="compat-detail">
+        <p className="text-base">{t('compat.explain')}</p>
+        <p className="text-sm text-muted-foreground">{t('compat.roles')}</p>
+        <Card>
+          <CardHeader>
+            <CardTitle>{t('compat.kootasTitle')}</CardTitle>
+            {several ? <CardDescription>{t('compat.severalPairs')}</CardDescription> : null}
+          </CardHeader>
+          <CardContent className="flex flex-col gap-4">
+            {several ? (
+              <>
+                <table className="w-full border-collapse text-sm" data-testid="pair-table">
+                  <caption className="sr-only">{t('compat.pairCaption')}</caption>
+                  <thead>
+                    <tr className="border-b border-border text-left text-muted-foreground">
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        {t('compat.timeOf', { name: names[0] })}
+                      </th>
+                      <th scope="col" className="py-2 pr-3 font-medium">
+                        {t('compat.timeOf', { name: names[1] })}
+                      </th>
+                      <th scope="col" className="py-2 font-medium">
+                        {t('compat.totalCol')}
+                      </th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-              {model.pairs.map((p, i) => (
-                <details
-                  key={`${p.groom.fromLocal}-${p.bride.fromLocal}`}
-                  open={i === 0}
-                  className="rounded-lg border border-border"
-                >
-                  <summary className="cursor-pointer px-4 py-2.5 font-semibold">
-                    {t('compat.pairSummary', {
-                      g: fmtSpan(p.groom),
-                      b: fmtSpan(p.bride),
-                      total: fmtScore(p.result.total),
-                    })}
-                  </summary>
-                  <div className="px-4 pb-4">
-                    <PairDetail pair={p} names={names} />
-                  </div>
-                </details>
-              ))}
-            </>
-          ) : model.pairs[0] ? (
-            <PairDetail pair={model.pairs[0]} names={names} />
-          ) : null}
-        </CardContent>
-      </Card>
+                  </thead>
+                  <tbody>
+                    {model.pairs.map((p) => (
+                      <tr
+                        key={`${p.groom.fromLocal}-${p.bride.fromLocal}`}
+                        className="border-b border-border last:border-0"
+                      >
+                        <td className="py-2 pr-3 tabular-nums">{fmtSpan(p.groom)}</td>
+                        <td className="py-2 pr-3 tabular-nums">{fmtSpan(p.bride)}</td>
+                        <td className="py-2 font-semibold tabular-nums">
+                          {t('compat.scoreOf', { score: fmtScore(p.result.total), max: 36 })}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                {model.pairs.map((p, i) => (
+                  <details
+                    key={`${p.groom.fromLocal}-${p.bride.fromLocal}`}
+                    open={i === 0}
+                    className="rounded-lg border border-border"
+                  >
+                    <summary className="cursor-pointer px-4 py-2.5 font-semibold">
+                      {t('compat.pairSummary', {
+                        g: fmtSpan(p.groom),
+                        b: fmtSpan(p.bride),
+                        total: fmtScore(p.result.total),
+                      })}
+                    </summary>
+                    <div className="px-4 pb-4">
+                      <PairDetail pair={p} names={names} />
+                    </div>
+                  </details>
+                ))}
+              </>
+            ) : model.pairs[0] ? (
+              <PairDetail pair={model.pairs[0]} names={names} />
+            ) : null}
+          </CardContent>
+        </Card>
 
-      <section aria-labelledby="mangal-heading" className="flex flex-col gap-3">
-        <h2 id="mangal-heading" className="font-serif text-2xl font-semibold">
-          {t('mangal.title')}
-        </h2>
-        <Mangal model={model} names={names} />
-      </section>
+        <section aria-labelledby="mangal-heading" className="flex flex-col gap-3">
+          <h2 id="mangal-heading" className="font-serif text-2xl font-semibold">
+            {t('mangal.title')}
+          </h2>
+          <Mangal model={model} names={names} />
+        </section>
+      </Chevron>
     </div>
   );
 }

@@ -1,0 +1,86 @@
+{
+  "rule": "wealth.karaka.jupiter-combust@1",
+  "verse": "the spec 2 encoding (asta); BPHS 32.34",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Combustion of the significator (the spec 2 encoding, from BPHS 12.2 and 22.11). Jupiter's orb is 11 deg. Jupiter at Cancer 5 (95 deg) is 7 deg from the Sun at Gemini 28 (88 deg), although in the next sign.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 28",
+          "Moon": "Leo 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Cancer 5",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Gemini 22 (82 deg) is 12 deg from the Sun at Gemini 10 (70 deg), outside the 11 deg orb. Not combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Gemini 22",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-combust/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter at Gemini 20.5 (80.5 deg) is 10.5 deg from the Sun at Gemini 10 (70 deg): just inside the 11 deg orb, so combust.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 10",
+          "Mars": "Virgo 20",
+          "Mercury": "Cancer 10",
+          "Jupiter": "Gemini 20.5",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

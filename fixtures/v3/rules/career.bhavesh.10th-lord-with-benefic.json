@@ -1,0 +1,119 @@
+{
+  "rule": "career.bhavesh.10th-lord-with-benefic@1",
+  "verse": "BPHS 21.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.4 'karmeśe śubhasaṃyukte': Jupiter joins the Moon (10th lord) in Aquarius.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "21.4: Venus and Mercury (no malefic in the sign, so a benefic) join the Moon: one match per companion.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Aquarius 10",
+          "Mercury": "Aquarius 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Venus"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Mercury", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Base: the Moon is alone in Aquarius.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 11.2: 'with' is the same sign; Jupiter in Leo aspects Aquarius but does not join the Moon.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Leo 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury joined with Saturn is a malefic; the Moon has only malefic company.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mercury": "Aquarius 10",
+          "Saturn": "Aquarius 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-with-benefic/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: Mars (10th lord from the Moon) in Leo joined by Venus.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Venus": "Leo 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

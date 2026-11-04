@@ -4,6 +4,13 @@ import { generateNehru, tabTo, watchConsole } from './helpers';
 
 const VERDICTS = /^(Favourable|Mixed|Challenging|Not enough data)$/;
 
+/** R2: opens a domain card's "Why we say this" chevron, where the findings and Why? panels are. */
+async function openWhyWeSay(page: Page, card: string): Promise<void> {
+  const d = page.getByTestId(card).getByTestId('why-we-say');
+  await d.locator('summary').first().click();
+  await expect(d.getByTestId('family').first()).toBeVisible();
+}
+
 async function seriousViolations(page: Page): Promise<string[]> {
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa']).analyze();
   return r.violations
@@ -28,11 +35,21 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
       await expect(card.getByRole('heading', { level: 3 })).toHaveText(title);
       await expect(card.getByTestId('verdict')).toHaveText(VERDICTS);
       await expect(card.getByTestId('draft-badge')).toHaveText('Draft reading');
-      await expect(card.getByTestId('domain-summary')).toBeVisible();
+      await expect(card.getByTestId('domain-headline')).toBeVisible();
+      await expect(card.getByTestId('domain-impact')).toBeVisible();
+      // R2: the technical summary waits behind the chevron
+      await expect(card.getByTestId('domain-summary')).toBeHidden();
     }
     // predictions first, charts as the appendix
+    // periods: the marriage card's (every domain with period lines has its own)
     const top = async (id: string) =>
-      (await page.getByTestId(id).boundingBox())?.y ?? Number.POSITIVE_INFINITY;
+      (
+        await (
+          id === 'periods'
+            ? page.getByTestId('domain-marriage').getByTestId(id)
+            : page.getByTestId(id)
+        ).boundingBox()
+      )?.y ?? Number.POSITIVE_INFINITY;
     expect(await top('domain-marriage')).toBeLessThan(await top('periods'));
     expect(await top('periods')).toBeLessThan(await top('popular'));
     expect(await top('popular')).toBeLessThan(await top('chart-details'));
@@ -54,7 +71,12 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
   test('Why? opens the Sanskrit verse in Devanagari with our translation', async ({ page }) => {
     const errors = watchConsole(page);
     await generateNehru(page);
-    const why = page.getByTestId('domain-marriage').getByTestId('why').first();
+    await openWhyWeSay(page, 'domain-marriage');
+    const why = page
+      .getByTestId('domain-marriage')
+      .getByTestId('why-we-say')
+      .getByTestId('why')
+      .first();
     await expect(why.getByTestId('why-source')).toHaveText(/^Parashara, BPHS \d+\.\d+/);
     await why.locator('summary').click();
     const verse = why.getByTestId('why-verse').first();
@@ -84,7 +106,9 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
   test('a period line has a Why? that opens to the verse in Devanagari', async ({ page }) => {
     const errors = watchConsole(page);
     await generateNehru(page);
-    const why = page.getByTestId('periods').getByTestId('period').first().getByTestId('why');
+    const periods = page.getByTestId('domain-marriage').getByTestId('periods');
+    await periods.locator('summary').first().click();
+    const why = periods.getByTestId('period').first().getByTestId('why');
     await expect(why.getByTestId('why-source')).toHaveText(/^Parashara, BPHS \d+\.\d+/);
     await why.locator('summary').click();
     const verse = why.getByTestId('why-verse').first();
@@ -98,7 +122,12 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
   test('a glossary term opens its note by keyboard and closes with Escape', async ({ page }) => {
     const errors = watchConsole(page);
     await generateNehru(page);
-    const term = page.getByTestId('domain-marriage').locator('button.glossary-term').first();
+    await openWhyWeSay(page, 'domain-marriage');
+    const term = page
+      .getByTestId('domain-marriage')
+      .getByTestId('why-we-say')
+      .locator('button.glossary-term')
+      .first();
     await tabTo(page, term, 200);
     await expect(term).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Enter');
@@ -126,13 +155,20 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
     const errors = watchConsole(page);
     await generateNehru(page);
     // open one Why? on screen: on paper it still shows only its source line
-    const why = page.getByTestId('domain-marriage').getByTestId('why').first();
+    await openWhyWeSay(page, 'domain-marriage');
+    const why = page
+      .getByTestId('domain-marriage')
+      .getByTestId('why-we-say')
+      .getByTestId('why')
+      .first();
     await why.locator('summary').click();
     await expect(why.getByTestId('why-verse').first()).toBeVisible();
     await page.emulateMedia({ media: 'print' });
     const lower = page.locator('[data-testid="more-detail"] [data-testid="finding"]').first();
     await expect(lower).toBeVisible();
-    await expect(lower.getByTestId('role-label')).toContainText('Counted for less');
+    await expect(lower.getByTestId('role-label')).toContainText(
+      'Already outweighed by the finding above',
+    );
     await expect(why.getByTestId('why-source')).toBeVisible();
     await expect(why.getByText('Source:')).toBeVisible();
     await expect(why.getByTestId('why-verse').first()).toBeHidden();

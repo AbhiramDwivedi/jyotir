@@ -1,0 +1,79 @@
+{
+  "rule": "education.bhavesh.4th-lord-vargottama@1",
+  "verse": "BJ 1.14a",
+  "runner": "vargottama",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 1.14a: the 4th lord Sun at Leo 15 is in the 5th navamsa of a fixed sign, which is Leo itself: vargottama, in its own sign.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Leo 15",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": true,
+        "listed": true,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun at Sagittarius 20 is in the 7th navamsa, Libra: not vargottama.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": false,
+        "graha": "Sun"
+      }
+    },
+    {
+      "id": "V3/rules/education.bhavesh.4th-lord-vargottama/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Sun at Libra 1 is in the first navamsa of a movable sign, Libra itself: vargottama but debilitated, so no match and still listed (OQ-DT-6).",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Libra 1",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Libra 25",
+          "Jupiter": "Aquarius 10",
+          "Venus": "Gemini 10",
+          "Saturn": "Taurus 25",
+          "Rahu": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "match": false,
+        "listed": true,
+        "graha": "Sun"
+      }
+    }
+  ]
+}

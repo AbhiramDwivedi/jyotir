@@ -1,0 +1,207 @@
+{
+  "rule": "children.karaka.jupiter-dignified@1",
+  "verse": "BPHS 32.34",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "32.34, BJ 20.11: Jupiter in Sagittarius, own sign.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter exalted in Cancer.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Cancer 20",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Leo (a friend's sign) is not dignified: Cancer lagna 10 (5th Scorpio, lord Mars; D7 lagna Pisces, D7 5th Cancer, lord Moon), quiet: the 5th is empty and no benefic aspects it, Mars in Virgo (3rd), Jupiter in Leo, nothing in the 5th from Jupiter (Sagittarius), waxing Moon in Libra.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in Gemini (an enemy's sign) is not dignified.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Gemini 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "The Moon frame reads Jupiter's D1 dignity too (spec 14.2: L, M).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Pisces 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/positive-4",
+      "kind": "positive",
+      "frame": "D7",
+      "derivedFrom": "7.2, O10: Jupiter at Aries 15 is in D7 Cancer (exalted).",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Aries 15",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/negative-2",
+      "kind": "negative",
+      "frame": "D7",
+      "derivedFrom": "Jupiter at Leo 10 is in D7 Libra, no dignity.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.karaka.jupiter-dignified/boundary-2",
+      "kind": "boundary",
+      "frame": "D7",
+      "derivedFrom": "Part boundary 12.857: Jupiter at Aries 12.8 is in D7 Gemini.",
+      "chart": {
+        "lagna": "Cancer 10",
+        "planets": {
+          "Sun": "Taurus 15",
+          "Moon": "Libra 20",
+          "Mars": "Virgo 10",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Aries 12.8",
+          "Venus": "Aries 10",
+          "Saturn": "Libra 10",
+          "Rahu": "Capricorn 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

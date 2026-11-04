@@ -1,0 +1,134 @@
+{
+  "rule": "education.bhava.10th-lord-in-5th@1",
+  "verse": "BPHS 24.113",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 24.113 'karmeśe sutabhāvasthe sarvavidyāsamanvitaḥ': the 10th lord in the 5th. Aries lagna: the 10th is Capricorn (lord Saturn), the 5th is Leo. Saturn at Leo 10 is in the 5th, so the rule fires on the 10th lord Saturn.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 20",
+          "Mars": "Aries 5",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Same chart but Saturn (10th lord) at Virgo 10, the 6th house, one sign past the 5th. Not in the 5th, so no match.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 20",
+          "Mars": "Aries 5",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Virgo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/independent-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the Moon is in Aquarius, so counted from it the 5th is Gemini and the 10th is Scorpio (lord Mars). Mars at Gemini 10 is the 10th lord in the 5th from the Moon. From the Aries lagna the 10th lord Saturn is in Capricorn (the 10th), so only the Moon frame matches.",
+      "chart": {
+        "lagna": "Aries 10",
+        "planets": {
+          "Sun": "Leo 20",
+          "Moon": "Aquarius 10",
+          "Mars": "Gemini 10",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/independent-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One graha holding two roles: Capricorn lagna, the 10th is Libra and the 5th is Taurus, both ruled by Venus. Venus at Taurus 10 is the 10th lord in the 5th (also the 5th lord in its own house). The verse reads only the 10th lord's house, so the rule fires on Venus.",
+      "chart": {
+        "lagna": "Capricorn 10",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Cancer 5",
+          "Mars": "Capricorn 20",
+          "Mercury": "Sagittarius 25",
+          "Jupiter": "Pisces 10",
+          "Venus": "Taurus 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.10th-lord-in-5th/independent-5",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Birth time unknown: with no lagna the 10th lord and the 5th house cannot be found, so the lagna-frame rule is insufficient (spec section 2 step 1, TIME_UNKNOWN). Positions as case 1.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 20",
+          "Mars": "Aries 5",
+          "Mercury": "Gemini 25",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 10",
+          "Saturn": "Leo 10",
+          "Rahu": "Taurus 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

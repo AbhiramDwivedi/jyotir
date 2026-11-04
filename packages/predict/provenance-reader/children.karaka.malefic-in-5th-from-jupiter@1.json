@@ -1,0 +1,31 @@
+{
+  "rule": "children.karaka.malefic-in-5th-from-jupiter@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "23"
+      },
+      "verseSa": "कुजात् तृतीयतो भ्राता बुधात् षष्ठे च मातुलः । देवेज्यात् पञ्चमात् पुत्रो दाराः शुक्राच्च सप्तमे ॥",
+      "translationShownEn": "… the child from the 5th from Jupiter …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "15"
+      },
+      "verseSa": "तदीक्षणवशात् तत्तद्भावसौख्यं वदेद् बुधः । यद्यद्भावपतिर्नष्टस्त्रिकेशाद्यैश्च संयुतः ॥",
+      "translationShownEn": "— by virtue of that aspect the wise declare the well-being of that house.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "A malefic sits in the fifth sign from Jupiter. Parashara also reads children from the fifth from Jupiter.",
+  "review": {
+    "status": "draft"
+  }
+}

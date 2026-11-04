@@ -1,0 +1,75 @@
+{
+  "locale": "en",
+  "kind": "row",
+  "entries": [
+    {
+      "id": "row.EDU-00",
+      "text": "Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads learning from the fifth house counted from it (BPHS 11.6). So no overall judgement on your education is given here. The reading from your Moon sign is shown below as a partial guide, with the condition of Jupiter and Mercury, the planets of learning. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
+      "impact": "Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your studies.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-00", "verse:BPHS 11.6"]
+    },
+    {
+      "id": "row.EDU-01",
+      "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on your education is given. The findings that could be read are listed below with their reasons; take them as separate indications. The missing part is usually a condition this report does not yet read, and the reading will be completed when it is available.",
+      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement is given. Take what can be read as single signs.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-01"]
+    },
+    {
+      "id": "row.EDU-02",
+      "text": "The lord of your fifth house, the house of learning, is well disposed, and at least one further sign supports it. Parashara gives learning to the fifth house (BPHS 11.6) and reads a house whose lord is well placed as doing well (BPHS 11.14). You are likely to take to study readily and to hold what you learn. The findings below say which placements give this reading, and what each rests on.",
+      "impact": "Taken together, you are likely to take to study readily and to hold what you learn.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-02", "verse:BPHS 11.6", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "row.EDU-03",
+      "text": "The lord of your fifth house, the house of learning, is under strain, and Jupiter and Mercury, the planets of learning, do not ease it. Parashara gives learning to the fifth house (BPHS 11.6) and counts a house whose lord is afflicted as less well served (BPHS 11.15). In practice, learning may need sustained effort, with steady habits doing more for you than quick results. This is a tendency, not a verdict on what you can learn. The findings below say where the strain lies.",
+      "impact": "Learning may need sustained effort, and steady habits tend to help more than quick results.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-03", "verse:BPHS 11.6", "verse:BPHS 11.15"]
+    },
+    {
+      "id": "row.EDU-04",
+      "text": "The lord of your fourth house is well placed, and Jupiter and Mercury, the planets of learning, bear it out: at least one of them is well disposed and neither is under strain. Parashara links a fourth lord in the first, fourth or seventh house with learning (BPHS 24.37, 24.40, 24.43) and calls Jupiter the giver of knowledge (BPHS 3.13). This rests on the fourth house, because the fifth lord shows nothing marked, so it is a good indication and not a full one. You are likely to find study comes with some ease. The findings below give the reasons.",
+      "impact": "On balance you are likely to find study comes with some ease.",
+      "status": "draft",
+      "sourceRefs": [
+        "row:EDU-04",
+        "verse:BPHS 24.37",
+        "verse:BPHS 24.40",
+        "verse:BPHS 24.43",
+        "verse:BPHS 3.13"
+      ]
+    },
+    {
+      "id": "row.EDU-97",
+      "text": "Neither the fifth house, its lord, the lord of the fourth house nor the planets of learning show a marked condition in your chart, so the classical rules used here give no lean either way. Your education is then read less from these and more from other parts of the chart, which this report does not yet cover. Nothing here points to a difficulty, and nothing marks out a particular strength.",
+      "impact": "Nothing marked shows either way for your education. Neither a particular strength nor a difficulty stands out.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-97"]
+    },
+    {
+      "id": "row.EDU-98",
+      "text": "Your reading for learning leans favourably. {clauses}, and the fifth house and the lords of the fifth and fourth houses do not speak against it, though the findings fall short of a full favourable reading. You are likely to find study comes with some ease, above all where the support lies. The silent factors neither help nor hinder, and the findings below give the reasons.",
+      "impact": "On balance you tend to find study comes with some ease.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-98"]
+    },
+    {
+      "id": "row.EDU-98c",
+      "text": "Your reading for learning leans towards strain. {clauses}, and nothing on the fifth house or the lords of the fifth and fourth houses speaks in favour, though not broadly enough for a full challenging reading. This is a particular point to look after rather than a general weakness. The findings below show where it lies, and steady habits in that area tend to keep it in check.",
+      "impact": "The strain sits in one area rather than in general, and steady habits tend to keep it in check.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-98c"]
+    },
+    {
+      "id": "row.EDU-99",
+      "text": "Your reading for learning gives a mixed picture. {clauses}. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reason for each.",
+      "impact": "You may find learning comes easily in some respects and asks more of you in others.",
+      "status": "draft",
+      "sourceRefs": ["row:EDU-99", "verse:BPHS 11.14"]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "bridge.role.personality",
+      "text": "{rule, select, lordown {lord of {frame, select, moon {your Moon sign} other {your lagna}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordkendra {lord of {frame, select, moon {your Moon sign} other {your lagna}} placed in a kendra or a trikona} karaka {{grahaKey, select, Sun {karaka of the self} Moon {karaka of the mind} other {}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} yoga {a lagna lord the verse names in a kendra or a trikona} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.part.personality",
+      "text": "{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.goodFor.personality",
+      "text": "of your constitution",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family.personality",
+      "text": "{family, select, bhava {{frame, select, moon {Moon sign} other {Lagna (rising sign)}}} bhavesh {{frame, select, moon {Lord of the Moon sign} other {Lagna lord}}} karaka {Sun and Moon} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame.personality",
+      "text": "{family, select, karaka {{frame, select, D9 {in the navamsa} other {in the birth chart}}} other {{frame, select, moon {read as a second lagna} other {in the birth chart}}}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.sameGraha.personality",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules {frame, select, moon {your Moon sign} other {your lagna}}} karaka {is also {grahaKey, select, Moon {the karaka of the mind} other {the karaka of the self}}} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} {frame, select, moon {your Moon sign} other {your lagna}}}}, so it is read under \"{heading}\" and not counted again here.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeNeeded.personality",
+      "text": "The findings counted from the lagna need the birth time, so they are not shown.",
+      "status": "draft",
+      "sourceRefs": []
+    }
+  ]
+}

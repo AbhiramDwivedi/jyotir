@@ -1,0 +1,166 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.karaka.dasha-of-karaka@1",
+  "family": "karaka",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2403-2404",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 32,
+        "verse": "34"
+      },
+      "verseSa": "सूर्यो गुरुः कुजः सोमो गुरुर्भौमः सितः शनिः । गुरुश्चन्द्रसुतो जीवो मन्दश्च भावकारकाः ॥",
+      "normalisation": "E-text verbatim (lines 2403-2404): «सूर्यो गुरुः कुजः सोमो गुरुर्भौभः सितः शनिः गुरुश्चन्द्रसुतो जीवो मन्दश्च भवकारकाः ३४». e-text 'भौभः' read as 'भौमः'; 'भवकारकाः' as 'भावकारकाः'",
+      "uncertainReadings": [
+        "'भवकारकाः' / 'भावकारकाः': the metre allows either; the sense (house karakas) needs bhava"
+      ],
+      "translationEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12].",
+      "translationShownEn": "The Sun, Jupiter, Mars, the Moon, Jupiter, Mars, Venus, Saturn, Jupiter, Mercury, Jupiter and Saturn are the karakas of the houses [1 to 12]."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7601",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 70,
+        "verse": "2b"
+      },
+      "verseSa": "वाणिज्यकर्म वृत्तिश्च सुहृदं च बुधेन तु ॥",
+      "normalisation": "E-text verbatim (lines 7601): «वाणिज्यकर्म वृत्तिश्च सुहृदं च बुधेन तु». daṇḍa added; only the second half of 70.2 is quoted (70.2a, on Mars, is not used)",
+      "uncertainReadings": [],
+      "translationEn": "Trade, work, livelihood and friends: by Mercury.",
+      "translationShownEn": "Trade, work, livelihood and friends: by Mercury.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4657-4659",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "9"
+      },
+      "verseSa": "पञ्चमेशेन युक्तस्य कर्मेशस्य दशा शुभा । नवमेशेन युक्तस्य कर्मेशस्यातिशोभना ॥",
+      "normalisation": "E-text verbatim (lines 4657-4659): «पञ्चमेशेन युक्तस्य कर्मेशस्य दशा श्भुआ\\! नवमेशेन युक्तस्य कर्मेशस्यातिशभना». e-text 'श्भुआ\\!' read as 'शुभा'; 'शभना' as 'शोभना'; daṇḍas added",
+      "uncertainReadings": [
+        "'अतिशोभना' (very auspicious) is an emendation of the e-text 'अतिशभना'"
+      ],
+      "translationEn": "The period of the 10th lord joined with the 5th lord is auspicious; that of the 10th lord joined with the 9th lord, very auspicious.",
+      "translationShownEn": "The period of the 10th lord joined with the 5th lord is auspicious; that of the 10th lord joined with the 9th lord, very auspicious."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "4677-4679",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 48,
+        "verse": "17b-18a"
+      },
+      "verseSa": "कर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः । तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 4677-4679): «कर्मेशो लग्नराशिस्थो लग्नेशः कर्मभावगः तयोर्दशाविपाके तु राज्यलाभो भवेद्ध्रुवम्». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "The 10th lord in the lagna sign and the lagna lord in the 10th house: in the ripening of their periods, surely a gain of rulership [rājya-lābha].",
+      "translationShownEn": "The 10th lord in the lagna sign and the lagna lord in the 10th house: in the ripening of their periods, surely a gain of position.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "lines": "1430-1433",
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 15,
+        "verse": "17"
+      },
+      "verseSa": "द्युमणिरमरमन्त्री भूसुतः सोमसौम्यौ । गुरुरिनतनयारौ भार्गवो भानुपुत्रः । दिनकरेज्यौ जीवभानुज्ञमन्दाः । सुरगुरुरिनसूनुः कारकाः स्युर्विलग्नात् ॥",
+      "normalisation": "E-text verbatim (lines 1430-1433): «dyumaNiramantrI bhUsutaH saumasaumyau gururinatanayArau bhArgavo bhAnuputraH dinakaradvijejau jIvabhAnuj~namandAH suragururinasUnuH kArakAH syuvilagnAt». ITRANS in the .itx, read as Devanagari by us: 'dyumaNiramantrI' as द्युमणिरमरमन्त्री (pāda 1 then scans as mālinī); 'saumasaumyau' as सोमसौम्यौ; 'syuvilagnAt' as स्युर्विलग्नात्; 'dinakaradvijejau' as दिनकरेज्यौ; pāda marks added",
+      "uncertainReadings": [
+        "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
+        "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
+        "the file is unproofed in places and its licence does not allow redistribution; the four career kārakas are an owner decision on this verse (decision-tables.md section 11.6), at review status draft until checked against a printed public-domain edition (OQ-DT-16)"
+      ],
+      "translationEn": "The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.",
+      "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. The four kārakas are an owner decision on Phaladeepika 15.17 (decision-tables.md section 11.6), at review status draft (OQ-DT-16).",
+  "noteEn": "A Vimshottari period of the Sun, Mercury, Jupiter or Saturn, the planets that signify work, brings work matters forward. When the planet neither rules nor sits in your tenth house, the line says it is a period of that planet only. No dates of events are given.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.karaka.dasha-of-karaka/positive-1",
+    "V3/rules/career.karaka.dasha-of-karaka/negative-1",
+    "V3/rules/career.karaka.dasha-of-karaka/boundary-1",
+    "V3/rules/career.karaka.dasha-of-karaka/boundary-2",
+    "V3/rules/career.karaka.dasha-of-karaka/independent-1"
+  ],
+  "independentFixture": "V3/rules/career.karaka.dasha-of-karaka/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

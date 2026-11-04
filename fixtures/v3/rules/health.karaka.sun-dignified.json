@@ -1,0 +1,82 @@
+{
+  "rule": "health.karaka.sun-dignified@1",
+  "verse": "BPHS 32.34",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun exalted in Aries.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BJ 20.11: the Sun in its own sign Leo (moolatrikona counts alike).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Sun in Sagittarius (a friend's sign) is not dignified.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-dignified/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Evaluated in the Moon frame too: the Sun in Leo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

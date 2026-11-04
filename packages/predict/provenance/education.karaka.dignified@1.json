@@ -1,0 +1,123 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "education.karaka.dignified@1",
+  "family": "karaka",
+  "domain": "education",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "115-116",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "13"
+      },
+      "verseSa": "देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः । ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः ॥",
+      "normalisation": "E-text verbatim (lines 115-116): «देवेज्यो ज्ञानसुखदो भृगुर्वीर्यप्रदायकः ऋषिभिः प्राक्तनैः प्रोक्तश्छायासूनुश्च दुःखदः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter gives knowledge and happiness, Venus potency; Saturn, the son of Chāyā, is called by the ancient sages the giver of sorrow.",
+      "translationShownEn": "Jupiter gives knowledge and happiness, Venus potency; …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "147-149",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "27"
+      },
+      "verseSa": "बृहद्गात्रो गुरुश्चैव पिङ्गलो मूर्द्धजेक्षणे । कफप्रकृतिको धीमान् सर्वशास्त्रविशारदः ॥",
+      "normalisation": "E-text verbatim (lines 147-149): «बृहद्गात्रो गुरुश्चैव पिङ्गलो मूर्द्धजेक्षणे कफप्रकृतिको धीमान् सर्वशास्त्रविशारदः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter: large-bodied, tawny hair and eyes, of kapha nature, intelligent, expert in all śāstras.",
+      "translationShownEn": "Jupiter: … intelligent, expert in all śāstras.",
+      "omitted": true
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "lines": "1422-1425",
+        "licence": "Not a git repository (no commit to pin); the file says \"Latest update: August 28, 2021\". Header: for personal study and research, \"not to be copied or reposted … without permission\". No public-domain statement; review status draft (checked 2026-10-31)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments/phaladIpika.itx",
+        "chapter": 15,
+        "verse": "15"
+      },
+      "verseSa": "सूर्यादात्मपितृप्रभावनिविजां शक्तिं श्रियं चिन्तयेत् । चेतोबुद्धिनृपप्रसादजननीसम्पत्करश्चन्द्रमाः । सत्त्वं रोगगुणानुजावनिरिपुज्ञातीन्धरासूनुना । विद्याबन्धुविवेकमातुलसुहृद्वाक्कर्मकृद्बोधनः ॥",
+      "normalisation": "E-text verbatim (lines 1422-1425): «sUryAdAtmapitR^iprabhAvanivijAM shaktiM shriyaM chintayet chetobuddhinR^ipaprasAdajananIsampatkarashchandramAH satvaM rogaguNAnujAvaniripuj~nAtIndharAsUnunA vidyAbandhuvivekamAtulasuhR^idvAkkarmakR^idbodhanaH». Our own typesetting of the ITRANS text, line by line (lines 1422-1425 of the .itx; the XML has 1397-1400), the lines joined with a space",
+      "uncertainReadings": [
+        "'nivijAM' kept as transmitted (sense unclear)",
+        "'satvaM' read as 'सत्त्वं'",
+        "the e-text is an unproofed transliteration; review status draft until checked against a printed public-domain edition"
+      ],
+      "translationEn": "From the Sun consider the self, father, influence, strength and prosperity; the Moon gives mind, intellect, royal favour, mother and wealth; from Mars, courage, qualities, younger siblings, land, enemies and kin; Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "translationShownEn": "… Mercury causes learning, relatives, discernment, the maternal uncle, friends, speech and work.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "1322-1324",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 20,
+        "verse": "11"
+      },
+      "verseSa": "ucca-trikoṇa-sva-suhṛc-chatru-nīca-gṛhārkagaiḥ / śubhaṃ sampūrṇa-pādona-dala-pāda-alpa-niṣphalam //",
+      "normalisation": "E-text verbatim (lines 1322-1324): «BJ_20.11a/.ucca.tri.koṇa.sva.suhṛc.chatru.nīca.gṛha.arkagaiḥ/ BJ_20.11b/.śubhaṃ.sampūrṇa.pāda.ūna.dala.pāda.alpa.niṣphalam//(anuṣṭubh)E20». GRETIL IAST; '.' separators resolved by sandhi; metre tag and chapter end mark 'E20' omitted",
+      "uncertainReadings": [
+        "seven positions but six grades: 'nīca-gṛha' and 'arkaga' (with the Sun, i.e. combust) are read as both 'fruitless'"
+      ],
+      "translationEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.",
+      "translationShownEn": "With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless."
+    }
+  ],
+  "interpretation": "One dignity-rung 'supports' match per kāraka (Jupiter, Mercury) in own sign, moolatrikona or exaltation. The kāraka basis is the one decision-tables.md section 15.2 cites: 3.13 Jupiter jñānasukhada, 3.27 sarvaśāstraviśārada, PD 15.15 Mercury vidyā. BJ 20.11 supplies only the grades the reader text gives (exaltation full, moolatrikona three-quarters, own sign half). Kārakas for learning: Jupiter (BPHS 3.13 jñānasukhada, 3.27 sarvaśāstraviśārada) and Mercury (PD 15.15 vidyā; no BPHS verse naming Mercury for learning was located, owner decision). Each is judged on its own and the verdicts combine by decision-tables.md section 2.4. Unlike a single-kāraka domain, a match here concerns one kāraka: the first base fact is the kāraka. Base fact: (kāraka, D1). A kāraka needs no lagna, so the rule is read with an unknown birth time too. A kāraka that is also the 5th or 4th lord is counted under the lord when the subject and kind coincide (section 2.2 item 4; example C1 of 2.4). Strength (bala) is not computed before M5 (OQ-DT-5).",
+  "noteEn": "Parashara makes Jupiter the giver of knowledge and Phaladeepika makes Mercury the giver of learning. We count each in favour when it stands in its own sign, moolatrikona or exaltation.",
+  "exceptions": ["education.karaka.combust@1"],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/education.karaka.dignified/positive-1",
+    "V3/rules/education.karaka.dignified/positive-2",
+    "V3/rules/education.karaka.dignified/negative-1",
+    "V3/rules/education.karaka.dignified/boundary-1",
+    "V3/rules/education.karaka.dignified/boundary-2",
+    "V3/rules/education.karaka.dignified/positive-3",
+    "V3/rules/education.karaka.dignified/positive-4",
+    "V3/rules/education.karaka.dignified/independent-1"
+  ],
+  "independentFixture": "V3/rules/education.karaka.dignified/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

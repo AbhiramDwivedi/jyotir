@@ -1,0 +1,29 @@
+{
+  "rule": "career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 21,
+        "verse": "18"
+      },
+      "verseSa": "कर्मेशे नीचराशिस्थे कर्मस्थे पापखेचरे । कर्मभात्कर्मगे पापे कर्मवैकल्यमादिशेत् ॥",
+      "translationShownEn": "The lord of the 10th in a sign of debilitation, a malefic in the 10th, and a malefic in the 10th from the 10th: declare deficiency in work."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "Parashara names one combination for deficiency in work: the tenth lord debilitated, a malefic in the tenth house, and a malefic in the seventh house (the tenth from the tenth). All three must hold. It points to a difficult stretch in work, not a fixed outcome.",
+  "review": {
+    "status": "draft"
+  }
+}

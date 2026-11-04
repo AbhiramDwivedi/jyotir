@@ -1,0 +1,48 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "bridge.role.marriage",
+      "text": "{rule, select, lordown {lord of {frame, select, D9 {the seventh house of your navamsa} other {your seventh house}} {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} lordin7 {lord of the seventh house watching over its own house} lordstrong {a strong lord of your seventh house with a benefic beside it} karaka {karaka of marriage {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}} vargottama {a lord in the same sign in the navamsa as in the birth chart} other {a planet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.part.marriage",
+      "text": "{part, select, B {your seventh house} L {the lord of your seventh house} K {Venus} N {your navamsa} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "summary.goodFor.marriage",
+      "text": "for marriage",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.family.marriage",
+      "text": "{family, select, bhava {Seventh house} bhavesh {Lord of the seventh} karaka {Venus, karaka of marriage} yoga {Combinations} other {Strength}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.frame.marriage",
+      "text": "{family, select, karaka {{frame, select, D9 {in the navamsa} other {in the birth chart}}} other {{frame, select, lagna {from the lagna} moon {from the Moon} D7 {in the saptamsa} D9 {in the navamsa} other {in the dashamsa}}}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.sameGraha.marriage",
+      "text": "{Graha} {byFamily, select, bhavesh {also rules the seventh house} karaka {is also the karaka of marriage} yoga {also takes part in a combination} other {{byHow, select, in {also occupies} other {also aspects}} the seventh house}}, so it is read under \"{heading}\" and not counted again here.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.timeNeeded.marriage",
+      "text": "The findings counted from the lagna or read in the navamsa need the birth time, so they are not shown.",
+      "status": "draft",
+      "sourceRefs": []
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.yoga.malefic-6th-lord-saturn-rahu@1",
+  "family": "yoga",
+  "domain": "health",
+  "frames": ["lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1027-1029",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 17,
+        "verse": "13b-14a"
+      },
+      "verseSa": "रोगस्थानगते पापे तदीशे पापसंयुते । राहुणा संयुते मन्दे सर्वदा रोगसंयुतः ॥",
+      "normalisation": "E-text verbatim (lines 1027-1029): «रोगस्थानगते पापे तदीशे पापसंयुते राहुणा संयुते मन्दे सर्वदा रोगसंयुतः». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'सर्वदा' (always) is read as a strong tendency, not a certainty; the reading softens it"
+      ],
+      "translationEn": "With a malefic in the house of disease (the 6th), its lord joined with a malefic, and Saturn joined with Rahu, one is always afflicted with illness.",
+      "translationShownEn": "With a malefic in the sixth house, its lord joined with a malefic, and Saturn joined with Rahu, …",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "111-112",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 3,
+        "verse": "11"
+      },
+      "verseSa": "तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः । क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ॥",
+      "normalisation": "E-text verbatim (lines 111-112): «तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ११». daṇḍas added; no letters changed",
+      "uncertainReadings": ["'शेषग्रहा' (visarga dropped before s-) kept as in the e-text"],
+      "translationEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel.",
+      "translationShownEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel."
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts', a combination: one match when all three hold in the lagna frame: a natural malefic occupies the 6th house, the 6th lord shares a D1 sign with a malefic, and Saturn shares a D1 sign with Rahu (17.13b-14a 'rogasthānagate pāpe tadīśe pāpasaṃyute rāhuṇā saṃyute mande'). A partial match does not count (editorial, decision-tables.md section 13.6). Base facts: the malefics in the 6th, the 6th lord, Saturn and Rahu (Ketu is a malefic, BPHS 3.11). The 6th house enters health only through this yoga (OQ-DT-15). The verse's 'sarvadā' (always) is not used; the result is rendered only as a tendency. Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Beside a subject graha, a Mercury cruel only through that graha's own company is no malefic (rules/common.ts maleficTo): 3.11 'krūraḥ krūrayuto budhaḥ', Mercury takes on its company's nature and does not act back on it.",
+  "noteEn": "A malefic in the sixth house, the sixth lord joined with a malefic, and Saturn joined with Rahu together point to a tendency to need care of the body. All three parts must be present; the verse’s \"always\" is not used.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-1",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-2",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/positive-3",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/negative-1",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-1",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/boundary-2",
+    "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-1"
+  ],
+  "independentFixture": "V3/rules/health.yoga.malefic-6th-lord-saturn-rahu/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

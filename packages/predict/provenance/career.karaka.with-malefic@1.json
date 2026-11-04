@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.karaka.with-malefic@1",
+  "family": "karaka",
+  "domain": "career",
+  "frames": ["lagna", "moon"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "787-789",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "16"
+      },
+      "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 787-789): «भावं न वीक्षते सम्यक् सुप्तो वृद्धोमृतोऽथवा पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् १६». e-text 'वृद्धोमृतोऽथवा' divided as 'वृद्धो मृतोऽथवा'",
+      "uncertainReadings": ["'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"],
+      "translationEn": "— or does not aspect the house properly, or is asleep, old or \"dead\" [avasthas], or afflicted: declare surely that the results of that house are lost.",
+      "translationShownEn": "A house is afflicted when its planets are afflicted, and its results suffer.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Jataka",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/wujastyk/GRETIL-mirror/blob/0baf718d8e450821eb0403c03aacc9a4a82316d7/gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_sastra/8_jyot/brhajj_u.htm",
+        "commit": "0baf718d8e450821eb0403c03aacc9a4a82316d7",
+        "lines": "233",
+        "licence": "File header: \"THIS GRETIL TEXT FILE IS FOR REFERENCE PURPOSES ONLY! COPYRIGHT AND TERMS OF USAGE AS FOR SOURCE FILE.\"",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm",
+        "chapter": 2,
+        "verse": "5b"
+      },
+      "verseSa": "prāg-ādyā ravi-śukra-lohita-tamaḥ-saurendu-vit-sūrayaḥ kṣīṇendv-arka-mahīsutārka-tanayāḥ pāpā budhas tair yutaḥ //",
+      "normalisation": "E-text verbatim (lines 233): «BJ_02.05b/.prāg.ādyā.ravi.śukra.lohita.tamaḥ.saura.indu.vit.sūrayaḥ.kṣīṇa.indv.arka.mahī.suta.arka.tanayāḥ.pāpā.budhas.tair.yutaḥ//(śā.vi.)». GRETIL IAST; '.' separators resolved by sandhi; metre tag '(śā.vi.)' omitted",
+      "uncertainReadings": [],
+      "translationEn": "The lords of the directions from the east onwards are the Sun, Venus, Mars, Rahu, Saturn, the Moon, Mercury and Jupiter. The waning Moon, the Sun, Mars and Saturn are malefic, and Mercury joined with them.",
+      "translationShownEn": "The lords of the directions from the east onwards are the Sun, Venus, Mars, Rahu, Saturn, the Moon, Mercury and Jupiter. The waning Moon, the Sun, Mars and Saturn are malefic, and Mercury joined with them."
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "lines": "1430-1433",
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-10-31"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 15,
+        "verse": "17"
+      },
+      "verseSa": "द्युमणिरमरमन्त्री भूसुतः सोमसौम्यौ । गुरुरिनतनयारौ भार्गवो भानुपुत्रः । दिनकरेज्यौ जीवभानुज्ञमन्दाः । सुरगुरुरिनसूनुः कारकाः स्युर्विलग्नात् ॥",
+      "normalisation": "E-text verbatim (lines 1430-1433): «dyumaNiramantrI bhUsutaH saumasaumyau gururinatanayArau bhArgavo bhAnuputraH dinakaradvijejau jIvabhAnuj~namandAH suragururinasUnuH kArakAH syuvilagnAt». ITRANS in the .itx, read as Devanagari by us: 'dyumaNiramantrI' as द्युमणिरमरमन्त्री (pāda 1 then scans as mālinī); 'saumasaumyau' as सोमसौम्यौ; 'syuvilagnAt' as स्युर्विलग्नात्; 'dinakaradvijejau' as दिनकरेज्यौ; pāda marks added",
+      "uncertainReadings": [
+        "'दिनकरेज्यौ' is a sense-only emendation of 'dinakaradvijejau' (the Sun and Jupiter, the kārakas of the 9th); it does not scan",
+        "'द्युमणिरमरमन्त्री' adds 'ama' to the file's 'dyumaNiramantrI' so that the pāda scans",
+        "the file is unproofed in places and its licence does not allow redistribution; the four career kārakas are an owner decision on this verse (decision-tables.md section 11.6), at review status draft until checked against a printed public-domain edition (OQ-DT-16)"
+      ],
+      "translationEn": "The Sun; Jupiter (the minister of the gods); Mars; the Moon and Mercury; Jupiter; Saturn and Mars; Venus; Saturn; the Sun and Jupiter; Jupiter, the Sun, Mercury and Saturn; Jupiter; Saturn: these are the kārakas of the houses from the lagna.",
+      "translationShownEn": "For the 10th house: Jupiter, the Sun, Mercury and Saturn are the kārakas.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Aspect-rung 'afflicts' per (career kāraka, natural malefic) in the same sign (11.15-16 read as pīḍita, editorial). Mercury joined with a malefic counts as a malefic itself (BJ 2.5b, and BPHS 3.11), so Mercury made cruel by a malefic other than the kāraka afflicts a conjoined kāraka; the kāraka whose own company made Mercury cruel is not afflicted by it. Malefic and benefic per BPHS 3.11 (FactsView.nature): the Sun, Mars, Saturn, Rahu, Ketu and the waning Moon (krishna paksha, profile north-indian@1) are malefic; Mercury is malefic when it shares a sign with any of them; the rest are benefic. Beside a subject graha, a Mercury cruel only through that graha's own company is no malefic (rules/common.ts maleficTo): 3.11 'krūraḥ krūrayuto budhaḥ', Mercury takes on its company's nature and does not act back on it. The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4. Taking Phaladeepika’s four is an owner decision (decision-tables.md section 11.6); BPHS stays primary for the house and lord rules. The Phaladeepika e-text is unproofed and its licence does not allow redistribution, so the reading stays at review status draft until checked against a printed public-domain edition (OQ-DT-16). Association rules list the associating grahas' base facts; the subject graha's own position is listed only when the rule also reads its dignity (handoff M3b A19). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "A planet that signifies work counts against when it shares a sign with a malefic. Parashara says a planet afflicted in this way gives less; Mercury with a malefic is itself counted as one.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.karaka.with-malefic/positive-1",
+    "V3/rules/career.karaka.with-malefic/positive-2",
+    "V3/rules/career.karaka.with-malefic/negative-1",
+    "V3/rules/career.karaka.with-malefic/boundary-1",
+    "V3/rules/career.karaka.with-malefic/boundary-2",
+    "V3/rules/career.karaka.with-malefic/positive-3",
+    "V3/rules/career.karaka.with-malefic/independent-1"
+  ],
+  "independentFixture": "V3/rules/career.karaka.with-malefic/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

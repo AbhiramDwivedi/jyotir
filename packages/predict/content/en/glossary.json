@@ -24,10 +24,116 @@
       "id": "glossary.house",
       "term": "House",
       "sanskrit": "bhava (भाव)",
-      "text": "One of the twelve divisions of the chart, each ruling a part of life; here each house is one whole sign.",
-      "match": [
-        "\\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) house\\b"
-      ],
+      "text": "One of the twelve divisions of the chart, each governing a part of life; here each house is one whole sign. Each numbered house has its own entry.",
+      "match": [],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-1",
+      "term": "First house",
+      "sanskrit": "tanu bhava (तनु भाव)",
+      "text": "The first house is the lagna itself, the house of the body and of your bearing.",
+      "match": ["\\bfirst house\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.2"]
+    },
+    {
+      "id": "glossary.house-2",
+      "term": "Second house",
+      "sanskrit": "dhana bhava (धन भाव)",
+      "text": "The second house governs wealth, family and speech.",
+      "match": ["\\bsecond house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-3",
+      "term": "Third house",
+      "sanskrit": "sahaja bhava (सहज भाव)",
+      "text": "The third house governs younger siblings, courage and effort.",
+      "match": ["\\bthird house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-4",
+      "term": "Fourth house",
+      "sanskrit": "sukha bhava (सुख भाव)",
+      "text": "The fourth house governs the home, the mother and comfort.",
+      "match": ["\\bfourth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-5",
+      "term": "Fifth house",
+      "sanskrit": "putra bhava (पुत्र भाव)",
+      "text": "The fifth house governs children, intelligence and learning.",
+      "match": ["\\bfifth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-6",
+      "term": "Sixth house",
+      "sanskrit": "ripu bhava (रिपु भाव)",
+      "text": "The sixth house governs obstacles, rivals and debts; Parashara counts it among the difficult houses.",
+      "match": ["\\bsixth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-7",
+      "term": "Seventh house",
+      "sanskrit": "kalatra bhava (कलत्र भाव)",
+      "text": "The seventh house governs marriage and partnership, and dealings with others.",
+      "match": ["\\bseventh house\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.8"]
+    },
+    {
+      "id": "glossary.house-8",
+      "term": "Eighth house",
+      "sanskrit": "randhra bhava (रन्ध्र भाव)",
+      "text": "The eighth house governs obstacles, inheritance and hidden matters; Parashara counts it among the difficult houses.",
+      "match": ["\\beighth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-9",
+      "term": "Ninth house",
+      "sanskrit": "bhagya bhava (भाग्य भाव)",
+      "text": "The ninth house governs fortune, dharma and teachers.",
+      "match": ["\\bninth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-10",
+      "term": "Tenth house",
+      "sanskrit": "karma bhava (कर्म भाव)",
+      "text": "The tenth house governs work, rank and authority.",
+      "match": ["\\btenth house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-11",
+      "term": "Eleventh house",
+      "sanskrit": "labha bhava (लाभ भाव)",
+      "text": "The eleventh house governs gains and income.",
+      "match": ["\\beleventh house\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.house-12",
+      "term": "Twelfth house",
+      "sanskrit": "vyaya bhava (व्यय भाव)",
+      "text": "The twelfth house governs expenses, losses and distant places; Parashara counts it among the difficult houses.",
+      "match": ["\\btwelfth house\\b"],
       "status": "draft",
       "sourceRefs": []
     },
@@ -65,7 +171,7 @@
     {
       "id": "glossary.functional",
       "term": "Functional benefic and malefic",
-      "sanskrit": "the role of a planet by the houses it rules",
+      "sanskrit": "kendradhipati dosha (केन्द्राधिपति दोष), yogakaraka (योगकारक)",
       "text": "A planet's role for a particular rising sign, set by the houses it rules rather than by its nature; it decides how its periods read.",
       "match": ["\\bfunctional\\b", "\\bby rulership\\b"],
       "status": "draft",
@@ -102,7 +208,7 @@
       "id": "glossary.moolatrikona",
       "term": "Moolatrikona",
       "sanskrit": "moolatrikona (मूलत्रिकोण)",
-      "text": "A stretch of one of a planet's signs where it is stronger than in its own sign, below exaltation.",
+      "text": "A stretch of degrees in one of a planet's own signs where it is stronger than in its own sign, below exaltation. It is read in the birth chart only; in the navamsa the sign counts as the planet's own sign.",
       "match": ["\\bmoolatrikona\\b"],
       "status": "draft",
       "sourceRefs": []
@@ -110,7 +216,7 @@
     {
       "id": "glossary.friend-enemy",
       "term": "Friend's and enemy's sign",
-      "sanskrit": "mitra-, shatru-kshetra",
+      "sanskrit": "mitra-kshetra (मित्रक्षेत्र), shatru-kshetra (शत्रुक्षेत्र)",
       "text": "A sign ruled by a planet that is friendly or hostile to the one placed in it; an enemy's sign weakens a planet.",
       "match": ["\\benemy\\b", "\\bfriend\\b"],
       "status": "draft",
@@ -120,10 +226,64 @@
       "id": "glossary.combust",
       "term": "Combust",
       "sanskrit": "asta (अस्त)",
-      "text": "Too close to the Sun to be seen; a combust planet loses much of its good.",
+      "text": "Too close to the Sun to be seen; Varahamihira counts the good of a combust planet as lost.",
       "match": ["\\bcombust\\w*\\b"],
       "status": "draft",
       "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.dignity",
+      "term": "Dignity",
+      "sanskrit": "uchcha, svakshetra, neecha (उच्च, स्वक्षेत्र, नीच)",
+      "text": "How well a planet is placed by sign: exalted, in moolatrikona, in its own sign, in a friend's, a neutral or an enemy's sign, or debilitated.",
+      "match": ["\\bdignit(?:y|ies|ied)\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BJ 20.11"]
+    },
+    {
+      "id": "glossary.paksha",
+      "term": "Waxing and waning Moon",
+      "sanskrit": "shukla paksha (शुक्ल पक्ष), krishna paksha (कृष्ण पक्ष)",
+      "text": "The bright half of the lunar month, from new Moon to full, and the dark half after it; Parashara counts the waning Moon as a malefic.",
+      "match": ["\\bwaxing\\b", "\\bwaning\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 3.11"]
+    },
+    {
+      "id": "glossary.rahu-ketu",
+      "term": "Rahu and Ketu",
+      "sanskrit": "Rahu (राहु), Ketu (केतु)",
+      "text": "The two nodes of the Moon, where its path crosses the Sun's; they are counted as planets and as malefics. Here Rahu is the mean node, and Ketu is always opposite it.",
+      "match": ["\\bRahu\\b", "\\bKetu\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 3.11"]
+    },
+    {
+      "id": "glossary.retrograde",
+      "term": "Retrograde",
+      "sanskrit": "vakri (वक्री)",
+      "text": "A planet that seems to move backwards against the stars, as seen from the earth.",
+      "match": ["\\bretrograde\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.nakshatra",
+      "term": "Nakshatra",
+      "sanskrit": "nakshatra (नक्षत्र)",
+      "text": "One of the twenty-seven lunar mansions, each a twenty-seventh of the zodiac; the Moon's nakshatra at birth sets the order of the periods.",
+      "match": ["\\bnakshatras?\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.mangal-dosha",
+      "term": "Mangal dosha",
+      "sanskrit": "mangal dosha (मंगल दोष), kuja dosha (कुज दोष)",
+      "text": "Mars in the first, fourth, seventh, eighth or twelfth house. Parashara counts it from the lagna and sets it aside when a benefic joins or aspects Mars (BPHS 80.47); popular tradition also counts it from the Moon and Venus.",
+      "match": ["\\bmangal dosha\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 80.47"]
     },
     {
       "id": "glossary.aspect",
@@ -182,7 +342,7 @@
     {
       "id": "glossary.bphs",
       "term": "BPHS (Parashara)",
-      "sanskrit": "Brihat Parashara Hora Shastra",
+      "sanskrit": "Brihat Parashara Hora Shastra (बृहत्पाराशरहोराशास्त्र)",
       "text": "The classical Sanskrit treatise on astrology ascribed to the sage Parashara; cited as BPHS chapter.verse.",
       "match": ["\\bBPHS\\b"],
       "status": "draft",

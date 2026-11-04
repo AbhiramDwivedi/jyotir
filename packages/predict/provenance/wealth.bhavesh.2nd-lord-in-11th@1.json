@@ -1,0 +1,143 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.bhavesh.2nd-lord-in-11th@1",
+  "family": "bhavesh",
+  "domain": "wealth",
+  "frames": ["lagna", "moon"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "833-834",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "4"
+      },
+      "verseSa": "धनेशे लाभभावस्थे लाभेशे वा धनं गते । तावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 833-834): «धनेशे लाभभावस्थे लाभेशे वा धनं गते तावुभौ केन्द्रकोणस्थौ धनवान् स नरो भवेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'तावुभौ केन्द्रकोणस्थौ' (both in kendras or trikonas): an alternative or an added condition; read as alternatives (editorial)"
+      ],
+      "translationEn": "The 2nd lord in the 11th, or the 11th lord in the 2nd, [or] both of them in kendras or trikonas: that man is wealthy.",
+      "translationShownEn": "The 2nd lord in the 11th, or the 11th lord in the 2nd, [or] both of them in kendras or trikonas: that man is wealthy."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1347-1348",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 22,
+        "verse": "9"
+      },
+      "verseSa": "धनेशे लाभराशिस्थे लाभेशे धनराशिगे । विवाहात्परतश्चैव बहुभाग्यं समादिशेत् ॥",
+      "normalisation": "E-text verbatim (lines 1347-1348): «धनेशे लाभराशिस्थे लाभेशे धनराशिगे विवाहात्परतश्चैव बहुभाग्यं समादिशेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": ["'विवाहात्परतः' (after marriage) is a timing clause and is not used"],
+      "translationEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too.",
+      "translationShownEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "1436-1437",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 24,
+        "verse": "23"
+      },
+      "verseSa": "धनेशे लाभभावस्थे सर्वलाभसमन्वितः । सदोद्योगयुतो मानी कीर्तिमान् जायते नरः ॥",
+      "normalisation": "E-text verbatim (lines 1436-1437): «धनेशे लाभभावस्थे सर्वलाभसमन्वितः सदोद्योगयुतो मानी कीर्तिमान् जायते नरः». daṇḍas added; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "With the 2nd lord in the 11th, one is endowed with every kind of gain, always enterprising, honoured and famous.",
+      "translationShownEn": "With the 2nd lord in the 11th, one is endowed with every kind of gain, always enterprising, honoured and famous."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "756-758",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "3"
+      },
+      "verseSa": "धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् । धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत् ॥",
+      "normalisation": "E-text verbatim (lines 756-758): «धनधान्यं कुटुम्बांश्च मृत्युजालममित्रकम् धातुरत्नादिकं सर्वं धनस्थानान्निरीक्षयेत्». daṇḍas added; no letters changed",
+      "uncertainReadings": [
+        "'मृत्युजाल' and 'अमित्रक' are of uncertain sense and are not used by any rule; only the wealth clause (wealth, grain, metals, gems) is used"
+      ],
+      "translationEn": "Wealth and grain, family, [two items of uncertain sense], metals, gems and the like: let one examine all of these from the 2nd house.",
+      "translationShownEn": "Wealth and grain, metals, gems and the like: let one examine all of these from the 2nd house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "816",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "normalisation": "E-text verbatim (lines 816): «एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः अथ». daṇḍa added; the following 'अथ' opens 12.11b and is not quoted",
+      "uncertainReadings": [],
+      "translationEn": "In the same way the wise should always declare results from the Moon too.",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' when the 2nd lord is in the 11th of the frame (13.4 'dhaneśe lābhabhāvasthe', 22.9 the exchange of the two lords, 24.23: all gains). 13.4's 'tāv ubhau kendrakoṇasthau' is read as an alternative, not an added condition (editorial, section 12.6). 22.9's 'after marriage' clause is not used. Base fact: (lord, D1). Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Subject convention (section 2.2): the first base fact is the finding’s subject, so the counting rule identifies it by (subject, kind).",
+  "noteEn": "The lord of your second house in your eleventh house counts in favour of wealth. The verse adds that both lords should be in kendras or trikonas; we read that as an alternative, not an extra condition.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/positive-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/negative-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/boundary-1",
+    "V3/rules/wealth.bhavesh.2nd-lord-in-11th/independent-1"
+  ],
+  "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-in-11th/independent-1",
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  },
+  "disputes": [
+    {
+      "id": "M6A-W2",
+      "choice": "13.4 read as alternatives",
+      "why": "Editorial (decision-tables.md section 12.6): the verse is ambiguous whether both lords must also be in kendras or trikonas; the shorter reading is used and recorded."
+    }
+  ]
+}

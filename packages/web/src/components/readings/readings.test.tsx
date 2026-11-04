@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import type { ReadingResult } from '../../lib/engine-client';
 import type { ShareV1 } from '../../lib/share-link';
+import { keepParenWithWord } from '../../lib/readings-model';
 import { omit } from '../../lib/utils';
 import { computeFixture, NEHRU_SHARE } from '../../test/nehru-facts';
 import { readingFor } from '../../worker/reading';
@@ -80,8 +81,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       /traditional interpretations, not scientifically validated predictions/,
     );
     // sections in plan order
+    // periods: the marriage card's (every domain with period lines has its own)
     const order = ['readings', 'periods', 'popular', 'chart-details', 'glossary'].map((id) =>
-      screen.getByTestId(id),
+      id === 'periods' ? within(marriage).getByTestId(id) : screen.getByTestId(id),
     );
     for (let i = 1; i < order.length; i++)
       expect(
@@ -117,7 +119,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     );
     const lower = within(more).getByTestId('finding');
     expect(lower.dataset.role).toBe('lower-rung');
-    expect(within(lower).getByTestId('role-label').textContent).toMatch(/^Counted for less/);
+    expect(within(lower).getByTestId('role-label').textContent).toMatch(
+      /^Already outweighed by the finding above/,
+    );
   });
 
   it('Why? shows the source line, and when opened the Sanskrit verse, our translation and our note', async () => {
@@ -189,7 +193,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
 
   it('periods: the intro once, then one line per period, as years in a sentence', () => {
     show(cases.exact);
-    const periods = screen.getByTestId('periods');
+    const periods = within(screen.getByTestId('domain-marriage')).getByTestId('periods');
     expect(within(periods).getAllByTestId('periods-intro')).toHaveLength(1);
     expect(seen(periods).match(/These are periods, not dates of events/g)).toHaveLength(1);
     const lines = within(periods).getAllByTestId('period');
@@ -208,8 +212,26 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       if (!c.reading.ok) throw new Error('no reading');
       const want = c.reading.report.popularBlock.text;
       expect(want.id).toMatch(/^popular\.mangal\.(present|absent)$/);
-      expect(seen(screen.getByTestId('popular-text'))).toBe(want.text);
+      expect(seen(screen.getByTestId('popular-text'))).toBe(keepParenWithWord(want.text));
     }
+  });
+
+  it('R1b N3: a citation in parentheses never starts a line apart from its word', () => {
+    show(cases.exact);
+    // the reading paragraphs (summaries, finding lines, the popular block), glossary notes left out
+    const paras = [
+      ...screen.getAllByTestId('domain-summary'),
+      ...screen.getAllByTestId('finding').map((li) => li.querySelector('p')),
+      screen.getByTestId('popular-text'),
+    ].map((el) => {
+      const copy = el?.cloneNode(true) as HTMLElement;
+      copy.querySelectorAll('.toggletip-note').forEach((n) => {
+        n.remove();
+      });
+      return copy.textContent;
+    });
+    expect(paras.join('\n')).toMatch(/\u00a0\(BPHS/);
+    expect(paras.filter((x) => x.includes(' ('))).toEqual([]);
   });
 
   it('uncertain time: the card links the uncertainty panel', () => {
@@ -229,8 +251,18 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
       expect(within(card).getByTestId('verdict').textContent).toBe('Not enough data');
       expect(within(card).getByTestId('verdict').dataset.tone).toBe('unknown');
     }
-    expect(screen.getByTestId('periods').textContent).toMatch(
-      /No marriage periods are read without the birth time/,
+    const marriage = screen.getByTestId('domain-marriage');
+    expect(within(marriage).getByTestId('when-none').textContent).toBe(
+      'Times for marriage matters need your birth time, so none are listed.',
+    );
+    // the technical reason is behind the chevron
+    expect(
+      within(marriage)
+        .getByTestId('why-we-say')
+        .contains(within(marriage).getByTestId('periods-none')),
+    ).toBe(true);
+    expect(within(marriage).getByTestId('periods-none').textContent).toMatch(
+      /No periods for marriage matters are read without the birth time/,
     );
   });
 

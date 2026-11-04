@@ -1,0 +1,50 @@
+{
+  "rule": "wealth.bhavesh.11th-lord-own-or-exalted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 22,
+        "verse": "2"
+      },
+      "verseSa": "लाभाधिपो यदा लाभे तिष्ठेत् केन्द्रत्रिकोणयोः । बहुलाभं तदा कुर्यादुच्चे सूर्यांशगोऽपि वा ॥",
+      "translationShownEn": "When the 11th lord is in the 11th, or in kendras or trikonas, it gives much gain; so too when it is exalted, or in a sūryāṃśa."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 13,
+        "verse": "10"
+      },
+      "verseSa": "स्वभोच्चस्थे धनाधीशे जातको जनपोषकः । परोपकारी ख्यातश्च विज्ञेयो द्विजसत्तम ॥",
+      "translationShownEn": "With the lord of the 2nd in its own sign or its exaltation sign, the person supports people, helps others and is famous, best of the twice-born."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 11,
+        "verse": "12"
+      },
+      "verseSa": "नानावस्तुभवस्यापि पुत्रजायादिकस्य च । आयं वृद्धिं पशूनां च भवस्थानान्निरीक्षणम् ॥",
+      "translationShownEn": "Income and growth: the examination is from the 11th house.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 12,
+        "verse": "11a"
+      },
+      "verseSa": "एवमेव फलं वाच्यं चन्द्रादपि सदा बुधैः ।",
+      "translationShownEn": "In the same way the wise should always declare results from the Moon too."
+    }
+  ],
+  "noteEn": "The lord of your eleventh house exalted counts in favour of gains. The verse names exaltation; counting its own sign too is our extension, following the second house.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "rule": "career.karaka.dasha-of-karaka@1",
+  "verse": "BPHS 32.34",
+  "runner": "timing",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.2 (PD 15.17; 32.34, 70.2b for Mercury): the Sun, Mercury, Jupiter and Saturn neither own nor occupy the 10th from Libra: 'kāraka period only'.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "ruleIds": ["career.karaka.dasha-of-karaka@1"],
+            "roles": [
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": true,
+            "caution": false
+          },
+          {
+            "level": "MD",
+            "lord": "Mercury",
+            "ruleIds": ["career.karaka.dasha-of-karaka@1"],
+            "roles": [
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": true,
+            "caution": false
+          },
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "ruleIds": ["career.karaka.dasha-of-karaka@1"],
+            "roles": [
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": true,
+            "caution": false
+          },
+          {
+            "level": "MD",
+            "lord": "Saturn",
+            "ruleIds": ["career.karaka.dasha-of-karaka@1"],
+            "roles": [
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": true,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Moon (10th lord) and Venus are not career kārakas: no kāraka line for them.",
+      "chart": {
+        "base": "career"
+      },
+      "expect": {
+        "absent": [
+          {
+            "level": "MD",
+            "lord": "Moon"
+          },
+          {
+            "level": "MD",
+            "lord": "Venus"
+          },
+          {
+            "level": "MD",
+            "lord": "Mars"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.3: Scorpio lagna, the Sun is 10th lord and kāraka: not kāraka-only.",
+      "chart": {
+        "base": "career",
+        "set": {},
+        "lagna": "Scorpio 10"
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Sun",
+            "ruleIds": [
+              "career.bhava.dasha-of-10th-lord-or-occupant@1",
+              "career.karaka.dasha-of-karaka@1"
+            ],
+            "roles": [
+              {
+                "activation": "owns",
+                "house": 10
+              },
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.dasha-of-karaka/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Section 10.3: Jupiter occupies the 10th (Cancer) and is a kāraka: not kāraka-only.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Cancer 5"
+        }
+      },
+      "expect": {
+        "windows": [
+          {
+            "level": "MD",
+            "lord": "Jupiter",
+            "ruleIds": [
+              "career.bhava.dasha-of-10th-lord-or-occupant@1",
+              "career.karaka.dasha-of-karaka@1"
+            ],
+            "roles": [
+              {
+                "activation": "occupies",
+                "house": 10
+              },
+              {
+                "activation": "karaka"
+              }
+            ],
+            "karakaOnly": false,
+            "caution": false
+          }
+        ]
+      }
+    }
+  ]
+}

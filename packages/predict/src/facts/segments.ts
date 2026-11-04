@@ -20,6 +20,7 @@ function allSeries(f: FactsSource): readonly (readonly TimeSegment<unknown>[])[]
   const out: (readonly TimeSegment<unknown>[])[] = [f.aspects, f.conjunctions, f.paksha];
   if (f.lagnaFrame) out.push(f.lagnaFrame);
   for (const g of GRAHAS) out.push(f.planets[g]);
+  if (f.vargas.D7) out.push(f.vargas.D7);
   if (f.vargas.D9) out.push(f.vargas.D9);
   if (f.vargas.D10) out.push(f.vargas.D10);
   return out;
@@ -30,7 +31,8 @@ export function snapshotAt(f: FactsSource, t: number): FactsSnapshot {
     Graha,
     PlanetFact
   >;
-  const vargas: { D9?: VargaChart; D10?: VargaChart } = {};
+  const vargas: { D7?: VargaChart; D9?: VargaChart; D10?: VargaChart } = {};
+  if (f.vargas.D7) vargas.D7 = valueAt(f.vargas.D7, t);
   if (f.vargas.D9) vargas.D9 = valueAt(f.vargas.D9, t);
   if (f.vargas.D10) vargas.D10 = valueAt(f.vargas.D10, t);
   return {

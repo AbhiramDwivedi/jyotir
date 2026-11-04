@@ -1,0 +1,165 @@
+{
+  "rule": "education.bhava.benefic-in-5th@1",
+  "verse": "BPHS 11.14, 11.6",
+  "runner": "rule",
+  "author": "independent agent (did not see rule code)",
+  "cases": [
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 11.14 a house joined by benefics prospers; 11.6 the 5th is the house of learning. Gemini lagna, so the 5th is Libra. Moon at Libra 12 is 27 degrees ahead of the Sun (Virgo 15), so waxing and benefic; Jupiter (Libra 8) and Venus (Libra 25) are natural benefics (BPHS 3.11). Three occupants, three supports matches in graha order. Mercury (Virgo, with the Sun) is outside Libra.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Virgo 15",
+          "Moon": "Libra 12",
+          "Mars": "Capricorn 10",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Libra 8",
+          "Venus": "Libra 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna, 5th = Libra. Occupants are the Sun, Mars and Saturn only, all malefic; malefics in the 5th give nothing (supports-only). Jupiter stands in Gemini and Venus in Virgo, both benefic but outside the 5th, so nothing fires.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 5",
+          "Moon": "Aries 10",
+          "Mars": "Libra 20",
+          "Mercury": "Virgo 25",
+          "Jupiter": "Gemini 10",
+          "Venus": "Virgo 20",
+          "Saturn": "Libra 28",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 3.11: Mercury is malefic when in the same sign as a malefic. Gemini lagna, 5th = Libra. Mercury (Libra 20) shares Libra with the Sun (Libra 10), so it is malefic and does not count. Jupiter at Virgo 29 is the last degree of the sign before the 5th and Venus (Scorpio 5) is the sign after, so neither occupies Libra. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Taurus 5",
+          "Mars": "Pisces 10",
+          "Mercury": "Libra 20",
+          "Jupiter": "Virgo 29",
+          "Venus": "Scorpio 5",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-4",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Spec 3.2: results are also read from the Moon. Moon in Aries, so the 5th from the Moon is Leo. Jupiter (Leo 5) is benefic; Mercury (Leo 5) shares Leo with no malefic (the Sun is in Cancer, Rahu in Virgo, Ketu in Pisces) so it stays benefic; both count. Venus (Gemini) is not in Leo. Libra lagna makes Aquarius the lagna-frame 5th, which is empty, so only this frame produces matches. The Moon is waning here (270 degrees from the Sun), irrelevant because the Moon is not in Leo.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Aries 10",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Leo 5",
+          "Jupiter": "Leo 5",
+          "Venus": "Gemini 20",
+          "Saturn": "Capricorn 10",
+          "Rahu": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          },
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-5",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is benefic only when waxing (BPHS 3.11). Gemini lagna, 5th = Libra. The Moon at Libra 5 is 340 degrees from the Sun (Libra 25), so waning and malefic: no support. Jupiter (Aries) and Venus (Virgo) are not in Libra. No match.",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Libra 25",
+          "Moon": "Libra 5",
+          "Mars": "Pisces 10",
+          "Mercury": "Virgo 25",
+          "Jupiter": "Aries 10",
+          "Venus": "Virgo 10",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.bhava.benefic-in-5th/independent-6",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "With no birth time the lagna frame is unavailable (spec 15.3 EDU-00), so the result is insufficient even though benefics stand in Libra.",
+      "chart": {
+        "lagna": null,
+        "planets": {
+          "Sun": "Virgo 15",
+          "Moon": "Libra 12",
+          "Mars": "Capricorn 10",
+          "Mercury": "Virgo 5",
+          "Jupiter": "Libra 8",
+          "Venus": "Libra 25",
+          "Saturn": "Taurus 10",
+          "Rahu": "Aries 10"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
