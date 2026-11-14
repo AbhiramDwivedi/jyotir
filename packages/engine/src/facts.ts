@@ -53,6 +53,16 @@ import {
   strengthExtension,
   type StrengthValue,
 } from './facts-extensions.js';
+import {
+  aprakashaExtension,
+  birthBphsExtension,
+  jaiminiExtension,
+  shodashavargaExtension,
+  type BirthBphsValue,
+  type JaiminiValue,
+  type ShodashavargaValue,
+} from './bphs-extensions.js';
+import type { AprakashaGrahas } from './special/aprakasha.js';
 import type { FactsExtension } from './uncertainty/extension.js';
 import { SampleError } from './uncertainty/sampler.js';
 import {
@@ -94,7 +104,23 @@ export type FullFacts = CoreFacts & {
   readonly panchang: Segmented<BirthPanchang>;
   readonly avakhada: Segmented<AvakhadaFacts>;
   readonly paksha: Segmented<Paksha>;
+  /** The BPHS coverage of group A (bphs-extensions.ts, docs/handoff/bphs-a.md). */
+  readonly bphs: BphsFacts;
 };
+
+/** Group A facts, each Segmented over the window (bphs-extensions.ts). */
+export interface BphsFacts {
+  /** The twelve vargas outside `vargas`, Vimshopaka and the shashtyamsha deities. */
+  readonly shodashavarga: Segmented<ShodashavargaValue>;
+  /** Chara karakas and karakamsha; arudha padas and argala when the time is known. */
+  readonly jaimini: Segmented<JaiminiValue>;
+  readonly aprakasha: Segmented<AprakashaGrahas>;
+  /**
+   * Bhava bala, avasthas, ishta/kashta, special lagnas, Gulika/Mandi and Ashtakavarga
+   * shodhana. Absent when the birth time is unknown (all need the lagna or the time of day).
+   */
+  readonly birth?: Segmented<BirthBphsValue>;
+}
 
 const fail = <T>(d: Diagnostic, ...more: Diagnostic[]): Result<T> => ({
   ok: false,
@@ -114,6 +140,12 @@ const FAMILY_PATHS = (f: FullFacts): [string, readonly unknown[]][] => [
   ['/panchang', f.panchang],
   ['/avakhada', f.avakhada],
   ['/paksha', f.paksha],
+  ['/bphs/shodashavarga', f.bphs.shodashavarga],
+  ['/bphs/jaimini', f.bphs.jaimini],
+  ['/bphs/aprakasha', f.bphs.aprakasha],
+  ...(f.bphs.birth === undefined
+    ? []
+    : [['/bphs/birth', f.bphs.birth] as [string, readonly unknown[]]]),
   ...(f.strength === undefined
     ? []
     : ([
@@ -175,10 +207,15 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     t0,
     t1,
   });
+  const place = { swe: deps.swe, lat: input.place.lat, lon: input.place.lon, t0, t1 };
   const builtins: readonly FactsExtension[] = [
     panchangExt,
     avakhadaExt,
     ...(timeKnown ? [strengthExt as FactsExtension] : []),
+    shodashavargaExtension(place),
+    jaiminiExtension(),
+    aprakashaExtension(),
+    ...(timeKnown ? [birthBphsExtension(place) as FactsExtension] : []),
   ];
   const allExtensions = [...builtins, ...extensions];
 
@@ -265,10 +302,20 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     panchang: panchangSegs,
     avakhada: avakhadaSegs,
     strength: strengthSegs,
+    shodashavarga: shodashavargaSegs,
+    jaimini: jaiminiSegs,
+    aprakasha: aprakashaSegs,
+    bphs: birthSegs,
     ...userExt
   } = extOut;
-  if (panchangSegs === undefined || avakhadaSegs === undefined) {
-    throw new Error('built-in panchang/avakhada extensions produced no segments');
+  if (
+    panchangSegs === undefined ||
+    avakhadaSegs === undefined ||
+    shodashavargaSegs === undefined ||
+    jaiminiSegs === undefined ||
+    aprakashaSegs === undefined
+  ) {
+    throw new Error('a built-in extension produced no segments');
   }
   const panchang = panchangSegs as Segmented<BirthPanchang>;
   const facts: FullFacts = {
@@ -305,6 +352,12 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
             ),
           },
         }),
+    bphs: {
+      shodashavarga: shodashavargaSegs as Segmented<ShodashavargaValue>,
+      jaimini: jaiminiSegs as Segmented<JaiminiValue>,
+      aprakasha: aprakashaSegs as Segmented<AprakashaGrahas>,
+      ...(birthSegs === undefined ? {} : { birth: birthSegs as Segmented<BirthBphsValue> }),
+    },
     extensions: userExt,
   };
 

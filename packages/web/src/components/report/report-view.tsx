@@ -30,6 +30,7 @@ import {
 } from '../../lib/report-model';
 import { LMT, type ShareV1 } from '../../lib/share-link';
 import { strengthModel } from '../../lib/strength-model';
+import { bphsModel } from '../../lib/bphs-model';
 import { ChartView, type ChartStyle } from '../chart/chart-view';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
@@ -39,6 +40,7 @@ import type { Zone } from '../../lib/dasha-view';
 import { HousesTable } from './houses-table';
 import { YearSection } from './year-section';
 import { StrengthSection } from './strength-section';
+import { BphsSection } from './bphs-section';
 import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
@@ -75,7 +77,7 @@ export function birthLine(share: ShareV1): string {
 }
 
 /**
- * The footer's version line: "Engine 0.5.0 · Content 0.4.1-r5 · Swiss Ephemeris ... · fingerprint
+ * The footer's version line: "Engine 0.6.0 · Content 0.4.1-r5 · Swiss Ephemeris ... · fingerprint
  * ...". The engine version is semver (ADR 0014); the content version is the report catalog's own
  * -rN series, shown without its "<locale>@" prefix, and only when readings were built.
  */
@@ -311,6 +313,8 @@ export function ReportView({
         {yogas ? <YogasSection yogas={yogas} /> : null}
 
         <StrengthSection model={strengthModel(facts, at)} />
+
+        <BphsSection model={bphsModel(facts, at)} />
 
         <Card>
           <CardHeader>

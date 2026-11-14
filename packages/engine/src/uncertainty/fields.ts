@@ -44,6 +44,12 @@ export interface FactField extends ScanField<number> {
   readonly kind: BoundaryKind;
   readonly point?: Point;
   label(k: Key): string;
+  /**
+   * True: the field's crossings segment only the families that depend on it and do not cut the
+   * elementary intervals whose midpoints represent the chart families (segment.ts), so adding
+   * the field leaves every other family's values unchanged (bphs-extensions.ts).
+   */
+  readonly ownSegmentsOnly?: true;
   /** Moves a crossing's bracket out of a numerical noise band (see retroField). */
   settle?(c: Crossing, t0: number, t1: number): Crossing;
 }
@@ -95,7 +101,7 @@ function vmaxOf(point: Point, ctx: FieldContext): number {
  * whose distance is `dist(lon)`. A bracket is change-free when the path
  * lon(a) -> boundary -> lon(b) is longer than the point can travel.
  */
-function positional(
+export function positional(
   ctx: FieldContext,
   point: Point,
   id: string,
@@ -122,7 +128,7 @@ function positional(
   };
 }
 
-const grid = (span: number) => (lon: number) => gridDistance(lon, span);
+export const grid = (span: number) => (lon: number) => gridDistance(lon, span);
 
 /** Circular distance (deg) from lon to the nearest of `points`. */
 function nearest(lon: number, points: readonly number[]): number {

@@ -19,6 +19,8 @@ import {
   SIGNS,
   SPEED_NOISE,
   avakhada,
+  baladi,
+  birthBphsExtension,
   computeChartFacts,
   computePanchang,
   computeFacts,
@@ -29,6 +31,7 @@ import {
   padaUnits,
   scanField,
   signIndex,
+  vargaSign,
   vimshottariBalance,
   type BirthInput,
   type BoundaryEvent,
@@ -43,6 +46,7 @@ import {
   type LocalClock,
   type ScanField,
   type Segmented,
+  type VargaId,
 } from '../src/index.js';
 import type { ExtensionInstant } from '../src/facts.js';
 import { strengthExtension } from '../src/facts-extensions.js';
@@ -308,6 +312,47 @@ function eventValue(
     }
     case 'moon-vashya':
       return avakhada(only(c.planets.Moon).lon).vashya;
+    case 'varga-sign': {
+      // the label names the varga ('D45 Capricorn'); the sign is recomputed from the chart facts
+      const v = e.from.split(' ')[0] as VargaId;
+      const lon = g === 'Lagna' ? only(c.lagnaFrame ?? []).lagna.lon : (p?.lon ?? 0);
+      return `${v} ${sign(vargaSign(v, lon))}`;
+    }
+    case 'chara-karaka': {
+      const lons = Object.fromEntries(
+        Object.entries(c.planets).map(([k, s]): [string, number] => [k, only(s).lon]),
+      ) as Record<Graha, number>;
+      return (['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'] as const)
+        .map((k) => ({ k, d: norm(lons[k]) % 30 }))
+        .sort((a, b) => b.d - a.d)
+        .map((x) => x.k)
+        .join(' > ');
+    }
+    case 'baladi':
+      return Object.entries(c.planets)
+        .map(([k, s]) => `${k} ${baladi(only(s).lon)}`)
+        .join(', ');
+    case 'bphs-day': {
+      // the extension's own evaluation (varaSunrise, specialLagnas, gulikaMandi), not the scan key
+      const ext = birthBphsExtension({ swe, lat: place.lat, lon: place.lon, t0: t, t1: t });
+      const v = unwrap(
+        ext.evaluate({
+          utcSec: t,
+          jdUt: julianDayUt(t),
+          chart: c,
+          swe,
+          profile: P,
+        } as unknown as ExtensionInstant),
+      );
+      const sl = v.specialLagnas;
+      const f = e.from;
+      if (f.startsWith('ghati lagna')) return `ghati lagna ${sign(signIndex(sl.ghati))}`;
+      if (f.startsWith('ghati ')) return `ghati ${String(Math.floor(v.ghatis))}`;
+      if (f.startsWith('bhava lagna')) return `bhava lagna ${sign(signIndex(sl.bhava))}`;
+      if (f.startsWith('hora lagna')) return `hora lagna ${sign(signIndex(sl.hora))}`;
+      if (f.endsWith(' part')) return v.gulikaMandi.night ? 'night part' : 'day part';
+      return v.period;
+    }
     case 'shadbala-minimum': {
       // The strength extension's own evaluation from the chart facts at t (not the scan's sampler).
       const ext = strengthExtension({ swe, lat: place.lat, lon: place.lon, t0: t, t1: t });

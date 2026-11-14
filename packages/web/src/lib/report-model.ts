@@ -15,7 +15,7 @@ import {
   type Period,
   type SignIndex,
   type TimeSegment,
-  type VargaId,
+  type CoreVargaId,
 } from '@jyotir/predict/src/api';
 
 export const SIGN_ABBR = [
@@ -130,7 +130,7 @@ export function utcToLocalIso(isoUtc: string, offsetSec: number): string {
 // ------------------------------------------------------------------ charts
 
 export interface ChartModel {
-  readonly varga: VargaId;
+  readonly varga: CoreVargaId;
   /** Absent for an unknown birth time. */
   readonly lagnaSign?: SignIndex;
   /** sign index -> labels in GRAHAS order, e.g. ["Ju", "Sa(R)"]. */
@@ -140,7 +140,7 @@ export interface ChartModel {
 }
 
 /** Chart contents at one instant (the D1 labels carry (R); D9/D10 labels do not, as in view.py). */
-export function chartModel(f: FullFacts, varga: VargaId, atUtc: string): ChartModel {
+export function chartModel(f: FullFacts, varga: CoreVargaId, atUtc: string): ChartModel {
   const vseg = f.vargas[varga];
   const v = vseg === undefined ? undefined : segmentAt(vseg, atUtc).value;
   const placements: Partial<Record<SignIndex, string[]>> = {};
@@ -278,6 +278,10 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
   vara: 'Weekday (vara)',
   'moon-vashya': 'Moon vashya',
   'shadbala-minimum': 'Shadbala minimum',
+  'varga-sign': 'divisional sign',
+  'bphs-day': 'Birth-day division',
+  baladi: 'Baladi avasthas',
+  'chara-karaka': 'Chara karaka order',
 };
 
 const GRAHA_PREFIXED = new Set<BoundaryKind>([
@@ -290,6 +294,7 @@ const GRAHA_PREFIXED = new Set<BoundaryKind>([
   'combustion',
   'dignity',
   'shadbala-minimum',
+  'varga-sign',
 ]);
 
 /** What changed, e.g. "Lagna", "Moon navamsa (D9) sign", "Mars nakshatra". */
@@ -305,10 +310,25 @@ export function describeEvent(e: BoundaryEvent, birthDate: string): string {
   return `${eventSubject(e)} changes from ${e.from} to ${e.to} at ${when}`;
 }
 
-/** Events worth listing: the ~100 'dasha-current' events of a long window are summarised instead. */
+/**
+ * Kinds summarised by a count instead of listed: the ~100 'dasha-current' events of a long
+ * window, and the frequent detail changes of the twelve extra vargas (a D60 sign of the lagna
+ * lasts about 2 minutes) and of the birth-day divisions (a ghati is 24 minutes).
+ */
+export const SUMMARISED_KINDS: ReadonlySet<BoundaryKind> = new Set<BoundaryKind>([
+  'dasha-current',
+  'varga-sign',
+  'bphs-day',
+]);
+
+/** Events worth listing (see SUMMARISED_KINDS). */
 export function listedEvents(f: FullFacts): BoundaryEvent[] {
-  return f.changes.filter((e) => e.kind !== 'dasha-current');
+  return f.changes.filter((e) => !SUMMARISED_KINDS.has(e.kind));
 }
+
+/** How many events of `kinds` the window holds. */
+export const countEvents = (f: FullFacts, kinds: readonly BoundaryKind[]): number =>
+  f.changes.filter((e) => kinds.includes(e.kind)).length;
 
 export interface LagnaSegment {
   readonly sign: string;
