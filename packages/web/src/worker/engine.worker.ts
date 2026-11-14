@@ -9,6 +9,7 @@ import type { WorkerRequest, WorkerResponse } from '../lib/engine-client';
 import { loadSweFrom } from './load-swe';
 import { readingFor } from './reading';
 import { transitsOrUndefined } from './safe-transits';
+import { yogasOrUndefined } from './safe-yogas';
 import { siteBase } from './site-base';
 
 interface WorkerScope {
@@ -44,12 +45,14 @@ scope.addEventListener('message', (e: MessageEvent<WorkerRequest>) => {
     .then(
       ({ result, transits }) => {
         const reading = result.ok ? readingFor(result.value, input) : undefined;
+        const yogas = result.ok ? yogasOrUndefined(result.value) : undefined;
         scope.postMessage({
           id,
           ok: true,
           result,
           ...(reading ? { reading } : {}),
           ...(transits ? { transits } : {}),
+          ...(yogas ? { yogas } : {}),
         } satisfies WorkerResponse);
       },
       (err: unknown) => {
