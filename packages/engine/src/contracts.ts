@@ -364,7 +364,7 @@ export type BoundaryKind =
   | 'yoga'
   | 'vara'
   | 'moon-vashya' // Avakhada Vashya group (sign edges and 15 deg Sagittarius / Capricorn)
-  | 'shadbala-minimum'; // PlanetShadbala.meetsMinimum of a graha (M5; not yet in docs/spec)
+  | 'shadbala-minimum'; // PlanetShadbala.meetsMinimum of a graha (M5)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {
@@ -390,7 +390,7 @@ export interface Facts {
   readonly avakhada: Segmented<Avakhada>;
   /**
    * M5 (docs/handoff/M5.md). Absent when the birth time is unknown (no lagna): the strength
-   * family is then 'insufficient'. docs/spec/contracts.ts still reads `never` here.
+   * family is then 'insufficient'. Mirrored in docs/spec/contracts.ts.
    */
   readonly strength?: StrengthFacts;
   readonly changes: readonly BoundaryEvent[]; // [] for exact time
