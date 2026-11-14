@@ -102,3 +102,104 @@ describe('Ashtakavarga hand-derived', () => {
     expect(moved.prastara.Sun.Lagna).toEqual([1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0]);
   });
 });
+
+/**
+ * BPHS 66 (Santhanam), the benefic places of each contributor in each graha's BAV, typed from
+ * the text (houses counted from the contributor, the contributor's own sign = 1). Order Sun,
+ * Moon, Mars, Mercury, Jupiter, Venus, Saturn, Lagna, as in ROW_COUNTS.
+ */
+const BPHS_66: Readonly<Record<keyof typeof TOTALS, readonly (readonly number[])[]>> = {
+  Sun: [
+    [1, 2, 4, 7, 8, 9, 10, 11],
+    [3, 6, 10, 11],
+    [1, 2, 4, 7, 8, 9, 10, 11],
+    [3, 5, 6, 9, 10, 11, 12],
+    [5, 6, 9, 11],
+    [6, 7, 12],
+    [1, 2, 4, 7, 8, 9, 10, 11],
+    [3, 4, 6, 10, 11, 12],
+  ],
+  Moon: [
+    [3, 6, 7, 8, 10, 11],
+    [1, 3, 6, 7, 10, 11],
+    [2, 3, 5, 6, 9, 10, 11],
+    [1, 3, 4, 5, 7, 8, 10, 11],
+    [1, 4, 7, 8, 10, 11, 12],
+    [3, 4, 5, 7, 9, 10, 11],
+    [3, 5, 6, 11],
+    [3, 6, 10, 11],
+  ],
+  Mars: [
+    [3, 5, 6, 10, 11],
+    [3, 6, 11],
+    [1, 2, 4, 7, 8, 10, 11],
+    [3, 5, 6, 11],
+    [6, 10, 11, 12],
+    [6, 8, 11, 12],
+    [1, 4, 7, 8, 9, 10, 11],
+    [1, 3, 6, 10, 11],
+  ],
+  Mercury: [
+    [5, 6, 9, 11, 12],
+    [2, 4, 6, 8, 10, 11],
+    [1, 2, 4, 7, 8, 9, 10, 11],
+    [1, 3, 5, 6, 9, 10, 11, 12],
+    [6, 8, 11, 12],
+    [1, 2, 3, 4, 5, 8, 9, 11],
+    [1, 2, 4, 7, 8, 9, 10, 11],
+    [1, 2, 4, 6, 8, 10, 11],
+  ],
+  Jupiter: [
+    [1, 2, 3, 4, 7, 8, 9, 10, 11],
+    [2, 5, 7, 9, 11],
+    [1, 2, 4, 7, 8, 10, 11],
+    [1, 2, 4, 5, 6, 9, 10, 11],
+    [1, 2, 3, 4, 7, 8, 10, 11],
+    [2, 5, 6, 9, 10, 11],
+    [3, 5, 6, 12],
+    [1, 2, 4, 5, 6, 7, 9, 10, 11],
+  ],
+  Venus: [
+    [8, 11, 12],
+    [1, 2, 3, 4, 5, 8, 9, 11, 12],
+    [3, 5, 6, 9, 11, 12],
+    [3, 5, 6, 9, 11],
+    [5, 8, 9, 10, 11],
+    [1, 2, 3, 4, 5, 8, 9, 10, 11],
+    [3, 4, 5, 8, 9, 10, 11],
+    [1, 2, 3, 4, 5, 8, 9, 11],
+  ],
+  Saturn: [
+    [1, 2, 4, 7, 8, 10, 11],
+    [3, 6, 11],
+    [3, 5, 6, 10, 11, 12],
+    [6, 8, 9, 10, 11, 12],
+    [5, 6, 11, 12],
+    [6, 11, 12],
+    [3, 5, 6, 11],
+    [1, 3, 4, 6, 10, 11],
+  ],
+};
+
+describe('BPHS 66 contributor rows, house by house (all 56)', () => {
+  it('the typed table matches the printed row counts', () => {
+    for (const g of Object.keys(TOTALS) as (keyof typeof TOTALS)[])
+      expect(BPHS_66[g].map((r) => r.length)).toEqual(ROW_COUNTS[g]);
+  });
+
+  // Contributors are spread over different signs, at two offsets, so the counting origin matters.
+  for (const g of Object.keys(TOTALS) as (keyof typeof TOTALS)[])
+    AV_CONTRIBUTORS.forEach((c, i) => {
+      it(`${g}'s BAV, row of ${c}`, () => {
+        for (const at of [0, 7]) {
+          const signs = Object.fromEntries(
+            AV_CONTRIBUTORS.map((x, j) => [x, ((at + j * 5) % 12) as SignIndex]),
+          ) as Record<AshtakavargaContributor, SignIndex>;
+          const from = signs[c];
+          const want = new Set((BPHS_66[g][i] ?? []).map((h) => (from + h - 1) % 12));
+          const expected = Array.from({ length: 12 }, (_, s) => (want.has(s) ? 1 : 0));
+          expect(ashtakavarga(signs).prastara[g][c]).toEqual(expected);
+        }
+      });
+    });
+});
