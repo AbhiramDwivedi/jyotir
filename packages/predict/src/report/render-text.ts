@@ -86,7 +86,10 @@ function placements(out: string[], p: PlacementsReport): void {
   if (p.careNote) out.push(p.careNote.text, '');
   for (const g of p.groups) {
     out.push(`### ${g.title.text}`);
-    for (const r of g.readings) out.push(`- ${r.placement.text}. ${r.text.text}`);
+    for (const r of g.readings) {
+      out.push(`- ${r.placement.text}. ${r.text.text}`);
+      for (const p of r.precedence ?? []) out.push(`  ${p.text}`);
+    }
     out.push('');
   }
   out.push(`▸ ${CHEVRON.sources}`);

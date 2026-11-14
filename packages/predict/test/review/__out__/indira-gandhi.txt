@@ -387,14 +387,14 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your first house in your seventh house. This placement is linked with a life of wide swings, from travel and modest means to detachment or high standing.
 - The ruler of your second house in your fifth house. Wealth tends to come to you, and your children are read as careful earners and savers too.
 - The ruler of your third house in your fifth house. Children and good qualities tend to be yours.
-- The ruler of your fourth house in your sixth house. Your mother's care and home comforts may give less ease. A quick temper may need care.
+- The ruler of your fourth house in your sixth house. Your mother's care and home comforts may give less ease. You may be quick to anger.
 - The ruler of your fifth house in your second house. You tend to have several children and good wealth. You are read as a support to your family, with a good name.
 - The ruler of your sixth house in your eleventh house. Wealth may come through dealings with rivals, and you are read as brave and respected. Joy from children may come less easily.
 - The ruler of your seventh house in your first house. You tend to be clever but impatient. Your health may need some care.
 - The ruler of your eighth house in your first house. You may be inclined to question religious teachers and received belief.
 - The ruler of your ninth house in your eleventh house. Wealth tends to grow steadily. You are read as devoted to your elders and teachers, and of good character.
 - The ruler of your tenth house in your second house. You tend to be wealthy and generous, with good qualities. Those in authority may honour you, and your father is read as a source of happiness.
-- The ruler of your eleventh house in your sixth house. Your health may need looking after. You may move about a good deal, and rivals may trouble you. A hard edge in your thinking may need softening.
+- The ruler of your eleventh house in your sixth house. Your health may need looking after. You may move about a good deal, and rivals may trouble you. Your thinking may have a hard edge.
 - The ruler of your twelfth house in your fifth house. Children and learning may come less easily, and spending on a child's behalf may be heavy. Pilgrimage may draw you.
 
 ### Readings for a woman’s chart
@@ -442,4 +442,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Saturn rules your seventh house, or the seventh house of your navamsa: BPHS 80.24
 - Only benefics in your seventh house: BPHS 80.19
 
-Content en@0.4.1-r7; as of 1940-01-01.
+Content en@0.4.1-r8; as of 1940-01-01.

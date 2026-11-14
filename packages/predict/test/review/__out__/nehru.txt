@@ -330,10 +330,13 @@ What the classical texts say of each placement in your chart, one at a time. The
 - Jupiter in Sagittarius. With Jupiter in Sagittarius, you tend to rise to high office as a leader or an adviser. Otherwise great wealth may come to you.
 - Venus in Libra. With Venus in Libra, you tend to gain wealth through your own ability and intelligence. You may be fearless and well known, valued by those in power and by your relatives.
 - Saturn in Leo. With Saturn in Leo, you may carry heavy burdens and meet sorrow, and respect may be slow to come. Children may be few.
+  Your overall reading for personality and constitution weighs this placement with the rest of your chart, so it takes precedence.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 
 ### Planets in houses
 - The Sun in your fifth house. The Sun here gives a sharp intelligence and a liking for travel through wild country. Comfort and money may be harder to come by, with difficulty or delay in having children.
-- The Moon in your first house. A waxing Moon here is linked with a sturdy constitution, courage and wealth. A waning Moon asks more care in these same matters.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+- The Moon in your first house. A waxing Moon here is linked with a sturdy constitution, courage and wealth. A waning Moon gives less of them.
 - Mars in your third house. Mars here is linked with courage, good qualities and wealth, with contentment, though brothers may be few.
 - Mercury in your fourth house. Mercury here is linked with learning and witty speech, with friends, land, wealth and comfort.
 - Jupiter in your sixth house. Jupiter here is linked with success over rivals and skill with mantras, though low drive and slights may follow.
@@ -351,7 +354,7 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your sixth house in your sixth house. Relatives may be at odds with you, while friendships outside the family tend to thrive. Happiness and wealth are read as moderate.
 - The ruler of your seventh house in your second house. Wealth may come to you through your spouse. You are inclined to put things off.
 - The ruler of your eighth house in your second house. Savings may build slowly, and money once lost tends to be hard to recover.
-- The ruler of your ninth house in your sixth house. Fortune may come in smaller measure, and ties with maternal uncles may give less joy. Opposition from rivals may ask for resilience.
+- The ruler of your ninth house in your sixth house. Fortune may come in smaller measure, and ties with maternal uncles may give less joy. Rivals may oppose you.
 - The ruler of your tenth house in your third house. Brothers and sisters and those who work with you tend to bring happiness. You are read as brave and well spoken, and devoted to truth.
 - The ruler of your eleventh house in your fourth house. Gains may come through your mother's family. Pilgrimage may draw you, and home and land are read as sources of happiness.
 - The ruler of your twelfth house in your fourth house. Your mother's care may give less ease. Land, vehicles and property may bring steady costs.
@@ -389,4 +392,4 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your fourth house: BPHS 24.136
 
-Content en@0.4.1-r7; as of 1910-01-01.
+Content en@0.4.1-r8; as of 1910-01-01.

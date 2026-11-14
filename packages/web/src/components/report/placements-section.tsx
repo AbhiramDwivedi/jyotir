@@ -8,6 +8,15 @@ function Reading({ r }: { r: PlacementReading }) {
     <li className="flex flex-col gap-1 py-3" data-testid="placement-reading" data-placement={r.id}>
       <h4 className="font-semibold">{r.placement.text}</h4>
       <p className="text-sm">{r.text.text}</p>
+      {(r.precedence ?? []).map((p) => (
+        <p
+          key={p.text}
+          className="text-sm text-muted-foreground"
+          data-testid="placement-precedence"
+        >
+          {p.text}
+        </p>
+      ))}
       <p className="text-xs text-muted-foreground" data-testid="placement-source">
         {t('yogas.source', { text: r.source.text, locator: r.source.locator })}
         {r.source.locatorChecked ? null : (

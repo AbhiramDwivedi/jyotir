@@ -422,9 +422,11 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Jupiter in Aquarius. With Jupiter in Aquarius, you tend to be won over by kind words and to keep loyal friends. Your wealth may wax and wane.
 - Venus in Scorpio. With Venus in Scorpio, money and your standing in your family may be hard to keep.
 - Saturn in Gemini. With Saturn in Gemini, you may rise to a post of authority as an officer. Sorrow, tight money and few children may be tendencies to meet.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 
 ### Planets in houses
 - The Sun in your twelfth house. The Sun here is linked with strained ties with your father and with tight money. It is also linked with difficulty or delay in having children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 - Mars in your twelfth house. Mars here is linked with a harsh streak and a habit of speaking ill of others. Marriage may come late or not at all.
 - Mercury in your twelfth house. Mercury here is linked with unhappiness, slights and learning that is hard to gain, with a harsh streak and low drive.
 - Jupiter in your third house. Jupiter here is linked with a renowned brother or sister, along with thrift and slights from others.
@@ -439,12 +441,13 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your third house in your seventh house. You may find work in public or government service. Early years may be harder, and later life tends to be happier.
 - The ruler of your fourth house in your third house. You tend to be brave and generous, with good health and helpers around you. Wealth is read as coming through your own effort.
 - The ruler of your fifth house in your twelfth house. Joy from children may come less easily, and a child may come into your life through adoption.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 - The ruler of your sixth house in your twelfth house. Money may go on indulgence, so spending asks for care. You may find yourself at odds with learned people.
 - The ruler of your seventh house in your twelfth house. Money may be tight, and you may be careful with it, while your spouse is more free with spending. Work with cloth or clothing may support you.
 - The ruler of your ninth house in your twelfth house. Fortune may come in smaller measure. Money tends to go on worthy causes and on hospitality, which can leave you short at times.
 - The ruler of your tenth house in your twelfth house. Expenses may arise through official or government matters, and rivals may cause worry. You are read as clever, though prone to anxiety.
 - The ruler of your eleventh house in your twelfth house. Money tends to go on good causes. You may mix freely with people from outside your own circle.
-- The ruler of your twelfth house in your twelfth house. Spending may run high, and bodily comfort may be harder to keep, so look after your health. A quick temper may need care.
+- The ruler of your twelfth house in your twelfth house. Spending may run high, and bodily comfort may be harder to keep, so look after your health. You may be quick to anger.
 
 ▸ Sources
 - Lunar day (tithi) of your birth: Chaturthi: Jatakabharanam tithiphala 4
@@ -477,4 +480,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your twelfth house: BPHS 24.132
 - The ruler of your twelfth house in your twelfth house: BPHS 24.144
 
-Content en@0.4.1-r7; as of 2026-10-20.
+Content en@0.4.1-r8; as of 2026-10-20.

@@ -7,6 +7,7 @@
  */
 import type { Panchang, Segmented } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
+import { withDomains } from './domains.js';
 import { describeGrahaInHouse } from './graha-in-house.js';
 import type { GrahaInHouseId } from './graha-in-house.js';
 import { describeGrahaInSign } from './graha-in-sign.js';
@@ -19,7 +20,12 @@ import { describeStriJataka } from './stri-jataka.js';
 import type { StriJatakaId } from './stri-jataka.js';
 import type { DescriptiveEntry } from './types.js';
 
-export type { DescriptiveEntry, DescriptiveSource, DescriptiveText } from './types.js';
+export type {
+  DescriptiveEntry,
+  DescriptiveLean,
+  DescriptiveSource,
+  DescriptiveText,
+} from './types.js';
 export type { GrahaInHouseId, GrahaInSignId, LordInHouseId, PanchangBirthId, StriJatakaId };
 
 /** The modules in the order the report shows them. */
@@ -50,7 +56,8 @@ export interface DescribeOptions {
 /**
  * Every descriptive reading of the chart. `facts` supplies the panchang over the birth-time
  * window (FullFacts.panchang; without it there are no panchang readings); `view` is one
- * segment of the window, which the other four modules read.
+ * segment of the window, which the other four modules read. Each entry carries the report
+ * domains its text speaks to (domains.ts, ADR 0033).
  */
 export function describeChart(
   facts: { readonly panchang?: Segmented<Panchang> | undefined },
@@ -58,10 +65,12 @@ export function describeChart(
   opts: DescribeOptions = {},
 ): DescriptiveReadings {
   return {
-    panchangBirth: facts.panchang ? describePanchangBirth({ panchang: facts.panchang }) : [],
-    grahaInSign: describeGrahaInSign(view),
-    grahaInHouse: describeGrahaInHouse(view),
-    lordInHouse: describeLordInHouse(view),
-    striJataka: opts.gender === 'female' ? describeStriJataka(view) : [],
+    panchangBirth: withDomains(
+      facts.panchang ? describePanchangBirth({ panchang: facts.panchang }) : [],
+    ),
+    grahaInSign: withDomains(describeGrahaInSign(view)),
+    grahaInHouse: withDomains(describeGrahaInHouse(view)),
+    lordInHouse: withDomains(describeLordInHouse(view)),
+    striJataka: withDomains(opts.gender === 'female' ? describeStriJataka(view) : []),
   };
 }

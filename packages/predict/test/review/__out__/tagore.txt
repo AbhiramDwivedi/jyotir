@@ -351,22 +351,26 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Jupiter in Cancer. With Jupiter in Cancer, you tend to be intelligent and influential, with wealth, children and a happy married life.
 - Venus in Aries. With Venus in Aries, money and your standing in your family may be hard to keep.
 - Saturn in Leo. With Saturn in Leo, you may carry heavy burdens and meet sorrow, and respect may be slow to come. Children may be few.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 
 ### Planets in houses
 - The Sun in your second house. The Sun here tends to make learning and savings slower to build. Your speech may come haltingly, and modesty may not come easily.
-- The Moon in your first house. A waxing Moon here is linked with a sturdy constitution, courage and wealth. A waning Moon asks more care in these same matters.
+  Your overall reading for education weighs this placement with the rest of your chart, so it takes precedence.
+- The Moon in your first house. A waxing Moon here is linked with a sturdy constitution, courage and wealth. A waning Moon gives less of them.
 - Mars in your fourth house. Mars here makes home comforts, land, vehicles and friendships harder to keep.
 - Mercury in your second house. Mercury here is linked with wealth earned by your own talents, with a gift for poetry and pleasing, honest speech.
 - Jupiter in your fifth house. Jupiter here is linked with intelligence and a place as adviser to those in power, with some worry over children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 - Venus in your second house. Venus here gives a gift for poetry and wealth of many kinds.
 - Saturn in your sixth house. Saturn here is linked with wealth, self-respect and a stubborn streak, though rivals may prevail at times.
 - Rahu in your tenth house. Rahu here is linked with fame and fearlessness, with work in other people's affairs and few children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
 - Ketu in your fourth house. Ketu here makes land, vehicles and comfort hard to keep, and is linked with a life away from your homeland.
 
 ### House rulers
 - The ruler of your first house in your fifth house. Happiness from children is read as moderate. You tend to be proud and quick to anger, yet favoured by those in authority.
 - The ruler of your second house in your fourth house. Prosperity of many kinds tends to come to you. With Jupiter joining it in a strong sign, your standing can rise very high.
-- The ruler of your third house in your second house. Your ventures may stay small, and courage may come less readily. Contentment may ask more effort, along with a check on envy of what others have.
+- The ruler of your third house in your second house. Your ventures may stay small, and courage may come less readily. Contentment may come less easily, and you may envy what others have.
 - The ruler of your fourth house in your second house. You tend to enjoy life's pleasures and to have wealth and family around you. You are read as brave and shrewd, and held in respect.
 - The ruler of your fifth house in your first house. You tend to be learned, and children are read as a source of happiness. You may be careful with money to a fault.
 - The ruler of your sixth house in your second house. You tend to be brave and well spoken, with standing in your family. You may live far from home, devoted to your own work.
@@ -374,8 +378,9 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eighth house in your second house. Savings may build slowly, and money once lost tends to be hard to recover.
 - The ruler of your ninth house in your fourth house. Home and vehicles tend to bring you happiness, with wealth of many kinds. You are read as devoted to your mother.
 - The ruler of your tenth house in your fifth house. You tend to be widely learned and cheerful. Wealth and children are read as well supported.
-- The ruler of your eleventh house in your sixth house. Your health may need looking after. You may move about a good deal, and rivals may trouble you. A hard edge in your thinking may need softening.
-- The ruler of your twelfth house in your sixth house. Ties with your own people may be strained, and a quick temper may need care. Contentment may ask more effort.
+- The ruler of your eleventh house in your sixth house. Your health may need looking after. You may move about a good deal, and rivals may trouble you. Your thinking may have a hard edge.
+  Your overall reading for health weighs this placement with the rest of your chart, so it takes precedence.
+- The ruler of your twelfth house in your sixth house. Ties with your own people may be strained, and you may be quick to anger. Contentment may come less easily.
 
 ▸ Sources
 - Lunar day (tithi) of your birth: Trayodashi: Jatakabharanam tithiphala 13
@@ -410,4 +415,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your sixth house: BPHS 24.126
 - The ruler of your twelfth house in your sixth house: BPHS 24.138
 
-Content en@0.4.1-r7; as of 1880-01-01.
+Content en@0.4.1-r8; as of 1880-01-01.

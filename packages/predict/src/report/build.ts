@@ -30,6 +30,7 @@ import { countedUnderKey, evaluateDomain } from '../domain/evaluate.js';
 import { describeChart, DESCRIPTIVE_MODULES } from '../descriptive/index.js';
 import type {
   DescriptiveEntry,
+  DescriptiveLean,
   DescriptiveModule,
   DescriptiveReadings,
   DescriptiveSource,
@@ -205,6 +206,11 @@ export interface PlacementReading {
   /** Technical layer: the verse, as the yogas show theirs. */
   readonly source: DescriptiveSource;
   readonly sourceText: Text;
+  /**
+   * ADR 0033: one label.placements.precedence line per domain whose verdict this reading's
+   * direction disagrees with, shown right after the reading; absent when none disagrees.
+   */
+  readonly precedence?: readonly Text[];
 }
 
 export interface PlacementGroup {
@@ -1233,15 +1239,42 @@ function placementText(cat: Catalog, module: DescriptiveModule, id: string): Tex
 /** Health is mentioned in the reading's text: the section then carries the health care note. */
 const MENTIONS_HEALTH = /\bhealth\b/i;
 
+/** The domain states each reading direction disagrees with (ADR 0033). */
+const DISAGREES: Readonly<Record<DescriptiveLean['direction'], readonly DomainState[]>> = {
+  supportive: ['challenging', 'leans-challenging'],
+  challenging: ['favourable', 'leans-favourable'],
+};
+
+/**
+ * ADR 0033: a reading never stands flat against its domain's verdict. For each domain whose
+ * verdict (at the stated instant) the reading's direction disagrees with, one line saying the
+ * domain reading weighs more of the chart and takes precedence (decision-tables section 4: only
+ * the decision table combines the evidence, and one placement is one input to it).
+ */
+function precedenceLines(
+  cat: Catalog,
+  e: DescriptiveEntry,
+  verdicts: ReadonlyMap<Domain, DomainState>,
+): readonly Text[] {
+  return (e.domains ?? []).flatMap((l) => {
+    const state = verdicts.get(l.domain);
+    return state !== undefined && DISAGREES[l.direction].includes(state)
+      ? [render(cat, 'label.placements.precedence', { domain: l.domain })]
+      : [];
+  });
+}
+
 /**
  * The descriptive readings over the birth-time window: describeChart on every segment, keeping
- * the readings every segment gives (in the stated instant's order).
+ * the readings every segment gives (in the stated instant's order). `verdicts` holds each
+ * domain's state at the stated instant, for the precedence lines.
  */
 export function placementsReport(
   cat: Catalog,
   facts: ReportFacts,
   gender: ReportOptions['gender'],
   statedMs: number,
+  verdicts: ReadonlyMap<Domain, DomainState> = new Map(),
 ): PlacementsReport {
   const opts = { gender };
   const stated = describeChart(facts, factsView(snapshotAt(facts, statedMs)), opts);
@@ -1261,17 +1294,21 @@ export function placementsReport(
     groups.push({
       module,
       title: render(cat, 'label.placements.group', { module }),
-      readings: kept.map((e) => ({
-        id: e.id,
-        placement: placementText(cat, module, e.id),
-        text: render(cat, e.id),
-        source: e.source,
-        sourceText: render(cat, 'label.placements.source', {
-          text: e.source.text,
-          locator: e.source.locator,
-          checked: e.source.locatorChecked ? 'yes' : 'no',
-        }),
-      })),
+      readings: kept.map((e) => {
+        const precedence = precedenceLines(cat, e, verdicts);
+        return {
+          id: e.id,
+          placement: placementText(cat, module, e.id),
+          text: render(cat, e.id),
+          source: e.source,
+          sourceText: render(cat, 'label.placements.source', {
+            text: e.source.text,
+            locator: e.source.locator,
+            checked: e.source.locatorChecked ? 'yes' : 'no',
+          }),
+          ...(precedence.length > 0 ? { precedence } : {}),
+        };
+      }),
     });
   }
   const health = groups.some((g) => g.readings.some((r) => MENTIONS_HEALTH.test(r.text.text)));
@@ -1885,7 +1922,13 @@ export function buildReport(
       timing: timingReports,
       popular: mangal.match ? [mangal.match] : [],
       popularBlock,
-      placements: placementsReport(cat, facts, options.gender, statedMs),
+      placements: placementsReport(
+        cat,
+        facts,
+        options.gender,
+        statedMs,
+        new Map(glossedDomains.map((d) => [d.domain, d.state])),
+      ),
       glossary: usedGlossary(contentLocale, glossedDomains, timingReports, popularBlock),
       diagnostics,
     },

@@ -395,7 +395,7 @@ What the classical texts say of each placement in your chart, one at a time. The
 - Venus in your eighth house. Venus here is linked with wealth and authority over land.
 - Saturn in your ninth house. Saturn here makes fortune, wealth and religious merit slow to come. It is also linked with difficulty or delay in having children.
 - Rahu in your fourth house. Rahu here is linked with friends and passing happiness, though poor judgement may bring sorrow to those around you.
-- Ketu in your tenth house. Ketu here is linked with energy, boldness and wide renown.
+- Ketu in your tenth house. Ketu here is linked with energy, boldness and wide renown, though good works may meet obstacles.
 
 ### House rulers
 - The ruler of your first house in your seventh house. This placement is linked with a life of wide swings, from travel and modest means to detachment or high standing.
@@ -444,4 +444,4 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your eighth house: BPHS 24.140
 
-Content en@0.4.1-r7; as of 2026-10-20.
+Content en@0.4.1-r8; as of 2026-10-20.

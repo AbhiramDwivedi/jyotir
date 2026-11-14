@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r7",
+  "contentVersion": "0.4.1-r8",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -294,6 +294,12 @@
     {
       "id": "label.placements.sources",
       "text": "Sources",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.precedence",
+      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so it takes precedence.",
       "status": "draft",
       "sourceRefs": []
     },
