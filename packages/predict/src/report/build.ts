@@ -128,6 +128,11 @@ export interface DomainReport extends DomainVerdict {
   readonly timeSensitiveInputs?: readonly Text[];
   /** Set when the Moon frame merged into the lagna frame. */
   readonly mergeNote?: Text;
+  /**
+   * The domain's fixed note (`label.careNote.<domain>`), shown once with the plain reading;
+   * set when the spec asks for it (health: tendencies, what the reader can do, see a doctor).
+   */
+  readonly careNote?: Text;
   readonly families: readonly FamilyReport[];
 }
 
@@ -1032,6 +1037,23 @@ export function whenLines(
   const current = items.filter(isCurrent);
   const next = items.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
+  const yearOf = (ms: number): number => new Date(ms).getUTCFullYear();
+  // A stretch asking for care names the easier time after it only when the lines show one: it
+  // sits inside a supported stretch that runs on past it, or the next stretch, starting by the
+  // year it ends, reads as supported. Otherwise nothing is said.
+  const easeAt = (x: Item): { ms: number; approx: boolean } | undefined => {
+    if (x.direction !== 'afflicts') return undefined;
+    if (x.within) {
+      const outer = items.find((o) => !o.within && o.start <= x.start && x.end <= o.end);
+      return outer?.direction === 'supports' && outer.end > x.end
+        ? { ms: x.end, approx: x.approx || outer.approx }
+        : undefined;
+    }
+    const after = items.find((y) => !y.within && y.start >= x.end);
+    return after?.direction === 'supports' && yearOf(after.start) <= yearOf(x.end)
+      ? { ms: after.start, approx: x.approx || after.approx }
+      : undefined;
+  };
   return items.map((x) => {
     const { start, end } = whenRange(
       new Date(x.start).toISOString(),
@@ -1039,6 +1061,8 @@ export function whenLines(
       dates,
       !x.approx,
     );
+    const ease = easeAt(x);
+    const easeIso = ease ? new Date(ease.ms).toISOString() : '';
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
@@ -1048,6 +1072,8 @@ export function whenLines(
         within: x.within ? 'yes' : 'no',
         direction: x.direction,
         approx: x.approx ? 'yes' : 'no',
+        ease: ease ? 'yes' : 'no',
+        easeFrom: ease ? whenRange(easeIso, easeIso, dates, !ease.approx).start : '',
       }),
       startUtc: new Date(x.start).toISOString(),
       endUtc: new Date(x.end).toISOString(),
@@ -1472,6 +1498,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
   add(d.summary);
   add(d.mergeNote);
   add(d.timeNeeded);
+  add(d.careNote);
   for (const f of d.families) {
     const { deciding, more } = familyLineOrder(f);
     deciding.forEach((l) => run.push(l.text));
@@ -1487,6 +1514,7 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     ...(d.timeSensitiveInputs ? { timeSensitiveInputs: d.timeSensitiveInputs.map(at) } : {}),
     ...(d.mergeNote ? { mergeNote: at(d.mergeNote) } : {}),
     ...(d.timeNeeded ? { timeNeeded: at(d.timeNeeded) } : {}),
+    ...(d.careNote ? { careNote: at(d.careNote) } : {}),
     families: d.families.map((f) => ({
       ...f,
       lines: f.lines.map((l) => ({ ...l, text: at(l.text) })),
@@ -1527,6 +1555,7 @@ function usedGlossary(
       x.summary,
       x.mergeNote,
       x.timeNeeded,
+      x.careNote,
     ].forEach(note);
     for (const f of x.families) {
       f.lines.forEach((l) => {
@@ -1662,6 +1691,7 @@ export function buildReport(
       ...(v.families.some((f) => f.mergedFrames.includes('moon'))
         ? { mergeNote: render(cat, 'label.mergeNote') }
         : {}),
+      ...(spec.report.careNote ? { careNote: render(cat, `label.careNote.${spec.domain}`) } : {}),
       families,
     });
   }

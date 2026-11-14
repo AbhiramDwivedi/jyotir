@@ -55,6 +55,7 @@ function domain(out: string[], d: DomainReport, timing: readonly TimingReport[])
   if (d.timeSensitive) out.push(d.timeSensitive.text);
   for (const t of d.timeSensitiveInputs ?? []) out.push(t.text);
   out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
+  if (d.careNote) out.push(d.careNote.text, '');
   for (const t of timing) if (t.domain === d.domain) when(out, t);
   out.push(`▸ ${CHEVRON.why}`);
   out.push(`Overall: ${d.stateLabel.text}.`, '', d.summary.text, '');
