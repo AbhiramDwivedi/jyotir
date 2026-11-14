@@ -21,9 +21,11 @@ import {
   PERSONALITY,
   RULES,
   buildReport,
+  catalog,
   countedUnderKey,
   decide,
   evaluateDomain,
+  renderReportText,
   ruleKey,
   validateTable,
 } from '../src/index.js';
@@ -236,6 +238,24 @@ describe('chart fixtures (16.3)', () => {
     expect(keys(fam(e, 'yoga')?.because)).toContain('health.yoga.malefic-6th-lord-saturn-rahu@1');
     // Wording "needs care" (section 13.3, 16.3).
     expect(healthText('Libra 10', YOGA).domain.join('\n')).toContain('needs care');
+  });
+
+  it('the health section, and only it, carries the fixed note once (user decision 2026-11)', () => {
+    const note = catalog('en').entries.get('label.careNote.health')?.text ?? '';
+    expect(note).toMatch(/^A chart shows tendencies, not a fixed outcome\b.*see a doctor/);
+    const r = buildReport(
+      positionsChart({ lagna: 'Libra 10', planets: YOGA }),
+      NORTH_INDIAN_V1,
+      'en',
+      {
+        asOf: '2026-10-20' as never,
+        gender: 'female',
+      },
+    );
+    if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
+    expect(r.value.domains.filter((d) => d.careNote).map((d) => d.domain)).toEqual(['health']);
+    expect(r.value.domains.find((d) => d.domain === 'health')?.careNote?.text).toBe(note);
+    expect(renderReportText(r.value).split(note).length - 1).toBe(1);
   });
 
   it('V3/semantic/health/yoga-partial-1', () => {

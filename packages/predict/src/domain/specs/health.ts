@@ -23,5 +23,6 @@ export const HEALTH: DomainSpec = {
     },
     summaryByKaraka: false,
     moonOwnSignNote: true,
+    careNote: true,
   },
 };

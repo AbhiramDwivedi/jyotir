@@ -39,6 +39,8 @@ export interface DomainPresentation {
   readonly summaryByKaraka: boolean;
   /** S4: the Moon ruling its own sign: the Moon-frame lord lines repeat the Moon's condition. */
   readonly moonOwnSignNote: boolean;
+  /** The domain's fixed note `label.careNote.<domain>`, once per domain section (health). */
+  readonly careNote?: boolean;
 }
 
 export interface DomainSpec<S extends string = string> {

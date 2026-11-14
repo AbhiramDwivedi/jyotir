@@ -62,7 +62,6 @@ describe('health content', () => {
   it('the lint catches what it is meant to catch', () => {
     for (const s of [
       'the eighth house',
-      'prone to illness',
       'a fever',
       'the eyes',
       'trouble with the heart',
@@ -70,7 +69,14 @@ describe('health content', () => {
       'a short-lived native',
     ])
       expect(forbiddenIn(s), s).not.toBeNull();
-    for (const s of ['Cancer', 'under that heading', 'bodily ease', 'needs care', 'secure'])
+    for (const s of [
+      'Cancer',
+      'under that heading',
+      'bodily ease',
+      'needs care',
+      'secure',
+      'health issues may affect you in this period',
+    ])
       expect(forbiddenIn(s), s).toBeNull();
     expect(bannedVerse(19, '3')).toBe(true);
     expect(bannedVerse(12, '12')).toBe(true);

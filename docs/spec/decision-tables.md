@@ -700,7 +700,7 @@ Frames: L = lagna, M = Moon. 2L, 11L = the 2nd and 11th lords. All base facts in
 
 One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). The kāraka is **the Sun** (32.34 for the 1st; 70.1 *śakti*, strength, read as bodily vigour [uncertain]). Frames: lagna, Moon; the yoga input in the lagna frame only. No varga input.
 
-**Scope (binding).** Tendencies only, worded as "bodily ease" or "needs care". No disease names, body parts, death, longevity or the 8th house; the `research-M6a-verses.md` §8 list is binding, and period lines never name the 8th (§10.2). The 6th house and lord are used only inside the 17.13b-14a yoga; Mars and Jupiter's 70.3a *dehapuṣṭi* are **not used** (OQ-DT-15).
+**Scope (binding).** Tendencies only, in plain, warm words ("good health", "health issues may affect you", "a period to look after your health"), with the fixed care note on every health section (STYLE.md §2, the user's decision of 2026-11). No disease names, body parts, severity, recovery times, death, longevity or the 8th house; the `research-M6a-verses.md` §8 list is binding, and period lines never name the 8th (§10.2). The 6th house and lord are used only inside the 17.13b-14a yoga; Mars and Jupiter's 70.3a *dehapuṣṭi* are **not used** (OQ-DT-15).
 
 **How health differs from personality (§7).** Both judge the 1st, so health reads personality's lagna conditions through **twin rules** (§2.5): `health.*` rules built from the same factories as the personality rules, with their own ids and reader text. The differences:
 1. B has the twins `health.bhava.benefic-in-1st@1` (12.4b's health clause only), `health.bhava.benefic-aspects-1st@1` and `health.bhava.malefic-aspects-1st-without-benefic@1`, and adds `health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2` for 12.3. `personality.bhava.malefic-in-1st@1` has **no** twin: it cites 12.4a (looks) and does not test 12.3's *śubhadṛṣṭivihīne*. One malefic gives one finding: the 12.3 rule states only a malefic **joining** the 1st with no benefic aspecting it, and a malefic **aspecting** the 1st is stated only by the twin `health.bhava.malefic-aspects-1st-without-benefic@1` (§13.2).
@@ -714,7 +714,7 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 | Ref | Sanskrit (normalised) | Translation |
 |---|---|---|
 | BPHS 11.2 | (see §7.1) | The 1st: the body (*deha*) and its ease |
-| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the L twins for health (§2.5); 12.2b is Y. Softened to "needs care" and "bodily ease" |
+| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the L twins for health (§2.5); 12.2b is Y. Rendered plainly ("health issues may affect you", "good health"), never a named disease (STYLE.md §2) |
 | BPHS 12.3 | लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥ | "The lagna or the Moon aspected or joined by cruel grahas, with no benefic aspect: the being has no bodily ease." |
 | BPHS 12.4b | (see §7.1) | The lagna joined or aspected by benefics: bodily ease. Health clause only; 12.4a (looks) is not used |
 | BPHS 12.6 | लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते । कीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः ॥ | "The lagna lord in a movable sign aspected by benefics: famous, prosperous, a great enjoyer, with bodily ease." Only the last clause is used |
@@ -771,11 +771,11 @@ Aspects on Sagittarius (graha drishti, `north-indian.ts`): Mars from Aries casts
 | K (Sun) | exalted: supports | exalted: (Sun, dignity), as L's match (the Sun as Moon-frame lord): moved to `countedUnder` | lagna favourable, Moon n/a → **favourable** |
 | Y | Jupiter 1st, Venus and Mercury 4th, all kendras: supports. A combination, so it stays (§2.2 item 3). 17.13b-14a: Rahu in the 6th, but the 6th lord Venus has no malefic with it, and Saturn is not with Rahu | (lagna frame only) | **favourable** |
 
-**Row fired.** HLT-02 → **favourable**, "bodily ease". *Contrast:* move Venus to Aquarius (3rd). Y benefics fails (Venus not in a kendra or trikoṇa); Y is n/a. HLT-02 fails, HLT-98 fires (leans-favourable), while PER-02 still fires for personality (L favourable, B favourable, K favourable). This is the intended difference.
+**Row fired.** HLT-02 → **favourable**, "good health". *Contrast:* move Venus to Aquarius (3rd). Y benefics fails (Venus not in a kendra or trikoṇa); Y is n/a. HLT-02 fails, HLT-98 fires (leans-favourable), while PER-02 still fires for personality (L favourable, B favourable, K favourable). This is the intended difference.
 
 ### 13.5 Period lines
 
-The lagna lord (48.2a for fame; the health sense is editorial, §10.2), occupants of the 1st (editorial), and the Sun (32.34, 70.1). The 6th lord's period (48.4b, cut) is not activated (OQ-DT-15). A malefic in the 1st is a − lean (12.3). Wording: "a period to look after bodily ease", never a disease or a danger; a dusthāna lean is worded "the period lord is placed in a difficult house" (§10.2, decided D4).
+The lagna lord (48.2a for fame; the health sense is editorial, §10.2), occupants of the 1st (editorial), and the Sun (32.34, 70.1). The 6th lord's period (48.4b, cut) is not activated (OQ-DT-15). A malefic in the 1st is a − lean (12.3). Wording: "a period to look after your health", never a disease or a danger; a dusthāna lean is worded "the period lord is placed in a difficult house" (§10.2, decided D4).
 
 ### 13.6 Choices and open questions
 
@@ -1076,7 +1076,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | HLT-01 | `V3/semantic/health/insufficient-1` | positive | Y favourable, L favourable, B insufficient | **HLT-01** |
 | HLT-01 | `V3/semantic/health/bhava-silent-1` | negative | Y favourable, L favourable | **HLT-02** |
 | HLT-01 | `V3/semantic/health/insufficient-karaka-1` | boundary | K insufficient | **HLT-01** |
-| HLT-02 | `V3/semantic/health/example-h1` | positive | B favourable, L favourable, K favourable, Y favourable | **HLT-02**; §13.4, wording "bodily ease" |
+| HLT-02 | `V3/semantic/health/example-h1` | positive | B favourable, L favourable, K favourable, Y favourable | **HLT-02**; §13.4, wording "good health" |
 | HLT-02 | `V3/semantic/health/example-h1-contrast` | negative | B favourable, L favourable, K favourable | **HLT-98**; §13.4 contrast; personality **PER-02** on the same chart |
 | HLT-02 | `V3/semantic/health/yoga-lord-mixed-karaka-1` | boundary | Y favourable, L favourable, K mixed | **HLT-02** |
 | HLT-03 | `V3/semantic/health/yoga-challenging-1` | positive | Y challenging, L challenging | **HLT-03**; 17.13b-14a all three parts, lagna lord debilitated; wording "needs care" |
