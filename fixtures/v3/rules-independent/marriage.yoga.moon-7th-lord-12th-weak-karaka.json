@@ -8,7 +8,7 @@
       "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/independent-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 18.18 'when the Moon is in the 7th, its lord in the sign of the 12th, and the karaka is devoid of strength'. Cancer lagna: Moon in Capricorn (house 7); the 7th lord Saturn in Gemini (house 12); Venus in its own sign Taurus but 5 deg from the Sun, combust, which the record reads as 'devoid of strength'. All three hold.",
+      "derivedFrom": "BPHS 18.18 'when the Moon is in the 7th, its lord in the sign of the 12th, and the karaka is devoid of strength'. Cancer lagna: Moon in Capricorn (house 7); the 7th lord Saturn in Gemini (house 12); Venus in its own sign Taurus but 5 deg from the Sun, combust, which the record reads as 'devoid of strength'. All three hold. [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the combustion named above implies. The expected result is unchanged.]",
       "chart": {
         "lagna": "Cancer 10",
         "planets": {
@@ -20,7 +20,8 @@
           "Venus": "Taurus 20",
           "Saturn": "Gemini 10",
           "Rahu": "Libra 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "matches": [

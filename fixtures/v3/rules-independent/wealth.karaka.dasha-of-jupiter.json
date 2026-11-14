@@ -76,7 +76,7 @@
       "id": "V3/rules/wealth.karaka.dasha-of-jupiter/independent-3",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "Lacking strength is a - (spec 10.2). Aries lagna: Jupiter at Capricorn 10 is in the 10th (kendra +) and benefic nature +, but it is in its debilitation sign (lacking strength -): mixed.",
+      "derivedFrom": "Lacking strength is a - (spec 10.2). Aries lagna: Jupiter at Capricorn 10 is in the 10th (kendra +) and benefic nature +, but it is in its debilitation sign (lacking strength -): mixed. [Amended in M5: lacking strength is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Jupiter falls below its required Shadbala minimum, as the dignity named above implies for this case. The expected result is unchanged.]",
       "chart": {
         "lagna": "Aries 10",
         "planets": {
@@ -88,7 +88,8 @@
           "Venus": "Libra 20",
           "Saturn": "Cancer 25",
           "Rahu": "Pisces 10"
-        }
+        },
+        "lacksStrength": ["Jupiter"]
       },
       "expect": {
         "windows": [

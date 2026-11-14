@@ -6,7 +6,7 @@
  * [data-theme='dark'] block below; components use only the semantic names, never hex values.
  *
  * Contrast (WCAG 2.x, checked by src/lib/tokens.test.ts): foreground 12.1:1 and
- * muted-foreground 4.7:1 on background; primary-foreground on primary 6.8:1.
+ * muted-foreground 6.1:1 on background (4.5:1 on accent); primary-foreground on primary 6.8:1.
  * gold and rose are decorative (rules, chart accents), never body text.
  */
 @custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
@@ -23,7 +23,7 @@
   --secondary: #edf2ea;
   --secondary-foreground: #29352f;
   --muted: #f0f2ed;
-  --muted-foreground: #6b716b;
+  --muted-foreground: #596059;
   --accent: #e7eee4;
   --accent-foreground: #29352f;
   --destructive: #a24536;

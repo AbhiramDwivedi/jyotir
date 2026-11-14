@@ -389,7 +389,14 @@ export const MALEFIC_7TH_FROM_VENUS: Rule = {
 
 // ------------------------------------------------------------------ yoga
 
-/** BPHS 18.18: Moon in the 7th, its lord in the 12th, the karaka devoid of strength. */
+/**
+ * BPHS 18.18: Moon in the 7th, its lord in the 12th, the karaka devoid of strength. "Devoid of
+ * strength" (balahīnaḥ) is read as Venus's Shadbala falling below its required minimum (M5),
+ * as the strength family does; the pre-M5 dignity proxy (debilitated, an enemy's sign or
+ * combust) is gone. The placements are checked first, so the rule is insufficient only when
+ * both hold but Shadbala cannot be read: TIME_UNKNOWN without a birth time, FACT_NOT_COMPUTED
+ * with a time but no strength facts (the shape of lordShadbala).
+ */
 export const MOON_7TH_LORD_12TH_WEAK_KARAKA: Rule = {
   id: 'marriage.yoga.moon-7th-lord-12th-weak-karaka',
   version: 1,
@@ -403,10 +410,13 @@ export const MOON_7TH_LORD_12TH_WEAK_KARAKA: Rule = {
   evaluate: (facts, frame) => {
     const l = lordOf(facts, frame, 7);
     if (isInsufficientLord(l)) return l;
-    const venus = facts.planet('Venus');
-    const weak = ILL_PLACED.has(venus.dignity) || venus.combust;
-    if (facts.houseOf(frame, 'Moon') !== 7 || facts.houseOf(frame, l.lord) !== 12 || !weak)
-      return [];
+    if (facts.houseOf(frame, 'Moon') !== 7 || facts.houseOf(frame, l.lord) !== 12) return [];
+    const sb = facts.shadbala('Venus');
+    if (sb === undefined)
+      return insufficient(facts.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', [
+        'strength.shadbala',
+      ]);
+    if (sb.meetsMinimum) return [];
     const base: Graha[] = ['Moon', l.lord, 'Venus'];
     return single(
       MOON_7TH_LORD_12TH_WEAK_KARAKA,
@@ -415,9 +425,8 @@ export const MOON_7TH_LORD_12TH_WEAK_KARAKA: Rule = {
         { path: `frames.${frame}.planetHouses.Moon`, value: 7 },
         ...l.refs,
         { path: `frames.${frame}.planetHouses.${l.lord}`, value: 12 },
-        venus.combust
-          ? { path: 'planets.Venus.combust', value: true }
-          : { path: 'planets.Venus.dignity', value: venus.dignity },
+        { path: 'strength.shadbala.Venus.rupas', value: sb.rupas },
+        { path: 'strength.shadbala.Venus.requiredRupas', value: sb.requiredRupas },
       ],
       [...new Set(base)].map((g): BaseFact => ({
         graha: g,

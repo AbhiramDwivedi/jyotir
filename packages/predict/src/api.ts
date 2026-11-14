@@ -10,10 +10,13 @@
  */
 import {
   computeFactsWith,
+  computeTransitsWith,
   NORTH_INDIAN_V1,
   type BirthInput,
   type FullFacts,
   type Result,
+  type TransitReport,
+  type TransitWindow,
 } from '@jyotir/engine';
 
 export {
@@ -25,11 +28,16 @@ export {
   SIGNS,
   SIGN_LORDS,
   NAKSHATRAS,
+  nakshatraLord,
   TITHI_NAMES,
   YOGA_NAMES,
   formatOffset,
   parseOffset,
   lmtOffsetSec,
+  computeTransits,
+  defaultTransitWindow,
+  transitNatalFromFacts,
+  TRANSIT_GRAHAS,
 } from '@jyotir/engine';
 
 export type {
@@ -48,6 +56,7 @@ export type {
   DignityState,
   FullFacts,
   Graha,
+  House,
   HouseNumber,
   IsoDate,
   IsoLocal,
@@ -67,11 +76,46 @@ export type {
   TimeSegment,
   VargaChart,
   VargaId,
+  SadeSatiPhase,
+  SaturnMoonKind,
+  SaturnMoonSegment,
+  SaturnMoonSpan,
+  SignIngress,
+  SignSegment,
+  Station,
+  TransitGraha,
+  TransitNatal,
+  TransitReport,
+  TransitWindow,
+} from '@jyotir/engine';
+
+// ---- M5 (strength): Shadbala and Ashtakavarga, carried on FullFacts.strength when the time is known.
+export { REQUIRED_RUPAS, SEVEN_GRAHAS } from '@jyotir/engine';
+export type {
+  Ashtakavarga,
+  AshtakavargaContributor,
+  KalaBala,
+  PlanetShadbala,
+  Shadbala,
+  SignPoints,
+  SthanaBala,
+  StrengthFacts,
+  StrengthGraha,
 } from '@jyotir/engine';
 
 /** What the web worker exposes: facts for one birth, computed with the north-indian@1 profile. */
 export interface JyotishWorkerApi {
   facts(input: BirthInput): Promise<Result<FullFacts>>;
+  /**
+   * Transits for a chart whose facts came from facts(input): sign segments, ingresses, stations,
+   * Sade Sati and the dhaiyas. The window defaults to 1 January of the asOf year through
+   * 31 December of the following year, in the chart's time zone.
+   */
+  transits(
+    input: BirthInput,
+    facts: FullFacts,
+    window?: TransitWindow,
+  ): Promise<Result<TransitReport>>;
 }
 
 /** The ephemeris and tzdata loader computeFactsWith needs (types come through the engine). */
@@ -82,6 +126,13 @@ export function createJyotishWorkerApi(deps: JyotishWorkerDeps): JyotishWorkerAp
   return {
     facts: (input) =>
       computeFactsWith(input, { swe: deps.swe, loader: deps.loader, profile: NORTH_INDIAN_V1 }),
+    transits: (input, facts, window) =>
+      computeTransitsWith(
+        input,
+        facts,
+        { swe: deps.swe, loader: deps.loader, profile: NORTH_INDIAN_V1 },
+        window === undefined ? {} : { window },
+      ),
   };
 }
 
@@ -197,3 +248,20 @@ export async function loadGlossary(
     status: e.status === 'reviewed' || e.status === 'verse-checked' ? e.status : 'draft',
   }));
 }
+
+// ---- M6c (yogas): the classical yogas present in a chart, for "Yogas in your chart".
+// yogaReport(facts) takes the FullFacts from facts(input); detectYogas works on one segment.
+export { yogaReport, detectYogas, YOGA_DEFINITIONS, yogaDefinition } from './yogas/index.js';
+export type {
+  YogaCheck,
+  YogaCheckStatus,
+  YogaDefinition,
+  YogaFinding,
+  YogaFrame,
+  YogaGroup,
+  YogaId,
+  YogaLordship,
+  YogaReport,
+  YogaSource,
+  YogaTradition,
+} from './yogas/index.js';

@@ -126,7 +126,8 @@ describe('buildReport: contract', () => {
   it('timing why-lines carry 48.18b company, 60.1 strength and the 48.5 caution, in neutral words', () => {
     const from = { asOf: '2000-01-02' as IsoDate, gender: 'female' } as const;
     // Cancer lagna: Saturn rules the 7th (48.5 caution); Mars in the 7th is joined by
-    // Mercury, lord of the 3rd (48.18b); Venus is debilitated in Virgo (60.1 'balasaṃyukte').
+    // Mercury, lord of the 3rd (48.18b); Venus is debilitated in Virgo and stated below its
+    // Shadbala minimum (60.1 'balasaṃyukte'; positions cannot give Shadbala, M5).
     const r = report(
       {
         lagna: 'Cancer 10',
@@ -140,6 +141,7 @@ describe('buildReport: contract', () => {
           Saturn: 'Aquarius 10',
           Rahu: 'Gemini 10',
         },
+        lacksStrength: ['Venus'],
       },
       from,
     );
@@ -150,7 +152,9 @@ describe('buildReport: contract', () => {
     for (const t of why('Mars'))
       expect(t).toMatch(/the company of Mercury, ruler of your third and twelfth houses/);
     for (const t of why('Venus'))
-      expect(t).toMatch(/its debilitation, which leaves it without the strength .*\(BPHS 60\.1\)/);
+      expect(t).toMatch(
+        /its overall strength, below the minimum .*, which leaves it without the strength .*\(BPHS 60\.1\)/,
+      );
     for (const t of why('Saturn')) expect(t).toMatch(/care in marriage matters .*\(BPHS 48\.5\)/);
     expect(why('Venus').length + why('Saturn').length).toBeGreaterThan(0);
     for (const l of lines) {

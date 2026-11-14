@@ -49,6 +49,47 @@ export function dasamsaSign(lon: number): SignIndex {
   return ((start + part) % 12) as SignIndex;
 }
 
+/**
+ * D2 sign (hora), BPHS 6.5-6: in an odd sign the first 15 deg is the Sun's hora (Leo) and the
+ * second the Moon's (Cancer); in an even sign the order is reversed.
+ */
+export function horaSign(lon: number): SignIndex {
+  const l = norm(lon);
+  const s = signIndex(l);
+  const firstHalf = Math.trunc(pyFloorDiv(l, 15)) - s * 2 === 0;
+  const odd = s % 2 === 0;
+  return odd === firstHalf ? 4 : 3;
+}
+
+/** D3 sign (drekkana), BPHS 6.7: the sign itself, its 5th and its 9th for the three 10 deg parts. */
+export function drekkanaSign(lon: number): SignIndex {
+  const l = norm(lon);
+  const s = signIndex(l);
+  const part = Math.max(0, Math.min(Math.trunc(pyFloorDiv(l, 10)) - s * 3, 2));
+  return ((s + part * 4) % 12) as SignIndex;
+}
+
+/** D12 sign (dvadashamsha), BPHS 6.14: twelve parts of 2 deg 30' counted from the sign itself. */
+export function dvadasamsaSign(lon: number): SignIndex {
+  const l = norm(lon);
+  const s = signIndex(l);
+  const part = Math.max(0, Math.min(Math.trunc(pyFloorDiv(l * 2, 5)) - s * 12, 11));
+  return ((s + part) % 12) as SignIndex;
+}
+
+/**
+ * D30 sign (trimshamsha), BPHS 6.15-17: odd signs 5 deg Mars (Aries), 5 Saturn (Aquarius),
+ * 8 Jupiter (Sagittarius), 7 Mercury (Gemini), 5 Venus (Libra); even signs reversed: 5 Venus
+ * (Taurus), 7 Mercury (Virgo), 8 Jupiter (Pisces), 5 Saturn (Capricorn), 5 Mars (Scorpio).
+ */
+export function trimsamsaSign(lon: number): SignIndex {
+  const l = norm(lon);
+  const s = signIndex(l);
+  const d = l - s * 30;
+  if (s % 2 === 0) return d < 5 ? 0 : d < 10 ? 10 : d < 18 ? 8 : d < 25 ? 2 : 6;
+  return d < 5 ? 1 : d < 12 ? 5 : d < 20 ? 11 : d < 25 ? 9 : 7;
+}
+
 export function vargaSign(varga: VargaId, lon: number): SignIndex {
   if (varga === 'D7') return saptamsaSign(lon);
   if (varga === 'D9') return navamsaSign(lon);

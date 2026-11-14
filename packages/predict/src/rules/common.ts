@@ -231,3 +231,37 @@ export function single(
 ): readonly RuleMatch[] {
   return [matchOf(rule, frame, facts, baseFacts)];
 }
+
+/**
+ * Strength family (M5): the lord of `house` meets (`meets: true`) or falls short of
+ * (`meets: false`) its required Shadbala minimum (ADR 0013). Shadbala is a D1 fact of the graha,
+ * the same in every frame. Shadbala needs the birth time: without it the rule is insufficient
+ * with TIME_UNKNOWN (also in the Moon frame), and with FACT_NOT_COMPUTED when the time is known
+ * but the facts carry no strength.
+ */
+export function lordShadbala(
+  rule: () => Rule,
+  house: HouseNumber,
+  meets: boolean,
+): Rule['evaluate'] {
+  return (facts, frame) => {
+    const l = lordOf(facts, frame, house);
+    if (isInsufficientLord(l)) return l;
+    const sb = facts.shadbala(l.lord);
+    if (sb === undefined)
+      return insufficient(facts.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', [
+        'strength.shadbala',
+      ]);
+    if (sb.meetsMinimum !== meets) return [];
+    return single(
+      rule(),
+      frame,
+      [
+        ...l.refs,
+        { path: `strength.shadbala.${l.lord}.rupas`, value: sb.rupas },
+        { path: `strength.shadbala.${l.lord}.requiredRupas`, value: sb.requiredRupas },
+      ],
+      [{ graha: l.lord, varga: 'D1' }],
+    );
+  };
+}

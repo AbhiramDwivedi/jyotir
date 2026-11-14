@@ -12,14 +12,21 @@ import {
 } from '@jyotir/predict/src/api';
 import type { ReadingResult } from '../lib/engine-client';
 
+/** The place's IANA zone when the chart was cast with it; undefined for LMT or an offset override. */
+export function ianaZoneOf(place: BirthInput['place']): string | undefined {
+  return place.offsetOverrideSec !== undefined || place.lmt === true ? undefined : place.tz;
+}
+
 export function readingFor(
   facts: FullFacts,
-  input: Pick<BirthInput, 'asOf' | 'gender'>,
+  input: Pick<BirthInput, 'asOf' | 'gender'> & { readonly place?: BirthInput['place'] },
 ): ReadingResult {
   try {
     const r = buildReport(facts, NORTH_INDIAN_V1, 'en', {
       asOf: input.asOf,
       ...(input.gender !== undefined ? { gender: input.gender } : {}),
+      // The IANA zone only when the chart used it (not LMT or a fixed offset), as the page does.
+      zone: input.place ? ianaZoneOf(input.place) : undefined,
     });
     if (!r.ok) return { ok: false, error: r.diagnostics.map((d) => d.message).join('; ') };
     const ids = new Set(r.value.glossary);

@@ -18,8 +18,8 @@ export const vargottamaRef = (ruleId: string): VargottamaRuleRef => ({
 
 /**
  * How the karaka family judges several karakas: 'ladder', one section 2 precedence ladder over
- * all their matches (marriage, personality today); 'per-karaka', a verdict per karaka in each
- * frame, then the section 2.4 combination table (review-M6a D9: before frames merge).
+ * all their matches (marriage only); 'per-karaka', a verdict per karaka in each frame, then the
+ * section 2.4 combination table (review-M6a D9: before frames merge), used by every other domain.
  */
 export type KarakaMode = 'ladder' | 'per-karaka';
 

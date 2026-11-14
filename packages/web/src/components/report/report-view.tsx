@@ -1,6 +1,12 @@
 'use client';
 
-import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
+import type {
+  Diagnostic,
+  FullFacts,
+  Result,
+  TransitReport,
+  YogaReport,
+} from '@jyotir/predict/src/api';
 import { NAKSHATRAS, SIGNS } from '@jyotir/predict/src/api';
 import { useState } from 'react';
 import {
@@ -16,16 +22,24 @@ import {
   fmtOffset,
   lagnaRow,
   notices,
+  houseRows,
   planetRows,
   segmentAt,
   utcToLocalIso,
   type Notice,
 } from '../../lib/report-model';
 import { LMT, type ShareV1 } from '../../lib/share-link';
+import { strengthModel } from '../../lib/strength-model';
 import { ChartView, type ChartStyle } from '../chart/chart-view';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { dashaCycleEnd } from '../../lib/birth-form';
+import type { Zone } from '../../lib/dasha-view';
+import { HousesTable } from './houses-table';
+import { YearSection } from './year-section';
+import { StrengthSection } from './strength-section';
+import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
@@ -79,15 +93,24 @@ export function ReportView({
   facts,
   diagnostics,
   reading,
+  transits,
+  yogas,
   extraNotices = [],
+  onAsOfChange,
 }: {
   share: ShareV1;
   facts: FullFacts;
   diagnostics: readonly Diagnostic[];
   /** The readings built in the worker; absent while a caller has only facts. */
   reading?: ReadingResult | undefined;
+  /** The worker's transits for the as-of window (absent while a caller has only facts). */
+  transits?: Result<TransitReport> | undefined;
+  /** The worker's yoga report; absent (a caller with only facts, or a failed detector) hides the section. */
+  yogas?: Result<YogaReport> | undefined;
   /** Notices from the page itself (e.g. an as-of date moved into the dasha cycle). */
   extraNotices?: readonly Notice[];
+  /** Re-render the report for another as-of date (the page updates the link); no control without it. */
+  onAsOfChange?: (asOf: string) => void;
 }) {
   const [style, setStyle] = useState<ChartStyle>('north');
   const at = displayInstant(facts);
@@ -105,6 +128,16 @@ export function ReportView({
   const periodsSeg = segmentAt(facts.dasha.periods, at);
   const balance = fmtBalance(segmentAt(facts.dasha.balance, at).value);
   const window = facts.uncertainty.window;
+  // Dates are shown in the birth place's zone: its IANA name when the chart used one (so later
+  // DST rules apply), else the fixed offset the chart was cast with.
+  const zone: Zone =
+    share.offsetOverride !== undefined || share.tz === LMT
+      ? {
+          offsetSec: off,
+          label: share.tz === LMT && share.offsetOverride === undefined ? 'LMT' : undefined,
+        }
+      : { tz: share.tz, offsetSec: off };
+  const currentNow = segmentAt(facts.dasha.currentAsOf, at).value;
 
   return (
     <article className="flex flex-col gap-6" data-testid="report">
@@ -146,6 +179,17 @@ export function ReportView({
           {t('readings.failed')}
         </Alert>
       ) : null}
+
+      <YearSection
+        periods={periodsSeg.value}
+        current={currentNow}
+        asOfIso={share.asOf}
+        zone={zone}
+        min={share.localDate}
+        max={dashaCycleEnd(share.localDate)}
+        onAsOfChange={onAsOfChange}
+        transits={transits}
+      />
 
       <section
         aria-labelledby="appendix-heading"
@@ -198,6 +242,11 @@ export function ReportView({
             <div className="md:col-span-2 md:mx-auto md:w-1/2" data-testid="chart-D1">
               <ChartView model={chartModel(facts, 'D1', at)} style={style} moonSign={moonSign} />
             </div>
+            {facts.vargas.D7 ? (
+              <div data-testid="chart-D7">
+                <ChartView model={chartModel(facts, 'D7', at)} style={style} moonSign={moonSign} />
+              </div>
+            ) : null}
             <div data-testid="chart-D9">
               <ChartView model={chartModel(facts, 'D9', at)} style={style} moonSign={moonSign} />
             </div>
@@ -233,6 +282,22 @@ export function ReportView({
             <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
           </CardContent>
         </Card>
+
+        {lagna ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('houses.title')}</CardTitle>
+              <CardDescription>{t('houses.note')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <HousesTable rows={houseRows(facts, at)} />
+            </CardContent>
+          </Card>
+        ) : null}
+
+        {yogas ? <YogasSection yogas={yogas} /> : null}
+
+        <StrengthSection model={strengthModel(facts, at)} />
 
         <Card>
           <CardHeader>
@@ -274,14 +339,19 @@ export function ReportView({
                 })}
               </p>
             ) : null}
-            <DashaTimeline
-              tree={dashaTree(facts, at)}
-              current={facts.dasha.currentAsOf.map((s) => s.value)}
-              asOf={asOfText}
-              asOfIso={share.asOf}
-              birthWindow={window}
-              balance={balance}
-            />
+            <details open data-testid="dasha-full-cycle">
+              <summary className="cursor-pointer pb-2 text-sm font-medium">
+                {t('report.dasha.fullCycle')}
+              </summary>
+              <DashaTimeline
+                tree={dashaTree(facts, at)}
+                current={facts.dasha.currentAsOf.map((s) => s.value)}
+                asOf={asOfText}
+                birthWindow={window}
+                balance={balance}
+                zone={zone}
+              />
+            </details>
           </CardContent>
         </Card>
 

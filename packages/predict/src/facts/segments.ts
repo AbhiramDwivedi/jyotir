@@ -23,6 +23,7 @@ function allSeries(f: FactsSource): readonly (readonly TimeSegment<unknown>[])[]
   if (f.vargas.D7) out.push(f.vargas.D7);
   if (f.vargas.D9) out.push(f.vargas.D9);
   if (f.vargas.D10) out.push(f.vargas.D10);
+  if (f.strength) out.push(f.strength.shadbala);
   return out;
 }
 
@@ -42,6 +43,7 @@ export function snapshotAt(f: FactsSource, t: number): FactsSnapshot {
     aspects: valueAt(f.aspects, t),
     conjunctions: valueAt(f.conjunctions, t),
     paksha: valueAt(f.paksha, t),
+    shadbala: f.strength ? valueAt(f.strength.shadbala, t) : undefined,
   };
 }
 

@@ -5,6 +5,7 @@
 import {
   GRAHAS,
   NAKSHATRAS,
+  nakshatraLord,
   SIGNS,
   type BoundaryEvent,
   type BoundaryKind,
@@ -165,10 +166,13 @@ export interface PlanetRow {
   readonly sign: string;
   readonly degree: string;
   readonly nakshatra: string; // "Pushya-2"
+  readonly nakshatraLord: Graha;
   readonly dignity: string;
   readonly retro: boolean;
   readonly combust: boolean;
   readonly house?: number;
+  /** Houses from the lagna this graha rules ("5, 8"); empty for the nodes. */
+  readonly rules?: string;
 }
 
 const DIGNITY_LABEL: Readonly<Record<string, string>> = {
@@ -192,10 +196,12 @@ export function planetRows(f: FullFacts, atUtc: string): PlanetRow[] {
       sign: signName(p.sign),
       degree: fmtDeg(p.degInSign),
       nakshatra: `${nakshatraName(p.nakshatra)}-${String(p.pada)}`,
+      nakshatraLord: nakshatraLord(p.nakshatra),
       dignity: DIGNITY_LABEL[p.dignity.state] ?? p.dignity.state,
       retro: p.retro,
       combust: p.combust,
       ...(house !== undefined ? { house } : {}),
+      ...(frame !== undefined ? { rules: frame.lordship[g].join(', ') } : {}),
     };
   });
 }
@@ -221,18 +227,23 @@ export function lagnaRow(f: FullFacts, atUtc: string): LagnaRow | undefined {
 export interface MahaDasha {
   readonly md: Period;
   readonly antardashas: readonly Period[];
+  /** The pratyantar periods of each antardasha, parallel to `antardashas`. */
+  readonly pratyantars: readonly (readonly Period[])[];
 }
 
-/** MD list with their ADs (PDs are not shown in M4a1). */
+/** MD list with their ADs and each AD's PDs. */
 export function dashaTree(f: FullFacts, atUtc: string): MahaDasha[] {
   const periods = segmentAt(f.dasha.periods, atUtc).value;
-  const out: { md: Period; antardashas: Period[] }[] = [];
+  const out: { md: Period; antardashas: Period[]; pratyantars: Period[][] }[] = [];
   for (const p of periods) {
-    if (p.level === 'MD') out.push({ md: p, antardashas: [] });
+    const parent = out[out.length - 1];
+    if (p.level === 'MD') out.push({ md: p, antardashas: [], pratyantars: [] });
     else if (p.level === 'AD') {
-      const parent = out[out.length - 1];
-      if (parent && p.parentLords[0] === parent.md.lord) parent.antardashas.push(p);
-    }
+      if (parent && p.parentLords[0] === parent.md.lord) {
+        parent.antardashas.push(p);
+        parent.pratyantars.push([]);
+      }
+    } else parent?.pratyantars[parent.pratyantars.length - 1]?.push(p);
   }
   return out;
 }
@@ -266,6 +277,7 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
   yoga: 'Yoga',
   vara: 'Weekday (vara)',
   'moon-vashya': 'Moon vashya',
+  'shadbala-minimum': 'Shadbala minimum',
 };
 
 const GRAHA_PREFIXED = new Set<BoundaryKind>([
@@ -277,6 +289,7 @@ const GRAHA_PREFIXED = new Set<BoundaryKind>([
   'retrograde',
   'combustion',
   'dignity',
+  'shadbala-minimum',
 ]);
 
 /** What changed, e.g. "Lagna", "Moon navamsa (D9) sign", "Mars nakshatra". */
@@ -479,4 +492,43 @@ export function fmtBalance(b: { yearsMin: number; yearsMax: number }): string {
   const a = b.yearsMin.toFixed(1);
   const z = b.yearsMax.toFixed(1);
   return a === z ? `${a} years` : `${a} to ${z} years`;
+}
+
+// ------------------------------------------------------------------ houses table
+
+export interface HouseRow {
+  readonly num: number;
+  readonly sign: string;
+  readonly lord: Graha;
+  /** The sign and house the lord sits in. */
+  readonly lordIn: { readonly sign: string; readonly house: number };
+  readonly occupants: readonly Graha[];
+  /** Grahas whose graha drishti (BPHS 26.3-4) falls on the house's sign. */
+  readonly aspectedBy: readonly Graha[];
+}
+
+/**
+ * The twelve houses from the lagna: sign, lord, where the lord sits, occupants, and the grahas
+ * aspecting the house's sign. Empty when the lagna is unknown.
+ */
+export function houseRows(f: FullFacts, atUtc: string): HouseRow[] {
+  if (f.lagnaFrame === undefined) return [];
+  const frame = segmentAt(f.lagnaFrame, atUtc).value;
+  const aspects = segmentAt(f.aspects, atUtc).value;
+  return frame.houses.map((h) => {
+    const lordHouse = frame.planetHouses[h.lord];
+    const by = new Set(
+      aspects.flatMap((a) =>
+        a.target.kind === 'sign' && a.target.sign === h.sign ? [a.from] : [],
+      ),
+    );
+    return {
+      num: h.num,
+      sign: signName(h.sign),
+      lord: h.lord,
+      lordIn: { sign: signName(frame.houses[lordHouse - 1]?.sign ?? h.sign), house: lordHouse },
+      occupants: h.occupants,
+      aspectedBy: GRAHAS.filter((g) => by.has(g)),
+    };
+  });
 }

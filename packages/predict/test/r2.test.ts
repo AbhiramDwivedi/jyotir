@@ -312,7 +312,7 @@ describe('R2 "When": the periods in plain words', () => {
   it('Nehru: the Venus antardasha of 1912 is part of the Venus mahadasha line', () => {
     const t = rev('nehru').timing[0];
     expect(t?.when.filter((w) => w.shown).map((w) => w.text.text)).toEqual([
-      '1909 to 1911 (current): a stretch that asks for more patience in marriage matters.',
+      '11 Dec 1909 to 20 Jan 1911 (current): a stretch that asks for more patience in marriage matters.',
       '1912 to 1932: a stretch with both support and strain for marriage matters.',
       '1924 to 1928 (inside the stretch above): a stretch that asks for more patience in marriage matters.',
     ]);

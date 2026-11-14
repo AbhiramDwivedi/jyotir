@@ -26,12 +26,13 @@
       "id": "V3/rules/marriage.karaka.dasha-of-venus/boundary-1",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "60.1 'lābhe vā balasaṃyukte' (M3d, finding F04): Venus in Leo, the 11th from Libra, has the place but Leo is the Sun's sign, an enemy's, so Venus lacks strength (pre-M5 proxy: debilitated, enemy's sign or combust). The place supports, the strength does not: mixed. (Before M3d this case expected supports, ignoring the strength clause.)",
+      "derivedFrom": "60.1 'lābhe vā balasaṃyukte' (M3d, finding F04): Venus in Leo, the 11th from Libra, has the place but Leo is the Sun's sign, an enemy's, so Venus lacks strength (pre-M5 proxy: debilitated, enemy's sign or combust). The place supports, the strength does not: mixed. (Before M3d this case expected supports, ignoring the strength clause.) [Amended in M5: lacking strength is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the dignity named above implies for this case. The expected result is unchanged.]",
       "chart": {
         "base": "libra",
         "set": {
           "Venus": "Leo 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "windows": [

@@ -59,7 +59,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     );
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
     expect(lines.map((l) => l.textContent)).toEqual([
-      '1989 to 2008 (current): a stretch that asks for more patience in marriage matters.',
+      '16 Jan 1989 to 17 Jan 2008 (current): a stretch that asks for more patience in marriage matters.',
       '1995 to 1999 (inside the stretch above): a stretch with both support and strain for marriage matters.',
       '2011 to 2014: a stretch with both support and strain for marriage matters.',
     ]);

@@ -5,12 +5,20 @@
  * conjunctions, paksha, D7/D9/D10, houses, Vimshottari periods) is computed here
  * with the engine's own functions, so fixtures never hand-assert a fact the
  * engine would compute differently. No ephemeris is involved.
+ *
+ * The one exception is Shadbala (M5): it needs the real sky at the birth time (speeds, sunrise,
+ * the meridian), which positions cannot give. A chart without `lacksStrength` has no strength
+ * facts, as before M5. A chart with it (and a lagna) states which grahas fall below their
+ * required minimum; every other graha meets it. Ashtakavarga is computed from the signs.
  */
 import {
   GRAHAS,
   NORTH_INDIAN_V1,
   SIGNS,
   SIGN_LORDS,
+  REQUIRED_RUPAS,
+  SEVEN_GRAHAS,
+  ashtakavarga,
   conjunctions,
   dignityState,
   grahaDrishti,
@@ -32,8 +40,11 @@ import type {
   LagnaFrame,
   Period,
   PlanetFact,
+  PlanetShadbala,
   Segmented,
+  Shadbala,
   SignIndex,
+  StrengthFacts,
 } from '@jyotir/engine';
 import type { FactsSource } from '../src/index.js';
 
@@ -46,6 +57,8 @@ export interface PositionSpec {
   readonly retro?: readonly Graha[];
   /** Birth instant (UTC); default 2000-01-01T06:00:00Z. */
   readonly birth?: string;
+  /** Grahas below their Shadbala minimum (stated, see above); absent: no strength facts. */
+  readonly lacksStrength?: readonly Graha[];
 }
 
 export type PositionFacts = FactsSource & Pick<Facts, 'dasha' | 'provenance'>;
@@ -165,6 +178,11 @@ export function positionsChart(spec: PositionSpec): PositionFacts {
     currentAsOf: one([md, ad, pd] as const, birth),
   };
 
+  const strength =
+    spec.lacksStrength && lagnaFrame && lagnaLon !== undefined
+      ? statedStrength(spec.lacksStrength, signs, Math.floor(lagnaLon / 30) as SignIndex, birth)
+      : undefined;
+
   return {
     provenance: {
       fingerprint: 'fixture',
@@ -192,5 +210,58 @@ export function positionsChart(spec: PositionSpec): PositionFacts {
     conjunctions: one(conjunctions(signs), birth),
     paksha: one(norm(lon.Moon - lon.Sun) >= 180 ? 'krishna' : 'shukla', birth),
     dasha,
+    ...(strength ? { strength } : {}),
   };
+}
+
+/**
+ * Stated strength facts: only meetsMinimum is meaningful. The listed grahas sit at 90% of
+ * their required minimum and the rest exactly at it; the components are zero.
+ */
+function statedStrength(
+  weak: readonly Graha[],
+  signs: Readonly<Record<Graha, SignIndex>>,
+  lagna: SignIndex,
+  birth: IsoUtc,
+): StrengthFacts {
+  const zero = { uchcha: 0, saptavargaja: 0, ojayugma: 0, kendradi: 0, drekkana: 0, total: 0 };
+  const shadbala = Object.fromEntries(
+    SEVEN_GRAHAS.map((g) => {
+      const required = REQUIRED_RUPAS[g];
+      const rupas = weak.includes(g) ? required * 0.9 : required;
+      const value: PlanetShadbala = {
+        sthana: zero,
+        dig: 0,
+        kala: {
+          natonnata: 0,
+          paksha: 0,
+          tribhaga: 0,
+          abda: 0,
+          masa: 0,
+          vara: 0,
+          hora: 0,
+          ayana: 0,
+          yuddha: 0,
+          total: 0,
+        },
+        chesta: 0,
+        naisargika: 0,
+        drik: 0,
+        virupas: rupas * 60,
+        rupas,
+        requiredRupas: required,
+        ratio: rupas / required,
+        meetsMinimum: !weak.includes(g),
+      };
+      return [g, value];
+    }),
+  ) as unknown as Shadbala;
+  const av = ashtakavarga({
+    ...(Object.fromEntries(SEVEN_GRAHAS.map((g) => [g, signs[g]])) as Record<
+      (typeof SEVEN_GRAHAS)[number],
+      SignIndex
+    >),
+    Lagna: lagna,
+  });
+  return { variant: 'fixture', shadbala: one(shadbala, birth), ashtakavarga: one(av, birth) };
 }

@@ -129,7 +129,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     const m = screen.getByTestId('domain-marriage');
     const why = need(within(m).getAllByTestId('why')[0]);
     if (!(why instanceof HTMLDetailsElement)) throw new Error('not a details');
-    expect(within(why).getByTestId('why-source').textContent).toBe('Parashara, BPHS 18.5');
+    expect(within(why).getByTestId('why-source').textContent).toBe('Parashara, BPHS 48.5');
     expect(why.dataset.print).toBe('closed');
     await userEvent.setup().click(need(why.querySelector('summary')));
     expect(why.open).toBe(true);
@@ -198,7 +198,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     expect(seen(periods).match(/These are periods, not dates of events/g)).toHaveLength(1);
     const lines = within(periods).getAllByTestId('period');
     expect(lines.length).toBeGreaterThan(0);
-    expect(seen(need(lines[0]))).toMatch(/^Mahadasha of Saturn, 1989 to 2008/);
+    expect(seen(need(lines[0]))).toMatch(/^Mahadasha of Saturn, 16 Jan 1989 to 17 Jan 2008/);
     // each period has its own Why? with the timing rule's source
     for (const l of lines)
       expect(within(l).getByTestId('why-source').textContent).toMatch(/^Parashara, BPHS \d+\.\d+$/);

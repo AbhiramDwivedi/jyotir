@@ -30,6 +30,7 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
+  lordShadbala,
   occupantRule,
   occupantsOf,
   single,
@@ -527,9 +528,14 @@ export const KARAKA_WITH_MALEFIC: Rule = {
   evaluate: (facts, frame) => karakaWith(() => KARAKA_WITH_MALEFIC, 'malefic')(facts, frame),
 };
 
-// ------------------------------------------------------------------ strength (until M5)
+// ------------------------------------------------------------------ strength (M5)
 
-function strengthRule(id: string, direction: 'supports' | 'afflicts', loc: string): Rule {
+function strengthRule(
+  id: string,
+  direction: 'supports' | 'afflicts',
+  loc: string,
+  self: () => Rule,
+): Rule {
   return {
     id,
     version: 1,
@@ -540,14 +546,24 @@ function strengthRule(id: string, direction: 'supports' | 'afflicts', loc: strin
     precedence: 'dignity',
     direction,
     provenanceRef: draftRef(id, 'BPHS', loc),
-    evaluate: () => insufficient('FACT_NOT_COMPUTED', ['strength.shadbala']),
+    evaluate: (facts, frame) => lordShadbala(self, 10, direction === 'supports')(facts, frame),
   };
 }
 
-/** BPHS 21.2 'sabale': the 10th lord strong. Not computed until M5. */
-export const LORD_STRONG = strengthRule('career.strength.10th-lord-strong', 'supports', '21.2');
-/** BPHS 21.3a 'balona': the 10th lord weak. Not computed until M5. */
-export const LORD_WEAK = strengthRule('career.strength.10th-lord-weak', 'afflicts', '21.3');
+/** BPHS 21.2 'sabale': the 10th lord strong, at or above its Shadbala minimum. */
+export const LORD_STRONG: Rule = strengthRule(
+  'career.strength.10th-lord-strong',
+  'supports',
+  '21.2',
+  () => LORD_STRONG,
+);
+/** BPHS 21.3a 'balona': the 10th lord weak, below its Shadbala minimum. */
+export const LORD_WEAK: Rule = strengthRule(
+  'career.strength.10th-lord-weak',
+  'afflicts',
+  '21.3',
+  () => LORD_WEAK,
+);
 
 export const CAREER_RULES: readonly Rule[] = [
   BENEFIC_IN_10TH,

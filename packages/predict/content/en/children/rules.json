@@ -104,8 +104,8 @@
     },
     {
       "id": "rule.children.strength.5th-lord-strong@1",
-      "text": "Parashara ties a strong lord of the fifth house to a count of children (BPHS 16.12); this report takes from it only that a strong fifth lord supports children's matters, which is our inference. How strong it is has not been assessed yet.",
-      "impact": "How strong this part of your chart is has not been looked at yet.",
+      "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.",
+      "impact": "Matters of children have firm support in your chart.",
       "status": "draft",
       "sourceRefs": ["rule:children.strength.5th-lord-strong@1", "verse:BPHS 16.12"]
     },

@@ -11,6 +11,7 @@ import type {
   Domain,
   DomainState,
   Facts,
+  FamilyId,
   FamilyState,
   FamilyVerdict,
   Graha,
@@ -21,6 +22,7 @@ import type {
   RuleMatch,
   TimeSegment,
 } from '@jyotir/engine';
+import type { InputSpec } from '../decision/types.js';
 import type { DomainSpec } from '../domain/spec.js';
 import { DOMAIN_SPECS } from '../domain/registry.js';
 import type { DomainFamilyVerdict, SegmentEvaluation } from '../domain/evaluate.js';
@@ -46,6 +48,8 @@ export interface ReportOptions {
   /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
   readonly asOf?: IsoDate;
   readonly gender?: 'male' | 'female' | 'unspecified';
+  /** IANA zone of the birth place, when the chart used one: timing dates then follow its DST. Absent for LMT or fixed-offset charts. */
+  readonly zone?: string | undefined;
   /** Defaults to the production catalogue (tests pass schematic rules). */
   readonly rules?: readonly Rule[];
 }
@@ -726,14 +730,90 @@ function collapseLowerRung(
 }
 
 const year = (iso: string): string => iso.slice(0, 4);
+const MONTH_ABBR = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/**
+ * Where timing dates get day precision: the as-of year and the next, in the birth zone. `tz` is
+ * the IANA name when the chart used one (so DST applies); `offsetSec` is the fixed offset used
+ * when there is no `tz` (an LMT or override chart) or the runtime does not know the name.
+ */
+export interface WhenDates {
+  readonly asOfMs: number;
+  readonly offsetSec: number;
+  readonly tz?: string | undefined;
+}
+
+const zoneFormats = new Map<string, Intl.DateTimeFormat>();
+
+/** Calendar year, month (0-based) and day of a UTC instant on the wall clock of the birth zone. */
+export function zonedYmd(ms: number, dates: WhenDates): { y: number; mo: number; d: number } {
+  if (dates.tz !== undefined) {
+    try {
+      let f = zoneFormats.get(dates.tz);
+      if (f === undefined) {
+        f = new Intl.DateTimeFormat('en-US', {
+          timeZone: dates.tz,
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          era: 'short',
+        });
+        zoneFormats.set(dates.tz, f);
+      }
+      const v: Record<string, string> = {};
+      for (const p of f.formatToParts(ms)) v[p.type] = p.value;
+      const y = Number(v.year);
+      return { y: v.era === 'B' ? 1 - y : y, mo: Number(v.month) - 1, d: Number(v.day) };
+    } catch {
+      // A zone name the runtime does not know: use the fixed offset.
+    }
+  }
+  const d = new Date(ms + dates.offsetSec * 1000);
+  return { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate() };
+}
+
+/**
+ * The two ends of a timing window as text. Precision belongs to the whole range: when either end
+ * falls in the as-of year or the next, both are exact dates ("3 Jul 2026 to 20 Jan 2029");
+ * otherwise both are years.
+ */
+export function whenRange(
+  startIso: string,
+  endIso: string,
+  dates: WhenDates | undefined,
+  exact: boolean,
+): { start: string; end: string } {
+  if (dates === undefined || !exact) return { start: year(startIso), end: year(endIso) };
+  const s = zonedYmd(Date.parse(startIso), dates);
+  const e = zonedYmd(Date.parse(endIso), dates);
+  const asOfYear = zonedYmd(dates.asOfMs, dates).y;
+  const near = (y: number): boolean => y === asOfYear || y === asOfYear + 1;
+  if (!near(s.y) && !near(e.y)) return { start: String(s.y), end: String(e.y) };
+  const day = (x: { y: number; mo: number; d: number }): string =>
+    `${String(x.d)} ${MONTH_ABBR[x.mo] ?? ''} ${String(x.y)}`;
+  return { start: day(s), end: day(e) };
+}
+
 /** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
-export function timingArgs(w: TimingReading): Args {
+export function timingArgs(w: TimingReading, dates?: WhenDates): Args {
   const parent = w.period.parentLords[0];
-  const start = year(w.startUtc);
-  const end = year(w.endUtc);
+  const { start, end } = whenRange(w.startUtc, w.endUtc, dates, !w.approximate);
   return {
     level: w.period.level,
     lord: grahaName(w.period.lord),
@@ -896,6 +976,7 @@ export function whenLines(
   domain: Domain,
   lines: readonly TimingLine[],
   asOfMs: number,
+  dates?: WhenDates,
 ): WhenLine[] {
   interface Item {
     start: number;
@@ -952,8 +1033,12 @@ export function whenLines(
   const next = items.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
   return items.map((x) => {
-    const start = year(new Date(x.start).toISOString());
-    const end = year(new Date(x.end).toISOString());
+    const { start, end } = whenRange(
+      new Date(x.start).toISOString(),
+      new Date(x.end).toISOString(),
+      dates,
+      !x.approx,
+    );
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
@@ -981,6 +1066,7 @@ function timingReport(
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
+  dates?: WhenDates,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
   const current = windows.filter(
@@ -998,7 +1084,7 @@ function timingReport(
     return {
       window: w,
       ...timingSource(spec, w, why.text),
-      text: render(cat, `${key}.window`, timingArgs(w)),
+      text: render(cat, `${key}.window`, timingArgs(w, dates)),
       why,
     };
   });
@@ -1008,7 +1094,7 @@ function timingReport(
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    when: whenLines(cat, spec.domain, lines, asOfMs),
+    when: whenLines(cat, spec.domain, lines, asOfMs, dates),
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
@@ -1232,13 +1318,16 @@ const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(
  * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
  * for or against), each said once however many findings share it, what helps first and then
  * what needs care, then the row's own plain line. A finding that holds over only part of the
- * birth-time window says so. With findings on both sides, both sides are said.
+ * birth-time window says so. With findings on both sides, both sides are said. Only the
+ * families the table's inputs read (`read`, all when absent) speak here: the strength family is
+ * listed, but no row reads it (OQ-DT-5), so it does not decide and is not said.
  */
 export function domainImpact(
   cat: Catalog,
   row: string,
   families: readonly FamilyReport[],
   gender: string,
+  read?: ReadonlySet<FamilyId>,
 ): ImpactLine[] {
   interface Said {
     /** The plain sentence: the key it is said once by. */
@@ -1248,7 +1337,8 @@ export function domainImpact(
   }
   const overall = renderImpact(cat, `row.${row}`, { gender });
   const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
-  for (const f of families)
+  for (const f of families) {
+    if (read && !read.has(f.family)) continue;
     for (const l of familyLineOrder(f).deciding) {
       const side = l.match.direction;
       if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
@@ -1262,6 +1352,7 @@ export function domainImpact(
       if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
       prior.stable ||= stable;
     }
+  }
   type Picked = ImpactLine & { readonly stable: boolean };
   const pickFor = (room: number): Picked[] => {
     const [s, a] = [sides.supports, sides.afflicts];
@@ -1313,6 +1404,14 @@ export function domainImpact(
     { text: overall, side: 'overall', from: [row] },
   ];
 }
+
+/** The families a domain's decision-table inputs read. */
+const readFamilies = (spec: DomainSpec): ReadonlySet<FamilyId> =>
+  new Set(
+    Object.values<InputSpec>(spec.table.inputs).flatMap((i) =>
+      i.kind === 'd1' ? [i.family] : i.families,
+    ),
+  );
 
 const sentenceCount = (t: string): number =>
   t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
@@ -1547,7 +1646,7 @@ export function buildReport(
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
       headline: render(cat, 'label.headline', { state: stateKey(v.state) }),
-      impact: domainImpact(cat, v.decisionRow, families, gender),
+      impact: domainImpact(cat, v.decisionRow, families, gender, readFamilies(spec)),
       ...(altStates.length > 0
         ? {
             timeSensitive: render(cat, 'label.timeSensitive', {
@@ -1584,6 +1683,7 @@ export function buildReport(
         t.lines.windows,
         Date.parse(asOf),
         snapshot.lagnaFrame !== undefined,
+        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec, tz: options.zone },
       ),
     )
     .map((t) => glossTiming(contentLocale, t));

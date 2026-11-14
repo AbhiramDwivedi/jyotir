@@ -89,12 +89,19 @@ const marriageLines = (r: AssembledReport) =>
 // ------------------------------------------------------------ S1, S2, S6, N5: the periods
 
 describe('S1: every period ruler’s strength is weighed, and both sides are named', () => {
-  it('Tendulkar: the debilitated Mercury’s periods are not simply "more supported"', () => {
+  // M5: "lacking strength" is Shadbala below its minimum (ADR 0013), no longer the dignity
+  // proxy, so debilitation alone does not mark a period ruler weak.
+  it('Tendulkar: the debilitated Mercury is weak in its periods exactly when its Shadbala falls short', () => {
+    const facts = reviewFacts('tendulkar');
+    const view = factsView(snapshotAt(facts, Date.parse(facts.resolved.utc)));
+    expect(view.dignityIn('lagna', 'Mercury')).toBe('debilitated');
+    const sb = view.shadbala('Mercury');
+    expect(sb).toBeDefined();
     const merc = periodLines(rev('tendulkar')).filter((l) => l.window.period.lord === 'Mercury');
     expect(merc.length).toBeGreaterThan(0);
     for (const l of merc) {
-      expect(l.window.direction).toBe('mixed');
-      expect(l.why.text).toMatch(/In its favour: .*a kendra\. Against it: its debilitation/);
+      expect(l.window.weak).toBe(sb?.meetsMinimum === false ? 'shadbala' : false);
+      expect(l.why.text).not.toMatch(/its debilitation/);
     }
   });
 
@@ -116,7 +123,7 @@ describe('S1: every period ruler’s strength is weighed, and both sides are nam
         if (w.weak !== false) {
           weak++;
           expect(w.direction).not.toBe('supports');
-          expect(l.why.text).toMatch(/its (debilitation|place in an enemy's sign|combustion)/);
+          expect(l.why.text).toMatch(/its overall strength, below the minimum/);
         }
         if (w.direction === 'supports') expect(l.why.text).toMatch(/In the period's favour: \S/);
         if (w.direction === 'afflicts') expect(l.why.text).toMatch(/Against it: \S/);
@@ -124,7 +131,7 @@ describe('S1: every period ruler’s strength is weighed, and both sides are nam
           expect(l.why.text).toMatch(/In its favour: \S.*\. Against it: \S/);
         expect(lintProblems(l.why.text)).toEqual([]);
       }
-    expect(weak).toBeGreaterThan(10);
+    expect(weak).toBeGreaterThan(0);
   });
 });
 
