@@ -395,7 +395,7 @@ const COMMON_COMBINATIONS: ReadonlySet<YogaId> = new Set<YogaId>([
   'raja-debilitated-upachaya',
   'raja-5th-9th-lords',
   'raja-moon-venus',
-  // Daridra yogas of BPHS 42.8 and 42.12.
+  // Daridra yogas of BPHS 42.8 and 42.9.
   'daridra-malefic-lagna',
   'daridra-trika-lords',
   // The sankhya nabhasa yogas (BPHS 35.16-17): one of them holds whenever no dala or akriti does.

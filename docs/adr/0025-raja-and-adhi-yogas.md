@@ -1,6 +1,6 @@
 # ADR 0025: Raja yogas of BPHS 39-40 and Adhi yoga
 
-Status: Proposed (group C2, awaiting integration)
+Status: Accepted (group C2; wired into the catalog by ADR 0027)
 
 ## Context
 

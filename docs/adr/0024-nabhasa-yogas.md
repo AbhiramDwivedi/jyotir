@@ -1,6 +1,6 @@
 # ADR 0024: Nabhasa yogas
 
-Status: Proposed (C1)
+Status: Accepted (C1; wired into the catalog by ADR 0027)
 
 ## Context
 
