@@ -76,6 +76,7 @@ export type {
   TimeSegment,
   VargaChart,
   VargaId,
+  CoreVargaId,
   SadeSatiPhase,
   SaturnMoonKind,
   SaturnMoonSegment,
@@ -101,6 +102,38 @@ export type {
   SthanaBala,
   StrengthFacts,
   StrengthGraha,
+} from '@jyotir/engine';
+
+// ---- BPHS group A (docs/handoff/bphs-a.md): FullFacts.bphs. Shodashavarga, Vimshopaka,
+// chara karakas and aprakasha always; bhava bala, avasthas, special lagnas and Gulika, and
+// Ashtakavarga shodhana (FullFacts.bphs.birth) only when the time is known.
+export { EXTRA_VARGAS, SHODASHAVARGA, VIMSHOPAKA_SCHEMES } from '@jyotir/engine';
+export type {
+  AprakashaGrahas,
+  Argala,
+  ArudhaPadas,
+  AshtakavargaApplications,
+  AshtakavargaShodhanaValue,
+  BhavaBala,
+  BhavaStrength,
+  BirthBphsValue,
+  BirthPeriod,
+  BphsFacts,
+  CharaKaraka,
+  CharaKarakas,
+  ExtraVargaId,
+  GrahaAvastha,
+  GulikaMandi,
+  IshtaKashta,
+  JaiminiValue,
+  KarakaRole,
+  ShodashaVargaId,
+  ShodashavargaValue,
+  ShodhyaPinda,
+  SpecialLagnas,
+  Vimshopaka,
+  VimshopakaGrade,
+  VimshopakaScheme,
 } from '@jyotir/engine';
 
 /** What the web worker exposes: facts for one birth, computed with the north-indian@1 profile. */

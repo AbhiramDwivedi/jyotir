@@ -235,19 +235,51 @@ export function shashtyamsaDeity(lon: number): (typeof SHASHTYAMSA_DEITIES)[numb
   return SHASHTYAMSA_DEITIES[s % 2 === 0 ? p : 59 - p] ?? 'Ghora';
 }
 
+const SIGN_FN: Readonly<Record<VargaId, (lon: number) => SignIndex>> = {
+  D1: signIndex,
+  D2: horaSign,
+  D3: drekkanaSign,
+  D4: chaturthamsaSign,
+  D7: saptamsaSign,
+  D9: navamsaSign,
+  D10: dasamsaSign,
+  D12: dvadasamsaSign,
+  D16: shodasamsaSign,
+  D20: vimsamsaSign,
+  D24: siddhamsaSign,
+  D27: bhamsaSign,
+  D30: trimsamsaSign,
+  D40: khavedamsaSign,
+  D45: akshavedamsaSign,
+  D60: shashtyamsaSign,
+};
+
+/** The sign that sidereal longitude `lon` occupies in `varga` (any of the sixteen). */
 export function vargaSign(varga: VargaId, lon: number): SignIndex {
-  if (varga === 'D7') return saptamsaSign(lon);
-  if (varga === 'D9') return navamsaSign(lon);
-  if (varga === 'D10') return dasamsaSign(lon);
-  return signIndex(lon);
+  return SIGN_FN[varga](lon);
 }
 
 const VARGA_MARGIN: Readonly<Record<VargaId, MarginKind>> = {
   D1: 'sign',
+  D2: 'hora',
+  D3: 'drekkana',
+  D4: 'chaturthamsa',
   D7: 'saptamsa',
   D9: 'navamsa',
   D10: 'dasamsa',
+  D12: 'dvadasamsa',
+  D16: 'shodasamsa',
+  D20: 'vimsamsa',
+  D24: 'siddhamsa',
+  D27: 'bhamsa',
+  D30: 'trimsamsa',
+  D40: 'khavedamsa',
+  D45: 'akshavedamsa',
+  D60: 'shashtyamsa',
 };
+
+/** The boundary kind of a varga's signs (for its margins and its scan fields). */
+export const vargaMarginKind = (varga: VargaId): MarginKind => VARGA_MARGIN[varga];
 
 export interface VargaPoint {
   readonly lon: number;

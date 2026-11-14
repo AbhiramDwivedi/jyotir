@@ -1,5 +1,6 @@
 import type { FullFacts } from '@jyotir/predict/src/api';
 import {
+  countEvents,
   describeEvent,
   fmtClock,
   fmtLocal,
@@ -13,7 +14,8 @@ import { t } from '../../i18n';
 export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birthDate: string }) {
   const u = facts.uncertainty;
   const events = listedEvents(facts);
-  const dashaCurrent = facts.changes.length - events.length;
+  const dashaCurrent = countEvents(facts, ['dasha-current']);
+  const detail = countEvents(facts, ['varga-sign', 'bphs-day']);
   const segs = lagnaSegments(facts);
   const bal = u.dashaBalance;
   return (
@@ -51,6 +53,11 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
           {dashaCurrent > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
               {t('unc.dashaShifts', { n: dashaCurrent })}
+            </p>
+          ) : null}
+          {detail > 0 ? (
+            <p className="mt-2 text-sm text-muted-foreground" data-testid="detail-shifts">
+              {t('unc.detailShifts', { n: detail })}
             </p>
           ) : null}
         </div>

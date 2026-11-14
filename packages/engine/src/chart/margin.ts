@@ -2,19 +2,70 @@
 import type { Degrees, Margin } from '../contracts.js';
 import { NAK_SPAN, PADA_SPAN, norm } from './zodiac.js';
 
-export type MarginKind = 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa';
+/** The boundary kinds of MarginDetail (the stated-instant margins of every point). */
+export type DetailKind = 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa';
+
+/**
+ * Every margin kind: the detail kinds plus the other shodashavarga divisions. Each division is a
+ * uniform grid except the trimsamsa, whose parts are unequal (5, 5, 8, 7, 5 deg in odd signs,
+ * reversed in even ones; varga.ts trimsamsaSign).
+ */
+export type MarginKind =
+  | DetailKind
+  | 'hora'
+  | 'drekkana'
+  | 'chaturthamsa'
+  | 'dvadasamsa'
+  | 'shodasamsa'
+  | 'vimsamsa'
+  | 'siddhamsa'
+  | 'bhamsa'
+  | 'trimsamsa'
+  | 'khavedamsa'
+  | 'akshavedamsa'
+  | 'shashtyamsa';
 
 /** Every boundary kind of one point (lagna or graha), each with its own distance. */
-export type MarginDetail = Readonly<Record<MarginKind, Margin>>;
+export type MarginDetail = Readonly<Record<DetailKind, Margin>>;
 
-export const SPANS: Readonly<Record<MarginKind, number>> = {
+/** Boundary spacing (deg) of each uniform division. */
+export const SPANS: Readonly<Record<Exclude<MarginKind, 'trimsamsa'>, number>> = {
   sign: 30,
   nakshatra: NAK_SPAN,
   pada: PADA_SPAN,
   navamsa: PADA_SPAN,
   saptamsa: 30 / 7,
   dasamsa: 3,
+  hora: 15,
+  drekkana: 10,
+  chaturthamsa: 7.5,
+  dvadasamsa: 2.5,
+  shodasamsa: 30 / 16,
+  vimsamsa: 1.5,
+  siddhamsa: 1.25,
+  bhamsa: 30 / 27,
+  khavedamsa: 0.75,
+  akshavedamsa: 30 / 45,
+  shashtyamsa: 0.5,
 };
+
+/** Trimsamsa boundaries (deg within the sign), odd and even signs (BPHS 6.27). */
+const TRIMSAMSA_ODD = [0, 5, 10, 18, 25, 30] as const;
+const TRIMSAMSA_EVEN = [0, 5, 12, 20, 25, 30] as const;
+
+/** Distance (deg) from lon to the nearest trimsamsa boundary of its sign. */
+export function trimsamsaDistance(lon: number): number {
+  const l = norm(lon);
+  const s = Math.floor(l / 30);
+  const d = l - s * 30;
+  const edges = s % 2 === 0 ? TRIMSAMSA_ODD : TRIMSAMSA_EVEN;
+  return Math.min(...edges.map((e) => Math.abs(d - e)));
+}
+
+/** Distance (deg) from lon to the nearest boundary of `kind`. */
+export function boundaryDistance(lon: number, kind: MarginKind): number {
+  return kind === 'trimsamsa' ? trimsamsaDistance(lon) : gridDistance(lon, SPANS[kind]);
+}
 
 /** Distance (deg) from lon to the nearest multiple of span, in either direction. */
 export function gridDistance(lon: number, span: number): number {
@@ -30,7 +81,7 @@ export function minutesFor(deg: number, ratePerDay: number): number {
 }
 
 export function marginOf(lon: number, ratePerDay: number, kind: MarginKind): Margin {
-  const deg = gridDistance(lon, SPANS[kind]);
+  const deg = boundaryDistance(lon, kind);
   return { deg: deg as Degrees, minutes: minutesFor(deg, ratePerDay), boundary: kind };
 }
 

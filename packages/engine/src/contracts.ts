@@ -69,7 +69,24 @@ export type NakshatraIndex =
   | 25
   | 26;
 export type Pada = 1 | 2 | 3 | 4;
-export type VargaId = 'D1' | 'D7' | 'D9' | 'D10';
+/** The sixteen vargas of BPHS 6.3-4 (varga/shodasha.ts); Facts.vargas carries D1, D7, D9, D10. */
+export type VargaId =
+  | 'D1'
+  | 'D2'
+  | 'D3'
+  | 'D4'
+  | 'D7'
+  | 'D9'
+  | 'D10'
+  | 'D12'
+  | 'D16'
+  | 'D20'
+  | 'D24'
+  | 'D27'
+  | 'D30'
+  | 'D40'
+  | 'D45'
+  | 'D60';
 
 /** One stretch of the birth-time window over which a fact is constant. */
 export interface TimeSegment<T> {
@@ -184,7 +201,27 @@ export interface Resolved {
 export interface Margin {
   readonly deg: Degrees;
   readonly minutes: number; // birth-time minutes until the fact would change (either direction)
-  readonly boundary: 'sign' | 'nakshatra' | 'pada' | 'navamsa' | 'saptamsa' | 'dasamsa' | 'house';
+  readonly boundary:
+    | 'sign'
+    | 'nakshatra'
+    | 'pada'
+    | 'navamsa'
+    | 'saptamsa'
+    | 'dasamsa'
+    | 'house'
+    // the other shodashavarga divisions (varga/varga.ts VARGA_MARGIN)
+    | 'hora'
+    | 'drekkana'
+    | 'chaturthamsa'
+    | 'dvadasamsa'
+    | 'shodasamsa'
+    | 'vimsamsa'
+    | 'siddhamsa'
+    | 'bhamsa'
+    | 'trimsamsa'
+    | 'khavedamsa'
+    | 'akshavedamsa'
+    | 'shashtyamsa';
 }
 
 /** Lagna-independent position. Houses live in LagnaFrame, so a placement never carries one. */
@@ -364,7 +401,11 @@ export type BoundaryKind =
   | 'yoga'
   | 'vara'
   | 'moon-vashya' // Avakhada Vashya group (sign edges and 15 deg Sagittarius / Capricorn)
-  | 'shadbala-minimum'; // PlanetShadbala.meetsMinimum of a graha (M5)
+  | 'shadbala-minimum' // PlanetShadbala.meetsMinimum of a graha (M5)
+  | 'varga-sign' // a sign in one of the twelve vargas outside D1, D7, D9, D10 (bphs-extensions.ts)
+  | 'bphs-day' // ghati, special lagna sign, day/night or twilight of the vara day (bphs-extensions.ts)
+  | 'baladi' // a graha's baladi avastha (6 deg bands)
+  | 'chara-karaka'; // the chara karaka order (BPHS 32)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {

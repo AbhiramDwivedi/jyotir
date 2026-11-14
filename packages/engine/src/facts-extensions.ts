@@ -165,7 +165,7 @@ type Planets = Record<StrengthGraha, { lon: number; speed: number }>;
  * sampler's: both come from the same Swiss Ephemeris calls). The vara day (sunrise, sunset,
  * next sunrise) is cached, since a window rarely spans more than one or two.
  */
-function shadbalaEvaluator(
+export function shadbalaEvaluator(
   w: PlaceWindow,
 ): (
   jdUt: number,

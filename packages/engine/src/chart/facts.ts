@@ -26,7 +26,6 @@ import type {
   SignIndex,
   Twelve,
   VargaChart,
-  VargaId,
 } from '../contracts.js';
 import { currentAt, vimshottari, type DashaSpan } from '../dasha/vimshottari.js';
 import type { ConventionProfile } from '../profile/north-indian.js';
@@ -62,12 +61,15 @@ export interface ChartFactsInput {
 
 export type PointKey = Graha | 'Lagna';
 
+/** The vargas computeFacts segments with the chart (the rest are in FullFacts.bphs.shodashavarga). */
+export type CoreVargaId = 'D1' | 'D7' | 'D9' | 'D10';
+
 export interface ChartFacts {
   readonly provenance: Provenance;
   readonly utc: IsoUtc;
   readonly lagnaFrame?: Segmented<LagnaFrame>;
   readonly planets: Readonly<Record<Graha, Segmented<PlanetFact>>>;
-  readonly vargas: Readonly<Record<VargaId, Segmented<VargaChart>>>;
+  readonly vargas: Readonly<Record<CoreVargaId, Segmented<VargaChart>>>;
   /** Graha drishti (BPHS 26.3-4). */
   readonly aspects: Segmented<readonly Aspect[]>;
   /** Rashi drishti (BPHS 8.2-5), kept separate from graha drishti. */

@@ -37,10 +37,14 @@ import type {
   TimeBounds,
   TimeSegment,
   VargaChart,
-  VargaId,
 } from '../contracts.js';
 import type { RashiAspect } from '../chart/aspects.js';
-import { computeChartFacts, type ChartFacts, type PointKey } from '../chart/facts.js';
+import {
+  computeChartFacts,
+  type ChartFacts,
+  type CoreVargaId,
+  type PointKey,
+} from '../chart/facts.js';
 import { jdToIsoUtc } from '../chart/instant.js';
 import { GRAHAS } from '../chart/tables.js';
 import { dashaAt, vimshottari, vimshottariBalance, type DashaSpan } from '../dasha/vimshottari.js';
@@ -352,7 +356,7 @@ export function segmentChartFacts(
   const elementary = piecesOf(
     t0,
     t1,
-    edgesFor((id) => !id.startsWith('dasha.')),
+    edgesFor((id) => !id.startsWith('dasha.') && byField.get(id)?.ownSegmentsOnly !== true),
   );
   const anchor = w.stated ?? (t0 + t1) / 2;
   const hasAnchor = (p: Piece): boolean => holds(p, anchor, t1);
@@ -367,6 +371,17 @@ export function segmentChartFacts(
       ? { utcSec: anchor, chart: evaluate(anchor) }
       : representativeAt((p.from + p.to) / 2);
   const rep = (p: Piece): ChartFacts => repOf(p).chart;
+  /**
+   * repOf, kept inside the piece. An ownSegmentsOnly field does not cut the elementary
+   * intervals, so the elementary interval holding a piece's midpoint can reach past the piece;
+   * then the piece is evaluated at its own midpoint.
+   */
+  const repWithin = (p: Piece): { utcSec: number; chart: ChartFacts } => {
+    const r = repOf(p);
+    if (hasAnchor(p) || (r.utcSec >= p.from && r.utcSec < p.to)) return r;
+    const mid = (p.from + p.to) / 2;
+    return { utcSec: mid, chart: evaluate(mid) };
+  };
   const single = <T>(s: Segmented<T>): T => s[0].value;
 
   // ---- 3. families
@@ -406,13 +421,13 @@ export function segmentChartFacts(
         lagnaKey,
       )
     : undefined;
-  const vargaDeps: Readonly<Record<VargaId, (id: string) => boolean>> = {
+  const vargaDeps: Readonly<Record<CoreVargaId, (id: string) => boolean>> = {
     D1: (id) => id.endsWith('.sign'),
     D7: (id) => id.endsWith('.D7'),
     D9: (id) => id.endsWith('.D9') || signFields(id),
     D10: (id) => id.endsWith('.D10'),
   };
-  const vargas = {} as Record<VargaId, Segmented<VargaChart>>;
+  const vargas = {} as Record<CoreVargaId, Segmented<VargaChart>>;
   for (const v of ['D1', 'D7', 'D9', 'D10'] as const) {
     vargas[v] = segs(vargaDeps[v], (c) => single(c.vargas[v]), vargaKey);
   }
@@ -594,7 +609,7 @@ export function segmentChartFacts(
     segmentBy: (deps, value, discrete) =>
       toSegmented(
         piecesOf(t0, t1, edgesFor(deps)),
-        (p) => value(repOf(p)),
+        (p) => value(repWithin(p)),
         discrete,
         undefined,
         hasAnchor,
