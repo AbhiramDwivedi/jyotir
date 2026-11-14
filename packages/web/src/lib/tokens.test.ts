@@ -27,7 +27,7 @@ describe('design tokens', () => {
     expect(token('background')).toBe('#f8f9f6');
     expect(token('foreground')).toBe('#29352f');
     expect(token('primary')).toBe('#34644e');
-    expect(token('muted-foreground')).toBe('#6b716b');
+    expect(token('muted-foreground')).toBe('#596059');
     expect(token('chart-paper')).toBe('#fcfbf5');
   });
 
