@@ -308,7 +308,6 @@ export function ReportView({
                 tree={dashaTree(facts, at)}
                 current={facts.dasha.currentAsOf.map((s) => s.value)}
                 asOf={asOfText}
-                asOfIso={share.asOf}
                 birthWindow={window}
                 balance={balance}
                 zone={zone}

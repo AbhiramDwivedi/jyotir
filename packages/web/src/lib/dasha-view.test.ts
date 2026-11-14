@@ -201,6 +201,49 @@ describe('dashaChanges on constructed periods', () => {
   });
 });
 
+describe('uncertain birth times and LMT offsets', () => {
+  const utcZone: Zone = { offsetSec: 0 };
+  const range = (e: string, l: string): Period => ({
+    ...period('PD', ['Rahu', 'Rahu', 'Rahu'], e, '2030-01-01T00:00:00Z'),
+    start: { earliest: e as IsoUtc, latest: l as IsoUtc },
+  });
+  const before = period(
+    'PD',
+    ['Saturn', 'Ketu', 'Venus'],
+    '2025-01-01T00:00:00Z',
+    '2025-12-20T00:00:00Z',
+  );
+
+  it('keeps a change whose bounds straddle the window start or end', () => {
+    // moves between 20 Dec and 5 Jan: in the 2026-2027 window for some birth times
+    const edgeStart = range('2025-12-20T00:00:00Z', '2026-01-05T00:00:00Z');
+    expect(dashaChanges([before, edgeStart], '2026-06-01', utcZone)).toHaveLength(1);
+    // entirely before the window: left out
+    const wholly = range('2025-12-20T00:00:00Z', '2025-12-31T23:59:00Z');
+    expect(dashaChanges([before, wholly], '2026-06-01', utcZone)).toHaveLength(0);
+    // moves between 30 Dec 2027 and 3 Jan 2028: starts inside the window for early birth times
+    const edgeEnd = range('2027-12-30T00:00:00Z', '2028-01-03T00:00:00Z');
+    expect(dashaChanges([before, edgeEnd], '2026-06-01', utcZone)).toHaveLength(1);
+    const after = range('2028-01-01T00:00:00Z', '2028-01-03T00:00:00Z');
+    expect(dashaChanges([before, after], '2026-06-01', utcZone)).toHaveLength(0);
+  });
+
+  it('keeps LMT offset seconds in window boundaries, also west of Greenwich', () => {
+    // 4h56m02s west: local 00:00 on 1 Jan 2027 is 04:56:02 UTC
+    const west: Zone = { offsetSec: -(4 * 3600 + 56 * 60 + 2) };
+    expect(new Date(zonedMidnightMs(2027, 1, 1, west)).toISOString()).toBe(
+      '2027-01-01T04:56:02.000Z',
+    );
+    // 5h27m24s east (Allahabad LMT): local 00:00 on 1 Jan 2027 is 18:32:36 UTC on 31 Dec
+    const east: Zone = { offsetSec: 5 * 3600 + 27 * 60 + 24 };
+    expect(new Date(zonedMidnightMs(2027, 1, 1, east)).toISOString()).toBe(
+      '2026-12-31T18:32:36.000Z',
+    );
+    // and the wall clock still floors to the minute
+    expect(fmtInstant('2027-01-01T04:56:01Z', west)).toBe('31 Dec 2026, 23:59 UTC-04:56:02');
+  });
+});
+
 describe('dashaChanges on a real chart (Delhi, as of 14 Nov 2026, India time)', () => {
   const w = (): { fromMs: number; toMs: number } => changeWindow(DELHI.asOf, IST);
 

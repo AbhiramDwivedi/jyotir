@@ -2,7 +2,7 @@
 
 import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
 import Link from 'next/link';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { EngineCrash, engineClient, type ReadingResult } from '../../lib/engine-client';
 import { dashaCycleEnd, localToday, withinDashaCycle } from '../../lib/birth-form';
 import { friendlyError } from '../../lib/friendly';
@@ -63,12 +63,21 @@ export function asOfNotices(
 export function ReportPage() {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
+  /** The newest request number: a computation that finishes after a newer one started is dropped. */
+  const latest = useRef(0);
+  /** The share of the newest request, so overlapping as-of changes build on each other. */
+  const shareRef = useRef<ShareV1 | undefined>(undefined);
+
   const compute = useCallback(async (asked: ShareV1, quiet = false): Promise<void> => {
+    const id = ++latest.current;
+    const stale = (): boolean => id !== latest.current;
     if (!quiet) setState({ kind: 'loading' });
     // An as-of date beyond the dasha cycle is moved into it and explained, not an error page.
     const { share, askedAsOf } = withinDashaCycle(asked);
+    shareRef.current = share;
     try {
       const { result: r, reading } = await engineClient().compute(toBirthInput(share));
+      if (stale()) return;
       if (r.ok) {
         setState({
           kind: 'ready',
@@ -91,6 +100,7 @@ export function ReportPage() {
         debug: { input: share, diagnostics: r.diagnostics },
       });
     } catch (e) {
+      if (stale()) return;
       setState({
         kind: 'failed',
         message: e instanceof EngineCrash ? t('engine.crash') : t('engine.unexpected'),
@@ -101,11 +111,13 @@ export function ReportPage() {
 
   /** A new as-of date from the report's control: re-render and rewrite the link to carry it. */
   const changeAsOf = (asOf: string): void => {
-    if (state.kind !== 'ready') return;
-    const share = { ...state.share, asOf };
+    const base = shareRef.current;
+    if (base === undefined) return;
+    const share = { ...base, asOf };
+    void compute(share, true); // starts synchronously: `latest` is now this request's number
+    const mine = latest.current;
     void encodeShare(share).then((hash) => {
-      window.history.replaceState(null, '', hash);
-      void compute(share, true);
+      if (mine === latest.current) window.history.replaceState(null, '', hash);
     });
   };
 

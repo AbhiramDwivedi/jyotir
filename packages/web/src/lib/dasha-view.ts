@@ -23,8 +23,8 @@ export interface ZonedParts {
   readonly h: number;
   readonly mi: number;
   readonly label: string;
-  /** Offset east of UTC in minutes at this instant. */
-  readonly offsetMin: number;
+  /** Offset east of UTC in seconds at this instant (exact, including LMT seconds). */
+  readonly offsetSec: number;
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -55,6 +55,7 @@ function ianaParts(utcMs: number, tz: string): ZonedParts {
       day: 'numeric',
       hour: 'numeric',
       minute: 'numeric',
+      second: 'numeric',
     });
   });
   const v: Record<string, number> = {};
@@ -64,15 +65,19 @@ function ianaParts(utcMs: number, tz: string): ZonedParts {
   const d = v.day ?? 1;
   const h = v.hour ?? 0;
   const mi = v.minute ?? 0;
-  const offsetMin = (Date.UTC(y, mo - 1, d, h, mi) - Math.floor(utcMs / 60_000) * 60_000) / 60_000;
+  const offsetSec =
+    (Date.UTC(y, mo - 1, d, h, mi, v.second ?? 0) - Math.floor(utcMs / 1000) * 1000) / 1000;
   // An abbreviation (IST, CET) when the runtime knows one; otherwise the UTC offset.
   const abbr = cached(`a|${tz}`, () => {
     return new Intl.DateTimeFormat('en-IN', { timeZone: tz, timeZoneName: 'short' });
   })
     .formatToParts(utcMs)
     .find((p) => p.type === 'timeZoneName')?.value;
-  const label = abbr !== undefined && /^[A-Z]{2,5}$/.test(abbr) ? abbr : offsetLabel(offsetMin);
-  return { y, mo, d, h, mi, label, offsetMin };
+  const label =
+    abbr !== undefined && /^[A-Z]{2,5}$/.test(abbr)
+      ? abbr
+      : offsetLabel(Math.round(offsetSec / 60));
+  return { y, mo, d, h, mi, label, offsetSec };
 }
 
 /** Wall-clock parts (minute precision, seconds dropped) of a UTC instant in `zone`. */
@@ -92,7 +97,7 @@ export function zonedParts(utcMs: number, zone: Zone): ZonedParts {
     h: dt.getUTCHours(),
     mi: dt.getUTCMinutes(),
     label: zone.label ?? `UTC${fmtOffset(zone.offsetSec)}`,
-    offsetMin: Math.floor(zone.offsetSec / 60),
+    offsetSec: zone.offsetSec,
   };
 }
 
@@ -155,8 +160,8 @@ export interface DashaChange {
 /** UTC ms of the local midnight that starts `y-mo-d` in the zone. */
 export function zonedMidnightMs(y: number, mo: number, d: number, zone: Zone): number {
   const naive = Date.UTC(y, mo - 1, d);
-  let guess = naive - zonedParts(naive, zone).offsetMin * 60_000;
-  for (let i = 0; i < 2; i++) guess = naive - zonedParts(guess, zone).offsetMin * 60_000;
+  let guess = naive - zonedParts(naive, zone).offsetSec * 1000;
+  for (let i = 0; i < 2; i++) guess = naive - zonedParts(guess, zone).offsetSec * 1000;
   return guess;
 }
 
@@ -186,8 +191,9 @@ export function dashaChanges(
     const from = pds[i - 1];
     const to = pds[i];
     if (from === undefined || to === undefined) continue;
-    const at = Date.parse(to.start.earliest);
-    if (at < fromMs || at >= toMs) continue;
+    // With an uncertain birth time the change moves within its bounds: keep it when any of
+    // them falls in the window.
+    if (Date.parse(to.start.latest) < fromMs || Date.parse(to.start.earliest) >= toMs) continue;
     const level =
       from.parentLords[0] !== to.parentLords[0]
         ? 'MD'

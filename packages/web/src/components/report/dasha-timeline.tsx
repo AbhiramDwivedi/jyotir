@@ -4,18 +4,20 @@ import { periodStart, type MahaDasha } from '../../lib/report-model';
 import { t } from '../../i18n';
 
 /**
- * The period covering the as-of date. Matched by level, lord and parent lords plus the as-of date
- * (lords repeat after 120 years; with an uncertain time, start bounds differ between segments).
+ * Whether the engine names this period as running at the as-of date (in some segment of the
+ * birth window). Matched by level, lord and parent lords, and by overlapping in time because
+ * lords repeat over the 120 years and, with an uncertain time, bounds differ between segments.
  */
-const isCurrent = (p: Period, current: readonly Period[], asOfIso: string): boolean =>
+const isCurrent = (p: Period, current: readonly Period[]): boolean =>
   current.some(
     (c) =>
       c.level === p.level &&
       c.lord === p.lord &&
-      c.parentLords.join('/') === p.parentLords.join('/'),
-  ) &&
-  p.start.earliest.slice(0, 10) <= asOfIso &&
-  asOfIso < p.end.latest.slice(0, 10);
+      c.parentLords.join('/') === p.parentLords.join('/') &&
+      // The same span of time, not a later cycle of the same lords.
+      c.start.earliest < p.end.latest &&
+      p.start.earliest < c.end.latest,
+  );
 
 /**
  * Vimshottari mahadashas; each expands to its antardashas and each of those to its pratyantars,
@@ -28,7 +30,6 @@ export function DashaTimeline({
   tree,
   current,
   asOf,
-  asOfIso,
   birthWindow,
   balance,
   zone,
@@ -37,7 +38,6 @@ export function DashaTimeline({
   /** The as-of periods (MD, AD, PD) of every segment of the birth window. */
   current: readonly (readonly Period[])[];
   asOf: string;
-  asOfIso: string;
   /** Earliest and latest possible birth instants (UTC). */
   birthWindow: readonly [string, string];
   /** The balance of the first mahadasha at birth, e.g. "3.2 years". */
@@ -60,7 +60,7 @@ export function DashaTimeline({
   return (
     <ol className="flex flex-col gap-2" data-testid="dasha-timeline">
       {tree.map(({ md, antardashas, pratyantars }) => {
-        const now = isCurrent(md, all, asOfIso);
+        const now = isCurrent(md, all);
         const mdRow = row(md);
         return (
           <li key={`${md.lord}-${md.start.earliest}`}>
@@ -88,7 +88,7 @@ export function DashaTimeline({
               </summary>
               <ul className="flex flex-col gap-1 px-4 pb-3">
                 {antardashas.map((ad, i) => {
-                  const cur = isCurrent(ad, all, asOfIso);
+                  const cur = isCurrent(ad, all);
                   const adRow = row(ad);
                   return (
                     <li key={`${ad.lord}-${ad.start.earliest}`}>
@@ -115,7 +115,7 @@ export function DashaTimeline({
                         </summary>
                         <ul className="mt-1 flex flex-col gap-0.5 border-l border-border pl-3">
                           {(pratyantars[i] ?? []).map((pd) => {
-                            const pdCur = isCurrent(pd, all, asOfIso);
+                            const pdCur = isCurrent(pd, all);
                             const pdRow = row(pd);
                             return (
                               <li
