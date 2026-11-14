@@ -44,6 +44,27 @@ describe('YogasSection', () => {
     expect(raja?.textContent).toMatch(/Source: (BPHS|Phaladipika) /);
   });
 
+  it('says "rules house" for one house and leaves out a node, which rules no house', () => {
+    const r = nehru();
+    const base = r.value.found[0];
+    if (base === undefined) throw new Error('no finding');
+    const finding = {
+      ...base,
+      key: 'test:Sun+Rahu',
+      lordships: [
+        { graha: 'Sun', houses: [5] },
+        { graha: 'Rahu', houses: [] },
+      ],
+    } as typeof base;
+    render(
+      <YogasSection yogas={{ ...r, value: { ...r.value, found: [finding], timeDependent: [] } }} />,
+    );
+    const li = document.querySelector('[data-yoga="test:Sun+Rahu"]');
+    expect(li?.textContent).toContain('Sun rules house 5');
+    expect(li?.textContent).not.toContain('Sun rules houses');
+    expect(li?.textContent).not.toContain('Rahu rules');
+  });
+
   it('shows a visible marker on a source whose reference is not yet verified, and only there', () => {
     const r = nehru();
     render(<YogasSection yogas={r} />);

@@ -490,6 +490,7 @@
   "yogas.source": "Source: {text} {locator}.",
   "yogas.placement": "{graha} in house {house}",
   "yogas.rules": "{graha} rules houses {houses}",
+  "yogas.rulesOne": "{graha} rules house {house}",
   "yogas.via": "Through {via}.",
   "yogas.frame.lagna": "Houses counted from the lagna",
   "yogas.frame.moon": "Houses counted from the Moon",

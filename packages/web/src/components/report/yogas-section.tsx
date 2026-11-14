@@ -12,8 +12,14 @@ function placements(f: YogaFinding): string {
 }
 
 function lordships(f: YogaFinding): string {
+  // Rahu and Ketu rule no house: leave them out rather than print an empty list.
   return f.lordships
-    .map((l) => t('yogas.rules', { graha: l.graha, houses: l.houses.join(' and ') }))
+    .filter((l) => l.houses.length > 0)
+    .map((l) =>
+      l.houses.length === 1
+        ? t('yogas.rulesOne', { graha: l.graha, house: l.houses[0] ?? '' })
+        : t('yogas.rules', { graha: l.graha, houses: l.houses.join(' and ') }),
+    )
     .join('; ');
 }
 
