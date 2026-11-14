@@ -33,6 +33,7 @@ import {
   horaSign,
   kalaLords,
   kendradiBala,
+  minimumCheck,
   kranti,
   natonnataBala,
   ojayugmaBala,
@@ -235,6 +236,19 @@ describe('Kala bala components', () => {
   });
 });
 
+describe('minimum check (ADR 0013 item 12)', () => {
+  it('compares the rupas as shown: 6.497 shows as 6.50 and meets 6.5', () => {
+    expect(minimumCheck(6.497 * 60, 6.5)).toEqual({ rupas: 6.5, ratio: 1, meetsMinimum: true });
+    // 6.494 shows as 6.49: lacking, and the ratio 0.9985 is rounded down to 0.99, not up to 1.00.
+    expect(minimumCheck(6.494 * 60, 6.5)).toEqual({
+      rupas: 6.49,
+      ratio: 0.99,
+      meetsMinimum: false,
+    });
+    expect(minimumCheck(6.05 * 60, 5.5)).toEqual({ rupas: 6.05, ratio: 1.1, meetsMinimum: true });
+  });
+});
+
 describe('Drik bala and yuddha', () => {
   it('drishti values (Sripati) with the special aspects', () => {
     expect(drishti('Sun', 180)).toBeCloseTo(60, 9);
@@ -328,7 +342,8 @@ describe('strength facts through computeFacts', () => {
       expect(p.virupas).toBeCloseTo(sum, 9);
       expect(p.rupas).toBeCloseTo(p.virupas / 60, 2);
       expect(p.requiredRupas).toBe(REQUIRED_RUPAS[g]);
-      expect(p.meetsMinimum).toBe(p.virupas / 60 >= REQUIRED_RUPAS[g]);
+      expect(p.meetsMinimum).toBe(p.rupas >= REQUIRED_RUPAS[g]);
+      expect(p.ratio >= 1).toBe(p.meetsMinimum);
     }
     // 2024-03-15 14:00 IST is a Friday daytime birth in the second third of the day.
     expect(sb.Venus.kala.vara).toBe(45);

@@ -550,9 +550,9 @@ export interface PlanetShadbala {
   readonly rupas: number;
   /** The classical minimum in rupas (Sun 6.5, Moon 6, Mars 5, Mercury 7, Jupiter 6.5, Venus 5.5, Saturn 5). */
   readonly requiredRupas: number;
-  /** rupas / requiredRupas, rounded to 0.01. */
+  /** rupas (rounded) / requiredRupas, rounded down to 0.01: 1.00 or more iff meetsMinimum. */
   readonly ratio: number;
-  /** False: the graha lacks strength (below its required minimum). */
+  /** rupas (the rounded value shown) >= requiredRupas; false: the graha lacks strength (ADR 0013). */
   readonly meetsMinimum: boolean;
 }
 

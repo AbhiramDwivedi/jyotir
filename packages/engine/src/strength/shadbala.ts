@@ -430,6 +430,24 @@ export function yuddhaBala(
 
 const r2 = (x: number): number => Math.round(x * 100) / 100;
 
+/**
+ * The displayed rupas and the minimum check (ADR 0013 item 12). Rupas are rounded to 0.01 and
+ * the comparison uses that rounded value, so a total shown as 6.50 meets a 6.5 minimum. The
+ * ratio is the rounded rupas over the minimum, rounded down to 0.01 (with a 1e-9 guard against
+ * float error), so a ratio shown as 1.00 or more always meets the minimum.
+ */
+export function minimumCheck(
+  virupas: number,
+  required: number,
+): { readonly rupas: number; readonly ratio: number; readonly meetsMinimum: boolean } {
+  const rupas = r2(virupas / 60);
+  return {
+    rupas,
+    ratio: Math.floor((rupas / required) * 100 + 1e-9) / 100,
+    meetsMinimum: rupas >= required,
+  };
+}
+
 export function shadbala(t: ShadbalaInput): Shadbala {
   const lons = Object.fromEntries(SEVEN_GRAHAS.map((g) => [g, norm(t.planets[g].lon)])) as Record<
     SevenGraha,
@@ -498,7 +516,6 @@ export function shadbala(t: ShadbalaInput): Shadbala {
         : chestaKendra(g, lons[g], t.ayanamsa, t.jdUt) / 3;
     const drik = drikBala(g, lons);
     const virupas = sthana[g].total + dig[g] + kala.total + chesta + NAISARGIKA[g] + drik;
-    const rupas = virupas / 60;
     out[g] = {
       sthana: sthana[g],
       dig: dig[g],
@@ -507,10 +524,8 @@ export function shadbala(t: ShadbalaInput): Shadbala {
       naisargika: NAISARGIKA[g],
       drik,
       virupas,
-      rupas: r2(rupas),
       requiredRupas: REQUIRED_RUPAS[g],
-      ratio: r2(rupas / REQUIRED_RUPAS[g]),
-      meetsMinimum: rupas >= REQUIRED_RUPAS[g],
+      ...minimumCheck(virupas, REQUIRED_RUPAS[g]),
     };
   }
   return out;
