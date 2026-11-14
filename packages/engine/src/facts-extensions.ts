@@ -11,7 +11,23 @@
  * Paksha is a projection of the panchang segments (it changes only with the tithi).
  */
 import type { Swe } from '@jyotir/swe-wasm';
-import type { Avakhada, Diagnostic, Segmented, TimeSegment } from './contracts.js';
+import type {
+  Ashtakavarga,
+  AshtakavargaContributor,
+  Avakhada,
+  Diagnostic,
+  NonEmpty,
+  Result,
+  Segmented,
+  Shadbala,
+  SignIndex,
+  StrengthGraha,
+  TimeSegment,
+} from './contracts.js';
+import { toDiagnostics } from './chart/positions.js';
+import { norm } from './chart/zodiac.js';
+import { SEVEN_GRAHAS, ashtakavarga } from './strength/ashtakavarga.js';
+import { shadbala } from './strength/shadbala.js';
 import { avakhada, type AvakhadaFacts } from './avakhada/avakhada.js';
 import { computePanchang, lmtWeekday, nextSunEvent, varaSunrise } from './panchang/panchang.js';
 import type { BirthPanchang } from './panchang/panchang.js';
@@ -118,4 +134,85 @@ export function projectSegments<T, U>(
     lastKey = k;
   }
   return out as unknown as Segmented<U>;
+}
+
+const failAll = <T>(ds: readonly Diagnostic[]): Result<T> => ({
+  ok: false,
+  diagnostics: (ds.length > 0
+    ? ds
+    : [
+        { code: 'SE_ERROR', severity: 'error', message: 'strength: ephemeris call failed' },
+      ]) as NonEmpty<Diagnostic>,
+});
+
+/** One strength evaluation: Shadbala and Ashtakavarga at the same instant. */
+export interface StrengthValue {
+  readonly shadbala: Shadbala;
+  readonly ashtakavarga: Ashtakavarga;
+}
+
+/**
+ * Shadbala and Ashtakavarga (M5), only when the birth time is known (both need the lagna).
+ * Ashtakavarga changes only with a D1 sign (a graha's or the lagna's), so the segments follow
+ * those crossings; Shadbala is continuous and is evaluated at each segment's representative
+ * instant (for an exact time, the stated instant).
+ */
+export function strengthExtension(w: PlaceWindow): FactsExtension<StrengthValue> {
+  const geo = { lat: w.lat, lon: w.lon };
+  return {
+    id: 'strength',
+    dependsOn: (id) => id.endsWith('.sign'),
+    evaluate: (at) => {
+      const lf = at.chart.lagnaFrame?.[0].value;
+      if (lf === undefined)
+        return failAll([
+          { code: 'INVALID_INPUT', severity: 'error', message: 'strength needs the lagna' },
+        ]);
+      const sidMode = at.profile.ayanamsa.seSidMode;
+      const warnings: Diagnostic[] = [];
+      const h = at.swe.housesEx(at.jdUt, geo, 'W', { sidereal: true, sidMode });
+      if (!h.ok) return failAll(toDiagnostics(h.diagnostics));
+      const ay = at.swe.ayanamsaExUt(at.jdUt, sidMode);
+      if (!ay.ok) return failAll(toDiagnostics(ay.diagnostics));
+      const day = varaSunrise(at.swe, at.jdUt, geo, at.profile, warnings);
+      if (!day.ok) return failAll(day.diagnostics);
+      const set = nextSunEvent(at.swe, day.value.rise, geo, 'set', at.profile, warnings);
+      if (!set.ok) return failAll(set.diagnostics);
+      const pos = (g: StrengthGraha): { lon: number; speed: number } => {
+        const p = at.chart.planets[g][0].value;
+        return { lon: p.lon, speed: p.speed };
+      };
+      const planets = Object.fromEntries(SEVEN_GRAHAS.map((g) => [g, pos(g)])) as Record<
+        StrengthGraha,
+        { lon: number; speed: number }
+      >;
+      const signs = Object.fromEntries([
+        ...SEVEN_GRAHAS.map((g) => [g, at.chart.planets[g][0].value.sign]),
+        ['Lagna', lf.lagna.sign],
+      ]) as Record<AshtakavargaContributor, SignIndex>;
+      return {
+        ok: true,
+        value: {
+          shadbala: shadbala({
+            planets,
+            ascendant: lf.lagna.lon,
+            mc: norm(h.value.mc),
+            ayanamsa: ay.value.ayanamsa,
+            jdUt: at.jdUt,
+            sunrise: day.value.rise,
+            sunset: set.value,
+            nextSunrise: day.value.nextRise,
+            geoLon: w.lon,
+          }),
+          ashtakavarga: ashtakavarga(signs),
+        },
+        diagnostics: warnings,
+      };
+    },
+    discrete: (v) =>
+      [
+        v.ashtakavarga.sav.join(','),
+        SEVEN_GRAHAS.map((g) => (v.shadbala[g].meetsMinimum ? 1 : 0)).join(''),
+      ].join('|'),
+  };
 }

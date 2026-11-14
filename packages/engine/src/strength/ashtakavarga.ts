@@ -9,10 +9,8 @@
  * Venus 52, Saturn 39; SAV 337. The lagna's points are part of each graha's BAV; the lagna has
  * no BAV of its own here.
  */
-import type { SignIndex } from '../contracts.js';
+import type { Ashtakavarga, AshtakavargaContributor, SignIndex } from '../contracts.js';
 import type { SevenGraha } from '../chart/tables.js';
-
-export type AshtakavargaContributor = SevenGraha | 'Lagna';
 
 export const SEVEN_GRAHAS: readonly SevenGraha[] = [
   'Sun',
@@ -101,20 +99,6 @@ export const BENEFIC_HOUSES: Readonly<Record<SevenGraha, Table>> = {
     Lagna: [1, 3, 4, 6, 10, 11],
   },
 };
-
-/** Twelve bindu counts, index = sign (0 = Aries). */
-export type SignPoints = readonly number[];
-
-export interface Ashtakavarga {
-  /** Bhinnashtakavarga per graha: bindus per sign (0-8), each graha's total is fixed. */
-  readonly bav: Readonly<Record<SevenGraha, SignPoints>>;
-  /** Per graha and contributor: the signs where that contributor gives a bindu (prastara rows). */
-  readonly prastara: Readonly<
-    Record<SevenGraha, Readonly<Record<AshtakavargaContributor, SignPoints>>>
-  >;
-  /** Sarvashtakavarga: the BAV sums per sign (total 337). */
-  readonly sav: SignPoints;
-}
 
 /** Ashtakavarga from the D1 signs of the seven grahas and the lagna. */
 export function ashtakavarga(

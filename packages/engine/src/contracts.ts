@@ -387,7 +387,11 @@ export interface Facts {
   readonly dasha: DashaFacts;
   readonly panchang: Segmented<Panchang>; // M2 basic only
   readonly avakhada: Segmented<Avakhada>;
-  readonly strength?: { readonly shadbala?: never; readonly ashtakavarga?: never }; // shapes arrive in M5
+  /**
+   * M5 (docs/handoff/M5.md). Absent when the birth time is unknown (no lagna): the strength
+   * family is then 'insufficient'. docs/spec/contracts.ts still reads `never` here.
+   */
+  readonly strength?: StrengthFacts;
   readonly changes: readonly BoundaryEvent[]; // [] for exact time
 }
 
@@ -503,4 +507,76 @@ export interface Report {
   readonly popular: readonly RuleMatch[]; // "Popular tradition, not in classical texts"; never in decision tables
   readonly provenance: Provenance;
   readonly contentVersion: string;
+}
+
+// ---- Strength (M5): Shadbala (strength/shadbala.ts) and Ashtakavarga (strength/ashtakavarga.ts)
+
+/** The seven grahas that take part in Shadbala and Ashtakavarga (no nodes). */
+export type StrengthGraha = Exclude<Graha, 'Rahu' | 'Ketu'>;
+
+export interface SthanaBala {
+  readonly uchcha: number;
+  readonly saptavargaja: number;
+  readonly ojayugma: number;
+  readonly kendradi: number;
+  readonly drekkana: number;
+  readonly total: number;
+}
+
+export interface KalaBala {
+  readonly natonnata: number;
+  readonly paksha: number;
+  readonly tribhaga: number;
+  readonly abda: number;
+  readonly masa: number;
+  readonly vara: number;
+  readonly hora: number;
+  readonly ayana: number;
+  readonly yuddha: number;
+  readonly total: number;
+}
+
+/** One graha's Shadbala; every bala in virupas (60 virupas = 1 rupa). */
+export interface PlanetShadbala {
+  readonly sthana: SthanaBala;
+  readonly dig: number;
+  readonly kala: KalaBala;
+  readonly chesta: number;
+  readonly naisargika: number;
+  readonly drik: number;
+  /** Sum of the six balas, virupas. */
+  readonly virupas: number;
+  /** virupas / 60, rounded to 0.01. */
+  readonly rupas: number;
+  /** The classical minimum in rupas (Sun 6.5, Moon 6, Mars 5, Mercury 7, Jupiter 6.5, Venus 5.5, Saturn 5). */
+  readonly requiredRupas: number;
+  /** rupas / requiredRupas, rounded to 0.01. */
+  readonly ratio: number;
+  /** False: the graha lacks strength (below its required minimum). */
+  readonly meetsMinimum: boolean;
+}
+
+export type Shadbala = Readonly<Record<StrengthGraha, PlanetShadbala>>;
+
+export type AshtakavargaContributor = StrengthGraha | 'Lagna';
+
+/** Twelve bindu counts, index = sign (0 = Aries). */
+export type SignPoints = readonly number[];
+
+export interface Ashtakavarga {
+  /** Bhinnashtakavarga per graha: bindus per sign (0-8); each graha's total is fixed. */
+  readonly bav: Readonly<Record<StrengthGraha, SignPoints>>;
+  /** Per graha and contributor: 1 where that contributor gives a bindu (prastara rows). */
+  readonly prastara: Readonly<
+    Record<StrengthGraha, Readonly<Record<AshtakavargaContributor, SignPoints>>>
+  >;
+  /** Sarvashtakavarga: the BAV sums per sign (total 337). */
+  readonly sav: SignPoints;
+}
+
+export interface StrengthFacts {
+  /** Shadbala variant id (profile.shadbala.variant). */
+  readonly variant: string;
+  readonly shadbala: Segmented<Shadbala>;
+  readonly ashtakavarga: Segmented<Ashtakavarga>;
 }

@@ -46,7 +46,13 @@ import { julianDayUt } from './time/civil.js';
 import { typeAtUtc } from './time/zone.js';
 import type { AvakhadaFacts } from './avakhada/avakhada.js';
 import type { BirthPanchang } from './panchang/panchang.js';
-import { avakhadaExtension, panchangExtension, projectSegments } from './facts-extensions.js';
+import {
+  avakhadaExtension,
+  panchangExtension,
+  projectSegments,
+  strengthExtension,
+  type StrengthValue,
+} from './facts-extensions.js';
 import type { FactsExtension } from './uncertainty/extension.js';
 import { SampleError } from './uncertainty/sampler.js';
 import {
@@ -156,7 +162,18 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     t1,
   });
   const avakhadaExt = avakhadaExtension();
-  const builtins: readonly FactsExtension[] = [panchangExt, avakhadaExt];
+  const strengthExt = strengthExtension({
+    swe: deps.swe,
+    lat: input.place.lat,
+    lon: input.place.lon,
+    t0,
+    t1,
+  });
+  const builtins: readonly FactsExtension[] = [
+    panchangExt,
+    avakhadaExt,
+    ...(timeKnown ? [strengthExt as FactsExtension] : []),
+  ];
   const allExtensions = [...builtins, ...extensions];
 
   let seg: ReturnType<typeof segmentChartFacts>;
@@ -238,7 +255,12 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     }),
   );
 
-  const { panchang: panchangSegs, avakhada: avakhadaSegs, ...userExt } = extOut;
+  const {
+    panchang: panchangSegs,
+    avakhada: avakhadaSegs,
+    strength: strengthSegs,
+    ...userExt
+  } = extOut;
   if (panchangSegs === undefined || avakhadaSegs === undefined) {
     throw new Error('built-in panchang/avakhada extensions produced no segments');
   }
@@ -260,6 +282,23 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     paksha: projectSegments(panchang, (p) => p.tithi.paksha),
     panchang,
     avakhada: avakhadaSegs as Segmented<AvakhadaFacts>,
+    ...(strengthSegs === undefined
+      ? {}
+      : {
+          strength: {
+            variant: profile.shadbala.variant,
+            shadbala: projectSegments(
+              strengthSegs as Segmented<StrengthValue>,
+              (v) => v.shadbala,
+              JSON.stringify,
+            ),
+            ashtakavarga: projectSegments(
+              strengthSegs as Segmented<StrengthValue>,
+              (v) => v.ashtakavarga,
+              JSON.stringify,
+            ),
+          },
+        }),
     extensions: userExt,
   };
 

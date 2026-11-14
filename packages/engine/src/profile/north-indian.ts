@@ -61,6 +61,8 @@ export interface ConventionProfile {
    * says only "kshinendu"; we read it as the krishna paksha (tithi 16..30).
    */
   readonly waningMoon: 'krishna-paksha';
+  /** Shadbala variant (docs/adr/0013-shadbala-variant.md): B.V. Raman's reading of BPHS 27. */
+  readonly shadbala: { readonly variant: 'raman-bphs@1' };
   /** Ashtakoota exceptions applied (ids in match/exceptions.ts); each is a cited finding. */
   readonly kootaExceptions: readonly string[];
 }
@@ -99,6 +101,7 @@ export const NORTH_INDIAN_V1: ConventionProfile = {
   stationDegPerDay: 1 / 60,
   sunrise: { disc: 'upper-limb', refraction: true },
   waningMoon: 'krishna-paksha',
+  shadbala: { variant: 'raman-bphs@1' },
   // Muhurta Chintamani 6.32-35 (docs/handoff/M2b.md section 3).
   kootaExceptions: [
     'mc6.32-bhakoot-same-lord',
