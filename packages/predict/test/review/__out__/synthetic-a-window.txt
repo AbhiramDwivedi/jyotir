@@ -152,9 +152,11 @@ At the time you gave: challenging. At another time within your birth-time range:
 - Mercury, a karaka (significator) of work (Phaladeepika 15.17), is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11). (outweighed by the combustion of Mercury)
 - Jupiter also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
-#### Strength, from the lagna: Favourable
+#### Strength, from the lagna: Depends on your exact birth time
+At the time you gave: favourable. At another time within your birth-time range: challenging.
 - Depending on your exact birth time, Jupiter, lord of the tenth house from your lagna, is strong. Parashara says a strong tenth lord gives a good name and good works (BPHS 21.2).
-- At another time within your birth-time range, Saturn or Mars, lord of the tenth house from your lagna, is strong. Parashara says a strong tenth lord gives a good name and good works (BPHS 21.2).
+- At another time within your birth-time range, Saturn, Jupiter or Mars, lord of the tenth house from your lagna, is strong. Parashara says a strong tenth lord gives a good name and good works (BPHS 21.2).
+- At another time within your birth-time range, Jupiter or Mars, lord of the tenth house from your lagna, lacks strength. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3).
 
 #### Tenth house, from the Moon: Depends on your exact birth time
 At the time you gave: no deciding finding. At another time within your birth-time range: favourable.
@@ -358,10 +360,11 @@ At the time you gave: favourable. At another time within your birth-time range: 
 #### Jupiter, karaka of children, in the birth chart: Favourable
 - Jupiter, the karaka (significator) of children, is in its own sign. By the same grading of Varahamihira, it gives half of its good (Brihat Jataka 20.11).
 
-#### Strength, from the lagna: Favourable
+#### Strength, from the lagna: Depends on your exact birth time
+At the time you gave: favourable. At another time within your birth-time range: no deciding finding.
 - Depending on your exact birth time, Venus, lord of the fifth house from your lagna, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.
 - At another time within your birth-time range, Mercury, lord of the fifth house from your lagna, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.
-- At another time within your birth-time range, Mars, lord of the fifth house from your lagna, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.
+- At another time within your birth-time range, Venus or Mars, lord of the fifth house from your lagna, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.
 
 #### Fifth house, from the Moon: Depends on your exact birth time
 At the time you gave: counted elsewhere. At another time within your birth-time range: favourable.

@@ -1662,13 +1662,13 @@
               "yuddha": 0,
               "total": 165.080056406621
             },
-            "chesta": 101.78650172450173,
+            "chesta": 50.893250862250866,
             "naisargika": 60,
             "drik": 5.175321784276392,
-            "virupas": 545.4361878587594,
-            "rupas": 9.09,
+            "virupas": 494.5429369965084,
             "requiredRupas": 6.5,
-            "ratio": 1.4,
+            "rupas": 8.24,
+            "ratio": 1.26,
             "meetsMinimum": true
           },
           "Moon": {
@@ -1693,13 +1693,13 @@
               "yuddha": 0,
               "total": 211.81403262321382
             },
-            "chesta": 22.53370364788456,
+            "chesta": 11.26685182394228,
             "naisargika": 51.42857142857143,
             "drik": -3.050948645888461,
-            "virupas": 536.00568079587,
-            "rupas": 8.93,
+            "virupas": 524.7388289719277,
             "requiredRupas": 6,
-            "ratio": 1.49,
+            "rupas": 8.75,
+            "ratio": 1.45,
             "meetsMinimum": true
           },
           "Mars": {
@@ -1728,8 +1728,8 @@
             "naisargika": 17.142857142857142,
             "drik": -15.778783605150043,
             "virupas": 452.8372821879602,
-            "rupas": 7.55,
             "requiredRupas": 5,
+            "rupas": 7.55,
             "ratio": 1.51,
             "meetsMinimum": true
           },
@@ -1759,8 +1759,8 @@
             "naisargika": 25.714285714285715,
             "drik": 5.650391218254747,
             "virupas": 360.9215535914499,
-            "rupas": 6.02,
             "requiredRupas": 7,
+            "rupas": 6.02,
             "ratio": 0.86,
             "meetsMinimum": false
           },
@@ -1790,9 +1790,9 @@
             "naisargika": 34.285714285714285,
             "drik": -0.5457504600785352,
             "virupas": 424.5113264249538,
-            "rupas": 7.08,
             "requiredRupas": 6.5,
-            "ratio": 1.09,
+            "rupas": 7.08,
+            "ratio": 1.08,
             "meetsMinimum": true
           },
           "Venus": {
@@ -1821,8 +1821,8 @@
             "naisargika": 42.857142857142854,
             "drik": 5.335220589613172,
             "virupas": 356.8355140678765,
-            "rupas": 5.95,
             "requiredRupas": 5.5,
+            "rupas": 5.95,
             "ratio": 1.08,
             "meetsMinimum": true
           },
@@ -1852,8 +1852,8 @@
             "naisargika": 8.571428571428571,
             "drik": -2.2333499735638735,
             "virupas": 375.56342678817686,
-            "rupas": 6.26,
             "requiredRupas": 5,
+            "rupas": 6.26,
             "ratio": 1.25,
             "meetsMinimum": true
           }
