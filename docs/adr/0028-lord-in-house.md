@@ -34,6 +34,21 @@ The user's rule is "Leave out, do not soften." Only death, lifespan and widowhoo
 - `4.8` (24.44): "your parents may find life less easy" now reads "ties with your parents may give less happiness", closer to the verse.
 - `1.7`, `5.10`: "This placement is read as a life of …" and "read as one of rise and distinction" now say "is linked with".
 
+## Revisions (follow-up, en@0.4.1-r8)
+
+Advice the verse does not give ("may need watching", "may need care" for a trait, "asks for patience") is rephrased as the trait the verse names or dropped. "Your health may need some care" stays where the verse speaks of illness, as point 3 allows, and so does "married life may ask more patience" under the STYLE.md 18.2 and 18.5 rule.
+
+- `1.8`, `1.12`, `4.6`, `5.8`, `6.3`, `7.6`, `12.6`, `12.12`: "a quick temper may need care" and its variants now say "you may be quick to anger" or "short-tempered", and "contentment may ask more effort" says contentment "may come less easily".
+- `3.2`, `6.4`, `6.8`: "a check on envy", "may need watching" and "may need checking" now state the trait ("you may envy what others have", "a jealous and changeable streak", "you may want what others own").
+- `6.5`: "ties with children and friends may need care" now says they "may be strained", as 24.65 has enmity with them.
+- `8.7`, `9.6`, `11.6`, `11.8`: "may ask for caution", "may ask for resilience", "may need softening" and "which ask for patience" are dropped, leaving the verse's own claim.
+
+We checked 24.48, 24.75 and 24.88 against the enjoylearningsanskrit.com e-text, whose numbering matches Santhanam's.
+
+- 24.75 (`7.3`) reads _dāreśe sahaje jāto mṛtāpatyo hi mānavaḥ, kadācij jāyate putrī yatnāt putro'pi jīvati_: children who die, sometimes a daughter, and a son who survives only with effort. Every clause concerns a child's death or survival, so the entry stays removed.
+- 24.88 (`8.4`) has three clauses: the mother's loss, no comfort from home and land, and betraying friends. The text keeps the second, and the call stands.
+- 24.48 (`4.12`) reads _gṛhādisukhavarjitaḥ … durvyasanī mūḍhaḥ sadālasyasamanvitaḥ_. "Drive may come slowly" was a soft stand-in for _sadā ālasya_, constant idleness, so the text now says "you tend towards idleness". Bad habits and foolishness stay left out.
+
 ## Consequences
 
 All 142 locators are checked against the e-text. Every entry is classical. The integrator needs only `FactsView.lagnaSign`, `houseLord('lagna', h)` and `houseOf('lagna', g)`, which exist today. The texts are our own renderings from the Sanskrit sense, with no wording taken from a published English translation.

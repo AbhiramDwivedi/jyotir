@@ -20,6 +20,7 @@ BPHS gives no reading of the person for these limbs. Its chapters 85 to 89 (e-te
 ## Revisions (integration)
 
 - `yoga.shula`, `yoga.ganda`, `yoga.vyaghata`, `yoga.vaidhriti`: "X is read as a birth with …" was not grammatical, and "hard edges to soften" and "a birth that asks for steadiness" were advice the verse does not give. The texts now state the verse's traits plainly ("Under Shula, …", "Vyaghata is linked with harshness and blunt criticism of others").
+- `karana.kimstughna` (follow-up, en@0.4.1-r8): "Steadiness in friendships may need work" was advice. It now says "Friendships may be less steady".
 - `karana.vishti`: "overcomes rivals" is kept for "destroys the enemy line with the sword", because STYLE.md allows no harm or killing words and the verse's sense is victory over enemies.
 
 ## Consequences

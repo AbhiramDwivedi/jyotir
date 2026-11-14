@@ -36,6 +36,14 @@ The user's rule is "Leave out, do not soften." Only death, lifespan and widowhoo
 - `ketu.1`: "feel out of place" stood in for "outcast". It is gone, and losing standing stays.
 - `ketu.10`: "good works may meet obstacles" stood in for "impure, vile acts". It is gone.
 
+## Revisions (follow-up, en@0.4.1-r8)
+
+We checked two calls against the OCR text of Subrahmanya Sastri's 1950 second edition on archive.org (item `Phaladeepika2ndEd.1950ByVSubrahmanyaSastri`). Its Sanskrit is garbled in the OCR, so the check rests on the edition's English.
+
+- `ketu.10` (8.32): the edition gives "obstacles to the performance of good acts", "impure", "vile acts", and "energetic, bold and widely renowned". The obstacles clause is the verse's own, not a stand-in, so it is restored ("though good works may meet obstacles"). "Impure" and "vile acts" stay left out.
+- `sun.12` (8.4): the edition gives hatred of the father, defective eyesight, and being without wealth and children. The text renders these as strained ties with the father, tight money and difficulty or delay in having children, with the eyesight clause left out. The call stands. The `omitted` note now says "without children", as the edition does, not "without sons".
+- `moon.1` (8.5): "A waning Moon asks more care in these same matters" was advice. It now says "A waning Moon gives less of them".
+
 ## Consequences
 
 The text cannot say "house", "lord", "texts" or an author's name, because it must pass `impactProblems` (`test/lint.ts`). Each entry therefore opens "The Sun here is linked with …" or a similar plain verb, and the report must show the placement beside it. Every locator is marked `locatorChecked: true`. The three BPHS entries rest on the e-text, and the Phaladipika ones on the scans named above. The source type adds `'Phaladipika'` beside `'BPHS'` for the integrator to unify.

@@ -51,7 +51,7 @@ const PHALADIPIKA: Readonly<Record<Graha, Row>> = {
     ['8.4', FATHER],
     ['8.4', "'he will be a king' rendered as a mark of authority"],
     ['8.4', LONG_LIFE],
-    ['8.4', join('eyesight clause omitted (body parts)', `'without sons' ${NO_CHILD}`)],
+    ['8.4', join('eyesight clause omitted (body parts)', `'without children' ${NO_CHILD}`)],
   ],
   Moon: [
     ['8.5', LONG_LIFE],
@@ -233,7 +233,7 @@ const PHALADIPIKA: Readonly<Record<Graha, Row>> = {
     ],
     ['8.31', join(SHORT_LIFE, 'weapon-injury clause omitted (STYLE.md section 2)', EIGHTH)],
     ['8.32', join(FATHER, "'slanders the good' omitted")],
-    ['8.32', "'impure, vile acts' left out"],
+    ['8.32', "'impure' and 'vile acts' left out"],
     ['8.33'],
     [
       '8.33',
