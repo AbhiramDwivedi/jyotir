@@ -26,6 +26,9 @@ import { ChartView, type ChartStyle } from '../chart/chart-view';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
+import { dashaCycleEnd } from '../../lib/birth-form';
+import type { Zone } from '../../lib/dasha-view';
+import { DashaChanges } from './dasha-changes';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
@@ -80,6 +83,7 @@ export function ReportView({
   diagnostics,
   reading,
   extraNotices = [],
+  onAsOfChange,
 }: {
   share: ShareV1;
   facts: FullFacts;
@@ -88,6 +92,8 @@ export function ReportView({
   reading?: ReadingResult | undefined;
   /** Notices from the page itself (e.g. an as-of date moved into the dasha cycle). */
   extraNotices?: readonly Notice[];
+  /** Re-render the report for another as-of date (the page updates the link); no control without it. */
+  onAsOfChange?: (asOf: string) => void;
 }) {
   const [style, setStyle] = useState<ChartStyle>('north');
   const at = displayInstant(facts);
@@ -105,6 +111,16 @@ export function ReportView({
   const periodsSeg = segmentAt(facts.dasha.periods, at);
   const balance = fmtBalance(segmentAt(facts.dasha.balance, at).value);
   const window = facts.uncertainty.window;
+  // Dates are shown in the birth place's zone: its IANA name when the chart used one (so later
+  // DST rules apply), else the fixed offset the chart was cast with.
+  const zone: Zone =
+    share.offsetOverride !== undefined || share.tz === LMT
+      ? {
+          offsetSec: off,
+          label: share.tz === LMT && share.offsetOverride === undefined ? 'LMT' : undefined,
+        }
+      : { tz: share.tz, offsetSec: off };
+  const currentNow = segmentAt(facts.dasha.currentAsOf, at).value;
 
   return (
     <article className="flex flex-col gap-6" data-testid="report">
@@ -161,6 +177,16 @@ export function ReportView({
             {t('report.method', { zone: zoneText(share, facts), utc: facts.resolved.utc })}
           </p>
         </div>
+
+        <DashaChanges
+          periods={periodsSeg.value}
+          current={currentNow}
+          asOfIso={share.asOf}
+          zone={zone}
+          min={share.localDate}
+          max={dashaCycleEnd(share.localDate)}
+          onAsOfChange={onAsOfChange}
+        />
 
         {share.timeAccuracy !== 'exact' ? (
           <UncertaintyPanel facts={facts} birthDate={share.localDate} />
@@ -274,14 +300,19 @@ export function ReportView({
                 })}
               </p>
             ) : null}
-            <DashaTimeline
-              tree={dashaTree(facts, at)}
-              current={facts.dasha.currentAsOf.map((s) => s.value)}
-              asOf={asOfText}
-              asOfIso={share.asOf}
-              birthWindow={window}
-              balance={balance}
-            />
+            <details open data-testid="dasha-full-cycle">
+              <summary className="cursor-pointer pb-2 text-sm font-medium">
+                {t('report.dasha.fullCycle')}
+              </summary>
+              <DashaTimeline
+                tree={dashaTree(facts, at)}
+                current={facts.dasha.currentAsOf.map((s) => s.value)}
+                asOf={asOfText}
+                birthWindow={window}
+                balance={balance}
+                zone={zone}
+              />
+            </details>
           </CardContent>
         </Card>
 

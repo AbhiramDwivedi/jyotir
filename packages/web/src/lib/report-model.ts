@@ -221,18 +221,23 @@ export function lagnaRow(f: FullFacts, atUtc: string): LagnaRow | undefined {
 export interface MahaDasha {
   readonly md: Period;
   readonly antardashas: readonly Period[];
+  /** The pratyantar periods of each antardasha, parallel to `antardashas`. */
+  readonly pratyantars: readonly (readonly Period[])[];
 }
 
-/** MD list with their ADs (PDs are not shown in M4a1). */
+/** MD list with their ADs and each AD's PDs. */
 export function dashaTree(f: FullFacts, atUtc: string): MahaDasha[] {
   const periods = segmentAt(f.dasha.periods, atUtc).value;
-  const out: { md: Period; antardashas: Period[] }[] = [];
+  const out: { md: Period; antardashas: Period[]; pratyantars: Period[][] }[] = [];
   for (const p of periods) {
-    if (p.level === 'MD') out.push({ md: p, antardashas: [] });
+    const parent = out[out.length - 1];
+    if (p.level === 'MD') out.push({ md: p, antardashas: [], pratyantars: [] });
     else if (p.level === 'AD') {
-      const parent = out[out.length - 1];
-      if (parent && p.parentLords[0] === parent.md.lord) parent.antardashas.push(p);
-    }
+      if (parent && p.parentLords[0] === parent.md.lord) {
+        parent.antardashas.push(p);
+        parent.pratyantars.push([]);
+      }
+    } else parent?.pratyantars[parent.pratyantars.length - 1]?.push(p);
   }
   return out;
 }
