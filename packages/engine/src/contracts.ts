@@ -405,7 +405,8 @@ export type BoundaryKind =
   | 'varga-sign' // a sign in one of the twelve vargas outside D1, D7, D9, D10 (bphs-extensions.ts)
   | 'bphs-day' // ghati, special lagna sign, day/night or twilight of the vara day (bphs-extensions.ts)
   | 'baladi' // a graha's baladi avastha (6 deg bands)
-  | 'chara-karaka'; // the chara karaka order (BPHS 32)
+  | 'chara-karaka' // the chara karaka order (BPHS 32)
+  | 'dasha-other-current'; // MD/AD at asOf of Ashtottari, Yogini, Chara or Narayana (dasha-extensions.ts)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {

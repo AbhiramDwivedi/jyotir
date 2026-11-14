@@ -21,3 +21,4 @@ export * from './special/aprakasha.js';
 export * from './special/special-lagnas.js';
 export * from './special/gulika.js';
 export * from './bphs-extensions.js';
+export * from './dasha-extensions.js';

@@ -50,6 +50,11 @@ import {
 } from '../src/index.js';
 import type { ExtensionInstant } from '../src/facts.js';
 import { strengthExtension } from '../src/facts-extensions.js';
+import { isoToJd } from '../src/chart/instant.js';
+import { ashtottari } from '../src/dasha/ashtottari.js';
+import { yogini } from '../src/dasha/yogini.js';
+import { charaDasha } from '../src/dasha/chara.js';
+import { narayanaDasha } from '../src/dasha/narayana.js';
 import { only, swe as loadShared, unwrap } from './helpers.js';
 
 let swe: Swe;
@@ -251,6 +256,7 @@ function eventValue(
   c: ChartFacts,
   t: number,
   place: { lat: number; lon: number },
+  asOf: string,
 ): string {
   const g = e.graha;
   const sign = (i: number | undefined): string => (i === undefined ? 'none' : (SIGNS[i] ?? 'none'));
@@ -298,6 +304,31 @@ function eventValue(
       return `MD/AD/PD ${only(c.dasha.currentAsOf)
         .map((x) => x.lord)
         .join('/')}`;
+    case 'dasha-other-current': {
+      // the dasha modules on the chart facts at t (not the scan's sampler)
+      const system = e.from.split(' ')[0] ?? '';
+      const jd = julianDayUt(t);
+      const asOfJd = isoToJd(asOf);
+      const moon = only(c.planets.Moon).lon;
+      const lons = Object.fromEntries(
+        Object.entries(c.planets).map(([k, s]): [string, number] => [k, only(s).lon]),
+      ) as Record<Graha, number>;
+      const lagnaSign = c.lagnaFrame?.[0]?.value.lagna.sign ?? 0;
+      const rashi = { lagnaSign, longitudes: lons, birthJdUt: jd };
+      const spans: readonly { level: string; name: string; startJd: number; endJd: number }[] =
+        system === 'Ashtottari'
+          ? ashtottari(moon, jd, P).spans.map((x) => ({ ...x, name: x.lord }))
+          : system === 'Yogini'
+            ? yogini(moon, jd, P).spans.map((x) => ({ ...x, name: x.yogini }))
+            : (system === 'Chara' ? charaDasha(rashi, P) : narayanaDasha(rashi, P)).spans.map(
+                (x) => ({ ...x, name: SIGNS[x.sign] }),
+              );
+      const at = (lvl: string) =>
+        spans.find((x) => x.level === lvl && x.startJd <= asOfJd && asOfJd < x.endJd)?.name;
+      const md = at('MD');
+      const ad = at('AD');
+      return `${system} MD/AD ${md === undefined || ad === undefined ? 'none' : `${md}/${ad}`}`;
+    }
     case 'tithi':
     case 'karana':
     case 'yoga':
@@ -474,8 +505,13 @@ describe('[property] segments over random birth windows (fast-check, seeded)', (
       fc.property(birthArb, (input) => {
         const f = facts(input);
         const [w0, w1] = f.resolved.window.map(sec) as [number, number];
-        const others = f.changes.filter((e) => e.kind !== 'dasha-current');
-        const current = f.changes.filter((e) => e.kind === 'dasha-current').slice(0, 6);
+        const isCurrent = (k: string): boolean =>
+          k === 'dasha-current' || k === 'dasha-other-current';
+        const others = f.changes.filter((e) => !isCurrent(e.kind));
+        const current = [
+          ...f.changes.filter((e) => e.kind === 'dasha-current').slice(0, 6),
+          ...f.changes.filter((e) => e.kind === 'dasha-other-current').slice(0, 6),
+        ];
         for (const e of [...others, ...current]) {
           const t = sec(e.atUtc);
           expect(t).toBeGreaterThan(w0);
@@ -495,11 +531,11 @@ describe('[property] segments over random birth windows (fast-check, seeded)', (
             if (tb < w0 || ta > w1) continue;
           }
           expect(
-            eventValue(e, chartAt(tb, f, input), tb, input.place),
+            eventValue(e, chartAt(tb, f, input), tb, input.place, input.asOf),
             `${e.kind} ${String(e.graha)} before`,
           ).toBe(e.from);
           expect(
-            eventValue(e, chartAt(ta, f, input), ta, input.place),
+            eventValue(e, chartAt(ta, f, input), ta, input.place, input.asOf),
             `${e.kind} ${String(e.graha)} after`,
           ).toBe(e.to);
           checked++;
