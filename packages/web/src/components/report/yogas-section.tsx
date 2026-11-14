@@ -1,4 +1,11 @@
-import type { Result, YogaCheck, YogaFinding, YogaReport } from '@jyotir/predict/src/api';
+import type {
+  Result,
+  YogaCheck,
+  YogaFinding,
+  YogaGroup,
+  YogaId,
+  YogaReport,
+} from '@jyotir/predict/src/api';
 import { t } from '../../i18n';
 import { Alert } from '../ui/alert';
 import { Badge } from '../ui/badge';
@@ -72,6 +79,71 @@ function Finding({ f }: { f: YogaFinding }) {
   );
 }
 
+/** Consecutive findings of one group, in the report's (catalog) order. */
+function byGroup(findings: readonly YogaFinding[]): [YogaGroup, YogaFinding[]][] {
+  const out: [YogaGroup, YogaFinding[]][] = [];
+  for (const f of findings) {
+    const last = out[out.length - 1];
+    if (last?.[0] === f.group) last[1].push(f);
+    else out.push([f.group, [f]]);
+  }
+  return out;
+}
+
+function groupNote(group: YogaGroup): string | undefined {
+  if (group === 'pravrajya') return t('yogas.groupNote.pravrajya');
+  if (group === 'daridra') return t('yogas.groupNote.daridra');
+  return undefined;
+}
+
+/**
+ * Findings under a heading per yoga group. Yogas marked common in the catalog (ADR 0027) come
+ * last, in one block with a note that they occur in many charts.
+ */
+function FindingGroups({
+  findings,
+  common,
+  heading: Heading,
+  testId,
+}: {
+  findings: readonly YogaFinding[];
+  common: ReadonlySet<YogaId>;
+  heading: 'h3' | 'h4';
+  testId?: string;
+}) {
+  const main = findings.filter((f) => !common.has(f.id));
+  const rest = findings.filter((f) => common.has(f.id));
+  return (
+    <div className="flex flex-col gap-3" data-testid={testId}>
+      {byGroup(main).map(([group, fs]) => {
+        const note = groupNote(group);
+        return (
+          <section key={group} data-yoga-group={group}>
+            <Heading className="font-medium">{t(`yogas.group.${group}`)}</Heading>
+            {note ? <p className="text-sm text-muted-foreground">{note}</p> : null}
+            <ul className="divide-y divide-border">
+              {fs.map((f) => (
+                <Finding key={f.key} f={f} />
+              ))}
+            </ul>
+          </section>
+        );
+      })}
+      {rest.length > 0 ? (
+        <section data-testid="yogas-common">
+          <Heading className="font-medium">{t('yogas.common.title')}</Heading>
+          <p className="text-sm text-muted-foreground">{t('yogas.common.note')}</p>
+          <ul className="divide-y divide-border">
+            {rest.map((f) => (
+              <Finding key={f.key} f={f} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </div>
+  );
+}
+
 type Outcome = 'found' | 'timeDependent' | 'notFound' | 'partial' | 'notEvaluated';
 
 function outcome(c: YogaCheck, report: YogaReport): Outcome {
@@ -104,6 +176,9 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
   }
   const report = yogas.value;
   const timeUnknown = yogas.diagnostics.some((d) => d.code === 'TIME_UNKNOWN');
+  const common = new Set(
+    report.checked.filter((c) => c.definition.common === true).map((c) => c.definition.id),
+  );
   return (
     <Card data-testid="yogas">
       <CardHeader>
@@ -117,11 +192,12 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
           </Alert>
         ) : null}
         {report.found.length > 0 ? (
-          <ul className="divide-y divide-border" data-testid="yogas-found">
-            {report.found.map((f) => (
-              <Finding key={f.key} f={f} />
-            ))}
-          </ul>
+          <FindingGroups
+            findings={report.found}
+            common={common}
+            heading="h3"
+            testId="yogas-found"
+          />
         ) : (
           <p className="text-sm" data-testid="yogas-none">
             {t('yogas.none')}
@@ -131,11 +207,7 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
           <div className="flex flex-col gap-1" data-testid="yogas-time-dependent">
             <h3 className="font-medium">{t('yogas.timeDependent.title')}</h3>
             <p className="text-sm text-muted-foreground">{t('yogas.timeDependent.note')}</p>
-            <ul className="divide-y divide-border">
-              {report.timeDependent.map((f) => (
-                <Finding key={f.key} f={f} />
-              ))}
-            </ul>
+            <FindingGroups findings={report.timeDependent} common={common} heading="h4" />
           </div>
         ) : null}
         <details data-testid="yogas-checked">
