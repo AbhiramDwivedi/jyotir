@@ -404,6 +404,18 @@ The existing footer line stays as it is: "Do not base medical, financial or lega
 
 The about page gets one sentence saying that remedies come from BPHS. It also says that gem recommendations are not in BPHS and appear only under popular tradition with their source named.
 
+### 7.10 Combined stages with doshas
+
+The doshas research is in `docs/research/doshas.md`, and the popular remedies research is in `docs/research/remedies-popular.md`. The three notes share one stage order:
+
+1. **Stage 2, verse check.** This is §7.1, widened to cover the BPHS 83 and 85-96 verses that `doshas.md` cites. No content is built before it.
+2. **Stage 3, period remedies.** These are the chapter 52-60 antardaśā remedies and the chapter 47 mahādaśā remedies (§7.2), with the chapter 84 table as background. Every trigger fact exists today.
+3. **Stage 4, panchang doshas and their śānti.** This covers amāvasyā, Kṛṣṇa caturdaśī, Viṣṭi karaṇa, the Vyatīpāta, Parigha and Vajra yogas, and lagna and nakṣatra gaṇḍānta (`doshas.md` stage 1). `doshas.md` §2 found these computable from existing facts, so they need not wait for M7, contrary to the order given in §7.2. Tithi gaṇḍānta, saṅkrānti and eclipse births still wait for the new facts in `doshas.md` stage 3.
+4. **Stage 5, the BPHS 83 śāpa yogas and their remedies.** This follows `doshas.md` stage 2. It waits for the user's decisions on whether to show śāpa at all, on the STYLE.md wording (`doshas.md` §6) and on the meaning of "weak".
+5. **Stage 6, popular-tradition items with a named source.** This covers the items listed in `remedies-popular.md` and any popular dosha that clears the bar.
+
+The two research notes disagree on Kaal Sarp. `remedies-popular.md` found no source. `doshas.md` found B. V. Raman's 1947 discussion, quoted secondhand, and rates it later-traditional but weak. Neither note read Raman directly. Kaal Sarp therefore stays out until someone reads Raman's own text, which is decision 5 in `doshas.md` §7.
+
 ## 8. Proposed changes to docs/spec (for the owner to decide)
 
 These changes belong in `docs/spec/`. They have not been made, and the owner decides whether to make them.
