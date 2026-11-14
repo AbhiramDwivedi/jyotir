@@ -332,9 +332,7 @@ export function lacksStrength(view: FactsView, g: Graha): Weakness | false {
  */
 export function strengthUnassessed(view: FactsView, g: Graha): Insufficient | undefined {
   if (isNode(g) || view.shadbala(g) !== undefined) return undefined;
-  return insufficient(view.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', [
-    'strength.shadbala',
-  ]);
+  return insufficient(view.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', ['strength.shadbala']);
 }
 
 /** The diagnostic for a domain whose period leans could not weigh strength. */
