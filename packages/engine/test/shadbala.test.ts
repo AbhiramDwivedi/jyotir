@@ -314,6 +314,40 @@ describe('strength facts through computeFacts', () => {
     expect(sb.Sun.kala.tribhaga).toBe(60);
   });
 
+  // Chesta of the Sun and Moon is the undoubled ayana / paksha (ADR 0013 item 9), at most 60.
+  const at = (localDate: string, localTime: string) =>
+    unwrap(
+      computeFacts(
+        {
+          localDate: localDate as IsoDate,
+          localTime: localTime as LocalClock,
+          place: DELHI,
+          asOf: '2026-01-01' as IsoDate,
+          timeAccuracy: 'exact',
+        },
+        { swe, zone: kolkata },
+      ),
+    ).strength?.shadbala[0].value;
+
+  it('June solstice (2024-06-20 20:51 UT): Sun chesta is the undoubled ayana, near 60', () => {
+    const sb = at('2024-06-21', '02:21');
+    if (sb === undefined) throw new Error('strength missing');
+    // Declination about +23.44: undoubled ayana (24 + 23.44) / 48 * 60 = 59.3; kala doubles it.
+    expect(sb.Sun.chesta).toBeGreaterThan(59);
+    expect(sb.Sun.chesta).toBeLessThanOrEqual(60);
+    expect(sb.Sun.kala.ayana).toBeGreaterThan(118);
+    expect(sb.Sun.chesta).toBeCloseTo(sb.Sun.kala.ayana / 2, 9);
+  });
+
+  it('full Moon (2024-06-22 01:08 UT): Moon chesta is the undoubled paksha, near 60', () => {
+    const sb = at('2024-06-22', '06:38');
+    if (sb === undefined) throw new Error('strength missing');
+    expect(sb.Moon.chesta).toBeGreaterThan(59.5);
+    expect(sb.Moon.chesta).toBeLessThanOrEqual(60);
+    expect(sb.Moon.kala.paksha).toBeGreaterThan(119);
+    expect(sb.Moon.chesta).toBeCloseTo(sb.Moon.kala.paksha / 2, 9);
+  });
+
   it('unknown time: no strength facts (the strength family is insufficient)', () => {
     const f = unwrap(computeFacts(input('unknown'), { swe, zone: kolkata }));
     expect(f.strength).toBeUndefined();

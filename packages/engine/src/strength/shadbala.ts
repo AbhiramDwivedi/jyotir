@@ -344,6 +344,18 @@ export function chestaKendra(
   return arc(seeghra, half);
 }
 
+/**
+ * Chesta of the Sun and the Moon (ADR 0013 item 9): the Sun's ayana bala and the Moon's paksha
+ * bala before the doubling that kala bala applies to them, so at most 60 like every other
+ * chesta. `k` carries the doubled kala values, hence the halving.
+ */
+export function luminaryChesta(
+  g: 'Sun' | 'Moon',
+  k: { readonly ayana: number; readonly paksha: number },
+): number {
+  return Math.min(60, (g === 'Sun' ? k.ayana : k.paksha) / 2);
+}
+
 // ---- Drik bala
 
 /**
@@ -481,11 +493,9 @@ export function shadbala(t: ShadbalaInput): Shadbala {
         k.natonnata + k.paksha + k.tribhaga + k.abda + k.masa + k.vara + k.hora + k.ayana + war[g],
     };
     const chesta =
-      g === 'Sun'
-        ? k.ayana
-        : g === 'Moon'
-          ? k.paksha
-          : chestaKendra(g, lons[g], t.ayanamsa, t.jdUt) / 3;
+      g === 'Sun' || g === 'Moon'
+        ? luminaryChesta(g, k)
+        : chestaKendra(g, lons[g], t.ayanamsa, t.jdUt) / 3;
     const drik = drikBala(g, lons);
     const virupas = sthana[g].total + dig[g] + kala.total + chesta + NAISARGIKA[g] + drik;
     const rupas = virupas / 60;
