@@ -277,6 +277,7 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
   yoga: 'Yoga',
   vara: 'Weekday (vara)',
   'moon-vashya': 'Moon vashya',
+  'shadbala-minimum': 'Shadbala minimum',
 };
 
 const GRAHA_PREFIXED = new Set<BoundaryKind>([
@@ -288,6 +289,7 @@ const GRAHA_PREFIXED = new Set<BoundaryKind>([
   'retrograde',
   'combustion',
   'dignity',
+  'shadbala-minimum',
 ]);
 
 /** What changed, e.g. "Lagna", "Moon navamsa (D9) sign", "Mars nakshatra". */

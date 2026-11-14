@@ -54,6 +54,8 @@ export interface FixtureCase {
     readonly lagna?: string | null;
     readonly set?: Partial<Record<Graha, string>>;
     readonly planets?: PositionSpec['planets'];
+    /** Grahas stated below their Shadbala minimum (positions cannot give Shadbala; M5). */
+    readonly lacksStrength?: readonly Graha[];
   };
   readonly expect: Expectation;
   /** A known disagreement between the verse reading and the rule (second independent set only). */
@@ -113,7 +115,11 @@ export const FIXTURE_CASES: ReadonlyMap<string, { file: FixtureFile; case: Fixtu
 export function chartOf(c: FixtureCase): PositionSpec {
   if (c.chart.base === undefined) {
     if (!c.chart.planets) throw new Error(`${c.id}: chart has neither base nor planets`);
-    return { ...(c.chart.lagna ? { lagna: c.chart.lagna } : {}), planets: c.chart.planets };
+    return {
+      ...(c.chart.lagna ? { lagna: c.chart.lagna } : {}),
+      planets: c.chart.planets,
+      ...(c.chart.lacksStrength ? { lacksStrength: c.chart.lacksStrength } : {}),
+    };
   }
   const base = BASES[c.chart.base];
   if (!base) throw new Error(`unknown base ${c.chart.base}`);
@@ -121,5 +127,6 @@ export function chartOf(c: FixtureCase): PositionSpec {
   return {
     ...(lagna === null ? {} : { lagna }),
     planets: { ...base.planets, ...(c.chart.set ?? {}) },
+    ...(c.chart.lacksStrength ? { lacksStrength: c.chart.lacksStrength } : {}),
   };
 }

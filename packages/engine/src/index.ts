@@ -11,3 +11,4 @@ export * from './match/index.js';
 export * from './uncertainty/index.js';
 export * from './facts.js';
 export * from './transit/index.js';
+export * from './strength/index.js';

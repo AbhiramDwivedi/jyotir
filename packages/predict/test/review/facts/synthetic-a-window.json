@@ -1,6 +1,6 @@
 {
   "provenance": {
-    "fingerprint": "6145398c41b48897",
+    "fingerprint": "d90e8b3f8d4f041e",
     "engineVersion": "0.1.0-m2a",
     "seVersion": "2.10.03",
     "ephemeris": "moshier",
@@ -652,12 +652,16 @@
       "toUtc": "1996-07-04T01:10:57.912Z",
       "value": {
         "lagna": {
-          "lon": 91.5012020146853,
+          "lon": 91.79283238204742,
           "sign": 3,
-          "degInSign": 1.5012020146853047,
+          "degInSign": 1.792832382047422,
           "nakshatra": 6,
           "pada": 4,
-          "margin": { "deg": 1.5012020146853011, "minutes": 7.00937566278287, "boundary": "sign" }
+          "margin": {
+            "deg": 1.5405009512859162,
+            "minutes": 7.195064886014662,
+            "boundary": "nakshatra"
+          }
         },
         "houses": [
           { "num": 1, "sign": 3, "lord": "Moon", "occupants": [] },
@@ -852,12 +856,12 @@
       "toUtc": "1996-07-04T02:02:22.326Z",
       "value": {
         "lagna": {
-          "lon": 103.81514866829927,
+          "lon": 103.84415990008765,
           "sign": 3,
-          "degInSign": 13.815148668299273,
+          "degInSign": 13.844159900087647,
           "nakshatra": 7,
           "pada": 4,
-          "margin": { "deg": 0.48181533496593454, "minutes": 2.260472346863374, "boundary": "pada" }
+          "margin": { "deg": 0.5108265667543085, "minutes": 2.396566862492343, "boundary": "pada" }
         },
         "houses": [
           { "num": 1, "sign": 3, "lord": "Moon", "occupants": [] },
@@ -2026,53 +2030,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.3883707834237313,
-              "minutes": 2097.8679912631956,
+              "deg": 1.389272080303162,
+              "minutes": 2099.2297640971497,
               "boundary": "saptamsa"
             },
             "Moon": {
-              "deg": 0.6178893446698501,
-              "minutes": 59.94002431840428,
+              "deg": 0.6038505925170868,
+              "minutes": 58.579444182824915,
               "boundary": "saptamsa"
             },
             "Mars": {
-              "deg": 0.11922761894743822,
-              "minutes": 246.97985239916125,
+              "deg": 0.11857017983221395,
+              "minutes": 245.61827158910694,
               "boundary": "saptamsa"
             },
             "Mercury": {
-              "deg": 1.200212966685678,
-              "minutes": 823.5331266185707,
+              "deg": 1.2021977806320499,
+              "minutes": 824.8856672417307,
               "boundary": "saptamsa"
             },
             "Jupiter": {
-              "deg": 1.8683080773244243,
-              "minutes": 20966.441356998424,
+              "deg": 1.8681867202912323,
+              "minutes": 20965.06688233484,
               "boundary": "saptamsa"
             },
             "Venus": {
-              "deg": 0.8827277105362491,
-              "minutes": 18899.440500299137,
+              "deg": 0.8827913382651862,
+              "minutes": 18890.790523719385,
               "boundary": "saptamsa"
             },
             "Saturn": {
-              "deg": 0.5474639021526326,
-              "minutes": 31554.545952420576,
+              "deg": 0.5474875297415086,
+              "minutes": 31557.87298800069,
               "boundary": "saptamsa"
             },
             "Rahu": {
-              "deg": 1.6865753953173115,
-              "minutes": 45830.83365404987,
+              "deg": 1.6865252779866222,
+              "minutes": 45829.4700593793,
               "boundary": "saptamsa"
             },
             "Ketu": {
-              "deg": 1.686575395317342,
-              "minutes": 45830.8336540507,
+              "deg": 1.686525277986683,
+              "minutes": 45829.470059380954,
               "boundary": "saptamsa"
             },
             "Lagna": {
-              "deg": 1.5012020146853087,
-              "minutes": 7.009375662782906,
+              "deg": 1.7928323820474188,
+              "minutes": 8.37360425374074,
               "boundary": "saptamsa"
             }
           }
@@ -2242,53 +2246,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4265625222119738,
-              "minutes": 2155.5717177401407,
+              "deg": 1.426652598919088,
+              "minutes": 2155.707803791361,
               "boundary": "saptamsa"
             },
             "Moon": {
-              "deg": 0.023280461962075703,
-              "minutes": 2.2605004384514698,
+              "deg": 0.021878714617591704,
+              "minutes": 2.1243974519264097,
               "boundary": "saptamsa"
             },
             "Mars": {
-              "deg": 0.09136991272503638,
-              "minutes": 189.2826897828975,
+              "deg": 0.09130421106386574,
+              "minutes": 189.14660475206534,
               "boundary": "saptamsa"
             },
             "Mercury": {
-              "deg": 1.2843374627260369,
-              "minutes": 880.8339451811502,
+              "deg": 1.2845359209670397,
+              "minutes": 880.9690633631777,
               "boundary": "saptamsa"
             },
             "Jupiter": {
-              "deg": 1.8631656154171492,
-              "minutes": 20908.21446612254,
+              "deg": 1.863153486671842,
+              "minutes": 20908.076101671224,
               "boundary": "saptamsa"
             },
             "Venus": {
-              "deg": 0.8854534181040157,
-              "minutes": 18541.666631975284,
+              "deg": 0.8854599182623396,
+              "minutes": 18540.84784347611,
               "boundary": "saptamsa"
             },
             "Saturn": {
-              "deg": 0.5484638114009093,
-              "minutes": 31695.822330880936,
+              "deg": 0.5484661666028094,
+              "minutes": 31696.15299230699,
               "boundary": "saptamsa"
             },
             "Rahu": {
-              "deg": 1.684451715741072,
-              "minutes": 45773.12518055366,
+              "deg": 1.6844467069643798,
+              "minutes": 45772.98893553625,
               "boundary": "saptamsa"
             },
             "Ketu": {
-              "deg": 1.6844517157410417,
-              "minutes": 45773.12518055284,
+              "deg": 1.6844467069644102,
+              "minutes": 45772.988935537076,
               "boundary": "saptamsa"
             },
             "Lagna": {
-              "deg": 0.9580058111564124,
-              "minutes": 4.4945552519755205,
+              "deg": 0.9870170429447914,
+              "minutes": 4.630636877142642,
               "boundary": "saptamsa"
             }
           }
@@ -3248,53 +3252,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4687720737191277,
-              "minutes": 2219.3566421198693,
+              "deg": 1.4678707768397103,
+              "minutes": 2217.994637823509,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 0.6178893446698435,
-              "minutes": 59.94002431840364,
+              "deg": 0.6038505925171478,
+              "minutes": 58.57944418283083,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.309343809623987,
-              "minutes": 2712.3039417842547,
+              "deg": 1.310001248739212,
+              "minutes": 2713.6691784579634,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.22835846188575223,
-              "minutes": 156.6894903876107,
+              "deg": 0.2263736479393804,
+              "minutes": 155.3258379234794,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9888347798184327,
-              "minutes": 11096.856388114586,
+              "deg": 0.9889561368516316,
+              "minutes": 11098.211612144305,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3589181867267186,
-              "minutes": 29094.80818180495,
+              "deg": 1.3589818144556531,
+              "minutes": 29080.757444760984,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07127342596210914,
-              "minutes": 4108.034494812771,
+              "deg": 0.07129705355102564,
+              "minutes": 4109.652253530342,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1705674618255557,
-              "minutes": 31808.884899377474,
+              "deg": 1.170617579156262,
+              "minutes": 31810.24559499697,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1705674618255557,
-              "minutes": 31808.884899377474,
+              "deg": 1.1706175791562146,
+              "minutes": 31810.245594995682,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 1.5012020146852953,
-              "minutes": 7.009375662782844,
+              "deg": 1.5405009512859162,
+              "minutes": 7.195064886014662,
               "boundary": "navamsa"
             }
           }
@@ -3536,53 +3540,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 1.4305803349308852,
-              "minutes": 2161.642733436413,
+              "deg": 1.4304902582237726,
+              "minutes": 2161.506603104992,
               "boundary": "navamsa"
             },
             "Moon": {
-              "deg": 0.023280461962116306,
-              "minutes": 2.2605004384554124,
+              "deg": 0.021878714617571404,
+              "minutes": 2.124397451924439,
               "boundary": "navamsa"
             },
             "Mars": {
-              "deg": 1.3372015158463846,
-              "minutes": 2770.1580547949543,
+              "deg": 1.337267217507557,
+              "minutes": 2770.2945011032316,
               "boundary": "navamsa"
             },
             "Mercury": {
-              "deg": 0.1442339658453899,
-              "minutes": 98.9196195329065,
+              "deg": 0.14403550760439052,
+              "minutes": 98.78340041261929,
               "boundary": "navamsa"
             },
             "Jupiter": {
-              "deg": 0.9939772417257113,
-              "minutes": 11154.289866922589,
+              "deg": 0.993989370471032,
+              "minutes": 11154.424770008776,
               "boundary": "navamsa"
             },
             "Venus": {
-              "deg": 1.3616438942944895,
-              "minutes": 28513.241513634533,
+              "deg": 1.361650394452809,
+              "minutes": 28511.909188507118,
               "boundary": "navamsa"
             },
             "Saturn": {
-              "deg": 0.07227333521043988,
-              "minutes": 4176.689043966531,
+              "deg": 0.07227569041229269,
+              "minutes": 4176.85078939728,
               "boundary": "navamsa"
             },
             "Rahu": {
-              "deg": 1.1726911414018086,
-              "minutes": 31866.593688555746,
+              "deg": 1.1726961501784672,
+              "minutes": 31866.729701173044,
               "boundary": "navamsa"
             },
             "Ketu": {
-              "deg": 1.1726911414018086,
-              "minutes": 31866.593688555746,
+              "deg": 1.1726961501784672,
+              "minutes": 31866.729701173044,
               "boundary": "navamsa"
             },
             "Lagna": {
-              "deg": 0.48181533496593454,
-              "minutes": 2.260472346863374,
+              "deg": 0.5108265667543085,
+              "minutes": 2.396566862492343,
               "boundary": "navamsa"
             }
           }
@@ -4542,53 +4546,53 @@
           "vargottama": [],
           "margins": {
             "Sun": {
-              "deg": 0.5312279262808772,
-              "minutes": 802.7006012482815,
+              "deg": 0.5274943341856435,
+              "minutes": 797.0592219015545,
               "boundary": "dasamsa"
             },
             "Moon": {
-              "deg": 0.6178893446698197,
-              "minutes": 59.94002431840133,
+              "deg": 0.6760476971237495,
+              "minutes": 65.5758697353215,
               "boundary": "dasamsa"
             },
             "Mars": {
-              "deg": 0.3093438096239858,
-              "minutes": 640.8052858558561,
+              "deg": 0.3066203810282566,
+              "minutes": 635.1604160717013,
               "boundary": "dasamsa"
             },
             "Mercury": {
-              "deg": 0.7716415381142525,
-              "minutes": 529.4663415167188,
+              "deg": 0.7634197514264223,
+              "minutes": 523.8495299735997,
               "boundary": "dasamsa"
             },
             "Jupiter": {
-              "deg": 1.0111652201815673,
-              "minutes": 11347.452033464522,
+              "deg": 1.011667936739741,
+              "minutes": 11353.12177070986,
               "boundary": "dasamsa"
             },
             "Venus": {
-              "deg": 0.02558485339339356,
-              "minutes": 547.7786735884526,
+              "deg": 0.025321636579011653,
+              "minutes": 543.3357618610963,
               "boundary": "dasamsa"
             },
             "Saturn": {
-              "deg": 1.4046067592954472,
-              "minutes": 80958.26657610726,
+              "deg": 1.4045088671053918,
+              "minutes": 80931.73130872841,
               "boundary": "dasamsa"
             },
             "Rahu": {
-              "deg": 0.8294325381744514,
-              "minutes": 22538.91808802167,
+              "deg": 0.8296401475603901,
+              "minutes": 22544.558779031933,
               "boundary": "dasamsa"
             },
             "Ketu": {
-              "deg": 0.8294325381744301,
-              "minutes": 22538.91808802109,
+              "deg": 0.8296401475603687,
+              "minutes": 22544.558779031355,
               "boundary": "dasamsa"
             },
             "Lagna": {
-              "deg": 1.4987979853146989,
-              "minutes": 6.998150827751958,
+              "deg": 0.29213322707402867,
+              "minutes": 1.362143203108043,
               "boundary": "dasamsa"
             }
           }
@@ -6378,6 +6382,2149 @@
             "parentLords": ["Jupiter", "Venus"]
           }
         ]
+      }
+    ]
+  },
+  "strength": {
+    "variant": "raman-bphs@1",
+    "shadbala": [
+      {
+        "fromUtc": "1996-07-03T22:06:00Z",
+        "toUtc": "1996-07-03T22:40:57.132Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.19096519821854,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 127.19096519821855
+            },
+            "dig": 17.185209982419433,
+            "kala": {
+              "natonnata": 17.463366352021694,
+              "paksha": 13.110367642317328,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.19138524306004,
+              "yuddha": 0,
+              "total": 147.76511923739906
+            },
+            "chesta": 58.59569262153002,
+            "naisargika": 60,
+            "drik": 1.7974191783583393,
+            "virupas": 412.5344062179254,
+            "requiredRupas": 6.5,
+            "rupas": 6.88,
+            "ratio": 1.05,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.25273577743212,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 15,
+              "drekkana": 15,
+              "total": 159.50273577743212
+            },
+            "dig": 4.074842340102104,
+            "kala": {
+              "natonnata": 42.536633647978306,
+              "paksha": 93.77926471536534,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 47.89416278421508,
+              "yuddha": 0,
+              "total": 274.21006114755875
+            },
+            "chesta": 46.88963235768267,
+            "naisargika": 51.42857142857143,
+            "drik": -0.420814011572169,
+            "virupas": 535.6850290397749,
+            "requiredRupas": 6,
+            "rupas": 8.93,
+            "ratio": 1.48,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.25553783302401,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 168.505537833024
+            },
+            "dig": 26.249782617224906,
+            "kala": {
+              "natonnata": 42.536633647978306,
+              "paksha": 13.110367642317328,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.25092999437253,
+              "yuddha": 0,
+              "total": 173.89793128466818
+            },
+            "chesta": 13.830054737660546,
+            "naisargika": 17.142857142857142,
+            "drik": -24.169381511040342,
+            "virupas": 375.4567821043944,
+            "requiredRupas": 5,
+            "rupas": 6.26,
+            "ratio": 1.25,
+            "meetsMinimum": true
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.18083166417885,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 211.93083166417884
+            },
+            "dig": 55.54954894115773,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.88963235768267,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 59.2465645085535,
+              "yuddha": 0,
+              "total": 211.13619686623616
+            },
+            "chesta": 9.908513853566111,
+            "naisargika": 25.714285714285715,
+            "drik": -15.8304298691571,
+            "virupas": 498.4089471702674,
+            "requiredRupas": 7,
+            "rupas": 8.31,
+            "ratio": 1.18,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.324938438483874,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 144.07493843848385
+            },
+            "dig": 7.6113476228462105,
+            "kala": {
+              "natonnata": 17.463366352021694,
+              "paksha": 46.88963235768267,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 1.474349496280456,
+              "yuddha": 0,
+              "total": 125.82734820598482
+            },
+            "chesta": 58.89653984171804,
+            "naisargika": 34.285714285714285,
+            "drik": -15.809527161933573,
+            "virupas": 354.88636123281367,
+            "requiredRupas": 6.5,
+            "rupas": 5.91,
+            "ratio": 0.9,
+            "meetsMinimum": false
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.99384627552985,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 211.74384627552985
+            },
+            "dig": 32.67857560693593,
+            "kala": {
+              "natonnata": 17.463366352021694,
+              "paksha": 46.88963235768267,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.758046046072955,
+              "yuddha": 0,
+              "total": 122.11104475577733
+            },
+            "chesta": 50.106510764692246,
+            "naisargika": 42.857142857142854,
+            "drik": -17.119935875505966,
+            "virupas": 442.3771843845722,
+            "requiredRupas": 5.5,
+            "rupas": 7.37,
+            "ratio": 1.34,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.199377586769458,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 15,
+              "total": 132.19937758676946
+            },
+            "dig": 24.263091525439375,
+            "kala": {
+              "natonnata": 42.536633647978306,
+              "paksha": 13.110367642317328,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.422232190353835,
+              "yuddha": 0,
+              "total": 97.06923348064947
+            },
+            "chesta": 31.65310742960429,
+            "naisargika": 8.571428571428571,
+            "drik": 6.376271307820737,
+            "virupas": 300.13250990171184,
+            "requiredRupas": 5,
+            "rupas": 5,
+            "ratio": 1,
+            "meetsMinimum": true
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T22:40:57.132Z",
+        "toUtc": "1996-07-03T23:57:43.018Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.1791092678371,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 157.1791092678371
+            },
+            "dig": 21.982639029018156,
+            "kala": {
+              "natonnata": 21.942046210169792,
+              "paksha": 13.283567782023603,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.18323646752498,
+              "yuddha": 0,
+              "total": 152.40885045971837
+            },
+            "chesta": 58.59161823376249,
+            "naisargika": 60,
+            "drik": 1.6961742392140415,
+            "virupas": 451.85839122955014,
+            "requiredRupas": 6.5,
+            "rupas": 7.53,
+            "ratio": 1.15,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.437791847519843,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 30,
+              "drekkana": 15,
+              "total": 174.68779184751986
+            },
+            "dig": 8.69907124699455,
+            "kala": {
+              "natonnata": 38.05795378983021,
+              "paksha": 93.4328644359528,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 47.67022781689983,
+              "yuddha": 0,
+              "total": 209.16104604268284
+            },
+            "chesta": 46.7164322179764,
+            "naisargika": 51.42857142857143,
+            "drik": -0.34843088653972387,
+            "virupas": 490.34448189720536,
+            "requiredRupas": 6,
+            "rupas": 8.17,
+            "ratio": 1.36,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.246888593375843,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 123.49688859337584
+            },
+            "dig": 31.0504183545569,
+            "kala": {
+              "natonnata": 38.05795378983021,
+              "paksha": 13.283567782023603,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.25453410354619,
+              "yuddha": 0,
+              "total": 169.5960556754
+            },
+            "chesta": 13.834732159895408,
+            "naisargika": 17.142857142857142,
+            "drik": -24.226418223138275,
+            "virupas": 330.89453370294706,
+            "requiredRupas": 5,
+            "rupas": 5.51,
+            "ratio": 1.1,
+            "meetsMinimum": true
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.206911901413644,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 241.95691190141363
+            },
+            "dig": 59.72169342920025,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.7164322179764,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 59.244057034351414,
+              "yuddha": 0,
+              "total": 210.96048925232782
+            },
+            "chesta": 9.876772981318709,
+            "naisargika": 25.714285714285715,
+            "drik": -15.927472646289907,
+            "virupas": 532.3026806322562,
+            "requiredRupas": 7,
+            "rupas": 8.87,
+            "ratio": 1.26,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.326534716813455,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 174.07653471681346
+            },
+            "dig": 3.4115266192393108,
+            "kala": {
+              "natonnata": 21.942046210169792,
+              "paksha": 46.7164322179764,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 1.4737759283178375,
+              "yuddha": 0,
+              "total": 130.13225435646405
+            },
+            "chesta": 58.90908285138148,
+            "naisargika": 34.285714285714285,
+            "drik": -15.80785452297441,
+            "virupas": 385.0072583066381,
+            "requiredRupas": 6.5,
+            "rupas": 6.42,
+            "ratio": 0.98,
+            "meetsMinimum": false
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.993052024399155,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 166.74305202439916
+            },
+            "dig": 27.870084881086445,
+            "kala": {
+              "natonnata": 21.942046210169792,
+              "paksha": 46.7164322179764,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.75844535726453,
+              "yuddha": 0,
+              "total": 126.41692378541072
+            },
+            "chesta": 50.09310702685362,
+            "naisargika": 42.857142857142854,
+            "drik": -17.191188140971672,
+            "virupas": 396.7891224339211,
+            "requiredRupas": 5.5,
+            "rupas": 6.61,
+            "ratio": 1.2,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.199064917320925,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 162.19906491732092
+            },
+            "dig": 28.461003581268148,
+            "kala": {
+              "natonnata": 38.05795378983021,
+              "paksha": 13.283567782023603,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 26.42176815253994,
+              "yuddha": 0,
+              "total": 152.76328972439376
+            },
+            "chesta": 31.665004692810765,
+            "naisargika": 8.571428571428571,
+            "drik": 6.449370288269968,
+            "virupas": 390.10916177549217,
+            "requiredRupas": 5,
+            "rupas": 6.5,
+            "ratio": 1.3,
+            "meetsMinimum": true
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T23:57:43.018Z",
+        "toUtc": "1996-07-03T23:58:07.392Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.170482279765736,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 157.17048227976574
+            },
+            "dig": 25.5269896665359,
+            "kala": {
+              "natonnata": 25.200959388166666,
+              "paksha": 13.409498627279312,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.17729248473358,
+              "yuddha": 0,
+              "total": 155.78775050017956
+            },
+            "chesta": 58.58864624236679,
+            "naisargika": 60,
+            "drik": 1.6225731710446247,
+            "virupas": 458.6964418598926,
+            "requiredRupas": 6.5,
+            "rupas": 7.64,
+            "ratio": 1.17,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.572349680846912,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 30,
+              "drekkana": 15,
+              "total": 174.8223496808469
+            },
+            "dig": 12.117491039256569,
+            "kala": {
+              "natonnata": 34.799040611833334,
+              "paksha": 93.18100274544138,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 47.5064472198993,
+              "yuddha": 0,
+              "total": 205.48649057717404
+            },
+            "chesta": 46.59050137272069,
+            "naisargika": 51.42857142857143,
+            "drik": -0.29579111017429227,
+            "virupas": 490.14961298839535,
+            "requiredRupas": 6,
+            "rupas": 8.17,
+            "ratio": 1.36,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.240595239374215,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 123.49059523937422
+            },
+            "dig": 34.59710262614436,
+            "kala": {
+              "natonnata": 34.799040611833334,
+              "paksha": 13.409498627279312,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.257152724497054,
+              "yuddha": 0,
+              "total": 166.4656919636097
+            },
+            "chesta": 13.838135824617813,
+            "naisargika": 17.142857142857142,
+            "drik": -24.267884774703436,
+            "virupas": 331.26649802189985,
+            "requiredRupas": 5,
+            "rupas": 5.52,
+            "ratio": 1.1,
+            "meetsMinimum": true
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.225896637923558,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 241.97589663792357
+            },
+            "dig": 57.383074671955036,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.59050137272069,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 59.24219543859445,
+              "yuddha": 0,
+              "total": 210.83269681131515
+            },
+            "chesta": 9.853680441537866,
+            "naisargika": 25.714285714285715,
+            "drik": -15.9980013038397,
+            "virupas": 529.7616329731776,
+            "requiredRupas": 7,
+            "rupas": 8.83,
+            "ratio": 1.26,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.327696274872911,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 174.0776962748729
+            },
+            "dig": 0.49614842582523505,
+            "kala": {
+              "natonnata": 25.200959388166666,
+              "paksha": 46.59050137272069,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 1.4733586916230124,
+              "yuddha": 0,
+              "total": 193.26481945251038
+            },
+            "chesta": 58.918209792338224,
+            "naisargika": 34.285714285714285,
+            "drik": -15.806630240446957,
+            "virupas": 445.23595799081403,
+            "requiredRupas": 6.5,
+            "rupas": 7.42,
+            "ratio": 1.14,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.9924630732481,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 166.7424630732481
+            },
+            "dig": 24.317696206648407,
+            "kala": {
+              "natonnata": 25.200959388166666,
+              "paksha": 46.59050137272069,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.75874141587631,
+              "yuddha": 0,
+              "total": 129.55020217676366
+            },
+            "chesta": 50.08335929644786,
+            "naisargika": 42.857142857142854,
+            "drik": -17.243010791467388,
+            "virupas": 396.30785281878343,
+            "requiredRupas": 5.5,
+            "rupas": 6.61,
+            "ratio": 1.2,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.198837883198962,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 162.19883788319896
+            },
+            "dig": 31.374993182500816,
+            "kala": {
+              "natonnata": 34.799040611833334,
+              "paksha": 13.409498627279312,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.421431213521974,
+              "yuddha": 0,
+              "total": 89.62997045263462
+            },
+            "chesta": 31.673661983315373,
+            "naisargika": 8.571428571428571,
+            "drik": 6.5025307867034385,
+            "virupas": 329.95142285978176,
+            "requiredRupas": 5,
+            "rupas": 5.5,
+            "ratio": 1.1,
+            "meetsMinimum": true
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T23:58:07.392Z",
+        "toUtc": "1996-07-04T00:55:23.966Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.16869984980648,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 157.16869984980647
+            },
+            "dig": 26.26107486747632,
+            "kala": {
+              "natonnata": 25.87677637115121,
+              "paksha": 13.435506892316766,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.1760628693801,
+              "yuddha": 0,
+              "total": 156.48834613284808
+            },
+            "chesta": 58.58803143469005,
+            "naisargika": 60,
+            "drik": 1.6073737928181586,
+            "virupas": 460.1135260776391,
+            "requiredRupas": 6.5,
+            "rupas": 7.67,
+            "ratio": 1.18,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.60014037584362,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 30,
+              "drekkana": 15,
+              "total": 174.85014037584364
+            },
+            "dig": 12.825567975159535,
+            "kala": {
+              "natonnata": 34.12322362884879,
+              "paksha": 93.12898621536647,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 47.472521977041026,
+              "yuddha": 0,
+              "total": 204.72473182125628
+            },
+            "chesta": 46.564493107683234,
+            "naisargika": 51.42857142857143,
+            "drik": -0.2849183302774243,
+            "virupas": 490.1085863782367,
+            "requiredRupas": 6,
+            "rupas": 8.17,
+            "ratio": 1.36,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.23929499312131,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 123.4892949931213
+            },
+            "dig": 35.33167001079115,
+            "kala": {
+              "natonnata": 34.12322362884879,
+              "paksha": 13.435506892316766,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.25769334907278,
+              "yuddha": 0,
+              "total": 105.81642387023834
+            },
+            "chesta": 13.838839072629874,
+            "naisargika": 17.142857142857142,
+            "drik": -24.27644837587152,
+            "virupas": 271.34263671376635,
+            "requiredRupas": 5,
+            "rupas": 4.52,
+            "ratio": 0.9,
+            "meetsMinimum": false
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.229819866341302,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 241.9798198663413
+            },
+            "dig": 56.795340249862136,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.564493107683234,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 59.241806922061926,
+              "yuddha": 0,
+              "total": 225.80630002974516
+            },
+            "chesta": 9.848909663781683,
+            "naisargika": 25.714285714285715,
+            "drik": -16.012564350039455,
+            "virupas": 544.1320911739764,
+            "requiredRupas": 7,
+            "rupas": 9.07,
+            "ratio": 1.29,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.327936267844298,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 60,
+              "drekkana": 0,
+              "total": 174.07793626784428
+            },
+            "dig": 0.09574921765679771,
+            "kala": {
+              "natonnata": 25.87677637115121,
+              "paksha": 46.564493107683234,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 60,
+              "ayana": 1.4732724986973045,
+              "yuddha": 0,
+              "total": 238.91454197753174
+            },
+            "chesta": 58.92009551783747,
+            "naisargika": 34.285714285714285,
+            "drik": -15.806376537384434,
+            "virupas": 490.4876607292001,
+            "requiredRupas": 6.5,
+            "rupas": 8.17,
+            "ratio": 1.25,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.9923402336968,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 166.7423402336968
+            },
+            "dig": 23.58195141530005,
+            "kala": {
+              "natonnata": 25.87677637115121,
+              "paksha": 46.564493107683234,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.75880316181608,
+              "yuddha": 0,
+              "total": 130.20007264065052
+            },
+            "chesta": 50.081345888451466,
+            "naisargika": 42.857142857142854,
+            "drik": -17.253715348350823,
+            "virupas": 396.2091376868908,
+            "requiredRupas": 5.5,
+            "rupas": 6.6,
+            "ratio": 1.2,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.198791025913522,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 162.19879102591352
+            },
+            "dig": 31.966603975726002,
+            "kala": {
+              "natonnata": 34.12322362884879,
+              "paksha": 13.435506892316766,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.421361673733195,
+              "yuddha": 0,
+              "total": 88.98009219489876
+            },
+            "chesta": 31.67545069788626,
+            "naisargika": 8.571428571428571,
+            "drik": 6.513511135446613,
+            "virupas": 329.9058776012997,
+            "requiredRupas": 5,
+            "rupas": 5.5,
+            "ratio": 1.1,
+            "meetsMinimum": true
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:55:23.966Z",
+        "toUtc": "1996-07-04T00:58:07.392Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.15750188860479,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 112.1575018886048
+            },
+            "dig": 30.855396609372196,
+            "kala": {
+              "natonnata": 30.106886085122824,
+              "paksha": 13.598819322896873,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.16832598345604,
+              "yuddha": 0,
+              "total": 160.87403139147574
+            },
+            "chesta": 58.58416299172802,
+            "naisargika": 60,
+            "drik": 1.5119434771361497,
+            "virupas": 423.9830363583169,
+            "requiredRupas": 6.5,
+            "rupas": 7.07,
+            "ratio": 1.08,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.774650767625417,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 205.02465076762542
+            },
+            "dig": 17.256577286475306,
+            "kala": {
+              "natonnata": 29.893113914877176,
+              "paksha": 92.80236135420625,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 47.25872181424933,
+              "yuddha": 0,
+              "total": 199.95419708333276
+            },
+            "chesta": 46.40118067710313,
+            "naisargika": 51.42857142857143,
+            "drik": -0.21663612013399458,
+            "virupas": 519.848541122974,
+            "requiredRupas": 6,
+            "rupas": 8.66,
+            "ratio": 1.44,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.231126539657243,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 138.48112653965723
+            },
+            "dig": 39.929021260424655,
+            "kala": {
+              "natonnata": 29.893113914877176,
+              "paksha": 13.598819322896873,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.2610865551915,
+              "yuddha": 0,
+              "total": 101.75301979296555
+            },
+            "chesta": 13.843257273974364,
+            "naisargika": 17.142857142857142,
+            "drik": -24.330218146567454,
+            "virupas": 286.8190638633115,
+            "requiredRupas": 5,
+            "rupas": 4.78,
+            "ratio": 0.95,
+            "meetsMinimum": false
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.254473250475485,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 197.00447325047548
+            },
+            "dig": 53.157095508117465,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.40118067710313,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 59.23933560251804,
+              "yuddha": 0,
+              "total": 225.64051627962118
+            },
+            "chesta": 9.818940737883091,
+            "naisargika": 25.714285714285715,
+            "drik": -16.10398495159938,
+            "virupas": 495.2313265387836,
+            "requiredRupas": 7,
+            "rupas": 8.25,
+            "ratio": 1.17,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.329444021086753,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 129.07944402108677
+            },
+            "dig": 3.7601550967780972,
+            "kala": {
+              "natonnata": 30.106886085122824,
+              "paksha": 46.40118067710313,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 60,
+              "ayana": 1.4727310990604714,
+              "yuddha": 0,
+              "total": 242.98079786128642
+            },
+            "chesta": 58.93194242190693,
+            "naisargika": 34.285714285714285,
+            "drik": -15.804776782196765,
+            "virupas": 453.2332769045757,
+            "requiredRupas": 6.5,
+            "rupas": 7.55,
+            "ratio": 1.16,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.991559454473666,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 181.74155945447367
+            },
+            "dig": 18.977212491425615,
+            "kala": {
+              "natonnata": 30.106886085122824,
+              "paksha": 46.40118067710313,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.7591955923446,
+              "yuddha": 0,
+              "total": 134.26726235457056
+            },
+            "chesta": 50.06870136688216,
+            "naisargika": 42.857142857142854,
+            "drik": -17.320945450615376,
+            "virupas": 410.59093307387946,
+            "requiredRupas": 5.5,
+            "rupas": 6.84,
+            "ratio": 1.24,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.198497044298202,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 15,
+              "total": 117.19849704429821
+            },
+            "dig": 35.62920811998955,
+            "kala": {
+              "natonnata": 29.893113914877176,
+              "paksha": 13.598819322896873,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.4209253874784,
+              "yuddha": 0,
+              "total": 84.91285862525245
+            },
+            "chesta": 31.68668832735121,
+            "naisargika": 8.571428571428571,
+            "drik": 6.582468996161715,
+            "virupas": 284.58114968448166,
+            "requiredRupas": 5,
+            "rupas": 4.74,
+            "ratio": 0.94,
+            "meetsMinimum": false
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:58:07.392Z",
+        "toUtc": "1996-07-04T01:58:07.392Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.14993976578882,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 112.14993976578882
+            },
+            "dig": 33.91393475680388,
+            "kala": {
+              "natonnata": 32.96352703124285,
+              "paksha": 13.709025454719864,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 117.16308952129587,
+              "yuddha": 0,
+              "total": 163.83564200725857
+            },
+            "chesta": 58.58154476064794,
+            "naisargika": 60,
+            "drik": 1.4475556463873787,
+            "virupas": 429.9286169368866,
+            "requiredRupas": 6.5,
+            "rupas": 7.17,
+            "ratio": 1.1,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.892419022264374,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 205.1424190222644
+            },
+            "dig": 20.20490930208401,
+            "kala": {
+              "natonnata": 27.036472968757153,
+              "paksha": 92.58194909056027,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 47.113696439468825,
+              "yuddha": 0,
+              "total": 196.73211849878624
+            },
+            "chesta": 46.290974545280136,
+            "naisargika": 51.42857142857143,
+            "drik": -0.17054898306871635,
+            "virupas": 519.6284438139176,
+            "requiredRupas": 6,
+            "rupas": 8.66,
+            "ratio": 1.44,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.22561050627928,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 138.47561050627928
+            },
+            "dig": 42.98960549729434,
+            "kala": {
+              "natonnata": 27.036472968757153,
+              "paksha": 13.709025454719864,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 58.263374886040125,
+              "yuddha": 0,
+              "total": 159.00887330951713
+            },
+            "chesta": 13.846241044929508,
+            "naisargika": 17.142857142857142,
+            "drik": -24.36649976385098,
+            "virupas": 347.09668773702646,
+            "requiredRupas": 5,
+            "rupas": 5.78,
+            "ratio": 1.15,
+            "meetsMinimum": true
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.271127862964136,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 197.02112786296414
+            },
+            "dig": 50.73138850655159,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.290974545280136,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 59.237636905185425,
+              "yuddha": 0,
+              "total": 225.52861145046558
+            },
+            "chesta": 9.798705333040251,
+            "naisargika": 25.714285714285715,
+            "drik": -16.165653283189748,
+            "virupas": 492.6284655841175,
+            "requiredRupas": 7,
+            "rupas": 8.21,
+            "ratio": 1.17,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.330462243020331,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 129.08046224302035
+            },
+            "dig": 6.203534932766199,
+            "kala": {
+              "natonnata": 32.96352703124285,
+              "paksha": 46.290974545280136,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 1.4723655828397275,
+              "yuddha": 0,
+              "total": 185.7268671593627
+            },
+            "chesta": 58.939942781581664,
+            "naisargika": 34.285714285714285,
+            "drik": -15.80369071094903,
+            "virupas": 398.4328306914961,
+            "requiredRupas": 6.5,
+            "rupas": 6.64,
+            "ratio": 1.02,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.991023355166845,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 181.74102335516685
+            },
+            "dig": 15.911648320484765,
+            "kala": {
+              "natonnata": 32.96352703124285,
+              "paksha": 46.290974545280136,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.759465011271054,
+              "yuddha": 0,
+              "total": 137.01396658779404
+            },
+            "chesta": 50.06016679177382,
+            "naisargika": 42.857142857142854,
+            "drik": -17.366326716519826,
+            "virupas": 410.21762119584247,
+            "requiredRupas": 5.5,
+            "rupas": 6.84,
+            "ratio": 1.24,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.198298900624195,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 15,
+              "total": 117.1982989006242
+            },
+            "dig": 38.07137159037006,
+            "kala": {
+              "natonnata": 27.036472968757153,
+              "paksha": 13.709025454719864,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.420631335212448,
+              "yuddha": 0,
+              "total": 82.16612975868946
+            },
+            "chesta": 31.694277420155345,
+            "naisargika": 8.571428571428571,
+            "drik": 6.629012270329838,
+            "virupas": 284.33051851159746,
+            "requiredRupas": 5,
+            "rupas": 4.74,
+            "ratio": 0.94,
+            "meetsMinimum": false
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T01:58:07.392Z",
+        "toUtc": "1996-07-04T02:02:22.326Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.14349675274125,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 112.14349675274124
+            },
+            "dig": 36.474616558652734,
+            "kala": {
+              "natonnata": 35.39741383865476,
+              "paksha": 13.802870514535392,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 117.15862059022719,
+              "yuddha": 0,
+              "total": 226.35890494341731
+            },
+            "chesta": 58.579310295113594,
+            "naisargika": 60,
+            "drik": 1.3927333450580033,
+            "virupas": 494.9490618949829,
+            "requiredRupas": 6.5,
+            "rupas": 8.25,
+            "ratio": 1.26,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 28.992707095127475,
+              "saptavargaja": 71.25,
+              "ojayugma": 30,
+              "kendradi": 60,
+              "drekkana": 15,
+              "total": 205.24270709512746
+            },
+            "dig": 22.671746044117338,
+            "kala": {
+              "natonnata": 24.602586161345243,
+              "paksha": 92.39425897092922,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 46.989730381857,
+              "yuddha": 0,
+              "total": 193.98657551413146
+            },
+            "chesta": 46.19712948546461,
+            "naisargika": 51.42857142857143,
+            "drik": -0.1312980937394066,
+            "virupas": 519.3954314736728,
+            "requiredRupas": 6,
+            "rupas": 8.66,
+            "ratio": 1.44,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.22091092749747,
+              "saptavargaja": 86.25,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 138.47091092749747
+            },
+            "dig": 45.55203073340896,
+            "kala": {
+              "natonnata": 24.602586161345243,
+              "paksha": 13.802870514535392,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.265322569927974,
+              "yuddha": 0,
+              "total": 96.6707792458086
+            },
+            "chesta": 13.848783317462056,
+            "naisargika": 17.142857142857142,
+            "drik": -24.39739301293555,
+            "virupas": 287.2879683540987,
+            "requiredRupas": 5,
+            "rupas": 4.79,
+            "ratio": 0.95,
+            "meetsMinimum": false
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.28532149746521,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 197.03532149746522
+            },
+            "dig": 48.67060153076932,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.19712948546461,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 59.23617063745798,
+              "yuddha": 0,
+              "total": 225.4333001229226
+            },
+            "chesta": 9.781466432147207,
+            "naisargika": 25.714285714285715,
+            "drik": -16.21815113397588,
+            "virupas": 490.4168241636142,
+            "requiredRupas": 7,
+            "rupas": 8.17,
+            "ratio": 1.16,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.331329790157004,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 129.08132979015699
+            },
+            "dig": 8.27938309018623,
+            "kala": {
+              "natonnata": 35.39741383865476,
+              "paksha": 46.19712948546461,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 1.4720542212264442,
+              "yuddha": 0,
+              "total": 188.06659754534581
+            },
+            "chesta": 58.94675917548926,
+            "naisargika": 34.285714285714285,
+            "drik": -15.802761724998167,
+            "virupas": 402.8570221618944,
+            "requiredRupas": 6.5,
+            "rupas": 6.71,
+            "ratio": 1.03,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.99056097962684,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 181.74056097962685
+            },
+            "dig": 13.344985881128345,
+            "kala": {
+              "natonnata": 35.39741383865476,
+              "paksha": 46.19712948546461,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.759697359174424,
+              "yuddha": 0,
+              "total": 139.3542406832938
+            },
+            "chesta": 50.05289805362195,
+            "naisargika": 42.857142857142854,
+            "drik": -17.404979145273956,
+            "virupas": 409.9448493095398,
+            "requiredRupas": 5.5,
+            "rupas": 6.83,
+            "ratio": 1.24,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.198130325418125,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 15,
+              "total": 117.19813032541812
+            },
+            "dig": 40.14618362544734,
+            "kala": {
+              "natonnata": 24.602586161345243,
+              "paksha": 13.802870514535392,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.420381166621127,
+              "yuddha": 0,
+              "total": 79.82583784250176
+            },
+            "chesta": 31.70074352724646,
+            "naisargika": 8.571428571428571,
+            "drik": 6.668651705537677,
+            "virupas": 284.1109755975799,
+            "requiredRupas": 5,
+            "rupas": 4.74,
+            "ratio": 0.94,
+            "meetsMinimum": false
+          }
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T02:02:22.326Z",
+        "toUtc": "1996-07-04T02:06:00Z",
+        "value": {
+          "Sun": {
+            "sthana": {
+              "uchcha": 37.14266437885158,
+              "saptavargaja": 45,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 112.14266437885158
+            },
+            "dig": 36.80191144366622,
+            "kala": {
+              "natonnata": 35.711847860366106,
+              "paksha": 13.814990880930054,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 60,
+              "ayana": 117.1580427512616,
+              "yuddha": 0,
+              "total": 226.68488149255776
+            },
+            "chesta": 58.5790213756308,
+            "naisargika": 60,
+            "drik": 1.38565332815622,
+            "virupas": 495.5941320188626,
+            "requiredRupas": 6.5,
+            "rupas": 8.26,
+            "ratio": 1.27,
+            "meetsMinimum": true
+          },
+          "Moon": {
+            "sthana": {
+              "uchcha": 29.00565983541181,
+              "saptavargaja": 97.5,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 156.5056598354118
+            },
+            "dig": 22.986920562736163,
+            "kala": {
+              "natonnata": 24.288152139633894,
+              "paksha": 92.37001823813989,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 30,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 46.97368840777077,
+              "yuddha": 0,
+              "total": 193.63185878554455
+            },
+            "chesta": 46.185009119069946,
+            "naisargika": 51.42857142857143,
+            "drik": -0.12622833611202822,
+            "virupas": 470.61179139522187,
+            "requiredRupas": 6,
+            "rupas": 7.84,
+            "ratio": 1.3,
+            "meetsMinimum": true
+          },
+          "Mars": {
+            "sthana": {
+              "uchcha": 22.220303797777774,
+              "saptavargaja": 101.25,
+              "ojayugma": 0,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 153.47030379777777
+            },
+            "dig": 45.87955086259242,
+            "kala": {
+              "natonnata": 24.288152139633894,
+              "paksha": 13.814990880930054,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 58.265574057326376,
+              "yuddha": 0,
+              "total": 96.36871707789032
+            },
+            "chesta": 13.849111758529071,
+            "naisargika": 17.142857142857142,
+            "drik": -24.40138282935113,
+            "virupas": 302.30915781029563,
+            "requiredRupas": 5,
+            "rupas": 5.04,
+            "ratio": 1,
+            "meetsMinimum": true
+          },
+          "Mercury": {
+            "sthana": {
+              "uchcha": 28.287155424247544,
+              "saptavargaja": 123.75,
+              "ojayugma": 30,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 197.03715542424754
+            },
+            "dig": 48.40432617545519,
+            "kala": {
+              "natonnata": 60,
+              "paksha": 46.185009119069946,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 59.23597993720095,
+              "yuddha": 0,
+              "total": 225.4209890562709
+            },
+            "chesta": 9.779239462186107,
+            "naisargika": 25.714285714285715,
+            "drik": -16.22493035875923,
+            "virupas": 490.13106547368625,
+            "requiredRupas": 7,
+            "rupas": 8.17,
+            "ratio": 1.16,
+            "meetsMinimum": true
+          },
+          "Jupiter": {
+            "sthana": {
+              "uchcha": 5.331441869433775,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 15,
+              "drekkana": 0,
+              "total": 129.08144186943377
+            },
+            "dig": 8.547604451559474,
+            "kala": {
+              "natonnata": 35.711847860366106,
+              "paksha": 46.185009119069946,
+              "tribhaga": 60,
+              "abda": 0,
+              "masa": 0,
+              "vara": 45,
+              "hora": 0,
+              "ayana": 1.4720140005481008,
+              "yuddha": 0,
+              "total": 188.36887097998417
+            },
+            "chesta": 58.94763978640961,
+            "naisargika": 34.285714285714285,
+            "drik": -15.802641465105602,
+            "virupas": 403.4286299079957,
+            "requiredRupas": 6.5,
+            "rupas": 6.72,
+            "ratio": 1.03,
+            "meetsMinimum": true
+          },
+          "Venus": {
+            "sthana": {
+              "uchcha": 42.99050086868789,
+              "saptavargaja": 93.75,
+              "ojayugma": 15,
+              "kendradi": 30,
+              "drekkana": 0,
+              "total": 181.7405008686879
+            },
+            "dig": 13.016918733164127,
+            "kala": {
+              "natonnata": 35.711847860366106,
+              "paksha": 46.185009119069946,
+              "tribhaga": 0,
+              "abda": 0,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 57.75972756405383,
+              "yuddha": 0,
+              "total": 139.65658454348988
+            },
+            "chesta": 50.05195919301631,
+            "naisargika": 42.857142857142854,
+            "drik": -17.409971785803258,
+            "virupas": 409.9131344096978,
+            "requiredRupas": 5.5,
+            "rupas": 6.83,
+            "ratio": 1.24,
+            "meetsMinimum": true
+          },
+          "Saturn": {
+            "sthana": {
+              "uchcha": 12.19810856362983,
+              "saptavargaja": 75,
+              "ojayugma": 0,
+              "kendradi": 15,
+              "drekkana": 15,
+              "total": 117.19810856362983
+            },
+            "dig": 40.41427114575554,
+            "kala": {
+              "natonnata": 24.288152139633894,
+              "paksha": 13.814990880930054,
+              "tribhaga": 0,
+              "abda": 15,
+              "masa": 0,
+              "vara": 0,
+              "hora": 0,
+              "ayana": 26.420348871943663,
+              "yuddha": 0,
+              "total": 79.52349189250761
+            },
+            "chesta": 31.70157889241595,
+            "naisargika": 8.571428571428571,
+            "drik": 6.673771653564444,
+            "virupas": 284.0826507193019,
+            "requiredRupas": 5,
+            "rupas": 4.73,
+            "ratio": 0.94,
+            "meetsMinimum": false
+          }
+        }
+      }
+    ],
+    "ashtakavarga": [
+      {
+        "fromUtc": "1996-07-03T22:06:00Z",
+        "toUtc": "1996-07-03T22:40:57.132Z",
+        "value": {
+          "bav": {
+            "Sun": [6, 3, 4, 2, 4, 2, 6, 5, 3, 3, 4, 6],
+            "Moon": [2, 1, 4, 6, 4, 4, 5, 4, 3, 6, 3, 7],
+            "Mars": [3, 3, 3, 1, 3, 2, 6, 6, 3, 1, 2, 6],
+            "Mercury": [4, 6, 6, 2, 5, 2, 6, 6, 4, 3, 5, 5],
+            "Jupiter": [2, 4, 6, 5, 4, 6, 4, 4, 3, 4, 8, 6],
+            "Venus": [5, 5, 3, 5, 5, 5, 4, 3, 4, 6, 3, 4],
+            "Saturn": [5, 4, 2, 4, 2, 2, 4, 3, 1, 3, 3, 6]
+          },
+          "prastara": {
+            "Sun": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1]
+            },
+            "Moon": {
+              "Sun": [1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1],
+              "Mars": [0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Mercury": [1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1],
+              "Venus": [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1]
+            },
+            "Mars": {
+              "Sun": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0],
+              "Jupiter": [0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1],
+              "Saturn": [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1, 1]
+            },
+            "Mercury": {
+              "Sun": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
+              "Moon": [1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1, 1]
+            },
+            "Jupiter": {
+              "Sun": [1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+              "Venus": [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              "Lagna": [0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1, 1]
+            },
+            "Venus": {
+              "Sun": [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+              "Moon": [1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Jupiter": [1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Saturn": [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0],
+              "Lagna": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1]
+            },
+            "Saturn": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1],
+              "Mercury": [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1, 1]
+            }
+          },
+          "sav": [27, 26, 28, 25, 27, 23, 35, 31, 21, 26, 28, 40]
+        }
+      },
+      {
+        "fromUtc": "1996-07-03T22:40:57.132Z",
+        "toUtc": "1996-07-04T00:55:23.966Z",
+        "value": {
+          "bav": {
+            "Sun": [6, 4, 4, 1, 4, 3, 5, 6, 3, 3, 3, 6],
+            "Moon": [3, 1, 4, 5, 5, 4, 4, 5, 3, 6, 2, 7],
+            "Mars": [4, 2, 4, 0, 4, 2, 5, 7, 3, 1, 1, 6],
+            "Mercury": [5, 5, 6, 3, 4, 3, 5, 7, 3, 4, 4, 5],
+            "Jupiter": [3, 3, 6, 6, 3, 6, 4, 4, 4, 3, 8, 6],
+            "Venus": [6, 4, 3, 5, 5, 5, 5, 3, 3, 6, 4, 3],
+            "Saturn": [6, 3, 3, 3, 2, 3, 3, 4, 1, 3, 2, 6]
+          },
+          "prastara": {
+            "Sun": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 1]
+            },
+            "Moon": {
+              "Sun": [1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1],
+              "Mars": [0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Mercury": [1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1],
+              "Venus": [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1]
+            },
+            "Mars": {
+              "Sun": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0],
+              "Jupiter": [0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1],
+              "Saturn": [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 1]
+            },
+            "Mercury": {
+              "Sun": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
+              "Moon": [1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0, 1]
+            },
+            "Jupiter": {
+              "Sun": [1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+              "Venus": [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              "Lagna": [1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1]
+            },
+            "Venus": {
+              "Sun": [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+              "Moon": [1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Jupiter": [1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Saturn": [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0],
+              "Lagna": [1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0]
+            },
+            "Saturn": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1],
+              "Mercury": [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0, 1]
+            }
+          },
+          "sav": [33, 22, 30, 23, 27, 26, 31, 36, 20, 26, 24, 39]
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T00:55:23.966Z",
+        "toUtc": "1996-07-04T02:02:22.326Z",
+        "value": {
+          "bav": {
+            "Sun": [6, 4, 5, 1, 3, 3, 6, 5, 4, 3, 3, 5],
+            "Moon": [3, 2, 4, 5, 4, 5, 4, 4, 4, 6, 2, 6],
+            "Mars": [4, 3, 3, 1, 3, 3, 5, 6, 4, 1, 1, 5],
+            "Mercury": [5, 6, 5, 3, 5, 2, 6, 6, 4, 3, 5, 4],
+            "Jupiter": [3, 4, 5, 6, 4, 5, 4, 4, 4, 4, 7, 6],
+            "Venus": [5, 5, 2, 5, 5, 5, 5, 4, 3, 5, 4, 4],
+            "Saturn": [6, 4, 2, 4, 1, 3, 4, 3, 2, 3, 2, 5]
+          },
+          "prastara": {
+            "Sun": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0]
+            },
+            "Moon": {
+              "Sun": [1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0, 1],
+              "Mars": [0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Mercury": [1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1],
+              "Venus": [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+            },
+            "Mars": {
+              "Sun": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0],
+              "Jupiter": [0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1],
+              "Saturn": [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0]
+            },
+            "Mercury": {
+              "Sun": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
+              "Moon": [1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0]
+            },
+            "Jupiter": {
+              "Sun": [1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+              "Venus": [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              "Lagna": [1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1]
+            },
+            "Venus": {
+              "Sun": [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+              "Moon": [1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Jupiter": [1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Saturn": [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0],
+              "Lagna": [0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1]
+            },
+            "Saturn": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+              "Moon": [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1],
+              "Mercury": [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+            }
+          },
+          "sav": [32, 28, 26, 25, 25, 26, 34, 32, 25, 25, 24, 35]
+        }
+      },
+      {
+        "fromUtc": "1996-07-04T02:02:22.326Z",
+        "toUtc": "1996-07-04T02:06:00Z",
+        "value": {
+          "bav": {
+            "Sun": [7, 4, 4, 2, 3, 3, 5, 5, 5, 3, 3, 4],
+            "Moon": [4, 2, 3, 5, 5, 5, 3, 4, 5, 5, 3, 5],
+            "Mars": [5, 3, 2, 2, 3, 3, 5, 5, 5, 1, 1, 4],
+            "Mercury": [4, 7, 4, 4, 4, 3, 5, 6, 5, 3, 4, 5],
+            "Jupiter": [3, 3, 6, 5, 5, 4, 5, 3, 5, 4, 6, 7],
+            "Venus": [5, 5, 3, 5, 4, 5, 6, 3, 3, 5, 4, 4],
+            "Saturn": [7, 4, 1, 5, 1, 3, 4, 2, 3, 3, 2, 4]
+          },
+          "prastara": {
+            "Sun": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [1, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0]
+            },
+            "Moon": {
+              "Sun": [1, 0, 0, 0, 1, 0, 0, 1, 1, 1, 0, 1],
+              "Moon": [1, 0, 0, 1, 1, 0, 0, 1, 1, 0, 1, 0],
+              "Mars": [0, 0, 1, 1, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Mercury": [1, 0, 1, 0, 1, 1, 1, 0, 1, 1, 0, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1],
+              "Venus": [0, 0, 0, 1, 1, 1, 0, 1, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0]
+            },
+            "Mars": {
+              "Sun": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1],
+              "Moon": [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 0, 0],
+              "Jupiter": [0, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1],
+              "Saturn": [0, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0]
+            },
+            "Mercury": {
+              "Sun": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0],
+              "Moon": [0, 1, 0, 1, 0, 1, 0, 1, 1, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 1, 1, 1],
+              "Mercury": [1, 1, 1, 0, 1, 0, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1],
+              "Saturn": [1, 0, 1, 0, 0, 1, 1, 1, 1, 1, 0, 1],
+              "Lagna": [1, 1, 0, 1, 1, 0, 1, 0, 1, 0, 1, 0]
+            },
+            "Jupiter": {
+              "Sun": [1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Moon": [0, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1],
+              "Mars": [0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 1],
+              "Mercury": [1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 1, 1],
+              "Jupiter": [0, 0, 1, 1, 0, 1, 1, 0, 1, 1, 1, 1],
+              "Venus": [0, 0, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0],
+              "Lagna": [1, 1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 1]
+            },
+            "Venus": {
+              "Sun": [1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+              "Moon": [1, 1, 1, 0, 0, 1, 1, 0, 1, 1, 1, 1],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0, 1],
+              "Mercury": [1, 0, 0, 0, 1, 0, 1, 1, 0, 0, 1, 0],
+              "Jupiter": [1, 0, 0, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+              "Venus": [0, 1, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+              "Saturn": [0, 1, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0],
+              "Lagna": [0, 1, 0, 1, 1, 1, 1, 1, 0, 0, 1, 1]
+            },
+            "Saturn": {
+              "Sun": [1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1],
+              "Moon": [1, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0],
+              "Mars": [1, 0, 0, 1, 0, 1, 1, 0, 0, 0, 1, 1],
+              "Mercury": [1, 1, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1],
+              "Jupiter": [1, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+              "Venus": [1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+              "Saturn": [0, 1, 0, 1, 1, 0, 0, 0, 0, 1, 0, 0],
+              "Lagna": [1, 1, 0, 1, 0, 1, 1, 0, 1, 0, 0, 0]
+            }
+          },
+          "sav": [35, 28, 23, 28, 25, 26, 33, 28, 31, 24, 23, 33]
+        }
       }
     ]
   }

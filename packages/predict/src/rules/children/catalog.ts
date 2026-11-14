@@ -29,6 +29,7 @@ import {
   frameMissing,
   isInsufficientLord,
   lordOf,
+  lordShadbala,
   maleficTo,
   single,
   vargaOf,
@@ -319,7 +320,7 @@ export const MALEFIC_5TH_FROM_JUPITER: Rule = {
 
 // ------------------------------------------------------------------ strength
 
-/** BPHS 16.12 'suteśe hi balānvite' (owner O3): the 5th lord strong. Needs Shadbala (M5). */
+/** BPHS 16.12 'suteśe hi balānvite' (owner O3): the 5th lord strong, at or above its Shadbala minimum. */
 export const LORD_STRONG: Rule = {
   id: 'children.strength.5th-lord-strong',
   version: 1,
@@ -330,11 +331,7 @@ export const LORD_STRONG: Rule = {
   precedence: 'dignity',
   direction: 'supports',
   provenanceRef: draftRef('children.strength.5th-lord-strong', 'BPHS', '16.12'),
-  evaluate: (facts, frame) => {
-    const l = lordOf(facts, frame, 5);
-    if (isInsufficientLord(l)) return l;
-    return insufficient('FACT_NOT_COMPUTED', ['strength.shadbala']);
-  },
+  evaluate: (facts, frame) => lordShadbala(() => LORD_STRONG, 5, true)(facts, frame),
 };
 
 export const CHILDREN_RULES: readonly Rule[] = [

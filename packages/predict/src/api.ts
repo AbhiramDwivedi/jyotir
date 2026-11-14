@@ -89,6 +89,20 @@ export type {
   TransitWindow,
 } from '@jyotir/engine';
 
+// ---- M5 (strength): Shadbala and Ashtakavarga, carried on FullFacts.strength when the time is known.
+export { REQUIRED_RUPAS, SEVEN_GRAHAS } from '@jyotir/engine';
+export type {
+  Ashtakavarga,
+  AshtakavargaContributor,
+  KalaBala,
+  PlanetShadbala,
+  Shadbala,
+  SignPoints,
+  SthanaBala,
+  StrengthFacts,
+  StrengthGraha,
+} from '@jyotir/engine';
+
 /** What the web worker exposes: facts for one birth, computed with the north-indian@1 profile. */
 export interface JyotishWorkerApi {
   facts(input: BirthInput): Promise<Result<FullFacts>>;

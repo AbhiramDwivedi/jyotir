@@ -14,6 +14,7 @@ import type {
   HouseNumber,
   NonEmpty,
   Paksha,
+  PlanetShadbala,
   Precedence,
   ProvenanceRef,
   RuleMatch,
@@ -112,6 +113,11 @@ export interface FactsView {
   moonWaning(): boolean;
   /** Functional nature of a graha for this lagna (BPHS 34); undefined when the time is unknown. */
   functionalNature(g: Graha): FunctionalNatureEntry | undefined;
+  /**
+   * Shadbala of a graha (M5, ADR 0013); undefined for the nodes, when the birth time is unknown,
+   * or when the facts carry no strength.
+   */
+  shadbala(g: Graha): PlanetShadbala | undefined;
 }
 
 /** A rule could not be evaluated because a fact it needs is absent (decision-tables.md section 2 step 1). */

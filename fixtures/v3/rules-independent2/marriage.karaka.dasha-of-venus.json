@@ -114,7 +114,7 @@
       "id": "V3/rules-independent2/marriage.karaka.dasha-of-venus/boundary-3",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "60.1 grants Venus's period good results with Venus in a kendra, trikona or the 11th 'and endowed with strength' ('balasaṃyukte'). Capricorn lagna, Venus debilitated in Virgo (the 9th): the place qualifies, the strength does not, while 48.8 (good place, good result) pulls the other way. Mixed.",
+      "derivedFrom": "60.1 grants Venus's period good results with Venus in a kendra, trikona or the 11th 'and endowed with strength' ('balasaṃyukte'). Capricorn lagna, Venus debilitated in Virgo (the 9th): the place qualifies, the strength does not, while 48.8 (good place, good result) pulls the other way. Mixed. [Amended in M5: lacking strength is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the dignity named above implies for this case. The expected result is unchanged.]",
       "chart": {
         "lagna": "Capricorn 15",
         "planets": {
@@ -126,7 +126,8 @@
           "Venus": "Virgo 10",
           "Saturn": "Taurus 10",
           "Rahu": "Virgo 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "windows": [

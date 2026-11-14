@@ -200,7 +200,7 @@ describe('unknown birth time gives CHI-00 (insufficient)', () => {
     expect(e.stated.decisionRow).toBe('CHI-00');
     expect(e.stated.state).toBe('insufficient');
   });
-  it('the 5th lord strength rule is unevaluated: FACT_NOT_COMPUTED (owner O3)', () => {
+  it('without strength facts the 5th lord strength rule is unevaluated: FACT_NOT_COMPUTED (owner O3)', () => {
     const e = evaluate({ lagna: 'Cancer 10', planets: QUIET });
     const u = e.stated.families
       .flatMap((f) => f.unevaluated ?? [])
