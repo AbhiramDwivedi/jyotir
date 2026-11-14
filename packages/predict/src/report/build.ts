@@ -46,6 +46,8 @@ export interface ReportOptions {
   /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
   readonly asOf?: IsoDate;
   readonly gender?: 'male' | 'female' | 'unspecified';
+  /** IANA zone of the birth place, when the chart used one: timing dates then follow its DST. Absent for LMT or fixed-offset charts. */
+  readonly zone?: string | undefined;
   /** Defaults to the production catalogue (tests pass schematic rules). */
   readonly rules?: readonly Rule[];
 }
@@ -741,29 +743,75 @@ const MONTH_ABBR = [
   'Dec',
 ];
 
-/** Where timing dates get day precision: the as-of year and the next, in the birth zone's offset. */
+/**
+ * Where timing dates get day precision: the as-of year and the next, in the birth zone. `tz` is
+ * the IANA name when the chart used one (so DST applies); `offsetSec` is the fixed offset used
+ * when there is no `tz` (an LMT or override chart) or the runtime does not know the name.
+ */
 export interface WhenDates {
   readonly asOfMs: number;
   readonly offsetSec: number;
+  readonly tz?: string | undefined;
 }
 
-/** "2027", or "14 Mar 2027" for an exact instant in the as-of year or the next. */
-export function whenDate(iso: string, dates: WhenDates | undefined, exact: boolean): string {
-  if (dates === undefined || !exact) return year(iso);
-  const d = new Date(Date.parse(iso) + dates.offsetSec * 1000);
-  const y = d.getUTCFullYear();
-  const asOfYear = new Date(dates.asOfMs).getUTCFullYear();
-  if (y !== asOfYear && y !== asOfYear + 1) return String(y);
-  return `${String(d.getUTCDate())} ${MONTH_ABBR[d.getUTCMonth()] ?? ''} ${String(y)}`;
+const zoneFormats = new Map<string, Intl.DateTimeFormat>();
+
+/** Calendar year, month (0-based) and day of a UTC instant on the wall clock of the birth zone. */
+export function zonedYmd(ms: number, dates: WhenDates): { y: number; mo: number; d: number } {
+  if (dates.tz !== undefined) {
+    try {
+      let f = zoneFormats.get(dates.tz);
+      if (f === undefined) {
+        f = new Intl.DateTimeFormat('en-US', {
+          timeZone: dates.tz,
+          year: 'numeric',
+          month: 'numeric',
+          day: 'numeric',
+          era: 'short',
+        });
+        zoneFormats.set(dates.tz, f);
+      }
+      const v: Record<string, string> = {};
+      for (const p of f.formatToParts(ms)) v[p.type] = p.value;
+      const y = Number(v.year);
+      return { y: v.era === 'B' ? 1 - y : y, mo: Number(v.month) - 1, d: Number(v.day) };
+    } catch {
+      // A zone name the runtime does not know: use the fixed offset.
+    }
+  }
+  const d = new Date(ms + dates.offsetSec * 1000);
+  return { y: d.getUTCFullYear(), mo: d.getUTCMonth(), d: d.getUTCDate() };
 }
+
+/**
+ * The two ends of a timing window as text. Precision belongs to the whole range: when either end
+ * falls in the as-of year or the next, both are exact dates ("3 Jul 2026 to 20 Jan 2029");
+ * otherwise both are years.
+ */
+export function whenRange(
+  startIso: string,
+  endIso: string,
+  dates: WhenDates | undefined,
+  exact: boolean,
+): { start: string; end: string } {
+  if (dates === undefined || !exact) return { start: year(startIso), end: year(endIso) };
+  const s = zonedYmd(Date.parse(startIso), dates);
+  const e = zonedYmd(Date.parse(endIso), dates);
+  const asOfYear = zonedYmd(dates.asOfMs, dates).y;
+  const near = (y: number): boolean => y === asOfYear || y === asOfYear + 1;
+  if (!near(s.y) && !near(e.y)) return { start: String(s.y), end: String(e.y) };
+  const day = (x: { y: number; mo: number; d: number }): string =>
+    `${String(x.d)} ${MONTH_ABBR[x.mo] ?? ''} ${String(x.y)}`;
+  return { start: day(s), end: day(e) };
+}
+
 /** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
 export function timingArgs(w: TimingReading, dates?: WhenDates): Args {
   const parent = w.period.parentLords[0];
-  const start = whenDate(w.startUtc, dates, !w.approximate);
-  const end = whenDate(w.endUtc, dates, !w.approximate);
+  const { start, end } = whenRange(w.startUtc, w.endUtc, dates, !w.approximate);
   return {
     level: w.period.level,
     lord: grahaName(w.period.lord),
@@ -983,8 +1031,12 @@ export function whenLines(
   const next = items.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
   return items.map((x) => {
-    const start = whenDate(new Date(x.start).toISOString(), dates, !x.approx);
-    const end = whenDate(new Date(x.end).toISOString(), dates, !x.approx);
+    const { start, end } = whenRange(
+      new Date(x.start).toISOString(),
+      new Date(x.end).toISOString(),
+      dates,
+      !x.approx,
+    );
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
@@ -1616,7 +1668,7 @@ export function buildReport(
         t.lines.windows,
         Date.parse(asOf),
         snapshot.lagnaFrame !== undefined,
-        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec },
+        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec, tz: options.zone },
       ),
     )
     .map((t) => glossTiming(contentLocale, t));

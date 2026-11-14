@@ -8,6 +8,7 @@ import { createZoneLoader } from '@jyotir/tzdata';
 import type { WorkerRequest, WorkerResponse } from '../lib/engine-client';
 import { loadSweFrom } from './load-swe';
 import { readingFor } from './reading';
+import { transitsOrUndefined } from './safe-transits';
 import { siteBase } from './site-base';
 
 interface WorkerScope {
@@ -37,7 +38,7 @@ scope.addEventListener('message', (e: MessageEvent<WorkerRequest>) => {
     .then(async (a) => {
       const result = await a.facts(input);
       // Transits for the as-of window: the same request, so an as-of change recomputes both.
-      const transits = result.ok ? await a.transits(input, result.value) : undefined;
+      const transits = result.ok ? await transitsOrUndefined(a, input, result.value) : undefined;
       return { result, transits };
     })
     .then(
