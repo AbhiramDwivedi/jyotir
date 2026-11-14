@@ -183,7 +183,11 @@ describe('S7: unknown birth time', () => {
     const tl = screen.getByTestId('dasha-timeline');
     const first = tl.querySelector('[data-testid="md-dates"]')?.textContent ?? '';
     expect(first).toMatch(/^from birth \(\d+\.\d to \d+\.\d years left at birth\) → /);
-    const years = [...tl.textContent.matchAll(/\b(1\d{3}|20\d{2})\b/g)].map((m) => Number(m[1]));
+    // Start dates only: with an unknown time an end date can range from years before the birth.
+    const stamp = '\\d+ \\w+ \\d{4}, \\d{2}:\\d{2} UTC\\+05:30';
+    const ends = new RegExp(`→ ${stamp}( – ${stamp})?`, 'g');
+    const starts = tl.textContent.replace(ends, '');
+    const years = [...starts.matchAll(/\b(1\d{3}|20\d{2})\b/g)].map((m) => Number(m[1]));
     expect(years.length).toBeGreaterThan(20);
     expect(Math.min(...years)).toBeGreaterThanOrEqual(2024);
     expect(screen.getByTestId('dasha-periods-for').textContent).toMatch(/between 15 Mar 2024/);

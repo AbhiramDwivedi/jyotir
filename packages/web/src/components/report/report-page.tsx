@@ -63,8 +63,8 @@ export function asOfNotices(
 export function ReportPage() {
   const [state, setState] = useState<State>({ kind: 'loading' });
 
-  const compute = useCallback(async (asked: ShareV1): Promise<void> => {
-    setState({ kind: 'loading' });
+  const compute = useCallback(async (asked: ShareV1, quiet = false): Promise<void> => {
+    if (!quiet) setState({ kind: 'loading' });
     // An as-of date beyond the dasha cycle is moved into it and explained, not an error page.
     const { share, askedAsOf } = withinDashaCycle(asked);
     try {
@@ -98,6 +98,16 @@ export function ReportPage() {
       });
     }
   }, []);
+
+  /** A new as-of date from the report's control: re-render and rewrite the link to carry it. */
+  const changeAsOf = (asOf: string): void => {
+    if (state.kind !== 'ready') return;
+    const share = { ...state.share, asOf };
+    void encodeShare(share).then((hash) => {
+      window.history.replaceState(null, '', hash);
+      void compute(share, true);
+    });
+  };
 
   useEffect(() => {
     const load = (): void => {
@@ -173,6 +183,7 @@ export function ReportPage() {
           diagnostics={state.diagnostics}
           reading={state.reading}
           extraNotices={state.notices}
+          onAsOfChange={changeAsOf}
         />
       );
   }

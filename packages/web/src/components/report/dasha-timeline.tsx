@@ -1,5 +1,6 @@
 import type { Period } from '@jyotir/predict/src/api';
-import { fmtBounds, periodStart, type MahaDasha, type PeriodStart } from '../../lib/report-model';
+import { fmtDuration, fmtInstantBounds, startLabel, type Zone } from '../../lib/dasha-view';
+import { periodStart, type MahaDasha } from '../../lib/report-model';
 import { t } from '../../i18n';
 
 /**
@@ -16,17 +17,12 @@ const isCurrent = (p: Period, current: readonly Period[], asOfIso: string): bool
   p.start.earliest.slice(0, 10) <= asOfIso &&
   asOfIso < p.end.latest.slice(0, 10);
 
-function startText(s: PeriodStart, balance: string, md: boolean): string {
-  if (s.kind === 'date') return s.text;
-  if (s.kind === 'before-birth') return t('dasha.beforeBirth');
-  if (s.kind === 'from-birth-until') return t('dasha.fromBirthUntil', { date: s.latest });
-  return md ? t('dasha.fromBirth', { balance }) : t('dasha.adFromBirth');
-}
-
 /**
- * Vimshottari mahadashas; each expands to its antardashas. The as-of period is highlighted; with
- * an uncertain birth time every period that is current for some birth time in the window is
- * marked, and periods that began before the birth read "from birth" (or "before birth").
+ * Vimshottari mahadashas; each expands to its antardashas and each of those to its pratyantars,
+ * every one with exact start and end date-times and its duration. The as-of period of each level
+ * is open and highlighted; with an uncertain birth time every period that is current for some
+ * birth time in the window is marked, and periods that began before the birth read "from birth"
+ * (or "before birth").
  */
 export function DashaTimeline({
   tree,
@@ -35,6 +31,7 @@ export function DashaTimeline({
   asOfIso,
   birthWindow,
   balance,
+  zone,
 }: {
   tree: readonly MahaDasha[];
   /** The as-of periods (MD, AD, PD) of every segment of the birth window. */
@@ -45,18 +42,31 @@ export function DashaTimeline({
   birthWindow: readonly [string, string];
   /** The balance of the first mahadasha at birth, e.g. "3.2 years". */
   balance: string;
+  /** The zone every date-time is shown in (the birth place's). */
+  zone: Zone;
 }) {
   const all = current.flat();
   const several = new Set(current.map((c) => c[0]?.lord)).size > 1;
+  /** One period's dates, start to end, and how long it lasts (when it starts after the birth). */
+  const row = (p: Period) => {
+    const start = periodStart(p, birthWindow);
+    const from = startLabel(p, start, zone, balance, p.level);
+    return {
+      // A period that ended before the birth shows no dates (the report starts at the birth).
+      text: start.kind === 'before-birth' ? from : `${from} → ${fmtInstantBounds(p.end, zone)}`,
+      dur: start.kind === 'date' ? fmtDuration(p.start.earliest, p.end.earliest) : undefined,
+    };
+  };
   return (
     <ol className="flex flex-col gap-2" data-testid="dasha-timeline">
-      {tree.map(({ md, antardashas }) => {
+      {tree.map(({ md, antardashas, pratyantars }) => {
         const now = isCurrent(md, all, asOfIso);
-        const start = periodStart(md, birthWindow);
+        const mdRow = row(md);
         return (
           <li key={`${md.lord}-${md.start.earliest}`}>
             <details
               className="group rounded-lg border border-border bg-card open:bg-secondary/40"
+              data-level="MD"
               open={now}
             >
               <summary className="flex cursor-pointer flex-wrap items-baseline justify-between gap-2 px-4 py-2.5">
@@ -71,27 +81,63 @@ export function DashaTimeline({
                     </span>
                   ) : null}
                 </span>
-                <span className="text-sm text-muted-foreground tabular-nums" data-testid="md-dates">
-                  {startText(start, balance, true)} → {fmtBounds(md.end)}
+                <span className="text-sm text-muted-foreground tabular-nums">
+                  <span data-testid="md-dates">{mdRow.text}</span>
+                  {mdRow.dur ? <span data-testid="md-dur"> · {mdRow.dur}</span> : null}
                 </span>
               </summary>
-              <ul className="grid gap-1 px-4 pb-3 sm:grid-cols-2">
-                {antardashas.map((ad) => {
+              <ul className="flex flex-col gap-1 px-4 pb-3">
+                {antardashas.map((ad, i) => {
                   const cur = isCurrent(ad, all, asOfIso);
+                  const adRow = row(ad);
                   return (
-                    <li
-                      key={`${ad.lord}-${ad.start.earliest}`}
-                      className={
-                        'flex justify-between gap-2 rounded px-2 py-1 text-sm ' +
-                        (cur ? 'bg-accent font-semibold' : '')
-                      }
-                    >
-                      <span>
-                        {md.lord}/{ad.lord}
-                      </span>
-                      <span className={cur ? 'tabular-nums' : 'text-muted-foreground tabular-nums'}>
-                        {startText(periodStart(ad, birthWindow), balance, false)}
-                      </span>
+                    <li key={`${ad.lord}-${ad.start.earliest}`}>
+                      <details
+                        className={'rounded px-2 py-1 text-sm ' + (cur ? 'bg-accent' : '')}
+                        data-level="AD"
+                        open={cur}
+                      >
+                        <summary
+                          className={
+                            'flex cursor-pointer flex-wrap justify-between gap-2 ' +
+                            (cur ? 'font-semibold' : '')
+                          }
+                        >
+                          <span>
+                            {md.lord}/{ad.lord}
+                          </span>
+                          <span
+                            className={cur ? 'tabular-nums' : 'text-muted-foreground tabular-nums'}
+                          >
+                            {adRow.text}
+                            {adRow.dur ? ` · ${adRow.dur}` : ''}
+                          </span>
+                        </summary>
+                        <ul className="mt-1 flex flex-col gap-0.5 border-l border-border pl-3">
+                          {(pratyantars[i] ?? []).map((pd) => {
+                            const pdCur = isCurrent(pd, all, asOfIso);
+                            const pdRow = row(pd);
+                            return (
+                              <li
+                                key={`${pd.lord}-${pd.start.earliest}`}
+                                data-level="PD"
+                                className={
+                                  'flex flex-wrap justify-between gap-2 rounded px-2 py-0.5 text-xs ' +
+                                  (pdCur ? 'bg-primary/15 font-semibold' : 'text-muted-foreground')
+                                }
+                              >
+                                <span>
+                                  {md.lord}/{ad.lord}/{pd.lord}
+                                </span>
+                                <span className="tabular-nums">
+                                  {pdRow.text}
+                                  {pdRow.dur ? ` · ${pdRow.dur}` : ''}
+                                </span>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </details>
                     </li>
                   );
                 })}
