@@ -44,6 +44,26 @@ describe('YogasSection', () => {
     expect(raja?.textContent).toMatch(/Source: (BPHS|Phaladipika) /);
   });
 
+  it('groups findings under a heading per group, with common combinations last (ADR 0027)', () => {
+    render(<YogasSection yogas={nehru()} />);
+    const found = screen.getByTestId('yogas-found');
+    const groups = [...found.querySelectorAll('[data-yoga-group]')].map((s) =>
+      s.getAttribute('data-yoga-group'),
+    );
+    expect(groups).toContain('pancha-mahapurusha');
+    expect(new Set(groups).size).toBe(groups.length);
+    expect(found.querySelector('[data-yoga-group="chandra"] h3')?.textContent).toBe(
+      'Chandra (from the Moon)',
+    );
+    // Nehru's seven grahas fill six signs: Damini, a sankhya nabhasa yoga, marked common.
+    const common = within(screen.getByTestId('yogas-common'));
+    expect(common.getByText('Common combinations')).toBeTruthy();
+    expect(common.getAllByTestId('yoga-finding').map((li) => li.getAttribute('data-yoga'))).toEqual(
+      ['damini'],
+    );
+    expect(found.lastElementChild?.getAttribute('data-testid')).toBe('yogas-common');
+  });
+
   it('says "rules house" for one house and leaves out a node, which rules no house', () => {
     const r = nehru();
     const base = r.value.found[0];

@@ -19,7 +19,92 @@ export type YogaGroup =
   | 'dhana'
   | 'parivartana'
   | 'viparita-raja'
-  | 'neecha-bhanga';
+  | 'neecha-bhanga'
+  | 'raja-extended'
+  | 'adhi'
+  | 'nabhasa'
+  | 'pravrajya'
+  | 'daridra';
+
+/** BPHS ch. 35 (nabhasa.ts, ADR 0024). */
+export type NabhasaYogaId =
+  | 'rajju'
+  | 'musala'
+  | 'nala'
+  | 'mala'
+  | 'sarpa'
+  | 'gada'
+  | 'sakata'
+  | 'vihaga'
+  | 'sringataka'
+  | 'hala'
+  | 'vajra'
+  | 'yava'
+  | 'kamala'
+  | 'vapi'
+  | 'yupa'
+  | 'sara'
+  | 'shakti'
+  | 'danda'
+  | 'nauka'
+  | 'kuta'
+  | 'chatra'
+  | 'chapa'
+  | 'ardhachandra'
+  | 'chakra'
+  | 'samudra'
+  | 'vallaki'
+  | 'damini'
+  | 'pasha'
+  | 'kedara'
+  | 'shoola'
+  | 'yuga'
+  | 'gola';
+
+/** BPHS ch. 39-40, Adhi (37.5) and lagna Adhi (Phaladipika 6.42) (raja-extended.ts, ADR 0025). */
+export type RajaExtendedId =
+  | 'raja-benefics-1-2-4'
+  | 'raja-exalted-in-2nd'
+  | 'raja-debilitated-in-3-6-8'
+  | 'raja-trika-lords-weak'
+  | 'raja-10th-lord-aspects-lagna'
+  | 'raja-trika-lord-debilitated-aspects-lagna'
+  | 'raja-lords-aspect-lagna'
+  | 'raja-debilitated-upachaya'
+  | 'raja-5th-9th-lords'
+  | 'raja-4th-10th-exchange'
+  | 'raja-lords-with-9th-lord'
+  | 'raja-4th-10th-with-trikona-lord'
+  | 'raja-5th-lord-in-kendra'
+  | 'raja-jupiter-9th-venus'
+  | 'raja-moon-venus'
+  | 'raja-vargottama-lagna'
+  | 'raja-exalted-count'
+  | 'raja-exalted-benefic-kendra'
+  | 'raja-benefics-kendra-malefics-upachaya'
+  | 'raja-sambandha-11th-lord'
+  | 'raja-sambandha-1st-10th-exchange'
+  | 'raja-sambandha-1st-5th-lords'
+  | 'adhi'
+  | 'lagna-adhi';
+
+/** BPHS ch. 79 and 42 (pravrajya-daridra.ts, ADR 0026). */
+export type PravrajyaDaridraId =
+  | 'pravrajya'
+  | 'pravrajya-janma-lord'
+  | 'pravrajya-tirthakrit'
+  | 'pravrajya-diksita-raja'
+  | 'daridra-lagna-12-exchange'
+  | 'daridra-lagna-6-exchange'
+  | 'daridra-ketu-moon-lagna'
+  | 'daridra-lagna-lord-trika'
+  | 'daridra-lagna-lord-afflicted'
+  | 'daridra-5-9-lords'
+  | 'daridra-malefic-lagna'
+  | 'daridra-trika-lords'
+  | 'daridra-reversed'
+  | 'daridra-second-mars-saturn'
+  | 'daridra-second-sun-saturn';
 
 export type YogaId =
   | 'ruchaka'
@@ -53,10 +138,13 @@ export type YogaId =
   | 'sarala'
   | 'vimala'
   | 'neecha-bhanga'
-  | 'neecha-bhanga-popular';
+  | 'neecha-bhanga-popular'
+  | RajaExtendedId
+  | NabhasaYogaId
+  | PravrajyaDaridraId;
 
 export interface YogaSource {
-  readonly text: 'BPHS' | 'Phaladipika';
+  readonly text: 'BPHS' | 'Phaladipika' | 'Brihat Jataka';
   /** Chapter (and verse where known), in the BPHS e-text numbering the repo uses. */
   readonly locator: string;
   /** True only when the locator was checked against the repo's e-text research (docs/spec). */
@@ -81,6 +169,11 @@ export interface YogaDefinition {
   readonly tradition: YogaTradition;
   /** True when the condition cannot be evaluated without the lagna (birth time). */
   readonly needsLagna: boolean;
+  /**
+   * Set on a yoga that holds in a large share of charts (ADR 0027). A report lists its findings
+   * after the others, under a note that it is a common combination.
+   */
+  readonly common?: true;
 }
 
 /** A graha's lordships from the lagna, as a yoga uses them. */
