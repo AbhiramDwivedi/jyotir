@@ -4,9 +4,11 @@
  * choices made where texts differ.
  *
  * Locators: BPHS refs use the e-text numbering of docs/spec (sanskrit/raw_etexts
- * jyotiSham/parashara_hora_shastra.md). Only 34.11-13, 34.15, 34.17 and 41.16
- * were checked against that research; the other chapter numbers are not yet
- * checked (locatorChecked: false) and await the spec agent.
+ * jyotiSham/parashara_hora_shastra.md).
+ * 34.11-13, 34.15, 34.17 and 41.16 were checked against that research.
+ * BPHS ch. 37, 38 and 75 (Santhanam numbering) and Phaladipika ch. 6 and 7.26
+ * (Subrahmanya Sastri) were checked against the web translations cited beside
+ * each constant. Locators still marked locatorChecked: false are unconfirmed.
  */
 import type { YogaDefinition, YogaId, YogaSource } from './types.js';
 
@@ -17,15 +19,22 @@ const src = (text: YogaSource['text'], locator: string, locatorChecked = false):
   reviewStatus: 'draft',
 });
 
-const BPHS_75 = src('BPHS', 'ch. 75 (pañca-mahāpuruṣa yogas)');
-const BPHS_37 = src('BPHS', 'ch. 37 (candra yogas)');
-const BPHS_38 = src('BPHS', 'ch. 38 (sūrya yogas)');
+// Checked: https://enjoylearningsanskrit.com/scriptures/parashara/chapter-75 (v. 1-2)
+const BPHS_75 = src('BPHS', 'ch. 75 (pañca-mahāpuruṣa yogas)', true);
+// Checked: https://enjoylearningsanskrit.com/scriptures/parashara/chapter-37 (v. 7-10)
+const BPHS_37 = src('BPHS', 'ch. 37 (candra yogas)', true);
+// A kemadruma cancellation is not confirmed in ch. 37, so this stays unchecked.
+const BPHS_37_KEMADRUMA_CANCEL = src('BPHS', 'ch. 37 (candra yogas)');
+// Checked: https://enjoylearningsanskrit.com/scriptures/parashara/chapter-38 (v. 1)
+const BPHS_38 = src('BPHS', 'ch. 38 (sūrya yogas)', true);
 const BPHS_34_11_12 = src('BPHS', '34.11-12', true);
 const BPHS_34_13 = src('BPHS', '34.13', true);
 const BPHS_34_17 = src('BPHS', '34.17', true);
 const BPHS_41_16 = src('BPHS', '41.16', true);
-const PD_6 = src('Phaladipika', 'ch. 6');
-const PD_7_26 = src('Phaladipika', '7.26');
+// Checked: https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621578.html
+const PD_6 = src('Phaladipika', 'ch. 6', true);
+// Checked: https://www.wisdomlib.org/hinduism/book/phaladeepika-by-mantreswara-text-and-translation/d/doc1621579.html
+const PD_7_26 = src('Phaladipika', '7.26', true);
 
 /** The five Mahapurusha grahas, their yoga ids and names. */
 export const MAHAPURUSHA = [
@@ -151,7 +160,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
       'Kemadruma holds and one or more of Mars, Mercury, Jupiter, Venus, Saturn is in a kendra (1, 4, 7, 10) from the Moon.',
     meaning:
       'In common practice a planet in an angle from the Moon is read as removing the Kemadruma difficulty.',
-    source: BPHS_37,
+    source: BPHS_37_KEMADRUMA_CANCEL,
     tradition: 'popular',
     needsLagna: false,
   },
