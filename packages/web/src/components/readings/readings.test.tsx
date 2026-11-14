@@ -129,7 +129,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     const m = screen.getByTestId('domain-marriage');
     const why = need(within(m).getAllByTestId('why')[0]);
     if (!(why instanceof HTMLDetailsElement)) throw new Error('not a details');
-    expect(within(why).getByTestId('why-source').textContent).toBe('Parashara, BPHS 18.5');
+    expect(within(why).getByTestId('why-source').textContent).toBe('Parashara, BPHS 48.5');
     expect(why.dataset.print).toBe('closed');
     await userEvent.setup().click(need(why.querySelector('summary')));
     expect(why.open).toBe(true);

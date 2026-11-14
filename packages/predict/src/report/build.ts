@@ -11,6 +11,7 @@ import type {
   Domain,
   DomainState,
   Facts,
+  FamilyId,
   FamilyState,
   FamilyVerdict,
   Graha,
@@ -21,6 +22,7 @@ import type {
   RuleMatch,
   TimeSegment,
 } from '@jyotir/engine';
+import type { InputSpec } from '../decision/types.js';
 import type { DomainSpec } from '../domain/spec.js';
 import { DOMAIN_SPECS } from '../domain/registry.js';
 import type { DomainFamilyVerdict, SegmentEvaluation } from '../domain/evaluate.js';
@@ -1232,13 +1234,16 @@ const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(
  * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
  * for or against), each said once however many findings share it, what helps first and then
  * what needs care, then the row's own plain line. A finding that holds over only part of the
- * birth-time window says so. With findings on both sides, both sides are said.
+ * birth-time window says so. With findings on both sides, both sides are said. Only the
+ * families the table's inputs read (`read`, all when absent) speak here: the strength family is
+ * listed, but no row reads it (OQ-DT-5), so it does not decide and is not said.
  */
 export function domainImpact(
   cat: Catalog,
   row: string,
   families: readonly FamilyReport[],
   gender: string,
+  read?: ReadonlySet<FamilyId>,
 ): ImpactLine[] {
   interface Said {
     /** The plain sentence: the key it is said once by. */
@@ -1248,7 +1253,8 @@ export function domainImpact(
   }
   const overall = renderImpact(cat, `row.${row}`, { gender });
   const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
-  for (const f of families)
+  for (const f of families) {
+    if (read && !read.has(f.family)) continue;
     for (const l of familyLineOrder(f).deciding) {
       const side = l.match.direction;
       if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
@@ -1262,6 +1268,7 @@ export function domainImpact(
       if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
       prior.stable ||= stable;
     }
+  }
   type Picked = ImpactLine & { readonly stable: boolean };
   const pickFor = (room: number): Picked[] => {
     const [s, a] = [sides.supports, sides.afflicts];
@@ -1313,6 +1320,14 @@ export function domainImpact(
     { text: overall, side: 'overall', from: [row] },
   ];
 }
+
+/** The families a domain's decision-table inputs read. */
+const readFamilies = (spec: DomainSpec): ReadonlySet<FamilyId> =>
+  new Set(
+    Object.values<InputSpec>(spec.table.inputs).flatMap((i) =>
+      i.kind === 'd1' ? [i.family] : i.families,
+    ),
+  );
 
 const sentenceCount = (t: string): number =>
   t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
@@ -1547,7 +1562,7 @@ export function buildReport(
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
       headline: render(cat, 'label.headline', { state: stateKey(v.state) }),
-      impact: domainImpact(cat, v.decisionRow, families, gender),
+      impact: domainImpact(cat, v.decisionRow, families, gender, readFamilies(spec)),
       ...(altStates.length > 0
         ? {
             timeSensitive: render(cat, 'label.timeSensitive', {

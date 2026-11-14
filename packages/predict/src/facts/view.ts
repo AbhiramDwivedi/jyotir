@@ -2,7 +2,7 @@
  * FactsView over one time segment of Facts. Only the fields in FactsSource
  * are reachable from rules; segmentation lives in segments.ts.
  */
-import { GRAHAS, SIGN_LORDS } from '@jyotir/engine';
+import { GRAHAS, SIGN_LORDS, isNode } from '@jyotir/engine';
 import type {
   Aspect,
   Facts,
@@ -12,6 +12,7 @@ import type {
   LagnaFrame,
   Paksha,
   PlanetFact,
+  Shadbala,
   SignIndex,
   VargaChart,
 } from '@jyotir/engine';
@@ -23,7 +24,14 @@ import { naturalNature } from './nature.js';
 /** The part of Facts the predict layer reads at all. */
 export type FactsSource = Pick<
   Facts,
-  'resolved' | 'lagnaFrame' | 'planets' | 'vargas' | 'aspects' | 'conjunctions' | 'paksha'
+  | 'resolved'
+  | 'lagnaFrame'
+  | 'planets'
+  | 'vargas'
+  | 'aspects'
+  | 'conjunctions'
+  | 'paksha'
+  | 'strength'
 >;
 
 /** The values of FactsSource at one instant of the window. */
@@ -34,6 +42,8 @@ export interface FactsSnapshot {
   readonly aspects: readonly Aspect[];
   readonly conjunctions: readonly (readonly Graha[])[];
   readonly paksha: Paksha;
+  /** Shadbala (M5); undefined when the birth time is unknown or the facts carry no strength. */
+  readonly shadbala: Shadbala | undefined;
 }
 
 const mod12 = (n: number): SignIndex => (((n % 12) + 12) % 12) as SignIndex;
@@ -117,6 +127,7 @@ export function factsView(s: FactsSnapshot): FactsView {
     conjunctWith: (g) => GRAHAS.filter((o) => o !== g && d1Signs[o] === d1Signs[g]),
     nature: (g, scheme) => naturalNature(g, d1Signs, s.paksha, scheme),
     moonWaning: () => s.paksha === 'krishna',
+    shadbala: (g) => (isNode(g) ? undefined : s.shadbala?.[g]),
     functionalNature: (g) => {
       const lagna = s.lagnaFrame?.lagna.sign;
       return lagna === undefined ? undefined : functionalNature(lagna, g);

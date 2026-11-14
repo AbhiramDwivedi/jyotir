@@ -170,7 +170,7 @@ export const RECORDS = [
     noteEn:
       'Parashara’s verse ties a strong lord of the fifth house to a count of children. This report takes from it only that a strong fifth lord supports children’s matters, which is our inference, and never a count.',
     sources: ['BPHS 16.12'],
-    interpretation: `Strength family (owner O3): returns FACT_NOT_COMPUTED until M5 (Shadbala) and is listed as unevaluated; no row reads the strength family (as career, OQ-DT-5). Editorial: 16.12 gives only a count ('bahavaḥ putrāḥ'), and the children reading of a strong 5th lord is an inference from it (review V7, V8, as 24.50); the text never states a number or a sex.`,
+    interpretation: `Strength family (owner O3): dignity-rung 'supports' when the lord of the 5th meets its Shadbala minimum (M5, variant raman-bphs@1, ADR 0013). Base fact: (5th lord, D1). With the birth time unknown it is insufficient (FACT_NOT_COMPUTED). No row reads the strength family (as career, OQ-DT-5), so the match is shown but does not change the verdict. Editorial: 16.12 gives only a count ('bahavaḥ putrāḥ'), and the children reading of a strong 5th lord is an inference from it (review V7, V8, as 24.50); the text never states a number or a sex.`,
   },
   // ------------------------------------------------------------------ children: vargottama (section 3.3)
   {

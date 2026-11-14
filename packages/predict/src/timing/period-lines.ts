@@ -15,10 +15,10 @@
  *   content can word a dusthana without its number (health, decision D4).
  * - joined (same D1 sign) by a lord of the 3rd, 6th or 11th: - (BPHS 48.18b
  *   'triṣaḍāyādhipair yujām')
- * - the lord lacking strength (debilitated, an enemy's sign or combust, the
- *   pre-M5 proxy also used for BPHS 18.18): - . For Venus as marriage karaka BPHS 60.1
- *   'balasaṃyukte'; for the 7th lord BPHS 18.5; for an occupant BJ 20.11's
- *   grades (R1a S1: every period ruler, not only Venus).
+ * - the lord lacking strength, its Shadbala below the required minimum (M5, ADR 0013): - .
+ *   For Venus as marriage karaka BPHS 60.1 'balasaṃyukte'; for the 7th lord BPHS 18.5
+ *   'nirbale' (R1a S1: every period ruler, not only Venus). The nodes have no Shadbala, so they
+ *   never take this lean; without strength facts no graha does.
  * - a natural malefic (BPHS 3.11) other than the nodes occupying a house the domain names
  *   (marriage: the 7th, BPHS 18.16, as the malefic-in-7th finding; R1a S1): -. The nodes give
  *   the results of the house they occupy (BPHS 34.16), so for them the place decides.
@@ -221,7 +221,7 @@ export interface TimingReading extends TimingWindow {
   readonly joinedBy: readonly Graha[];
   /** The houses each of joinedBy rules from the lagna, in the same order. */
   readonly joinedHouses: readonly (readonly number[])[];
-  /** Why the lord lacks strength (debilitated, an enemy's sign, combust), or false. */
+  /** 'shadbala' when the lord's Shadbala is below its required minimum, otherwise false. */
   readonly weak: Weakness | false;
   /** The leans of the period, as reasons for and against (both rules' leans when both apply). */
   readonly reasons: {
@@ -306,13 +306,16 @@ export function trishadayaCompany(view: FactsView, g: Graha): readonly Graha[] {
   return view.conjunctWith(g).filter((x) => lords.has(x));
 }
 
-export type Weakness = 'debilitated' | 'enemy' | 'combust';
+export type Weakness = 'shadbala';
 
-/** Pre-M5 proxy for a lack of strength (as for BPHS 18.18): debilitated, an enemy's sign, combust. */
+/**
+ * Lacking strength (M5): the graha's Shadbala is below its required minimum (ADR 0013). It
+ * replaces the pre-M5 proxy (debilitated, an enemy's sign or combust); no spec row keeps that
+ * proxy for the period leans. The nodes have no Shadbala and so never lack strength here.
+ */
 export function lacksStrength(view: FactsView, g: Graha): Weakness | false {
-  const p = view.planet(g);
-  if (p.dignity === 'debilitated' || p.dignity === 'enemy') return p.dignity;
-  return p.combust ? 'combust' : false;
+  const sb = view.shadbala(g);
+  return sb !== undefined && !sb.meetsMinimum ? 'shadbala' : false;
 }
 
 export interface Leans {

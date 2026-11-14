@@ -3,8 +3,8 @@ import { MALEFIC_BPHS, MALEFIC_BESIDE, MOON_FRAME, ASSOC } from './shared.mjs';
 
 const D10_FRAME =
   'The D10 frame is an interpretation of BPHS 7.3 (daśāṃśe mahat phalam, "in the daśāṃśa, the great result"; BPHS 6.13 gives how the D10 signs are counted): the text does not say career, and no D10 judging rules are located (OQ-DT-16). The same house, lord and occupants are read in the D10 chart.';
-const STRONG_NOT_COMPUTED =
-  'Strength (bala) is not computed before M5 (FACT_NOT_COMPUTED); this rule is listed as unevaluated and no table row reads the strength family (OQ-DT-5).';
+const SHADBALA =
+  'Strength (bala) is Shadbala (M5, variant raman-bphs@1, ADR 0013): a graha is strong at or above its required minimum in rupas and lacks strength below it. Shadbala needs the birth time, so with the time unknown the rule is insufficient (FACT_NOT_COMPUTED). No table row reads the strength family (OQ-DT-5), so the match is shown but does not change the verdict.';
 const KARAKAS =
   'The career kārakas are the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th and 70.2b gives Mercury trade, work and livelihood). Each is judged on its own and the four are combined by decision-tables.md section 2.4. Taking Phaladeepika’s four is an owner decision (decision-tables.md section 11.6); BPHS stays primary for the house and lord rules. The Phaladeepika e-text is unproofed and its licence does not allow redistribution, so the reading stays at review status draft until checked against a printed public-domain edition (OQ-DT-16).';
 const DIGNITY_BJ =
@@ -235,9 +235,9 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'supports',
     noteEn:
-      'Parashara reads a strong lord of the tenth house as good for work and standing. Strength is not yet measured here, so this finding is listed but not applied.',
+      'Parashara reads a strong lord of the tenth house as good for work and standing. We measure strength by the six-fold planetary strength of the classical texts. The finding is shown, but it does not change the overall reading.',
     sources: ['BPHS 21.2'],
-    interpretation: `FACT_NOT_COMPUTED until M5; listed as unevaluated. 21.2 'sabale karmabhāveśe' (the 10th lord strong). Returns insufficient with FACT_NOT_COMPUTED (strength.shadbala) and no table row reads the strength family. ${STRONG_NOT_COMPUTED} ${MOON_FRAME}`,
+    interpretation: `Dignity-rung 'supports' when the lord of the 10th meets its Shadbala minimum (21.2 'sabale karmabhāveśe', the 10th lord strong). Base fact: (10th lord, D1); Shadbala is a D1 fact of the graha, the same in both frames. ${SHADBALA} ${MOON_FRAME}`,
   },
   {
     rule: 'career.strength.10th-lord-weak@1',
@@ -245,9 +245,9 @@ export const RECORDS = [
     frames: ['lagna', 'moon'],
     direction: 'afflicts',
     noteEn:
-      'Parashara says that when the lord of the tenth house lacks strength, your work may meet obstacles. Strength is not yet measured here, so this finding is listed but not applied.',
+      'Parashara says that when the lord of the tenth house lacks strength, your work may meet obstacles. We measure strength by the six-fold planetary strength of the classical texts. The finding is shown, but it does not change the overall reading.',
     sources: ['BPHS 21.3'],
-    interpretation: `FACT_NOT_COMPUTED until M5; listed as unevaluated. 21.3a 'balona' (the 10th lord lacking strength). Returns insufficient with FACT_NOT_COMPUTED (strength.shadbala) and no table row reads the strength family. The computable proxies for weakness are career.bhavesh.10th-lord-debilitated@1 and -combust@1. ${STRONG_NOT_COMPUTED} ${MOON_FRAME}`,
+    interpretation: `Dignity-rung 'afflicts' when the lord of the 10th is below its Shadbala minimum (21.3a 'balona', the 10th lord lacking strength). Base fact: (10th lord, D1); Shadbala is a D1 fact of the graha, the same in both frames. The dignity readings of weakness stay with career.bhavesh.10th-lord-debilitated@1 and -combust@1. ${SHADBALA} ${MOON_FRAME}`,
   },
   // ------------------------------------------------------------------ career: vargottama (section 3.3)
   {
