@@ -337,8 +337,10 @@ describe('source exposure and varying details', () => {
       find(yogas('Leo 1', { Sun: 'Libra 10', Venus: 'Libra 20' }), 'raja-yoga:Sun+Venus')?.source
         .locatorChecked,
     ).toBe(true);
-    expect(find(r, 'ruchaka')?.source.locatorChecked).toBe(false);
-    expect(find(r, 'gajakesari')?.source.locatorChecked).toBe(false);
+    expect(find(r, 'ruchaka')?.source.locatorChecked).toBe(true);
+    expect(find(r, 'gajakesari')?.source.locatorChecked).toBe(true);
+    const cancelled = YOGA_DEFINITIONS.find((d) => d.id === 'kemadruma-cancelled');
+    expect(cancelled?.source.locatorChecked).toBe(false);
   });
   it('Harsha, Sarala and Vimala are classical (Phaladipika), matching their meaning text', () => {
     for (const id of ['harsha', 'sarala', 'vimala'] as const) {
