@@ -7,7 +7,16 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { RULES, factsView, isInsufficient, lacksStrength, snapshotAt } from '../src/index.js';
+import {
+  RULES,
+  factsView,
+  isInsufficient,
+  lacksStrength,
+  periodLines,
+  snapshotAt,
+  strengthUnassessed,
+} from '../src/index.js';
+import { CAREER_TIMING } from '../src/timing/career.js';
 import type { FactsView, Rule } from '../src/index.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
@@ -95,5 +104,48 @@ describe('timing lean: a period ruler lacks strength when its Shadbala falls sho
     const v = view({ lagna: 'Cancer 10', planets: PLANETS });
     expect(v.dignityIn('lagna', 'Venus')).toBe('debilitated');
     expect(lacksStrength(v, 'Venus')).toBe(false);
+  });
+
+  it('without strength facts the absence is explicit: FACT_NOT_COMPUTED on each reading', () => {
+    const f = positionsChart({ lagna: 'Cancer 10', planets: PLANETS });
+    const v = factsView(snapshotAt(f, Date.parse(f.resolved.utc)));
+    expect(strengthUnassessed(v, 'Venus')).toEqual({
+      kind: 'insufficient',
+      code: 'FACT_NOT_COMPUTED',
+      missing: ['strength.shadbala'],
+    });
+    expect(strengthUnassessed(v, 'Rahu')).toBeUndefined();
+    const lines = periodLines(f, CAREER_TIMING);
+    expect(lines.windows.length).toBeGreaterThan(0);
+    for (const w of lines.windows) {
+      expect(w.weak).toBe(false);
+      const g = w.period.lord;
+      expect(w.strengthUnassessed?.code).toBe(
+        g === 'Rahu' || g === 'Ketu' ? undefined : 'FACT_NOT_COMPUTED',
+      );
+    }
+    expect(lines.diagnostics).toEqual([
+      expect.objectContaining({ code: 'FACT_NOT_COMPUTED', path: '/strength/shadbala' }),
+    ]);
+  });
+
+  it('with strength facts no reading carries the flag and no diagnostic is added', () => {
+    const f = positionsChart({ lagna: 'Cancer 10', planets: PLANETS, lacksStrength: [] });
+    const lines = periodLines(f, CAREER_TIMING);
+    expect(lines.windows.length).toBeGreaterThan(0);
+    expect(lines.windows.some((w) => w.strengthUnassessed !== undefined)).toBe(false);
+    expect(lines.diagnostics).toEqual([]);
+  });
+
+  it('without the birth time the period lines say strength cannot be assessed', () => {
+    const lines = periodLines(positionsChart({ planets: PLANETS }), CAREER_TIMING);
+    expect(lines.windows).toEqual([]);
+    expect(lines.diagnostics).toContainEqual(
+      expect.objectContaining({
+        code: 'TIME_UNKNOWN',
+        path: '/strength/shadbala',
+        message: 'career timing: strength (Shadbala) cannot be assessed without a birth time',
+      }),
+    );
   });
 });

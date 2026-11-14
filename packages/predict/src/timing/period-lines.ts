@@ -52,7 +52,8 @@ import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import { snapshotAt, valueAt } from '../facts/segments.js';
 import type { FunctionalClass } from '../functional-nature/types.js';
-import type { FactsView } from '../types.js';
+import type { FactsView, Insufficient } from '../types.js';
+import { insufficient } from '../types.js';
 
 /** A timing rule of a domain, one per role (section 10.2), with the verses its lines may cite. */
 export interface TimingRule {
@@ -223,6 +224,12 @@ export interface TimingReading extends TimingWindow {
   readonly joinedHouses: readonly (readonly number[])[];
   /** 'shadbala' when the lord's Shadbala is below its required minimum, otherwise false. */
   readonly weak: Weakness | false;
+  /**
+   * Present when the lord's strength could not be read (no Shadbala facts), so `weak` is false
+   * for want of data rather than because the lord meets its minimum. Same shape as a rule's
+   * 'insufficient' result. The nodes have no Shadbala and never carry it.
+   */
+  readonly strengthUnassessed?: Insufficient;
   /** The leans of the period, as reasons for and against (both rules' leans when both apply). */
   readonly reasons: {
     readonly for: readonly TimingReason[];
@@ -317,6 +324,29 @@ export function lacksStrength(view: FactsView, g: Graha): Weakness | false {
   const sb = view.shadbala(g);
   return sb !== undefined && !sb.meetsMinimum ? 'shadbala' : false;
 }
+
+/**
+ * Why the strength lean of g could not be read, as the strength rules report it (lordShadbala):
+ * TIME_UNKNOWN without a birth time, FACT_NOT_COMPUTED with a time but no Shadbala facts.
+ * Undefined when g's Shadbala is known, and for the nodes, which have none.
+ */
+export function strengthUnassessed(view: FactsView, g: Graha): Insufficient | undefined {
+  if (isNode(g) || view.shadbala(g) !== undefined) return undefined;
+  return insufficient(view.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', [
+    'strength.shadbala',
+  ]);
+}
+
+/** The diagnostic for a domain whose period leans could not weigh strength. */
+const strengthDiagnostic = (domain: string, code: Insufficient['code']): Diagnostic => ({
+  code,
+  severity: 'info',
+  message:
+    code === 'TIME_UNKNOWN'
+      ? `${domain} timing: strength (Shadbala) cannot be assessed without a birth time`
+      : `${domain} timing: Shadbala is not computed, so no period lord is read as lacking strength`,
+  path: '/strength/shadbala',
+});
 
 export interface Leans {
   readonly functional: Lean;
@@ -421,6 +451,7 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
           severity: 'info',
           message: `${spec.domain} timing: the lagna is unknown, so no period is read`,
         },
+        strengthDiagnostic(spec.domain, 'TIME_UNKNOWN'),
       ],
     };
   const lords = spec.houses.map((h) => view.houseLord('lagna', h));
@@ -472,6 +503,7 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
     const [first] = directions;
     const direction = directions.every((d) => d === first) && first ? first : 'mixed';
     const joinedBy = trishadayaCompany(view, g);
+    const unassessed = strengthUnassessed(view, g);
     const order: readonly TimingReason[] = [
       ...REASON_ORDER,
       ...(spec.leanHooks ?? []).map((h) => h.reason),
@@ -493,6 +525,7 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
       joinedBy,
       joinedHouses: joinedBy.map((x) => view.functionalNature(x)?.houses ?? []),
       weak: lacksStrength(view, g),
+      ...(unassessed === undefined ? {} : { strengthUnassessed: unassessed }),
       reasons: {
         for: order.filter((x) => pos.has(x)),
         against: order.filter((x) => neg.has(x)),
@@ -503,5 +536,9 @@ export function periodLines(facts: TimingSource, spec: PeriodLineSpec): PeriodLi
         period.start.earliest !== period.start.latest || period.end.earliest !== period.end.latest,
     });
   }
-  return { windows, diagnostics: [] };
+  const missing = windows.find((w) => w.strengthUnassessed !== undefined)?.strengthUnassessed;
+  return {
+    windows,
+    diagnostics: missing === undefined ? [] : [strengthDiagnostic(spec.domain, missing.code)],
+  };
 }
