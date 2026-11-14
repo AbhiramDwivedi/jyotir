@@ -300,7 +300,88 @@ export interface MatchInput {
   readonly bride: Segmented<KootaInputs>;
 }
 
-export type BoundaryKind = 'lagna-sign' | 'moon-sign' | 'moon-nakshatra' | 'moon-pada' | 'saptamsa-sign' | 'navamsa-sign' | 'dasamsa-sign' | 'dasha-lord' | 'planet-sign' | 'tithi' | 'karana' | 'yoga' | 'vara';
+// ---- Strength (M5): Shadbala and Ashtakavarga. Mirrors packages/engine/src/contracts.ts.
+
+/** The seven grahas that take part in Shadbala and Ashtakavarga (no nodes). */
+export type StrengthGraha = Exclude<Graha, 'Rahu' | 'Ketu'>;
+
+export interface SthanaBala {
+  readonly uchcha: number;
+  readonly saptavargaja: number;
+  readonly ojayugma: number;
+  readonly kendradi: number;
+  readonly drekkana: number;
+  readonly total: number;
+}
+
+export interface KalaBala {
+  readonly natonnata: number;
+  readonly paksha: number;
+  readonly tribhaga: number;
+  readonly abda: number;
+  readonly masa: number;
+  readonly vara: number;
+  readonly hora: number;
+  readonly ayana: number;
+  readonly yuddha: number;
+  readonly total: number;
+}
+
+/** One graha's Shadbala; every bala in virupas (60 virupas = 1 rupa). */
+export interface PlanetShadbala {
+  readonly sthana: SthanaBala;
+  readonly dig: number;
+  readonly kala: KalaBala;
+  readonly chesta: number;
+  readonly naisargika: number;
+  readonly drik: number;
+  readonly virupas: number;        // sum of the six balas
+  readonly rupas: number;          // virupas / 60, rounded to 0.01
+  readonly requiredRupas: number;  // classical minimum (Sun 6.5, Moon 6, Mars 5, Mercury 7, Jupiter 6.5, Venus 5.5, Saturn 5)
+  readonly ratio: number;          // rounded rupas / requiredRupas, rounded down to 0.01
+  readonly meetsMinimum: boolean;  // rounded rupas >= requiredRupas; false: the graha lacks strength (ADR 0013)
+}
+
+export type Shadbala = Readonly<Record<StrengthGraha, PlanetShadbala>>;
+
+export type AshtakavargaContributor = StrengthGraha | 'Lagna';
+
+/** Twelve bindu counts, index = sign (0 = Aries). */
+export type SignPoints = readonly number[];
+
+export interface Ashtakavarga {
+  readonly bav: Readonly<Record<StrengthGraha, SignPoints>>;   // Bhinnashtakavarga, 0-8 per sign
+  readonly prastara: Readonly<Record<StrengthGraha, Readonly<Record<AshtakavargaContributor, SignPoints>>>>;
+  readonly sav: SignPoints;                                    // Sarvashtakavarga, total 337
+}
+
+export interface StrengthFacts {
+  readonly variant: string;        // Shadbala variant id (profile.shadbala.variant)
+  readonly shadbala: Segmented<Shadbala>;
+  readonly ashtakavarga: Segmented<Ashtakavarga>;
+}
+
+export type BoundaryKind =
+  | 'lagna-sign'
+  | 'moon-sign'
+  | 'moon-nakshatra'
+  | 'moon-pada'
+  | 'saptamsa-sign'
+  | 'navamsa-sign'
+  | 'dasamsa-sign'
+  | 'dasha-lord'          // MD/AD lord at birth
+  | 'dasha-current'       // MD/AD/PD lords covering BirthInput.asOf
+  | 'planet-sign'
+  | 'planet-nakshatra'    // nakshatra or pada of a graha other than the Moon
+  | 'retrograde'          // PlanetFact.retro (a station inside the window)
+  | 'combustion'          // PlanetFact.combust
+  | 'dignity'             // PlanetFact.dignity.state
+  | 'tithi'
+  | 'karana'
+  | 'yoga'
+  | 'vara'
+  | 'moon-vashya'         // Avakhada Vashya group
+  | 'shadbala-minimum';   // PlanetShadbala.meetsMinimum of a graha (M5)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {
@@ -324,7 +405,7 @@ export interface Facts {
   readonly dasha: DashaFacts;
   readonly panchang: Segmented<Panchang>; // M2 basic only
   readonly avakhada: Segmented<Avakhada>;
-  readonly strength?: { readonly shadbala?: never; readonly ashtakavarga?: never };  // shapes arrive in M5
+  readonly strength?: StrengthFacts;            // M5; absent when the birth time is unknown (no lagna)
   readonly changes: readonly BoundaryEvent[];   // [] for exact time
 }
 
@@ -429,7 +510,7 @@ export interface DomainVerdict {
   readonly domain: Domain;
   readonly state: DomainState;            // the state at the stated birth instant
   readonly decisionRow: string;           // id of the decision-table row that fired, e.g. "MAR-03"
-  readonly tableVersion: string;          // e.g. "marriage@0.2.0-draft"
+  readonly tableVersion: string;          // e.g. "marriage@0.3.0-draft"
   readonly families: readonly FamilyVerdict[];
   readonly timing: readonly TimingWindow[];
   readonly certainty: 'stable' | 'time-sensitive';   // time-sensitive iff bySegment has segments with different states
