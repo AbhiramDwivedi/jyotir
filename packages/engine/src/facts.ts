@@ -62,6 +62,15 @@ import {
   type JaiminiValue,
   type ShodashavargaValue,
 } from './bphs-extensions.js';
+import {
+  ashtottariExtension,
+  charaExtension,
+  narayanaExtension,
+  yoginiExtension,
+  type AshtottariValue,
+  type OtherDashaValue,
+  type RashiDashaValue,
+} from './dasha-extensions.js';
 import type { AprakashaGrahas } from './special/aprakasha.js';
 import type { FactsExtension } from './uncertainty/extension.js';
 import { SampleError } from './uncertainty/sampler.js';
@@ -120,6 +129,12 @@ export interface BphsFacts {
    * shodhana. Absent when the birth time is unknown (all need the lagna or the time of day).
    */
   readonly birth?: Segmented<BirthBphsValue>;
+  /** Group B dashas beside Vimshottari (dasha-extensions.ts, docs/handoff/bphs-b.md). */
+  readonly ashtottari: Segmented<AshtottariValue>;
+  readonly yogini: Segmented<OtherDashaValue>;
+  /** Jaimini rashi dashas; absent when the birth time is unknown (they need the lagna). */
+  readonly chara?: Segmented<RashiDashaValue>;
+  readonly narayana?: Segmented<RashiDashaValue>;
 }
 
 const fail = <T>(d: Diagnostic, ...more: Diagnostic[]): Result<T> => ({
@@ -146,6 +161,14 @@ const FAMILY_PATHS = (f: FullFacts): [string, readonly unknown[]][] => [
   ...(f.bphs.birth === undefined
     ? []
     : [['/bphs/birth', f.bphs.birth] as [string, readonly unknown[]]]),
+  ['/bphs/ashtottari', f.bphs.ashtottari],
+  ['/bphs/yogini', f.bphs.yogini],
+  ...(f.bphs.chara === undefined
+    ? []
+    : [['/bphs/chara', f.bphs.chara] as [string, readonly unknown[]]]),
+  ...(f.bphs.narayana === undefined
+    ? []
+    : [['/bphs/narayana', f.bphs.narayana] as [string, readonly unknown[]]]),
   ...(f.strength === undefined
     ? []
     : ([
@@ -216,6 +239,9 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     jaiminiExtension(),
     aprakashaExtension(),
     ...(timeKnown ? [birthBphsExtension(place) as FactsExtension] : []),
+    ashtottariExtension(),
+    yoginiExtension(),
+    ...(timeKnown ? [charaExtension() as FactsExtension, narayanaExtension()] : []),
   ];
   const allExtensions = [...builtins, ...extensions];
 
@@ -261,6 +287,8 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
           chart: rep.chart,
           swe: deps.swe,
           profile,
+          span: rep.span,
+          lonAt: (point, t) => seg.sampler.at(point, t).lon,
         });
         if (!r.ok) {
           failure = r.diagnostics;
@@ -269,6 +297,9 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
         return r.value;
       },
       (v) => (v === undefined ? '' : ext.discrete(v)),
+      ext.merge === undefined
+        ? undefined
+        : (a, b) => (a === undefined || b === undefined ? a : ext.merge?.(a, b)),
     );
     if (failure !== undefined) {
       const [d, ...more] = failure;
@@ -306,6 +337,10 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     jaimini: jaiminiSegs,
     aprakasha: aprakashaSegs,
     bphs: birthSegs,
+    ashtottari: ashtottariSegs,
+    yogini: yoginiSegs,
+    chara: charaSegs,
+    narayana: narayanaSegs,
     ...userExt
   } = extOut;
   if (
@@ -313,7 +348,9 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
     avakhadaSegs === undefined ||
     shodashavargaSegs === undefined ||
     jaiminiSegs === undefined ||
-    aprakashaSegs === undefined
+    aprakashaSegs === undefined ||
+    ashtottariSegs === undefined ||
+    yoginiSegs === undefined
   ) {
     throw new Error('a built-in extension produced no segments');
   }
@@ -357,6 +394,12 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
       jaimini: jaiminiSegs as Segmented<JaiminiValue>,
       aprakasha: aprakashaSegs as Segmented<AprakashaGrahas>,
       ...(birthSegs === undefined ? {} : { birth: birthSegs as Segmented<BirthBphsValue> }),
+      ashtottari: ashtottariSegs as Segmented<AshtottariValue>,
+      yogini: yoginiSegs as Segmented<OtherDashaValue>,
+      ...(charaSegs === undefined ? {} : { chara: charaSegs as Segmented<RashiDashaValue> }),
+      ...(narayanaSegs === undefined
+        ? {}
+        : { narayana: narayanaSegs as Segmented<RashiDashaValue> }),
     },
     extensions: userExt,
   };

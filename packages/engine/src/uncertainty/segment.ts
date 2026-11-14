@@ -150,8 +150,15 @@ export interface SegmentedChartFacts {
    */
   segmentBy<T>(
     deps: (fieldId: string) => boolean,
-    value: (rep: { readonly utcSec: number; readonly chart: ChartFacts }) => T,
+    value: (rep: {
+      readonly utcSec: number;
+      readonly chart: ChartFacts;
+      /** The piece's first instant and its last verified-old instant (UTC s). */
+      readonly span: { readonly from: number; readonly endSide: number };
+    }) => T,
     discrete: (v: T) => string,
+    /** Combines the values of adjacent pieces with equal projections (default: keep one). */
+    merge?: (a: T, b: T) => T,
   ): Segmented<T>;
   readonly diagnostics: readonly Diagnostic[];
   readonly sampler: Sampler;
@@ -606,12 +613,12 @@ export function segmentChartFacts(
     summary,
     crossings,
     representativeAt,
-    segmentBy: (deps, value, discrete) =>
+    segmentBy: (deps, value, discrete, merge) =>
       toSegmented(
         piecesOf(t0, t1, edgesFor(deps)),
-        (p) => value(repWithin(p)),
+        (p) => value({ ...repWithin(p), span: { from: p.from, endSide: p.endSide } }),
         discrete,
-        undefined,
+        merge,
         hasAnchor,
       ),
     diagnostics,

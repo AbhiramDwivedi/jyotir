@@ -2,21 +2,28 @@
  * Shared rules for the Jaimini rashi (sign) dashas: Chara (chara.ts) and Narayana (narayana.ts).
  * Variant choices are in docs/adr/0022-chara-narayana-dasha.md.
  *
- * Citations. BPHS is Santhanam numbering. "Checked" means read against the public Sanskrit
- * e-text (enjoylearningsanskrit.com, chapter 46) in November 2026, through a summary of the
- * verses rather than a word-by-word reading; "memory" means not checked against any source.
- * - BPHS 46.155: the chara dasha of the signs, each lasting by the place of its lord (checked).
- * - BPHS 46.156: count from the sign to its lord forward for an odd pada (footedness) group
- *   and backward for an even one (checked).
+ * Citations. BPHS verse numbers are those of the public e-text (enjoylearningsanskrit.com,
+ * chapter 46), whose numbering we take to be Santhanam's (not checked against the print).
+ * "Checked" means read verse by verse in that e-text's Sanskrit and transliteration in November
+ * 2026; "memory" means not checked against any source.
+ * - BPHS 46.155: the chara dasha of the signs from the lagna, each lasting up to its lord (checked).
+ * - BPHS 46.156: padas of three signs from Aries; count forward in an odd pada and backward in an
+ *   even one ("ojapade kramat ... vyutkramat same", checked).
  * - BPHS 46.157: Scorpio has the lords Mars and Ketu, Aquarius has Saturn and Rahu (checked).
- * - BPHS 46.158-163: choosing between the two lords. Both in the sign gives 12 years; one in the
- *   sign means the other is taken; otherwise the one with more grahas, then the one in the
- *   stronger kind of sign (movable, fixed, dual), then the one giving more years (checked).
- * - BPHS 46.164-165: one year added for an exalted lord and one taken off for a debilitated
- *   lord (checked).
- * - Lord in its own sign gives 12 years: BPHS 46.158 for the dual lords (checked); for single
- *   lords the general rule as K.N. Rao and P.V.R. Narasimha Rao state it (memory for K.N. Rao;
- *   checked in Narasimha Rao, "Parasara's Chara Dasa", vedicastrologer.org, example 1).
+ * - BPHS 46.158-159: both lords in the dual-lord sign give 12 years (checked).
+ * - BPHS 46.159-160: one lord in the sign, the other elsewhere: the one elsewhere is taken; both
+ *   elsewhere: the stronger (checked).
+ * - BPHS 46.161-162: a lord with grahas beside it is stronger, then the one with more (checked).
+ * - BPHS 46.163: then the sign's kind, movable, fixed and dual "in order" (we read movable as the
+ *   strongest), then the lord giving more years (checked).
+ * - BPHS 46.164: one lord exalted and the other elsewhere: take the exalted lord (checked). Where
+ *   this stands among 46.161-163 is our reading: it decides first, as 46.159-160 do.
+ * - BPHS 46.165: one year added for an exalted lord and one taken off for a debilitated lord
+ *   (checked).
+ * - Lord in its own sign gives 12 years: for the dual lords BPHS 46.158-159 (checked); for single
+ *   lords a school convention, the general rule as K.N. Rao and P.V.R. Narasimha Rao state it
+ *   (memory for K.N. Rao; checked in Narasimha Rao, "Parasara's Chara Dasa", vedicastrologer.org,
+ *   example 1).
  * - The odd-footed group is Aries, Taurus, Gemini, Libra, Scorpio, Sagittarius (Narasimha Rao,
  *   ibid., "Chara Dasa Calculation", step 2: checked).
  */
@@ -54,7 +61,7 @@ export interface RashiDashaSpan {
 export type Direction = 'forward' | 'backward';
 
 export interface YearsOptions {
-  /** Apply BPHS 46.164-165 (exalted lord +1, debilitated lord -1). */
+  /** Apply BPHS 46.165 (exalted lord +1, debilitated lord -1). */
   readonly exaltationAdjust: boolean;
 }
 
@@ -134,9 +141,12 @@ export function decidingLord(
   if (aIn && bIn) return null;
   if (aIn) return b;
   if (bIn) return a;
+  // BPHS 46.164: an exalted lord is taken over one that is not (seven grahas only, as `adjusted`).
+  const exalted = (g: Graha) => !isNode(g) && signs[g] === EXALT[g];
+  if (exalted(a) !== exalted(b)) return exalted(a) ? a : b;
   const company = (g: Graha) => grahasIn(signs, signs[g]).length - 1;
   if (company(a) !== company(b)) return company(a) > company(b) ? a : b;
-  // Movable is strongest here, then fixed, then dual (BPHS 46.162).
+  // Movable is strongest here, then fixed, then dual (BPHS 46.163).
   const ma = modality(signs[a]);
   const mb = modality(signs[b]);
   if (ma !== mb) return ma < mb ? a : b;

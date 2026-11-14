@@ -18,6 +18,7 @@ import { NORTH_INDIAN_V1 as P } from '../src/profile/north-indian.js';
 import { isoToJd, jdToIsoUtc } from '../src/chart/instant.js';
 import { charaDasha } from '../src/dasha/chara.js';
 import { narayanaDasha, narayanaOrder } from '../src/dasha/narayana.js';
+import { decidingLord } from '../src/dasha/rashi-dasha.js';
 
 const at = (s: number, d: number, m = 0) => s * 30 + d + m / 60;
 // Sign indices: Ar 0, Ta 1, Ge 2, Cn 3, Le 4, Vi 5, Li 6, Sc 7, Sg 8, Cp 9, Aq 10, Pi 11.
@@ -124,5 +125,24 @@ describe('narayana dasha', () => {
     // ADs of Li: the AD seed is Li, its lord Venus is in Aq (odd), so Aq, Pi, Ar, ...
     const ads = n.spans.filter((s) => s.level === 'AD' && s.parentSign === 6 && s.cycle === 1);
     expect(ads.slice(0, 3).map((s) => s.sign)).toEqual([10, 11, 0]);
+  });
+});
+
+describe('dual-lord choice (BPHS 46.164)', () => {
+  it('takes the exalted lord even when the other has company', () => {
+    // Scorpio: Mars exalted in Capricorn and alone; Ketu in Taurus with the Sun, so BPHS
+    // 46.161 alone would pick Ketu.
+    const signs: Record<Graha, SignIndex> = {
+      Sun: 1,
+      Moon: 3,
+      Mars: 9,
+      Mercury: 4,
+      Jupiter: 5,
+      Venus: 6,
+      Saturn: 8,
+      Rahu: 7,
+      Ketu: 1,
+    };
+    expect(decidingLord(7, signs, { exaltationAdjust: true })).toBe('Mars');
   });
 });

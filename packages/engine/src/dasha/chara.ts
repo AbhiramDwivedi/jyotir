@@ -6,9 +6,9 @@
  * - Start: the lagna sign (BPHS 46.167, checked). `startSign` overrides it, for schools that
  *   start from the stronger of lagna, Moon and Sun (P.V.R. Narasimha Rao).
  * - Direction of the sequence: forward when the 9th sign from the start is odd-footed, backward
- *   when it is even-footed. BPHS 46.167 allows either order and refers to the ninth (checked);
- *   the 9th-footedness reading is K.N. Rao's ("Predicting Through Jaimini's Chara Dasha", memory)
- *   and Narasimha Rao's ("Parasara's Chara Dasa", step 2, checked).
+ *   when it is even-footed. BPHS 46.167 gives forward or backward "dharmabhavapadakramat", by
+ *   the pada of the 9th house (checked). K.N. Rao ("Predicting Through Jaimini's Chara Dasha",
+ *   memory) and Narasimha Rao ("Parasara's Chara Dasa", step 2, checked) read it the same way.
  * - Years: rashi-dasha.ts signYears.
  * - Cycles: the sequence repeats with the same years until 120 years from birth are covered.
  *   This follows K.N. Rao's worked chart of Chandra Shekhar (saptarishisastrology.com, "Jaimini
@@ -35,7 +35,7 @@ import {
 export interface CharaOptions {
   /** Start sign; defaults to the lagna. */
   readonly startSign?: SignIndex;
-  /** BPHS 46.164-165 exaltation +1 / debilitation -1. Default true (the text). */
+  /** BPHS 46.165 exaltation +1 / debilitation -1. Default true (the text). */
   readonly exaltationAdjust?: boolean;
   /** Years to cover from birth. Default 120. */
   readonly spanYears?: number;

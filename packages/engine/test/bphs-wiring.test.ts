@@ -6,6 +6,9 @@
  *   atmakaraka as the graha furthest into its sign (BPHS 32.3-4) and Dhuma = Sun + 133 deg 20 min
  *   (BPHS 3.61).
  * - An unknown time gives no bphs.birth and no lagna in the extra vargas.
+ * - Group B (docs/handoff/bphs-b.md): the four dashas are filled. The first Yogini follows
+ *   BPHS 46.199 (birth nakshatra number + 3, mod 8, from Mangala); the first Chara MD is the lagna
+ *   sign and starts at birth (BPHS 46.167). Without a birth time Chara and Narayana are absent.
  */
 import { createZoneLoader, type ZoneTable } from '@jyotir/tzdata';
 import { nodeFsFetcher } from '@jyotir/tzdata/node';
@@ -77,5 +80,42 @@ describe('[fixture] computeFacts populates FullFacts.bphs', () => {
     for (const s of f.bphs.shodashavarga)
       for (const v of EXTRA_VARGAS) expect(s.value.charts[v].lagnaSign).toBeUndefined();
     for (const s of f.bphs.jaimini) expect(s.value.arudha).toBeUndefined();
+  });
+
+  it('group B dashas: filled with an exact time; no rashi dashas without one', () => {
+    const f = facts({ ...base, timeAccuracy: 'exact', localTime: '10:30' as LocalClock });
+    const { ashtottari, yogini, chara, narayana } = f.bphs;
+    for (const s of [ashtottari, yogini, chara, narayana]) expect(s).toHaveLength(1);
+    const yoginis = [
+      'Mangala',
+      'Pingala',
+      'Dhanya',
+      'Bhramari',
+      'Bhadrika',
+      'Ulka',
+      'Siddha',
+      'Sankata',
+    ];
+    const nak = f.planets.Moon[0].value.nakshatra + 1; // Ashwini = 1
+    expect(yogini[0].value.periods[0]?.name).toBe(yoginis[((nak + 3) % 8 || 8) - 1]);
+    const lagna = f.lagnaFrame?.[0].value.lagna.sign;
+    const c = chara?.[0].value;
+    expect(c?.periods[0]?.sign).toBe(lagna);
+    expect(Date.parse(c?.periods[0]?.start.earliest ?? '')).toBe(Date.parse(f.resolved.utc));
+    expect(typeof ashtottari[0].value.applies).toBe('boolean');
+    for (const s of [ashtottari, yogini, chara, narayana]) {
+      const cur = s?.[0].value.currentAsOf;
+      expect(cur?.map((p) => p.level)).toEqual(['MD', 'AD']);
+      const ad = cur?.[1];
+      expect(
+        ad !== undefined && ad.start.earliest <= '2020-01-01' && '2020-01-01' < ad.end.latest,
+      ).toBe(true);
+    }
+
+    const u = facts({ ...base, timeAccuracy: 'unknown' });
+    expect(u.bphs.chara).toBeUndefined();
+    expect(u.bphs.narayana).toBeUndefined();
+    expect(u.bphs.ashtottari[0].value.applies).toBeUndefined();
+    expect(u.bphs.yogini.length).toBeGreaterThanOrEqual(1);
   });
 });
