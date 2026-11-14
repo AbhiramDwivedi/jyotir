@@ -69,5 +69,6 @@ One report takes about 56 ms in node, including the 100-year lifetime list, and 
 
 1. The web layer does not call this yet. The worker (`packages/web/src/worker/engine.worker.ts`) has to call `a.transits(input, result.value)` and post the result to the page.
 2. These periods are popular North Indian usage, not BPHS rules. No rule content, provenance or reading text exists for them yet.
-3. The true-node option (not the default) uses a half-day step for Rahu, which needs roughly 4,000 extra ephemeris calls per report. I have not measured that path; it is probably around 100 ms slower. Node stations are never reported.
-4. Predict has no test of its own for the facade. The engine's `computeTransitsWith` test covers the same path.
+3. The true-node option is not the default. The true node can turn forward for less than one grid step, so instead of relying on stations the search halves any step whose start lies within reach of a sign boundary, down to one minute. Opposite crossings less than 10 minutes apart are Moshier jitter of about 0.00001 degrees, and they are dropped as a pair. A test covers a real back-and-forth crossing in January 1960 (JD 2437058). A report with the true node takes about 110 ms, against about 51 ms with the mean node. Node stations are never reported.
+4. When the natal Moon or lagna sign varies inside the birth-time window, `computeTransits` returns a `FACT_SEGMENTED` warning. The warning says that the houses and the Saturn periods assume the sign at the stated time.
+5. Predict has no test of its own for the facade. The engine's `computeTransitsWith` test covers the same path.

@@ -387,3 +387,70 @@ describe('default window', () => {
     );
   });
 });
+
+describe('true node (optional): short forward runs near a boundary', () => {
+  const trueSign = (j: number): SignIndex => {
+    const r = swe.calcUt(j, Body.TRUE_NODE, { sidereal: true, sidMode: 1 });
+    if (!r.ok) throw new Error('calcUt');
+    return signIndex(norm(r.value.lon));
+  };
+  const dense = (a: number, b: number, step: number): number[] => {
+    const out: number[] = [];
+    let prev = trueSign(a);
+    for (let j = a + step; j <= b; j += step) {
+      const s = trueSign(j);
+      if (s !== prev) out.push(j);
+      prev = s;
+    }
+    return out;
+  };
+
+  // A real case found by a 0.05-day scan of 1950-2050: in January 1960 the true node crosses the
+  // Leo/Virgo boundary and back within a few hours, inside a single grid step.
+  it('finds a back-and-forth crossing a few hours apart (JD 2437058, January 1960)', () => {
+    const a = 2437050;
+    const b = 2437066;
+    const ref = dense(a, b, 0.002);
+    expect(ref.length).toBeGreaterThanOrEqual(2);
+    const got = signIngresses(swe, 'Rahu', a, b, { sidMode: 1, node: 'true' });
+    expect(got.length).toBe(ref.length);
+    got.forEach((x, i) => {
+      // the longitude jitters by ~1e-5 deg at the boundary, so a crossing is placed within the
+      // few-minute jitter cluster: allow 7 minutes
+      expect(Math.abs(x.jd - (ref[i] ?? 0))).toBeLessThan(0.005);
+    });
+  });
+
+  it('matches a dense scan on random windows', () => {
+    fc.assert(
+      fc.property(fc.integer({ min: 2433282, max: 2469807 }), (a) => {
+        const b = a + 120;
+        const ref = dense(a, b, 0.01);
+        const got = signIngresses(swe, 'Rahu', a, b, { sidMode: 1, node: 'true' });
+        expect(got.length).toBe(ref.length);
+        got.forEach((x, i) => {
+          expect(Math.abs(x.jd - (ref[i] ?? 0))).toBeLessThan(0.011);
+        });
+      }),
+      { numRuns: 4 },
+    );
+  });
+});
+
+describe('natal sign uncertainty', () => {
+  it('warns when the Moon or lagna sign varies inside the birth-time window', () => {
+    const n: TransitNatal = {
+      ...natal(S.Aries, S.Leo),
+      moonSignVaries: true,
+      lagnaSignVaries: true,
+    };
+    const w = W('2026-01-01T00:00:00Z', '2026-06-01T00:00:00Z');
+    const r = computeTransits(swe, n, { window: w });
+    expect(r.ok).toBe(true);
+    expect(r.diagnostics.map((d) => [d.code, d.severity, d.path])).toEqual([
+      ['FACT_SEGMENTED', 'warning', '/natal/moonSign'],
+      ['FACT_SEGMENTED', 'warning', '/natal/lagnaSign'],
+    ]);
+    expect(computeTransits(swe, natal(S.Aries), { window: w }).diagnostics).toEqual([]);
+  });
+});

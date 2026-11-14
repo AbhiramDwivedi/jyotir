@@ -361,7 +361,26 @@ export function computeTransits(
         lifetime: spans.filter((s) => s.toJd > birthJd && s.fromJd < lifeEnd).map((s) => s.span),
       },
     };
-    return { ok: true, value: report, diagnostics: [] };
+    const diagnostics: Diagnostic[] = [];
+    const varies = (what: string, path: string, uses: string): void => {
+      diagnostics.push({
+        code: 'FACT_SEGMENTED',
+        severity: 'warning',
+        message: `The natal ${what} changes inside the possible birth-time window; ${uses} assume the sign at the stated time`,
+        path,
+      });
+    };
+    if (natal.moonSignVaries) {
+      varies(
+        'Moon sign',
+        '/natal/moonSign',
+        'houses from the Moon and the Sade Sati and dhaiya periods',
+      );
+    }
+    if (natal.lagnaSignVaries) {
+      varies('lagna sign', '/natal/lagnaSign', 'houses from the lagna');
+    }
+    return { ok: true, value: report, diagnostics };
   } catch (e) {
     if (e instanceof TransitError) {
       const [d, ...more] = e.diagnostics;

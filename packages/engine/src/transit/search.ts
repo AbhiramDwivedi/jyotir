@@ -1,18 +1,25 @@
 /**
  * Sign ingresses and stations of the transiting grahas (M6b).
  *
- * Every body is sampled on a coarse grid (step per body below). Between two samples the speed
- * keeps its sign unless a station falls inside the step; two stations cannot fall inside one step,
- * because each step is far shorter than the body's shortest retrograde or direct run (Mercury's
- * retrograde run is about three weeks; Saturn's about four and a half months). Where the speed
- * changes sign, the station is refined (to under 10 minutes) and inserted as a sample, so the
- * longitude is monotonic between consecutive samples. A monotonic stretch moving less than 30
- * degrees crosses at most one sign boundary, which is then refined to under 20 seconds by
- * safeguarded Newton steps (the speed comes with each position). Retrograde back-and-forth
- * crossings therefore cannot hide inside a step.
+ * Every body is sampled on a coarse grid (step per body below). The invariant differs by body.
  *
- * A station is only refined when it is reported (inside `stationRange`) or when the body could
- * reach a sign boundary within the step (`MAX_SPEED` x step); otherwise no crossing is possible.
+ * Planets and the mean node: two stations cannot fall inside one step, because each step is far
+ * shorter than the body's shortest retrograde or direct run (Mercury's retrograde run is about
+ * three weeks; Saturn's about four and a half months; the mean node never turns forward). Where
+ * the speed changes sign between two samples, the station is refined (to under 10 minutes) and
+ * inserted as a sample, so the longitude is monotonic between consecutive samples. A monotonic
+ * stretch moving less than 30 degrees crosses at most one sign boundary, which is then refined to
+ * under 20 seconds by safeguarded Newton steps (the speed comes with each position). A station is
+ * only refined when it is reported (inside `stationRange`) or when the body could reach a sign
+ * boundary within the step (`MAX_SPEED` x step); otherwise no crossing is possible.
+ *
+ * True node: it can turn forward for any length of time, down to a fraction of a sample, so the
+ * station argument does not hold. Instead a step is skipped only when its start lies farther from
+ * every sign boundary than `MAX_SPEED` x step (then no crossing is possible); otherwise it is
+ * halved recursively down to `MIN_SUBSTEP` (one minute). Opposite crossings less than
+ * `NOISE_PAIR_DAYS` (10 minutes) apart are ephemeris jitter and are dropped as a pair. So every
+ * real excursion across a boundary lasting 10 minutes or more is found; a crossing inside a jitter
+ * cluster is placed within the cluster (a few minutes). Node stations are not reported.
  *
  * Ketu is not sampled: it is Rahu + 180 (CLAUDE.md), so it crosses a boundary at the same instant
  * as Rahu, six signs away.
@@ -97,7 +104,7 @@ const SWE_IDS: Readonly<Record<Exclude<Sampled, 'Rahu'>, BodyId>> = {
  * - Jupiter: retrograde runs >= ~118 d; 15 d x 0.25 deg/d = 4 deg.
  * - Saturn: retrograde runs >= ~133 d; 20 d x 0.14 deg/d = 3 deg.
  * - mean node: never turns forward; 20 d x 0.06 deg/d = 1 deg.
- * - true node: wobbles with a half-month period and can turn forward for a few days; 0.5 d.
+ * - true node: 1 d, then recursive subdivision near a boundary (see the header).
  */
 const STEP_DAYS = (g: Sampled, node: 'mean' | 'true'): number => {
   switch (g) {
@@ -114,7 +121,7 @@ const STEP_DAYS = (g: Sampled, node: 'mean' | 'true'): number => {
     case 'Saturn':
       return 20;
     case 'Rahu':
-      return node === 'mean' ? 20 : 0.5;
+      return node === 'mean' ? 20 : 1;
   }
 };
 
@@ -128,6 +135,16 @@ const MAX_SPEED: Readonly<Record<Sampled, number>> = {
   Saturn: 0.16,
   Rahu: 0.5,
 };
+/** True node |speed| bound: the 1950-2050 maximum is 0.253 deg/day (0.05-day scan), with margin. */
+const TRUE_NODE_MAX_SPEED = 0.35;
+/** Smallest true-node substep: one minute. */
+const MIN_SUBSTEP = 1 / 1440;
+/**
+ * Near a station the true node's Moshier longitude jitters by about 1e-5 deg, which one-minute
+ * substeps resolve into spurious crossing pairs a few minutes apart. Opposite crossings closer
+ * than this are dropped as a pair (an odd cluster keeps one crossing).
+ */
+const NOISE_PAIR_DAYS = 10 / 1440;
 
 /** Ingress tolerance: 20 seconds. */
 const INGRESS_TOL = 20 / 86400;
@@ -236,6 +253,7 @@ export function searchBody(
   const step = STEP_DAYS(g, opts.node);
   const reach = MAX_SPEED[g] * step;
   const n = Math.max(1, Math.ceil((endJd - startJd) / step));
+  const trueNode = g === 'Rahu' && opts.node === 'true';
   const ingresses: RawIngress[] = [];
   const stations: RawStation[] = [];
 
@@ -246,14 +264,39 @@ export function searchBody(
     const back = wrap180(q.lon - p.lon) < 0;
     const boundary = back ? from * 30 : ((from + 1) % 12) * 30;
     const jd = refineIngress(pos, p, q, boundary);
+    const top = ingresses[ingresses.length - 1];
+    if (
+      trueNode &&
+      top !== undefined &&
+      top.from === to &&
+      top.to === from &&
+      jd - top.jd < NOISE_PAIR_DAYS
+    ) {
+      ingresses.pop(); // ephemeris jitter at the boundary, not a real excursion
+      return;
+    }
     ingresses.push({ graha: g, jd, from, to, retrograde: back });
+  };
+
+  /** True node: halve while a boundary is within reach, then treat the piece as monotonic. */
+  const fine = (p: Sample, q: Sample): void => {
+    if (boundaryDist(p.lon) > TRUE_NODE_MAX_SPEED * (q.jd - p.jd)) return;
+    if (q.jd - p.jd <= MIN_SUBSTEP) {
+      crossing(p, q);
+      return;
+    }
+    const m = pos((p.jd + q.jd) / 2);
+    fine(p, m);
+    fine(m, q);
   };
 
   let p = pos(startJd);
   const startSign = signIndex(p.lon);
   for (let i = 1; i <= n; i++) {
     const q = pos(i === n ? endJd : startJd + i * step);
-    if (forward(p) !== forward(q)) {
+    if (trueNode) {
+      fine(p, q);
+    } else if (forward(p) !== forward(q)) {
       const reported = q.jd > stationRange[0] && p.jd < stationRange[1];
       const near = boundaryDist(p.lon) <= reach || boundaryDist(q.lon) <= reach;
       if (reported || near) {
