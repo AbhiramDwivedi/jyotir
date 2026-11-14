@@ -321,6 +321,11 @@ describe('the record of the popular block', () => {
 const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^rule\./, ['grahaKey', 'gender']],
   [/^row\./, ['gender']],
+  // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
+  [
+    /^timing\.health\.window$/,
+    ['start', 'end', 'single', 'current', 'within', 'direction', 'approx', 'ease', 'easeFrom'],
+  ],
   [timingId('window'), ['start', 'end', 'single', 'current', 'within', 'direction', 'approx']],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
@@ -380,7 +385,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r5');
+    expect(cat.contentVersion).toBe('en@0.4.1-r6');
   });
 });
 
@@ -394,6 +399,7 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
           start: '1912',
           end: '1932',
           from: '2026',
+          easeFrom: '1940',
           gender: 'other',
           grahaKey: 'Sun',
           ...c,

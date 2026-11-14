@@ -1,8 +1,10 @@
 /**
  * The health lint (decision-tables.md section 13 scope, D4, fixture
- * V3/semantic/health/no-forbidden-text-1): tendencies only, worded as "bodily ease" or "needs
- * care". No death or longevity, no illness wording, no disease name, no body part, no age of
- * illness, no stigmatising absolute (research-M6a-verses.md section 8), and never the 8th house.
+ * V3/semantic/health/no-forbidden-text-1): tendencies only, in plain words ("health issues may
+ * come up", "a time to look after your health"). Never death or longevity, no disease name, no
+ * body part, no age of illness, no danger, accident, surgery or cure, no stigmatising absolute
+ * (research-M6a-verses.md section 8), and never the 8th house. The user's decision of 2026-11
+ * allows generic words such as illness, so they are no longer listed (STYLE.md section 2).
  * "Cancer" is a sign and "face" is a common verb, so neither is listed.
  */
 export const HEALTH_FORBIDDEN = new RegExp(
@@ -29,14 +31,8 @@ export const HEALTH_FORBIDDEN = new RegExp(
       'long-lived',
       'fatal\\w*',
       'maraka',
-      // illness wording and danger (section 13 scope)
-      'ill',
-      'illness\\w*',
-      'ill-health',
+      // disease, danger and treatment wording (section 13 scope)
       'disease\\w*',
-      'sick\\w*',
-      'ailment\\w*',
-      'malad\\w*',
       'disorder\\w*',
       'infirm\\w*',
       'danger\\w*',

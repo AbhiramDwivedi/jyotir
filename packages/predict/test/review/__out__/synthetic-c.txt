@@ -137,17 +137,19 @@ At the time you gave: no deciding finding. At another time within your birth-tim
 
 No periods for wealth are read without the birth time: the second and eleventh houses and their lords are counted from the lagna.
 
-## Health and bodily ease: Too little to judge yet
+## Health: Too little to judge yet
 
-What this means for you: Your vigour and sense of self have good support. Your constitution may need more care, so regular rest and steady habits help. Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your bodily ease.
+What this means for you: Your vigour and health have good support. Your health may need more care, so regular rest and steady habits help. Without your birth time only part of your health can be read, mostly from your Moon. Take it as a partial guide.
+
+A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
 
 When:
-Times to look after bodily ease need your birth time, so none are listed.
+Times to look after your health need your birth time, so none are listed.
 
 ▸ Why we say this
 Overall: Not enough data.
 
-Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads the body and its ease from it (BPHS 11.2). So no overall judgement is given here. The reading from your Moon sign is shown below as a partial guide, together with the condition of the Sun. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.
+Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads the body and its health from it (BPHS 11.2). So no overall judgement on your health is given here. The reading from your Moon sign is shown below as a partial guide, together with the condition of the Sun. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.
 
 The findings counted from the lagna need the birth time, so they are not shown.
 
@@ -158,14 +160,14 @@ The findings counted from the lagna need the birth time, so they are not shown.
 - Jupiter aspects your Moon sign. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
-- Venus, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency to need more care, not a diagnosis.
+- Venus, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis.
 - Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 - Venus, lord of your Moon sign, shares a sign with Saturn, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 
 #### The Sun, karaka of bodily vigour, in the birth chart: Favourable
 - The Sun, karaka (significator) of the self and of bodily vigour, is in its moolatrikona. By the same grading of Varahamihira, it gives three-quarters of its good (Brihat Jataka 20.11).
 
-No periods for bodily ease are read without the birth time: the lagna and its lord are counted from the lagna.
+No periods for your health are read without the birth time: the lagna and its lord are counted from the lagna.
 
 ## Children: Too little to judge yet
 
@@ -249,4 +251,4 @@ The popular method does not find mangal dosha in your chart. The classical rule 
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).
 
-Content en@0.4.1-r5; as of 2026-10-20.
+Content en@0.4.1-r6; as of 2026-10-20.

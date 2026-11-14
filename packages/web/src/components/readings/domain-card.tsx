@@ -101,6 +101,11 @@ export function DomainCard({
           <p className="text-base leading-relaxed" data-testid="domain-impact">
             {d.impact.map((i) => i.text.text).join(' ')}
           </p>
+          {d.careNote ? (
+            <p className="text-sm text-muted-foreground" data-testid="care-note">
+              <GlossaryText segments={segOf(d.careNote)} />
+            </p>
+          ) : null}
         </section>
         {timing ? <When timing={timing} glossary={glossary} headingId={headingId} /> : null}
         <Chevron summary={t('readings.whyChevron')} testId="why-we-say">

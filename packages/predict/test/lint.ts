@@ -89,9 +89,8 @@ const FATE =
 /** R2: no divorce or separation; with BANNED_WORDS, no death or widowhood either. */
 const PARTING =
   /\b(divorc\w*|separation|separated|break-?up|loss of (the|your) (spouse|partner))\b/i;
-/** R2: health only as tendencies, never a named illness or a treatment. */
-const ILLNESS =
-  /\b(disease\w*|illness\w*|sick\w*|cure\w*|treatment\w*|surgery|chronic|disorder\w*)\b/i;
+/** R2: health only as tendencies, never a named disease or a treatment (STYLE.md section 2). */
+const ILLNESS = /\b(disease\w*|cure\w*|treatment\w*|surgery|chronic|disorder\w*)\b/i;
 /** R2: stacked hedges. One qualifier per claim. */
 const STACKED = /\b(may|might|could|can) (possibly|perhaps|potentially|tend)\b|\bperhaps\b/i;
 /** R2: short sentences. */

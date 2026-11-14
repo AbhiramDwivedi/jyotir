@@ -16,7 +16,7 @@
     },
     {
       "id": "summary.goodFor.health",
-      "text": "for bodily ease",
+      "text": "for good health",
       "status": "draft",
       "sourceRefs": []
     },
@@ -46,13 +46,19 @@
     },
     {
       "id": "label.domain.health",
-      "text": "Health and bodily ease",
+      "text": "Health",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.careNote.health",
+      "text": "A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "timing.health.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara links the period of the lagna lord with good fame and happiness (BPHS 48.2); reading it as a time for bodily ease is ours, since the lagna is the body (BPHS 12.1). He gives the Sun self and strength, which we read as bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods to look after bodily ease, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara links the period of the lagna lord with good fame and happiness (BPHS 48.2); reading it as a time for good health is ours, since the lagna is the body (BPHS 12.1). He gives the Sun self and strength, which we read as bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are times to look after your health, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
@@ -65,8 +71,8 @@
     },
     {
       "id": "timing.health.window",
-      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period to look after bodily ease, read as {direction, select, supports {more supported} afflicts {asking more care} other {both supported and asking more care}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
-      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for bodily ease} afflicts {a stretch that asks for more care of the body} other {a stretch with both support and a call for care}}{approx, select, yes {; the years are approximate} other {}}.",
+      "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period to look after your health, read as {direction, select, supports {more supported} afflicts {asking more care} other {both supported and asking more care}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive time for your health} afflicts {a time to look after your health} other {a mixed time for your health, partly supported and partly needing care}}{approx, select, yes {; the years are approximate} other {}}.{ease, select, yes { This may ease from {easeFrom}, when a more supported time begins.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
@@ -105,7 +111,7 @@
     },
     {
       "id": "timing.health.reason",
-      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in a difficult house, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} karakahouse {its place in a house Parashara names as good for the Sun} maleficoccupant {a natural malefic in your lagna, which the texts read as less bodily ease (BPHS 12.3)} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {its overall strength, below the minimum the classical texts set for it}}",
+      "text": "{kind, select, functional {{fn, select, benefic {its role as a functional benefic} other {its role as a functional malefic}}} house {its place in your {house} house{good, select, yes {, {houseKind, select, both {both a kendra and a trikona} kendra {a kendra} other {a trikona}}} other {{api, select, yes {, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} other {, one of the houses Parashara calls cruel}}}}} dusthana {its place in a difficult house, which Parashara counts against a period{benefic, select, yes { even of a benefic} other {}}} karakahouse {its place in a house Parashara names as good for the Sun} maleficoccupant {a natural malefic in your lagna, which the texts read as less bodily comfort (BPHS 12.3)} company {the company of {joined}{benefic, select, yes {, which counts against a period even of a benefic} other {}}} other {its overall strength, below the minimum the classical texts set for it}}",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
@@ -122,15 +128,15 @@
     },
     {
       "id": "timing.health.none",
-      "text": "No periods for bodily ease are read without the birth time: the lagna and its lord are counted from the lagna.",
-      "impact": "Times to look after bodily ease need your birth time, so none are listed.",
+      "text": "No periods for your health are read without the birth time: the lagna and its lord are counted from the lagna.",
+      "impact": "Times to look after your health need your birth time, so none are listed.",
       "status": "draft",
       "sourceRefs": ["rule:health.bhava.dasha-of-lagna-lord-or-occupant@1"]
     },
     {
       "id": "timing.health.empty",
       "text": "No period ruled by the lord of your lagna, a planet in it, or the Sun falls within the thirty years from {from}.",
-      "impact": "No stretch in the thirty years from {from} stands out for bodily ease.",
+      "impact": "No stretch in the thirty years from {from} stands out for your health.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
