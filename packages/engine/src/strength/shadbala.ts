@@ -221,7 +221,7 @@ export function tribhagaLord(t: ShadbalaInput): SevenGraha {
   return lords[i] ?? lords[0];
 }
 
-type DayTimes = Pick<ShadbalaInput, 'jdUt' | 'sunrise' | 'sunset' | 'nextSunrise'>;
+export type DayTimes = Pick<ShadbalaInput, 'jdUt' | 'sunrise' | 'sunset' | 'nextSunrise'>;
 
 /** Which third of the day (0-2) or of the night (3-5) holds the instant. */
 export function tribhagaIndex(t: DayTimes): number {
