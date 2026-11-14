@@ -1968,5 +1968,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1974-12-03T03:48:00Z",
+      "toUtc": "1974-12-03T03:48:00Z",
+      "value": {
+        "tithi": { "index": 19, "paksha": "krishna", "endsUtc": "1974-12-03T06:21:11.096Z" },
+        "tithiName": "Chaturthi",
+        "vara": "Tuesday",
+        "nakshatra": { "index": 7, "endsUtc": "1974-12-04T01:28:45.855Z" },
+        "yoga": { "index": 24, "endsUtc": "1974-12-03T23:24:30.330Z" },
+        "yogaName": "Brahma",
+        "karana": { "halfTithi": 38, "name": "Balava", "endsUtc": "1974-12-03T06:21:11.096Z" },
+        "sunriseUtc": "1974-12-03T01:27:31.176Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1974-12-03T11:53:53.201Z",
+        "nextSunriseUtc": "1974-12-04T01:28:16.538Z"
+      }
+    }
+  ]
 }

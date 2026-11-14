@@ -255,7 +255,9 @@ describe('chart fixtures (16.3)', () => {
     if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
     expect(r.value.domains.filter((d) => d.careNote).map((d) => d.domain)).toEqual(['health']);
     expect(r.value.domains.find((d) => d.domain === 'health')?.careNote?.text).toBe(note);
-    expect(renderReportText(r.value).split(note).length - 1).toBe(1);
+    // Group D: "Your placements" carries the note once more when one of its readings speaks of health.
+    const placements = r.value.placements.careNote ? 1 : 0;
+    expect(renderReportText(r.value).split(note).length - 1).toBe(1 + placements);
   });
 
   it('V3/semantic/health/yoga-partial-1', () => {

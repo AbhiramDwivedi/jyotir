@@ -477,4 +477,33 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 2026-10-20.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+Depending on your exact birth time, some placements would read differently, so those are left out here.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Chaturthi. Chaturthi, the fourth lunar day, is read as giving boldness and skill in contests. Debt, a tight grip on money and a love of argument are tendencies to meet.
+- Nithya yoga of your birth: Priti. Priti is read as making you a good speaker with a generous, cheerful manner. You tend to enjoy good company and care for right conduct.
+- Half lunar day (karana) of your birth: Bava. Born in Bava, you are read as kind and discerning, quick in action and fortunate. Varied wealth tends to come your way.
+
+### Planets in signs
+- The Sun in Gemini. With the Sun in Gemini, you tend to be learned in language and grammar, with a bent for astrology. Wealth may come along with learning.
+- Mars in Taurus. With Mars in Taurus, you tend to take care over your appearance and to enjoy magic and conjuring. You may be slow to take advice from friends.
+- Mercury in Gemini. With Mercury in Gemini, you tend to be learned in the sciences and the arts, sweet in speech and inclined to boast. You may live in comfort.
+- Jupiter in Sagittarius. With Jupiter in Sagittarius, you tend to rise to high office as a leader or an adviser. Otherwise great wealth may come to you.
+- Venus in Taurus. With Venus in Taurus, you tend to gain wealth through your own ability and intelligence. You may be fearless and well known, valued by those in power and by your relatives.
+- Saturn in Pisces. With Saturn in Pisces, you tend to be a trusted officer close to those in power. Good children, a good spouse and sound wealth may be yours. You may lead in a town, village or army.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Chaturthi: Jatakabharanam tithiphala 4
+- Nithya yoga of your birth: Priti: Jatakabharanam yogaphala 2
+- Half lunar day (karana) of your birth: Bava: Jatakabharanam karanaphala 1
+- The Sun in Gemini: Brihat Jataka 18.2
+- Mars in Taurus: Brihat Jataka 18.5
+- Mercury in Gemini: Brihat Jataka 18.9
+- Jupiter in Sagittarius: Brihat Jataka 18.13
+- Venus in Taurus: Brihat Jataka 18.14
+- Saturn in Pisces: Brihat Jataka 18.19
+
+Content en@0.4.1-r8; as of 2026-10-20.

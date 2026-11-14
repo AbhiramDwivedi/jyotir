@@ -404,4 +404,80 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47). The rule asks only for a benefic's company or aspect, so this holds though Venus is combust.
 
-Content en@0.4.1-r6; as of 2026-10-20.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Chaturthi. Chaturthi, the fourth lunar day, is read as giving boldness and skill in contests. Debt, a tight grip on money and a love of argument are tendencies to meet.
+- Nithya yoga of your birth: Brahma. Brahma is read as giving a love of study and a regard for truth. You tend to be calm and restrained, and to do good work.
+- Half lunar day (karana) of your birth: Balava. Balava is read as giving courage and charm, with a gift for poetry. You tend to be generous and clear-minded, with skill in crafts.
+
+### Planets in signs
+- The Sun in Scorpio. With the Sun in Scorpio, you tend to be fierce and to start work without much thought. You may become well versed in arms, and earnings may slip away.
+- The Moon in Cancer. With the Moon in Cancer, you tend to be won over by kind words and to keep loyal friends. Your wealth may wax and wane like the Moon, and you may own several properties.
+- Mars in Scorpio. With Mars in Scorpio, you tend to be respected by those in power and to lead, trade and travel. Wealth may come, and you enjoy the pleasures of the senses.
+- Mercury in Scorpio. With Mercury in Scorpio, you tend to take risks with money and to argue against accepted teaching. Debt and a loose hold on wealth are tendencies to meet.
+- Jupiter in Aquarius. With Jupiter in Aquarius, you tend to be won over by kind words and to keep loyal friends. Your wealth may wax and wane.
+- Venus in Scorpio. With Venus in Scorpio, money and your standing in your family may be hard to keep.
+- Saturn in Gemini. With Saturn in Gemini, you may rise to a post of authority as an officer. Sorrow, tight money and few children may be tendencies to meet.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+
+### Planets in houses
+- The Sun in your twelfth house. The Sun here is linked with strained ties with your father and with tight money. It is also linked with difficulty or delay in having children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+- Mars in your twelfth house. Mars here is linked with a harsh streak and a habit of speaking ill of others. Marriage may come late or not at all.
+- Mercury in your twelfth house. Mercury here is linked with unhappiness, slights and learning that is hard to gain, with a harsh streak and low drive.
+- Jupiter in your third house. Jupiter here is linked with a renowned brother or sister, along with thrift and slights from others.
+- Venus in your twelfth house. Venus here is linked with pleasure, wealth and splendour.
+- Saturn in your seventh house. Saturn here is linked with money strain and much travel.
+- Rahu in your twelfth house. Rahu here is linked with heavy spending and a pull toward hidden wrongdoing.
+- Ketu in your sixth house. Ketu here is linked with generosity and fine qualities, with lasting fame, firm authority and success over rivals.
+
+### House rulers
+- The ruler of your first house in your third house. Your courage is read as lion-like, and wealth of many kinds tends to come to you. You are inclined to be sharp-minded and content.
+- The ruler of your second house in your seventh house. You may be drawn to medicine as a profession.
+- The ruler of your third house in your seventh house. You may find work in public or government service. Early years may be harder, and later life tends to be happier.
+- The ruler of your fourth house in your third house. You tend to be brave and generous, with good health and helpers around you. Wealth is read as coming through your own effort.
+- The ruler of your fifth house in your twelfth house. Joy from children may come less easily, and a child may come into your life through adoption.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+- The ruler of your sixth house in your twelfth house. Money may go on indulgence, so spending asks for care. You may find yourself at odds with learned people.
+- The ruler of your seventh house in your twelfth house. Money may be tight, and you may be careful with it, while your spouse is more free with spending. Work with cloth or clothing may support you.
+- The ruler of your ninth house in your twelfth house. Fortune may come in smaller measure. Money tends to go on worthy causes and on hospitality, which can leave you short at times.
+- The ruler of your tenth house in your twelfth house. Expenses may arise through official or government matters, and rivals may cause worry. You are read as clever, though prone to anxiety.
+- The ruler of your eleventh house in your twelfth house. Money tends to go on good causes. You may mix freely with people from outside your own circle.
+- The ruler of your twelfth house in your twelfth house. Spending may run high, and bodily comfort may be harder to keep, so look after your health. You may be quick to anger.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Chaturthi: Jatakabharanam tithiphala 4
+- Nithya yoga of your birth: Brahma: Jatakabharanam yogaphala 25
+- Half lunar day (karana) of your birth: Balava: Jatakabharanam karanaphala 2
+- The Sun in Scorpio: Brihat Jataka 18.3
+- The Moon in Cancer: Brihat Jataka 17.4
+- Mars in Scorpio: Brihat Jataka 18.5
+- Mercury in Scorpio: Brihat Jataka 18.8
+- Jupiter in Aquarius: Brihat Jataka 18.13
+- Venus in Scorpio: Brihat Jataka 18.14
+- Saturn in Gemini: Brihat Jataka 18.17
+- The Sun in your twelfth house: Phaladipika 8.4
+- Mars in your twelfth house: Phaladipika 8.10
+- Mercury in your twelfth house: Phaladipika 8.13
+- Jupiter in your third house: Phaladipika 8.14
+- Venus in your twelfth house: Phaladipika 8.19
+- Saturn in your seventh house: Phaladipika 8.22
+- Rahu in your twelfth house: Phaladipika 8.27
+- Ketu in your sixth house: Phaladipika 8.30
+- The ruler of your first house in your third house: BPHS 24.3
+- The ruler of your second house in your seventh house: BPHS 24.19
+- The ruler of your third house in your seventh house: BPHS 24.31
+- The ruler of your fourth house in your third house: BPHS 24.39
+- The ruler of your fifth house in your twelfth house: BPHS 24.60
+- The ruler of your sixth house in your twelfth house: BPHS 24.72
+- The ruler of your seventh house in your twelfth house: BPHS 24.84
+- The ruler of your ninth house in your twelfth house: BPHS 24.108
+- The ruler of your tenth house in your twelfth house: BPHS 24.120
+- The ruler of your eleventh house in your twelfth house: BPHS 24.132
+- The ruler of your twelfth house in your twelfth house: BPHS 24.144
+
+Content en@0.4.1-r8; as of 2026-10-20.

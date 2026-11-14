@@ -251,4 +251,27 @@ The popular method does not find mangal dosha in your chart. The classical rule 
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 2026-10-20.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+Depending on your exact birth time, some placements would read differently, so those are left out here.
+
+The readings by house need your birth time.
+
+### Planets in signs
+- The Sun in Leo. With the Sun in Leo, you tend to be strong and drawn to forests, hills and open country.
+- The Moon in Taurus. With the Moon in Taurus, you tend to be generous and patient, liked by many and loyal to your friends. You may carry real influence, and later life tends to be happier than youth.
+- Mercury in Leo. With Mercury in Leo, you tend to move from place to place, and comfort and money may be hard to come by. Children may be few, and your good name may meet setbacks.
+- Jupiter in Virgo. With Jupiter in Virgo, you tend to have a comfortable home life, with children, friends and helpers around you. You may serve as an adviser in high office.
+- Venus in Virgo. With Venus in Virgo, you tend to take up hard and demanding work.
+- Saturn in Virgo. With Saturn in Virgo, you may rise to a post of authority as an officer. Sorrow, tight money and few children may be tendencies to meet.
+
+▸ Sources
+- The Sun in Leo: Brihat Jataka 18.2
+- The Moon in Taurus: Brihat Jataka 17.2
+- Mercury in Leo: Brihat Jataka 18.10
+- Jupiter in Virgo: Brihat Jataka 18.12
+- Venus in Virgo: Brihat Jataka 18.15
+- Saturn in Virgo: Brihat Jataka 18.17
+
+Content en@0.4.1-r8; as of 2026-10-20.

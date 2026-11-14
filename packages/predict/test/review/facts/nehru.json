@@ -1970,5 +1970,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1889-11-14T18:02:36Z",
+      "toUtc": "1889-11-14T18:02:36Z",
+      "value": {
+        "tithi": { "index": 22, "paksha": "krishna", "endsUtc": "1889-11-15T07:35:08.506Z" },
+        "tithiName": "Saptami",
+        "vara": "Thursday",
+        "nakshatra": { "index": 8, "endsUtc": "1889-11-15T17:49:46.128Z" },
+        "yoga": { "index": 23, "endsUtc": "1889-11-14T21:02:28.185Z" },
+        "yogaName": "Shukla",
+        "karana": { "halfTithi": 43, "name": "Vishti", "endsUtc": "1889-11-14T18:26:30.907Z" },
+        "sunriseUtc": "1889-11-14T00:49:20.575Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1889-11-14T11:44:45.443Z",
+        "nextSunriseUtc": "1889-11-15T00:50:03.143Z"
+      }
+    }
+  ]
 }

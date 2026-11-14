@@ -216,6 +216,9 @@ export type {
   FindingLine,
   FindingRole,
   ImpactLine,
+  PlacementGroup,
+  PlacementReading,
+  PlacementsReport,
   PopularBlock,
   ReportOptions,
   TimingLine,
@@ -223,6 +226,7 @@ export type {
   WhenLine,
 } from './report/build.js';
 export type { ContentLocale, TermUse, Text } from './report/content.js';
+export type { DescriptiveModule, DescriptiveSource, DescriptiveText } from './descriptive/index.js';
 export type { TimingReading } from './timing/period-lines.js';
 export type { PopularMangal } from './popular/mangal.js';
 export type { DomainState, FamilyState, ReviewStatus, RuleMatch } from '@jyotir/engine';

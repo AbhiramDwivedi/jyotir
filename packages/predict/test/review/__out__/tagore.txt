@@ -333,4 +333,86 @@ By the classical rule you have mangal dosha, and the popular method agrees. In m
 ▸ How this is worked out
 Mars is in the fourth house from your lagna, the fourth from your Moon and the third from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and the Moon. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 1880-01-01.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Trayodashi. Trayodashi, the thirteenth lunar day, is read as giving courage and cleverness in good measure, with children in the family.
+- Nithya yoga of your birth: Priti. Priti is read as making you a good speaker with a generous, cheerful manner. You tend to enjoy good company and care for right conduct.
+- Half lunar day (karana) of your birth: Gara. Gara is read as giving sound judgement and a wish to help others. You tend to be brave and generous, and to get the better of rivals.
+
+### Planets in signs
+- The Sun in Aries. With the Sun in Aries, you tend to be capable and widely known, with a liking for travel. Wealth may stay modest, and work that bears arms may draw you.
+- The Moon in Pisces. With the Moon in Pisces, you tend to be learned and well off, fond of your spouse and of fine clothes. Trade in goods from the sea may profit you.
+- Mars in Gemini. With Mars in Gemini, you tend to be fearless and helpful to others, with a bright presence and skill in music and contests. Close friends may be few.
+- Mercury in Aries. With Mercury in Aries, you tend to take risks with money and to argue against accepted teaching. Debt and a loose hold on wealth are tendencies to meet.
+- Jupiter in Cancer. With Jupiter in Cancer, you tend to be intelligent and influential, with wealth, children and a happy married life.
+- Venus in Aries. With Venus in Aries, money and your standing in your family may be hard to keep.
+- Saturn in Leo. With Saturn in Leo, you may carry heavy burdens and meet sorrow, and respect may be slow to come. Children may be few.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+
+### Planets in houses
+- The Sun in your second house. The Sun here tends to make learning and savings slower to build. Your speech may come haltingly, and modesty may not come easily.
+  Your overall reading for education weighs this placement with the rest of your chart, so it takes precedence.
+- The Moon in your first house. A waxing Moon here is linked with a sturdy constitution, courage and wealth. A waning Moon gives less of them.
+- Mars in your fourth house. Mars here makes home comforts, land, vehicles and friendships harder to keep.
+- Mercury in your second house. Mercury here is linked with wealth earned by your own talents, with a gift for poetry and pleasing, honest speech.
+- Jupiter in your fifth house. Jupiter here is linked with intelligence and a place as adviser to those in power, with some worry over children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+- Venus in your second house. Venus here gives a gift for poetry and wealth of many kinds.
+- Saturn in your sixth house. Saturn here is linked with wealth, self-respect and a stubborn streak, though rivals may prevail at times.
+- Rahu in your tenth house. Rahu here is linked with fame and fearlessness, with work in other people's affairs and few children.
+  Your overall reading for children weighs this placement with the rest of your chart, so it takes precedence.
+- Ketu in your fourth house. Ketu here makes land, vehicles and comfort hard to keep, and is linked with a life away from your homeland.
+
+### House rulers
+- The ruler of your first house in your fifth house. Happiness from children is read as moderate. You tend to be proud and quick to anger, yet favoured by those in authority.
+- The ruler of your second house in your fourth house. Prosperity of many kinds tends to come to you. With Jupiter joining it in a strong sign, your standing can rise very high.
+- The ruler of your third house in your second house. Your ventures may stay small, and courage may come less readily. Contentment may come less easily, and you may envy what others have.
+- The ruler of your fourth house in your second house. You tend to enjoy life's pleasures and to have wealth and family around you. You are read as brave and shrewd, and held in respect.
+- The ruler of your fifth house in your first house. You tend to be learned, and children are read as a source of happiness. You may be careful with money to a fault.
+- The ruler of your sixth house in your second house. You tend to be brave and well spoken, with standing in your family. You may live far from home, devoted to your own work.
+- The ruler of your seventh house in your second house. Wealth may come to you through your spouse. You are inclined to put things off.
+- The ruler of your eighth house in your second house. Savings may build slowly, and money once lost tends to be hard to recover.
+- The ruler of your ninth house in your fourth house. Home and vehicles tend to bring you happiness, with wealth of many kinds. You are read as devoted to your mother.
+- The ruler of your tenth house in your fifth house. You tend to be widely learned and cheerful. Wealth and children are read as well supported.
+- The ruler of your eleventh house in your sixth house. Your health may need looking after. You may move about a good deal, and rivals may trouble you. Your thinking may have a hard edge.
+  Your overall reading for health weighs this placement with the rest of your chart, so it takes precedence.
+- The ruler of your twelfth house in your sixth house. Ties with your own people may be strained, and you may be quick to anger. Contentment may come less easily.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Trayodashi: Jatakabharanam tithiphala 13
+- Nithya yoga of your birth: Priti: Jatakabharanam yogaphala 2
+- Half lunar day (karana) of your birth: Gara: Jatakabharanam karanaphala 5
+- The Sun in Aries: Brihat Jataka 18.1
+- The Moon in Pisces: Brihat Jataka 17.12
+- Mars in Gemini: Brihat Jataka 18.6
+- Mercury in Aries: Brihat Jataka 18.8
+- Jupiter in Cancer: Brihat Jataka 18.13
+- Venus in Aries: Brihat Jataka 18.14
+- Saturn in Leo: Brihat Jataka 18.18
+- The Sun in your second house: Phaladipika 8.2
+- The Moon in your first house: Phaladipika 8.5
+- Mars in your fourth house: Phaladipika 8.8
+- Mercury in your second house: Phaladipika 8.11
+- Jupiter in your fifth house: Phaladipika 8.15
+- Venus in your second house: Phaladipika 8.17
+- Saturn in your sixth house: Phaladipika 8.22
+- Rahu in your tenth house: Phaladipika 8.27
+- Ketu in your fourth house: Phaladipika 8.29
+- The ruler of your first house in your fifth house: BPHS 24.5
+- The ruler of your second house in your fourth house: BPHS 24.16
+- The ruler of your third house in your second house: BPHS 24.26
+- The ruler of your fourth house in your second house: BPHS 24.38
+- The ruler of your fifth house in your first house: BPHS 24.49
+- The ruler of your sixth house in your second house: BPHS 24.62
+- The ruler of your seventh house in your second house: BPHS 24.74
+- The ruler of your eighth house in your second house: BPHS 24.86
+- The ruler of your ninth house in your fourth house: BPHS 24.100
+- The ruler of your tenth house in your fifth house: BPHS 24.113
+- The ruler of your eleventh house in your sixth house: BPHS 24.126
+- The ruler of your twelfth house in your sixth house: BPHS 24.138
+
+Content en@0.4.1-r8; as of 1880-01-01.

@@ -41,6 +41,7 @@ import { HousesTable } from './houses-table';
 import { YearSection } from './year-section';
 import { StrengthSection } from './strength-section';
 import { BphsSection } from './bphs-section';
+import { PlacementsSection } from './placements-section';
 import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
 import { OtherDashas } from './other-dashas';
@@ -313,6 +314,8 @@ export function ReportView({
         ) : null}
 
         {yogas ? <YogasSection yogas={yogas} /> : null}
+
+        {reading?.ok ? <PlacementsSection placements={reading.report.placements} /> : null}
 
         <StrengthSection model={strengthModel(facts, at)} />
 

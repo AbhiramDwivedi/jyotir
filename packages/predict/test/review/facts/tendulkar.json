@@ -1961,5 +1961,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1973-04-24T10:50:00Z",
+      "toUtc": "1973-04-24T10:50:00Z",
+      "value": {
+        "tithi": { "index": 22, "paksha": "krishna", "endsUtc": "1973-04-25T05:04:26.268Z" },
+        "tithiName": "Saptami",
+        "vara": "Tuesday",
+        "nakshatra": { "index": 19, "endsUtc": "1973-04-24T11:40:10.722Z" },
+        "yoga": { "index": 20, "endsUtc": "1973-04-24T16:37:58.802Z" },
+        "yogaName": "Siddha",
+        "karana": { "halfTithi": 43, "name": "Vishti", "endsUtc": "1973-04-24T16:01:51.792Z" },
+        "sunriseUtc": "1973-04-24T00:45:27.507Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1973-04-24T13:28:30.046Z",
+        "nextSunriseUtc": "1973-04-25T00:44:47.702Z"
+      }
+    }
+  ]
 }

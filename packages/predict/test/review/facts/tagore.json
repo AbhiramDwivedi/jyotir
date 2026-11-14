@@ -1950,5 +1950,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1861-05-06T20:57:34Z",
+      "toUtc": "1861-05-06T20:57:34Z",
+      "value": {
+        "tithi": { "index": 28, "paksha": "krishna", "endsUtc": "1861-05-07T18:33:44.026Z" },
+        "tithiName": "Trayodashi",
+        "vara": "Monday",
+        "nakshatra": { "index": 26, "endsUtc": "1861-05-07T16:07:14.424Z" },
+        "yoga": { "index": 1, "endsUtc": "1861-05-07T19:02:06.025Z" },
+        "yogaName": "Priti",
+        "karana": { "halfTithi": 55, "name": "Gara", "endsUtc": "1861-05-07T05:20:25.884Z" },
+        "sunriseUtc": "1861-05-05T23:31:03.062Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1861-05-06T12:35:13.594Z",
+        "nextSunriseUtc": "1861-05-06T23:30:27.421Z"
+      }
+    }
+  ]
 }

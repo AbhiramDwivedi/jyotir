@@ -369,4 +369,79 @@ Neither the classical rule nor the popular method finds mangal dosha in your cha
 ▸ How this is worked out
 Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.
 
-Content en@0.4.1-r6; as of 2026-10-20.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Saptami. Saptami, the seventh lunar day, is read as giving wisdom and a sense of merit, with a devotional turn of mind. You tend to overcome rivals, though you may be drawn to what belongs to others.
+- Nithya yoga of your birth: Siddha. Siddha is read as giving self-control, truthfulness and skill in all kinds of work. What you set out to do tends to succeed.
+- Half lunar day (karana) of your birth: Vishti. Vishti, also called Bhadra, is read as giving strength and a quick, restless nature. You tend to overcome rivals, though a hard streak and too much sleep are tendencies to meet.
+
+### Planets in signs
+- The Sun in Aries. With the Sun in Aries, you tend to be capable and widely known, with a liking for travel. Wealth may stay modest, and work that bears arms may draw you.
+- The Moon in Sagittarius. With the Moon in Sagittarius, you tend to be generous and skilled in speech and writing, with a deep, inventive mind. Kindness moves you where pressure does not.
+- Mars in Capricorn. With Mars in Capricorn, you tend to gain great wealth and many children, and to live with the standing of a ruler.
+- Mercury in Pisces. With Mercury in Pisces, you tend to make friends easily and to read other people's views quickly. Practical crafts may suit you.
+- Jupiter in Capricorn. With Jupiter in Capricorn, your actions may fall short of your standing, and means may stay modest. Sorrow may be a tendency to meet with patience.
+- Venus in Aries. With Venus in Aries, money and your standing in your family may be hard to keep.
+- Saturn in Taurus. With Saturn in Taurus, wealth may stay modest.
+
+### Planets in houses
+- The Sun in your eighth house. The Sun here tends to put strain on your savings and on your friendships.
+- The Moon in your fourth house. The Moon here is linked with a happy life with friends, vehicles and comfort. You tend to give freely and become well known.
+- Mars in your fifth house. Mars here is linked with setbacks, unease and a habit of speaking ill of others. It is also linked with difficulty or delay in having children.
+- Mercury in your seventh house. Mercury here is linked with learning and fine dress, with a spouse of means.
+- Jupiter in your fifth house. Jupiter here is linked with intelligence and a place as adviser to those in power, with some worry over children.
+- Venus in your eighth house. Venus here is linked with wealth and authority over land.
+- Saturn in your ninth house. Saturn here makes fortune, wealth and religious merit slow to come. It is also linked with difficulty or delay in having children.
+- Rahu in your fourth house. Rahu here is linked with friends and passing happiness, though poor judgement may bring sorrow to those around you.
+- Ketu in your tenth house. Ketu here is linked with energy, boldness and wide renown, though good works may meet obstacles.
+
+### House rulers
+- The ruler of your first house in your seventh house. This placement is linked with a life of wide swings, from travel and modest means to detachment or high standing.
+- The ruler of your second house in your eighth house. Land and wealth tend to come to you in plenty. Married life and ties with older siblings may ask more patience.
+- The ruler of your third house in your fifth house. Children and good qualities tend to be yours.
+- The ruler of your fourth house in your fifth house. You tend to be content and well liked, with a devout nature. Wealth is read as coming through your own effort.
+- The ruler of your fifth house in your ninth house. A child may rise to high standing, or you may become a known writer and a credit to your family.
+- The ruler of your sixth house in your ninth house. You may trade in goods such as timber and stone. Business tends to bring gains and losses in turn.
+- The ruler of your seventh house in your fifth house. You tend to be cheerful and self-assured, with many good qualities. Wealth is read as plentiful.
+- The ruler of your eighth house in your fifth house. Learning may come slowly, though wealth tends to come to you.
+- The ruler of your ninth house in your eighth house. Fortune may be slow to favour you, and ties with older siblings may give less joy.
+- The ruler of your tenth house in your seventh house. Married life tends to bring happiness. You are read as high-minded and well spoken, devoted to truth and duty.
+- The ruler of your eleventh house in your fourth house. Gains may come through your mother's family. Pilgrimage may draw you, and home and land are read as sources of happiness.
+- The ruler of your twelfth house in your eighth house. Gains tend to come to you, and you are read as kind in speech and of good character.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Saptami: Jatakabharanam tithiphala 7
+- Nithya yoga of your birth: Siddha: Jatakabharanam yogaphala 21
+- Half lunar day (karana) of your birth: Vishti: Jatakabharanam karanaphala 7
+- The Sun in Aries: Brihat Jataka 18.1
+- The Moon in Sagittarius: Brihat Jataka 17.9
+- Mars in Capricorn: Brihat Jataka 18.7
+- Mercury in Pisces: Brihat Jataka 18.11
+- Jupiter in Capricorn: Brihat Jataka 18.13
+- Venus in Aries: Brihat Jataka 18.14
+- Saturn in Taurus: Brihat Jataka 18.18
+- The Sun in your eighth house: Phaladipika 8.3
+- The Moon in your fourth house: Phaladipika 8.6
+- Mars in your fifth house: Phaladipika 8.9
+- Mercury in your seventh house: Phaladipika 8.12
+- Jupiter in your fifth house: Phaladipika 8.15
+- Venus in your eighth house: Phaladipika 8.18
+- Saturn in your ninth house: Phaladipika 8.24
+- Rahu in your fourth house: Phaladipika 8.25
+- Ketu in your tenth house: Phaladipika 8.32
+- The ruler of your first house in your seventh house: BPHS 24.7
+- The ruler of your second house in your eighth house: BPHS 24.20
+- The ruler of your third house in your fifth house: BPHS 24.29
+- The ruler of your fourth house in your fifth house: BPHS 24.41
+- The ruler of your fifth house in your ninth house: BPHS 24.57
+- The ruler of your sixth house in your ninth house: BPHS 24.69
+- The ruler of your seventh house in your fifth house: BPHS 24.77
+- The ruler of your eighth house in your fifth house: BPHS 24.89
+- The ruler of your ninth house in your eighth house: BPHS 24.104
+- The ruler of your tenth house in your seventh house: BPHS 24.115
+- The ruler of your eleventh house in your fourth house: BPHS 24.124
+- The ruler of your twelfth house in your eighth house: BPHS 24.140
+
+Content en@0.4.1-r8; as of 2026-10-20.

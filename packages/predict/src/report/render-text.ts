@@ -8,13 +8,20 @@
  * "▸" line: the full period list, then "Why we say this" with the technical findings (and, when
  * no period is listed, the technical reason why).
  */
-import type { AssembledReport, DomainReport, FamilyReport, TimingReport } from './build.js';
+import type {
+  AssembledReport,
+  DomainReport,
+  FamilyReport,
+  PlacementsReport,
+  TimingReport,
+} from './build.js';
 
 /** The chevron labels, as the web shows them. */
 export const CHEVRON = {
   why: 'Why we say this',
   periods: 'All periods and their reasons',
   popular: 'How this is worked out',
+  sources: 'Sources',
 } as const;
 
 function families(out: string[], fs: readonly FamilyReport[]): void {
@@ -66,6 +73,31 @@ function domain(out: string[], d: DomainReport, timing: readonly TimingReport[])
   for (const t of timing) if (t.domain === d.domain && t.none) out.push(t.none.text, '');
 }
 
+/**
+ * "Your placements": each group's readings with the placement beside the text, then the verses
+ * behind the sources chevron (the web prints each verse in small type under its reading, as the
+ * yogas section does).
+ */
+function placements(out: string[], p: PlacementsReport): void {
+  if (p.groups.length === 0) return;
+  out.push(`## ${p.title.text}`, p.intro.text, '');
+  if (p.timeNote) out.push(p.timeNote.text, '');
+  if (p.timeNeeded) out.push(p.timeNeeded.text, '');
+  if (p.careNote) out.push(p.careNote.text, '');
+  for (const g of p.groups) {
+    out.push(`### ${g.title.text}`);
+    for (const r of g.readings) {
+      out.push(`- ${r.placement.text}. ${r.text.text}`);
+      for (const p of r.precedence ?? []) out.push(`  ${p.text}`);
+    }
+    out.push('');
+  }
+  out.push(`▸ ${CHEVRON.sources}`);
+  for (const g of p.groups)
+    for (const r of g.readings) out.push(`- ${r.placement.text}: ${r.sourceText.text}`);
+  out.push('');
+}
+
 export function renderReportText(r: AssembledReport): string {
   const out: string[] = [];
   const draft = r.domains.some((d) => d.summary.status !== 'reviewed');
@@ -73,6 +105,7 @@ export function renderReportText(r: AssembledReport): string {
   for (const d of r.domains) domain(out, d, r.timing);
   out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.impact.text, '');
   out.push(`▸ ${CHEVRON.popular}`, r.popularBlock.text.text, '');
+  placements(out, r.placements);
   out.push(`Content ${r.contentVersion}; as of ${r.asOf}.`);
   return out.join('\n');
 }

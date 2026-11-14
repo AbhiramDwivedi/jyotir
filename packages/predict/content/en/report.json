@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r6",
+  "contentVersion": "0.4.1-r8",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -252,6 +252,168 @@
     {
       "id": "label.impactDependsOnTime",
       "text": "Each of these points depends on your exact birth time.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.title",
+      "text": "Your placements",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.intro",
+      "text": "What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.timeNote",
+      "text": "Depending on your exact birth time, some placements would read differently, so those are left out here.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.timeNeeded",
+      "text": "The readings by house need your birth time.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.group",
+      "text": "{module, select, panchangBirth {The day of your birth} grahaInSign {Planets in signs} grahaInHouse {Planets in houses} lordInHouse {House rulers} striJataka {Readings for a woman’s chart} other {Other readings}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.source",
+      "text": "{text} {locator}{checked, select, no { (reference not yet verified)} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.sources",
+      "text": "Sources",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placements.precedence",
+      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so it takes precedence.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.tithi",
+      "text": "Lunar day (tithi) of your birth: {name}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.yoga",
+      "text": "Nithya yoga of your birth: {name}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.karana",
+      "text": "Half lunar day (karana) of your birth: {name}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.grahaInSign",
+      "text": "{Graha} in {sign}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.grahaInHouse",
+      "text": "{Graha} in your {house} house",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.lordInHouse",
+      "text": "The ruler of your {lordOf} house in your {placedIn} house",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.striSpouse",
+      "text": "{Graha} rules your seventh house, or the seventh house of your navamsa",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.temperament.even",
+      "text": "Your rising sign and your Moon both in even signs",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.temperament.even-gentle-aspect",
+      "text": "Your rising sign and your Moon in even signs, both aspected by benefics",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.temperament.odd",
+      "text": "Your rising sign and your Moon both in odd signs",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.temperament.mixed",
+      "text": "Your rising sign and your Moon in signs of different kinds, one odd and one even",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.marriage.movable-empty",
+      "text": "No planet in your seventh house, which is in a movable sign",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.marriage.gentle-occupants",
+      "text": "Only benefics in your seventh house",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.marriage.gentle-ninth-part",
+      "text": "The seventh house of your navamsa ruled by Jupiter or Venus",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.family.mercury-rising-moon-venus",
+      "text": "A sign of Mercury rising, with the Moon and Venus in it",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.fortune.moon-mercury-venus-rising",
+      "text": "The Moon, Mercury and Venus in your first house",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.fortune.jupiter-rising",
+      "text": "Jupiter in your first house",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.learning.four-strong",
+      "text": "Mars, Mercury, Jupiter and Venus strong, with an even sign rising",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.placement.stri.calling.renunciation",
+      "text": "A malefic in your seventh house and a planet in your ninth",
       "status": "draft",
       "sourceRefs": []
     }

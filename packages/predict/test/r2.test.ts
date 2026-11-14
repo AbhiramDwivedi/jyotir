@@ -383,12 +383,23 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
       .map((s) => s.split('\n▸ ')[0] ?? '');
 
   it('each section before its first chevron has no jargon and no citation', () => {
-    for (const r of ALL)
+    for (const r of ALL) {
+      // "Your placements" names each placement (group D): its labels say "house" and "ruler"
+      // on purpose, beside readings that keep to the plain layer.
+      const p = r.placements;
+      const labels = [
+        ...p.groups.flatMap((g) => [g.title.text, ...g.readings.map((x) => x.placement.text)]),
+        ...(p.timeNeeded ? [p.timeNeeded.text] : []),
+      ];
       for (const part of beforeChevrons(renderReportText(r))) {
-        const body = part.split('\n').slice(1).join('\n');
+        const body = labels.reduce(
+          (s, l) => s.split(l).join(''),
+          part.split('\n').slice(1).join('\n'),
+        );
         expect(JARGON.exec(body)?.[0], body).toBeUndefined();
         expect(body).not.toMatch(/BPHS|Brihat Jataka|\d+\.\d+/);
       }
+    }
   });
 
   it('the technical text is all still there, behind the chevrons', () => {
