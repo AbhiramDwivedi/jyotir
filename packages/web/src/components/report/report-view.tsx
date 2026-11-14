@@ -43,6 +43,8 @@ import { StrengthSection } from './strength-section';
 import { BphsSection } from './bphs-section';
 import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
+import { OtherDashas } from './other-dashas';
+import { otherDashaModel } from '../../lib/other-dasha-model';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
 import { PlanetTable } from './planet-table';
@@ -369,6 +371,7 @@ export function ReportView({
                 zone={zone}
               />
             </details>
+            <OtherDashas model={otherDashaModel(facts, at)} />
           </CardContent>
         </Card>
 

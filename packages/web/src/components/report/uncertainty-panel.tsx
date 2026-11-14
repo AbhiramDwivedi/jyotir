@@ -16,6 +16,7 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
   const events = listedEvents(facts);
   const dashaCurrent = countEvents(facts, ['dasha-current']);
   const detail = countEvents(facts, ['varga-sign', 'bphs-day']);
+  const otherDasha = countEvents(facts, ['dasha-other-current']);
   const segs = lagnaSegments(facts);
   const bal = u.dashaBalance;
   return (
@@ -53,6 +54,11 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
           {dashaCurrent > 0 ? (
             <p className="mt-2 text-sm text-muted-foreground">
               {t('unc.dashaShifts', { n: dashaCurrent })}
+            </p>
+          ) : null}
+          {otherDasha > 0 ? (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t('unc.otherDashaShifts', { n: otherDasha })}
             </p>
           ) : null}
           {detail > 0 ? (

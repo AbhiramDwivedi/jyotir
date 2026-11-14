@@ -282,6 +282,7 @@ const KIND_LABEL: Readonly<Record<BoundaryKind, string>> = {
   'bphs-day': 'Birth-day division',
   baladi: 'Baladi avasthas',
   'chara-karaka': 'Chara karaka order',
+  'dasha-other-current': 'Current dasha of another system',
 };
 
 const GRAHA_PREFIXED = new Set<BoundaryKind>([
@@ -317,6 +318,7 @@ export function describeEvent(e: BoundaryEvent, birthDate: string): string {
  */
 export const SUMMARISED_KINDS: ReadonlySet<BoundaryKind> = new Set<BoundaryKind>([
   'dasha-current',
+  'dasha-other-current',
   'varga-sign',
   'bphs-day',
 ]);

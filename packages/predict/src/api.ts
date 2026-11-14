@@ -136,6 +136,17 @@ export type {
   VimshopakaScheme,
 } from '@jyotir/engine';
 
+// ---- BPHS group B (docs/handoff/bphs-b.md): FullFacts.bphs.ashtottari and .yogini always;
+// the Jaimini rashi dashas .chara and .narayana only when the time is known.
+export type {
+  AshtottariValue,
+  OtherDashaSystem,
+  OtherDashaValue,
+  OtherDashas,
+  OtherPeriod,
+  RashiDashaValue,
+} from '@jyotir/engine';
+
 /** What the web worker exposes: facts for one birth, computed with the north-indian@1 profile. */
 export interface JyotishWorkerApi {
   facts(input: BirthInput): Promise<Result<FullFacts>>;
