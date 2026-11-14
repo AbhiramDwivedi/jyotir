@@ -7,6 +7,7 @@
  * | panchang | panchang.tithi, panchang.karana (half-tithi), panchang.yoga, panchang.vara     |
  * |          | (sunrise), Moon.nakshatra                                                      |
  * | avakhada | Moon.sign, Moon.pada (so nakshatra), Moon.nakshatra, Moon.vashya (15 Sag/Cap)  |
+ * | strength | every D1 sign (grahas and lagna), strength.<graha>.minimum (Shadbala minimum)  |
  *
  * Paksha is a projection of the panchang segments (it changes only with the tithi).
  */
@@ -27,14 +28,20 @@ import type {
 import { toDiagnostics } from './chart/positions.js';
 import { norm } from './chart/zodiac.js';
 import { SEVEN_GRAHAS, ashtakavarga } from './strength/ashtakavarga.js';
-import { shadbala } from './strength/shadbala.js';
+import { horaIndex, shadbala, tribhagaIndex, type ShadbalaInput } from './strength/shadbala.js';
 import { avakhada, type AvakhadaFacts } from './avakhada/avakhada.js';
 import { computePanchang, lmtWeekday, nextSunEvent, varaSunrise } from './panchang/panchang.js';
 import type { BirthPanchang } from './panchang/panchang.js';
 import type { ConventionProfile } from './profile/north-indian.js';
 import { julianDayUt } from './time/civil.js';
 import type { FactsExtension } from './uncertainty/extension.js';
-import { moonVashyaField, panchangAngleFields, varaField } from './uncertainty/fields.js';
+import {
+  moonVashyaField,
+  panchangAngleFields,
+  varaField,
+  type FactField,
+  type FieldContext,
+} from './uncertainty/fields.js';
 import { SampleError } from './uncertainty/sampler.js';
 
 const secOfJd = (jd: number): number => (jd - 2440587.5) * 86400;
@@ -151,61 +158,135 @@ export interface StrengthValue {
   readonly ashtakavarga: Ashtakavarga;
 }
 
+type Planets = Record<StrengthGraha, { lon: number; speed: number }>;
+
+/**
+ * Shadbala at one instant from the graha positions and the ascendant (the chart's, or the
+ * sampler's: both come from the same Swiss Ephemeris calls). The vara day (sunrise, sunset,
+ * next sunrise) is cached, since a window rarely spans more than one or two.
+ */
+function shadbalaEvaluator(
+  w: PlaceWindow,
+): (
+  jdUt: number,
+  planets: Planets,
+  ascendant: number,
+  profile: ConventionProfile,
+  warnings: Diagnostic[],
+) => Result<{ readonly shadbala: Shadbala; readonly input: ShadbalaInput }> {
+  const geo = { lat: w.lat, lon: w.lon };
+  let day: { rise: number; set: number; nextRise: number } | undefined;
+  return (jdUt, planets, ascendant, profile, warnings) => {
+    const sidMode = profile.ayanamsa.seSidMode;
+    const h = w.swe.housesEx(jdUt, geo, 'W', { sidereal: true, sidMode });
+    if (!h.ok) return failAll(toDiagnostics(h.diagnostics));
+    const ay = w.swe.ayanamsaExUt(jdUt, sidMode);
+    if (!ay.ok) return failAll(toDiagnostics(ay.diagnostics));
+    if (day === undefined || jdUt < day.rise || jdUt >= day.nextRise) {
+      const d = varaSunrise(w.swe, jdUt, geo, profile, warnings);
+      if (!d.ok) return failAll(d.diagnostics);
+      const set = nextSunEvent(w.swe, d.value.rise, geo, 'set', profile, warnings);
+      if (!set.ok) return failAll(set.diagnostics);
+      day = { rise: d.value.rise, set: set.value, nextRise: d.value.nextRise };
+    }
+    const input: ShadbalaInput = {
+      planets,
+      ascendant,
+      mc: norm(h.value.mc),
+      ayanamsa: ay.value.ayanamsa,
+      jdUt,
+      sunrise: day.rise,
+      sunset: day.set,
+      nextSunrise: day.nextRise,
+      geoLon: w.lon,
+    };
+    return { ok: true, value: { shadbala: shadbala(input), input }, diagnostics: [] };
+  };
+}
+
+/** Field id of graha g's Shadbala minimum (key 1 = meets it, 0 = lacks strength). */
+export const shadbalaMinimumFieldId = (g: StrengthGraha): string => `strength.${g}.minimum`;
+
+/**
+ * Scan fields for `meetsMinimum`, one per graha. Shadbala is continuous except where a kala
+ * lord changes, and the hora lord (60 virupas) and the tribhaga lord (60) change within an
+ * hour, so a +-30 min window can hold a flip. The scan samples the window edges and its
+ * initial steps, and treats a bracket as change-free only when its ends agree AND lie in the
+ * same hora and tribhaga of the same vara day (or are at most 1 s apart). So every hora and
+ * tribhaga boundary inside the window is bracketed to within a second, and any bracket whose
+ * ends differ (whatever the cause, continuous terms too) is bisected to the scan tolerance.
+ * A flip and flip back between two samples of one hora and tribhaga is not looked for.
+ */
+function shadbalaMinimumFields(w: PlaceWindow, ctx: FieldContext): FactField[] {
+  const at = shadbalaEvaluator(w);
+  const cache = new Map<number, { readonly sb: Shadbala; readonly phase: string }>();
+  const sample = (t: number): { readonly sb: Shadbala; readonly phase: string } => {
+    const hit = cache.get(t);
+    if (hit !== undefined) return hit;
+    const planets = Object.fromEntries(
+      SEVEN_GRAHAS.map((g) => {
+        const s = ctx.sampler.at(g, t);
+        return [g, { lon: s.lon, speed: s.speed }];
+      }),
+    ) as Planets;
+    const r = at(julianDayUt(t), planets, ctx.sampler.at('Lagna', t).lon, ctx.profile, []);
+    if (!r.ok) throw new SampleError(r.diagnostics);
+    const i = r.value.input;
+    const s = {
+      sb: r.value.shadbala,
+      phase: `${String(i.sunrise)}|${String(horaIndex(i))}|${String(tribhagaIndex(i))}`,
+    };
+    cache.set(t, s);
+    return s;
+  };
+  return SEVEN_GRAHAS.map((g): FactField => ({
+    id: shadbalaMinimumFieldId(g),
+    kind: 'shadbala-minimum',
+    point: g,
+    stepSec: 1800,
+    sample: (t) => t,
+    key: (t) => (sample(t).sb[g].meetsMinimum ? 1 : 0),
+    excludes: (a, b) => b - a <= 1 || sample(a).phase === sample(b).phase,
+    label: (k) => (k === 1 ? 'meets its Shadbala minimum' : 'below its Shadbala minimum'),
+  }));
+}
+
 /**
  * Shadbala and Ashtakavarga (M5), only when the birth time is known (both need the lagna).
- * Ashtakavarga changes only with a D1 sign (a graha's or the lagna's), so the segments follow
- * those crossings; Shadbala is continuous and is evaluated at each segment's representative
- * instant (for an exact time, the stated instant).
+ * Segments follow the D1 sign crossings (a graha's or the lagna's: Ashtakavarga changes only
+ * there) and the crossings of each graha's Shadbala minimum (shadbalaMinimumFields), so a
+ * window in which a graha's `meetsMinimum` flips is split there and reported as segmented.
+ * Shadbala is evaluated at each segment's representative instant (for an exact time, the
+ * stated instant).
  */
 export function strengthExtension(w: PlaceWindow): FactsExtension<StrengthValue> {
-  const geo = { lat: w.lat, lon: w.lon };
+  const evaluateAt = shadbalaEvaluator(w);
   return {
     id: 'strength',
-    dependsOn: (id) => id.endsWith('.sign'),
+    fields: (ctx) => shadbalaMinimumFields(w, ctx),
+    dependsOn: (id) =>
+      id.endsWith('.sign') || (id.startsWith('strength.') && id.endsWith('.minimum')),
     evaluate: (at) => {
       const lf = at.chart.lagnaFrame?.[0].value;
       if (lf === undefined)
         return failAll([
           { code: 'INVALID_INPUT', severity: 'error', message: 'strength needs the lagna' },
         ]);
-      const sidMode = at.profile.ayanamsa.seSidMode;
       const warnings: Diagnostic[] = [];
-      const h = at.swe.housesEx(at.jdUt, geo, 'W', { sidereal: true, sidMode });
-      if (!h.ok) return failAll(toDiagnostics(h.diagnostics));
-      const ay = at.swe.ayanamsaExUt(at.jdUt, sidMode);
-      if (!ay.ok) return failAll(toDiagnostics(ay.diagnostics));
-      const day = varaSunrise(at.swe, at.jdUt, geo, at.profile, warnings);
-      if (!day.ok) return failAll(day.diagnostics);
-      const set = nextSunEvent(at.swe, day.value.rise, geo, 'set', at.profile, warnings);
-      if (!set.ok) return failAll(set.diagnostics);
       const pos = (g: StrengthGraha): { lon: number; speed: number } => {
         const p = at.chart.planets[g][0].value;
         return { lon: p.lon, speed: p.speed };
       };
-      const planets = Object.fromEntries(SEVEN_GRAHAS.map((g) => [g, pos(g)])) as Record<
-        StrengthGraha,
-        { lon: number; speed: number }
-      >;
+      const planets = Object.fromEntries(SEVEN_GRAHAS.map((g) => [g, pos(g)])) as Planets;
+      const sb = evaluateAt(at.jdUt, planets, lf.lagna.lon, at.profile, warnings);
+      if (!sb.ok) return sb;
       const signs = Object.fromEntries([
         ...SEVEN_GRAHAS.map((g) => [g, at.chart.planets[g][0].value.sign]),
         ['Lagna', lf.lagna.sign],
       ]) as Record<AshtakavargaContributor, SignIndex>;
       return {
         ok: true,
-        value: {
-          shadbala: shadbala({
-            planets,
-            ascendant: lf.lagna.lon,
-            mc: norm(h.value.mc),
-            ayanamsa: ay.value.ayanamsa,
-            jdUt: at.jdUt,
-            sunrise: day.value.rise,
-            sunset: set.value,
-            nextSunrise: day.value.nextRise,
-            geoLon: w.lon,
-          }),
-          ashtakavarga: ashtakavarga(signs),
-        },
+        value: { shadbala: sb.value.shadbala, ashtakavarga: ashtakavarga(signs) },
         diagnostics: warnings,
       };
     },

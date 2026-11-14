@@ -44,6 +44,8 @@ import {
   type ScanField,
   type Segmented,
 } from '../src/index.js';
+import type { ExtensionInstant } from '../src/facts.js';
+import { strengthExtension } from '../src/facts-extensions.js';
 import { only, swe as loadShared, unwrap } from './helpers.js';
 
 let swe: Swe;
@@ -306,6 +308,26 @@ function eventValue(
     }
     case 'moon-vashya':
       return avakhada(only(c.planets.Moon).lon).vashya;
+    case 'shadbala-minimum': {
+      // The strength extension's own evaluation from the chart facts at t (not the scan's sampler).
+      const ext = strengthExtension({ swe, lat: place.lat, lon: place.lon, t0: t, t1: t });
+      const v = unwrap(
+        ext.evaluate({
+          utcSec: t,
+          jdUt: julianDayUt(t),
+          chart: c,
+          swe,
+          profile: P,
+        } as unknown as ExtensionInstant),
+      );
+      const sb =
+        g === undefined || g === 'Lagna' || g === 'Rahu' || g === 'Ketu'
+          ? undefined
+          : v.shadbala[g];
+      return sb?.meetsMinimum === true
+        ? 'meets its Shadbala minimum'
+        : 'below its Shadbala minimum';
+    }
     default:
       return `unhandled ${e.kind as string}`;
   }

@@ -216,13 +216,24 @@ export function pakshaBala(g: SevenGraha, moon: number, sun: number): number {
 
 /** Tribhaga: day thirds Mercury, Sun, Saturn; night thirds Moon, Venus, Mars; Jupiter always 60. */
 export function tribhagaLord(t: ShadbalaInput): SevenGraha {
-  const day = t.jdUt < t.sunset;
-  const [a, b, lords] = day
-    ? [t.sunrise, t.sunset, ['Mercury', 'Sun', 'Saturn'] as const]
-    : [t.sunset, t.nextSunrise, ['Moon', 'Venus', 'Mars'] as const];
-  const i = Math.max(0, Math.min(Math.floor((3 * (t.jdUt - a)) / (b - a)), 2));
+  const i = tribhagaIndex(t);
+  const lords = ['Mercury', 'Sun', 'Saturn', 'Moon', 'Venus', 'Mars'] as const;
   return lords[i] ?? lords[0];
 }
+
+type DayTimes = Pick<ShadbalaInput, 'jdUt' | 'sunrise' | 'sunset' | 'nextSunrise'>;
+
+/** Which third of the day (0-2) or of the night (3-5) holds the instant. */
+export function tribhagaIndex(t: DayTimes): number {
+  const day = t.jdUt < t.sunset;
+  const [a, b] = day ? [t.sunrise, t.sunset] : [t.sunset, t.nextSunrise];
+  const i = Math.max(0, Math.min(Math.floor((3 * (t.jdUt - a)) / (b - a)), 2));
+  return day ? i : 3 + i;
+}
+
+/** Which 60-minute hora from sunrise holds the instant (0 = the first). */
+export const horaIndex = (t: DayTimes): number =>
+  Math.max(0, Math.floor((t.jdUt - t.sunrise) * 24));
 
 /** Weekday lords, 0 = Sunday. */
 export const WEEKDAY_LORDS: readonly SevenGraha[] = [
@@ -272,7 +283,7 @@ export function kalaLords(t: ShadbalaInput): KalaLords {
   const a = day - KALI_EPOCH_DAY;
   const lord = (d: number): SevenGraha => WEEKDAY_LORDS[weekdayOf(d)] ?? 'Sun';
   const vara = lord(day);
-  const horaIdx = Math.max(0, Math.floor((t.jdUt - t.sunrise) * 24));
+  const horaIdx = horaIndex(t);
   const start = HORA_ORDER.indexOf(vara);
   return {
     abda: lord(day - (((a % 360) + 360) % 360)),

@@ -114,6 +114,12 @@ const FAMILY_PATHS = (f: FullFacts): [string, readonly unknown[]][] => [
   ['/panchang', f.panchang],
   ['/avakhada', f.avakhada],
   ['/paksha', f.paksha],
+  ...(f.strength === undefined
+    ? []
+    : ([
+        ['/strength/shadbala', f.strength.shadbala],
+        ['/strength/ashtakavarga', f.strength.ashtakavarga],
+      ] as [string, readonly unknown[]][])),
   ...Object.entries(f.extensions).map(([id, s]): [string, readonly unknown[]] => [
     `/extensions/${id}`,
     s,

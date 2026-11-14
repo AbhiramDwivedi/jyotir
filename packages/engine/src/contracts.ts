@@ -363,7 +363,8 @@ export type BoundaryKind =
   | 'karana'
   | 'yoga'
   | 'vara'
-  | 'moon-vashya'; // Avakhada Vashya group (sign edges and 15 deg Sagittarius / Capricorn)
+  | 'moon-vashya' // Avakhada Vashya group (sign edges and 15 deg Sagittarius / Capricorn)
+  | 'shadbala-minimum'; // PlanetShadbala.meetsMinimum of a graha (M5; not yet in docs/spec)
 
 /** A change of a discrete fact inside the uncertainty window, found by bisection; segment edges come from these. */
 export interface BoundaryEvent {

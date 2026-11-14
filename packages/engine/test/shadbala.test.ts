@@ -384,6 +384,49 @@ describe('strength facts through computeFacts', () => {
     expect(sb.Moon.chesta).toBeCloseTo(sb.Moon.kala.paksha / 2, 9);
   });
 
+  it('window across an hora change: the segments split where Mercury drops below its minimum', () => {
+    // 2024-02-01, Delhi: Mercury's hora ends between 12:05 and 12:10 IST, taking away 60
+    // virupas. Mercury then falls from about 7.1 to 6.1 rupas against its minimum of 7, and no
+    // D1 sign changes inside 12:00-13:00, so only the minimum field can split the window.
+    const r = computeFacts(
+      {
+        localDate: '2024-02-01' as IsoDate,
+        localTime: '12:30' as LocalClock,
+        plusMinusMin: 30,
+        place: DELHI,
+        asOf: '2026-01-01' as IsoDate,
+        timeAccuracy: 'window',
+      },
+      { swe, zone: kolkata },
+    );
+    const f = unwrap(r);
+    const segs = f.strength?.shadbala;
+    if (segs === undefined) throw new Error('strength missing');
+    expect(segs.length).toBeGreaterThanOrEqual(2);
+    const first = segs[0];
+    const last = segs[segs.length - 1];
+    if (last === undefined) throw new Error('no last segment');
+    expect(first.value.Mercury.meetsMinimum).toBe(true);
+    expect(first.value.Mercury.kala.hora).toBe(60);
+    expect(last.value.Mercury.meetsMinimum).toBe(false);
+    expect(last.value.Mercury.kala.hora).toBe(0);
+    // The edge is reported like any other boundary: an event and a FACT_SEGMENTED diagnostic.
+    const ev = f.changes.filter((c) => c.kind === 'shadbala-minimum' && c.graha === 'Mercury');
+    expect(ev).toHaveLength(1);
+    const e = ev[0];
+    if (e === undefined) throw new Error('no event');
+    expect(e.from).toBe('meets its Shadbala minimum');
+    expect(e.to).toBe('below its Shadbala minimum');
+    // 12:05-12:10 IST = 06:35-06:40 UTC; the segment edge is the event's instant.
+    expect(Date.parse(e.atUtc)).toBeGreaterThan(Date.parse('2024-02-01T06:35:00Z'));
+    expect(Date.parse(e.atUtc)).toBeLessThan(Date.parse('2024-02-01T06:40:00Z'));
+    const edge = segs.find((s) => !s.value.Mercury.meetsMinimum)?.fromUtc;
+    expect(edge).toBe(e.atUtc);
+    expect(
+      r.diagnostics.some((d) => d.code === 'FACT_SEGMENTED' && d.path === '/strength/shadbala'),
+    ).toBe(true);
+  });
+
   it('unknown time: no strength facts (the strength family is insufficient)', () => {
     const f = unwrap(computeFacts(input('unknown'), { swe, zone: kolkata }));
     expect(f.strength).toBeUndefined();
