@@ -58,7 +58,7 @@ export const STRI_JATAKA_ENTRIES: readonly DescriptiveEntry<StriJatakaId>[] = [
     id: 'stri-jataka.spouse.sun',
     source: bphs('80.24'),
     tradition: 'classical',
-    omitted: 'ativamriduh ("very harsh") softened to "firm in manner" (ADR 0031)',
+    omitted: 'ativamriduh ("very harsh") left out, a disparaging verdict on the spouse (ADR 0031)',
   },
   {
     id: 'stri-jataka.spouse.moon',

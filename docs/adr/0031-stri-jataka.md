@@ -25,6 +25,13 @@ We include 19 entries. "Marriage sign" in the text means the 7th sign from the l
 - **Harm, hardship verdicts and bodily affliction:** 80.26-33 (planets in the 8th: poverty, illness, abandonment and character verdicts; in this chapter the 8th is the house of widowhood, so it gives no marriage-bond reading), 80.34, 80.38-39 and 80.41 (barrenness and miscarriage), 80.35a, and the disparaging spouse verdicts in 80.17 (kāpuruṣa, klība).
 - **Softened inside an entry:** each entry's `omitted` field names the clause (for example "foolish" in 80.24, "favoured by women" in 80.23).
 
+## Revisions (integration)
+
+The user's rule is "Leave out, do not soften." A substitute the verse does not support is deleted.
+
+- `spouse.sun` (80.24): "firm in manner" stood in for _ativāmṛduḥ_ ("very harsh"). It is a disparaging verdict on the spouse, so it is now left out like "foolish" in the same verse. The text keeps "a spouse who works very hard".
+- `temperament.even`, `temperament.odd`, `marriage.gentle-occupants`, `family.mercury-rising-moon-venus`, `fortune.moon-mercury-venus-rising`, `fortune.jupiter-rising`, `learning.four-strong`, `calling.renunciation`: "This is read as <a noun>" was not grammatical. Each now says "This is linked with" or "This supports".
+
 ## Consequences
 
 The entry text follows the impact lint (`test/lint.ts` `impactProblems`), so it carries no citations or technical words. The integrator shows the locator from `source`. Every locator is checked (`locatorChecked: true`). The entries are draft until a human has read them.

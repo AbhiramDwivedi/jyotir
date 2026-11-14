@@ -32,8 +32,13 @@ describe('lord-in-house content', () => {
 describe('describeLordInHouse', () => {
   // Aries rising: Mars rules the 1st and the 8th, Saturn the 10th. Both sit in Capricorn, the
   // 10th. BPHS 24.10 (lagna lord in the 10th), 24.94 (8th lord in the 10th), 24.118 (10th lord
-  // in the 10th).
-  const planets = { Mars: { sign: SIGN.Capricorn }, Saturn: { sign: SIGN.Capricorn } };
+  // in the 10th). Venus, the 7th lord, sits in Libra, the 7th (24.79), so no lord falls on the
+  // 7th-in-the-3rd placement that has no entry (24.75).
+  const planets = {
+    Mars: { sign: SIGN.Capricorn },
+    Saturn: { sign: SIGN.Capricorn },
+    Venus: { sign: SIGN.Libra },
+  };
 
   it('returns the verse for each lord from the lagna', () => {
     const f = chart({ lagna: SIGN.Aries, planets });

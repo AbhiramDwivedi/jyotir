@@ -1,9 +1,9 @@
 {
-  "stri-jataka.temperament.even": "The Moon and the sign rising at your birth both fall in even signs. This is read as a settled, gentle temperament with good manners and an easy grace.",
+  "stri-jataka.temperament.even": "The Moon and the sign rising at your birth both fall in even signs. This is linked with a settled, gentle temperament with good manners and an easy grace.",
   "stri-jataka.temperament.even-gentle-aspect": "Gentle planets look on both the Moon and the sign rising at your birth. This is linked with a pleasing presence and steady bodily comfort.",
-  "stri-jataka.temperament.odd": "The Moon and the sign rising at your birth both fall in odd signs. This is read as a direct, assertive bearing, at ease with taking the lead.",
+  "stri-jataka.temperament.odd": "The Moon and the sign rising at your birth both fall in odd signs. This is linked with a direct, assertive bearing, at ease with taking the lead.",
   "stri-jataka.temperament.mixed": "One of the Moon and the sign rising at your birth falls in an odd sign, the other in an even one. Your temperament blends both readings, and the stronger of the two leads.",
-  "stri-jataka.spouse.sun": "The Sun rules your marriage sign. This is linked with a spouse who is firm in manner and works very hard.",
+  "stri-jataka.spouse.sun": "The Sun rules your marriage sign. This is linked with a spouse who works very hard.",
   "stri-jataka.spouse.moon": "The Moon rules your marriage sign. This is linked with an affectionate and gentle spouse with real charm.",
   "stri-jataka.spouse.mars": "Mars rules your marriage sign. This is linked with a spouse of strong feeling and a quick temper.",
   "stri-jataka.spouse.mercury": "Mercury rules your marriage sign. This is linked with a learned spouse, skilled in the arts and sound in judgement.",
@@ -11,11 +11,11 @@
   "stri-jataka.spouse.venus": "Venus rules your marriage sign. This is linked with a fortunate spouse with charm and good looks.",
   "stri-jataka.spouse.saturn": "Saturn rules your marriage sign. This is linked with a spouse who is older than you or mature beyond their years.",
   "stri-jataka.marriage.movable-empty": "Your marriage sign is a movable sign and holds no planet. This is linked with a spouse whose life involves a good deal of travel.",
-  "stri-jataka.marriage.gentle-occupants": "Only gentle planets occupy your marriage sign. This is read as support for a steady and lasting married life.",
+  "stri-jataka.marriage.gentle-occupants": "Only gentle planets occupy your marriage sign. This supports a steady and lasting married life.",
   "stri-jataka.marriage.gentle-ninth-part": "In the finer chart read for marriage, Jupiter or Venus rules your marriage sign. This is linked with good fortune in marriage and a spouse who holds you dear.",
-  "stri-jataka.family.mercury-rising-moon-venus": "A sign of Mercury rises at your birth and holds both the Moon and Venus. This is read as a happy and comfortable life in your parents' home.",
-  "stri-jataka.fortune.moon-mercury-venus-rising": "The Moon, Mercury and Venus all sit in the sign rising at your birth. This is read as much happiness and many good qualities.",
-  "stri-jataka.fortune.jupiter-rising": "Jupiter sits in the sign rising at your birth. This is read as prosperity, with happiness through children and wealth.",
-  "stri-jataka.learning.four-strong": "Mars, Mercury, Jupiter and Venus are all strong, and an even sign rises at your birth. This is read as wide learning and a gift for philosophy and spiritual study.",
-  "stri-jataka.calling.renunciation": "A harsh planet occupies your marriage sign while another planet occupies your sign of faith. This is read as a strong pull toward a spiritual or ascetic way of life."
+  "stri-jataka.family.mercury-rising-moon-venus": "A sign of Mercury rises at your birth and holds both the Moon and Venus. This is linked with a happy and comfortable life in your parents' home.",
+  "stri-jataka.fortune.moon-mercury-venus-rising": "The Moon, Mercury and Venus all sit in the sign rising at your birth. This is linked with much happiness and many good qualities.",
+  "stri-jataka.fortune.jupiter-rising": "Jupiter sits in the sign rising at your birth. This is linked with prosperity, with happiness through children and wealth.",
+  "stri-jataka.learning.four-strong": "Mars, Mercury, Jupiter and Venus are all strong, and an even sign rises at your birth. This is linked with wide learning and a gift for philosophy and spiritual study.",
+  "stri-jataka.calling.renunciation": "A harsh planet occupies your marriage sign while another planet occupies your sign of faith. This is linked with a strong pull toward a spiritual or ascetic way of life."
 }

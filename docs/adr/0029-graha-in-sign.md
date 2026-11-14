@@ -25,7 +25,21 @@ The `omitted` field of each entry names what it leaves out. The rules behind the
 - **The body.** The Moon verses (17.1-12) are mostly about bodily features and marks, and 18.4 places a mole. None of these are rendered (STYLE.md: no body parts).
 - **Health.** Illness in youth (17.8) and sickliness (17.7) are not rendered from a sign placement. Jupiter in Taurus or Libra (18.12), "free from disease", becomes "good health".
 - **Several spouses.** The clauses on many or two wives (18.8, 18.12, 18.16, 18.18) are dropped.
-- **Stigma.** Theft, deceit, liquor, cruelty and the clauses on other people's spouses are dropped or rendered as a tendency to watch ("conduct may need watching", "relationships may need care"). The word for a fool becomes "book learning may come less easily" or "judgement may take time to build". Imprisonment (18.17) becomes "times of restriction".
+- **Stigma.** Theft, deceit, liquor, cruelty, wickedness, lying, the word for a fool and the clauses on other people's spouses are left out, with nothing put in their place (see the revisions below). Imprisonment (18.17) becomes "times of restriction", and begging (Venus in Cancer) becomes tight money, because both are plain renderings of what the verse says.
+
+## Revisions (integration)
+
+The user's rule is "Leave out, do not soften." Only death, lifespan and widowhood are banned outright. Childlessness may be said plainly, in the hedged register. A substitute the verse does not support is deleted.
+
+- `sun.leo`, `saturn.aries`, `saturn.cancer`: the word for a fool had become "book learning may come less easily" or "good judgement may take time to build". That sentence is now left out.
+- `sun.libra`, `mars.cancer`: wicked deeds had become "conduct may need watching". That sentence is now left out.
+- `mars.aquarius`: lying had become "honesty may need watching". That clause is now left out.
+- `sun.capricorn`: "a grasping streak may need watching" stood in for enjoying other people's property. It is now left out.
+- `venus.aries`, `venus.scorpio`: the clause on other people's spouses had become "your relationships may need care". That framing is gone. The text keeps only what the verse says follows, the loss of money and standing in the family.
+- `saturn.taurus`: "married life may ask for patience" stood in for the several-spouses and stigma clauses. It is now left out.
+- `mars.leo`: "your family may be small" now says plainly that children may be few. The clause on wives stays out.
+- `moon.leo`, `moon.virgo`: the verses' few sons were cut before. They now read "Children may be few."
+- `moon.taurus`: "later life is read as happier than youth" now reads "later life tends to be happier than youth".
 
 ## Consequences
 

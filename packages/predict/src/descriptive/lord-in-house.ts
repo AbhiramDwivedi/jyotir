@@ -4,8 +4,9 @@
  * gives the lord of house L placed in house P, counted whole-sign from the
  * lagna. The text lives in content/en/descriptive/lord-in-house.json.
  *
- * One verse has no entry: 24.92 (the 8th lord in the 8th) speaks only of
- * lifespan and of stigmatising traits, so nothing of it is kept (STYLE.md
+ * Two verses have no entry: 24.92 (the 8th lord in the 8th) speaks only of
+ * lifespan and of stigmatising traits, and 24.75 (the 7th lord in the 3rd)
+ * only of the loss of children, so nothing of either is kept (STYLE.md
  * section 2). The verses' conditions (a benefic or malefic in company, the
  * lord's strength) are not evaluated; the text gives the unconditional core.
  */
@@ -23,7 +24,9 @@ const idOf = (lordOf: HouseNumber, placedIn: HouseNumber): LordInHouseId =>
 const SPOUSES = 'clause on several spouses omitted (STYLE.md section 2)';
 const ADULTERY = 'clause on adultery omitted (stigmatising)';
 const SPOUSE_CHARACTER =
-  "clause on the spouse's character omitted; rendered as patience in married life (STYLE.md section 2)";
+  "clause on the spouse's character left out (stigmatising), with nothing in its place";
+const SPOUSE_HEALTH =
+  "clause on the spouse's health rendered as strain in married life, following the BPHS 18.2 and 18.5 rule (STYLE.md section 2)";
 const AILMENT = 'named ailment or body part omitted (STYLE.md section 2)';
 const EIGHTH_HEALTH =
   'health clause omitted (health is never read from the 8th house, STYLE.md section 2)';
@@ -56,7 +59,7 @@ const OMITTED: Readonly<Record<string, string>> = {
   '4.6': 'clauses on theft and malice omitted (stigmatising)',
   '4.8': 'clause on virility omitted (stigmatising, STYLE.md section 2)',
   '4.11': 'clause on hidden illness kept only as a health tendency (STYLE.md section 2)',
-  '4.12': 'clause calling the person foolish omitted (stigmatising)',
+  '4.12': 'clauses on bad habits and on the person being foolish left out (stigmatising)',
   '5.1': 'clauses on deceit and theft omitted (stigmatising)',
   '5.6': CHILD_LOSS,
   '5.8': `${AILMENT}; ${EIGHTH_HEALTH}`,
@@ -64,18 +67,17 @@ const OMITTED: Readonly<Record<string, string>> = {
   '6.12': 'clause on harming living beings omitted (stigmatising)',
   '7.1': `${ADULTERY}; clause on wickedness omitted (stigmatising); ${AILMENT}`,
   '7.2': SPOUSES,
-  '7.3': CHILD_LOSS,
   '7.4': `${AILMENT}; ${SPOUSE_CHARACTER}`,
-  '7.6':
-    "clause on the spouse's health omitted; rendered as strain in married life (STYLE.md section 2)",
+  '7.6': SPOUSE_HEALTH,
   '7.7': AILMENT,
-  '7.8': "clauses on the spouse's health and character omitted (STYLE.md section 2)",
+  '7.8': `${SPOUSE_HEALTH}; ${SPOUSE_CHARACTER}`,
   '7.9': SPOUSES,
   '7.10': SPOUSE_CHARACTER,
   '8.1': EIGHTH_HEALTH,
   '8.2': `clause on bodily strength omitted; ${EIGHTH_HEALTH}`,
   '8.3': `clause on bodily strength omitted; ${EIGHTH_HEALTH}`,
-  '8.4': "clause on the loss of the mother omitted (a relative's death, STYLE.md section 2)",
+  '8.4':
+    "clause on the loss of the mother omitted (a relative's death, STYLE.md section 2); clause on betraying friends left out",
   '8.5': LONGEVITY,
   '8.6': `${EIGHTH_HEALTH}; clause on fears in early years omitted`,
   '8.7': SPOUSES,
@@ -92,8 +94,11 @@ const OMITTED: Readonly<Record<string, string>> = {
   '12.8': LONGEVITY,
 };
 
-/** 24.92 (8th lord in the 8th): lifespan and stigmatising traits only, so no entry (ADR 0028). */
-const NO_ENTRY: ReadonlySet<string> = new Set(['8.8']);
+/**
+ * No entry (ADR 0028): 24.92 (8th lord in the 8th) gives lifespan and stigmatising traits only;
+ * 24.75 (7th lord in the 3rd) gives only the loss of children.
+ */
+const NO_ENTRY: ReadonlySet<string> = new Set(['8.8', '7.3']);
 
 export const LORD_IN_HOUSE_ENTRIES: readonly DescriptiveEntry<LordInHouseId>[] = HOUSES.flatMap(
   (lordOf) =>
@@ -121,7 +126,7 @@ const BY_ID: ReadonlyMap<LordInHouseId, DescriptiveEntry<LordInHouseId>> = new M
 
 /**
  * The entries for this chart's twelve house lords, counted from the lagna, in
- * the order of the house each lord rules. A placement with no entry (24.92) is
+ * the order of the house each lord rules. A placement with no entry (24.75, 24.92) is
  * skipped. Without a lagna there is nothing to count from, so the result is [].
  */
 export function describeLordInHouse(view: FactsView): readonly DescriptiveEntry<LordInHouseId>[] {

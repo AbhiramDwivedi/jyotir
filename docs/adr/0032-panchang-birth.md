@@ -17,6 +17,11 @@ BPHS gives no reading of the person for these limbs. Its chapters 85 to 89 (e-te
 5. **Omitted clauses.** Physical descriptions (eyes, neck, thighs, scars, complexion, a thin or soft body) are left out, because STYLE.md allows no body parts. Ayushman's "long-lived" is left out (no longevity). Vyaghata's "one who strikes others" and Naga's "decline of the family" are left out as harm and fear clauses. Vishti's "destroys the enemy with the sword" becomes "overcomes rivals". Shula's named pain and Vyatipata's ailing body become a vague health tendency. Purnima's "many young women" and Ashtami's fondness for women are left out. Hard results such as debt, anger or a contrary streak are kept as tendencies to meet. Each entry's `omitted` names its cuts.
 6. **Uncertain time.** `describePanchangBirth` reads the segmented `panchang` series of FullFacts, because FactsView holds one segment and carries no panchang. A limb whose value changes inside the birth-time window is left out, and the fixed ones are returned in the order tithi, yoga, karana.
 
+## Revisions (integration)
+
+- `yoga.shula`, `yoga.ganda`, `yoga.vyaghata`, `yoga.vaidhriti`: "X is read as a birth with …" was not grammatical, and "hard edges to soften" and "a birth that asks for steadiness" were advice the verse does not give. The texts now state the verse's traits plainly ("Under Shula, …", "Vyaghata is linked with harshness and blunt criticism of others").
+- `karana.vishti`: "overcomes rivals" is kept for "destroys the enemy line with the sword", because STYLE.md allows no harm or killing words and the verse's sense is victory over enemies.
+
 ## Consequences
 
 The readings rest on Jatakabharanam, a later text (about the sixteenth century, from memory), not on BPHS. A later source with different readings would be a new ADR. Jatakabharanam is a new source text for the integrator, as is the `{ panchang }` input in place of a FactsView.

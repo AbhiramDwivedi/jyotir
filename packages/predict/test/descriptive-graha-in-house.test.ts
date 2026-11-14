@@ -29,9 +29,10 @@ function chartView(
 }
 
 describe('graha-in-house', () => {
-  it('has 108 entries, each with text, and no text without an entry', () => {
+  it('has 107 entries (no Moon in the 8th), each with text, and no text without an entry', () => {
     const ids = GRAHA_IN_HOUSE_ENTRIES.map((e) => e.id);
-    expect(new Set(ids).size).toBe(108);
+    expect(new Set(ids).size).toBe(107);
+    expect(ids).not.toContain('graha-in-house.moon.8');
     expect(Object.keys(TEXT).sort()).toEqual([...ids].sort());
   });
 

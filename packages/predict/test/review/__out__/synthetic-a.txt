@@ -345,15 +345,14 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Saturn in Pisces. With Saturn in Pisces, you tend to be a trusted officer close to those in power. Good children, a good spouse and sound wealth may be yours. You may lead in a town, village or army.
 
 ### Planets in houses
-- The Sun in your first house. The Sun here is read as a proud and brave nature, quick to anger and impatient with slow work. You are often tall and lean in build.
-- The Moon in your eighth house. The classical reading of the Moon here speaks only of matters this report leaves out, so no result is drawn from it.
-- Mars in your twelfth house. Mars here is read as a harsh streak and a habit of speaking ill of others. Married life may ask more patience.
-- Mercury in your first house. Mercury here is read as sweet and clever speech and a sharp mind, learned in many subjects.
-- Jupiter in your seventh house. Jupiter here is read as a spouse from a learned or devout family.
-- Venus in your twelfth house. Venus here is read as pleasure, wealth and splendour.
-- Saturn in your tenth house. Saturn here is read as a high post, even a ministry, with courage, wealth and renown, and a fit for work on the land.
-- Rahu in your fourth house. Rahu here is read as friends and passing happiness, though poor judgement may bring sorrow to those around you.
-- Ketu in your tenth house. Ketu here is read as energy, boldness and wide renown, though good works may meet obstacles.
+- The Sun in your first house. The Sun here gives a proud and brave nature, quick to anger and impatient with slow work. You are often tall and lean in build.
+- Mars in your twelfth house. Mars here is linked with a harsh streak and a habit of speaking ill of others. Marriage may come late or not at all.
+- Mercury in your first house. Mercury here gives sweet and clever speech and a sharp mind, learned in many subjects.
+- Jupiter in your seventh house. Jupiter here points to a spouse from a learned or devout family.
+- Venus in your twelfth house. Venus here is linked with pleasure, wealth and splendour.
+- Saturn in your tenth house. Saturn here is linked with a high post, even a ministry, with courage, wealth and renown, and a fit for work on the land.
+- Rahu in your fourth house. Rahu here is linked with friends and passing happiness, though poor judgement may bring sorrow to those around you.
+- Ketu in your tenth house. Ketu here is linked with energy, boldness and wide renown.
 
 ### House rulers
 - The ruler of your first house in your first house. You tend to enjoy bodily comfort and to rely on your own strength and effort. A spirited mind goes with a restless streak.
@@ -373,7 +372,7 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Your rising sign and your Moon in signs of different kinds, one odd and one even. One of the Moon and the sign rising at your birth falls in an odd sign, the other in an even one. Your temperament blends both readings, and the stronger of the two leads.
 - Mercury rules your seventh house, or the seventh house of your navamsa. Mercury rules your marriage sign. This is linked with a learned spouse, skilled in the arts and sound in judgement.
 - Jupiter rules your seventh house, or the seventh house of your navamsa. Jupiter rules your marriage sign. This is linked with a spouse of many good qualities who shows real self-control.
-- Only benefics in your seventh house. Only gentle planets occupy your marriage sign. This is read as support for a steady and lasting married life.
+- Only benefics in your seventh house. Only gentle planets occupy your marriage sign. This supports a steady and lasting married life.
 
 ▸ Sources
 - Lunar day (tithi) of your birth: Chaturthi: Jatakabharanam tithiphala 4
@@ -387,7 +386,6 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Venus in Taurus: Brihat Jataka 18.14
 - Saturn in Pisces: Brihat Jataka 18.19
 - The Sun in your first house: Phaladipika 8.1
-- The Moon in your eighth house: Phaladipika 8.7
 - Mars in your twelfth house: Phaladipika 8.10
 - Mercury in your first house: Phaladipika 8.11
 - Jupiter in your seventh house: BPHS 18.8
