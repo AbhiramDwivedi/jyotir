@@ -8,7 +8,7 @@
       "id": "V3/rules/career.strength.10th-lord-weak/independent-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "Spec 11.2: 21.3a 'balona' (10th lord lacking strength) needs Shadbala, not computed until M5, so the rule returns FACT_NOT_COMPUTED. Gemini lagna, Jupiter in Cancer 10: the lagna frame is insufficient.",
+      "derivedFrom": "Spec 11.2: 21.3a 'balona' (10th lord lacking strength) needs Shadbala, not available for a positions chart that states no strength, so the rule returns FACT_NOT_COMPUTED. Gemini lagna, Jupiter in Cancer 10: the lagna frame is insufficient.",
       "chart": {
         "lagna": "Gemini 10",
         "planets": {

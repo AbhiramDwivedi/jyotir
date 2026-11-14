@@ -8,7 +8,7 @@
       "id": "V3/rules/children.strength.5th-lord-strong/independent-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "Spec 14.2: the strength rule returns FACT_NOT_COMPUTED until M5, whatever the chart (even a 5th lord in its own sign, Aries lagna, Sun Leo 25).",
+      "derivedFrom": "Spec 14.2: the strength rule returns FACT_NOT_COMPUTED for a positions chart that states no strength (no Shadbala facts), whatever the chart (even a 5th lord in its own sign, Aries lagna, Sun Leo 25).",
       "chart": {
         "lagna": "Aries 10",
         "planets": {
