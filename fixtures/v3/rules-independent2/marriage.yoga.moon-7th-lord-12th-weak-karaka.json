@@ -8,7 +8,7 @@
       "id": "V3/rules-independent2/marriage.yoga.moon-7th-lord-12th-weak-karaka/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "18.18 'kalatrasthānage candre tadīśe vyayarāśige kārako balahīnaḥ': Taurus lagna, Moon in Scorpio (7th), its lord Mars in Aries (12th), Venus debilitated in Virgo. Afflicts (Moon, Mars, Venus).",
+      "derivedFrom": "18.18 'kalatrasthānage candre tadīśe vyayarāśige kārako balahīnaḥ': Taurus lagna, Moon in Scorpio (7th), its lord Mars in Aries (12th), Venus debilitated in Virgo. Afflicts (Moon, Mars, Venus). [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the dignity named above implies. The expected result is unchanged.]",
       "chart": {
         "lagna": "Taurus 15",
         "planets": {
@@ -20,7 +20,8 @@
           "Venus": "Virgo 10",
           "Saturn": "Taurus 10",
           "Rahu": "Virgo 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "matches": [
@@ -36,7 +37,7 @@
       "id": "V3/rules-independent2/marriage.yoga.moon-7th-lord-12th-weak-karaka/negative-1",
       "kind": "negative",
       "frame": "lagna",
-      "derivedFrom": "18.18 needs the karaka weak: same chart with Venus in Taurus (own sign). No match.",
+      "derivedFrom": "18.18 needs the karaka weak: same chart with Venus in Taurus (own sign). No match. [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), so the chart states that Venus meets its required minimum. The expected result is unchanged.]",
       "chart": {
         "lagna": "Taurus 15",
         "planets": {
@@ -48,7 +49,8 @@
           "Venus": "Taurus 10",
           "Saturn": "Taurus 10",
           "Rahu": "Virgo 10"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": []
@@ -80,7 +82,7 @@
       "id": "V3/rules-independent2/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "18.18 'balahīna' read through BJ 20.11 'arkaga … niṣphala': Venus in its own Libra but 4° from the Sun (combust) is devoid of strength. Afflicts (Moon, Mars, Venus).",
+      "derivedFrom": "18.18 'balahīna' read through BJ 20.11 'arkaga … niṣphala': Venus in its own Libra but 4° from the Sun (combust) is devoid of strength. Afflicts (Moon, Mars, Venus). [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the combustion named above implies. The expected result is unchanged.]",
       "chart": {
         "lagna": "Taurus 15",
         "planets": {
@@ -92,7 +94,8 @@
           "Venus": "Libra 10",
           "Saturn": "Taurus 10",
           "Rahu": "Virgo 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "matches": [

@@ -149,3 +149,62 @@ describe('timing lean: a period ruler lacks strength when its Shadbala falls sho
     );
   });
 });
+
+describe('marriage yoga BPHS 18.18: the karaka devoid of strength is Venus below its Shadbala minimum', () => {
+  const YOGA = rule('marriage.yoga.moon-7th-lord-12th-weak-karaka');
+  // Libra lagna: Moon in Aries is in the 7th, the 7th lord Mars is in Virgo, the 12th.
+  // Venus in Virgo is debilitated.
+  const CHART: PositionSpec['planets'] = {
+    Sun: 'Leo 10',
+    Moon: 'Aries 10',
+    Mars: 'Virgo 10',
+    Mercury: 'Leo 20',
+    Jupiter: 'Leo 25',
+    Venus: 'Virgo 20',
+    Saturn: 'Libra 20',
+    Rahu: 'Gemini 10',
+  };
+  const outcome = (v: FactsView): readonly string[] | string => {
+    const m = YOGA.evaluate(v, 'lagna');
+    return isInsufficient(m) ? m.code : m.map((x) => x.baseFacts.map((b) => b.graha).join('+'));
+  };
+
+  it('fires when Venus falls below its minimum, citing the Shadbala path', () => {
+    const v = view({ lagna: 'Libra 10', planets: CHART, lacksStrength: ['Venus'] });
+    expect(outcome(v)).toEqual(['Moon+Mars+Venus']);
+    const m = YOGA.evaluate(v, 'lagna');
+    if (isInsufficient(m)) throw new Error(m.code);
+    expect(m[0]?.facts.map((f) => f.path)).toEqual([
+      'frames.lagna.planetHouses.Moon',
+      'frames.lagna.houses.7.lord',
+      'frames.lagna.planetHouses.Mars',
+      'strength.shadbala.Venus.rupas',
+      'strength.shadbala.Venus.requiredRupas',
+    ]);
+  });
+
+  it('does not fire when Venus meets its minimum, even though it is debilitated', () => {
+    const v = view({ lagna: 'Libra 10', planets: CHART, lacksStrength: [] });
+    expect(v.dignityIn('lagna', 'Venus')).toBe('debilitated');
+    expect(outcome(v)).toEqual([]);
+  });
+
+  it('does not fire when another graha, not Venus, lacks strength', () => {
+    const v = view({ lagna: 'Libra 10', planets: CHART, lacksStrength: ['Mars'] });
+    expect(outcome(v)).toEqual([]);
+  });
+
+  it('is insufficient with TIME_UNKNOWN without the birth time', () => {
+    expect(outcome(view({ planets: CHART }))).toBe('TIME_UNKNOWN');
+  });
+
+  it('is FACT_NOT_COMPUTED with the time but no strength facts, when both placements hold', () => {
+    expect(outcome(view({ lagna: 'Libra 10', planets: CHART }))).toBe('FACT_NOT_COMPUTED');
+  });
+
+  it('simply does not fire, and is not insufficient, when the placements fail', () => {
+    // Moon in Taurus is the 8th from a Libra lagna, so the first placement does not hold.
+    const v = view({ lagna: 'Libra 10', planets: { ...CHART, Moon: 'Taurus 10' } });
+    expect(outcome(v)).toEqual([]);
+  });
+});

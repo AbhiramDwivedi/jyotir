@@ -7,7 +7,7 @@
       "id": "V3/rules/career.strength.10th-lord-strong/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "21.2 'sabale': section 11.2 (strength) returns FACT_NOT_COMPUTED until M5 (shadbala), so the runner reports insufficient.",
+      "derivedFrom": "21.2 'sabale': section 11.2 (strength) returns FACT_NOT_COMPUTED for a positions chart that states no strength (no Shadbala facts), so the runner reports insufficient.",
       "chart": {
         "base": "career"
       },
@@ -17,7 +17,7 @@
       "id": "V3/rules/career.strength.10th-lord-strong/negative-1",
       "kind": "negative",
       "frame": "moon",
-      "derivedFrom": "21.2 'sabale': the Moon frame is likewise not computed until M5 (section 11.2).",
+      "derivedFrom": "21.2 'sabale': the Moon frame is likewise has no strength facts for a positions chart that states none (section 11.2).",
       "chart": {
         "base": "career"
       },

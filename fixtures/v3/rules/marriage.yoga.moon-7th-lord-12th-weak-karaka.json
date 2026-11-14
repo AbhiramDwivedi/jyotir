@@ -7,14 +7,15 @@
       "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "18.18: the Moon in Aries (the 7th), its lord Mars in Virgo (the 12th), and Venus debilitated in Virgo (devoid of strength).",
+      "derivedFrom": "18.18: the Moon in Aries (the 7th), its lord Mars in Virgo (the 12th), and Venus debilitated in Virgo (devoid of strength). [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the dignity named above implies. The expected result is unchanged.]",
       "chart": {
         "base": "libra",
         "set": {
           "Moon": "Aries 10",
           "Mars": "Virgo 10",
           "Venus": "Virgo 20"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "matches": [
@@ -30,13 +31,14 @@
       "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/negative-1",
       "kind": "negative",
       "frame": "lagna",
-      "derivedFrom": "All but the third condition: Venus in Scorpio is neutral and not combust, so the karaka is not weak.",
+      "derivedFrom": "All but the third condition: Venus in Scorpio is neutral and not combust, so the karaka is not weak. [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), so the chart states that Venus meets its required minimum. The expected result is unchanged.]",
       "chart": {
         "base": "libra",
         "set": {
           "Moon": "Aries 10",
           "Mars": "Virgo 10"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": []
@@ -46,14 +48,15 @@
       "id": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/boundary-1",
       "kind": "boundary",
       "frame": "lagna",
-      "derivedFrom": "The karaka is weak by combustion: Venus at Sagittarius 10, 5 deg from the Sun.",
+      "derivedFrom": "The karaka is weak by combustion: Venus at Sagittarius 10, 5 deg from the Sun. [Amended: 'devoid of strength' is now read from Shadbala (ADR 0013), which positions cannot give, so the chart states that Venus falls below its required Shadbala minimum, as the combustion named above implies. The expected result is unchanged.]",
       "chart": {
         "base": "libra",
         "set": {
           "Moon": "Aries 10",
           "Mars": "Virgo 10",
           "Venus": "Sagittarius 10"
-        }
+        },
+        "lacksStrength": ["Venus"]
       },
       "expect": {
         "matches": [
