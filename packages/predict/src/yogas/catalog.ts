@@ -10,6 +10,9 @@
  * (Subrahmanya Sastri) were checked against the web translations cited beside
  * each constant. Locators still marked locatorChecked: false are unconfirmed.
  */
+import { NABHASA_DEFINITIONS } from './nabhasa.js';
+import { DARIDRA_DEFINITIONS, PRAVRAJYA_DEFINITIONS } from './pravrajya-daridra.js';
+import { RAJA_EXTENDED_DEFINITIONS } from './raja-extended.js';
 import type { YogaDefinition, YogaId, YogaSource } from './types.js';
 
 const src = (text: YogaSource['text'], locator: string, locatorChecked = false): YogaSource => ({
@@ -383,7 +386,41 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
   },
 ];
 
-export const YOGA_DEFINITIONS: readonly YogaDefinition[] = [...mahapurushaDefs(), ...OTHER_DEFS];
+/**
+ * BPHS group C yogas that hold in a large share of charts (ADR 0027). They stay in the
+ * catalog with their own verse, and a report lists them after the others.
+ */
+const COMMON_COMBINATIONS: ReadonlySet<YogaId> = new Set<YogaId>([
+  // Raja yogas of BPHS 39.30-31, 39.33-34 and 39.41.
+  'raja-debilitated-upachaya',
+  'raja-5th-9th-lords',
+  'raja-moon-venus',
+  // Daridra yogas of BPHS 42.8 and 42.12.
+  'daridra-malefic-lagna',
+  'daridra-trika-lords',
+  // The sankhya nabhasa yogas (BPHS 35.16-17): one of them holds whenever no dala or akriti does.
+  'gola',
+  'yuga',
+  'shoola',
+  'kedara',
+  'pasha',
+  'damini',
+  'vallaki',
+]);
+
+/** The group C modules (ADR 0024-0026), after the M6c yogas so their order is unchanged. */
+const GROUP_C_DEFS: readonly YogaDefinition[] = [
+  ...RAJA_EXTENDED_DEFINITIONS,
+  ...NABHASA_DEFINITIONS,
+  ...PRAVRAJYA_DEFINITIONS,
+  ...DARIDRA_DEFINITIONS,
+].map((d) => (COMMON_COMBINATIONS.has(d.id) ? { ...d, common: true } : d));
+
+export const YOGA_DEFINITIONS: readonly YogaDefinition[] = [
+  ...mahapurushaDefs(),
+  ...OTHER_DEFS,
+  ...GROUP_C_DEFS,
+];
 
 const BY_ID = new Map(YOGA_DEFINITIONS.map((d) => [d.id, d]));
 

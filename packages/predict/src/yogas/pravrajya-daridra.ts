@@ -13,43 +13,22 @@
 import { GRAHAS, SIGN_LORDS } from '@jyotir/engine';
 import type { Graha, HouseNumber, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
-import type { YogaDefinition, YogaFinding, YogaSource } from './types.js';
-
-export type PravrajyaDaridraId =
-  | 'pravrajya'
-  | 'pravrajya-janma-lord'
-  | 'pravrajya-tirthakrit'
-  | 'pravrajya-diksita-raja'
-  | 'daridra-lagna-12-exchange'
-  | 'daridra-lagna-6-exchange'
-  | 'daridra-ketu-moon-lagna'
-  | 'daridra-lagna-lord-trika'
-  | 'daridra-lagna-lord-afflicted'
-  | 'daridra-5-9-lords'
-  | 'daridra-malefic-lagna'
-  | 'daridra-trika-lords'
-  | 'daridra-reversed'
-  | 'daridra-second-mars-saturn'
-  | 'daridra-second-sun-saturn';
+import type { PravrajyaDaridraId, YogaDefinition, YogaFinding, YogaSource } from './types.js';
 
 export type PravrajyaDaridraGroup = 'pravrajya' | 'daridra';
 
-export type PravrajyaDaridraSource = Omit<YogaSource, 'text'> & { readonly text: 'BPHS' };
-
-export type PravrajyaDaridraDefinition = Omit<YogaDefinition, 'id' | 'group' | 'source'> & {
+export type PravrajyaDaridraDefinition = YogaDefinition & {
   readonly id: PravrajyaDaridraId;
   readonly group: PravrajyaDaridraGroup;
-  readonly source: PravrajyaDaridraSource;
 };
 
-export type PravrajyaDaridraFinding = Omit<YogaFinding, 'id' | 'group' | 'source'> & {
+export type PravrajyaDaridraFinding = YogaFinding & {
   readonly id: PravrajyaDaridraId;
   readonly group: PravrajyaDaridraGroup;
-  readonly source: PravrajyaDaridraSource;
 };
 
 // Every locator below was read in the e-text in this session.
-const bphs = (locator: string): PravrajyaDaridraSource => ({
+const bphs = (locator: string): YogaSource => ({
   text: 'BPHS',
   locator,
   locatorChecked: true,

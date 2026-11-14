@@ -8,6 +8,9 @@ import { EXALT, GRAHAS, SIGN_LORDS } from '@jyotir/engine';
 import type { Graha, HouseNumber, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
 import { MAHAPURUSHA, yogaDefinition } from './catalog.js';
+import { detectNabhasa } from './nabhasa.js';
+import { detectDaridra, detectPravrajya } from './pravrajya-daridra.js';
+import { detectRajaExtended } from './raja-extended.js';
 import type { YogaFinding, YogaFrame, YogaId, YogaLordship } from './types.js';
 
 type Seven = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn';
@@ -277,5 +280,12 @@ export function detectYogas(view: FactsView): YogaFinding[] {
     if (popular.length > 0) push('neecha-bhanga-popular', g, popularGrahas, popular);
   }
 
+  // BPHS group C (ADR 0024-0027): each module builds findings of the same shape.
+  out.push(
+    ...detectRajaExtended(view),
+    ...detectNabhasa(view),
+    ...detectPravrajya(view),
+    ...detectDaridra(view),
+  );
   return out;
 }

@@ -38,6 +38,23 @@ const find = (r: YogaReport, key: string): YogaFinding | undefined =>
   r.found.find((f) => f.key === key);
 const has = (r: YogaReport, key: string): boolean => find(r, key) !== undefined;
 const keys = (r: YogaReport): string[] => r.found.map((f) => f.key).sort();
+/** The M6c groups; the BPHS group C groups (ADR 0027) are tested in their own files. */
+const M6C_GROUPS: readonly string[] = [
+  'pancha-mahapurusha',
+  'gajakesari',
+  'chandra',
+  'surya',
+  'raja',
+  'dhana',
+  'parivartana',
+  'viparita-raja',
+  'neecha-bhanga',
+];
+const m6c = (r: YogaReport): YogaReport => ({
+  ...r,
+  found: r.found.filter((f) => M6C_GROUPS.includes(f.group)),
+  timeDependent: r.timeDependent.filter((f) => M6C_GROUPS.includes(f.group)),
+});
 
 describe('Pancha Mahapurusha (BPHS ch. 75): own or exaltation sign in a kendra from the lagna', () => {
   it('Ruchaka: Mars exalted in Capricorn, the 10th from an Aries lagna', () => {
@@ -369,7 +386,7 @@ describe('source exposure and varying details', () => {
 });
 
 describe('Rahu and Ketu', () => {
-  it('take part only in the BPHS 34.17 node yogakaraka', () => {
+  it('take part only in the BPHS 34.17 node yogakaraka (among the M6c groups)', () => {
     for (const lagna of SIGNS)
       for (const node of SIGNS) {
         const r = yogas(`${lagna} 1`, {
@@ -377,7 +394,7 @@ describe('Rahu and Ketu', () => {
           Mars: 'Capricorn 3',
           Jupiter: 'Cancer 3',
         });
-        for (const f of r.found)
+        for (const f of m6c(r).found)
           if (f.id !== 'node-yogakaraka')
             expect(f.grahas.filter((g) => g === 'Rahu' || g === 'Ketu')).toEqual([]);
       }
@@ -426,8 +443,12 @@ describe('Nehru (review fixture), checked by hand from the D1 positions', () => 
   // - No Gajakesari (Jupiter 6th from the Moon), no raja yoga (the Moon, Venus and Mars are the only
   //   kendra/trikona lords free of 6/8/12 and are neither together, in mutual aspect nor exchanged),
   //   no dhana yoga, no exchange, no debilitated graha.
+  // - Damini (BPHS 35.16, sankhya): the seven grahas fill six signs (Cancer, Leo, Virgo, Libra,
+  //   Scorpio, Sagittarius), and no dala or akriti nabhasa yoga holds.
   it('has exactly Malavya (both frames), Sunapha, Ubhayachari, Mars as yogakaraka and Harsha', () => {
-    const r = report(reviewFacts('nehru'));
+    const full = report(reviewFacts('nehru'));
+    expect(find(full, 'damini')?.group).toBe('nabhasa');
+    const r = m6c(full);
     expect(keys(r)).toEqual(
       [
         'harsha',
@@ -441,5 +462,40 @@ describe('Nehru (review fixture), checked by hand from the D1 positions', () => 
     expect(r.timeDependent).toEqual([]);
     expect(find(r, 'yogakaraka:Mars')?.via).toEqual(['by lordship only']);
     expect(find(r, 'malavya')?.houses).toEqual([4]);
+  });
+});
+
+describe('BPHS group C wiring (ADR 0027): yogaReport includes the three modules', () => {
+  // Aries lagna. Moon, Mars and Saturn in Aries (1); Sun, Mercury, Jupiter and Venus in Libra (7).
+  // - Nabhasa Sakata (35.10): all seven in houses 1 and 7, both occupied.
+  // - Raja 39.41: the Moon and Venus in mutual drishti (7th from each other).
+  // - Adhi (37.5) and lagna Adhi (Phaladipika 6.42): Mercury, Jupiter and Venus in the 7th from both.
+  // - Pravrajya (79.2): four of the seven in Libra.
+  // - Daridra 42.8: Mars, a malefic owning houses 1 and 8, in the lagna, aspected by Venus, lord of 2 and 7.
+  it('returns a finding from each new group, with the shared finding shape', () => {
+    const r = yogas('Aries 15', {
+      Moon: 'Aries 20',
+      Mars: 'Aries 5',
+      Saturn: 'Aries 25',
+      Sun: 'Libra 10',
+      Mercury: 'Libra 12',
+      Jupiter: 'Libra 14',
+      Venus: 'Libra 16',
+      Rahu: 'Gemini 3',
+    });
+    const groupOf = (key: string): string | undefined => find(r, key)?.group;
+    expect(groupOf('sakata')).toBe('nabhasa');
+    expect(groupOf('raja-moon-venus')).toBe('raja-extended');
+    expect(groupOf('adhi')).toBe('adhi');
+    expect(groupOf('lagna-adhi')).toBe('adhi');
+    expect(groupOf('pravrajya:Libra')).toBe('pravrajya');
+    expect(r.found.some((f) => f.id === 'daridra-malefic-lagna' && f.grahas.includes('Mars'))).toBe(
+      true,
+    );
+    const ids = new Set(YOGA_DEFINITIONS.map((d) => d.id));
+    for (const f of r.found) expect(ids.has(f.id)).toBe(true);
+    const common = YOGA_DEFINITIONS.filter((d) => d.common === true).map((d) => d.id);
+    expect(common).toContain('daridra-malefic-lagna');
+    expect(common).not.toContain('raja-yoga');
   });
 });

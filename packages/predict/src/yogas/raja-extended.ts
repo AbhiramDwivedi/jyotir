@@ -4,62 +4,36 @@
  * rules that can be evaluated from D1 signs, lordship from the lagna and the
  * engine's whole-sign graha drishti are here (plus one D9 vargottama check,
  * BPHS 39.43). The choices and the verses left out are in
- * docs/adr/0025-raja-and-adhi-yogas.md. The integrator wires these into
- * types.ts, catalog.ts and detect.ts; until then this file stands alone.
+ * docs/adr/0025-raja-and-adhi-yogas.md. catalog.ts registers the definitions
+ * and detect.ts calls detectRajaExtended (ADR 0027).
  */
 import { EXALT, GRAHAS, SIGN_LORDS } from '@jyotir/engine';
 import type { Graha, HouseNumber, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
-import type { YogaDefinition, YogaFinding, YogaLordship, YogaSource } from './types.js';
+import type {
+  RajaExtendedId,
+  YogaDefinition,
+  YogaFinding,
+  YogaLordship,
+  YogaSource,
+} from './types.js';
 
 export type RajaExtendedGroup = 'raja-extended' | 'adhi';
 
-export type RajaExtendedId =
-  | 'raja-benefics-1-2-4'
-  | 'raja-exalted-in-2nd'
-  | 'raja-debilitated-in-3-6-8'
-  | 'raja-trika-lords-weak'
-  | 'raja-10th-lord-aspects-lagna'
-  | 'raja-trika-lord-debilitated-aspects-lagna'
-  | 'raja-lords-aspect-lagna'
-  | 'raja-debilitated-upachaya'
-  | 'raja-5th-9th-lords'
-  | 'raja-4th-10th-exchange'
-  | 'raja-lords-with-9th-lord'
-  | 'raja-4th-10th-with-trikona-lord'
-  | 'raja-5th-lord-in-kendra'
-  | 'raja-jupiter-9th-venus'
-  | 'raja-moon-venus'
-  | 'raja-vargottama-lagna'
-  | 'raja-exalted-count'
-  | 'raja-exalted-benefic-kendra'
-  | 'raja-benefics-kendra-malefics-upachaya'
-  | 'raja-sambandha-11th-lord'
-  | 'raja-sambandha-1st-10th-exchange'
-  | 'raja-sambandha-1st-5th-lords'
-  | 'adhi'
-  | 'lagna-adhi';
-
-export type RajaExtendedSource = Omit<YogaSource, 'text'> & {
-  readonly text: 'BPHS' | 'Phaladipika';
-};
-
-export type RajaExtendedDefinition = Omit<YogaDefinition, 'id' | 'group' | 'source'> & {
+export type RajaExtendedDefinition = YogaDefinition & {
   readonly id: RajaExtendedId;
   readonly group: RajaExtendedGroup;
-  readonly source: RajaExtendedSource;
 };
 
-export type RajaExtendedFinding = Omit<YogaFinding, 'id' | 'group' | 'source'> & {
+export type RajaExtendedFinding = YogaFinding & {
   readonly id: RajaExtendedId;
   readonly group: RajaExtendedGroup;
-  readonly source: RajaExtendedSource;
 };
 
 // Every BPHS locator below was read against the ELS e-text in this session
 // (https://enjoylearningsanskrit.com/scriptures/parashara/chapter-37, -39, -40).
 // Phaladipika 6.42 was read on wisdomlib (Subrahmanya Sastri translation, ch. 6 page doc1621578).
-const src = (text: RajaExtendedSource['text'], locator: string): RajaExtendedSource => ({
+const src = (text: YogaSource['text'], locator: string): YogaSource => ({
   text,
   locator,
   locatorChecked: true,

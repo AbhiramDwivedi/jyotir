@@ -6,68 +6,28 @@
  * whole-sign from the lagna. The choices where the verse is terse are in
  * docs/adr/0024-nabhasa-yogas.md.
  *
- * Not yet wired into catalog.ts / detect.ts: the integrator adds the ids and
- * the 'nabhasa' group to the closed unions in types.ts.
+ * catalog.ts registers the definitions and detect.ts calls detectNabhasa
+ * (ADR 0027).
  */
 import { GRAHAS } from '@jyotir/engine';
 import type { Graha, HouseNumber, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
-import type { YogaDefinition, YogaFinding, YogaSource } from './types.js';
-
-export type NabhasaYogaId =
-  | 'rajju'
-  | 'musala'
-  | 'nala'
-  | 'mala'
-  | 'sarpa'
-  | 'gada'
-  | 'sakata'
-  | 'vihaga'
-  | 'sringataka'
-  | 'hala'
-  | 'vajra'
-  | 'yava'
-  | 'kamala'
-  | 'vapi'
-  | 'yupa'
-  | 'sara'
-  | 'shakti'
-  | 'danda'
-  | 'nauka'
-  | 'kuta'
-  | 'chatra'
-  | 'chapa'
-  | 'ardhachandra'
-  | 'chakra'
-  | 'samudra'
-  | 'vallaki'
-  | 'damini'
-  | 'pasha'
-  | 'kedara'
-  | 'shoola'
-  | 'yuga'
-  | 'gola';
+import type { NabhasaYogaId, YogaDefinition, YogaFinding, YogaSource } from './types.js';
 
 export type NabhasaGroup = 'nabhasa';
 
-export interface NabhasaSource extends Omit<YogaSource, 'text'> {
-  readonly text: 'BPHS' | 'Brihat Jataka';
-}
-
-export type NabhasaDefinition = Omit<YogaDefinition, 'id' | 'group' | 'source'> & {
+export type NabhasaDefinition = YogaDefinition & {
   readonly id: NabhasaYogaId;
   readonly group: NabhasaGroup;
-  readonly source: NabhasaSource;
 };
 
-export type NabhasaFinding = Omit<YogaFinding, 'id' | 'group' | 'source'> & {
+export type NabhasaFinding = YogaFinding & {
   readonly id: NabhasaYogaId;
   readonly group: NabhasaGroup;
-  readonly source: NabhasaSource;
 };
 
 /** BPHS 35, definition verse and result verse, both read in the e-text above. */
-const bphs = (def: string, result: number): NabhasaSource => ({
+const bphs = (def: string, result: number): YogaSource => ({
   text: 'BPHS',
   locator: `35.${def}, 35.${String(result)}`,
   locatorChecked: true,
@@ -149,7 +109,7 @@ const def = (
   sanskrit: string,
   condition: string,
   meaning: string,
-  source: NabhasaSource,
+  source: YogaSource,
   needsLagna = true,
 ): NabhasaDefinition => ({
   id,
