@@ -201,6 +201,27 @@ describe('Kala bala components', () => {
     expect(y.masa).toBe('Moon'); // day 360 starts a month too
     expect(kalaLords(at(KALI_EPOCH_DAY + 30)).masa).toBe('Sun'); // 30 = 2 mod 7: Friday + 2 = Sunday
   });
+  it('abda and masa: Surya Siddhanta 1.52 formula, hand-worked for 2024-03-15', () => {
+    // SS 1.52 (Burgess): quotient of the ahargana by 360 (30), times 3 (2), plus 1, mod 7,
+    // counted from the Sun. That is the weekday of the first day of the current 360 (30) day
+    // period, for an epoch that was a Sunday. From the Kali epoch (a Friday, 5 from Sunday)
+    // the same rule reads (3q + 5) mod 7 and (2m + 5) mod 7, 0 = Sunday.
+    // 2024-03-15: civil day number 2460385, ahargana A = 2460385 - 588466 = 1871919.
+    // q = floor(A / 360) = 5199 (5199 * 360 = 1871640); 3q + 5 = 15602 = 7 * 2228 + 6: Saturday.
+    // m = floor(A / 30) = 62397 (62397 * 30 = 1871910); 2m + 5 = 124799 = 7 * 17828 + 3: Wednesday.
+    // A mod 7 = 0 (1871919 = 7 * 267417), so the day itself is a Friday like the epoch.
+    const rise = 2460384.5 + 0.25 - 77.2 / 360; // about 6 am local mean time at 77.2 E
+    const t = {
+      ...base,
+      geoLon: 77.2,
+      sunrise: rise,
+      sunset: rise + 0.5,
+      nextSunrise: rise + 1,
+      jdUt: rise + 0.1,
+    };
+    const l = kalaLords(t);
+    expect([l.abda, l.masa, l.vara]).toEqual(['Saturn', 'Mercury', 'Venus']);
+  });
   it('ayana and kranti', () => {
     expect(ayanaBala('Mars', 0)).toBeCloseTo(30, 9);
     expect(ayanaBala('Sun', 0)).toBeCloseTo(60, 9);
