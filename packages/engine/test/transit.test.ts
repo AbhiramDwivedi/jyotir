@@ -434,7 +434,7 @@ describe('true node (optional): short forward runs near a boundary', () => {
       }),
       { numRuns: 4 },
     );
-  });
+  }, 120_000); // heavy property test: the 20 s default times out under full parallel load on Windows
 });
 
 describe('natal sign uncertainty', () => {
