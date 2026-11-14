@@ -234,3 +234,20 @@ export async function loadGlossary(
     status: e.status === 'reviewed' || e.status === 'verse-checked' ? e.status : 'draft',
   }));
 }
+
+// ---- M6c (yogas): the classical yogas present in a chart, for "Yogas in your chart".
+// yogaReport(facts) takes the FullFacts from facts(input); detectYogas works on one segment.
+export { yogaReport, detectYogas, YOGA_DEFINITIONS, yogaDefinition } from './yogas/index.js';
+export type {
+  YogaCheck,
+  YogaCheckStatus,
+  YogaDefinition,
+  YogaFinding,
+  YogaFrame,
+  YogaGroup,
+  YogaId,
+  YogaLordship,
+  YogaReport,
+  YogaSource,
+  YogaTradition,
+} from './yogas/index.js';
