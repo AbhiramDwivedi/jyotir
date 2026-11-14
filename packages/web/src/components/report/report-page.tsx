@@ -1,6 +1,6 @@
 'use client';
 
-import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
+import type { Diagnostic, FullFacts, Result, TransitReport } from '@jyotir/predict/src/api';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { EngineCrash, engineClient, type ReadingResult } from '../../lib/engine-client';
@@ -27,6 +27,7 @@ type State =
       facts: FullFacts;
       diagnostics: readonly Diagnostic[];
       reading: ReadingResult | undefined;
+      transits: Result<TransitReport> | undefined;
       notices: readonly Notice[];
     };
 
@@ -76,7 +77,7 @@ export function ReportPage() {
     const { share, askedAsOf } = withinDashaCycle(asked);
     shareRef.current = share;
     try {
-      const { result: r, reading } = await engineClient().compute(toBirthInput(share));
+      const { result: r, reading, transits } = await engineClient().compute(toBirthInput(share));
       if (stale()) return;
       if (r.ok) {
         setState({
@@ -85,6 +86,7 @@ export function ReportPage() {
           facts: r.value,
           diagnostics: r.diagnostics,
           reading,
+          transits,
           notices: asOfNotices(share, askedAsOf, localToday()),
         });
         return;
@@ -194,6 +196,7 @@ export function ReportPage() {
           facts={state.facts}
           diagnostics={state.diagnostics}
           reading={state.reading}
+          transits={state.transits}
           extraNotices={state.notices}
           onAsOfChange={changeAsOf}
         />

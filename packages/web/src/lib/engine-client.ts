@@ -10,6 +10,7 @@ import type {
   FullFacts,
   GlossaryEntry,
   Result,
+  TransitReport,
 } from '@jyotir/predict/src/api';
 
 /** The readings for a chart (built in the worker), or why they could not be built. */
@@ -26,6 +27,8 @@ export type ReadingResult =
 export interface Computed {
   readonly result: Result<FullFacts>;
   readonly reading?: ReadingResult;
+  /** Transits for the as-of window (1 Jan of the as-of year to the end of the next). */
+  readonly transits?: Result<TransitReport>;
 }
 
 export type WorkerRequest = { readonly id: number; readonly input: BirthInput };
@@ -35,6 +38,7 @@ export type WorkerResponse =
       readonly ok: true;
       readonly result: Result<FullFacts>;
       readonly reading?: ReadingResult;
+      readonly transits?: Result<TransitReport>;
     }
   | { readonly id: number; readonly ok: false; readonly error: string };
 
@@ -70,9 +74,11 @@ export function createEngineClient(makeWorker: () => WorkerLike): EngineClient {
       if (!p) return;
       pending.delete(msg.id);
       if (msg.ok)
-        p.resolve(
-          msg.reading ? { result: msg.result, reading: msg.reading } : { result: msg.result },
-        );
+        p.resolve({
+          result: msg.result,
+          ...(msg.reading ? { reading: msg.reading } : {}),
+          ...(msg.transits ? { transits: msg.transits } : {}),
+        });
       else p.reject(new EngineCrash(msg.error));
     });
     w.addEventListener('error', (e) => {

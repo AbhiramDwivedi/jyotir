@@ -24,6 +24,7 @@ export function DashaChanges({
   min,
   max,
   onAsOfChange,
+  list = true,
 }: {
   /** The full Vimshottari period list (MD, AD, PD) of the shown birth-time segment. */
   periods: readonly Period[];
@@ -35,6 +36,8 @@ export function DashaChanges({
   min: string;
   max: string;
   onAsOfChange?: ((iso: string) => void) | undefined;
+  /** Show the change list; the year section hides it because its timeline merges the changes. */
+  list?: boolean;
 }) {
   const changes = dashaChanges(periods, asOfIso, zone);
   const { fromMs } = changeWindow(asOfIso, zone);
@@ -86,7 +89,7 @@ export function DashaChanges({
             )
             .join(', ')}
         </p>
-        {changes.length === 0 ? (
+        {!list ? null : changes.length === 0 ? (
           <p className="text-sm">{t('report.changes.none')}</p>
         ) : (
           <ol className="flex flex-col gap-1.5" data-testid="dasha-change-list">
