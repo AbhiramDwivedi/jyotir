@@ -5821,5 +5821,109 @@
         ]
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1981-08-22T18:30:00Z",
+      "toUtc": "1981-08-22T21:22:49.971Z",
+      "value": {
+        "tithi": { "index": 23, "paksha": "krishna", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "tithiName": "Ashtami",
+        "vara": "Saturday",
+        "nakshatra": { "index": 2, "endsUtc": "1981-08-22T21:22:49.970Z" },
+        "yoga": { "index": 12, "endsUtc": "1981-08-23T08:53:32.468Z" },
+        "yogaName": "Vyaghata",
+        "karana": { "halfTithi": 46, "name": "Kaulava", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "sunriseUtc": "1981-08-22T00:23:53.665Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-22T13:23:45.960Z",
+        "nextSunriseUtc": "1981-08-23T00:24:25.051Z"
+      }
+    },
+    {
+      "fromUtc": "1981-08-22T21:22:49.971Z",
+      "toUtc": "1981-08-23T00:24:25.052Z",
+      "value": {
+        "tithi": { "index": 23, "paksha": "krishna", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "tithiName": "Ashtami",
+        "vara": "Saturday",
+        "nakshatra": { "index": 3, "endsUtc": "1981-08-23T19:59:02.693Z" },
+        "yoga": { "index": 12, "endsUtc": "1981-08-23T08:53:32.468Z" },
+        "yogaName": "Vyaghata",
+        "karana": { "halfTithi": 46, "name": "Kaulava", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "sunriseUtc": "1981-08-22T00:23:53.665Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-22T13:23:45.960Z",
+        "nextSunriseUtc": "1981-08-23T00:24:25.051Z"
+      }
+    },
+    {
+      "fromUtc": "1981-08-23T00:24:25.052Z",
+      "toUtc": "1981-08-23T01:08:27.100Z",
+      "value": {
+        "tithi": { "index": 23, "paksha": "krishna", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "tithiName": "Ashtami",
+        "vara": "Sunday",
+        "nakshatra": { "index": 3, "endsUtc": "1981-08-23T19:59:02.693Z" },
+        "yoga": { "index": 12, "endsUtc": "1981-08-23T08:53:32.468Z" },
+        "yogaName": "Vyaghata",
+        "karana": { "halfTithi": 46, "name": "Kaulava", "endsUtc": "1981-08-23T01:08:27.100Z" },
+        "sunriseUtc": "1981-08-23T00:24:25.051Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-23T13:22:43.755Z",
+        "nextSunriseUtc": "1981-08-24T00:24:56.301Z"
+      }
+    },
+    {
+      "fromUtc": "1981-08-23T01:08:27.100Z",
+      "toUtc": "1981-08-23T08:53:32.468Z",
+      "value": {
+        "tithi": { "index": 24, "paksha": "krishna", "endsUtc": "1981-08-23T22:59:21.249Z" },
+        "tithiName": "Navami",
+        "vara": "Sunday",
+        "nakshatra": { "index": 3, "endsUtc": "1981-08-23T19:59:02.693Z" },
+        "yoga": { "index": 12, "endsUtc": "1981-08-23T08:53:32.468Z" },
+        "yogaName": "Vyaghata",
+        "karana": { "halfTithi": 47, "name": "Taitila", "endsUtc": "1981-08-23T12:02:57.840Z" },
+        "sunriseUtc": "1981-08-23T00:24:25.051Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-23T13:22:43.755Z",
+        "nextSunriseUtc": "1981-08-24T00:24:56.301Z"
+      }
+    },
+    {
+      "fromUtc": "1981-08-23T08:53:32.468Z",
+      "toUtc": "1981-08-23T12:02:57.841Z",
+      "value": {
+        "tithi": { "index": 24, "paksha": "krishna", "endsUtc": "1981-08-23T22:59:21.249Z" },
+        "tithiName": "Navami",
+        "vara": "Sunday",
+        "nakshatra": { "index": 3, "endsUtc": "1981-08-23T19:59:02.693Z" },
+        "yoga": { "index": 13, "endsUtc": "1981-08-24T06:06:28.778Z" },
+        "yogaName": "Harshana",
+        "karana": { "halfTithi": 47, "name": "Taitila", "endsUtc": "1981-08-23T12:02:57.840Z" },
+        "sunriseUtc": "1981-08-23T00:24:25.051Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-23T13:22:43.755Z",
+        "nextSunriseUtc": "1981-08-24T00:24:56.301Z"
+      }
+    },
+    {
+      "fromUtc": "1981-08-23T12:02:57.841Z",
+      "toUtc": "1981-08-23T18:30:00Z",
+      "value": {
+        "tithi": { "index": 24, "paksha": "krishna", "endsUtc": "1981-08-23T22:59:21.249Z" },
+        "tithiName": "Navami",
+        "vara": "Sunday",
+        "nakshatra": { "index": 3, "endsUtc": "1981-08-23T19:59:02.693Z" },
+        "yoga": { "index": 13, "endsUtc": "1981-08-24T06:06:28.778Z" },
+        "yogaName": "Harshana",
+        "karana": { "halfTithi": 48, "name": "Gara", "endsUtc": "1981-08-23T22:59:21.249Z" },
+        "sunriseUtc": "1981-08-23T00:24:25.051Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1981-08-23T13:22:43.755Z",
+        "nextSunriseUtc": "1981-08-24T00:24:56.301Z"
+      }
+    }
+  ]
 }

@@ -127,6 +127,14 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.(dependsOnTime|alternative)$/, ['text']],
   [/^label\.unevaluated$/, ['count', 'code']],
   [timingId('none'), []],
+  [/^label\.placements\.group$/, ['module']],
+  [/^label\.placements\.source$/, ['text', 'locator', 'checked']],
+  [/^label\.placement\.(tithi|yoga|karana)$/, ['name']],
+  [/^label\.placement\.grahaInSign$/, ['Graha', 'sign']],
+  [/^label\.placement\.grahaInHouse$/, ['Graha', 'house']],
+  [/^label\.placement\.lordInHouse$/, ['lordOf', 'placedIn']],
+  [/^label\.placement\.striSpouse$/, ['Graha']],
+  [/^(panchang-birth|graha-in-sign|graha-in-house|lord-in-house|stri-jataka)\./, []],
   [/^(popular\.label|label\.)/, []],
 ];
 
@@ -385,7 +393,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r6');
+    expect(cat.contentVersion).toBe('en@0.4.1-r7');
   });
 });
 

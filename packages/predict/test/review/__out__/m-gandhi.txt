@@ -407,4 +407,81 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the first house from your lagna, the fourth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna, the Moon and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it and the aspect of Jupiter set it aside (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 1890-01-01.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Ekadashi. Ekadashi, the eleventh lunar day, is read as inclining you to worship, vows and giving. You tend to be clear-hearted and capable, though quick anger is a tendency to meet.
+- Nithya yoga of your birth: Sadhya. Sadhya is read as making you modest and clever, capable in your own work. You tend to win over rivals and finish what you begin.
+- Half lunar day (karana) of your birth: Balava. Balava is read as giving courage and charm, with a gift for poetry. You tend to be generous and clear-minded, with skill in crafts.
+
+### Planets in signs
+- The Sun in Virgo. With the Sun in Virgo, you tend to be skilled in writing and painting, in mathematics, and in the ways of the world.
+- The Moon in Cancer. With the Moon in Cancer, you tend to be won over by kind words and to keep loyal friends. Your wealth may wax and wane like the Moon, and you may own several properties.
+- Mars in Libra. With Mars in Libra, you tend to take care over your appearance and to enjoy magic and conjuring. You may be slow to take advice from friends.
+- Mercury in Libra. With Mercury in Libra, you tend to teach, to work steadily at earning and to give generously. You honour your teachers, and you may have many children.
+- Jupiter in Aries. With Jupiter in Aries, you tend to be generous and patient, and you may lead others and gain great wealth and renown. Family life may be happy, with good people around you.
+- Venus in Libra. With Venus in Libra, you tend to gain wealth through your own ability and intelligence. You may be fearless and well known, valued by those in power and by your relatives.
+- Saturn in Scorpio. With Saturn in Scorpio, you may meet harsh dealings and times of restriction, and work may hold little interest. Kindness toward others may take effort.
+
+### Planets in houses
+- The Sun in your twelfth house. The Sun here is read as strained ties with your father, and money and children that are slower to come.
+- The Moon in your tenth house. The Moon here is read as good deeds and a readiness to help people of good character.
+- Mars in your first house. Mars here is read as a bold and daring nature with a hard edge toward others.
+- Mercury in your first house. Mercury here is read as sweet and clever speech and a sharp mind, learned in many subjects.
+- Jupiter in your seventh house. Jupiter here is read as a spouse from a learned or devout family.
+- Venus in your first house. Venus here is read as good health and good looks, with a happy life.
+- Saturn in your second house. Saturn here is read as early money strain and a wayward course, with comfort and wealth coming later in a distant land.
+- Rahu in your tenth house. Rahu here is read as fame and fearlessness, with work in other people's affairs and few children.
+- Ketu in your fourth house. Ketu here is read as land, vehicles and comfort that are hard to keep, and a life away from your homeland.
+
+### House rulers
+- The ruler of your first house in your first house. You tend to enjoy bodily comfort and to rely on your own strength and effort. A spirited mind goes with a restless streak.
+- The ruler of your second house in your first house. You tend to have children and wealth. You may be blunt with family and drawn into other people's affairs.
+- The ruler of your third house in your seventh house. You may find work in public or government service. Early years may be harder, and later life tends to be happier.
+- The ruler of your fourth house in your second house. You tend to enjoy life's pleasures and to have wealth and family around you. You are read as brave and shrewd, and held in respect.
+- The ruler of your fifth house in your second house. You tend to have several children and good wealth. You are read as a support to your family, with a good name.
+- The ruler of your sixth house in your seventh house. Married life may ask more patience. You tend to be well known and brave, with good wealth and self-respect.
+- The ruler of your seventh house in your first house. You tend to be clever but impatient. Your health may need some care.
+- The ruler of your eighth house in your first house. You may be inclined to question religious teachers and received belief.
+- The ruler of your ninth house in your first house. You tend to be fortunate and of good character, honoured by those in authority. You are read as learned and pleasing in looks, and respected by the public.
+- The ruler of your tenth house in your tenth house. You tend to be skilled in your work and content in it. You are read as brave and truthful, with respect for your teachers.
+- The ruler of your eleventh house in your twelfth house. Money tends to go on good causes. You may mix freely with people from outside your own circle.
+- The ruler of your twelfth house in your first house. Spending may run ahead of you, and wealth and learning may come slowly. Your health may need looking after.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Ekadashi: Jatakabharanam tithiphala 11
+- Nithya yoga of your birth: Sadhya: Jatakabharanam yogaphala 22
+- Half lunar day (karana) of your birth: Balava: Jatakabharanam karanaphala 2
+- The Sun in Virgo: Brihat Jataka 18.2
+- The Moon in Cancer: Brihat Jataka 17.4
+- Mars in Libra: Brihat Jataka 18.5
+- Mercury in Libra: Brihat Jataka 18.8
+- Jupiter in Aries: Brihat Jataka 18.12
+- Venus in Libra: Brihat Jataka 18.14
+- Saturn in Scorpio: Brihat Jataka 18.17
+- The Sun in your twelfth house: Phaladipika 8.4
+- The Moon in your tenth house: Phaladipika 8.7
+- Mars in your first house: Phaladipika 8.8
+- Mercury in your first house: Phaladipika 8.11
+- Jupiter in your seventh house: BPHS 18.8
+- Venus in your first house: Phaladipika 8.17
+- Saturn in your second house: Phaladipika 8.21
+- Rahu in your tenth house: Phaladipika 8.27
+- Ketu in your fourth house: Phaladipika 8.29
+- The ruler of your first house in your first house: BPHS 24.1
+- The ruler of your second house in your first house: BPHS 24.13
+- The ruler of your third house in your seventh house: BPHS 24.31
+- The ruler of your fourth house in your second house: BPHS 24.38
+- The ruler of your fifth house in your second house: BPHS 24.50
+- The ruler of your sixth house in your seventh house: BPHS 24.67
+- The ruler of your seventh house in your first house: BPHS 24.73
+- The ruler of your eighth house in your first house: BPHS 24.85
+- The ruler of your ninth house in your first house: BPHS 24.97
+- The ruler of your tenth house in your tenth house: BPHS 24.118
+- The ruler of your eleventh house in your twelfth house: BPHS 24.132
+- The ruler of your twelfth house in your first house: BPHS 24.133
+
+Content en@0.4.1-r7; as of 1890-01-01.

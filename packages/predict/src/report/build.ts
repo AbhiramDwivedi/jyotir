@@ -4,7 +4,7 @@
  * AssembledReport. It is a superset of contracts.ts `Report`, so it can be
  * used wherever a Report is expected.
  */
-import { NORTH_INDIAN_V1 } from '@jyotir/engine';
+import { NORTH_INDIAN_V1, SIGNS, YOGA_NAMES } from '@jyotir/engine';
 import type {
   ConventionProfile,
   Diagnostic,
@@ -27,7 +27,14 @@ import type { DomainSpec } from '../domain/spec.js';
 import { DOMAIN_SPECS } from '../domain/registry.js';
 import type { DomainFamilyVerdict, SegmentEvaluation } from '../domain/evaluate.js';
 import { countedUnderKey, evaluateDomain } from '../domain/evaluate.js';
-import { snapshotAt } from '../facts/segments.js';
+import { describeChart, DESCRIPTIVE_MODULES } from '../descriptive/index.js';
+import type {
+  DescriptiveEntry,
+  DescriptiveModule,
+  DescriptiveReadings,
+  DescriptiveSource,
+} from '../descriptive/index.js';
+import { segmentFacts, snapshotAt } from '../facts/segments.js';
 import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import type { PopularMangal } from '../popular/mangal.js';
@@ -42,7 +49,9 @@ import type { Args, Catalog, ContentLocale, Text } from './content.js';
 import { catalog, glossary, render, renderImpact, termUses } from './content.js';
 import { familyLineOrder } from './order.js';
 
-export type ReportFacts = FactsSource & Pick<Facts, 'dasha' | 'provenance'>;
+export type ReportFacts = FactsSource &
+  Pick<Facts, 'dasha' | 'provenance'> &
+  Partial<Pick<Facts, 'panchang'>>;
 
 export interface ReportOptions {
   /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
@@ -187,11 +196,46 @@ export interface PopularBlock {
   readonly impact: Text;
 }
 
+/** One descriptive reading (group D): where it is in the chart, what the text says, its verse. */
+export interface PlacementReading {
+  readonly id: string;
+  /** The placement in plain words ("Mars in your tenth house"); the text itself does not name it. */
+  readonly placement: Text;
+  readonly text: Text;
+  /** Technical layer: the verse, as the yogas show theirs. */
+  readonly source: DescriptiveSource;
+  readonly sourceText: Text;
+}
+
+export interface PlacementGroup {
+  readonly module: DescriptiveModule;
+  readonly title: Text;
+  readonly readings: readonly PlacementReading[];
+}
+
+/**
+ * "Your placements": the descriptive readings, one group per module in DESCRIPTIVE_MODULES
+ * order (empty groups left out). A reading that does not hold over the whole birth-time window
+ * is left out, and `timeNote` says so.
+ */
+export interface PlacementsReport {
+  readonly title: Text;
+  readonly intro: Text;
+  readonly groups: readonly PlacementGroup[];
+  /** label.careNote.health, once, when any reading here mentions health. */
+  readonly careNote?: Text;
+  /** Some readings differ over the birth-time window and are left out. */
+  readonly timeNote?: Text;
+  /** No lagna (birth time unknown): the house and house-ruler readings are absent. */
+  readonly timeNeeded?: Text;
+}
+
 export interface AssembledReport extends Report {
   readonly locale: ContentLocale;
   readonly domains: readonly DomainReport[];
   readonly timing: readonly TimingReport[];
   readonly popularBlock: PopularBlock;
+  readonly placements: PlacementsReport;
   /**
    * Ids of the glossary entries (content/<locale>/glossary.json) the report's text uses, in
    * glossary order: the union of every Text.terms.
@@ -1132,6 +1176,117 @@ function frameList(frames: readonly string[], and: string): string {
   );
 }
 
+const TITHI_NAMES: Readonly<Record<string, string>> = {
+  '1': 'Pratipada',
+  '2': 'Dvitiya',
+  '3': 'Tritiya',
+  '4': 'Chaturthi',
+  '5': 'Panchami',
+  '6': 'Shashthi',
+  '7': 'Saptami',
+  '8': 'Ashtami',
+  '9': 'Navami',
+  '10': 'Dashami',
+  '11': 'Ekadashi',
+  '12': 'Dvadashi',
+  '13': 'Trayodashi',
+  '14': 'Chaturdashi',
+  '15': 'Purnima',
+  '30': 'Amavasya',
+};
+
+const titleCase = (k: string): string => k.charAt(0).toUpperCase() + k.slice(1);
+const signName = (k: string): string => SIGNS.find((s) => s.toLowerCase() === k) ?? titleCase(k);
+
+/** The placement of an entry in plain words, from its id (the ids name the placement). */
+function placementText(cat: Catalog, module: DescriptiveModule, id: string): Text {
+  const [, a = '', b = ''] = id.split('.');
+  const graha = (k: string): string => capitalise(grahaName(titleCase(k)));
+  switch (module) {
+    case 'panchangBirth': {
+      if (a === 'tithi') return render(cat, 'label.placement.tithi', { name: TITHI_NAMES[b] ?? b });
+      if (a === 'yoga') {
+        const name = YOGA_NAMES.find((y) => y.toLowerCase() === b) ?? titleCase(b);
+        return render(cat, 'label.placement.yoga', { name });
+      }
+      return render(cat, 'label.placement.karana', { name: titleCase(b) });
+    }
+    case 'grahaInSign':
+      return render(cat, 'label.placement.grahaInSign', { Graha: graha(a), sign: signName(b) });
+    case 'grahaInHouse':
+      return render(cat, 'label.placement.grahaInHouse', {
+        Graha: graha(a),
+        house: ordinal(Number(b)),
+      });
+    case 'lordInHouse':
+      return render(cat, 'label.placement.lordInHouse', {
+        lordOf: ordinal(Number(a)),
+        placedIn: ordinal(Number(b)),
+      });
+    case 'striJataka':
+      return a === 'spouse'
+        ? render(cat, 'label.placement.striSpouse', { Graha: graha(b) })
+        : render(cat, `label.placement.stri.${a}.${b}`);
+  }
+}
+
+/** Health is mentioned in the reading's text: the section then carries the health care note. */
+const MENTIONS_HEALTH = /\bhealth\b/i;
+
+/**
+ * The descriptive readings over the birth-time window: describeChart on every segment, keeping
+ * the readings every segment gives (in the stated instant's order).
+ */
+export function placementsReport(
+  cat: Catalog,
+  facts: ReportFacts,
+  gender: ReportOptions['gender'],
+  statedMs: number,
+): PlacementsReport {
+  const opts = { gender };
+  const stated = describeChart(facts, factsView(snapshotAt(facts, statedMs)), opts);
+  const all: DescriptiveReadings[] = segmentFacts(facts).map((s) =>
+    describeChart(facts, factsView(s.value), opts),
+  );
+  let dropped = false;
+  const groups: PlacementGroup[] = [];
+  for (const module of DESCRIPTIVE_MODULES) {
+    const entries: readonly DescriptiveEntry[] = stated[module];
+    const everywhere = (e: DescriptiveEntry): boolean =>
+      all.every((r) => (r[module] as readonly DescriptiveEntry[]).some((x) => x.id === e.id));
+    const kept = entries.filter(everywhere);
+    if (kept.length < entries.length || all.some((r) => r[module].length > kept.length))
+      dropped = true;
+    if (kept.length === 0) continue;
+    groups.push({
+      module,
+      title: render(cat, 'label.placements.group', { module }),
+      readings: kept.map((e) => ({
+        id: e.id,
+        placement: placementText(cat, module, e.id),
+        text: render(cat, e.id),
+        source: e.source,
+        sourceText: render(cat, 'label.placements.source', {
+          text: e.source.text,
+          locator: e.source.locator,
+          checked: e.source.locatorChecked ? 'yes' : 'no',
+        }),
+      })),
+    });
+  }
+  const health = groups.some((g) => g.readings.some((r) => MENTIONS_HEALTH.test(r.text.text)));
+  return {
+    title: render(cat, 'label.placements.title'),
+    intro: render(cat, 'label.placements.intro'),
+    groups,
+    ...(health ? { careNote: render(cat, 'label.careNote.health') } : {}),
+    ...(dropped ? { timeNote: render(cat, 'label.placements.timeNote') } : {}),
+    ...(facts.lagnaFrame === undefined
+      ? { timeNeeded: render(cat, 'label.placements.timeNeeded') }
+      : {}),
+  };
+}
+
 /**
  * The popular-tradition block (M9): the houses counted, and the classical state with its reason;
  * when no point has it, the neutral popular.mangal.absent ('absent', or the lagna not known).
@@ -1730,6 +1885,7 @@ export function buildReport(
       timing: timingReports,
       popular: mangal.match ? [mangal.match] : [],
       popularBlock,
+      placements: placementsReport(cat, facts, options.gender, statedMs),
       glossary: usedGlossary(contentLocale, glossedDomains, timingReports, popularBlock),
       diagnostics,
     },

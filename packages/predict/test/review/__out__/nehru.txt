@@ -314,4 +314,79 @@ By the classical rule you do not have mangal dosha. The popular method, which co
 ▸ How this is worked out
 Mars is in the third house from your lagna, the third from your Moon and the twelfth from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 1910-01-01.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Saptami. Saptami, the seventh lunar day, is read as giving wisdom and a sense of merit, with a devotional turn of mind. You tend to overcome rivals, though you may be drawn to what belongs to others.
+- Nithya yoga of your birth: Shukla. Shukla is read as giving self-control and a truthful voice, with success in debate. You tend to be respected and prosperous.
+- Half lunar day (karana) of your birth: Vishti. Vishti, also called Bhadra, is read as giving strength and a quick, restless nature. You tend to overcome rivals, though a hard streak and too much sleep are tendencies to meet.
+
+### Planets in signs
+- The Sun in Scorpio. With the Sun in Scorpio, you tend to be fierce and to start work without much thought. You may become well versed in arms, and earnings may slip away.
+- The Moon in Cancer. With the Moon in Cancer, you tend to be won over by kind words and to keep loyal friends. Your wealth may wax and wane like the Moon, and you may own several properties.
+- Mars in Virgo. With Mars in Virgo, you tend to be fearless and helpful to others, with a bright presence and skill in music and contests. Close friends may be few.
+- Mercury in Libra. With Mercury in Libra, you tend to teach, to work steadily at earning and to give generously. You honour your teachers, and you may have many children.
+- Jupiter in Sagittarius. With Jupiter in Sagittarius, you tend to rise to high office as a leader or an adviser. Otherwise great wealth may come to you.
+- Venus in Libra. With Venus in Libra, you tend to gain wealth through your own ability and intelligence. You may be fearless and well known, valued by those in power and by your relatives.
+- Saturn in Leo. With Saturn in Leo, you may carry heavy burdens and meet sorrow, and respect may be slow to come. Children may be few.
+
+### Planets in houses
+- The Sun in your fifth house. The Sun here is read as a sharp intelligence and a liking for travel through wild country. Comfort, money and children may ask more patience.
+- The Moon in your first house. A waxing Moon here is read as a sturdy constitution, courage and wealth. A waning Moon is read as asking more care in these same matters.
+- Mars in your third house. Mars here is read as courage, good qualities and wealth, with contentment, though brothers may be few.
+- Mercury in your fourth house. Mercury here is read as learning and witty speech, with friends, land, wealth and comfort.
+- Jupiter in your sixth house. Jupiter here is read as success over rivals and skill with mantras, though low drive and slights may follow.
+- Venus in your fourth house. Venus here is read as good vehicles and a good home, with fine clothes, jewels and scents.
+- Saturn in your second house. Saturn here is read as early money strain and a wayward course, with comfort and wealth coming later in a distant land.
+- Rahu in your twelfth house. Rahu here is read as heavy spending and a pull toward hidden wrongdoing.
+- Ketu in your sixth house. Ketu here is read as generosity and fine qualities, with lasting fame, firm authority and success over rivals.
+
+### House rulers
+- The ruler of your first house in your first house. You tend to enjoy bodily comfort and to rely on your own strength and effort. A spirited mind goes with a restless streak.
+- The ruler of your second house in your fifth house. Wealth tends to come to you, and your children are read as careful earners and savers too.
+- The ruler of your third house in your fourth house. You tend to be content and well-off, with a sharp mind. Married life may ask for patience.
+- The ruler of your fourth house in your fourth house. You may serve as an adviser or counsellor, with wealth of many kinds. Skill and good conduct are read as yours, and respect tends to follow.
+- The ruler of your fifth house in your third house. You tend to be fond of your brothers and sisters and devoted to your own work. You may be sparing with money, and sharp with others.
+- The ruler of your sixth house in your sixth house. Relatives may be at odds with you, while friendships outside the family tend to thrive. Happiness and wealth are read as moderate.
+- The ruler of your seventh house in your second house. Wealth may come to you through your spouse. You are inclined to put things off.
+- The ruler of your eighth house in your second house. Savings may build slowly, and money once lost tends to be hard to recover.
+- The ruler of your ninth house in your sixth house. Fortune may come in smaller measure, and ties with maternal uncles may give less joy. Opposition from rivals may ask for resilience.
+- The ruler of your tenth house in your third house. Brothers and sisters and those who work with you tend to bring happiness. You are read as brave and well spoken, and devoted to truth.
+- The ruler of your eleventh house in your fourth house. Gains may come through your mother's family. Pilgrimage may draw you, and home and land are read as sources of happiness.
+- The ruler of your twelfth house in your fourth house. Your mother's care may give less ease. Land, vehicles and property may bring steady costs.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Saptami: Jatakabharanam tithiphala 7
+- Nithya yoga of your birth: Shukla: Jatakabharanam yogaphala 24
+- Half lunar day (karana) of your birth: Vishti: Jatakabharanam karanaphala 7
+- The Sun in Scorpio: Brihat Jataka 18.3
+- The Moon in Cancer: Brihat Jataka 17.4
+- Mars in Virgo: Brihat Jataka 18.6
+- Mercury in Libra: Brihat Jataka 18.8
+- Jupiter in Sagittarius: Brihat Jataka 18.13
+- Venus in Libra: Brihat Jataka 18.14
+- Saturn in Leo: Brihat Jataka 18.18
+- The Sun in your fifth house: Phaladipika 8.3
+- The Moon in your first house: Phaladipika 8.5
+- Mars in your third house: Phaladipika 8.8
+- Mercury in your fourth house: Phaladipika 8.11
+- Jupiter in your sixth house: Phaladipika 8.15
+- Venus in your fourth house: Phaladipika 8.17
+- Saturn in your second house: Phaladipika 8.21
+- Rahu in your twelfth house: Phaladipika 8.27
+- Ketu in your sixth house: Phaladipika 8.30
+- The ruler of your first house in your first house: BPHS 24.1
+- The ruler of your second house in your fifth house: BPHS 24.17
+- The ruler of your third house in your fourth house: BPHS 24.28
+- The ruler of your fourth house in your fourth house: BPHS 24.40
+- The ruler of your fifth house in your third house: BPHS 24.51
+- The ruler of your sixth house in your sixth house: BPHS 24.66
+- The ruler of your seventh house in your second house: BPHS 24.74
+- The ruler of your eighth house in your second house: BPHS 24.86
+- The ruler of your ninth house in your sixth house: BPHS 24.102
+- The ruler of your tenth house in your third house: BPHS 24.111
+- The ruler of your eleventh house in your fourth house: BPHS 24.124
+- The ruler of your twelfth house in your fourth house: BPHS 24.136
+
+Content en@0.4.1-r7; as of 1910-01-01.

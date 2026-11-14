@@ -26,6 +26,11 @@ import enChildrenRows from '../../content/en/children/rows.json';
 import enChildrenRules from '../../content/en/children/rules.json';
 import enRows from '../../content/en/rows.json';
 import enRules from '../../content/en/rules.json';
+import enGrahaInHouse from '../../content/en/descriptive/graha-in-house.json';
+import enGrahaInSign from '../../content/en/descriptive/graha-in-sign.json';
+import enLordInHouse from '../../content/en/descriptive/lord-in-house.json';
+import enPanchangBirth from '../../content/en/descriptive/panchang-birth.json';
+import enStriJataka from '../../content/en/descriptive/stri-jataka.json';
 
 export type ContentLocale = 'en';
 
@@ -55,6 +60,28 @@ export interface GlossaryFile {
   }[];
 }
 
+/**
+ * A descriptive module's text file (content/<locale>/descriptive/<module>.json) is a flat map
+ * of entry id to text; it joins the catalogue as draft entries with no sourceRefs, since each
+ * entry's verse is on its DescriptiveEntry (src/descriptive/).
+ */
+function descriptiveFile(
+  locale: ContentLocale,
+  kind: string,
+  texts: Readonly<Record<string, string>>,
+): CatalogFile {
+  return {
+    locale,
+    kind: `descriptive/${kind}`,
+    entries: Object.entries(texts).map(([id, text]) => ({
+      id,
+      text,
+      status: 'draft',
+      sourceRefs: [],
+    })),
+  };
+}
+
 export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[]>> = {
   en: [
     enRows,
@@ -77,6 +104,11 @@ export const CONTENT_FILES: Readonly<Record<ContentLocale, readonly CatalogFile[
     enEducationRows,
     enEducationRules,
     enEducationReport,
+    descriptiveFile('en', 'panchang-birth', enPanchangBirth),
+    descriptiveFile('en', 'graha-in-sign', enGrahaInSign),
+    descriptiveFile('en', 'graha-in-house', enGrahaInHouse),
+    descriptiveFile('en', 'lord-in-house', enLordInHouse),
+    descriptiveFile('en', 'stri-jataka', enStriJataka),
   ],
 };
 

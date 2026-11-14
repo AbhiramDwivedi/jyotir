@@ -325,4 +325,91 @@ By the classical rule, the mangal dosha in your chart is set aside. The popular 
 ▸ How this is worked out
 Mars is in the twelfth house from your lagna, the fifth from your Moon and the first from Venus. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from the lagna and Venus. Counted from three points, most charts have it from at least one. Parashara counts from the lagna only; Mars is in such a house from it, but Venus beside it sets it aside (BPHS 80.47).
 
-Content en@0.4.1-r6; as of 2026-10-20.
+## Your placements
+What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.
+
+A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
+
+### The day of your birth
+- Lunar day (tithi) of your birth: Chaturthi. Chaturthi, the fourth lunar day, is read as giving boldness and skill in contests. Debt, a tight grip on money and a love of argument are tendencies to meet.
+- Nithya yoga of your birth: Priti. Priti is read as making you a good speaker with a generous, cheerful manner. You tend to enjoy good company and care for right conduct.
+- Half lunar day (karana) of your birth: Bava. Born in Bava, you are read as kind and discerning, quick in action and fortunate. Varied wealth tends to come your way.
+
+### Planets in signs
+- The Sun in Gemini. With the Sun in Gemini, you tend to be learned in language and grammar, with a bent for astrology. Wealth may come along with learning.
+- The Moon in Capricorn. With the Moon in Capricorn, you tend to be devoted to your family and quick to grasp what is said. You may be slow at work, careful with money and fond of roaming.
+- Mars in Taurus. With Mars in Taurus, you tend to take care over your appearance and to enjoy magic and conjuring. You may be slow to take advice from friends.
+- Mercury in Gemini. With Mercury in Gemini, you tend to be learned in the sciences and the arts, sweet in speech and inclined to boast. You may live in comfort.
+- Jupiter in Sagittarius. With Jupiter in Sagittarius, you tend to rise to high office as a leader or an adviser. Otherwise great wealth may come to you.
+- Venus in Taurus. With Venus in Taurus, you tend to gain wealth through your own ability and intelligence. You may be fearless and well known, valued by those in power and by your relatives.
+- Saturn in Pisces. With Saturn in Pisces, you tend to be a trusted officer close to those in power. Good children, a good spouse and sound wealth may be yours. You may lead in a town, village or army.
+
+### Planets in houses
+- The Sun in your first house. The Sun here is read as a proud and brave nature, quick to anger and impatient with slow work. You are often tall and lean in build.
+- The Moon in your eighth house. The classical reading of the Moon here speaks only of matters this report leaves out, so no result is drawn from it.
+- Mars in your twelfth house. Mars here is read as a harsh streak and a habit of speaking ill of others. Married life may ask more patience.
+- Mercury in your first house. Mercury here is read as sweet and clever speech and a sharp mind, learned in many subjects.
+- Jupiter in your seventh house. Jupiter here is read as a spouse from a learned or devout family.
+- Venus in your twelfth house. Venus here is read as pleasure, wealth and splendour.
+- Saturn in your tenth house. Saturn here is read as a high post, even a ministry, with courage, wealth and renown, and a fit for work on the land.
+- Rahu in your fourth house. Rahu here is read as friends and passing happiness, though poor judgement may bring sorrow to those around you.
+- Ketu in your tenth house. Ketu here is read as energy, boldness and wide renown, though good works may meet obstacles.
+
+### House rulers
+- The ruler of your first house in your first house. You tend to enjoy bodily comfort and to rely on your own strength and effort. A spirited mind goes with a restless streak.
+- The ruler of your second house in your eighth house. Land and wealth tend to come to you in plenty. Married life and ties with older siblings may ask more patience.
+- The ruler of your third house in your first house. You tend to build your wealth by your own effort. You are read as brave and quick-witted, with a knack for service, even without formal schooling.
+- The ruler of your fourth house in your first house. You tend to be learned and of good character. Land, vehicles and your mother's care are read as sources of happiness.
+- The ruler of your fifth house in your twelfth house. Joy from children may come less easily, and a child may come into your life through adoption.
+- The ruler of your sixth house in your twelfth house. Money may go on indulgence, so spending asks for care. You may find yourself at odds with learned people.
+- The ruler of your seventh house in your seventh house. Married life tends to bring you happiness. You are read as brave and discerning, with a clear mind. Your health may need some care.
+- The ruler of your eighth house in your tenth house. Ties with your father may give less support, and steady work may be harder to find. You may be quick to find fault with others.
+- The ruler of your ninth house in your tenth house. You may rise to high standing, as a leader, adviser or commander. You are read as of good character and respected by the public.
+- The ruler of your tenth house in your seventh house. Married life tends to bring happiness. You are read as high-minded and well spoken, devoted to truth and duty.
+- The ruler of your eleventh house in your twelfth house. Money tends to go on good causes. You may mix freely with people from outside your own circle.
+- The ruler of your twelfth house in your twelfth house. Spending may run high, and bodily comfort may be harder to keep, so look after your health. A quick temper may need care.
+
+### Readings for a woman’s chart
+- Your rising sign and your Moon in signs of different kinds, one odd and one even. One of the Moon and the sign rising at your birth falls in an odd sign, the other in an even one. Your temperament blends both readings, and the stronger of the two leads.
+- Mercury rules your seventh house, or the seventh house of your navamsa. Mercury rules your marriage sign. This is linked with a learned spouse, skilled in the arts and sound in judgement.
+- Jupiter rules your seventh house, or the seventh house of your navamsa. Jupiter rules your marriage sign. This is linked with a spouse of many good qualities who shows real self-control.
+- Only benefics in your seventh house. Only gentle planets occupy your marriage sign. This is read as support for a steady and lasting married life.
+
+▸ Sources
+- Lunar day (tithi) of your birth: Chaturthi: Jatakabharanam tithiphala 4
+- Nithya yoga of your birth: Priti: Jatakabharanam yogaphala 2
+- Half lunar day (karana) of your birth: Bava: Jatakabharanam karanaphala 1
+- The Sun in Gemini: Brihat Jataka 18.2
+- The Moon in Capricorn: Brihat Jataka 17.10
+- Mars in Taurus: Brihat Jataka 18.5
+- Mercury in Gemini: Brihat Jataka 18.9
+- Jupiter in Sagittarius: Brihat Jataka 18.13
+- Venus in Taurus: Brihat Jataka 18.14
+- Saturn in Pisces: Brihat Jataka 18.19
+- The Sun in your first house: Phaladipika 8.1
+- The Moon in your eighth house: Phaladipika 8.7
+- Mars in your twelfth house: Phaladipika 8.10
+- Mercury in your first house: Phaladipika 8.11
+- Jupiter in your seventh house: BPHS 18.8
+- Venus in your twelfth house: Phaladipika 8.19
+- Saturn in your tenth house: Phaladipika 8.24
+- Rahu in your fourth house: Phaladipika 8.25
+- Ketu in your tenth house: Phaladipika 8.32
+- The ruler of your first house in your first house: BPHS 24.1
+- The ruler of your second house in your eighth house: BPHS 24.20
+- The ruler of your third house in your first house: BPHS 24.25
+- The ruler of your fourth house in your first house: BPHS 24.37
+- The ruler of your fifth house in your twelfth house: BPHS 24.60
+- The ruler of your sixth house in your twelfth house: BPHS 24.72
+- The ruler of your seventh house in your seventh house: BPHS 24.79
+- The ruler of your eighth house in your tenth house: BPHS 24.94
+- The ruler of your ninth house in your tenth house: BPHS 24.106
+- The ruler of your tenth house in your seventh house: BPHS 24.115
+- The ruler of your eleventh house in your twelfth house: BPHS 24.132
+- The ruler of your twelfth house in your twelfth house: BPHS 24.144
+- Your rising sign and your Moon in signs of different kinds, one odd and one even: BPHS 80.7
+- Mercury rules your seventh house, or the seventh house of your navamsa: BPHS 80.22
+- Jupiter rules your seventh house, or the seventh house of your navamsa: BPHS 80.23
+- Only benefics in your seventh house: BPHS 80.19
+
+Content en@0.4.1-r7; as of 2026-10-20.

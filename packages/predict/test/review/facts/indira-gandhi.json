@@ -1950,5 +1950,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1917-11-19T17:41:00Z",
+      "toUtc": "1917-11-19T17:41:00Z",
+      "value": {
+        "tithi": { "index": 6, "paksha": "shukla", "endsUtc": "1917-11-20T13:19:45.263Z" },
+        "tithiName": "Shashthi",
+        "vara": "Monday",
+        "nakshatra": { "index": 20, "endsUtc": "1917-11-20T01:19:55.094Z" },
+        "yoga": { "index": 9, "endsUtc": "1917-11-19T23:32:05.404Z" },
+        "yogaName": "Ganda",
+        "karana": { "halfTithi": 11, "name": "Kaulava", "endsUtc": "1917-11-20T02:09:58.071Z" },
+        "sunriseUtc": "1917-11-19T00:52:19.981Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1917-11-19T11:43:20.465Z",
+        "nextSunriseUtc": "1917-11-20T00:53:03.473Z"
+      }
+    }
+  ]
 }

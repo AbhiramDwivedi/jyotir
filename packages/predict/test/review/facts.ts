@@ -22,6 +22,7 @@ export const REPORT_FACT_KEYS = [
   'paksha',
   'dasha',
   'strength',
+  'panchang',
 ] as const;
 
 export function reviewFacts(id: string): ReportFacts {

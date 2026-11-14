@@ -1966,5 +1966,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1996-07-04T00:06:00Z",
+      "toUtc": "1996-07-04T00:06:00Z",
+      "value": {
+        "tithi": { "index": 19, "paksha": "krishna", "endsUtc": "1996-07-04T13:28:31.802Z" },
+        "tithiName": "Chaturthi",
+        "vara": "Thursday",
+        "nakshatra": { "index": 22, "endsUtc": "1996-07-04T12:53:19.470Z" },
+        "yoga": { "index": 1, "endsUtc": "1996-07-04T14:25:27.291Z" },
+        "yogaName": "Priti",
+        "karana": { "halfTithi": 37, "name": "Bava", "endsUtc": "1996-07-04T03:01:38.840Z" },
+        "sunriseUtc": "1996-07-03T23:58:07.391Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1996-07-04T13:52:50.051Z",
+        "nextSunriseUtc": "1996-07-04T23:58:32.507Z"
+      }
+    }
+  ]
 }

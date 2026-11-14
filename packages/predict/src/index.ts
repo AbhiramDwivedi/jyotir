@@ -40,6 +40,7 @@ export { WEALTH_TIMING, wealthTiming } from './timing/wealth.js';
 export { HEALTH_RULES } from './rules/health/catalog.js';
 export { HEALTH_TIMING } from './timing/health.js';
 export * from './popular/mangal.js';
+export * from './descriptive/index.js';
 export * from './report/content.js';
 export * from './report/build.js';
 export * from './report/render-text.js';

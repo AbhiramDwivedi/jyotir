@@ -1945,5 +1945,24 @@
         }
       }
     ]
-  }
+  },
+  "panchang": [
+    {
+      "fromUtc": "1869-10-02T02:33:36Z",
+      "toUtc": "1869-10-02T02:33:36Z",
+      "value": {
+        "tithi": { "index": 26, "paksha": "krishna", "endsUtc": "1869-10-02T04:15:42.746Z" },
+        "tithiName": "Ekadashi",
+        "vara": "Saturday",
+        "nakshatra": { "index": 8, "endsUtc": "1869-10-02T05:58:49.507Z" },
+        "yoga": { "index": 21, "endsUtc": "1869-10-02T15:41:40.911Z" },
+        "yogaName": "Sadhya",
+        "karana": { "halfTithi": 52, "name": "Balava", "endsUtc": "1869-10-02T04:15:42.746Z" },
+        "sunriseUtc": "1869-10-02T01:13:02.774Z",
+        "sunriseDefinition": "upper-limb-refracted",
+        "sunsetUtc": "1869-10-02T13:08:30.274Z",
+        "nextSunriseUtc": "1869-10-03T01:13:21.120Z"
+      }
+    }
+  ]
 }
