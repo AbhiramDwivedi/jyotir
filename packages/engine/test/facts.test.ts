@@ -113,7 +113,7 @@ describe('properties', () => {
       }),
       { numRuns: 60 },
     );
-  });
+  }, 120_000); // heavy property test: the 20 s default times out under full parallel load on Windows
 });
 
 describe('computeChartFacts structure', () => {

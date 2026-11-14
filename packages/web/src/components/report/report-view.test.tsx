@@ -47,7 +47,7 @@ describe('ReportView', () => {
     expect(screen.getByText('Nadi')).toBeTruthy();
     await userEvent.setup().click(screen.getByRole('button', { name: 'South Indian' }));
     expect(document.querySelectorAll('svg[data-chart-style="south"]')).toHaveLength(4);
-  });
+  }, 120_000); // heavy render: the 20 s default times out under full parallel load on Windows
 
   it('unknown time: no lagna anywhere, houses from the Moon, uncertainty panel shown', () => {
     render(<ReportView share={UNKNOWN} facts={unknown} diagnostics={[]} />);
