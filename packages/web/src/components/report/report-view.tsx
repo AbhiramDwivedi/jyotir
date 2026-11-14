@@ -29,6 +29,7 @@ import {
   type Notice,
 } from '../../lib/report-model';
 import { LMT, type ShareV1 } from '../../lib/share-link';
+import { strengthModel } from '../../lib/strength-model';
 import { ChartView, type ChartStyle } from '../chart/chart-view';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
@@ -37,6 +38,7 @@ import { dashaCycleEnd } from '../../lib/birth-form';
 import type { Zone } from '../../lib/dasha-view';
 import { HousesTable } from './houses-table';
 import { YearSection } from './year-section';
+import { StrengthSection } from './strength-section';
 import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
@@ -294,6 +296,8 @@ export function ReportView({
         ) : null}
 
         {yogas ? <YogasSection yogas={yogas} /> : null}
+
+        <StrengthSection model={strengthModel(facts, at)} />
 
         <Card>
           <CardHeader>
