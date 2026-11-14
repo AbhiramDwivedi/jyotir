@@ -1,6 +1,12 @@
 'use client';
 
-import type { Diagnostic, FullFacts, Result, TransitReport } from '@jyotir/predict/src/api';
+import type {
+  Diagnostic,
+  FullFacts,
+  Result,
+  TransitReport,
+  YogaReport,
+} from '@jyotir/predict/src/api';
 import { NAKSHATRAS, SIGNS } from '@jyotir/predict/src/api';
 import { useState } from 'react';
 import {
@@ -31,6 +37,7 @@ import { dashaCycleEnd } from '../../lib/birth-form';
 import type { Zone } from '../../lib/dasha-view';
 import { HousesTable } from './houses-table';
 import { YearSection } from './year-section';
+import { YogasSection } from './yogas-section';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
@@ -85,6 +92,7 @@ export function ReportView({
   diagnostics,
   reading,
   transits,
+  yogas,
   extraNotices = [],
   onAsOfChange,
 }: {
@@ -95,6 +103,8 @@ export function ReportView({
   reading?: ReadingResult | undefined;
   /** The worker's transits for the as-of window (absent while a caller has only facts). */
   transits?: Result<TransitReport> | undefined;
+  /** The worker's yoga report; absent (a caller with only facts, or a failed detector) hides the section. */
+  yogas?: Result<YogaReport> | undefined;
   /** Notices from the page itself (e.g. an as-of date moved into the dasha cycle). */
   extraNotices?: readonly Notice[];
   /** Re-render the report for another as-of date (the page updates the link); no control without it. */
@@ -282,6 +292,8 @@ export function ReportView({
             </CardContent>
           </Card>
         ) : null}
+
+        {yogas ? <YogasSection yogas={yogas} /> : null}
 
         <Card>
           <CardHeader>
