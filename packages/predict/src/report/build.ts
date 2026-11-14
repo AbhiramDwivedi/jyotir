@@ -726,14 +726,44 @@ function collapseLowerRung(
 }
 
 const year = (iso: string): string => iso.slice(0, 4);
+const MONTH_ABBR = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+/** Where timing dates get day precision: the as-of year and the next, in the birth zone's offset. */
+export interface WhenDates {
+  readonly asOfMs: number;
+  readonly offsetSec: number;
+}
+
+/** "2027", or "14 Mar 2027" for an exact instant in the as-of year or the next. */
+export function whenDate(iso: string, dates: WhenDates | undefined, exact: boolean): string {
+  if (dates === undefined || !exact) return year(iso);
+  const d = new Date(Date.parse(iso) + dates.offsetSec * 1000);
+  const y = d.getUTCFullYear();
+  const asOfYear = new Date(dates.asOfMs).getUTCFullYear();
+  if (y !== asOfYear && y !== asOfYear + 1) return String(y);
+  return `${String(d.getUTCDate())} ${MONTH_ABBR[d.getUTCMonth()] ?? ''} ${String(y)}`;
+}
 /** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
-export function timingArgs(w: TimingReading): Args {
+export function timingArgs(w: TimingReading, dates?: WhenDates): Args {
   const parent = w.period.parentLords[0];
-  const start = year(w.startUtc);
-  const end = year(w.endUtc);
+  const start = whenDate(w.startUtc, dates, !w.approximate);
+  const end = whenDate(w.endUtc, dates, !w.approximate);
   return {
     level: w.period.level,
     lord: grahaName(w.period.lord),
@@ -896,6 +926,7 @@ export function whenLines(
   domain: Domain,
   lines: readonly TimingLine[],
   asOfMs: number,
+  dates?: WhenDates,
 ): WhenLine[] {
   interface Item {
     start: number;
@@ -952,8 +983,8 @@ export function whenLines(
   const next = items.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
   return items.map((x) => {
-    const start = year(new Date(x.start).toISOString());
-    const end = year(new Date(x.end).toISOString());
+    const start = whenDate(new Date(x.start).toISOString(), dates, !x.approx);
+    const end = whenDate(new Date(x.end).toISOString(), dates, !x.approx);
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
@@ -981,6 +1012,7 @@ function timingReport(
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
+  dates?: WhenDates,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
   const current = windows.filter(
@@ -998,7 +1030,7 @@ function timingReport(
     return {
       window: w,
       ...timingSource(spec, w, why.text),
-      text: render(cat, `${key}.window`, timingArgs(w)),
+      text: render(cat, `${key}.window`, timingArgs(w, dates)),
       why,
     };
   });
@@ -1008,7 +1040,7 @@ function timingReport(
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    when: whenLines(cat, spec.domain, lines, asOfMs),
+    when: whenLines(cat, spec.domain, lines, asOfMs, dates),
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
@@ -1584,6 +1616,7 @@ export function buildReport(
         t.lines.windows,
         Date.parse(asOf),
         snapshot.lagnaFrame !== undefined,
+        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec },
       ),
     )
     .map((t) => glossTiming(contentLocale, t));

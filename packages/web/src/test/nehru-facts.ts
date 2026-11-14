@@ -5,7 +5,12 @@
  */
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { createJyotishWorkerApi, type FullFacts, type Result } from '@jyotir/predict/src/api';
+import {
+  createJyotishWorkerApi,
+  type FullFacts,
+  type Result,
+  type TransitReport,
+} from '@jyotir/predict/src/api';
 import { createZoneLoader } from '@jyotir/tzdata';
 import { nodeFsFetcher } from '@jyotir/tzdata/node';
 import { loadSweFrom } from '../worker/load-swe';
@@ -51,4 +56,20 @@ export async function computeFixture(share: ShareV1 = NEHRU_SHARE): Promise<Full
   const r = await computeResult(share);
   if (!r.ok) throw new Error(JSON.stringify(r.diagnostics));
   return r.value;
+}
+
+/** Facts and the engine's transits for a share (window: 1 Jan of its as-of year, two years). */
+export async function computeWithTransits(
+  share: ShareV1 = NEHRU_SHARE,
+): Promise<{ facts: FullFacts; transits: TransitReport }> {
+  const api = createJyotishWorkerApi({
+    swe: await testSwe(),
+    loader: createZoneLoader(nodeFsFetcher()),
+  });
+  const input = toBirthInput(share);
+  const f = await api.facts(input);
+  if (!f.ok) throw new Error(JSON.stringify(f.diagnostics));
+  const t = await api.transits(input, f.value);
+  if (!t.ok) throw new Error(JSON.stringify(t.diagnostics));
+  return { facts: f.value, transits: t.value };
 }

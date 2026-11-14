@@ -1,6 +1,6 @@
 'use client';
 
-import type { Diagnostic, FullFacts } from '@jyotir/predict/src/api';
+import type { Diagnostic, FullFacts, Result, TransitReport } from '@jyotir/predict/src/api';
 import { NAKSHATRAS, SIGNS } from '@jyotir/predict/src/api';
 import { useState } from 'react';
 import {
@@ -16,6 +16,7 @@ import {
   fmtOffset,
   lagnaRow,
   notices,
+  houseRows,
   planetRows,
   segmentAt,
   utcToLocalIso,
@@ -28,7 +29,8 @@ import { Button } from '../ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui/card';
 import { dashaCycleEnd } from '../../lib/birth-form';
 import type { Zone } from '../../lib/dasha-view';
-import { DashaChanges } from './dasha-changes';
+import { HousesTable } from './houses-table';
+import { YearSection } from './year-section';
 import { DashaTimeline } from './dasha-timeline';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
@@ -82,6 +84,7 @@ export function ReportView({
   facts,
   diagnostics,
   reading,
+  transits,
   extraNotices = [],
   onAsOfChange,
 }: {
@@ -90,6 +93,8 @@ export function ReportView({
   diagnostics: readonly Diagnostic[];
   /** The readings built in the worker; absent while a caller has only facts. */
   reading?: ReadingResult | undefined;
+  /** The worker's transits for the as-of window (absent while a caller has only facts). */
+  transits?: Result<TransitReport> | undefined;
   /** Notices from the page itself (e.g. an as-of date moved into the dasha cycle). */
   extraNotices?: readonly Notice[];
   /** Re-render the report for another as-of date (the page updates the link); no control without it. */
@@ -163,6 +168,17 @@ export function ReportView({
         </Alert>
       ) : null}
 
+      <YearSection
+        periods={periodsSeg.value}
+        current={currentNow}
+        asOfIso={share.asOf}
+        zone={zone}
+        min={share.localDate}
+        max={dashaCycleEnd(share.localDate)}
+        onAsOfChange={onAsOfChange}
+        transits={transits}
+      />
+
       <section
         aria-labelledby="appendix-heading"
         className="print-section print-appendix flex flex-col gap-6"
@@ -177,16 +193,6 @@ export function ReportView({
             {t('report.method', { zone: zoneText(share, facts), utc: facts.resolved.utc })}
           </p>
         </div>
-
-        <DashaChanges
-          periods={periodsSeg.value}
-          current={currentNow}
-          asOfIso={share.asOf}
-          zone={zone}
-          min={share.localDate}
-          max={dashaCycleEnd(share.localDate)}
-          onAsOfChange={onAsOfChange}
-        />
 
         {share.timeAccuracy !== 'exact' ? (
           <UncertaintyPanel facts={facts} birthDate={share.localDate} />
@@ -224,6 +230,11 @@ export function ReportView({
             <div className="md:col-span-2 md:mx-auto md:w-1/2" data-testid="chart-D1">
               <ChartView model={chartModel(facts, 'D1', at)} style={style} moonSign={moonSign} />
             </div>
+            {facts.vargas.D7 ? (
+              <div data-testid="chart-D7">
+                <ChartView model={chartModel(facts, 'D7', at)} style={style} moonSign={moonSign} />
+              </div>
+            ) : null}
             <div data-testid="chart-D9">
               <ChartView model={chartModel(facts, 'D9', at)} style={style} moonSign={moonSign} />
             </div>
@@ -259,6 +270,18 @@ export function ReportView({
             <PlanetTable rows={planetRows(facts, at)} lagna={lagna} />
           </CardContent>
         </Card>
+
+        {lagna ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('houses.title')}</CardTitle>
+              <CardDescription>{t('houses.note')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <HousesTable rows={houseRows(facts, at)} />
+            </CardContent>
+          </Card>
+        ) : null}
 
         <Card>
           <CardHeader>

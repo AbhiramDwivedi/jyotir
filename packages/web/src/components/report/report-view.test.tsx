@@ -36,16 +36,17 @@ describe('ReportView', () => {
     expect(screen.queryByTestId('uncertainty')).toBeNull();
     expect(
       screen.getAllByRole('img').map((i) => i.getAttribute('aria-label')?.split(' chart')[0]),
-    ).toEqual(['D1 Rasi', 'D9 Navamsa', 'D10 Dasamsa']);
+    ).toEqual(['D1 Rasi', 'D7 Saptamsa', 'D9 Navamsa', 'D10 Dasamsa']);
     const table = screen.getByTestId('planet-table');
     expect(within(table).getAllByRole('row')).toHaveLength(11); // header + lagna + 9 grahas
+    expect(screen.getByTestId('houses-table').querySelectorAll('tbody tr')).toHaveLength(12);
     expect(
       screen.getByTestId('dasha-timeline').querySelectorAll('details').length,
     ).toBeGreaterThanOrEqual(9);
     expect(screen.getByText('Vara')).toBeTruthy();
     expect(screen.getByText('Nadi')).toBeTruthy();
     await userEvent.setup().click(screen.getByRole('button', { name: 'South Indian' }));
-    expect(document.querySelectorAll('svg[data-chart-style="south"]')).toHaveLength(3);
+    expect(document.querySelectorAll('svg[data-chart-style="south"]')).toHaveLength(4);
   });
 
   it('unknown time: no lagna anywhere, houses from the Moon, uncertainty panel shown', () => {
@@ -53,7 +54,7 @@ describe('ReportView', () => {
     expect(screen.getByText('Time unknown')).toBeTruthy();
     expect(screen.queryByText(/^Lagna /)).toBeNull();
     expect(screen.getAllByText('Houses counted from the Moon (birth time unknown)')).toHaveLength(
-      3,
+      4,
     );
     expect(screen.getByTestId('planet-table').querySelector('tr[data-graha="Lagna"]')).toBeNull();
     expect(screen.getByTestId('uncertainty').textContent).toMatch(

@@ -12,7 +12,7 @@ export function PlanetTable({
   const showHouse = lagna !== undefined;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[640px] border-collapse text-sm" data-testid="planet-table">
+      <table className="w-full min-w-[820px] border-collapse text-sm" data-testid="planet-table">
         <caption className="sr-only">{t('planets.caption')}</caption>
         <thead>
           <tr className="border-b border-border text-left text-muted-foreground">
@@ -29,6 +29,9 @@ export function PlanetTable({
               {t('planets.nakshatra')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
+              {t('planets.nakLord')}
+            </th>
+            <th scope="col" className="py-2 pr-3 font-medium">
               {t('planets.dignity')}
             </th>
             <th scope="col" className="py-2 pr-3 font-medium">
@@ -38,8 +41,13 @@ export function PlanetTable({
               {t('planets.combust')}
             </th>
             {showHouse ? (
-              <th scope="col" className="py-2 font-medium">
+              <th scope="col" className="py-2 pr-3 font-medium">
                 {t('planets.house')}
+              </th>
+            ) : null}
+            {showHouse ? (
+              <th scope="col" className="py-2 font-medium">
+                {t('planets.rules')}
               </th>
             ) : null}
           </tr>
@@ -56,7 +64,9 @@ export function PlanetTable({
               <td className="py-2 pr-3">—</td>
               <td className="py-2 pr-3">—</td>
               <td className="py-2 pr-3">—</td>
-              <td className="py-2">1</td>
+              <td className="py-2 pr-3">—</td>
+              <td className="py-2 pr-3">1</td>
+              <td className="py-2">—</td>
             </tr>
           ) : null}
           {rows.map((r) => (
@@ -67,10 +77,12 @@ export function PlanetTable({
               <td className="py-2 pr-3">{r.sign}</td>
               <td className="py-2 pr-3 tabular-nums">{r.degree}</td>
               <td className="py-2 pr-3">{r.nakshatra}</td>
+              <td className="py-2 pr-3">{r.nakshatraLord}</td>
               <td className="py-2 pr-3">{r.dignity}</td>
               <td className="py-2 pr-3">{r.retro ? t('planets.retroMark') : ''}</td>
               <td className="py-2 pr-3">{r.combust ? t('planets.combust') : ''}</td>
-              {showHouse ? <td className="py-2">{r.house}</td> : null}
+              {showHouse ? <td className="py-2 pr-3">{r.house}</td> : null}
+              {showHouse ? <td className="py-2">{r.rules === '' ? '—' : r.rules}</td> : null}
             </tr>
           ))}
         </tbody>
