@@ -11,24 +11,9 @@
  */
 import type { HouseNumber } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
+import type { DescriptiveEntry } from './types.js';
 
 export type LordInHouseId = `lord-in-house.${HouseNumber}.${HouseNumber}`;
-
-export interface DescriptiveSource {
-  readonly text: 'BPHS';
-  /** Chapter.verse in the Santhanam numbering of the e-text. */
-  readonly locator: string;
-  /** True only when the locator was checked against the e-text. */
-  readonly locatorChecked: boolean;
-}
-
-export interface DescriptiveEntry<Id extends string> {
-  readonly id: Id;
-  readonly source: DescriptiveSource;
-  readonly tradition: 'classical' | 'popular';
-  /** The clause of the verse left out of the text, and why. */
-  readonly omitted?: string;
-}
 
 const HOUSES: readonly HouseNumber[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 

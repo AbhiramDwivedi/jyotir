@@ -6,22 +6,7 @@
  */
 import { YOGA_NAMES } from '@jyotir/engine';
 import type { KaranaName, Panchang, Segmented } from '@jyotir/engine';
-
-/** Defined locally until the descriptive modules share one type (the integrator unifies it). */
-export interface DescriptiveSource {
-  readonly text: 'Jatakabharanam';
-  readonly locator: string;
-  /** True only for locators checked against a source in the session that wrote them. */
-  readonly locatorChecked: boolean;
-}
-
-export interface DescriptiveEntry<Id extends string> {
-  readonly id: Id;
-  readonly source: DescriptiveSource;
-  readonly tradition: 'classical' | 'popular';
-  /** A clause of the verse left out, and why. */
-  readonly omitted?: string;
-}
+import type { DescriptiveEntry, DescriptiveSource } from './types.js';
 
 /**
  * The text reads the fourteen named tithis once for both pakshas, then Purnima (15) and

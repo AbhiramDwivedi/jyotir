@@ -12,25 +12,10 @@
 import { GRAHAS } from '@jyotir/engine';
 import type { Graha, HouseNumber } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
+import type { DescriptiveEntry } from './types.js';
 
 type GrahaKey = Lowercase<Graha>;
 export type GrahaInHouseId = `graha-in-house.${GrahaKey}.${HouseNumber}`;
-
-export interface DescriptiveSource {
-  readonly text: 'BPHS' | 'Phaladipika';
-  /** Chapter.verse: BPHS in Santhanam numbering, Phaladipika in Subrahmanya Sastri's. */
-  readonly locator: string;
-  /** True only for locators checked against a source text in the session that wrote them. */
-  readonly locatorChecked: boolean;
-}
-
-export interface DescriptiveEntry<Id extends string> {
-  readonly id: Id;
-  readonly source: DescriptiveSource;
-  readonly tradition: 'classical' | 'popular';
-  /** A clause of the verse left out of the text, and why. */
-  readonly omitted?: string;
-}
 
 const LONG_LIFE = 'longevity clause omitted (STYLE.md section 2)';
 const SHORT_LIFE = 'short-life clause omitted (STYLE.md section 2)';

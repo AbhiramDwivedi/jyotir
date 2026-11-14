@@ -8,25 +8,13 @@
 import { SIGNS } from '@jyotir/engine';
 import type { SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
+import type { DescriptiveEntry } from './types.js';
 
 type Seven = 'Sun' | 'Moon' | 'Mars' | 'Mercury' | 'Jupiter' | 'Venus' | 'Saturn';
 const SEVEN: readonly Seven[] = ['Sun', 'Moon', 'Mars', 'Mercury', 'Jupiter', 'Venus', 'Saturn'];
 type SignName = (typeof SIGNS)[number];
 
 export type GrahaInSignId = `graha-in-sign.${Lowercase<Seven>}.${Lowercase<SignName>}`;
-
-/** One catalogue entry of a descriptive module (the integrator unifies this type later). */
-export interface DescriptiveEntry<Id extends string> {
-  readonly id: Id;
-  readonly source: {
-    readonly text: 'Brihat Jataka';
-    readonly locator: string;
-    readonly locatorChecked: boolean;
-  };
-  readonly tradition: 'classical' | 'popular';
-  /** A clause of the verse left out of the text, and why. */
-  readonly omitted?: string;
-}
 
 /**
  * Brihat Jataka verse for each graha in Aries..Pisces. Checked in this session against N.

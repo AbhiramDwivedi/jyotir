@@ -9,21 +9,7 @@
 import { SIGN_LORDS } from '@jyotir/engine';
 import type { Graha, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
-
-export interface DescriptiveSource {
-  readonly text: 'BPHS';
-  /** chapter.verse in the Santhanam numbering of the enjoylearningsanskrit.com e-text. */
-  readonly locator: string;
-  readonly locatorChecked: boolean;
-}
-
-export interface DescriptiveEntry<Id extends string> {
-  readonly id: Id;
-  readonly source: DescriptiveSource;
-  readonly tradition: 'classical' | 'popular';
-  /** A clause of the verse left out, and why. */
-  readonly omitted?: string;
-}
+import type { DescriptiveEntry, DescriptiveSource } from './types.js';
 
 export type StriJatakaId =
   | 'stri-jataka.temperament.even'
