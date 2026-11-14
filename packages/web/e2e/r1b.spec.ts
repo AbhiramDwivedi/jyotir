@@ -161,6 +161,10 @@ test('S7, N1, N3: unknown time on a phone and on paper', async ({ page }) => {
   await expect(page.getByTestId('print-header')).not.toContainText('Engine');
   await expect(page.getByTestId('provenance')).toBeVisible();
   await expect(page.getByTestId('provenance')).toContainText('fingerprint');
+  // ADR 0014: a semver engine version, then the content version once readings are built
+  await expect(page.getByTestId('provenance')).toHaveText(
+    /^Engine \d+\.\d+\.\d+ · Content \d+\.\d+\.\d+-r\d+ · Swiss /,
+  );
   expect(errors).toEqual([]);
 });
 

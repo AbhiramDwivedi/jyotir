@@ -40,8 +40,9 @@ import { marginDetail, placementMargin, type MarginDetail } from './margin.js';
 import { computeRaw, type RawPosition } from './positions.js';
 import { GRAHAS, SIGN_LORDS } from './tables.js';
 import { degInSign, houseFrom, nakshatra, signIndex } from './zodiac.js';
+import { ENGINE_VERSION } from '../version.js';
 
-export const ENGINE_VERSION = '0.1.0-m2a';
+export { ENGINE_VERSION };
 
 export interface ChartFactsInput {
   readonly jdUt: number;

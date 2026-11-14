@@ -26,7 +26,7 @@ import type { LoadedSwe } from '../../worker/load-swe';
 import { asOfNotices } from './report-page';
 
 type BodyId = Parameters<LoadedSwe['calcUt']>[1];
-import { ReportView } from './report-view';
+import { provenanceLine, ReportView } from './report-view';
 
 afterEach(cleanup);
 
@@ -144,10 +144,20 @@ describe('S13 and N1: engine line and print', () => {
     expect(screen.getByTestId('print-header').textContent).not.toMatch(/Engine|fingerprint/);
     const footer = screen.getByTestId('provenance');
     expect(footer.tagName).toBe('FOOTER');
-    expect(footer.textContent).toMatch(/^Engine .*fingerprint [0-9a-f]+$/);
+    // semver engine version (ADR 0014); no content version without readings
+    expect(footer.textContent).toMatch(/^Engine \d+\.\d+\.\d+ · Swiss .*fingerprint [0-9a-f]{16}$/);
+    expect(footer.textContent).toContain(`Engine ${nehru.provenance.engineVersion} · `);
     expect(footer.textContent).toContain('profile north-indian v1');
     expect(footer.textContent).not.toContain('@');
     expect(screen.getAllByText(/fingerprint/)).toHaveLength(1);
+  });
+
+  it('the engine line carries the content version, without its locale prefix, when readings exist', () => {
+    const line = provenanceLine(nehru, 'en@0.4.1-r5');
+    expect(line).toMatch(
+      /^Engine \d+\.\d+\.\d+ · Content 0\.4\.1-r5 · Swiss .*fingerprint [0-9a-f]{16}$/,
+    );
+    expect(line).not.toContain('@');
   });
 
   it('notices print (print-keep); the open-one hint is screen only', () => {

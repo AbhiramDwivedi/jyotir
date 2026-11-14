@@ -1,7 +1,7 @@
 {
   "provenance": {
-    "fingerprint": "69b20d8413ca413a",
-    "engineVersion": "0.1.0-m2a",
+    "fingerprint": "790bc09f6ddf84e5",
+    "engineVersion": "0.5.0",
     "seVersion": "2.10.03",
     "ephemeris": "moshier",
     "ayanamsa": "lahiri",
@@ -1673,20 +1673,20 @@
               "paksha": 15.52502241515208,
               "tribhaga": 0,
               "abda": 0,
-              "masa": 30,
+              "masa": 0,
               "vara": 0,
               "hora": 0,
               "ayana": 4.9049814242885414,
               "yuddha": 0,
-              "total": 96.03807487235215
+              "total": 66.03807487235215
             },
             "chesta": 2.4524907121442707,
             "naisargika": 60,
             "drik": -2.3765347965352177,
-            "virupas": 381.083146025984,
+            "virupas": 351.083146025984,
             "requiredRupas": 6.5,
-            "rupas": 6.35,
-            "ratio": 0.97,
+            "rupas": 5.85,
+            "ratio": 0.9,
             "meetsMinimum": false
           },
           "Moon": {
@@ -1734,21 +1734,21 @@
               "natonnata": 14.391928967088461,
               "paksha": 15.52502241515208,
               "tribhaga": 0,
-              "abda": 0,
+              "abda": 15,
               "masa": 0,
               "vara": 45,
               "hora": 0,
               "ayana": 6.35732230516735,
               "yuddha": 0,
-              "total": 81.27427368740788
+              "total": 96.27427368740788
             },
             "chesta": 5.644870290947874,
             "naisargika": 17.142857142857142,
             "drik": -0.5606009411802955,
-            "virupas": 328.0955154180554,
+            "virupas": 343.0955154180554,
             "requiredRupas": 5,
-            "rupas": 5.47,
-            "ratio": 1.09,
+            "rupas": 5.72,
+            "ratio": 1.14,
             "meetsMinimum": true
           },
           "Mercury": {
@@ -1765,21 +1765,21 @@
               "natonnata": 60,
               "paksha": 44.47497758484792,
               "tribhaga": 60,
-              "abda": 15,
+              "abda": 0,
               "masa": 0,
               "vara": 0,
               "hora": 0,
               "ayana": 55.554554320669716,
               "yuddha": 0,
-              "total": 235.02953190551764
+              "total": 220.02953190551764
             },
             "chesta": 13.940311658385326,
             "naisargika": 25.714285714285715,
             "drik": 1.6765638072057776,
-            "virupas": 483.504051742959,
+            "virupas": 468.504051742959,
             "requiredRupas": 7,
-            "rupas": 8.06,
-            "ratio": 1.15,
+            "rupas": 7.81,
+            "ratio": 1.11,
             "meetsMinimum": true
           },
           "Jupiter": {
@@ -1797,20 +1797,20 @@
               "paksha": 44.47497758484792,
               "tribhaga": 60,
               "abda": 0,
-              "masa": 0,
+              "masa": 30,
               "vara": 0,
               "hora": 0,
               "ayana": 19.965247097294327,
               "yuddha": 0,
-              "total": 170.0482957150538
+              "total": 200.0482957150538
             },
             "chesta": 31.517797016726433,
             "naisargika": 34.285714285714285,
             "drik": -22.815457236587243,
-            "virupas": 394.851324456676,
+            "virupas": 424.851324456676,
             "requiredRupas": 6.5,
-            "rupas": 6.58,
-            "ratio": 1.01,
+            "rupas": 7.08,
+            "ratio": 1.08,
             "meetsMinimum": true
           },
           "Venus": {

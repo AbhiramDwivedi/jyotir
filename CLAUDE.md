@@ -7,6 +7,7 @@ Vedic (Jyotish) birth-chart engine, migrating to a static TypeScript site (see `
 - Merge gate: `pnpm verify` (format check + lint + typecheck + dependency-cruiser + vitest + Python tests). `scripts/verify.sh` does the same for agents. No GitHub Actions; the merge gate is `pnpm verify`.
 - Python (from `reference/python/`): `uv run horoscope chart ... [--style north|south] [--pdf]` / `uv run horoscope match GROOM BRIDE [--pdf]` / `uv run horoscope pdf SLUG [--style ...] [-o PATH]`. Tests: `cd reference/python && uv run pytest -q`.
 - TypeScript: `pnpm test` (vitest), `pnpm lint`, `pnpm typecheck`, `pnpm depcruise`, `pnpm format`.
+- Engine version: semver in `packages/engine/package.json` (ADR 0014, `docs/handoff/engine-version.md`). A commit that changes any computed value bumps MINOR in the same commit; a no-output change bumps PATCH; a convention change is MAJOR.
 - Web: `pnpm --filter @jyotir/web dev | build | serve | budget | e2e` (static export to `packages/web/out/`; `pnpm verify` includes build + bundle budget; e2e is separate, see `docs/handoff/M4a1.md`).
 
 ## Conventions (fixed; do not change without asking)

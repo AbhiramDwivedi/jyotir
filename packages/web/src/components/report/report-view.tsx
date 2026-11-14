@@ -74,9 +74,22 @@ export function birthLine(share: ShareV1): string {
   return `${fmtDate(share.localDate)}${share.localTime !== undefined ? `, ${share.localTime}` : ''} · ${place}`;
 }
 
-export function provenanceLine(facts: FullFacts): string {
+/**
+ * The footer's version line: "Engine 0.5.0 · Content 0.4.1-r5 · Swiss Ephemeris ... · fingerprint
+ * ...". The engine version is semver (ADR 0014); the content version is the report catalog's own
+ * -rN series, shown without its "<locale>@" prefix, and only when readings were built.
+ */
+export function provenanceLine(facts: FullFacts, contentVersion?: string): string {
+  const engine = facts.provenance.engineVersion;
+  const versions =
+    contentVersion === undefined
+      ? t('report.provenance.engine', { engine })
+      : t('report.provenance.engineContent', {
+          engine,
+          content: contentVersion.replace(/^[a-z-]+@/i, ''),
+        });
   return t('report.provenance', {
-    engine: facts.provenance.engineVersion,
+    versions,
     se: facts.provenance.seVersion,
     tzdb:
       facts.resolved.offsetSource === 'tzdb'
@@ -436,7 +449,7 @@ export function ReportView({
       <ShareCard share={share} />
 
       <footer className="text-sm text-muted-foreground print-keep" data-testid="provenance">
-        {provenanceLine(facts)}
+        {provenanceLine(facts, reading?.ok ? reading.report.contentVersion : undefined)}
       </footer>
     </article>
   );
