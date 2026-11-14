@@ -8,7 +8,7 @@
 import { SIGNS } from '@jyotir/engine';
 import type { Graha } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
-import { yogaReport } from '../src/index.js';
+import { YOGA_DEFINITIONS, yogaReport } from '../src/index.js';
 import type { FactsSource, YogaFinding, YogaReport } from '../src/index.js';
 import { chart } from './helpers.js';
 import { positionsChart } from './positions.js';
@@ -109,6 +109,19 @@ describe('Chandra yogas (BPHS ch. 37): Mars to Saturn in the 2nd / 12th from the
     const r = yogas('Aries 1', { Moon: 'Leo 10', Sun: 'Virgo 5', Rahu: 'Cancer 5' });
     expect(chandra(r)).toEqual(['kemadruma']);
   });
+  it('Kemadruma is prevented by one of the five in the Moon sign (Jupiter with the Moon)', () => {
+    const r = yogas('Aries 1', {
+      Moon: 'Leo 10',
+      Sun: 'Virgo 5',
+      Rahu: 'Cancer 5',
+      Jupiter: 'Leo 20',
+    });
+    expect(chandra(r)).toEqual([]);
+  });
+  it('Kemadruma near miss: the Sun and Rahu in the Moon sign do not prevent it', () => {
+    const r = yogas('Aries 1', { Moon: 'Leo 10', Sun: 'Leo 5', Rahu: 'Leo 25' });
+    expect(chandra(r)).toEqual(['kemadruma']);
+  });
   it('Kemadruma cancelled (popular) when Jupiter is in a kendra (4th) from the Moon', () => {
     const r = yogas('Aries 1', {
       Moon: 'Leo 10',
@@ -165,7 +178,12 @@ describe('Raja yoga (BPHS 34.11-12, 34.15) and yogakaraka (34.13, 34.17)', () =>
     expect(find(r, 'raja-yoga:Sun+Mars')?.via).toEqual(['sign exchange']);
     expect(find(r, 'maha-parivartana:Sun+Mars')?.via).toEqual(['houses 9 and 1 exchanged']);
   });
-  it('Aries lagna: the 5th lord Sun with the 4th lord Moon; two kendra lords alone give nothing', () => {
+  it('Gemini lagna: the lagna lord Mercury (also 4th) with the 7th lord Jupiter counts, since the lagna is a kendra and a trikona', () => {
+    // Gemini lagna: Mercury 1, 4; Jupiter 7, 10. Neither owns the 6th, 8th or 12th.
+    const r = yogas('Gemini 1', { Mercury: 'Leo 5', Jupiter: 'Leo 10' });
+    expect(find(r, 'raja-yoga:Mercury+Jupiter')?.via).toEqual(['conjunction']);
+  });
+  it('Aries lagna: the 5th lord Sun with the 4th lord Moon counts; two non-lagna kendra lords (4th and 10th) alone give nothing', () => {
     expect(
       has(yogas('Aries 1', { Sun: 'Cancer 5', Moon: 'Cancer 10' }), 'raja-yoga:Sun+Moon'),
     ).toBe(true);
@@ -265,10 +283,10 @@ describe('Parivartana (Phaladipika ch. 6): maha, khala, dainya', () => {
   });
 });
 
-describe('Viparita raja yoga (Phaladipika ch. 6, popular): 6th/8th/12th lord in 6, 8 or 12', () => {
+describe('Viparita raja yoga (Phaladipika ch. 6): 6th/8th/12th lord in 6, 8 or 12', () => {
   // Aries lagna: 6th lord Mercury, 8th lord Mars, 12th lord Jupiter.
   it('Harsha, Sarala, Vimala', () => {
-    expect(find(yogas('Aries 1', { Mercury: 'Scorpio 5' }), 'harsha')?.tradition).toBe('popular');
+    expect(find(yogas('Aries 1', { Mercury: 'Scorpio 5' }), 'harsha')?.tradition).toBe('classical');
     expect(has(yogas('Aries 1', { Mars: 'Virgo 5' }), 'sarala')).toBe(true);
     expect(has(yogas('Aries 1', { Jupiter: 'Pisces 5' }), 'vimala')).toBe(true);
   });
@@ -309,6 +327,42 @@ describe('Neecha bhanga (Phaladipika 7.26; other links popular)', () => {
     expect(has(yogas('Gemini 1', near), 'neecha-bhanga:Mars')).toBe(false);
     // The Moon in Virgo is the 4th from the Gemini lagna.
     expect(has(yogas('Gemini 1', { ...near, Moon: 'Virgo 5' }), 'neecha-bhanga:Mars')).toBe(true);
+  });
+});
+
+describe('source exposure and varying details', () => {
+  it('unverified locators are flagged on definitions and findings, verified ones are not', () => {
+    const r = yogas('Aries 1', { Sun: 'Leo 10', Venus: 'Leo 20' });
+    expect(
+      find(yogas('Leo 1', { Sun: 'Libra 10', Venus: 'Libra 20' }), 'raja-yoga:Sun+Venus')?.source
+        .locatorChecked,
+    ).toBe(true);
+    expect(find(r, 'ruchaka')?.source.locatorChecked).toBe(false);
+    expect(find(r, 'gajakesari')?.source.locatorChecked).toBe(false);
+  });
+  it('Harsha, Sarala and Vimala are classical (Phaladipika), matching their meaning text', () => {
+    for (const id of ['harsha', 'sarala', 'vimala'] as const) {
+      const d = YOGA_DEFINITIONS.find((x) => x.id === id);
+      expect(d?.tradition).toBe('classical');
+      expect(d?.source.text).toBe('Phaladipika');
+    }
+  });
+  it('a yoga in every segment with different houses is flagged detailsVary, one with fixed details is not', () => {
+    // Mars in Aries: house 1 from an Aries lagna, house 10 from a Cancer lagna; Ruchaka holds in both.
+    // The Moon yoga from the Moon does not depend on the lagna.
+    const facts = chart({
+      window: ['2000-01-01T06:00:00Z', '2000-01-01T08:00:00Z'],
+      lagna: [
+        { from: '2000-01-01T06:00:00Z', to: '2000-01-01T07:00:00Z', value: 0 },
+        { from: '2000-01-01T07:00:00Z', to: '2000-01-01T08:00:00Z', value: 3 },
+      ],
+      planets: { Mars: { sign: 0 }, Moon: { sign: 3 } },
+    });
+    const r = report(facts);
+    const ruchaka = find(r, 'ruchaka');
+    expect(ruchaka?.detailsVary).toBe(true);
+    expect(r.timeDependent.map((f) => f.key)).not.toContain('ruchaka');
+    expect(find(r, 'ruchaka-from-moon')?.detailsVary).toBeUndefined();
   });
 });
 

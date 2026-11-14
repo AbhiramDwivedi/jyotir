@@ -22,15 +22,21 @@ const byCatalog = (a: YogaFinding, b: YogaFinding): number =>
 /** Classical yogas in a chart (FullFacts satisfies FactsSource). Never fails; diagnostics say what was skipped. */
 export function yogaReport(facts: FactsSource): Result<YogaReport> {
   const segments = segmentFacts(facts);
-  const seen = new Map<string, { finding: YogaFinding; count: number }>();
+  const seen = new Map<string, { finding: YogaFinding; count: number; varies: boolean }>();
+  const details = (f: YogaFinding): string =>
+    JSON.stringify([f.grahas, f.houses, f.lordships, f.via]);
   for (const seg of segments)
     for (const f of detectYogas(factsView(seg.value))) {
       const s = seen.get(f.key);
-      if (s) s.count += 1;
-      else seen.set(f.key, { finding: f, count: 1 });
+      if (s) {
+        s.count += 1;
+        if (details(f) !== details(s.finding)) s.varies = true;
+      } else seen.set(f.key, { finding: f, count: 1, varies: false });
     }
   const all = [...seen.values()];
-  const found = all.filter((s) => s.count === segments.length).map((s) => s.finding);
+  const found = all
+    .filter((s) => s.count === segments.length)
+    .map((s): YogaFinding => (s.varies ? { ...s.finding, detailsVary: true } : s.finding));
   const timeDependent = all.filter((s) => s.count < segments.length).map((s) => s.finding);
 
   const timeKnown = facts.lagnaFrame !== undefined;

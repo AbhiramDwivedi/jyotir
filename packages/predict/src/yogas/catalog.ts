@@ -80,9 +80,9 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'गजकेसरी योग',
     frame: 'moon',
     condition:
-      "Jupiter in a kendra (1, 4, 7, 10) from the Moon's sign, counted whole-sign; no further condition on Jupiter's dignity, combustion or aspects.",
+      "Only the simple form is detected: Jupiter in a kendra (1, 4, 7, 10) from the Moon's sign, counted whole-sign. The stricter forms (counting from the lagna, a benefic aspect, no debilitation, combustion or enemy sign) are not checked.",
     meaning:
-      'The texts read Jupiter in an angle from the Moon as standing, good name and resourcefulness.',
+      'In its simple form, the texts read Jupiter in an angle from the Moon as standing, good name and resourcefulness.',
     source: PD_6,
     tradition: 'classical',
     needsLagna: false,
@@ -134,7 +134,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'केमद्रुम योग',
     frame: 'moon',
     condition:
-      'None of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or the 12th from the Moon (the Sun, Rahu and Ketu do not count).',
+      "None of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or the 12th from the Moon, and none of them in the Moon's own sign (the Sun, Rahu and Ketu do not count in any of the three places). The texts differ on whether a graha with the Moon prevents Kemadruma; this reading says it does.",
     meaning:
       'The texts read an unsupported Moon as a tendency to feel alone or to struggle for means.',
     source: BPHS_37,
@@ -203,7 +203,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'राजयोग',
     frame: 'lagna',
     condition:
-      'Two different grahas, one owning a kendra (1, 4, 7, 10) and the other a trikona (1, 5, 9) from the lagna, in the same sign, in mutual graha drishti, or each in a sign of the other; not when either also owns the 6th, 8th or 12th (BPHS 34.15).',
+      'Two different grahas, one owning a kendra (1, 4, 7, 10) and the other a trikona (1, 5, 9) from the lagna, in the same sign, in mutual graha drishti, or each in a sign of the other; not when either also owns the 6th, 8th or 12th (BPHS 34.15). The lagna is both a kendra and a trikona, so the lagna lord paired with any other kendra or trikona lord (for example the 7th lord) counts; two non-lagna kendra lords alone do not.',
     meaning:
       'The texts read the lords of angles and trines joining as rise in status and recognition.',
     source: BPHS_34_11_12,
@@ -245,7 +245,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'धनयोग',
     frame: 'lagna',
     condition:
-      'The lord of the 2nd or 11th from the lagna in the same sign as the lord of the 5th or 9th (a different graha).',
+      'The lord of the 2nd or 11th from the lagna in the same sign as the lord of the 5th or 9th, where the two lords are different grahas. A single graha that owns both a 2nd/11th and a 5th/9th house is not reported, because the verse describes two lords meeting and one graha cannot join itself.',
     meaning:
       'The texts read the wealth lords joining the 5th or 9th lord as a support for earning and savings.',
     source: BPHS_41_16,
@@ -317,7 +317,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     meaning:
       'The texts read the 6th lord in a difficult house as strength against rivals and good health.',
     source: PD_6,
-    tradition: 'popular',
+    tradition: 'classical',
     needsLagna: true,
   },
   {
@@ -329,7 +329,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     condition: 'The lord of the 8th from the lagna in the 6th, 8th or 12th house.',
     meaning: 'The texts read the 8th lord in a difficult house as resilience and fearlessness.',
     source: PD_6,
-    tradition: 'popular',
+    tradition: 'classical',
     needsLagna: true,
   },
   {
@@ -342,7 +342,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     meaning:
       'The texts read the 12th lord in a difficult house as thrift, independence and good conduct.',
     source: PD_6,
-    tradition: 'popular',
+    tradition: 'classical',
     needsLagna: true,
   },
   {

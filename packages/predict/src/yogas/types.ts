@@ -107,8 +107,15 @@ export interface YogaFinding {
   /** The satisfied clauses, in plain English (for example 'conjunction', 'mutual aspect'). */
   readonly via: readonly string[];
   readonly meaning: string;
+  /** `source.locatorChecked === false` means the citation is unverified; a UI should show it so. */
   readonly source: YogaSource;
   readonly tradition: YogaTradition;
+  /**
+   * Set only on a `found` finding that holds in every time segment but with
+   * different details (houses, lordships or clauses) in some of them, because
+   * the lagna changes. The finding then shows the first segment's details.
+   */
+  readonly detailsVary?: true;
 }
 
 /** Whether a yoga's condition could be evaluated for this chart. */

@@ -124,8 +124,10 @@ export function detectYogas(view: FactsView): YogaFinding[] {
     return { in2, in12 };
   };
   const c = flank(moon, 'Moon', { second: 'sunapha', twelfth: 'anapha', both: 'durudhara' });
-  if (c.in2.length === 0 && c.in12.length === 0) {
-    push('kemadruma', '', ['Moon'], ['no planet 2nd or 12th from the Moon']);
+  // A graha (not Sun, Rahu, Ketu) in the Moon's own sign also prevents Kemadruma.
+  const withMoon = FIVE.filter((g) => sign(g) === moon);
+  if (c.in2.length === 0 && c.in12.length === 0 && withMoon.length === 0) {
+    push('kemadruma', '', ['Moon'], ['no planet 2nd or 12th from the Moon or with it']);
     const kendra = FIVE.filter((g) => KENDRA.includes(houseFrom(moon, sign(g))));
     if (kendra.length > 0)
       push(
