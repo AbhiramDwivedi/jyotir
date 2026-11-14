@@ -1702,20 +1702,20 @@
               "paksha": 93.12898621536647,
               "tribhaga": 0,
               "abda": 0,
-              "masa": 30,
+              "masa": 0,
               "vara": 0,
               "hora": 0,
               "ayana": 47.472521977041026,
               "yuddha": 0,
-              "total": 204.72473182125628
+              "total": 174.72473182125628
             },
             "chesta": 46.564493107683234,
             "naisargika": 51.42857142857143,
             "drik": -0.2849183302774243,
-            "virupas": 490.1085863782367,
+            "virupas": 460.1085863782367,
             "requiredRupas": 6,
-            "rupas": 8.17,
-            "ratio": 1.36,
+            "rupas": 7.67,
+            "ratio": 1.27,
             "meetsMinimum": true
           },
           "Mars": {
@@ -1825,21 +1825,21 @@
               "natonnata": 25.87677637115121,
               "paksha": 46.564493107683234,
               "tribhaga": 0,
-              "abda": 0,
-              "masa": 0,
+              "abda": 15,
+              "masa": 30,
               "vara": 0,
               "hora": 0,
               "ayana": 57.75880316181608,
               "yuddha": 0,
-              "total": 130.20007264065052
+              "total": 175.20007264065052
             },
             "chesta": 50.081345888451466,
             "naisargika": 42.857142857142854,
             "drik": -17.253715348350823,
-            "virupas": 396.2091376868908,
+            "virupas": 441.2091376868908,
             "requiredRupas": 5.5,
-            "rupas": 6.6,
-            "ratio": 1.2,
+            "rupas": 7.35,
+            "ratio": 1.33,
             "meetsMinimum": true
           },
           "Saturn": {
@@ -1856,21 +1856,21 @@
               "natonnata": 34.12322362884879,
               "paksha": 13.435506892316766,
               "tribhaga": 0,
-              "abda": 15,
+              "abda": 0,
               "masa": 0,
               "vara": 0,
               "hora": 0,
               "ayana": 26.421361673733195,
               "yuddha": 0,
-              "total": 88.98009219489876
+              "total": 73.98009219489876
             },
             "chesta": 31.67545069788626,
             "naisargika": 8.571428571428571,
             "drik": 6.513511135446613,
-            "virupas": 329.9058776012997,
+            "virupas": 314.9058776012997,
             "requiredRupas": 5,
-            "rupas": 5.5,
-            "ratio": 1.1,
+            "rupas": 5.25,
+            "ratio": 1.05,
             "meetsMinimum": true
           }
         }
