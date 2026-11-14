@@ -263,6 +263,14 @@ const lmtDay = (jdUt: number, geoLon: number): number => Math.floor(jdUt + 0.5 +
 /** Day number of the Kali Yuga epoch, 18 Feb 3102 BCE (Julian), a Friday (JD 588465.5). */
 export const KALI_EPOCH_DAY = 588466;
 
+/**
+ * Civil days from the Surya Siddhanta creation (a Sunday) to the Kali epoch day: 1,955,880,000
+ * years at 1,577,917,828 days per 4,320,000-year mahayuga, that is 452.75 mahayugas. Raman counts
+ * the abda and masa from creation ("Graha and Bhava Balas", arts. 58-61); his ahargana for
+ * 16 October 1918, 714,404,130,045 days, is this count to that day (ADR 0013 item 6).
+ */
+export const CREATION_TO_KALI_DAYS = 714_402_296_627;
+
 const weekdayOf = (day: number): number => (((day + 1) % 7) + 7) % 7;
 
 export interface KalaLords {
@@ -273,14 +281,14 @@ export interface KalaLords {
 }
 
 /**
- * Abda, masa, vara and hora lords. Raman: count the days (ahargana) from the Kali Yuga epoch to
- * the vara day of birth; the year (360 days) and month (30 days) lords are the weekday lords of
+ * Abda, masa, vara and hora lords. Raman: count the days (ahargana) from creation to the vara
+ * day of birth; the year (360 days) and month (30 days) lords are the weekday lords of
  * the day each such period began. The vara is the weekday of the birth's sunrise. Horas are 60
  * minutes from sunrise, the first ruled by the vara lord.
  */
 export function kalaLords(t: ShadbalaInput): KalaLords {
   const day = lmtDay(t.sunrise, t.geoLon);
-  const a = day - KALI_EPOCH_DAY;
+  const a = day - KALI_EPOCH_DAY + CREATION_TO_KALI_DAYS; // days elapsed since creation
   const lord = (d: number): SevenGraha => WEEKDAY_LORDS[weekdayOf(d)] ?? 'Sun';
   const vara = lord(day);
   const horaIdx = horaIndex(t);

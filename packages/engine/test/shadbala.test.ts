@@ -15,6 +15,7 @@ import { nodeFsFetcher } from '@jyotir/tzdata/node';
 import { Body, type Swe } from '@jyotir/swe-wasm';
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  CREATION_TO_KALI_DAYS,
   KALI_EPOCH_DAY,
   REQUIRED_RUPAS,
   SEVEN_GRAHAS,
@@ -186,8 +187,8 @@ describe('Kala bala components', () => {
     expect(kalaLords({ ...t, jdUt: rise + 1.5 / 24 }).hora).toBe('Mercury');
     expect(kalaLords({ ...t, jdUt: rise + 7.5 / 24 }).hora).toBe('Venus');
   });
-  it('abda and masa: the Kali epoch day was a Friday; 360 days later the weekday is 3 on', () => {
-    // epoch day number N: JD N - 0.5 is its midnight at longitude 0.
+  it('abda and masa: creation was a Sunday; 360 days later the weekday is 3 on', () => {
+    // day number N: JD N - 0.5 is its midnight at longitude 0.
     const at = (day: number): ShadbalaInput => ({
       ...base,
       sunrise: day - 0.25,
@@ -195,22 +196,24 @@ describe('Kala bala components', () => {
       nextSunrise: day + 0.75,
       jdUt: day,
     });
-    const e = kalaLords(at(KALI_EPOCH_DAY));
-    expect([e.abda, e.masa, e.vara]).toEqual(['Venus', 'Venus', 'Venus']);
-    const y = kalaLords(at(KALI_EPOCH_DAY + 360 + 10));
-    expect(y.abda).toBe('Moon'); // Friday + 3 = Monday
-    expect(y.masa).toBe('Moon'); // day 360 starts a month too
-    expect(kalaLords(at(KALI_EPOCH_DAY + 30)).masa).toBe('Sun'); // 30 = 2 mod 7: Friday + 2 = Sunday
+    const creation = KALI_EPOCH_DAY - CREATION_TO_KALI_DAYS;
+    const c = kalaLords(at(creation));
+    expect([c.abda, c.masa, c.vara]).toEqual(['Sun', 'Sun', 'Sun']);
+    const y = kalaLords(at(creation + 360 + 10));
+    expect(y.abda).toBe('Mercury'); // Sunday + 3 = Wednesday
+    expect(y.masa).toBe('Mercury'); // day 360 starts a month too
+    expect(kalaLords(at(creation + 30)).masa).toBe('Mars'); // 30 = 2 mod 7: Sunday + 2 = Tuesday
+    expect(kalaLords(at(KALI_EPOCH_DAY)).vara).toBe('Venus'); // the Kali epoch was a Friday
   });
-  it('abda and masa: Surya Siddhanta 1.52 formula, hand-worked for 2024-03-15', () => {
-    // SS 1.52 (Burgess): quotient of the ahargana by 360 (30), times 3 (2), plus 1, mod 7,
-    // counted from the Sun. That is the weekday of the first day of the current 360 (30) day
-    // period, for an epoch that was a Sunday. From the Kali epoch (a Friday, 5 from Sunday)
-    // the same rule reads (3q + 5) mod 7 and (2m + 5) mod 7, 0 = Sunday.
-    // 2024-03-15: civil day number 2460385, ahargana A = 2460385 - 588466 = 1871919.
-    // q = floor(A / 360) = 5199 (5199 * 360 = 1871640); 3q + 5 = 15602 = 7 * 2228 + 6: Saturday.
-    // m = floor(A / 30) = 62397 (62397 * 30 = 1871910); 2m + 5 = 124799 = 7 * 17828 + 3: Wednesday.
-    // A mod 7 = 0 (1871919 = 7 * 267417), so the day itself is a Friday like the epoch.
+  it('abda and masa: Surya Siddhanta 1.52 formula from creation, hand-worked for 2024-03-15', () => {
+    // SS 1.52 (Burgess) and Raman, "Graha and Bhava Balas", arts. 60-61: divide the ahargana
+    // from creation by 360 (30), multiply the quotient by 3 (2), add 1, divide by 7 and count
+    // the remainder from Sunday (1 = Sunday). Raman's ahargana counts the birth day itself.
+    // 2024-03-15: civil day number 2460385, 1871919 days after the Kali epoch day, so the
+    // ahargana is A = 1871919 + 714402296627 + 1 = 714404168547.
+    // q = floor(A / 360) = 1984456023; 3q + 1 = 5953368070 = 6 mod 7: Friday, Venus.
+    // m = floor(A / 30) = 23813472284; 2m + 1 = 47626944569 = 1 mod 7: Sunday, the Sun.
+    // A = 6 mod 7: Friday, which 2024-03-15 was.
     const rise = 2460384.5 + 0.25 - 77.2 / 360; // about 6 am local mean time at 77.2 E
     const t = {
       ...base,
@@ -221,7 +224,7 @@ describe('Kala bala components', () => {
       jdUt: rise + 0.1,
     };
     const l = kalaLords(t);
-    expect([l.abda, l.masa, l.vara]).toEqual(['Saturn', 'Mercury', 'Venus']);
+    expect([l.abda, l.masa, l.vara]).toEqual(['Venus', 'Sun', 'Venus']);
   });
   it('ayana and kranti', () => {
     expect(ayanaBala('Mars', 0)).toBeCloseTo(30, 9);
