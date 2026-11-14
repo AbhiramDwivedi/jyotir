@@ -714,7 +714,7 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 | Ref | Sanskrit (normalised) | Translation |
 |---|---|---|
 | BPHS 11.2 | (see §7.1) | The 1st: the body (*deha*) and its ease |
-| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the L twins for health (§2.5); 12.2b is Y. Softened to "needs care" and "bodily ease" |
+| BPHS 12.2 | लग्नपोऽस्तङ्गतो नीचे शत्रुभे रोगकृद् भवेत् । शुभाः केन्द्रत्रिकोणस्थाः सर्वरोगहराः स्मृताः ॥ | "The lagna lord combust, debilitated or in an enemy's sign causes illness; benefics in kendras and trikoṇas are held to remove all illness." 12.2a backs the L twins for health (§2.5); 12.2b is Y. Rendered plainly ("health issues may affect you", "good health"), never a named disease (STYLE.md §2) |
 | BPHS 12.3 | लग्ने चन्द्रेऽथवा क्रूरग्रहैर्दृष्टेऽथवा युते । शुभदृष्टिविहीने च जन्तोर्देहसुखं न हि ॥ | "The lagna or the Moon aspected or joined by cruel grahas, with no benefic aspect: the being has no bodily ease." |
 | BPHS 12.4b | (see §7.1) | The lagna joined or aspected by benefics: bodily ease. Health clause only; 12.4a (looks) is not used |
 | BPHS 12.6 | लग्नेशे चरराशिस्थे शुभग्रहनिरीक्षिते । कीर्तिश्रीमान् महाभोगी देहसौख्यसमन्वितः ॥ | "The lagna lord in a movable sign aspected by benefics: famous, prosperous, a great enjoyer, with bodily ease." Only the last clause is used |
