@@ -103,6 +103,7 @@ export const IMPACT_MAX_WORDS = 35;
  */
 export const LONG_IMPACT_DOMAINS: readonly string[] = [
   'personality',
+  'career',
   'wealth',
   'health',
   'education',
