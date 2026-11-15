@@ -102,10 +102,11 @@ export const IMPACT_MAX_WORDS = 35;
  * at the new length; each per-domain leg adds its domain here.
  */
 export const LONG_IMPACT_DOMAINS: readonly string[] = [
-  'marriage',
+  'personality',
   'wealth',
   'health',
   'education',
+  'marriage',
   'children',
 ];
 /** The assembled "What this means for you" paragraph, in words (about 5 to 10 lines on screen). */
