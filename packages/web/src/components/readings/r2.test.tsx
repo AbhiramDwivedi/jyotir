@@ -102,6 +102,32 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     expect(summaries.filter((s) => s === 'How this is worked out')).toHaveLength(1);
   });
 
+  it('the periods chevron lists the earlier periods first, under their own heading', () => {
+    show();
+    const m = screen.getByTestId('domain-marriage');
+    const chevron = within(m).getByTestId('periods');
+    const earlier = within(chevron).getByTestId('when-earlier');
+    expect(closedChevron(earlier)).not.toBeNull();
+    expect(earlier.previousElementSibling?.textContent).toBe('Earlier periods');
+    const lines = within(earlier).getAllByTestId('when-line');
+    expect(lines.length).toBeGreaterThan(0);
+    const asOfYear = Number(NEHRU_SHARE.asOf.slice(0, 4));
+    for (const l of lines) {
+      expect(l.textContent).not.toMatch(/current/);
+      const years = (l.textContent.split(':')[0] ?? '').match(/\d{4}/g) ?? [];
+      expect(Number(years[years.length - 1])).toBeLessThanOrEqual(asOfYear);
+    }
+    // the earlier list comes before the later lines and the reasoned list
+    const later = within(chevron).queryByTestId('when-later');
+    if (later)
+      expect(
+        earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    const periods = within(chevron).getAllByTestId('period');
+    expect(periods.some((p) => p.dataset.past === 'true')).toBe(true);
+    expect(periods.some((p) => p.dataset.past === undefined)).toBe(true);
+  });
+
   it('what a reader sees before opening anything has no technical word and no citation', () => {
     show();
     const text = visibleText(screen.getByTestId('readings'));

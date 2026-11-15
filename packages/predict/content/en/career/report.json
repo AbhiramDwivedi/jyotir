@@ -58,7 +58,7 @@
     },
     {
       "id": "timing.career.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your tenth house, or is one of the four karakas of work (the Sun, Mercury, Jupiter and Saturn), within the thirty years from {from}. Parashara reads matters of work as more active in them (BPHS 48.6). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your tenth house, or is one of the four karakas of work (the Sun, Mercury, Jupiter and Saturn), from the start of your life to thirty years after {from}. Parashara reads matters of work as more active in them (BPHS 48.6). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",

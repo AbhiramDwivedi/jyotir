@@ -55,7 +55,7 @@ export type ReportFacts = FactsSource &
   Partial<Pick<Facts, 'panchang'>>;
 
 export interface ReportOptions {
-  /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
+  /** BirthInput.asOf, echoed in the report; timing windows already over by it are marked past. */
   readonly asOf?: IsoDate;
   readonly gender?: 'male' | 'female' | 'unspecified';
   /** IANA zone of the birth place, when the chart used one: timing dates then follow its DST. Absent for LMT or fixed-offset charts. */
@@ -154,6 +154,8 @@ export interface TimingLine {
   readonly ruleKey: string;
   /** Data and Why panels only, as FindingLine.locator; the reader-facing text never prints it. */
   readonly locator: string;
+  /** The period was over by asOf. */
+  readonly past: boolean;
 }
 
 /**
@@ -167,6 +169,8 @@ export interface WhenLine {
   readonly direction: TimingReading['direction'];
   /** Running at asOf. */
   readonly current: boolean;
+  /** Over by asOf: listed before the others, behind the chevron, never shown or current. */
+  readonly past: boolean;
   /** Inside an earlier line of the list that reads differently. */
   readonly within: boolean;
   /** Shown before the chevron: the current lines and the next ones, at most three in all. */
@@ -179,7 +183,10 @@ export interface TimingReport {
   readonly domain: Domain;
   /** Absent when no period is listed. */
   readonly intro?: Text;
-  /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
+  /**
+   * Windows from birth to HORIZON_YEARS after asOf, in DomainVerdict.timing's order; those over
+   * by asOf are marked `past`.
+   */
   readonly lines: readonly TimingLine[];
   readonly none?: Text;
   /** R2: the periods in plain words, merged where they read the same. */
@@ -862,7 +869,7 @@ export function whenRange(
   return { start: day(s), end: day(e) };
 }
 
-/** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
+/** Report display only: periods from birth to this many years after asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
@@ -1033,6 +1040,45 @@ export function whenLines(
   asOfMs: number,
   dates?: WhenDates,
 ): WhenLine[] {
+  // Periods over by asOf are merged among themselves only, so the lines from asOf on read
+  // exactly as they would without them; the earlier lines come first, never shown or current.
+  // A past period nested in a later line that reads the same is part of that line.
+  const none = new Set<number>();
+  const later = whenGroup(cat, domain, lines, asOfMs, false, none, dates);
+  const hosted = new Set<number>();
+  const extra = new Map<WhenLine, number[]>();
+  lines.forEach((l, i) => {
+    const start = Date.parse(l.window.startUtc);
+    const end = Date.parse(l.window.endUtc);
+    if (end > asOfMs) return;
+    const host = later.find(
+      (w) =>
+        w.direction === l.window.direction &&
+        Date.parse(w.startUtc) <= start &&
+        end <= Date.parse(w.endUtc),
+    );
+    if (!host) return;
+    hosted.add(i);
+    extra.set(host, [...(extra.get(host) ?? []), i]);
+  });
+  return [
+    ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+    ...later.map((w) => {
+      const more = extra.get(w);
+      return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
+    }),
+  ];
+}
+
+function whenGroup(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+  past: boolean,
+  skip: ReadonlySet<number>,
+  dates?: WhenDates,
+): WhenLine[] {
   interface Item {
     start: number;
     end: number;
@@ -1048,6 +1094,7 @@ export function whenLines(
       start: Date.parse(l.window.startUtc),
       end: Date.parse(l.window.endUtc),
     }))
+    .filter((x) => x.end <= asOfMs === past && !skip.has(x.i))
     .sort((a, b) => a.start - b.start || b.end - a.end);
   const items: Item[] = [];
   for (const { l, i, start, end } of order) {
@@ -1129,6 +1176,7 @@ export function whenLines(
       endUtc: new Date(x.end).toISOString(),
       direction: x.direction,
       current: isCurrent(x),
+      past,
       within: x.within,
       shown: shown.has(x),
       periods: [...x.periods].sort((a, b) => a - b),
@@ -1145,15 +1193,13 @@ function timingReport(
   dates?: WhenDates,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
-  const current = windows.filter(
-    (w) => Date.parse(w.endUtc) > asOfMs && Date.parse(w.startUtc) < horizon,
-  );
+  const listed = windows.filter((w) => Date.parse(w.startUtc) < horizon);
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
   const said = new Set<string>();
   const key = `timing.${spec.domain}`;
-  const lines = current.map((w) => {
+  const lines = listed.map((w) => {
     const first = !said.has(w.period.lord);
     said.add(w.period.lord);
     const why = timingWhy(cat, spec, w, first, and);
@@ -1162,9 +1208,16 @@ function timingReport(
       ...timingSource(spec, w, why.text),
       text: render(cat, `${key}.window`, timingArgs(w, dates)),
       why,
+      past: Date.parse(w.endUtc) <= asOfMs,
     };
   });
-  const noneId = !timeKnown ? `${key}.none` : lines.length === 0 ? `${key}.empty` : undefined;
+  // `empty` speaks of the thirty years from asOf: said when no period runs in them, even when
+  // earlier ones are listed.
+  const noneId = !timeKnown
+    ? `${key}.none`
+    : lines.every((l) => l.past)
+      ? `${key}.empty`
+      : undefined;
   return {
     domain: spec.domain,
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),

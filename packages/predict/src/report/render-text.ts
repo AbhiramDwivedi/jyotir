@@ -20,6 +20,7 @@ import type {
 export const CHEVRON = {
   why: 'Why we say this',
   periods: 'All periods and their reasons',
+  earlier: 'Earlier periods',
   popular: 'How this is worked out',
   sources: 'Sources',
 } as const;
@@ -49,7 +50,11 @@ function when(out: string[], t: TimingReport): void {
   out.push('');
   if (t.lines.length === 0) return;
   out.push(`▸ ${CHEVRON.periods}`);
-  const later = t.when.filter((w) => !w.shown);
+  const earlier = t.when.filter((w) => w.past);
+  if (earlier.length > 0) out.push(`${CHEVRON.earlier}:`);
+  for (const w of earlier) out.push(`- ${w.text.text}`);
+  if (earlier.length > 0) out.push('');
+  const later = t.when.filter((w) => !w.shown && !w.past);
   for (const w of later) out.push(`- ${w.text.text}`);
   if (later.length > 0) out.push('');
   if (t.intro) out.push(t.intro.text);

@@ -58,7 +58,7 @@
     },
     {
       "id": "timing.children.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter, within the thirty years from {from}. Parashara reads children's matters as more active in them (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter, from the start of your life to thirty years after {from}. Parashara reads children's matters as more active in them (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",

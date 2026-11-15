@@ -64,7 +64,7 @@ describe('buildReport: contract', () => {
   it('is a superset of contracts.ts Report and echoes asOf and the content version', () => {
     const r = report(SAMPLE_A);
     expect(r.asOf).toBe('2026-10-20');
-    expect(r.contentVersion).toBe('en@0.4.1-r8');
+    expect(r.contentVersion).toBe('en@0.4.1-r9');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
     expect(r.domains.map((d) => d.domain)).toEqual(DOMAIN_SPECS.map((s) => s.domain));
   });
@@ -73,12 +73,18 @@ describe('buildReport: contract', () => {
     expect(JSON.stringify(report(SAMPLE_C))).toBe(JSON.stringify(report(SAMPLE_C)));
   });
 
-  it('marriage timing is in DomainVerdict.timing and only current windows are listed', () => {
+  it('marriage timing is in DomainVerdict.timing; windows over by asOf are listed as past', () => {
     const r = report(SAMPLE_A);
     const all = r.domains[0]?.timing ?? [];
     expect(all.length).toBeGreaterThan(0);
-    for (const l of r.timing[0]?.lines ?? [])
-      expect(Date.parse(l.window.endUtc)).toBeGreaterThan(Date.parse('2026-10-20'));
+    const lines = r.timing[0]?.lines ?? [];
+    expect(lines.map((l) => l.window)).toEqual(
+      all.filter(
+        (w) => Date.parse(w.startUtc) < Date.parse('2026-10-20') + 30 * 365.25 * 86_400_000,
+      ),
+    );
+    for (const l of lines)
+      expect(l.past).toBe(Date.parse(l.window.endUtc) <= Date.parse('2026-10-20'));
     expect(r.domains[1]?.timing).toEqual([]);
   });
 

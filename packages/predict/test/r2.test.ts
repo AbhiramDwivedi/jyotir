@@ -279,11 +279,65 @@ describe('R2 "When": the periods in plain words', () => {
         for (const c of current) expect(c.shown).toBe(true);
         expect(shown.length).toBeLessThanOrEqual(Math.max(WHEN_SHOWN, current.length));
         if (t.when.length > 0) expect(shown.length).toBeGreaterThan(0);
-        if (t.when.length >= WHEN_SHOWN) expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
+        if (t.when.filter((w) => !w.past).length >= WHEN_SHOWN)
+          expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
         const lastShown = Math.max(...shown.map((w) => Date.parse(w.startUtc)));
-        for (const w of t.when.filter((x) => !x.shown))
+        for (const w of t.when.filter((x) => !x.shown && !x.past))
           expect(Date.parse(w.startUtc)).toBeGreaterThan(lastShown);
       }
+  });
+
+  it('periods over by asOf are listed first, from birth, never current or shown', () => {
+    let past = 0;
+    for (const r of ALL)
+      for (const t of r.timing) {
+        const asOf = Date.parse(r.asOf);
+        const firstLater = t.when.findIndex((w) => !w.past);
+        t.when.forEach((w, i) => {
+          expect(w.past).toBe(Date.parse(w.endUtc) <= asOf);
+          if (firstLater >= 0) expect(w.past).toBe(i < firstLater);
+          if (!w.past) return;
+          past++;
+          expect(w.current).toBe(false);
+          expect(w.shown).toBe(false);
+          expect(w.text.text).not.toMatch(/current/);
+          for (const p of w.periods) expect(t.lines[p]?.past).toBe(true);
+        });
+        // a past period nested in a later line that reads the same is part of it
+        for (const w of t.when.filter((x) => !x.past))
+          for (const p of w.periods.filter((i) => t.lines[i]?.past))
+            expect(t.lines[p]?.window.direction).toBe(w.direction);
+        for (const l of t.lines) expect(l.past).toBe(Date.parse(l.window.endUtc) <= asOf);
+      }
+    expect(past).toBeGreaterThan(0);
+  });
+
+  it('a period that ended before asOf is a past line, apart from the lines from asOf on', () => {
+    const period = (startUtc: string, endUtc: string, direction: string) =>
+      ({
+        window: { startUtc, endUtc, direction, approximate: false },
+      }) as unknown as TimingLine;
+    // a supported mahadasha 1990-2000 that ended before asOf (2000-06), then a supported
+    // mahadasha 2000-2010 starting the year it ends: without asOf they would be one line
+    const w = whenLines(
+      cat,
+      'marriage',
+      [
+        period('1990-01-01T00:00:00Z', '2000-03-01T00:00:00Z', 'supports'),
+        period('2000-03-01T00:00:00Z', '2010-01-01T00:00:00Z', 'supports'),
+      ],
+      Date.parse('2000-06-01T00:00:00Z'),
+    );
+    expect(w.map((x) => [x.text.text, x.past, x.current, x.shown, x.periods])).toEqual([
+      ['1990 to 2000: a supportive stretch for marriage matters.', true, false, false, [0]],
+      [
+        '2000 to 2010 (current): a supportive stretch for marriage matters.',
+        false,
+        true,
+        true,
+        [1],
+      ],
+    ]);
   });
 
   it('two lines in a row read the same only when a year or more lies between them', () => {
@@ -294,7 +348,7 @@ describe('R2 "When": the periods in plain words', () => {
         t.when.forEach((w, i) => {
           if (w.periods.length > 1) merged++;
           const prev = t.when[i - 1];
-          if (!prev || w.within || prev.within) return;
+          if (!prev || w.within || prev.within || prev.past !== w.past) return;
           if (prev.direction === w.direction) expect(y(w.startUtc)).toBeGreaterThan(y(prev.endUtc));
         });
     expect(merged).toBeGreaterThan(0);

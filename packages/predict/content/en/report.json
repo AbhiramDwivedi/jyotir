@@ -1,11 +1,11 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r8",
+  "contentVersion": "0.4.1-r9",
   "entries": [
     {
       "id": "timing.marriage.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, within the thirty years from {from}. Parashara reads matters of marriage as more active in them (BPHS 48.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, from the start of your life to thirty years after {from}. Parashara reads matters of marriage as more active in them (BPHS 48.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",

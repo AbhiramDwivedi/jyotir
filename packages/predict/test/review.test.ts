@@ -779,8 +779,11 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
         /a period in which marriage matters are read as (more supported|asking more patience|both supported and asking more patience)/,
       );
     const none = fromPositions(SAMPLE_A, { asOf: '2400-01-01' as IsoDate });
-    expect(none.timing[0]?.lines).toEqual([]);
-    expect(none.timing[0]?.intro).toBeUndefined();
+    // every period is over by then: they are listed as earlier ones, none shows
+    const nt = none.timing[0];
+    expect(nt?.lines.every((l) => l.past)).toBe(true);
+    expect(nt?.when.some((w) => w.shown)).toBe(false);
+    expect(Boolean(nt?.intro)).toBe((nt?.lines.length ?? 0) > 0);
     expect(none.timing[0]?.none?.text).toMatch(/No period/);
   });
 });

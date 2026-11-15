@@ -52,7 +52,7 @@
     },
     {
       "id": "timing.wealth.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your second or eleventh house, or is Jupiter, within the thirty years from {from}. Parashara says a period whose ruler stands in a good house gives good results, and one in a bad house does not (BPHS 48.8); which houses count as good or difficult here is our reading. How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your second or eleventh house, or is Jupiter, from the start of your life to thirty years after {from}. Parashara says a period whose ruler stands in a good house gives good results, and one in a bad house does not (BPHS 48.8); which houses count as good or difficult here is our reading. How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
