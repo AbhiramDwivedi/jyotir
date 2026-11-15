@@ -117,3 +117,10 @@ export function impactProblems(text: string): string[] {
   }
   return p;
 }
+
+/**
+ * The "Now:" line under When names the running mahadasha and antardasha, and is the one plain
+ * line allowed those two words (coordinator, item B); everything else in it is the impact lint.
+ */
+export const nowProblems = (text: string): string[] =>
+  impactProblems(text.replace(/\b(mahadasha|antardasha)\b/gi, 'period'));

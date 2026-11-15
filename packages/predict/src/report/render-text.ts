@@ -20,6 +20,7 @@ import type {
 export const CHEVRON = {
   why: 'Why we say this',
   periods: 'All periods and their reasons',
+  earlier: 'Earlier periods',
   popular: 'How this is worked out',
   sources: 'Sources',
 } as const;
@@ -44,16 +45,28 @@ function families(out: string[], fs: readonly FamilyReport[]): void {
 
 function when(out: string[], t: TimingReport): void {
   out.push('When:');
+  if (t.now) out.push(`- ${t.now.text.text}`);
   if (t.whenNone) out.push(t.whenNone.text);
   for (const w of t.when) if (w.shown) out.push(`- ${w.text.text}`);
   out.push('');
-  if (t.lines.length === 0) return;
+  const reason = t.now?.reason;
+  if (t.lines.length === 0 && !reason) return;
   out.push(`▸ ${CHEVRON.periods}`);
-  const later = t.when.filter((w) => !w.shown);
+  const earlier = t.when.filter((w) => w.past);
+  if (earlier.length > 0) out.push(`${CHEVRON.earlier}:`);
+  for (const w of earlier) out.push(`- ${w.text.text}`);
+  if (earlier.length > 0) out.push('');
+  const later = t.when.filter((w) => !w.shown && !w.past);
   for (const w of later) out.push(`- ${w.text.text}`);
   if (later.length > 0) out.push('');
   if (t.intro) out.push(t.intro.text);
-  for (const l of t.lines) out.push(`- ${l.text.text} ${l.why.text}`);
+  // A neutral 'now' line's reason sits where the running periods fall: after the past ones.
+  const at = t.lines.findIndex((l) => !l.past);
+  t.lines.forEach((l, i) => {
+    if (reason && i === at) out.push(`- ${reason.text}`);
+    out.push(`- ${l.text.text} ${l.why.text}`);
+  });
+  if (reason && at < 0) out.push(`- ${reason.text}`);
   out.push('');
 }
 

@@ -17,6 +17,7 @@ import type {
   Graha,
   HouseNumber,
   IsoDate,
+  Period,
   Report,
   Result,
   RuleMatch,
@@ -35,7 +36,7 @@ import type {
   DescriptiveReadings,
   DescriptiveSource,
 } from '../descriptive/index.js';
-import { segmentFacts, snapshotAt } from '../facts/segments.js';
+import { segmentFacts, snapshotAt, valueAt } from '../facts/segments.js';
 import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import type { PopularMangal } from '../popular/mangal.js';
@@ -55,11 +56,16 @@ export type ReportFacts = FactsSource &
   Partial<Pick<Facts, 'panchang'>>;
 
 export interface ReportOptions {
-  /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
+  /** BirthInput.asOf, echoed in the report; timing windows already over by it are marked past. */
   readonly asOf?: IsoDate;
   readonly gender?: 'male' | 'female' | 'unspecified';
   /** IANA zone of the birth place, when the chart used one: timing dates then follow its DST. Absent for LMT or fixed-offset charts. */
   readonly zone?: string | undefined;
+  /**
+   * asOf is the reader's today: the 'now' line of When says how long ago the running periods
+   * began ("4 months ago") rather than "4 months before 20 Oct 2026". predict never reads the clock.
+   */
+  readonly asOfIsToday?: boolean;
   /** Defaults to the production catalogue (tests pass schematic rules). */
   readonly rules?: readonly Rule[];
 }
@@ -154,6 +160,8 @@ export interface TimingLine {
   readonly ruleKey: string;
   /** Data and Why panels only, as FindingLine.locator; the reader-facing text never prints it. */
   readonly locator: string;
+  /** The period was over by asOf. */
+  readonly past: boolean;
 }
 
 /**
@@ -167,6 +175,8 @@ export interface WhenLine {
   readonly direction: TimingReading['direction'];
   /** Running at asOf. */
   readonly current: boolean;
+  /** Over by asOf: listed before the others, behind the chevron, never shown or current. */
+  readonly past: boolean;
   /** Inside an earlier line of the list that reads differently. */
   readonly within: boolean;
   /** Shown before the chevron: the current lines and the next ones, at most three in all. */
@@ -175,13 +185,45 @@ export interface WhenLine {
   readonly periods: readonly number[];
 }
 
+/** One of the periods running at asOf, as the 'now' line gives it. */
+export interface NowPeriod {
+  readonly lord: Graha;
+  readonly startUtc: string;
+  readonly endUtc: string;
+}
+
+/**
+ * R2: the first line of When, always shown: the mahadasha and antardasha running at asOf, when
+ * each began (counted back from asOf) and ends, then how they read for the domain, or that
+ * neither bears specially on it. It names the periods, so it is the one plain line that may use
+ * the words mahadasha and antardasha.
+ */
+export interface NowLine {
+  readonly text: Text;
+  readonly md: NowPeriod;
+  readonly ad: NowPeriod;
+  /** Neither ruler is among the domain's (its houses or karakas): no period reading is given. */
+  readonly neutral: boolean;
+  /** The reading of the period the line describes (the antardasha when listed, else the mahadasha). */
+  readonly direction?: TimingReading['direction'];
+  /** Technical layer, neutral only: why no reading is given, shown with the period reasons. */
+  readonly reason?: Text;
+  /** Indices into TimingReport.lines this line stands for (the current line it replaces). */
+  readonly periods: readonly number[];
+}
+
 export interface TimingReport {
   readonly domain: Domain;
   /** Absent when no period is listed. */
   readonly intro?: Text;
-  /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
+  /**
+   * Windows from birth to HORIZON_YEARS after asOf, in DomainVerdict.timing's order; those over
+   * by asOf are marked `past`.
+   */
   readonly lines: readonly TimingLine[];
   readonly none?: Text;
+  /** R2: the running periods, said first and always shown; absent without the birth time. */
+  readonly now?: NowLine;
   /** R2: the periods in plain words, merged where they read the same. */
   readonly when: readonly WhenLine[];
   /** R2: the plain form of `none`. */
@@ -862,7 +904,7 @@ export function whenRange(
   return { start: day(s), end: day(e) };
 }
 
-/** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
+/** Report display only: periods from birth to this many years after asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
@@ -1032,6 +1074,61 @@ export function whenLines(
   lines: readonly TimingLine[],
   asOfMs: number,
   dates?: WhenDates,
+  fold?: number,
+): WhenLine[] {
+  // Periods over by asOf are merged among themselves only, so the lines from asOf on read
+  // exactly as they would without them; the earlier lines come first, never shown or current.
+  // A past period nested in a later line that reads the same is part of that line.
+  const none = new Set<number>();
+  const later = whenGroup(cat, domain, lines, asOfMs, false, none, dates, fold);
+  // The period the 'now' line reads, when its own line is folded into it, still takes the past
+  // periods nested in it.
+  const folded =
+    fold !== undefined && !later.some((w) => w.periods.includes(fold))
+      ? lines[fold]?.window
+      : undefined;
+  const hosted = new Set<number>();
+  const extra = new Map<WhenLine, number[]>();
+  lines.forEach((l, i) => {
+    const start = Date.parse(l.window.startUtc);
+    const end = Date.parse(l.window.endUtc);
+    if (end > asOfMs) return;
+    const host = later.find(
+      (w) =>
+        w.direction === l.window.direction &&
+        Date.parse(w.startUtc) <= start &&
+        end <= Date.parse(w.endUtc),
+    );
+    if (!host) {
+      if (
+        folded?.direction === l.window.direction &&
+        Date.parse(folded.startUtc) <= start &&
+        end <= Date.parse(folded.endUtc)
+      )
+        hosted.add(i);
+      return;
+    }
+    hosted.add(i);
+    extra.set(host, [...(extra.get(host) ?? []), i]);
+  });
+  return [
+    ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+    ...later.map((w) => {
+      const more = extra.get(w);
+      return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
+    }),
+  ];
+}
+
+function whenGroup(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+  past: boolean,
+  skip: ReadonlySet<number>,
+  dates?: WhenDates,
+  fold?: number,
 ): WhenLine[] {
   interface Item {
     start: number;
@@ -1048,6 +1145,7 @@ export function whenLines(
       start: Date.parse(l.window.startUtc),
       end: Date.parse(l.window.endUtc),
     }))
+    .filter((x) => x.end <= asOfMs === past && !skip.has(x.i))
     .sort((a, b) => a.start - b.start || b.end - a.end);
   const items: Item[] = [];
   for (const { l, i, start, end } of order) {
@@ -1083,9 +1181,24 @@ export function whenLines(
       periods: [i],
     });
   }
+  // The line of the period the 'now' line reads is said there instead (TimingReport.now): the
+  // line that spans just that period (with any nested in it that read the same), unless a line
+  // that reads otherwise sits inside it. It takes no place among the shown lines.
+  const own = fold === undefined ? undefined : lines[fold]?.window;
+  const folded =
+    fold === undefined || own === undefined
+      ? undefined
+      : items.find(
+          (x) =>
+            x.periods.includes(fold) &&
+            x.start === Date.parse(own.startUtc) &&
+            x.end === Date.parse(own.endUtc) &&
+            !items.some((y) => y !== x && x.start <= y.start && y.end <= x.end),
+        );
+  const kept = items.filter((x) => x !== folded);
   const isCurrent = (x: Item) => x.start <= asOfMs && asOfMs < x.end;
-  const current = items.filter(isCurrent);
-  const next = items.filter((x) => x.start > asOfMs);
+  const current = kept.filter(isCurrent);
+  const next = kept.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
   const yearOf = (ms: number): number => new Date(ms).getUTCFullYear();
   // A stretch asking for care names the easier time after it only when the lines show one: it
@@ -1104,7 +1217,7 @@ export function whenLines(
       ? { ms: after.start, approx: x.approx || after.approx }
       : undefined;
   };
-  return items.map((x) => {
+  return kept.map((x) => {
     const { start, end } = whenRange(
       new Date(x.start).toISOString(),
       new Date(x.end).toISOString(),
@@ -1129,11 +1242,135 @@ export function whenLines(
       endUtc: new Date(x.end).toISOString(),
       direction: x.direction,
       current: isCurrent(x),
+      past,
       within: x.within,
       shown: shown.has(x),
       periods: [...x.periods].sort((a, b) => a - b),
     };
   });
+}
+
+/** The mahadasha and antardasha running at asOf, and how the 'now' line counts back to them. */
+interface Running {
+  readonly md: Period;
+  readonly ad: Period;
+  readonly asOf: IsoDate;
+  readonly today: boolean;
+}
+
+/** The MD and AD running at t (with an inexact birth time, the latest to have begun by t). */
+function runningPeriods(
+  periods: readonly Period[],
+  t: number,
+): { md: Period; ad: Period } | undefined {
+  const runs = (p: Period): boolean =>
+    Date.parse(p.start.earliest) <= t && t < Date.parse(p.end.latest);
+  const latest = (xs: readonly Period[]): Period | undefined =>
+    [...xs].sort((a, b) => Date.parse(b.start.earliest) - Date.parse(a.start.earliest))[0];
+  const md = latest(periods.filter((p) => p.level === 'MD' && runs(p)));
+  if (!md) return undefined;
+  const ad = latest(
+    periods.filter((p) => p.level === 'AD' && p.parentLords[0] === md.lord && runs(p)),
+  );
+  return ad ? { md, ad } : undefined;
+}
+
+const samePeriod = (a: Period, b: Period): boolean =>
+  a.level === b.level &&
+  a.lord === b.lord &&
+  a.start.earliest === b.start.earliest &&
+  a.parentLords[0] === b.parentLords[0];
+
+const DAY_MS = 86_400_000;
+
+/** "20 Oct 2026" from an IsoDate. */
+function dayLabel(d: IsoDate): string {
+  const [y = '', m = '', day = ''] = d.split('-');
+  return `${String(Number(day))} ${MONTH_ABBR[Number(m) - 1] ?? ''} ${y}`;
+}
+
+/**
+ * How long before asOf a period began: days under a month, months under two years, years
+ * beyond; "ago" when asOf is today, else "before 20 Oct 2026".
+ */
+function since(cat: Catalog, startMs: number, asOfMs: number, run: Running): string {
+  const days = Math.max(0, Math.floor((asOfMs - startMs) / DAY_MS));
+  const months = days / (365.25 / 12);
+  const [unit, n] =
+    days === 0
+      ? ['none', 0]
+      : months < 1
+        ? ['day', days]
+        : days < 2 * 365.25
+          ? ['month', Math.max(1, Math.round(months))]
+          : ['year', Math.round(days / 365.25)];
+  return render(cat, 'label.since', {
+    unit,
+    n: String(n),
+    one: n === 1 ? 'yes' : 'no',
+    today: run.today ? 'yes' : 'no',
+    asOf: dayLabel(run.asOf),
+  }).text;
+}
+
+/**
+ * The 'now' line. It reads the antardasha when that is listed for the domain, else the
+ * mahadasha when that is; when neither is, it says so, and its reason says why.
+ */
+function nowLine(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  run: Running,
+  described: number | undefined,
+  periods: readonly number[],
+  dates: WhenDates,
+): NowLine {
+  const key = `timing.${domain}.now`;
+  const { md, ad } = run;
+  const inexact = (p: Period): boolean =>
+    p.start.earliest !== p.start.latest || p.end.earliest !== p.end.latest;
+  const approx = inexact(md) || inexact(ad);
+  // The end as a date, or as a year when the birth time is not exact.
+  const until = (p: Period): string => {
+    if (approx) return year(p.end.latest);
+    const e = zonedYmd(Date.parse(p.end.latest), dates);
+    return `${String(e.d)} ${MONTH_ABBR[e.mo] ?? ''} ${String(e.y)}`;
+  };
+  const read = described === undefined ? undefined : lines[described]?.window;
+  const text = renderImpact(cat, key, {
+    md: grahaName(md.lord),
+    mdSince: since(cat, Date.parse(md.start.earliest), dates.asOfMs, run),
+    mdEnd: until(md),
+    ad: grahaName(ad.lord),
+    adSince: since(cat, Date.parse(ad.start.earliest), dates.asOfMs, run),
+    adEnd: until(ad),
+    reading: read ? read.period.level : 'none',
+    direction: read ? read.direction : 'none',
+    approx: approx ? 'yes' : 'no',
+  });
+  const period = (p: Period): NowPeriod => ({
+    lord: p.lord,
+    startUtc: p.start.earliest,
+    endUtc: p.end.latest,
+  });
+  const base = { text, md: period(md), ad: period(ad), periods };
+  if (read) return { ...base, neutral: false, direction: read.direction };
+  const { start, end } = whenRange(ad.start.earliest, ad.end.latest, dates, !inexact(ad));
+  return {
+    ...base,
+    neutral: true,
+    reason: render(cat, key, {
+      md: grahaName(md.lord),
+      ad: grahaName(ad.lord),
+      Ad: capitalise(grahaName(ad.lord)),
+      same: md.lord === ad.lord ? 'yes' : 'no',
+      single: start === end ? 'yes' : 'no',
+      start,
+      end,
+      approx: inexact(ad) ? 'yes' : 'no',
+    }),
+  };
 }
 
 function timingReport(
@@ -1142,18 +1379,17 @@ function timingReport(
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
-  dates?: WhenDates,
+  dates: WhenDates,
+  run?: Running,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
-  const current = windows.filter(
-    (w) => Date.parse(w.endUtc) > asOfMs && Date.parse(w.startUtc) < horizon,
-  );
+  const listed = windows.filter((w) => Date.parse(w.startUtc) < horizon);
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
   const said = new Set<string>();
   const key = `timing.${spec.domain}`;
-  const lines = current.map((w) => {
+  const lines = listed.map((w) => {
     const first = !said.has(w.period.lord);
     said.add(w.period.lord);
     const why = timingWhy(cat, spec, w, first, and);
@@ -1162,15 +1398,44 @@ function timingReport(
       ...timingSource(spec, w, why.text),
       text: render(cat, `${key}.window`, timingArgs(w, dates)),
       why,
+      past: Date.parse(w.endUtc) <= asOfMs,
     };
   });
-  const noneId = !timeKnown ? `${key}.none` : lines.length === 0 ? `${key}.empty` : undefined;
+  // `empty` speaks of the thirty years from asOf: said when no period runs in them, even when
+  // earlier ones are listed.
+  const noneId = !timeKnown
+    ? `${key}.none`
+    : lines.every((l) => l.past)
+      ? `${key}.empty`
+      : undefined;
+  // Without the birth time no period is read for the domain, so the 'now' line is left out too.
+  const now = timeKnown ? run : undefined;
+  const at = (p: Period): number | undefined => {
+    const i = lines.findIndex((l) => samePeriod(l.window.period, p));
+    return i < 0 ? undefined : i;
+  };
+  const described = now ? (at(now.ad) ?? at(now.md)) : undefined;
+  const when = whenLines(cat, spec.domain, lines, asOfMs, dates, described);
+  const covered = new Set(when.flatMap((w) => w.periods));
   return {
     domain: spec.domain,
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    when: whenLines(cat, spec.domain, lines, asOfMs, dates),
+    ...(now
+      ? {
+          now: nowLine(
+            cat,
+            spec.domain,
+            lines,
+            now,
+            described,
+            lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
+            dates,
+          ),
+        }
+      : {}),
+    when,
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
@@ -1721,11 +1986,13 @@ function glossTiming(locale: ContentLocale, t: TimingReport): TimingReport {
   if (t.intro) run.push(t.intro);
   if (t.none) run.push(t.none);
   for (const l of t.lines) run.push(l.text, l.why);
+  if (t.now?.reason) run.push(t.now.reason);
   const g = glossRun(locale, run);
   const at = (x: Text): Text => g.get(x) ?? x;
   return {
     ...t,
     ...(t.intro ? { intro: at(t.intro) } : {}),
+    ...(t.now?.reason ? { now: { ...t.now, reason: at(t.now.reason) } } : {}),
     ...(t.none ? { none: at(t.none) } : {}),
     lines: t.lines.map((l) => ({ ...l, text: at(l.text), why: at(l.why) })),
   };
@@ -1897,15 +2164,23 @@ export function buildReport(
     text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
     impact: popularImpact(cat, mangal),
   };
+  const asOfMs = Date.parse(asOf);
+  const running = runningPeriods(valueAt(facts.dasha.periods, statedMs), asOfMs);
+  const run: Running | undefined = running && {
+    ...running,
+    asOf,
+    today: options.asOfIsToday === true,
+  };
   const timingReports = timings
     .map((t) =>
       timingReport(
         cat,
         t.spec,
         t.lines.windows,
-        Date.parse(asOf),
+        asOfMs,
         snapshot.lagnaFrame !== undefined,
-        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        { asOfMs, offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        run,
       ),
     )
     .map((t) => glossTiming(contentLocale, t));

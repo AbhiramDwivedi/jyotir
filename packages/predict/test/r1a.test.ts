@@ -207,7 +207,7 @@ describe('S2: the period line states the actual houses and rule', () => {
       },
       { asOf: '1990-01-16' as IsoDate },
     );
-    const venus = periodLines(r).filter((l) => l.window.period.lord === 'Venus');
+    const venus = marriageLines(r).filter((l) => l.window.period.lord === 'Venus');
     expect(venus.length).toBeGreaterThan(0);
     for (const l of venus) expect(l.why.text).not.toMatch(/functional malefic/);
     expect(venus[0]?.why.text).toMatch(

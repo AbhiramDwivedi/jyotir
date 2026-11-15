@@ -58,7 +58,7 @@
     },
     {
       "id": "timing.career.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your tenth house, or is one of the four karakas of work (the Sun, Mercury, Jupiter and Saturn), within the thirty years from {from}. Parashara reads matters of work as more active in them (BPHS 48.6). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your tenth house, or is one of the four karakas of work (the Sun, Mercury, Jupiter and Saturn), from the start of your life to thirty years after {from}. Parashara reads matters of work as more active in them (BPHS 48.6). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
@@ -139,6 +139,17 @@
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
         "rule:career.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
+      "id": "timing.career.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your tenth house and is not one of the four karakas of work} other {neither {ad} nor {md} owns or occupies your tenth house or is one of the four karakas of work}}, so Parashara does not read matters of work as especially active in it (BPHS 48.6).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on work and standing.} MD {The mahadasha is {direction, select, supports {a supportive stretch for work and standing} afflicts {a stretch that asks for more patience in work and standing} other {a stretch with both support and strain for work and standing}}.} other {The antardasha is {direction, select, supports {a supportive stretch for work and standing} afflicts {a stretch that asks for more patience in work and standing} other {a stretch with both support and strain for work and standing}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1",
+        "verse:BPHS 48.6"
       ]
     }
   ]

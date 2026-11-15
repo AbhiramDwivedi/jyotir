@@ -52,7 +52,7 @@
     },
     {
       "id": "timing.education.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter or Mercury, within the thirty years from {from}. Parashara reads the gaining of learning as more active in the period of the fifth lord (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter or Mercury, from the start of your life to thirty years after {from}. Parashara reads the gaining of learning as more active in the period of the fifth lord (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
@@ -132,6 +132,17 @@
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
         "rule:education.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
+      "id": "timing.education.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your fifth house and is neither Jupiter nor Mercury} other {neither {ad} nor {md} owns or occupies your fifth house or is Jupiter or Mercury}}, so Parashara does not read the gaining of learning as especially active in it (BPHS 48.4).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on learning.} MD {The mahadasha is {direction, select, supports {a supportive stretch for learning} afflicts {a stretch that asks for more effort in learning} other {a stretch with both support and strain for learning}}.} other {The antardasha is {direction, select, supports {a supportive stretch for learning} afflicts {a stretch that asks for more effort in learning} other {a stretch with both support and strain for learning}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:education.karaka.dasha-of-karaka@1",
+        "verse:BPHS 48.4"
       ]
     }
   ]
