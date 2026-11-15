@@ -93,8 +93,23 @@ const PARTING =
 const ILLNESS = /\b(disease\w*|cure\w*|treatment\w*|surgery|chronic|disorder\w*)\b/i;
 /** R2: stacked hedges. One qualifier per claim. */
 const STACKED = /\b(may|might|could|can) (possibly|perhaps|potentially|tend)\b|\bperhaps\b/i;
-/** R2: short sentences. */
-export const IMPACT_MAX_WORDS = 24;
+/** R2: plain sentences, not run-ons (user's length decision, 2026-11: raised from 24). */
+export const IMPACT_MAX_WORDS = 35;
+
+/**
+ * The user's length decision (2026-11, STYLE.md section 6): "What this means for you" is one real
+ * paragraph. The minimum applies only to the domains whose rule and row impacts have been written
+ * at the new length; each per-domain leg adds its domain here.
+ */
+export const LONG_IMPACT_DOMAINS: readonly string[] = ['marriage'];
+/** The assembled "What this means for you" paragraph, in words (about 5 to 10 lines on screen). */
+export const IMPACT_MIN_WORDS = 90;
+export const IMPACT_MAX_PARAGRAPH_WORDS = 220;
+/** A plain When line (2 to 3 lines on screen); the Now line has its own shape. */
+export const WHEN_MIN_WORDS = 30;
+export const WHEN_MAX_WORDS = 75;
+
+export const wordCount = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 
 /** The impact-layer lint: the general lint, then jargon, citations, fate, parting, illness, hedges, length. */
 export function impactProblems(text: string): string[] {
@@ -119,8 +134,20 @@ export function impactProblems(text: string): string[] {
 }
 
 /**
- * The "Now:" line under When names the running mahadasha and antardasha, and is the one plain
- * line allowed those two words (coordinator, item B); everything else in it is the impact lint.
+ * The "Now:" line and the plain When lines name the period's planet and the words mahadasha and
+ * antardasha (coordinator, item B; the user's length decision, 2026-11); everything else in them
+ * is the impact lint.
  */
 export const nowProblems = (text: string): string[] =>
   impactProblems(text.replace(/\b(mahadasha|antardasha)\b/gi, 'period'));
+
+/** A plain When line: the impact lint with the period words allowed, and its length. */
+export function whenProblems(text: string): string[] {
+  const p = nowProblems(text);
+  const n = wordCount(text);
+  if (n < WHEN_MIN_WORDS || n > WHEN_MAX_WORDS)
+    p.push(
+      `When line of ${String(n)} words, outside ${String(WHEN_MIN_WORDS)}-${String(WHEN_MAX_WORDS)}`,
+    );
+  return p;
+}

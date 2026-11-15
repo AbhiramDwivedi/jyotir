@@ -18,7 +18,7 @@ import {
   render,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
-import { impactProblems, lintProblems, nowProblems, sentences } from './lint.js';
+import { impactProblems, lintProblems, nowProblems, sentences, whenProblems } from './lint.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -328,21 +328,48 @@ describe('the record of the popular block', () => {
   });
 });
 
+/** The period's planet and what it stands for in the chart (build.ts whenRuler). */
+const RULER_ARGS = ['Lord', 'grahaKey', 'role', 'roleHouse', 'karakaToo'];
+const WINDOW_ARGS = [
+  'start',
+  'end',
+  'single',
+  'current',
+  'within',
+  'direction',
+  'approx',
+  'lord',
+  'level',
+  'parentName',
+  'sameParent',
+  'more',
+  'others',
+  ...RULER_ARGS,
+];
+
 /** R2: the arguments buildReport passes to each kind of impact entry. */
 const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^rule\./, ['grahaKey', 'gender']],
   [/^row\./, ['gender']],
   // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
-  [
-    /^timing\.health\.window$/,
-    ['start', 'end', 'single', 'current', 'within', 'direction', 'approx', 'ease', 'easeFrom'],
-  ],
-  [timingId('window'), ['start', 'end', 'single', 'current', 'within', 'direction', 'approx']],
+  [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
+  [timingId('window'), WINDOW_ARGS],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
   [
     timingId('now'),
-    ['md', 'mdSince', 'mdEnd', 'ad', 'adSince', 'adEnd', 'reading', 'direction', 'approx'],
+    [
+      'md',
+      'mdSince',
+      'mdEnd',
+      'ad',
+      'adSince',
+      'adEnd',
+      'reading',
+      'direction',
+      'approx',
+      ...RULER_ARGS,
+    ],
   ],
   [/^popular\.mangal\.(present|absent)$/, ['classical']],
 ];
@@ -375,6 +402,8 @@ const RULE_KEYS = [
 ];
 const DIRECTION = new Map(RULES.map((r) => [`${r.id}@${String(r.version)}`, r.direction]));
 const withImpact = entries.filter((e) => e.impact !== undefined);
+/** A When line's selects multiply to thousands of combinations; rendering them all takes seconds. */
+const RENDER_ALL_TIMEOUT = 60_000;
 
 describe('impact layer (R2): every rule, row and period reading has a plain line', () => {
   it('every production rule and vargottama ref has an impact sentence', () => {
@@ -401,17 +430,20 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r11');
+    expect(cat.contentVersion).toBe('en@0.4.1-r12');
   });
 });
 
 describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e) => {
   const ast = parse(e.impact ?? '');
   const combos = selectCombos(ast);
+  // rendered once per entry: a When line's selects multiply to thousands of combinations
+  const one = { ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) };
+  let rendered: string[] | undefined;
   const renderAll = (): string[] =>
-    combos.map(
+    (rendered ??= combos.map(
       (c) =>
-        render({ ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) }, id, {
+        render(one, id, {
           start: '1912',
           end: '1932',
           from: '2026',
@@ -424,9 +456,13 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
           ad: 'Saturn',
           adSince: '4 months before 20 Oct 2026',
           adEnd: '3 Mar 2029',
+          lord: 'Venus',
+          Lord: 'Venus',
+          parentName: 'Saturn',
+          others: 'Jupiter',
           ...c,
         }).text,
-    );
+    ));
 
   it('uses only the arguments the report supplies', () => {
     const allowed = IMPACT_ALLOWED.find(([re]) => re.test(id))?.[1];
@@ -438,17 +474,49 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   // then one plain sentence: up to four sentences, and the only plain line with those two words.
   const isNow = /^timing\.[a-z]+\.now$/.test(id);
 
-  it('passes the impact lint (no jargon, citations, fate, LLM tells) in every branch', () => {
-    for (const t of renderAll()) expect((isNow ? nowProblems : impactProblems)(t), t).toEqual([]);
-  });
+  it(
+    'passes the impact lint (no jargon, citations, fate, LLM tells) in every branch',
+    () => {
+      for (const t of renderAll())
+        expect((isNow || isWindow ? nowProblems : impactProblems)(t), t).toEqual([]);
+    },
+    RENDER_ALL_TIMEOUT,
+  );
 
-  it('is one or two short sentences', () => {
-    for (const t of renderAll()) {
-      const n = sentences(t).length;
-      expect(n, t).toBeGreaterThanOrEqual(1);
-      expect(n, t).toBeLessThanOrEqual(id.startsWith('rule.') ? 1 : isNow ? 4 : 2);
-    }
-  });
+  // The user's length decision (2026-11, STYLE.md section 6): a rule's plain reading is up to
+  // three sentences, a row's closing passage up to four; a When line names its period, the
+  // planet's role and what the stretch tends to bring.
+  const isWindow = /^timing\.[a-z]+\.window$/.test(id);
+  const maxSentences = id.startsWith('rule.')
+    ? 3
+    : id.startsWith('row.')
+      ? 4
+      : isNow
+        ? 7
+        : isWindow
+          ? 6
+          : 2;
+
+  it(
+    'has the sentence count STYLE.md section 6 allows',
+    () => {
+      for (const t of renderAll()) {
+        const n = sentences(t).length;
+        expect(n, t).toBeGreaterThanOrEqual(1);
+        expect(n, t).toBeLessThanOrEqual(maxSentences);
+      }
+    },
+    RENDER_ALL_TIMEOUT,
+  );
+
+  if (isWindow)
+    it(
+      'is a When line of 2 to 3 lines (about 35-60 words)',
+      () => {
+        for (const t of renderAll()) expect(whenProblems(t), t).toEqual([]);
+      },
+      RENDER_ALL_TIMEOUT,
+    );
 
   it('is no stronger than its finding: a finding against says "may", "asks" or "tends"', () => {
     const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;

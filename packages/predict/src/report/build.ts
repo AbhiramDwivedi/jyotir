@@ -165,8 +165,9 @@ export interface TimingLine {
 }
 
 /**
- * R2: one plain line of 'When' ("1912 to 1932: a supportive stretch for marriage matters"). Periods
- * read the same way are merged: one nested in another, or one following straight on.
+ * R2: one plain line of 'When' ("1912 to 1932: the mahadasha of Venus. Venus is the planet of
+ * affection and married life. A supportive stretch for marriage matters: ..."). Periods read the
+ * same way are merged: one nested in another, or one following straight on.
  */
 export interface WhenLine {
   readonly text: Text;
@@ -1237,6 +1238,7 @@ function whenGroup(
         approx: x.approx ? 'yes' : 'no',
         ease: ease ? 'yes' : 'no',
         easeFrom: ease ? whenRange(easeIso, easeIso, dates, !ease.approx).start : '',
+        ...whenRuler(cat, lines, x.periods),
       }),
       startUtc: new Date(x.start).toISOString(),
       endUtc: new Date(x.end).toISOString(),
@@ -1248,6 +1250,52 @@ function whenGroup(
       periods: [...x.periods].sort((a, b) => a - b),
     };
   });
+}
+
+/**
+ * The plain When line names the period that rules its stretch (the first it holds, which the
+ * others nest in or follow) and what that planet stands for in this chart: the domain house it
+ * rules (or both, for wealth), else the one it sits in, else its karaka role, by key so the
+ * catalogue words it per domain. Planets ruling later periods of the same line that do not nest
+ * in the first are named too.
+ */
+function whenRuler(cat: Catalog, lines: readonly TimingLine[], periods: readonly number[]): Args {
+  const main = lines[periods[0] ?? -1]?.window;
+  if (!main) return {};
+  const owned = main.roles.flatMap((r) => (r.activation === 'owns' ? [r.house] : []));
+  const occupied = main.roles.flatMap((r) => (r.activation === 'occupies' ? [r.house] : []));
+  const karaka = main.activates.includes('karaka');
+  const role = owned.length > 0 ? 'owns' : occupied.length > 0 ? 'occupies' : 'karaka';
+  const house =
+    owned.length > 1
+      ? 'both'
+      : role === 'owns'
+        ? ordinal(owned[0] ?? 0)
+        : role === 'occupies'
+          ? ordinal(occupied[0] ?? 0)
+          : 'none';
+  const parent = main.period.parentLords[0];
+  const [ms, me] = [Date.parse(main.startUtc), Date.parse(main.endUtc)];
+  const others: Graha[] = [];
+  for (const i of periods.slice(1)) {
+    const w = lines[i]?.window;
+    if (!w || w.period.lord === main.period.lord || others.includes(w.period.lord)) continue;
+    if (ms <= Date.parse(w.startUtc) && Date.parse(w.endUtc) <= me) continue;
+    others.push(w.period.lord);
+  }
+  return {
+    lord: grahaName(main.period.lord),
+    Lord: capitalise(grahaName(main.period.lord)),
+    grahaKey: main.period.lord,
+    level: main.period.level,
+    parentName: parent ? grahaName(parent) : '',
+    sameParent: parent === undefined || parent === main.period.lord ? 'yes' : 'no',
+    role,
+    roleHouse: house,
+    karakaToo: role !== 'karaka' && karaka ? 'yes' : 'no',
+    more: others.length > 0 ? 'yes' : 'no',
+    others: listOf(others.map(grahaName), render(cat, 'label.and').text),
+  };
 }
 
 /** The mahadasha and antardasha running at asOf, and how the 'now' line counts back to them. */
@@ -1338,7 +1386,14 @@ function nowLine(
     return `${String(e.d)} ${MONTH_ABBR[e.mo] ?? ''} ${String(e.y)}`;
   };
   const read = described === undefined ? undefined : lines[described]?.window;
+  // The period read names its planet and what it stands for, as the When lines do.
+  const ruler = read && described !== undefined ? whenRuler(cat, lines, [described]) : {};
   const text = renderImpact(cat, key, {
+    Lord: ruler.Lord ?? '',
+    grahaKey: ruler.grahaKey ?? 'none',
+    role: ruler.role ?? 'none',
+    roleHouse: ruler.roleHouse ?? 'none',
+    karakaToo: ruler.karakaToo ?? 'no',
     md: grahaName(md.lord),
     mdSince: since(cat, Date.parse(md.start.earliest), dates.asOfMs, run),
     mdEnd: until(md),
@@ -1791,8 +1846,12 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
   }));
 }
 
-/** R2: at most this many sentences in a domain's impact layer. */
-export const IMPACT_MAX_SENTENCES = 4;
+/**
+ * R2: at most this many findings speak in a domain's impact layer. Each finding's plain reading
+ * is two or three sentences and the row's closing passage two to four, so the paragraph runs to
+ * about 90-180 words (the user's length decision, 2026-11; STYLE.md section 6).
+ */
+export const IMPACT_MAX_FINDINGS = 3;
 
 /** "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ". */
 const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
@@ -1854,20 +1913,10 @@ export function domainImpact(
       xs.slice(0, n).map((x) => ({ text: x.text, side, from: x.from, stable: x.stable }));
     return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
   };
-  // A finding holding over only part of the birth-time window says so. When every sentence is
-  // such a finding, one lead sentence says it for all of them rather than each in turn.
-  const allUnsure = (xs: readonly Picked[]) => xs.length >= 2 && xs.every((x) => !x.stable);
-  const room = Math.min(3, IMPACT_MAX_SENTENCES - sentenceCount(overall.text));
-  let picked = pickFor(room);
-  let lead = false;
-  // The lead takes a place of its own, so it is used only when the sentences left still say
-  // every side the room would (IMPACT_MAX_SENTENCES holds either way).
-  const fewer = pickFor(room - 1);
-  const sidesOf = (xs: readonly Picked[]) => new Set(xs.map((x) => x.side)).size;
-  if (allUnsure(picked) && allUnsure(fewer) && sidesOf(fewer) === sidesOf(picked)) {
-    picked = fewer;
-    lead = true;
-  }
+  // A finding holding over only part of the birth-time window says so. When every finding said
+  // is such a finding, one lead sentence says it for all of them rather than each in turn.
+  const picked = pickFor(IMPACT_MAX_FINDINGS);
+  const lead = picked.length >= 2 && picked.every((x) => !x.stable);
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
     side,
     from,
@@ -1895,9 +1944,6 @@ const readFamilies = (spec: DomainSpec): ReadonlySet<FamilyId> =>
       i.kind === 'd1' ? [i.family] : i.families,
     ),
   );
-
-const sentenceCount = (t: string): number =>
-  t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
 
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
 export function summaryClauses(

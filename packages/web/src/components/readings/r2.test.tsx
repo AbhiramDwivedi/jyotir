@@ -58,10 +58,13 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       'Some real support, some strain',
     );
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
-    expect(lines.map((l) => l.textContent)).toEqual([
-      '16 Jan 1989 to 17 Jan 2008 (current): a stretch that asks for more patience in marriage matters.',
-      '1995 to 1999 (inside the stretch above): a stretch with both support and strain for marriage matters.',
-      '2011 to 2014: a stretch with both support and strain for marriage matters.',
+    // each line: the years, the period and its planet, then what the stretch tends to bring
+    const gist = (s: string): string =>
+      `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
+    expect(lines.map((l) => gist(l.textContent))).toEqual([
+      '16 Jan 1989 to 17 Jan 2008 (current): A stretch that asks for more patience in marriage matters',
+      '1995 to 1999 (inside the stretch above): A stretch with both support and strain for marriage matters',
+      '2011 to 2014: A stretch with both support and strain for marriage matters',
     ]);
     for (const l of lines) expect(l.closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').closest('details')).toBeNull();
@@ -132,14 +135,18 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
   it('what a reader sees before opening anything has no technical word and no citation', () => {
     show();
     const readings = screen.getByTestId('readings');
-    // the "Now:" line is the one plain line that names the mahadasha and antardasha
-    const now = within(readings).getAllByTestId('when-now');
+    // the "Now:" line and the When lines are the plain lines that name the mahadasha and
+    // antardasha (the user's length decision, 2026-11)
+    const now = [
+      ...within(readings).getAllByTestId('when-now'),
+      ...within(readings).getAllByTestId('when-line'),
+    ];
     for (const n of now) {
       const plain = n.textContent.replace(/\b(mahadasha|antardasha)\b/g, 'period');
       expect(JARGON.exec(plain)?.[0], plain).toBeUndefined();
     }
     const c = readings.cloneNode(true) as Element;
-    c.querySelectorAll('[data-testid="when-now"]').forEach((n) => {
+    c.querySelectorAll('[data-testid="when-now"], [data-testid="when-line"]').forEach((n) => {
       n.remove();
     });
     const text = visibleText(c);

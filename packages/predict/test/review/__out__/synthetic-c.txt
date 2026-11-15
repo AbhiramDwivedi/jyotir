@@ -4,7 +4,7 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Personality and constitution: Too little to judge yet
 
-What this means for you: Your mind and feelings tend to be steady. You may be prone to minor ailments, so regular care and steady habits help. Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your temperament.
+What this means for you: Your mind and feelings tend to be steady. Your sense of self and your vitality have good support. You may be prone to minor ailments, so regular care and steady habits help. Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your temperament.
 
 ▸ Why we say this
 Overall: Not enough data.
@@ -32,7 +32,7 @@ The findings counted from the lagna need the birth time, so they are not shown.
 ## Career and standing: Too little to judge yet
 The reading from the dashamsa (the tenth-division chart) is only a few minutes of birth time wide, so a small change in your birth time could change it. Take it as less settled than the rest.
 
-What this means for you: Your work tends to go well and to give good results. Support for your work may be weaker than it would otherwise be. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
+What this means for you: Your work tends to go well and to give good results. Support for your work may be weaker than it would otherwise be. Your working life may need more care to keep steady. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
 
 When:
 Times for work need your birth time, so none are listed.
@@ -77,7 +77,7 @@ No periods for work are read without the birth time: the tenth house and its lor
 
 ## Wealth and income: Too little to judge yet
 
-What this means for you: Income and gains have a protecting influence that tends to smooth their way. The general backing for money matters may be thinner than usual. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
+What this means for you: Income and gains have a protecting influence that tends to smooth their way. Income and gains tend to come readily. The general backing for money matters may be thinner than usual. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
 
 When:
 Times for money matters need your birth time, so none are listed.
@@ -115,7 +115,7 @@ No periods for wealth are read without the birth time: the second and eleventh h
 
 ## Health: Too little to judge yet
 
-What this means for you: Your vigour and health have good support. Your health may need more care, so regular rest and steady habits help. Without your birth time only part of your health can be read, mostly from your Moon. Take it as a partial guide.
+What this means for you: Your vigour and health have good support. You tend to enjoy bodily comfort and good health. Your health may need more care, so regular rest and steady habits help. Without your birth time only part of your health can be read, mostly from your Moon. Take it as a partial guide.
 
 A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
 
@@ -147,7 +147,7 @@ No periods for your health are read without the birth time: the lagna and its lo
 
 ## Learning and education: Too little to judge yet
 
-What this means for you: Your studies tend to be helped by your work and standing. Your quickness in learning may need more care. Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your studies.
+What this means for you: Your studies tend to be helped by your work and standing. Learning tends to meet support and encouragement. Your quickness in learning may need more care. Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your studies.
 
 When:
 Times for learning need your birth time, so none are listed.
@@ -189,7 +189,7 @@ No periods for learning are read without the birth time: the fifth house and its
 
 ## Marriage: Too little to judge yet
 
-What this means for you: Affection and harmony at home may take more effort to keep. Depending on your exact birth time, married life may ask for more patience and support from both of you. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
+What this means for you: Affection and harmony at home may take more effort to keep. Venus, the planet of love, is uneasy in your chart, so tastes may differ. Saying plainly what you need, and asking what your partner needs, tends to help. Depending on your exact birth time, married life may ask for more patience and support from both of you. The planet that governs partnership in your chart sits in uneasy surroundings, so kindness in small daily things tends to steady it. Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here is counted from your Moon and from Venus. Even a rough birth time brings the full reading and its times.
 
 When:
 Times for marriage matters need your birth time, so none are listed.
@@ -213,7 +213,7 @@ No periods for marriage matters are read without the birth time: the seventh hou
 
 ## Children: Too little to judge yet
 
-What this means for you: Children's matters are likely to have real support. Children's matters may ask for more patience and effort. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
+What this means for you: Children's matters are likely to have real support. Children's matters are likely to bring you real happiness. Children's matters may ask for more patience and effort. Without your birth time only part of this can be read, so take it as a partial picture. With even a rough birth time the full reading follows.
 
 When:
 Times for children's matters need the recorded time of day, so none are listed.
@@ -274,4 +274,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r11; as of 2026-10-20.
+Content en@0.4.1-r12; as of 2026-10-20.
