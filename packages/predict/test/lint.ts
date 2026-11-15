@@ -101,7 +101,7 @@ export const IMPACT_MAX_WORDS = 35;
  * paragraph. The minimum applies only to the domains whose rule and row impacts have been written
  * at the new length; each per-domain leg adds its domain here.
  */
-export const LONG_IMPACT_DOMAINS: readonly string[] = ['marriage'];
+export const LONG_IMPACT_DOMAINS: readonly string[] = ['marriage', 'children'];
 /** The assembled "What this means for you" paragraph, in words (about 5 to 10 lines on screen). */
 export const IMPACT_MIN_WORDS = 90;
 export const IMPACT_MAX_PARAGRAPH_WORDS = 220;
