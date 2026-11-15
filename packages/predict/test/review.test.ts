@@ -604,7 +604,9 @@ describe('M9: the popular mangal block states the houses and the classical reaso
   it('without a birth time only the Moon and Venus are counted, and the classical rule needs the time', () => {
     const r = [
       review('synthetic-c'),
-      ...SWEEP.filter((x) => x.domains[0]?.decisionRow === 'MAR-00'),
+      ...SWEEP.filter(
+        (x) => x.domains.find((d) => d.domain === 'marriage')?.decisionRow === 'MAR-00',
+      ),
     ].find((x) => x.popularBlock.mangal.present);
     const t = r?.popularBlock.text.text ?? '';
     expect(t).not.toMatch(/from your lagna/);
@@ -724,15 +726,19 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
     .join('\n');
   it("S2: each ruler's functional rule is said once, and the intro says a period depends on its ruler’s role", () => {
     // R1a S11: the rule is said the first time a planet rules a period, then referred back
-    for (const lord of new Set(g.timing[0]?.lines.map((l) => l.window.period.lord))) {
-      const whys = (g.timing[0]?.lines ?? [])
+    for (const lord of new Set(
+      g.timing.find((t) => t.domain === 'marriage')?.lines.map((l) => l.window.period.lord),
+    )) {
+      const whys = (g.timing.find((t) => t.domain === 'marriage')?.lines ?? [])
         .filter((l) => l.window.period.lord === lord)
         .map((l) => l.why.text);
       expect(whys.filter((t) => /For your rising sign it is [^.]*: /.test(t)).length).toBe(1);
       expect(whys.slice(1).every((t) => /, as said above\./.test(t))).toBe(true);
     }
     expect(timingText).not.toMatch(/whatever its nature/);
-    expect(g.timing[0]?.intro?.text).toMatch(/depends on its ruler's role for your rising sign/);
+    expect(g.timing.find((t) => t.domain === 'marriage')?.intro?.text).toMatch(
+      /depends on its ruler's role for your rising sign/,
+    );
   });
   it('S3: headings per domain; karaka families "in the birth chart"; merge note once per domain', () => {
     const titles = (r: AssembledReport, d: string) =>
@@ -773,18 +779,18 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
   it('S5: single-year periods, citation in the intro, plain window wording, no intro without periods', () => {
     expect(timingText).toMatch(/, in 1900:/);
     expect(timingText).not.toMatch(/1900 to 1900|testing|BPHS 34\.2/);
-    expect(g.timing[0]?.intro?.text).toMatch(/BPHS 34\.2/);
-    for (const l of g.timing[0]?.lines ?? [])
+    expect(g.timing.find((t) => t.domain === 'marriage')?.intro?.text).toMatch(/BPHS 34\.2/);
+    for (const l of g.timing.find((t) => t.domain === 'marriage')?.lines ?? [])
       expect(l.text.text).toMatch(
         /a period in which marriage matters are read as (more supported|asking more patience|both supported and asking more patience)/,
       );
     const none = fromPositions(SAMPLE_A, { asOf: '2400-01-01' as IsoDate });
     // every period is over by then: they are listed as earlier ones, none shows
-    const nt = none.timing[0];
+    const nt = none.timing.find((t) => t.domain === 'marriage');
     expect(nt?.lines.every((l) => l.past)).toBe(true);
     expect(nt?.when.some((w) => w.shown)).toBe(false);
     expect(Boolean(nt?.intro)).toBe((nt?.lines.length ?? 0) > 0);
-    expect(none.timing[0]?.none?.text).toMatch(/No period/);
+    expect(none.timing.find((t) => t.domain === 'marriage')?.none?.text).toMatch(/No period/);
   });
 });
 
@@ -874,7 +880,10 @@ describe('glossary and reader text', () => {
       expect(t).not.toMatch(/etext:|raw_etexts|GRETIL|MAR-\d|PER-\d|marriage@|personality@/);
       expect(lintProblems(t)).toEqual([]);
       expect(
-        r.domains[0]?.families.flatMap((f) => f.lines).every((l) => l.locator.includes('etext:')),
+        r.domains
+          .find((d) => d.domain === 'marriage')
+          ?.families.flatMap((f) => f.lines)
+          .every((l) => l.locator.includes('etext:')),
       ).toBe(true);
     }
   });

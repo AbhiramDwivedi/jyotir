@@ -43,9 +43,13 @@ describe('buildReport: sample charts', () => {
     const r = report(SAMPLE_B);
     expect(row(r, 'marriage')).toBe('MAR-00');
     expect(row(r, 'personality')).toBe('PER-00');
-    expect(r.timing[0]?.lines).toEqual([]);
-    expect(r.timing[0]?.none?.text).toMatch(/without the birth time/);
-    const moonL = r.domains[0]?.families.find((f) => f.family === 'bhavesh' && f.frame === 'moon');
+    expect(r.timing.find((t) => t.domain === 'marriage')?.lines).toEqual([]);
+    expect(r.timing.find((t) => t.domain === 'marriage')?.none?.text).toMatch(
+      /without the birth time/,
+    );
+    const moonL = r.domains
+      .find((d) => d.domain === 'marriage')
+      ?.families.find((f) => f.family === 'bhavesh' && f.frame === 'moon');
     expect(moonL?.lines.length).toBeGreaterThan(0);
     expect(r.diagnostics.some((d) => d.code === 'TIME_UNKNOWN')).toBe(true);
   });
@@ -54,7 +58,9 @@ describe('buildReport: sample charts', () => {
     const r = report(SAMPLE_C);
     expect(row(r, 'marriage')).toBe('MAR-03');
     expect(row(r, 'personality')).toBe('PER-03');
-    const k = r.domains[0]?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');
+    const k = r.domains
+      .find((d) => d.domain === 'marriage')
+      ?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');
     // Jupiter in the 7th from Venus is shown below the deciding dignity rung
     expect(k?.lines.find((l) => l.match.baseFacts[0].graha === 'Jupiter')?.role).toBe('lower-rung');
   });
@@ -64,7 +70,7 @@ describe('buildReport: contract', () => {
   it('is a superset of contracts.ts Report and echoes asOf and the content version', () => {
     const r = report(SAMPLE_A);
     expect(r.asOf).toBe('2026-10-20');
-    expect(r.contentVersion).toBe('en@0.4.1-r9');
+    expect(r.contentVersion).toBe('en@0.4.1-r10');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
     expect(r.domains.map((d) => d.domain)).toEqual(DOMAIN_SPECS.map((s) => s.domain));
   });
@@ -75,9 +81,9 @@ describe('buildReport: contract', () => {
 
   it('marriage timing is in DomainVerdict.timing; windows over by asOf are listed as past', () => {
     const r = report(SAMPLE_A);
-    const all = r.domains[0]?.timing ?? [];
+    const all = r.domains.find((d) => d.domain === 'marriage')?.timing ?? [];
     expect(all.length).toBeGreaterThan(0);
-    const lines = r.timing[0]?.lines ?? [];
+    const lines = r.timing.find((t) => t.domain === 'marriage')?.lines ?? [];
     expect(lines.map((l) => l.window)).toEqual(
       all.filter(
         (w) => Date.parse(w.startUtc) < Date.parse('2026-10-20') + 30 * 365.25 * 86_400_000,
@@ -85,11 +91,13 @@ describe('buildReport: contract', () => {
     );
     for (const l of lines)
       expect(l.past).toBe(Date.parse(l.window.endUtc) <= Date.parse('2026-10-20'));
-    expect(r.domains[1]?.timing).toEqual([]);
+    expect(r.domains.find((d) => d.domain === 'personality')?.timing).toEqual([]);
   });
 
   it('each period line names its timing rule and locator, for a Why? (M4b section 7 item 4)', () => {
-    const lines = [SAMPLE_A, SAMPLE_C].flatMap((c) => report(c).timing[0]?.lines ?? []);
+    const lines = [SAMPLE_A, SAMPLE_C].flatMap(
+      (c) => report(c).timing.find((t) => t.domain === 'marriage')?.lines ?? [],
+    );
     expect(lines.length).toBeGreaterThan(0);
     for (const l of lines) {
       // R1a S6: the verse the line cites first, else the rule's own (48.1 for the 7th lord's
@@ -151,7 +159,7 @@ describe('buildReport: contract', () => {
       },
       from,
     );
-    const lines = r.timing[0]?.lines ?? [];
+    const lines = r.timing.find((t) => t.domain === 'marriage')?.lines ?? [];
     const why = (lord: string) =>
       lines.filter((l) => l.window.period.lord === lord).map((l) => l.why.text);
     expect(why('Mars').length).toBeGreaterThan(0);

@@ -355,7 +355,7 @@ describe('R2 "When": the periods in plain words', () => {
   });
 
   it('synthetic-b: the Mercury and Venus antardashas of the Sun, 2041 to 2043, are one line', () => {
-    const t = rev('synthetic-b').timing[0];
+    const t = rev('synthetic-b').timing.find((t) => t.domain === 'marriage');
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
       '2041 to 2043: a stretch that asks for more patience in marriage matters.',
@@ -364,7 +364,7 @@ describe('R2 "When": the periods in plain words', () => {
   });
 
   it('Nehru: the Venus antardasha of 1912 is part of the Venus mahadasha line', () => {
-    const t = rev('nehru').timing[0];
+    const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
     expect(t?.when.filter((w) => w.shown).map((w) => w.text.text)).toEqual([
       '11 Dec 1909 to 20 Jan 1911 (current): a stretch that asks for more patience in marriage matters.',
       '1912 to 1932: a stretch with both support and strain for marriage matters.',
