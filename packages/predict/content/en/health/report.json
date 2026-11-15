@@ -142,6 +142,17 @@
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
         "rule:health.karaka.dasha-of-sun@1"
       ]
+    },
+    {
+      "id": "timing.health.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your lagna and is not the Sun} other {neither {ad} nor {md} owns or occupies your lagna or is the Sun}}, so it is not among the periods read here as bearing especially on your health (BPHS 48.2).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on your health.} MD {The mahadasha is {direction, select, supports {a supportive time for your health} afflicts {a time to look after your health} other {a mixed time for your health, partly supported and partly needing care}}.} other {The antardasha is {direction, select, supports {a supportive time for your health} afflicts {a time to look after your health} other {a mixed time for your health, partly supported and partly needing care}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 48.2"
+      ]
     }
   ]
 }

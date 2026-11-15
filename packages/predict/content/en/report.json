@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r10",
+  "contentVersion": "0.4.1-r11",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -98,6 +98,17 @@
       ]
     },
     {
+      "id": "timing.marriage.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your seventh house and is not Venus} other {neither {ad} nor {md} owns or occupies your seventh house or is Venus}}, so Parashara does not read marriage matters as especially active in it (BPHS 48.1).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on marriage matters.} MD {The mahadasha is {direction, select, supports {a supportive stretch for marriage matters} afflicts {a stretch that asks for more patience in marriage matters} other {a stretch with both support and strain for marriage matters}}.} other {The antardasha is {direction, select, supports {a supportive stretch for marriage matters} afflicts {a stretch that asks for more patience in marriage matters} other {a stretch with both support and strain for marriage matters}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "verse:BPHS 48.1"
+      ]
+    },
+    {
       "id": "popular.label",
       "text": "Popular tradition, not in classical texts",
       "status": "draft",
@@ -144,6 +155,12 @@
     {
       "id": "label.and",
       "text": "and",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.since",
+      "text": "{unit, select, none {{today, select, yes {today} other {on {asOf}}}} other {{n} {unit, select, day {{one, select, yes {day} other {days}}} month {{one, select, yes {month} other {months}}} other {{one, select, yes {year} other {years}}}} {today, select, yes {ago} other {before {asOf}}}}}",
       "status": "draft",
       "sourceRefs": []
     },

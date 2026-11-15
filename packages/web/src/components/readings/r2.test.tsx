@@ -79,6 +79,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       ...within(readings).getAllByTestId('why'),
       ...within(readings).getAllByTestId('domain-summary'),
       ...within(readings).getAllByTestId('period'),
+      ...within(readings).queryAllByTestId('period-now'),
       ...within(readings).getAllByTestId('periods-intro'),
       screen.getByTestId('popular-text'),
     ];
@@ -130,7 +131,18 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
 
   it('what a reader sees before opening anything has no technical word and no citation', () => {
     show();
-    const text = visibleText(screen.getByTestId('readings'));
+    const readings = screen.getByTestId('readings');
+    // the "Now:" line is the one plain line that names the mahadasha and antardasha
+    const now = within(readings).getAllByTestId('when-now');
+    for (const n of now) {
+      const plain = n.textContent.replace(/\b(mahadasha|antardasha)\b/g, 'period');
+      expect(JARGON.exec(plain)?.[0], plain).toBeUndefined();
+    }
+    const c = readings.cloneNode(true) as Element;
+    c.querySelectorAll('[data-testid="when-now"]').forEach((n) => {
+      n.remove();
+    });
+    const text = visibleText(c);
     expect(text).toMatch(/What this means for you/);
     expect(JARGON.exec(text)?.[0]).toBeUndefined();
     expect(CITATION.exec(text)?.[0]).toBeUndefined();
@@ -138,6 +150,31 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     const all = screen.getByTestId('readings').textContent;
     expect(all).toMatch(/lord of the seventh house/);
     expect(all).toMatch(/\(BPHS 18\.5\)/);
+  });
+
+  it('"When" opens with the running periods; a neutral one is muted, its reason in the chevron', () => {
+    show();
+    const now = screen.getAllByTestId('when-now');
+    // every card with periods has one, before the other plain lines and outside any chevron
+    expect(now.length).toBeGreaterThan(0);
+    for (const n of now) {
+      expect(n.closest('details')).toBeNull();
+      expect(n.textContent).toMatch(
+        /^Now: the mahadasha of .+, which began .+ before 14 Nov 1989 and runs until .+ Within it, the antardasha of /,
+      );
+      const when = n.parentElement?.querySelector('[data-testid="when"]');
+      if (when)
+        expect(n.compareDocumentPosition(when) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    const neutral = now.filter((n) => n.dataset.neutral === 'true');
+    expect(neutral.length).toBeGreaterThan(0);
+    for (const n of neutral) {
+      expect(n.className).toMatch(/text-muted-foreground/);
+      expect(n.textContent).toMatch(/Neither period bears specially on /);
+      const reason = n.closest('section')?.querySelector('[data-testid="period-now"]');
+      expect(reason?.textContent).toMatch(/^Antardasha of .*\(BPHS 48\.\d\)\.$/);
+      if (reason) expect(closedChevron(reason)).not.toBeNull();
+    }
   });
 
   it('a chevron opens from its summary, by click or keyboard', async () => {

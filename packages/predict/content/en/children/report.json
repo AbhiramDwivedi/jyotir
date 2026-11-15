@@ -142,6 +142,17 @@
         "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",
         "rule:children.karaka.dasha-of-jupiter@1"
       ]
+    },
+    {
+      "id": "timing.children.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because the recorded time of day is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your fifth house and is not Jupiter} other {neither {ad} nor {md} owns or occupies your fifth house or is Jupiter}}, so Parashara does not read children's matters as especially active in it (BPHS 48.4).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on children's matters.} MD {The mahadasha is {direction, select, supports {a supportive stretch for children's matters} afflicts {a stretch that asks for more patience in children's matters} other {a stretch with both support and strain for children's matters}}.} other {The antardasha is {direction, select, supports {a supportive stretch for children's matters} afflicts {a stretch that asks for more patience in children's matters} other {a stretch with both support and strain for children's matters}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:children.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 48.4"
+      ]
     }
   ]
 }

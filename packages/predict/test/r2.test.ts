@@ -27,7 +27,7 @@ import type {
   ReportOptions,
   TimingLine,
 } from '../src/index.js';
-import { JARGON, impactProblems, sentences } from './lint.js';
+import { JARGON, impactProblems, nowProblems, sentences } from './lint.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
@@ -255,7 +255,9 @@ describe('R2 "When": the periods in plain words', () => {
   it('every period is in exactly one plain line, and a merged line reads one way', () => {
     for (const r of ALL)
       for (const t of r.timing) {
-        const idx = t.when.flatMap((w) => w.periods).sort((a, b) => a - b);
+        const idx = [...t.when.flatMap((w) => w.periods), ...(t.now?.periods ?? [])].sort(
+          (a, b) => a - b,
+        );
         expect(idx).toEqual(t.lines.map((_, i) => i));
         for (const w of t.when) {
           for (const i of w.periods) {
@@ -349,7 +351,16 @@ describe('R2 "When": the periods in plain words', () => {
           if (w.periods.length > 1) merged++;
           const prev = t.when[i - 1];
           if (!prev || w.within || prev.within || prev.past !== w.past) return;
-          if (prev.direction === w.direction) expect(y(w.startUtc)).toBeGreaterThan(y(prev.endUtc));
+          // the line of a running period said in the 'now' line instead still parts the two
+          const between = (t.now?.periods ?? []).some((p) => {
+            const s = Date.parse(t.lines[p]?.window.startUtc ?? '');
+            return Date.parse(prev.startUtc) <= s && s < Date.parse(w.startUtc);
+          });
+          if (prev.direction === w.direction && !between)
+            expect(
+              y(w.startUtc),
+              `${t.domain}: ${prev.text.text} | ${w.text.text}`,
+            ).toBeGreaterThan(y(prev.endUtc));
         });
     expect(merged).toBeGreaterThan(0);
   });
@@ -365,10 +376,14 @@ describe('R2 "When": the periods in plain words', () => {
 
   it('Nehru: the Venus antardasha of 1912 is part of the Venus mahadasha line', () => {
     const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
+    // the running Saturn antardasha, 11 Dec 1909 to 20 Jan 1911, is said in the 'now' line
+    expect(t?.now?.text.text).toMatch(
+      /antardasha of Saturn began 20 days before 1 Jan 1910 and runs until 20 Jan 1911\. The antardasha is a stretch that asks for more patience in marriage matters\.$/,
+    );
     expect(t?.when.filter((w) => w.shown).map((w) => w.text.text)).toEqual([
-      '11 Dec 1909 to 20 Jan 1911 (current): a stretch that asks for more patience in marriage matters.',
       '1912 to 1932: a stretch with both support and strain for marriage matters.',
       '1924 to 1928 (inside the stretch above): a stretch that asks for more patience in marriage matters.',
+      '1934 to 1935: a stretch that asks for more patience in marriage matters.',
     ]);
     const venus = t?.when.find((w) => w.text.text.startsWith('1912 to 1932'));
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
@@ -415,6 +430,65 @@ describe('R2 "When": the periods in plain words', () => {
   });
 });
 
+describe('R2 "When": the running periods come first', () => {
+  it('every domain with a birth time has a "Now:" line naming the running periods', () => {
+    for (const r of REVIEW.values())
+      for (const t of r.timing)
+        if (t.none?.id.endsWith('.none') !== true) expect(t.now).toBeDefined();
+    for (const r of ALL)
+      for (const t of r.timing) {
+        const n = t.now;
+        if (!n) continue;
+        expect(n.text.text).toMatch(
+          new RegExp(
+            `^Now: the mahadasha of (the )?${n.md.lord}, which began .+ Within it, the antardasha of (the )?${n.ad.lord} began `,
+          ),
+        );
+        expect(nowProblems(n.text.text), n.text.text).toEqual([]);
+        expect(n.neutral).toBe(n.reason !== undefined);
+        // its periods are said nowhere else
+        for (const w of t.when) for (const p of n.periods) expect(w.periods).not.toContain(p);
+      }
+  });
+
+  it('synthetic-a health: a running period that does not bear on the domain says so, neutrally', () => {
+    const t = rev('synthetic-a').timing.find((x) => x.domain === 'health');
+    expect(t?.now?.neutral).toBe(true);
+    expect(t?.now?.text.text).toMatch(/began \d+ (years?|months?|days?) before 20 Oct 2026 /);
+    expect(t?.now?.text.text).toMatch(/ Neither period bears specially on your health\.$/);
+    // the technical reason cites the domain's verse, for the chevron
+    expect(t?.now?.reason?.text).toMatch(
+      /^Antardasha of Venus within the mahadasha of Jupiter, .*: neither Venus nor Jupiter owns or occupies your lagna or is the Sun, .*\(BPHS 48\.2\)\.$/,
+    );
+    expect(t?.now?.periods).toEqual([]);
+  });
+
+  it('synthetic-a marriage: a running period that bears on it is read in the "Now:" line', () => {
+    const t = rev('synthetic-a').timing.find((x) => x.domain === 'marriage');
+    expect(t?.now?.neutral).toBe(false);
+    expect(t?.now?.reason).toBeUndefined();
+    expect(t?.now?.direction).toBe('afflicts');
+    expect(t?.now?.text.text).toMatch(
+      / The antardasha is a stretch that asks for more patience in marriage matters\.$/,
+    );
+    // its own line is folded in, not repeated below
+    expect(t?.now?.periods.length).toBeGreaterThan(0);
+    for (const p of t?.now?.periods ?? [])
+      expect(t?.lines[p]?.window.period.lord).toBe(t?.now?.ad.lord);
+  });
+
+  it('counts back from asOf, saying "ago" only when asOf is today', () => {
+    const before = rev('synthetic-a').timing.find((x) => x.domain === 'health')?.now?.text.text;
+    const today = build(reviewFacts('synthetic-a'), {
+      ...reviewOptions('synthetic-a'),
+      asOfIsToday: true,
+    }).timing.find((x) => x.domain === 'health')?.now?.text.text;
+    expect(before).toMatch(/before 20 Oct 2026/);
+    expect(today).not.toMatch(/before 20 Oct 2026/);
+    expect(today).toMatch(/began 8 years ago and runs until .* began 4 months ago and runs until/);
+  });
+});
+
 describe('R2 popular block: a plain sentence first', () => {
   it('says the classical result and the popular one, without jargon', () => {
     for (const r of ALL) {
@@ -445,8 +519,11 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
         ...p.groups.flatMap((g) => [g.title.text, ...g.readings.map((x) => x.placement.text)]),
         ...(p.timeNeeded ? [p.timeNeeded.text] : []),
       ];
+      // the "Now:" line is the one plain line that names the mahadasha and antardasha
+      const now = r.timing.flatMap((t) => (t.now ? [`- ${t.now.text.text}`] : []));
+      for (const n of now) expect(nowProblems(n), n).toEqual([]);
       for (const part of beforeChevrons(renderReportText(r))) {
-        const body = labels.reduce(
+        const body = [...labels, ...now].reduce(
           (s, l) => s.split(l).join(''),
           part.split('\n').slice(1).join('\n'),
         );

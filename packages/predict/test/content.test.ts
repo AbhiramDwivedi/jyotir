@@ -18,7 +18,7 @@ import {
   render,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
-import { impactProblems, lintProblems, sentences } from './lint.js';
+import { impactProblems, lintProblems, nowProblems, sentences } from './lint.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -70,6 +70,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
   [/^cause\./, RULE_ARGS],
   [timingId('(intro|empty)'), ['from']],
+  [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
   [
     timingId('window'),
     ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
@@ -136,6 +137,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.placement\.lordInHouse$/, ['lordOf', 'placedIn']],
   [/^label\.placement\.striSpouse$/, ['Graha']],
   [/^(panchang-birth|graha-in-sign|graha-in-house|lord-in-house|stri-jataka)\./, []],
+  [/^label\.since$/, ['unit', 'n', 'one', 'today', 'asOf']],
   [/^(popular\.label|label\.)/, []],
 ];
 
@@ -338,6 +340,10 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [timingId('window'), ['start', 'end', 'single', 'current', 'within', 'direction', 'approx']],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
+  [
+    timingId('now'),
+    ['md', 'mdSince', 'mdEnd', 'ad', 'adSince', 'adEnd', 'reading', 'direction', 'approx'],
+  ],
   [/^popular\.mangal\.(present|absent)$/, ['classical']],
 ];
 
@@ -385,6 +391,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
       'timing.marriage.window',
       'timing.marriage.none',
       'timing.marriage.empty',
+      'timing.marriage.now',
       'popular.mangal.present',
       'popular.mangal.absent',
     ])
@@ -394,7 +401,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r10');
+    expect(cat.contentVersion).toBe('en@0.4.1-r11');
   });
 });
 
@@ -411,6 +418,12 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
           easeFrom: '1940',
           gender: 'other',
           grahaKey: 'Sun',
+          md: 'Jupiter',
+          mdSince: '8 years before 20 Oct 2026',
+          mdEnd: '21 Aug 2034',
+          ad: 'Saturn',
+          adSince: '4 months before 20 Oct 2026',
+          adEnd: '3 Mar 2029',
           ...c,
         }).text,
     );
@@ -421,15 +434,19 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
     expect([...placeholders(ast)].filter((p) => !(allowed ?? []).includes(p))).toEqual([]);
   });
 
+  // The "Now:" line names the running periods (mahadasha, antardasha), their starts and ends,
+  // then one plain sentence: up to four sentences, and the only plain line with those two words.
+  const isNow = /^timing\.[a-z]+\.now$/.test(id);
+
   it('passes the impact lint (no jargon, citations, fate, LLM tells) in every branch', () => {
-    for (const t of renderAll()) expect(impactProblems(t), t).toEqual([]);
+    for (const t of renderAll()) expect((isNow ? nowProblems : impactProblems)(t), t).toEqual([]);
   });
 
   it('is one or two short sentences', () => {
     for (const t of renderAll()) {
       const n = sentences(t).length;
       expect(n, t).toBeGreaterThanOrEqual(1);
-      expect(n, t).toBeLessThanOrEqual(id.startsWith('rule.') ? 1 : 2);
+      expect(n, t).toBeLessThanOrEqual(id.startsWith('rule.') ? 1 : isNow ? 4 : 2);
     }
   });
 

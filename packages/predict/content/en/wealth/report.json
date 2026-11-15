@@ -152,6 +152,18 @@
         "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
         "rule:wealth.karaka.dasha-of-jupiter@1"
       ]
+    },
+    {
+      "id": "timing.wealth.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your second or eleventh house and is not Jupiter} other {neither {ad} nor {md} owns or occupies your second or eleventh house or is Jupiter}}, so it is not among the periods read here as bearing especially on money matters (BPHS 48.8).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on money matters.} MD {The mahadasha is {direction, select, supports {a supportive stretch for money matters} afflicts {a stretch that asks for more patience in money matters} other {a stretch with both support and strain for money matters}}.} other {The antardasha is {direction, select, supports {a supportive stretch for money matters} afflicts {a stretch that asks for more patience in money matters} other {a stretch with both support and strain for money matters}}.}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "verse:BPHS 48.8"
+      ]
     }
   ]
 }
