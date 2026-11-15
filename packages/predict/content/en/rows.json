@@ -75,56 +75,56 @@
     {
       "id": "row.PER-00",
       "text": "Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads body and temperament from it (BPHS 11.2). So no overall judgement is given here. The reading from your Moon sign is shown below as a partial guide to your temperament, with the condition of the Sun and the Moon. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
-      "impact": "Without your birth time only part of this can be read, mostly from your Moon. Take it as a partial guide to your temperament.",
+      "impact": "Without your birth time only part of this can be read, mostly from your Moon and the Sun. Take it as a partial guide to your temperament rather than a full reading of your constitution. Even a rough birth time brings the full reading, which rests on the hour you were born.",
       "status": "draft",
       "sourceRefs": ["row:PER-00", "verse:BPHS 11.2"]
     },
     {
       "id": "row.PER-01",
       "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on your temperament and constitution is given. The findings that could be read are listed below with their reasons; take them as separate indications. The missing part is usually a condition this report does not yet read, and the reading will be completed when it is available.",
-      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement is given. Take what can be read as single signs.",
+      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement on your constitution and temperament is given. Take what can be read as single signs, not a verdict. Each describes one side of how you are made, but they have not been weighed against each other.",
       "status": "draft",
       "sourceRefs": ["row:PER-01"]
     },
     {
       "id": "row.PER-02",
       "text": "Your lagna lord is well disposed, and nothing on the lagna itself speaks against it. Parashara links a well-placed lagna lord with bodily comfort and health (BPHS 12.1), and the Sun and the Moon do not contradict this. You are likely to have a sound constitution and a steady temperament. Health is read here only as a tendency: the chart inclines you towards resilience rather than frequent complaint. The findings below say which placements give this reading.",
-      "impact": "Taken together, you are likely to have a sound constitution and a steady temperament.",
+      "impact": "Taken together, you are likely to have a sound constitution and a steady temperament. The main signs for body and character in your chart point the same way, so this is a settled reading. In daily life it tends to show as an even mood and enough energy to meet each day.",
       "status": "draft",
       "sourceRefs": ["row:PER-02", "verse:BPHS 12.1", "verse:BPHS 12.4", "verse:BPHS 12.5"]
     },
     {
       "id": "row.PER-03",
       "text": "Your lagna lord is under strain, and nothing on the lagna itself outweighs it. Parashara links an afflicted lagna lord with less bodily comfort and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care and steady habits. This is a tendency, not a diagnosis. The findings below say where the strain lies, and which placements, if any, ease it.",
-      "impact": "Taken together, your constitution asks for regular care and steady habits; this is a tendency, not a diagnosis.",
+      "impact": "Taken together, your constitution asks for regular care and steady habits; this is a tendency, not a diagnosis. The main sign for how you are made is under strain, and nothing close to it outweighs it. Good sleep, set mealtimes and daily movement tend to make a real difference, and small problems are best seen to early.",
       "status": "draft",
       "sourceRefs": ["row:PER-03", "verse:BPHS 12.1", "verse:BPHS 12.2", "verse:BPHS 12.3"]
     },
     {
       "id": "row.PER-97",
       "text": "Neither the lagna nor its lord shows a marked condition in your chart, and the Sun and the Moon are in ordinary signs, so the classical rules used here give no lean either way. Your temperament is then read less from the lagna and more from the planets that are strong elsewhere in the chart, which this report does not yet cover. Nothing here points to a difficulty, and nothing marks out a particular strength.",
-      "impact": "Nothing marked shows either way for your constitution and temperament. Neither a particular strength nor a difficulty stands out.",
+      "impact": "Nothing marked shows either way for your constitution and temperament. Neither a particular strength nor a difficulty stands out in the signs read here. Your health and character are then shaped more by how you live than by any one placement, so ordinary good habits serve you as well as anyone.",
       "status": "draft",
       "sourceRefs": ["row:PER-97"]
     },
     {
       "id": "row.PER-98",
       "text": "Your lagna leans favourably. {clauses}, and none of the deciding findings speaks against it, though they fall short of a full favourable reading. You are likely to carry yourself well and to recover steadily from strain, above all in the area where the support lies. The silent factors neither help nor hinder, and the findings below give the reasons.",
-      "impact": "On balance you tend to carry yourself well and to recover steadily from strain.",
+      "impact": "On balance you tend to carry yourself well and to recover steadily from strain. The support sits in one part of your chart, and none of the deciding signs points the other way, though it falls short of a settled reading. You are likely to feel it most in the ways described here.",
       "status": "draft",
       "sourceRefs": ["row:PER-98"]
     },
     {
       "id": "row.PER-98c",
       "text": "Your lagna leans towards strain. {clauses}, and none of the deciding findings speaks in favour, though not broadly enough for a full challenging reading. This is a particular point to look after rather than a general weakness. The findings below show where it lies, and regular habits in that area tend to keep it in check. Health is read here only as a tendency, never as a diagnosis.",
-      "impact": "The strain sits in one area rather than in general, and regular habits tend to keep it in check.",
+      "impact": "The strain sits in one area rather than in general, and regular habits tend to keep it in check. None of the deciding signs speaks in favour, but the pressure is narrow, so this is a point to look after rather than a general weakness. Health is read here only as a tendency.",
       "status": "draft",
       "sourceRefs": ["row:PER-98c"]
     },
     {
       "id": "row.PER-99",
       "text": "Your lagna gives a mixed picture. {clauses}. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.",
-      "impact": "You may notice both sides in your health and temperament, at different times.",
+      "impact": "Your chart holds both kinds of sign for your health and character, and neither cancels the other. You may notice the stronger side when life is going well and the weaker one when you are tired or stretched. Building on what comes easily to you tends to carry you through the harder spells.",
       "status": "draft",
       "sourceRefs": ["row:PER-99", "verse:BPHS 12.1"]
     }
