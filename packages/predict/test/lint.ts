@@ -118,28 +118,13 @@ export const IMPACT_MAX_PARAGRAPH_WORDS = 220;
  * for two planets takes one place (domainImpact). The next content leg shortens them and empties
  * this list.
  */
-export const LONG_PARAGRAPHS_TODO: readonly string[] = [
-  'nehru:career',
-  'tendulkar:health',
-  'tendulkar:education',
-  'synthetic-c:career',
-  'synthetic-a-window:career',
-  'synthetic-a-window:wealth',
-];
+export const LONG_PARAGRAPHS_TODO: readonly string[] = [];
 /**
  * A row that can fire with no deciding finding (every input n/a or insufficient) is the whole
  * paragraph then, so its impact alone must reach IMPACT_MIN_WORDS. These rows still fall short;
  * the next content leg lengthens them and empties this list.
  */
-export const SHORT_ROWS_TODO: readonly string[] = [
-  'PER-97',
-  'CAR-97',
-  'WLT-97',
-  'HLT-97',
-  'EDU-97',
-  'MAR-97',
-  'CHI-97',
-];
+export const SHORT_ROWS_TODO: readonly string[] = ['PER-97', 'MAR-97', 'CHI-97'];
 /** A plain When line (2 to 3 lines on screen); the Now line has its own shape. */
 export const WHEN_MIN_WORDS = 30;
 export const WHEN_MAX_WORDS = 75;
