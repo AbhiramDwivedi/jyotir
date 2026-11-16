@@ -183,12 +183,15 @@ describe('R2 "What this means for you"', () => {
 
   it('a sentence is said once however many findings give it (Nehru: two seventh lords)', () => {
     const m = rev('nehru').domains.find((d) => d.domain === 'marriage');
+    // Each lord is named, so the two are two readings, but the rule's opening line is said once.
     const care = m?.impact.filter((i) => i.side === 'afflicts') ?? [];
-    expect(care).toHaveLength(1);
+    expect(care).toHaveLength(2);
     expect(care[0]?.text.text).toMatch(
-      /^Married life may ask for more patience and support from both of you\. /,
+      /^Married life may ask for more patience and support from both of you\. Saturn, /,
     );
-    expect(care[0]?.from).toEqual(['marriage.bhavesh.7th-lord-debilitated-or-enemy@1']);
+    expect(care[1]?.text.text).toMatch(/^Mercury, which rules partnership .*, also sits /);
+    for (const c of care)
+      expect(c.from).toEqual(['marriage.bhavesh.7th-lord-debilitated-or-enemy@1']);
     for (const r of ALL)
       for (const d of r.domains) {
         const texts = d.impact.map((i) => i.text.text);
@@ -265,12 +268,15 @@ describe('R2 review fixes: the findings cap and the bridge', () => {
     text: { id: `rule.${ruleKey}`, text: '' },
   });
   it('findings on both sides, all time-sensitive: at most IMPACT_MAX_FINDINGS findings, both sides said', () => {
+    // These lines carry no finding arguments, so the rules are ones whose text needs none
+    // (the planet-naming marriage rules need `grahaKey` and `frame`).
     const fam = {
       lines: [
-        line('marriage.bhava.benefic-in-7th@1', 'supports'),
-        line('marriage.bhavesh.7th-lord-with-benefic@1', 'supports'),
-        line('marriage.bhava.malefic-in-7th@1', 'afflicts'),
-        line('marriage.bhavesh.7th-lord-in-dusthana@1', 'afflicts'),
+        line('marriage.karaka.vargottama@1', 'supports'),
+        line('children.karaka.vargottama@1', 'supports'),
+        line('marriage.karaka.venus-combust@1', 'afflicts'),
+        line('marriage.yoga.moon-7th-lord-12th-weak-karaka@1', 'afflicts'),
+        line('children.karaka.jupiter-combust@1', 'afflicts'),
       ],
     } as unknown as FamilyReport;
     const impact = domainImpact(cat, 'MAR-97', [fam], 'unspecified');

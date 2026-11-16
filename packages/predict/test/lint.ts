@@ -131,15 +131,7 @@ export const LONG_PARAGRAPHS_TODO: readonly string[] = [
  * paragraph then, so its impact alone must reach IMPACT_MIN_WORDS. These rows still fall short;
  * the next content leg lengthens them and empties this list.
  */
-export const SHORT_ROWS_TODO: readonly string[] = [
-  'PER-97',
-  'CAR-97',
-  'WLT-97',
-  'HLT-97',
-  'EDU-97',
-  'MAR-97',
-  'CHI-97',
-];
+export const SHORT_ROWS_TODO: readonly string[] = ['CAR-97', 'WLT-97', 'HLT-97', 'EDU-97'];
 /** A plain When line (2 to 3 lines on screen); the Now line has its own shape. */
 export const WHEN_MIN_WORDS = 30;
 export const WHEN_MAX_WORDS = 75;
