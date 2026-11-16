@@ -30,6 +30,7 @@ import {
   whenProblems,
   wordCount,
 } from './lint.js';
+import { eachYielding } from './yielding.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -471,30 +472,35 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   const combos = selectCombos(ast);
   // rendered once per entry: a When line's selects multiply to thousands of combinations
   const one = { ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) };
-  let rendered: string[] | undefined;
-  const renderAll = (): string[] =>
-    (rendered ??= combos.map(
-      (c) =>
-        render(one, id, {
-          start: '1912',
-          end: '1932',
-          from: '2026',
-          easeFrom: '1940',
-          gender: 'other',
-          grahaKey: 'Sun',
-          md: 'Jupiter',
-          mdSince: '8 years before 20 Oct 2026',
-          mdEnd: '21 Aug 2034',
-          ad: 'Saturn',
-          adSince: '4 months before 20 Oct 2026',
-          adEnd: '3 Mar 2029',
-          lord: 'Venus',
-          Lord: 'Venus',
-          parentName: 'Saturn',
-          others: 'Jupiter',
-          ...c,
-        }).text,
-    ));
+  let rendered: Promise<string[]> | undefined;
+  const renderAll = (): Promise<string[]> =>
+    (rendered ??= (async () => {
+      const out: string[] = [];
+      await eachYielding(combos, (c) => {
+        out.push(
+          render(one, id, {
+            start: '1912',
+            end: '1932',
+            from: '2026',
+            easeFrom: '1940',
+            gender: 'other',
+            grahaKey: 'Sun',
+            md: 'Jupiter',
+            mdSince: '8 years before 20 Oct 2026',
+            mdEnd: '21 Aug 2034',
+            ad: 'Saturn',
+            adSince: '4 months before 20 Oct 2026',
+            adEnd: '3 Mar 2029',
+            lord: 'Venus',
+            Lord: 'Venus',
+            parentName: 'Saturn',
+            others: 'Jupiter',
+            ...c,
+          }).text,
+        );
+      });
+      return out;
+    })());
 
   it('uses only the arguments the report supplies', () => {
     const allowed = IMPACT_ALLOWED.find(([re]) => re.test(id))?.[1];
@@ -508,9 +514,10 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
 
   it(
     'passes the impact lint (no jargon, citations, fate, LLM tells) in every branch',
-    () => {
-      for (const t of renderAll())
+    async () => {
+      await eachYielding(await renderAll(), (t) => {
         expect((isNow || isWindow ? nowProblems : impactProblems)(t), t).toEqual([]);
+      });
     },
     RENDER_ALL_TIMEOUT,
   );
@@ -531,12 +538,12 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
 
   it(
     'has the sentence count STYLE.md section 6 allows',
-    () => {
-      for (const t of renderAll()) {
+    async () => {
+      await eachYielding(await renderAll(), (t) => {
         const n = sentences(t).length;
         expect(n, t).toBeGreaterThanOrEqual(1);
         expect(n, t).toBeLessThanOrEqual(maxSentences);
-      }
+      });
     },
     RENDER_ALL_TIMEOUT,
   );
@@ -544,19 +551,25 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   if (isWindow)
     it(
       'is a When line of 2 to 3 lines (about 35-60 words)',
-      () => {
-        for (const t of renderAll()) expect(whenProblems(t), t).toEqual([]);
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          expect(whenProblems(t), t).toEqual([]);
+        });
       },
       RENDER_ALL_TIMEOUT,
     );
 
-  it('is no stronger than its finding: a finding against says "may", "asks" or "tends"', () => {
-    const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;
-    for (const t of renderAll()) {
-      if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
-      if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
-    }
-  });
+  it(
+    'is no stronger than its finding: a finding against says "may", "asks" or "tends"',
+    async () => {
+      const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;
+      await eachYielding(await renderAll(), (t) => {
+        if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
+        if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
+      });
+    },
+    RENDER_ALL_TIMEOUT,
+  );
 });
 
 /**

@@ -55,7 +55,7 @@ import { ashtottari } from '../src/dasha/ashtottari.js';
 import { yogini } from '../src/dasha/yogini.js';
 import { charaDasha } from '../src/dasha/chara.js';
 import { narayanaDasha } from '../src/dasha/narayana.js';
-import { only, swe as loadShared, unwrap } from './helpers.js';
+import { only, swe as loadShared, unwrap, yieldToWorker } from './helpers.js';
 
 let swe: Swe;
 const loader = createZoneLoader(nodeFsFetcher());
@@ -465,18 +465,20 @@ const birthArb = fc
 // ---------------------------------------------------------------- [property]
 
 describe('[property] segments over random birth windows (fast-check, seeded)', () => {
-  it('cover the window, are contiguous and ordered; adjacent values differ', () => {
-    fc.assert(
-      fc.property(birthArb, (input) => {
+  it('cover the window, are contiguous and ordered; adjacent values differ', async () => {
+    await fc.assert(
+      fc.asyncProperty(birthArb, async (input) => {
+        await yieldToWorker();
         checkStructure(facts(input));
       }),
       { numRuns: 25, seed: 20261020 },
     );
   }, 300_000);
 
-  it('values are constant within a segment: recomputed at segment midpoints and edges', () => {
-    fc.assert(
-      fc.property(birthArb, (input) => {
+  it('values are constant within a segment: recomputed at segment midpoints and edges', async () => {
+    await fc.assert(
+      fc.asyncProperty(birthArb, async (input) => {
+        await yieldToWorker();
         const f = facts(input);
         for (const fam of families(f)) {
           // at most 8 segments per family per run (currentAsOf can have > 100 in a day)
@@ -498,11 +500,12 @@ describe('[property] segments over random birth windows (fast-check, seeded)', (
     );
   }, 300_000);
 
-  it('boundary events are accurate to 1 s: old value 1 s before, new value 1 s after', () => {
+  it('boundary events are accurate to 1 s: old value 1 s before, new value 1 s after', async () => {
     let checked = 0;
     let stationBand = 0;
-    fc.assert(
-      fc.property(birthArb, (input) => {
+    await fc.assert(
+      fc.asyncProperty(birthArb, async (input) => {
+        await yieldToWorker();
         const f = facts(input);
         const [w0, w1] = f.resolved.window.map(sec) as [number, number];
         const isCurrent = (k: string): boolean =>
@@ -548,9 +551,10 @@ describe('[property] segments over random birth windows (fast-check, seeded)', (
       console.log(`[property] widest station noise band checked: ${stationBand.toFixed(1)} s`);
   }, 300_000);
 
-  it('no missed crossings: dense direct sampling agrees with the segments (Moon pada; lagna navamsa)', () => {
-    fc.assert(
-      fc.property(birthArb, (input) => {
+  it('no missed crossings: dense direct sampling agrees with the segments (Moon pada; lagna navamsa)', async () => {
+    await fc.assert(
+      fc.asyncProperty(birthArb, async (input) => {
+        await yieldToWorker();
         const f = facts(input);
         const [w0, w1] = f.resolved.window.map(sec) as [number, number];
         const segAt = <T>(s: Segmented<T>, t: number): T | undefined =>
@@ -885,12 +889,13 @@ describe('[unit] scanField finds double crossings inside one scan step', () => {
 // ---------------------------------------------------------------- [performance]
 
 describe('[performance] unknown-time full day (reported, not gated)', () => {
-  it('times computeFacts over 10 days', () => {
+  it('times computeFacts over 10 days', async () => {
     const z = deps('Asia/Kolkata');
     computeFacts(birth('1990-05-01', undefined, DELHI), z); // warm-up
     const ms: number[] = [];
     let samples = 0;
     for (let d = 1; d <= 10; d++) {
+      await yieldToWorker(); // outside the timed span
       const day = `1990-05-${String(d + 1).padStart(2, '0')}`;
       const t = performance.now();
       const f = unwrap(computeFacts(birth(day, undefined, DELHI), z));

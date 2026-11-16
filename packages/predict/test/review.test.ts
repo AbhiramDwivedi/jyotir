@@ -40,6 +40,7 @@ import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { fromYielding } from './yielding.js';
 import { SAMPLE_A, SAMPLE_B, SAMPLE_C } from './samples.js';
 
 const cat = catalog('en');
@@ -96,9 +97,10 @@ function randomChart(r: () => number): PositionSpec {
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
 const gender = (i: number) => GENDERS[i % 3] ?? 'unspecified';
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261020);
-  return Array.from({ length: 240 }, (_, i) =>
+  return fromYielding(240, (i) =>
     fromPositions(randomChart(r), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: gender(i),

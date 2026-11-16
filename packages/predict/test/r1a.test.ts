@@ -32,6 +32,7 @@ import { positionsChart } from './positions.js';
 import type { PositionFacts, PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { fromYielding } from './yielding.js';
 import { repoFile } from './spec-text.js';
 
 const OPTS: ReportOptions = { asOf: '2026-10-20' as IsoDate, gender: 'unspecified' };
@@ -71,9 +72,10 @@ function randomChart(r: () => number): PositionSpec {
   };
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261021);
-  return Array.from({ length: 200 }, (_, i) =>
+  return fromYielding(200, (i) =>
     fromPositions(randomChart(r), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: GENDERS[i % 3] ?? 'unspecified',
