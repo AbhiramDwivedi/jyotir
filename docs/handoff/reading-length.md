@@ -1,6 +1,6 @@
 # Reading length: the longer impact layer
 
-The user decided (2026-11) that the plain readings were too thin. "What this means for you" is now one real paragraph of about 90 to 180 words. Each When line runs two to three lines and names the period's planet. Marriage is written in full at the new length. The other five domains have the new When and Now lines, but their rule and row impacts are still the old one-sentence ones. Each later leg rewrites one domain to match marriage. Content version `0.4.1-r12`.
+The user decided (2026-11) that the plain readings were too thin. "What this means for you" is now one real paragraph of about 90 to 180 words. Each When line runs two to three lines and names the period's planet. Marriage is written in full at the new length. The other five domains have the new When and Now lines, but their rule and row impacts are still the old one-sentence ones. Each later leg rewrites one domain to match marriage. Content version `0.4.1-r13`.
 
 ## Where each domain's impact text lives
 
@@ -18,7 +18,21 @@ All paths are under `packages/predict/content/en/`.
 
 ## How the paragraph is assembled
 
-`domainImpact` in `packages/predict/src/report/build.ts` builds the paragraph. It takes up to `IMPACT_MAX_FINDINGS` (3) deciding findings, the supporting ones first and then those that need care, and says each text once. The row's `impact` closes the paragraph. A finding that holds over only part of the birth-time window opens "Depending on your exact birth time, ". When every finding is like that, one lead sentence covers them all.
+`domainImpact` in `packages/predict/src/report/build.ts` builds the paragraph. It takes up to `IMPACT_MAX_FINDINGS` (3) slots of deciding findings, the supporting ones first and then those that need care, and says each text once. A slot is one rule: when the same rule fires for two planets, both readings are kept and count as one slot (at most `IMPACT_SLOT_READINGS`, 2, per slot; a third planet is dropped). The row's `impact` closes the paragraph. A finding that holds over only part of the birth-time window opens "Depending on your exact birth time, " (planet, sign and author names keep their capital). When every finding is like that, one lead sentence covers them all.
+
+Rule impacts get these args (from `matchArgs`, plus `again`):
+
+| Arg            | Meaning                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `grahaKey`     | the finding's planet (raw key)                                                                                                        |
+| `gender`       | the reader's gender, for the marriage texts                                                                                           |
+| `frame`        | the chart it is read from: `lagna`, `moon`, `D7`, `D9` or `D10`                                                                       |
+| `companionKey` | the planet it is read with, or `none`                                                                                                 |
+| `again`        | `yes` when an earlier finding in the same paragraph already spoke of this planet in the opposite direction, else `no` (always passed) |
+
+A template may `select` on any of them; an unused arg is ignored. `IMPACT_ALLOWED` in `test/content.test.ts` lists them, and the review select-coverage test covers impact selects too.
+
+The Now line absorbs the running mahadasha and antardasha: a When line with exactly that period's span and the same direction is folded into the Now line, while lines nested inside it still show. When the folded line had "may ease from <year>", `timing.health.now` gets `ease` (`yes`/`no`) and `easeFrom` (the year).
 
 The When and Now lines take extra args from `whenRuler`:
 
@@ -58,13 +72,17 @@ The templates are written by one script per domain shape, so all six read alike.
 
 `packages/predict/test/lint.ts`:
 
-| Name                               | Value          | What it checks                                  |
-| ---------------------------------- | -------------- | ----------------------------------------------- |
-| `IMPACT_MAX_WORDS`                 | 35             | words per sentence                              |
-| `LONG_IMPACT_DOMAINS`              | `['marriage']` | domains held to the paragraph length            |
-| `IMPACT_MIN_WORDS`                 | 90             | shortest paragraph, for those domains           |
-| `IMPACT_MAX_PARAGRAPH_WORDS`       | 220            | longest paragraph, for those domains            |
-| `WHEN_MIN_WORDS`, `WHEN_MAX_WORDS` | 30, 75         | words per When line, across every select branch |
+| Name                               | Value          | What it checks                                                                                                                                                                    |
+| ---------------------------------- | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `IMPACT_MAX_WORDS`                 | 35             | words per sentence                                                                                                                                                                |
+| `LONG_IMPACT_DOMAINS`              | `['marriage']` | domains held to the paragraph length                                                                                                                                              |
+| `IMPACT_MIN_WORDS`                 | 90             | shortest paragraph, for those domains                                                                                                                                             |
+| `IMPACT_MAX_PARAGRAPH_WORDS`       | 220            | longest paragraph, for those domains                                                                                                                                              |
+| `WHEN_MIN_WORDS`, `WHEN_MAX_WORDS` | 30, 75         | words per When line, across every select branch                                                                                                                                   |
+| `SHORT_ROWS_TODO`                  | row ids        | rows that can fire with no finding (every input n/a) whose impact alone is under `IMPACT_MIN_WORDS`; the test fails if a row is short and unlisted, or listed and no longer short |
+| `LONG_PARAGRAPHS_TODO`             | `chart:domain` | review paragraphs over 220 words; the test requires the list to match exactly                                                                                                     |
+
+Rows whose state is `insufficient` are left out of the short-row check: they say only that the chart cannot decide.
 
 When a domain is rewritten, add it to `LONG_IMPACT_DOMAINS`. The paragraph test is in `test/r2.test.ts`, and the per-entry sentence counts are in `test/content.test.ts`.
 

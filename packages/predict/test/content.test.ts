@@ -15,10 +15,21 @@ import {
   MANGAL_POPULAR,
   RULES,
   catalog,
+  decide,
   render,
+  renderImpact,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
-import { impactProblems, lintProblems, nowProblems, sentences, whenProblems } from './lint.js';
+import {
+  IMPACT_MIN_WORDS,
+  SHORT_ROWS_TODO,
+  impactProblems,
+  lintProblems,
+  nowProblems,
+  sentences,
+  whenProblems,
+  wordCount,
+} from './lint.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -349,8 +360,29 @@ const WINDOW_ARGS = [
 
 /** R2: the arguments buildReport passes to each kind of impact entry. */
 const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
-  [/^rule\./, ['grahaKey', 'gender']],
+  // A rule's reading knows its planet, the frame its finding is read in (lagna, moon, D7, D9,
+  // D10), the companion of a "with a harsher planet" finding ('none' when there is none or
+  // several), and `again` when the same planet was just read from the other side (domainImpact).
+  [/^rule\./, ['grahaKey', 'gender', 'frame', 'companionKey', 'again']],
   [/^row\./, ['gender']],
+  // Health's Now line carries the easier time after the stretch it folds in.
+  [
+    /^timing\.health\.now$/,
+    [
+      'md',
+      'mdSince',
+      'mdEnd',
+      'ad',
+      'adSince',
+      'adEnd',
+      'reading',
+      'direction',
+      'approx',
+      'ease',
+      'easeFrom',
+      ...RULER_ARGS,
+    ],
+  ],
   // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
   [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
   [timingId('window'), WINDOW_ARGS],
@@ -430,7 +462,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r12');
+    expect(cat.contentVersion).toBe('en@0.4.1-r13');
   });
 });
 
@@ -524,6 +556,42 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
       if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
       if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
     }
+  });
+});
+
+/**
+ * The rows a domain's table can reach with every input n/a or insufficient: no finding speaks.
+ * The insufficient rows (no birth time, a frame missing) are left out: they say only that the
+ * chart cannot be judged, and padding that to a full paragraph would be filler (STYLE.md 6).
+ */
+function rowsWithoutFindings(): Set<string> {
+  const out = new Set<string>();
+  for (const sp of DOMAIN_SPECS) {
+    const syms = Object.keys(sp.table.inputs);
+    for (let bits = 0; bits < 2 ** syms.length; bits++)
+      for (const lagnaAvailable of [true, false]) {
+        const inputs = Object.fromEntries(
+          syms.map((s, i) => [s, (bits >> i) & 1 ? 'insufficient' : 'n/a'] as const),
+        );
+        const d = decide(sp.table, { lagnaAvailable, inputs });
+        if (d.ok && d.value.state !== 'insufficient') out.add(d.value.row.id);
+      }
+  }
+  return out;
+}
+
+describe('impact length: a row with no findings is the whole paragraph (R2)', () => {
+  const rows = rowsWithoutFindings();
+  const short = (id: string): boolean =>
+    ['male', 'female', 'other'].some(
+      (gender) => wordCount(renderImpact(cat, `row.${id}`, { gender }).text) < IMPACT_MIN_WORDS,
+    );
+  it('reaches IMPACT_MIN_WORDS on its own, apart from SHORT_ROWS_TODO', () => {
+    expect(rows.size).toBeGreaterThan(0);
+    expect([...rows].filter((id) => short(id) && !SHORT_ROWS_TODO.includes(id))).toEqual([]);
+  });
+  it('SHORT_ROWS_TODO lists only such rows that are still short', () => {
+    expect(SHORT_ROWS_TODO.filter((id) => !rows.has(id) || !short(id))).toEqual([]);
   });
 });
 

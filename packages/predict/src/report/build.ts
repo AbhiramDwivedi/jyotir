@@ -4,7 +4,7 @@
  * AssembledReport. It is a superset of contracts.ts `Report`, so it can be
  * used wherever a Report is expected.
  */
-import { NORTH_INDIAN_V1, SIGNS, YOGA_NAMES } from '@jyotir/engine';
+import { GRAHAS, NORTH_INDIAN_V1, SIGNS, YOGA_NAMES } from '@jyotir/engine';
 import type {
   ConventionProfile,
   Diagnostic,
@@ -1076,18 +1076,39 @@ export function whenLines(
   asOfMs: number,
   dates?: WhenDates,
   fold?: number,
+  running?: readonly number[],
 ): WhenLine[] {
+  return whenFolded(cat, domain, lines, asOfMs, dates, fold, running).when;
+}
+
+/** What the 'now' line takes over from the lines folded into it. */
+export interface Folded {
+  /** The easier time after the stretch the 'now' line reads, as its When line would say it. */
+  readonly easeFrom?: string;
+}
+
+/**
+ * whenLines, with what the 'now' line takes over. `fold` is the period the 'now' line reads;
+ * `running` the other running periods (MD, AD), folded into it too when their line reads the
+ * same.
+ */
+export function whenFolded(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+  dates?: WhenDates,
+  fold?: number,
+  running: readonly number[] = [],
+): { when: WhenLine[]; folded: Folded } {
   // Periods over by asOf are merged among themselves only, so the lines from asOf on read
   // exactly as they would without them; the earlier lines come first, never shown or current.
   // A past period nested in a later line that reads the same is part of that line.
   const none = new Set<number>();
-  const later = whenGroup(cat, domain, lines, asOfMs, false, none, dates, fold);
-  // The period the 'now' line reads, when its own line is folded into it, still takes the past
-  // periods nested in it.
-  const folded =
-    fold !== undefined && !later.some((w) => w.periods.includes(fold))
-      ? lines[fold]?.window
-      : undefined;
+  const out: { folded: Folded; spans: TimingReading[] } = { folded: {}, spans: [] };
+  const later = whenGroup(cat, domain, lines, asOfMs, false, none, dates, fold, running, out);
+  // The periods the 'now' line reads, when their lines are folded into it, still take the past
+  // periods nested in them.
   const hosted = new Set<number>();
   const extra = new Map<WhenLine, number[]>();
   lines.forEach((l, i) => {
@@ -1102,9 +1123,12 @@ export function whenLines(
     );
     if (!host) {
       if (
-        folded?.direction === l.window.direction &&
-        Date.parse(folded.startUtc) <= start &&
-        end <= Date.parse(folded.endUtc)
+        out.spans.some(
+          (f) =>
+            f.direction === l.window.direction &&
+            Date.parse(f.startUtc) <= start &&
+            end <= Date.parse(f.endUtc),
+        )
       )
         hosted.add(i);
       return;
@@ -1112,13 +1136,16 @@ export function whenLines(
     hosted.add(i);
     extra.set(host, [...(extra.get(host) ?? []), i]);
   });
-  return [
-    ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
-    ...later.map((w) => {
-      const more = extra.get(w);
-      return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
-    }),
-  ];
+  return {
+    when: [
+      ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+      ...later.map((w) => {
+        const more = extra.get(w);
+        return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
+      }),
+    ],
+    folded: out.folded,
+  };
 }
 
 function whenGroup(
@@ -1130,6 +1157,8 @@ function whenGroup(
   skip: ReadonlySet<number>,
   dates?: WhenDates,
   fold?: number,
+  running: readonly number[] = [],
+  out?: { folded: Folded; spans: TimingReading[] },
 ): WhenLine[] {
   interface Item {
     start: number;
@@ -1183,20 +1212,26 @@ function whenGroup(
     });
   }
   // The line of the period the 'now' line reads is said there instead (TimingReport.now): the
-  // line that spans just that period (with any nested in it that read the same), unless a line
-  // that reads otherwise sits inside it. It takes no place among the shown lines.
-  const own = fold === undefined ? undefined : lines[fold]?.window;
-  const folded =
-    fold === undefined || own === undefined
-      ? undefined
-      : items.find(
-          (x) =>
-            x.periods.includes(fold) &&
-            x.start === Date.parse(own.startUtc) &&
-            x.end === Date.parse(own.endUtc) &&
-            !items.some((y) => y !== x && x.start <= y.start && y.end <= x.end),
-        );
-  const kept = items.filter((x) => x !== folded);
+  // line that spans just that period (with any nested in it that read the same). So is the line
+  // of the other running period (the MD around the AD read, or the AD in the MD read) when it
+  // reads the same. Lines that read otherwise inside them still show. A folded line takes no
+  // place among the shown lines.
+  const read = fold === undefined ? undefined : lines[fold]?.window;
+  const spans = new Map<Item, TimingReading>();
+  if (fold !== undefined && read)
+    for (const p of [fold, ...running]) {
+      const w = lines[p]?.window;
+      const x = w
+        ? items.find(
+            (y) =>
+              y.periods.includes(p) &&
+              y.start === Date.parse(w.startUtc) &&
+              y.end === Date.parse(w.endUtc),
+          )
+        : undefined;
+      if (x && w && (x.periods.includes(fold) || x.direction === read.direction)) spans.set(x, w);
+    }
+  const kept = items.filter((x) => !spans.has(x));
   const isCurrent = (x: Item) => x.start <= asOfMs && asOfMs < x.end;
   const current = kept.filter(isCurrent);
   const next = kept.filter((x) => x.start > asOfMs);
@@ -1218,6 +1253,17 @@ function whenGroup(
       ? { ms: after.start, approx: x.approx || after.approx }
       : undefined;
   };
+  const easeLabel = (e: { ms: number; approx: boolean }): string => {
+    const iso = new Date(e.ms).toISOString();
+    return whenRange(iso, iso, dates, !e.approx).start;
+  };
+  if (out) {
+    out.spans.push(...spans.values());
+    // The 'now' line says the easier time after the stretch it reads, as that line would have.
+    const own = [...spans.keys()].find((x) => fold !== undefined && x.periods.includes(fold));
+    const ease = own && easeAt(own);
+    if (ease) out.folded = { easeFrom: easeLabel(ease) };
+  }
   return kept.map((x) => {
     const { start, end } = whenRange(
       new Date(x.start).toISOString(),
@@ -1226,7 +1272,6 @@ function whenGroup(
       !x.approx,
     );
     const ease = easeAt(x);
-    const easeIso = ease ? new Date(ease.ms).toISOString() : '';
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
@@ -1237,7 +1282,7 @@ function whenGroup(
         direction: x.direction,
         approx: x.approx ? 'yes' : 'no',
         ease: ease ? 'yes' : 'no',
-        easeFrom: ease ? whenRange(easeIso, easeIso, dates, !ease.approx).start : '',
+        easeFrom: ease ? easeLabel(ease) : '',
         ...whenRuler(cat, lines, x.periods),
       }),
       startUtc: new Date(x.start).toISOString(),
@@ -1373,6 +1418,7 @@ function nowLine(
   described: number | undefined,
   periods: readonly number[],
   dates: WhenDates,
+  folded: Folded,
 ): NowLine {
   const key = `timing.${domain}.now`;
   const { md, ad } = run;
@@ -1403,6 +1449,9 @@ function nowLine(
     reading: read ? read.period.level : 'none',
     direction: read ? read.direction : 'none',
     approx: approx ? 'yes' : 'no',
+    // The easier time after the stretch read, carried over from its folded When line.
+    ease: folded.easeFrom === undefined ? 'no' : 'yes',
+    easeFrom: folded.easeFrom ?? '',
   });
   const period = (p: Period): NowPeriod => ({
     lord: p.lord,
@@ -1469,8 +1518,17 @@ function timingReport(
     const i = lines.findIndex((l) => samePeriod(l.window.period, p));
     return i < 0 ? undefined : i;
   };
-  const described = now ? (at(now.ad) ?? at(now.md)) : undefined;
-  const when = whenLines(cat, spec.domain, lines, asOfMs, dates, described);
+  const running = now ? [at(now.ad), at(now.md)].filter((i) => i !== undefined) : [];
+  const described = running[0];
+  const { when, folded } = whenFolded(
+    cat,
+    spec.domain,
+    lines,
+    asOfMs,
+    dates,
+    described,
+    running.slice(1),
+  );
   const covered = new Set(when.flatMap((w) => w.periods));
   return {
     domain: spec.domain,
@@ -1487,6 +1545,7 @@ function timingReport(
             described,
             lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
             dates,
+            folded,
           ),
         }
       : {}),
@@ -1849,12 +1908,29 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
 /**
  * R2: at most this many findings speak in a domain's impact layer. Each finding's plain reading
  * is two or three sentences and the row's closing passage two to four, so the paragraph runs to
- * about 90-180 words (the user's length decision, 2026-11; STYLE.md section 6).
+ * about 90-180 words (the user's length decision, 2026-11; STYLE.md section 6). The readings one
+ * rule gives for different planets take one place between them.
  */
 export const IMPACT_MAX_FINDINGS = 3;
+/** The most readings one place holds: one rule read for two different planets. */
+export const IMPACT_SLOT_READINGS = 2;
 
-/** "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ". */
-const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
+/** Names that keep their capital after "Depending on your exact birth time, ". */
+const PROPER_NAMES: ReadonlySet<string> = new Set<string>([
+  ...GRAHAS,
+  ...SIGNS,
+  'Parashara',
+  'Varahamihira',
+]);
+
+/**
+ * "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ";
+ * a sentence opening on a name ("Jupiter ...", "Venus, ...") keeps its capital.
+ */
+export const lowerInitial = (s: string): string => {
+  const first = /^[A-Za-z]+/.exec(s)?.[0] ?? '';
+  return PROPER_NAMES.has(first) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+};
 
 /**
  * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
@@ -1863,6 +1939,10 @@ const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(
  * birth-time window says so. With findings on both sides, both sides are said. Only the
  * families the table's inputs read (`read`, all when absent) speak here: the strength family is
  * listed, but no row reads it (OQ-DT-5), so it does not decide and is not said.
+ *
+ * Each rule reading gets its finding's arguments (matchArgs: `grahaKey`, `frame`,
+ * `companionKey`, ...) and `again`: 'yes' when an earlier reading in the paragraph is about the
+ * same planet from the other side, so the text can say "Jupiter also ..." or "Even so, ...".
  */
 export function domainImpact(
   cat: Catalog,
@@ -1874,28 +1954,38 @@ export function domainImpact(
   interface Said {
     /** The plain sentence: the key it is said once by. */
     readonly text: Text;
+    readonly args: Args;
     stable: boolean;
     readonly from: string[];
   }
+  /** One place among IMPACT_MAX_FINDINGS: a rule's readings, one per planet it names. */
+  type Slot = Said[];
   const overall = renderImpact(cat, `row.${row}`, { gender });
-  const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
+  const sides: Record<'supports' | 'afflicts', Slot[]> = { supports: [], afflicts: [] };
   for (const f of families) {
     if (read && !read.has(f.family)) continue;
     for (const l of familyLineOrder(f).deciding) {
       const side = l.match.direction;
       if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
-      const text = renderImpact(cat, `rule.${l.ruleKey}`, LATER.get(l)?.args ?? { gender });
+      const args = LATER.get(l)?.args ?? { gender };
+      const text = renderImpact(cat, `rule.${l.ruleKey}`, { ...args, again: 'no' });
       const stable = l.certainty === 'stable';
-      const prior = sides[side].find((x) => x.text.text === text.text);
+      const prior = sides[side].flat().find((x) => x.text.text === text.text);
       if (!prior) {
-        sides[side].push({ text, stable, from: [l.ruleKey] });
+        const said: Said = { text, args, stable, from: [l.ruleKey] };
+        const slot = sides[side].find((s) => s[0]?.from[0] === l.ruleKey);
+        // A rule read for a third planet is not said: two readings of one rule are the most a
+        // place holds, so the paragraph keeps to its length.
+        if (slot) {
+          if (slot.length < IMPACT_SLOT_READINGS) slot.push(said);
+        } else sides[side].push([said]);
         continue;
       }
       if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
       prior.stable ||= stable;
     }
   }
-  type Picked = ImpactLine & { readonly stable: boolean };
+  type Picked = ImpactLine & { readonly stable: boolean; readonly args: Args };
   const pickFor = (room: number): Picked[] => {
     const [s, a] = [sides.supports, sides.afflicts];
     if (room <= 0) return [];
@@ -1909,13 +1999,33 @@ export function domainImpact(
       nS = Math.min(s.length, 1 + (toA ? 0 : spare));
       nA = Math.min(a.length, 1 + (toA ? spare : 0));
     }
-    const pick = (xs: readonly Said[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
-      xs.slice(0, n).map((x) => ({ text: x.text, side, from: x.from, stable: x.stable }));
+    const pick = (xs: readonly Slot[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
+      xs
+        .slice(0, n)
+        .flat()
+        .map((x) => ({ text: x.text, side, from: x.from, stable: x.stable, args: x.args }));
     return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
   };
+  // The same planet read again from the other side says so ("Jupiter also ...").
+  const again = (xs: readonly Picked[]): Picked[] =>
+    xs.map((x, i) =>
+      xs
+        .slice(0, i)
+        .some(
+          (y) =>
+            y.side !== x.side &&
+            y.args.grahaKey !== undefined &&
+            y.args.grahaKey === x.args.grahaKey,
+        )
+        ? {
+            ...x,
+            text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: 'yes' }),
+          }
+        : x,
+    );
   // A finding holding over only part of the birth-time window says so. When every finding said
   // is such a finding, one lead sentence says it for all of them rather than each in turn.
-  const picked = pickFor(IMPACT_MAX_FINDINGS);
+  const picked = again(pickFor(IMPACT_MAX_FINDINGS));
   const lead = picked.length >= 2 && picked.every((x) => !x.stable);
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
     side,

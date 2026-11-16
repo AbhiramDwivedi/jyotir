@@ -120,6 +120,11 @@ function selects(els: readonly MessageFormatElement[], out: SelectEl[] = []): Se
     }
   return out;
 }
+/** The selects of an entry's text and of its plain reading (R2 impact: `frame`, `again`, ...). */
+const entrySelects = (e: { readonly text: string; readonly impact?: string }): SelectEl[] => [
+  ...selects(parse(e.text)),
+  ...(e.impact === undefined ? [] : selects(parse(e.impact))),
+];
 const loose = (s: string): string =>
   s
     .toLowerCase()
@@ -216,14 +221,14 @@ describe('M1: every select takes the branch meant for its runtime value', () => 
 
   it('no select switches on a display argument', () => {
     for (const e of entries)
-      for (const s of selects(parse(e.text)))
+      for (const s of entrySelects(e))
         expect(DISPLAY_ARGS.has(s.arg), `${e.id} selects on display arg ${s.arg}`).toBe(false);
   });
 
   it.each(entries.map((e) => [e.id] as const))('%s', (id) => {
     const e = cat.entries.get(id);
     if (!e) throw new Error(id);
-    const sels = selects(parse(e.text));
+    const sels = entrySelects(e);
     if (sels.length === 0) return;
     const runtime = [...(seen.get(id) ?? []), ...(id.startsWith('rule.') ? synthetic : [])];
     for (const args of runtime)
