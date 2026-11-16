@@ -114,17 +114,16 @@ export const LONG_IMPACT_DOMAINS: readonly string[] = [
 export const IMPACT_MIN_WORDS = 90;
 export const IMPACT_MAX_PARAGRAPH_WORDS = 220;
 /**
- * Review-chart paragraphs (`chart:domain`) over IMPACT_MAX_PARAGRAPH_WORDS since one rule read
- * for two planets takes one place (domainImpact). The next content leg shortens them and empties
- * this list.
+ * Review-chart paragraphs (`chart:domain`) known to exceed IMPACT_MAX_PARAGRAPH_WORDS. Keep it
+ * empty; the test requires an exact match, so a listed paragraph that fits fails too.
  */
 export const LONG_PARAGRAPHS_TODO: readonly string[] = [];
 /**
  * A row that can fire with no deciding finding (every input n/a or insufficient) is the whole
- * paragraph then, so its impact alone must reach IMPACT_MIN_WORDS. These rows still fall short;
- * the next content leg lengthens them and empties this list.
+ * paragraph then, so its impact alone must reach IMPACT_MIN_WORDS. Rows known to fall short go
+ * here; keep it empty.
  */
-export const SHORT_ROWS_TODO: readonly string[] = ['PER-97', 'MAR-97', 'CHI-97'];
+export const SHORT_ROWS_TODO: readonly string[] = [];
 /** A plain When line (2 to 3 lines on screen); the Now line has its own shape. */
 export const WHEN_MIN_WORDS = 30;
 export const WHEN_MAX_WORDS = 75;

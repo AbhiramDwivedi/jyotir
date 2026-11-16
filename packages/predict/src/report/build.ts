@@ -1272,13 +1272,18 @@ function whenGroup(
       !x.approx,
     );
     const ease = easeAt(x);
+    // A line inside a stretch the 'now' line took over has no stretch above it to point at:
+    // `within` is 'now' then, and the catalogue's `other` branch leaves the pointer out.
+    const host = x.within
+      ? items.find((o) => !o.within && o.start <= x.start && x.end <= o.end)
+      : undefined;
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
         end,
         single: start === end ? 'yes' : 'no',
         current: isCurrent(x) ? 'yes' : 'no',
-        within: x.within ? 'yes' : 'no',
+        within: x.within ? (host && spans.has(host) ? 'now' : 'yes') : 'no',
         direction: x.direction,
         approx: x.approx ? 'yes' : 'no',
         ease: ease ? 'yes' : 'no',
@@ -1942,7 +1947,8 @@ export const lowerInitial = (s: string): string => {
  *
  * Each rule reading gets its finding's arguments (matchArgs: `grahaKey`, `frame`,
  * `companionKey`, ...) and `again`: 'yes' when an earlier reading in the paragraph is about the
- * same planet from the other side, so the text can say "Jupiter also ..." or "Even so, ...".
+ * same planet from the other side, so the text can say "Even so, Jupiter ...", 'also' when it
+ * is from the same side ("Jupiter is also ..."), and 'more' for a second planet of one rule.
  */
 export function domainImpact(
   cat: Catalog,
@@ -1970,7 +1976,18 @@ export function domainImpact(
       const args = LATER.get(l)?.args ?? { gender };
       const text = renderImpact(cat, `rule.${l.ruleKey}`, { ...args, again: 'no' });
       const stable = l.certainty === 'stable';
-      const prior = sides[side].flat().find((x) => x.text.text === text.text);
+      // A rule read for the same planet in another frame (from the Moon, in a division) is the
+      // same reading: the catalogue words it for its frame, but it is said once.
+      const prior = sides[side]
+        .flat()
+        .find(
+          (x) =>
+            x.text.text === text.text ||
+            (x.from[0] === l.ruleKey &&
+              x.args.grahaKey !== undefined &&
+              x.args.grahaKey === args.grahaKey &&
+              x.args.companionKey === args.companionKey),
+        );
       if (!prior) {
         const said: Said = { text, args, stable, from: [l.ruleKey] };
         const slot = sides[side].find((s) => s[0]?.from[0] === l.ruleKey);
@@ -2006,23 +2023,26 @@ export function domainImpact(
         .map((x) => ({ text: x.text, side, from: x.from, stable: x.stable, args: x.args }));
     return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
   };
-  // The same planet read again from the other side says so ("Jupiter also ...").
+  // The same planet read again says so: from the other side `again` is 'yes' ("Even so,
+  // Jupiter ..."), from the same side 'also' ("Jupiter is also ..."). A second planet read by
+  // the same rule gets 'more' (whatever was said of it before), so the rule's opening line is
+  // not said twice ("Mercury, which rules partnership ..., also ..."). A catalogue without the
+  // branch says its usual text.
   const again = (xs: readonly Picked[]): Picked[] =>
-    xs.map((x, i) =>
-      xs
-        .slice(0, i)
-        .some(
-          (y) =>
-            y.side !== x.side &&
-            y.args.grahaKey !== undefined &&
-            y.args.grahaKey === x.args.grahaKey,
-        )
-        ? {
-            ...x,
-            text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: 'yes' }),
-          }
-        : x,
-    );
+    xs.map((x, i) => {
+      const earlier = xs.slice(0, i);
+      const before = earlier.filter(
+        (y) => y.args.grahaKey !== undefined && y.args.grahaKey === x.args.grahaKey,
+      );
+      const sameRule = earlier.some((y) => y.side === x.side && y.from[0] === x.from[0]);
+      if (before.length === 0 && !sameRule) return x;
+      // 'more' first: after its rule's opening line, "Even so" or a repeated lead would echo it.
+      const value = sameRule ? 'more' : before.some((y) => y.side !== x.side) ? 'yes' : 'also';
+      return {
+        ...x,
+        text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: value }),
+      };
+    });
   // A finding holding over only part of the birth-time window says so. When every finding said
   // is such a finding, one lead sentence says it for all of them rather than each in turn.
   const picked = again(pickFor(IMPACT_MAX_FINDINGS));

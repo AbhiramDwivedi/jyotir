@@ -61,9 +61,9 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     // each line: the years, the period and its planet, then what the stretch tends to bring
     const gist = (s: string): string =>
       `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
+    // the running mahadasha is folded into the Now line, so its antardasha carries no pointer
     expect(lines.map((l) => gist(l.textContent))).toEqual([
-      '16 Jan 1989 to 17 Jan 2008 (current): A stretch that asks for more patience in marriage matters',
-      '1995 to 1999 (inside the stretch above): A stretch with both support and strain for marriage matters',
+      '1995 to 1999: A stretch with both support and strain for marriage matters',
       '2011 to 2014: A stretch with both support and strain for marriage matters',
     ]);
     for (const l of lines) expect(l.closest('details')).toBeNull();
