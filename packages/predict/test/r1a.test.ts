@@ -44,7 +44,12 @@ function build(facts: ReportFacts, opts: ReportOptions = OPTS): AssembledReport 
 const fromPositions = (spec: PositionSpec, opts: ReportOptions = OPTS) =>
   build(positionsChart(spec), opts);
 const review = (id: string) => build(reviewFacts(id), reviewOptions(id));
-const REVIEW = new Map(REVIEW_CHARTS.map((c) => [c.id, review(c.id)] as const));
+const REVIEW = new Map(
+  await fromYielding(REVIEW_CHARTS.length, (i) => {
+    const id = REVIEW_CHARTS[i]?.id ?? '';
+    return [id, review(id)] as const;
+  }),
+);
 const rev = (id: string): AssembledReport => {
   const r = REVIEW.get(id);
   if (!r) throw new Error(id);
