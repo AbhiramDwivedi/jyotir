@@ -19,7 +19,7 @@ import {
   type ChartFactsInput,
   type Graha,
 } from '../src/index.js';
-import { angleDiff, only, swe as loadShared, unwrap } from './helpers.js';
+import { angleDiff, only, swe as loadShared, unwrap, yieldToWorker } from './helpers.js';
 
 let swe: Swe;
 beforeAll(async () => {
@@ -82,9 +82,10 @@ describe('properties', () => {
     );
   });
 
-  it('a point stays in its sign/nakshatra/pada for less than its margin, either way', () => {
-    fc.assert(
-      fc.property(inputArb, (i) => {
+  it('a point stays in its sign/nakshatra/pada for less than its margin, either way', async () => {
+    await fc.assert(
+      fc.asyncProperty(inputArb, async (i) => {
+        await yieldToWorker();
         const f = facts(i);
         const base = {
           lagna: only(f.lagnaFrame ?? []).lagna,

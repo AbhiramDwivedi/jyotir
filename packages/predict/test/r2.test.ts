@@ -47,6 +47,7 @@ import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { fromYielding } from './yielding.js';
 
 function build(facts: ReportFacts, opts: ReportOptions): AssembledReport {
   const r = buildReport(facts, NORTH_INDIAN_V1, 'en', opts);
@@ -54,7 +55,10 @@ function build(facts: ReportFacts, opts: ReportOptions): AssembledReport {
   return r.value;
 }
 const REVIEW = new Map(
-  REVIEW_CHARTS.map((c) => [c.id, build(reviewFacts(c.id), reviewOptions(c.id))] as const),
+  await fromYielding(REVIEW_CHARTS.length, (i) => {
+    const id = REVIEW_CHARTS[i]?.id ?? '';
+    return [id, build(reviewFacts(id), reviewOptions(id))] as const;
+  }),
 );
 const rev = (id: string): AssembledReport => {
   const r = REVIEW.get(id);
@@ -83,9 +87,10 @@ function randomChart(r: () => number): PositionSpec {
   };
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261022);
-  return Array.from({ length: 200 }, (_, i) =>
+  return fromYielding(200, (i) =>
     build(positionsChart(randomChart(r)), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: GENDERS[i % 3] ?? 'unspecified',

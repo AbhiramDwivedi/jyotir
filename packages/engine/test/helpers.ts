@@ -27,3 +27,11 @@ export function only<T>(seg: readonly { readonly value: T }[]): T {
 
 let shared: Promise<Swe> | undefined;
 export const swe = (): Promise<Swe> => (shared ??= loadSwe());
+
+/**
+ * Yields to the event loop at the start of each fast-check run. The vitest worker answers its RPC
+ * to the main process only between event-loop tasks, and birpc gives up after 60 s: a property
+ * test run as one synchronous block under whole-suite load is an unhandled
+ * `Timeout calling "onTaskUpdate"`.
+ */
+export const yieldToWorker = (): Promise<void> => new Promise((r) => setImmediate(r));

@@ -31,7 +31,7 @@ import {
   type TransitNatal,
   type TransitReport,
 } from '../src/index.js';
-import { swe as loadShared, unwrap } from './helpers.js';
+import { swe as loadShared, unwrap, yieldToWorker } from './helpers.js';
 
 let swe: Swe;
 beforeAll(async () => {
@@ -421,9 +421,10 @@ describe('true node (optional): short forward runs near a boundary', () => {
     });
   });
 
-  it('matches a dense scan on random windows', () => {
-    fc.assert(
-      fc.property(fc.integer({ min: 2433282, max: 2469807 }), (a) => {
+  it('matches a dense scan on random windows', async () => {
+    await fc.assert(
+      fc.asyncProperty(fc.integer({ min: 2433282, max: 2469807 }), async (a) => {
+        await yieldToWorker();
         const b = a + 120;
         const ref = dense(a, b, 0.01);
         const got = signIngresses(swe, 'Rahu', a, b, { sidMode: 1, node: 'true' });

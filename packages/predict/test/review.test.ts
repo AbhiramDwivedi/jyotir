@@ -40,6 +40,7 @@ import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { eachYielding, fromYielding } from './yielding.js';
 import { SAMPLE_A, SAMPLE_B, SAMPLE_C } from './samples.js';
 
 const cat = catalog('en');
@@ -54,7 +55,10 @@ function build(facts: ReportFacts, opts: ReportOptions = OPTS): AssembledReport 
 const fromPositions = (spec: PositionSpec, opts: ReportOptions = OPTS) =>
   build(positionsChart(spec), opts);
 const review = (id: string) => build(reviewFacts(id), reviewOptions(id));
-const REVIEW = REVIEW_CHARTS.map((c) => [c.id, review(c.id)] as const);
+const REVIEW = await fromYielding(REVIEW_CHARTS.length, (i) => {
+  const id = REVIEW_CHARTS[i]?.id ?? '';
+  return [id, review(id)] as const;
+});
 const domain = (r: AssembledReport, d: string) => {
   const x = r.domains.find((y) => y.domain === d);
   if (!x) throw new Error(`no ${d}`);
@@ -96,9 +100,10 @@ function randomChart(r: () => number): PositionSpec {
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
 const gender = (i: number) => GENDERS[i % 3] ?? 'unspecified';
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261020);
-  return Array.from({ length: 240 }, (_, i) =>
+  return fromYielding(240, (i) =>
     fromPositions(randomChart(r), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: gender(i),
@@ -132,7 +137,7 @@ const loose = (s: string): string =>
     .replace(/[^a-z0-9]/g, '');
 
 /** Every (entry, args) the report renders at run time, over all charts used here. */
-function capture(reports: () => void): Map<string, Args[]> {
+async function capture(reports: () => Promise<void>): Promise<Map<string, Args[]>> {
   const seen = new Map<string, Args[]>();
   traceRenders((id, args) => {
     const list = seen.get(id) ?? [];
@@ -140,7 +145,7 @@ function capture(reports: () => void): Map<string, Args[]> {
     seen.set(id, list);
   });
   try {
-    reports();
+    await reports();
   } finally {
     traceRenders(undefined);
   }
@@ -209,14 +214,26 @@ const DISPLAY_ARGS = new Set([
   'asp',
 ]);
 
-describe('M1: every select takes the branch meant for its runtime value', () => {
-  const seen = capture(() => {
-    for (const c of REVIEW_CHARTS) review(c.id);
-    for (const s of [SAMPLE_A, SAMPLE_B, SAMPLE_C])
-      for (const g of GENDERS) fromPositions(s, { ...OPTS, gender: g });
-    const r = rng(7);
-    for (let i = 0; i < 120; i++) fromPositions(randomChart(r), { ...OPTS, gender: gender(i) });
+// Captured with top-level await, not in the describe body (collect), so it can yield (yielding.ts).
+const M1_SEEN = await capture(async () => {
+  const r = rng(7);
+  const builds: (() => unknown)[] = [
+    ...REVIEW_CHARTS.map((c) => () => review(c.id)),
+    ...[SAMPLE_A, SAMPLE_B, SAMPLE_C].flatMap((s) =>
+      GENDERS.map((g) => () => fromPositions(s, { ...OPTS, gender: g })),
+    ),
+    ...Array.from(
+      { length: 120 },
+      (_, i) => () => fromPositions(randomChart(r), { ...OPTS, gender: gender(i) }),
+    ),
+  ];
+  await eachYielding(builds, (b) => {
+    b();
   });
+});
+
+describe('M1: every select takes the branch meant for its runtime value', () => {
+  const seen = M1_SEEN;
   const synthetic = syntheticRuleArgs();
 
   it('no select switches on a display argument', () => {
