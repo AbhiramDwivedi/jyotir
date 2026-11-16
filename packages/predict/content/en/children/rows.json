@@ -5,7 +5,7 @@
     {
       "id": "row.CHI-00",
       "text": "Without a birth time the lagna cannot be fixed, and Parashara counts the fifth house, the house of children, from the lagna (BPHS 11.6). So no overall judgement is given here. What can be read without the time follows: the fifth house counted from your Moon sign, and the condition of Jupiter, the karaka (significator) of children. Take these as partial indications. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
-      "impact": "Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here is counted from your Moon and from Jupiter. Even a rough birth time brings the full reading and its times.",
+      "impact": "Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here comes from the parts of your chart that do not depend on the hour. Even a rough birth time brings the full reading and its times.",
       "status": "draft",
       "sourceRefs": ["row:CHI-00", "verse:BPHS 11.6"]
     },
@@ -33,14 +33,14 @@
     {
       "id": "row.CHI-04",
       "text": "Your chart is favourable for children's matters. The lord of your fifth house is well disposed and the saptamsa (the seventh-division chart) agrees with it, while Jupiter, the karaka (significator) of children, is silent in your chart. Parashara reads a well-placed fifth lord as happiness from children (BPHS 16.1). A silent karaka is not counted against you here. The findings below give the reasons, and the periods show when the support is most active.",
-      "impact": "Taken together, this side of your life is well supported. The planet that rules this area is favourable and the finer chart agrees, while Jupiter neither adds to it nor takes from it. It tends to show as warmth in the way you care for others and teach what you know.",
+      "impact": "Taken together, this side of your life is well supported. The main signs for this area are favourable and the finer chart agrees, while nothing else in your chart adds to them or takes from them. It tends to show as warmth in the way you care for others and teach what you know.",
       "status": "draft",
       "sourceRefs": ["row:CHI-04", "verse:BPHS 16.1"]
     },
     {
       "id": "row.CHI-05",
       "text": "Your chart shows children's matters as an area that may come with delay or need effort. The lord of your fifth house is under strain and the saptamsa (the seventh-division chart) confirms it, while Jupiter, the karaka (significator) of children, is silent. Parashara reads a debilitated fifth lord as children coming with difficulty (BPHS 16.7); this report words it only as delay or effort. This is a tendency, not a fate. The findings below show where the strain lies, and the periods show when it is most likely to be felt.",
-      "impact": "Taken together, children's matters may ask for patience; this is a tendency, not a fixed outcome. The planet that rules this area is under strain and the finer chart agrees, so plans may take longer to settle. Steady support from those close to you tends to help.",
+      "impact": "Taken together, children's matters may ask for patience; this is a tendency, not a fixed outcome. The main signs for this area are under strain and the finer chart agrees, so plans may take longer to settle. Steady support from those close to you tends to help.",
       "status": "draft",
       "sourceRefs": ["row:CHI-05", "verse:BPHS 16.7"]
     },

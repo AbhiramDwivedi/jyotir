@@ -26,6 +26,7 @@ import {
   impactProblems,
   lintProblems,
   nowProblems,
+  planetNameProblems,
   sentences,
   whenProblems,
   wordCount,
@@ -463,7 +464,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r13');
+    expect(cat.contentVersion).toBe('en@0.4.1-r14');
   });
 });
 
@@ -521,6 +522,21 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
     },
     RENDER_ALL_TIMEOUT,
   );
+
+  // The user's decision (2026-11-16, STYLE.md section 6): "What this means for you" names no
+  // planet. Rule and row impacts, and the popular block's first sentence; not When or Now.
+  const isPopular = /^popular\.mangal\.(present|absent)$/.test(id);
+  if (/^(rule|row)\./.test(id) || isPopular)
+    it(
+      'names no planet, not even by a stand-in, in every branch',
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          const said = isPopular ? (sentences(t)[0] ?? '') : t;
+          expect(planetNameProblems(said), t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
 
   // The user's length decision (2026-11, STYLE.md section 6): a rule's plain reading is up to
   // three sentences, a row's closing passage up to four; a When line names its period, the
@@ -637,6 +653,22 @@ describe('impact lint: the patterns themselves (R2)', () => {
     expect(impactProblems('Married life has support \u2014 and strain.').join(' ')).toMatch(
       /em dash/,
     );
+  });
+  it('catches a planet name or a stand-in, but not a word that contains one', () => {
+    for (const w of [
+      'Jupiter looks kindly on your home.',
+      'As read from your Moon, you feel at ease.',
+      'A gentle planet sits where partnership shows.',
+      'The planet of love is strong.',
+      'Another harsher planet adds to it.',
+    ])
+      expect(planetNameProblems(w), w).not.toEqual([]);
+    for (const w of [
+      'The honeymoon years tend to be easy.',
+      'A sunny temper helps at home.',
+      'A martial streak may show at work.',
+    ])
+      expect(planetNameProblems(w), w).toEqual([]);
   });
   it('accepts a plain impact sentence', () => {
     expect(

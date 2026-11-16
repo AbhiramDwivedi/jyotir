@@ -4,7 +4,7 @@
  * AssembledReport. It is a superset of contracts.ts `Report`, so it can be
  * used wherever a Report is expected.
  */
-import { GRAHAS, NORTH_INDIAN_V1, SIGNS, YOGA_NAMES } from '@jyotir/engine';
+import { NORTH_INDIAN_V1, SIGNS, YOGA_NAMES } from '@jyotir/engine';
 import type {
   ConventionProfile,
   Diagnostic,
@@ -1920,22 +1920,12 @@ export const IMPACT_MAX_FINDINGS = 3;
 /** The most readings one place holds: one rule read for two different planets. */
 export const IMPACT_SLOT_READINGS = 2;
 
-/** Names that keep their capital after "Depending on your exact birth time, ". */
-const PROPER_NAMES: ReadonlySet<string> = new Set<string>([
-  ...GRAHAS,
-  ...SIGNS,
-  'Parashara',
-  'Varahamihira',
-]);
-
 /**
- * "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ";
- * a sentence opening on a name ("Jupiter ...", "Venus, ...") keeps its capital.
+ * "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ".
+ * The impact layer names no planet (STYLE.md section 6), sign or author, so no reading opens on
+ * a name that would keep its capital.
  */
-export const lowerInitial = (s: string): string => {
-  const first = /^[A-Za-z]+/.exec(s)?.[0] ?? '';
-  return PROPER_NAMES.has(first) ? s : s.charAt(0).toLowerCase() + s.slice(1);
-};
+export const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
 
 /**
  * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
@@ -1947,8 +1937,9 @@ export const lowerInitial = (s: string): string => {
  *
  * Each rule reading gets its finding's arguments (matchArgs: `grahaKey`, `frame`,
  * `companionKey`, ...) and `again`: 'yes' when an earlier reading in the paragraph is about the
- * same planet from the other side, so the text can say "Even so, Jupiter ...", 'also' when it
- * is from the same side ("Jupiter is also ..."), and 'more' for a second planet of one rule.
+ * same planet from the other side, so the text can say "Even so, ...", 'also' when it is from
+ * the same side, and 'more' for a second planet of one rule. The text names no planet (the
+ * user's decision, 2026-11-16): `grahaKey` may only vary the wording by the planet's nature.
  */
 export function domainImpact(
   cat: Catalog,
@@ -1991,11 +1982,20 @@ export function domainImpact(
       if (!prior) {
         const said: Said = { text, args, stable, from: [l.ruleKey] };
         const slot = sides[side].find((s) => s[0]?.from[0] === l.ruleKey);
-        // A rule read for a third planet is not said: two readings of one rule are the most a
-        // place holds, so the paragraph keeps to its length.
-        if (slot) {
-          if (slot.length < IMPACT_SLOT_READINGS) slot.push(said);
-        } else sides[side].push([said]);
+        if (!slot) {
+          sides[side].push([said]);
+          continue;
+        }
+        // The impact names no planet (STYLE.md section 6), so a rule read for a second planet
+        // would say its idea again. It adds a short continuation (`again` 'more') only where the
+        // catalogue words one, for a planet or frame whose reading means something different;
+        // otherwise the rule's one reading speaks for both. A rule read for a third planet is
+        // not said: two readings of one rule are the most a place holds.
+        const more = renderImpact(cat, `rule.${l.ruleKey}`, { ...args, again: 'more' });
+        if (more.text === text.text) {
+          const first = slot[0];
+          if (first) first.stable ||= stable;
+        } else if (slot.length < IMPACT_SLOT_READINGS) slot.push(said);
         continue;
       }
       if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
@@ -2023,11 +2023,10 @@ export function domainImpact(
         .map((x) => ({ text: x.text, side, from: x.from, stable: x.stable, args: x.args }));
     return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
   };
-  // The same planet read again says so: from the other side `again` is 'yes' ("Even so,
-  // Jupiter ..."), from the same side 'also' ("Jupiter is also ..."). A second planet read by
-  // the same rule gets 'more' (whatever was said of it before), so the rule's opening line is
-  // not said twice ("Mercury, which rules partnership ..., also ..."). A catalogue without the
-  // branch says its usual text.
+  // The same planet read again by another rule says so: from the other side `again` is 'yes'
+  // ("Even so, ..."), from the same side 'also'. A second planet read by the same rule gets
+  // 'more' (whatever was said of it before): its short continuation, so the rule's opening line
+  // is not said twice. A catalogue without the branch says its usual text.
   const again = (xs: readonly Picked[]): Picked[] =>
     xs.map((x, i) => {
       const earlier = xs.slice(0, i);

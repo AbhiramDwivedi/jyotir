@@ -39,6 +39,7 @@ import {
   LONG_PARAGRAPHS_TODO,
   impactProblems,
   nowProblems,
+  planetNameProblems,
   sentences,
   whenProblems,
   wordCount,
@@ -109,6 +110,7 @@ describe('R2 headline: the state in plain words', () => {
     for (const r of ALL)
       for (const d of r.domains) {
         expect(impactProblems(d.headline.text), d.headline.text).toEqual([]);
+        expect(planetNameProblems(d.headline.text), d.headline.text).toEqual([]);
         const prior = byState.get(d.state);
         if (prior) expect(d.headline.text).toBe(prior);
         byState.set(d.state, d.headline.text);
@@ -153,6 +155,20 @@ describe('R2 "What this means for you"', () => {
     expect(long).toEqual(LONG_PARAGRAPHS_TODO);
   });
 
+  // The user's decision (2026-11-16, STYLE.md section 6): the paragraph names no planet, in
+  // any domain. One test per domain, so a content leg can run its own (-t 'names no planet').
+  it.each([...new Set(ALL.flatMap((r) => r.domains.map((d) => d.domain)))])(
+    'names no planet in the %s paragraph',
+    (domain) => {
+      for (const r of ALL)
+        for (const d of r.domains) {
+          if (d.domain !== domain) continue;
+          const text = d.impact.map((i) => i.text.text).join(' ');
+          expect(planetNameProblems(text), text).toEqual([]);
+        }
+    },
+  );
+
   it('each sentence traces to a deciding finding on the same side, or to the row', () => {
     for (const r of ALL)
       for (const d of r.domains) {
@@ -188,13 +204,14 @@ describe('R2 "What this means for you"', () => {
 
   it('a sentence is said once however many findings give it (Nehru: two seventh lords)', () => {
     const m = rev('nehru').domains.find((d) => d.domain === 'marriage');
-    // Each lord is named, so the two are two readings, but the rule's opening line is said once.
+    // No planet is named, so the second lord is kept only because the finer-chart frame gives a
+    // distinct 'more' continuation; the rule's opening line is said once.
     const care = m?.impact.filter((i) => i.side === 'afflicts') ?? [];
     expect(care).toHaveLength(2);
     expect(care[0]?.text.text).toMatch(
-      /^Married life may ask for more patience and support from both of you\. Saturn, /,
+      /^Married life may ask for more patience and support from both of you\. Kindness /,
     );
-    expect(care[1]?.text.text).toMatch(/^Mercury, which rules partnership .*, also sits /);
+    expect(care[1]?.text.text).toMatch(/^This may show more as the years go on/);
     for (const c of care)
       expect(c.from).toEqual(['marriage.bhavesh.7th-lord-debilitated-or-enemy@1']);
     for (const r of ALL)
@@ -314,18 +331,13 @@ describe('R2 review fixes: the findings cap and the bridge', () => {
 });
 
 describe('R2 long-form fixes: names, the same planet again, the Now line', () => {
-  it('the birth-time prefix keeps a planet or sign name capitalised', () => {
+  it('the birth-time prefix lowers the reading it opens (no reading opens on a name)', () => {
     expect(lowerInitial('Married life may ask for patience.')).toBe(
       'married life may ask for patience.',
     );
-    expect(lowerInitial('The Moon, ruler of your mind, is calm.')).toBe(
-      'the Moon, ruler of your mind, is calm.',
-    );
-    for (const s of ['Jupiter gives support.', 'Venus, the planet of love, is strong.'])
-      expect(lowerInitial(s)).toBe(s);
     expect(
-      render(cat, 'label.dependsOnTime', { text: lowerInitial('Saturn may slow things.') }).text,
-    ).toBe('Depending on your exact birth time, Saturn may slow things.');
+      render(cat, 'label.dependsOnTime', { text: lowerInitial('Plans may move slowly.') }).text,
+    ).toBe('Depending on your exact birth time, plans may move slowly.');
   });
 
   it('the same planet read again from the other side gets again=yes (Tendulkar, children)', () => {

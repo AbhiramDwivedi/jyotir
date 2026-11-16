@@ -153,6 +153,29 @@ export function impactProblems(text: string): string[] {
 }
 
 /**
+ * The user's decision (2026-11-16, STYLE.md section 6): "What this means for you" names no
+ * planet, in any domain. Planet details belong in "Why we say this" (the entry's `text`). Whole
+ * word and case-sensitive, so "honeymoon" or "sunny" do not trip it.
+ */
+const PLANET_NAME = /\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu)\b/;
+/** A planet by another name: "a gentle planet", "the planet of love", "another planet". */
+const PLANET_STAND_IN = /\b(a|the|another) (\w+ )?planet\b/i;
+
+/**
+ * The planet-name check for the impact layer: rule and row impacts, the assembled paragraph,
+ * the headline and the popular block's first sentence. Not for When or Now lines, which name
+ * the period's planet by design, and not for `text`.
+ */
+export function planetNameProblems(text: string): string[] {
+  const p: string[] = [];
+  const n = PLANET_NAME.exec(text);
+  if (n) p.push(`planet name "${n[0]}"`);
+  const s = PLANET_STAND_IN.exec(text);
+  if (s) p.push(`planet stand-in "${s[0]}"`);
+  return p;
+}
+
+/**
  * The "Now:" line and the plain When lines name the period's planet and the words mahadasha and
  * antardasha (coordinator, item B; the user's length decision, 2026-11); everything else in them
  * is the impact lint.
