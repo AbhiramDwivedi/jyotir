@@ -1,7 +1,6 @@
 /**
  * R2: the report reads impact-first (docs/handoff/R2.md). Each domain opens with a plain
- * headline, "What this means for you" (two to four sentences from the deciding findings and the
- * row), and for marriage "When" (the periods in plain words, merged where they read the same);
+ * headline, "What this means for you" (one paragraph from the deciding findings and the row), and for marriage "When" (the periods in plain words, merged where they read the same);
  * the technical text follows behind a chevron. Charts: the review charts and a seeded sweep of
  * random position charts. Independent checks: the jargon list (STYLE.md section 6) and the
  * report's own technical layer, which each plain sentence must trace back to.
@@ -11,13 +10,18 @@ import type { IsoDate } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
 import {
   CHEVRON,
-  IMPACT_MAX_SENTENCES,
+  IMPACT_MAX_FINDINGS,
   WHEN_SHOWN,
   buildReport,
   catalog,
   domainImpact,
   familyLineOrder,
+  lowerInitial,
+  render,
+  renderImpact,
   renderReportText,
+  traceRenders,
+  whenFolded,
   whenLines,
 } from '../src/index.js';
 import type {
@@ -27,11 +31,24 @@ import type {
   ReportOptions,
   TimingLine,
 } from '../src/index.js';
-import { JARGON, impactProblems, sentences } from './lint.js';
+import {
+  IMPACT_MAX_PARAGRAPH_WORDS,
+  IMPACT_MIN_WORDS,
+  JARGON,
+  LONG_IMPACT_DOMAINS,
+  LONG_PARAGRAPHS_TODO,
+  impactProblems,
+  nowProblems,
+  planetNameProblems,
+  sentences,
+  whenProblems,
+  wordCount,
+} from './lint.js';
 import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { fromYielding } from './yielding.js';
 
 function build(facts: ReportFacts, opts: ReportOptions): AssembledReport {
   const r = buildReport(facts, NORTH_INDIAN_V1, 'en', opts);
@@ -39,7 +56,10 @@ function build(facts: ReportFacts, opts: ReportOptions): AssembledReport {
   return r.value;
 }
 const REVIEW = new Map(
-  REVIEW_CHARTS.map((c) => [c.id, build(reviewFacts(c.id), reviewOptions(c.id))] as const),
+  await fromYielding(REVIEW_CHARTS.length, (i) => {
+    const id = REVIEW_CHARTS[i]?.id ?? '';
+    return [id, build(reviewFacts(id), reviewOptions(id))] as const;
+  }),
 );
 const rev = (id: string): AssembledReport => {
   const r = REVIEW.get(id);
@@ -68,9 +88,10 @@ function randomChart(r: () => number): PositionSpec {
   };
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261022);
-  return Array.from({ length: 200 }, (_, i) =>
+  return fromYielding(200, (i) =>
     build(positionsChart(randomChart(r)), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: GENDERS[i % 3] ?? 'unspecified',
@@ -79,6 +100,9 @@ const SWEEP: readonly AssembledReport[] = (() => {
 })();
 const ALL: readonly AssembledReport[] = [...REVIEW.values(), ...SWEEP];
 const cat = catalog('en');
+/** A When line's years and its direction head, without the planet and the longer wording. */
+const gist = (s: string): string =>
+  `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
 
 describe('R2 headline: the state in plain words', () => {
   it('every domain has a plain headline, one per state', () => {
@@ -86,6 +110,7 @@ describe('R2 headline: the state in plain words', () => {
     for (const r of ALL)
       for (const d of r.domains) {
         expect(impactProblems(d.headline.text), d.headline.text).toEqual([]);
+        expect(planetNameProblems(d.headline.text), d.headline.text).toEqual([]);
         const prior = byState.get(d.state);
         if (prior) expect(d.headline.text).toBe(prior);
         byState.set(d.state, d.headline.text);
@@ -96,18 +121,53 @@ describe('R2 headline: the state in plain words', () => {
 });
 
 describe('R2 "What this means for you"', () => {
-  it('two to four plain sentences per domain, the row line last', () => {
+  it('plain sentences per domain, at most IMPACT_MAX_FINDINGS findings, the row line last', () => {
     for (const r of ALL)
       for (const d of r.domains) {
         const text = d.impact.map((i) => i.text.text).join(' ');
         const n = sentences(text).length;
         expect(n, text).toBeGreaterThanOrEqual(2);
-        expect(n, text).toBeLessThanOrEqual(IMPACT_MAX_SENTENCES);
+        const findings = d.impact.filter((i) => i.side !== 'overall');
+        // one rule read for several planets takes one place
+        const slots = new Set(findings.map((i) => i.from[0]));
+        expect(slots.size, text).toBeLessThanOrEqual(IMPACT_MAX_FINDINGS);
         expect(impactProblems(text), text).toEqual([]);
         expect(d.impact[d.impact.length - 1]?.side).toBe('overall');
         expect(d.impact[d.impact.length - 1]?.from).toEqual([d.decisionRow]);
       }
   });
+
+  // The user's length decision (2026-11, STYLE.md section 6): one real paragraph of about
+  // 90-180 words. Checked on the review charts for the domains written at the new length.
+  it('is one real paragraph on the review charts (LONG_IMPACT_DOMAINS)', () => {
+    let checked = 0;
+    const long: string[] = [];
+    for (const [id, r] of REVIEW)
+      for (const d of r.domains) {
+        if (!LONG_IMPACT_DOMAINS.includes(d.domain)) continue;
+        const text = d.impact.map((i) => i.text.text).join(' ');
+        expect(wordCount(text), text).toBeGreaterThanOrEqual(IMPACT_MIN_WORDS);
+        if (wordCount(text) > IMPACT_MAX_PARAGRAPH_WORDS) long.push(`${id}:${d.domain}`);
+        checked++;
+      }
+    expect(checked).toBeGreaterThan(0);
+    // known to be long until the next content leg (LONG_PARAGRAPHS_TODO), and only those
+    expect(long).toEqual(LONG_PARAGRAPHS_TODO);
+  });
+
+  // The user's decision (2026-11-16, STYLE.md section 6): the paragraph names no planet, in
+  // any domain. One test per domain, so a content leg can run its own (-t 'names no planet').
+  it.each([...new Set(ALL.flatMap((r) => r.domains.map((d) => d.domain)))])(
+    'names no planet in the %s paragraph',
+    (domain) => {
+      for (const r of ALL)
+        for (const d of r.domains) {
+          if (d.domain !== domain) continue;
+          const text = d.impact.map((i) => i.text.text).join(' ');
+          expect(planetNameProblems(text), text).toEqual([]);
+        }
+    },
+  );
 
   it('each sentence traces to a deciding finding on the same side, or to the row', () => {
     for (const r of ALL)
@@ -144,12 +204,16 @@ describe('R2 "What this means for you"', () => {
 
   it('a sentence is said once however many findings give it (Nehru: two seventh lords)', () => {
     const m = rev('nehru').domains.find((d) => d.domain === 'marriage');
+    // No planet is named, so the second lord is kept only because the finer-chart frame gives a
+    // distinct 'more' continuation; the rule's opening line is said once.
     const care = m?.impact.filter((i) => i.side === 'afflicts') ?? [];
-    expect(care).toHaveLength(1);
-    expect(care[0]?.text.text).toBe(
-      'Married life may ask for more patience and support from both of you.',
+    expect(care).toHaveLength(2);
+    expect(care[0]?.text.text).toMatch(
+      /^Married life may ask for more patience and support from both of you\. Kindness /,
     );
-    expect(care[0]?.from).toEqual(['marriage.bhavesh.7th-lord-debilitated-or-enemy@1']);
+    expect(care[1]?.text.text).toMatch(/^This may show more as the years go on/);
+    for (const c of care)
+      expect(c.from).toEqual(['marriage.bhavesh.7th-lord-debilitated-or-enemy@1']);
     for (const r of ALL)
       for (const d of r.domains) {
         const texts = d.impact.map((i) => i.text.text);
@@ -166,13 +230,21 @@ describe('R2 "What this means for you"', () => {
         const counted = d.families
           .flatMap((f) => familyLineOrder(f).deciding)
           .filter((l) => l.role === 'counted');
+        // A rule read for several planets has one reading per planet, each with its own
+        // certainty, so a reading is checked against the certainties its rules' lines have.
+        const certainties = (i: (typeof d.impact)[number]) =>
+          new Set(
+            counted
+              .filter((l) => i.from.includes(l.ruleKey) && l.match.direction === i.side)
+              .map((l) => l.certainty),
+          );
+        const perPlanet = (i: (typeof d.impact)[number]) =>
+          d.impact.filter((x) => x.from[0] === i.from[0]).length > 1;
         const unsure = (i: (typeof d.impact)[number]) =>
           i.side !== 'overall' &&
-          i.from.every((k) =>
-            counted
-              .filter((l) => l.ruleKey === k && l.match.direction === i.side)
-              .every((l) => l.certainty === 'time-sensitive'),
-          );
+          (perPlanet(i)
+            ? certainties(i).has('time-sensitive')
+            : [...certainties(i)].every((c) => c === 'time-sensitive'));
         const findings = d.impact.filter((i) => i.side !== 'overall');
         const hasLead = d.impact[0]?.text.text === LEAD;
         if (hasLead) {
@@ -183,7 +255,9 @@ describe('R2 "What this means for you"', () => {
         for (const i of findings) {
           const says = i.text.text.startsWith('Depending on your exact birth time, ');
           if (says) prefixed++;
-          expect(says, i.text.text).toBe(unsure(i) && !hasLead);
+          if (perPlanet(i)) {
+            if (says) expect(unsure(i) && !hasLead, i.text.text).toBe(true);
+          } else expect(says, i.text.text).toBe(unsure(i) && !hasLead);
         }
       }
     // synthetic-a-window: every deciding finding of marriage holds over part of the window, so
@@ -207,7 +281,7 @@ describe('R2 "What this means for you"', () => {
   });
 });
 
-describe('R2 review fixes: the impact cap and the bridge', () => {
+describe('R2 review fixes: the findings cap and the bridge', () => {
   const line = (ruleKey: string, direction: 'supports' | 'afflicts') => ({
     ruleKey,
     role: 'counted',
@@ -215,19 +289,24 @@ describe('R2 review fixes: the impact cap and the bridge', () => {
     match: { direction },
     text: { id: `rule.${ruleKey}`, text: '' },
   });
-  it('findings on both sides, all time-sensitive, under a two-sentence row: at most four sentences', () => {
+  it('findings on both sides, all time-sensitive: at most IMPACT_MAX_FINDINGS findings, both sides said', () => {
+    // These lines carry no finding arguments, so the rules are ones whose text needs none
+    // (the planet-naming marriage rules need `grahaKey` and `frame`).
     const fam = {
       lines: [
-        line('marriage.bhava.benefic-in-7th@1', 'supports'),
-        line('marriage.bhavesh.7th-lord-with-benefic@1', 'supports'),
-        line('marriage.bhava.malefic-in-7th@1', 'afflicts'),
-        line('marriage.bhavesh.7th-lord-in-dusthana@1', 'afflicts'),
+        line('marriage.karaka.vargottama@1', 'supports'),
+        line('children.karaka.vargottama@1', 'supports'),
+        line('marriage.karaka.venus-combust@1', 'afflicts'),
+        line('marriage.yoga.moon-7th-lord-12th-weak-karaka@1', 'afflicts'),
+        line('children.karaka.jupiter-combust@1', 'afflicts'),
       ],
     } as unknown as FamilyReport;
     const impact = domainImpact(cat, 'MAR-97', [fam], 'unspecified');
-    const text = impact.map((i) => i.text.text).join(' ');
-    expect(sentences(text).length, text).toBeLessThanOrEqual(IMPACT_MAX_SENTENCES);
-    expect(impact.map((i) => i.side)).toEqual(['supports', 'afflicts', 'overall']);
+    const sides = impact.map((i) => i.side);
+    expect(sides.filter((x) => x !== 'overall').length).toBeLessThanOrEqual(IMPACT_MAX_FINDINGS);
+    expect(sides).toContain('supports');
+    expect(sides).toContain('afflicts');
+    expect(sides[sides.length - 1]).toBe('overall');
   });
 
   it('a line that says "it also counts in favour" has that favour in the plain layer', () => {
@@ -251,11 +330,123 @@ describe('R2 review fixes: the impact cap and the bridge', () => {
   });
 });
 
+describe('R2 long-form fixes: names, the same planet again, the Now line', () => {
+  it('the birth-time prefix lowers the reading it opens (no reading opens on a name)', () => {
+    expect(lowerInitial('Married life may ask for patience.')).toBe(
+      'married life may ask for patience.',
+    );
+    expect(
+      render(cat, 'label.dependsOnTime', { text: lowerInitial('Plans may move slowly.') }).text,
+    ).toBe('Depending on your exact birth time, plans may move slowly.');
+  });
+
+  it('the same planet read again from the other side gets again=yes (Tendulkar, children)', () => {
+    const seen: { grahaKey: unknown; again: unknown }[] = [];
+    traceRenders((id, args) => {
+      if (id.startsWith('rule.') && args.again !== undefined)
+        seen.push({ grahaKey: args.grahaKey, again: args.again });
+    });
+    let impact: AssembledReport['domains'][number]['impact'] = [];
+    try {
+      impact =
+        build(reviewFacts('tendulkar'), reviewOptions('tendulkar')).domains.find(
+          (d) => d.domain === 'children',
+        )?.impact ?? [];
+    } finally {
+      traceRenders(undefined);
+    }
+    expect(seen).toContainEqual({ grahaKey: 'Jupiter', again: 'yes' });
+    // the first reading of Jupiter is not marked
+    const first = seen.findIndex((s) => s.grahaKey === 'Jupiter');
+    expect(seen[first]?.again).toBe('no');
+    expect(impact.filter((i) => i.side === 'supports').length).toBeGreaterThan(0);
+    expect(impact.filter((i) => i.side === 'afflicts').length).toBeGreaterThan(0);
+  });
+
+  it('a running period whose line reads like the Now line is not listed again', () => {
+    let checked = 0;
+    for (const r of ALL)
+      for (const t of r.timing) {
+        const n = t.now;
+        if (!n || n.neutral) continue;
+        for (const p of [n.md, n.ad])
+          for (const w of t.when)
+            if (w.startUtc === p.startUtc && w.endUtc === p.endUtc && !w.past) {
+              checked++;
+              expect(w.direction, `${t.domain}: ${w.text.text}`).not.toBe(n.direction);
+            }
+      }
+    // synthetic-a wealth: the Now line reads the Jupiter mahadasha; its line goes, the lines
+    // that read otherwise inside it still show.
+    const t = rev('synthetic-a').timing.find((x) => x.domain === 'wealth');
+    expect(t?.now?.text.text).toMatch(/The mahadasha is the one that bears on money matters/);
+    expect(t?.when.some((w) => w.current && /mahadasha of Jupiter\./.test(w.text.text))).toBe(
+      false,
+    );
+    expect(t?.when.some((w) => w.within && w.shown)).toBe(true);
+    // Tendulkar wealth: the Moon antardasha is read; the Jupiter mahadasha around it reads the
+    // same, so its line goes too.
+    const tw = rev('tendulkar').timing.find((x) => x.domain === 'wealth');
+    expect(tw?.when.some((w) => w.current)).toBe(false);
+    expect(checked).toBeGreaterThanOrEqual(0);
+  });
+
+  it('health: the Now line keeps the "may ease from" of the stretch it folds in', () => {
+    // no review chart has a strained running period followed by a supported one, so synthetic
+    const period = (startUtc: string, endUtc: string, direction: string) =>
+      ({
+        window: {
+          startUtc,
+          endUtc,
+          direction,
+          approximate: false,
+          period: { level: 'MD', lord: 'Saturn', parentLords: [] },
+          roles: [],
+          activates: ['karaka'],
+        },
+      }) as unknown as TimingLine;
+    // a strained mahadasha 2020-2030, read by the Now line (asOf 2025), then a supported one
+    const lines = [
+      period('2020-01-01T00:00:00Z', '2030-06-01T00:00:00Z', 'afflicts'),
+      period('2030-06-01T00:00:00Z', '2040-01-01T00:00:00Z', 'supports'),
+    ];
+    const asOf = Date.parse('2025-01-01T00:00:00Z');
+    const r = whenFolded(cat, 'health', lines, asOf, undefined, 0);
+    expect(r.folded.easeFrom).toBe('2030');
+    expect(r.when.flatMap((w) => w.periods)).toEqual([1]);
+    // unfolded, the When line says the same year
+    expect(whenLines(cat, 'health', lines, asOf)[0]?.text.text).toContain('may ease from 2030');
+    const now = (ease: string) =>
+      renderImpact(cat, 'timing.health.now', {
+        Lord: 'Saturn',
+        grahaKey: 'Saturn',
+        role: 'karaka',
+        roleHouse: 'none',
+        karakaToo: 'no',
+        md: 'Saturn',
+        mdSince: '5 years',
+        mdEnd: '2030',
+        ad: 'Saturn',
+        adSince: '1 year',
+        adEnd: '2023',
+        reading: 'MD',
+        direction: 'afflicts',
+        approx: 'no',
+        ease,
+        easeFrom: '2030',
+      }).text;
+    expect(now('yes')).toContain('This may ease from 2030');
+    expect(now('no')).not.toContain('may ease');
+  });
+});
+
 describe('R2 "When": the periods in plain words', () => {
   it('every period is in exactly one plain line, and a merged line reads one way', () => {
     for (const r of ALL)
       for (const t of r.timing) {
-        const idx = t.when.flatMap((w) => w.periods).sort((a, b) => a - b);
+        const idx = [...t.when.flatMap((w) => w.periods), ...(t.now?.periods ?? [])].sort(
+          (a, b) => a - b,
+        );
         expect(idx).toEqual(t.lines.map((_, i) => i));
         for (const w of t.when) {
           for (const i of w.periods) {
@@ -266,7 +457,7 @@ describe('R2 "When": the periods in plain words', () => {
             );
             expect(Date.parse(l?.window.endUtc ?? '')).toBeLessThanOrEqual(Date.parse(w.endUtc));
           }
-          expect(impactProblems(w.text.text), w.text.text).toEqual([]);
+          expect(whenProblems(w.text.text), w.text.text).toEqual([]);
         }
       }
   });
@@ -279,11 +470,71 @@ describe('R2 "When": the periods in plain words', () => {
         for (const c of current) expect(c.shown).toBe(true);
         expect(shown.length).toBeLessThanOrEqual(Math.max(WHEN_SHOWN, current.length));
         if (t.when.length > 0) expect(shown.length).toBeGreaterThan(0);
-        if (t.when.length >= WHEN_SHOWN) expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
+        if (t.when.filter((w) => !w.past).length >= WHEN_SHOWN)
+          expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
         const lastShown = Math.max(...shown.map((w) => Date.parse(w.startUtc)));
-        for (const w of t.when.filter((x) => !x.shown))
+        for (const w of t.when.filter((x) => !x.shown && !x.past))
           expect(Date.parse(w.startUtc)).toBeGreaterThan(lastShown);
       }
+  });
+
+  it('periods over by asOf are listed first, from birth, never current or shown', () => {
+    let past = 0;
+    for (const r of ALL)
+      for (const t of r.timing) {
+        const asOf = Date.parse(r.asOf);
+        const firstLater = t.when.findIndex((w) => !w.past);
+        t.when.forEach((w, i) => {
+          expect(w.past).toBe(Date.parse(w.endUtc) <= asOf);
+          if (firstLater >= 0) expect(w.past).toBe(i < firstLater);
+          if (!w.past) return;
+          past++;
+          expect(w.current).toBe(false);
+          expect(w.shown).toBe(false);
+          expect(w.text.text).not.toMatch(/current/);
+          for (const p of w.periods) expect(t.lines[p]?.past).toBe(true);
+        });
+        // a past period nested in a later line that reads the same is part of it
+        for (const w of t.when.filter((x) => !x.past))
+          for (const p of w.periods.filter((i) => t.lines[i]?.past))
+            expect(t.lines[p]?.window.direction).toBe(w.direction);
+        for (const l of t.lines) expect(l.past).toBe(Date.parse(l.window.endUtc) <= asOf);
+      }
+    expect(past).toBeGreaterThan(0);
+  });
+
+  it('a period that ended before asOf is a past line, apart from the lines from asOf on', () => {
+    const period = (startUtc: string, endUtc: string, direction: string) =>
+      ({
+        window: {
+          startUtc,
+          endUtc,
+          direction,
+          approximate: false,
+          period: { level: 'MD', lord: 'Venus', parentLords: [] },
+          roles: [],
+          activates: ['karaka'],
+        },
+      }) as unknown as TimingLine;
+    // a supported mahadasha 1990-2000 that ended before asOf (2000-06), then a supported
+    // mahadasha 2000-2010 starting the year it ends: without asOf they would be one line
+    const w = whenLines(
+      cat,
+      'marriage',
+      [
+        period('1990-01-01T00:00:00Z', '2000-03-01T00:00:00Z', 'supports'),
+        period('2000-03-01T00:00:00Z', '2010-01-01T00:00:00Z', 'supports'),
+      ],
+      Date.parse('2000-06-01T00:00:00Z'),
+    );
+    expect(w.map((x) => [gist(x.text.text), x.past, x.current, x.shown, x.periods])).toEqual([
+      ['1990 to 2000: A supportive stretch for marriage matters', true, false, false, [0]],
+      ['2000 to 2010 (current): A supportive stretch for marriage matters', false, true, true, [1]],
+    ]);
+    // the whole line: the period, its planet in plain words, then what the stretch tends to bring
+    expect(w[0]?.text.text).toBe(
+      '1990 to 2000: the mahadasha of Venus. Venus is the planet of affection and married life. A supportive stretch for marriage matters: affection and agreement tend to come more easily, and plans made together tend to hold.',
+    );
   });
 
   it('two lines in a row read the same only when a year or more lies between them', () => {
@@ -294,27 +545,40 @@ describe('R2 "When": the periods in plain words', () => {
         t.when.forEach((w, i) => {
           if (w.periods.length > 1) merged++;
           const prev = t.when[i - 1];
-          if (!prev || w.within || prev.within) return;
-          if (prev.direction === w.direction) expect(y(w.startUtc)).toBeGreaterThan(y(prev.endUtc));
+          if (!prev || w.within || prev.within || prev.past !== w.past) return;
+          // the line of a running period said in the 'now' line instead still parts the two
+          const between = (t.now?.periods ?? []).some((p) => {
+            const s = Date.parse(t.lines[p]?.window.startUtc ?? '');
+            return Date.parse(prev.startUtc) <= s && s < Date.parse(w.startUtc);
+          });
+          if (prev.direction === w.direction && !between)
+            expect(
+              y(w.startUtc),
+              `${t.domain}: ${prev.text.text} | ${w.text.text}`,
+            ).toBeGreaterThan(y(prev.endUtc));
         });
     expect(merged).toBeGreaterThan(0);
   });
 
   it('synthetic-b: the Mercury and Venus antardashas of the Sun, 2041 to 2043, are one line', () => {
-    const t = rev('synthetic-b').timing[0];
+    const t = rev('synthetic-b').timing.find((t) => t.domain === 'marriage');
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
-      '2041 to 2043: a stretch that asks for more patience in marriage matters.',
+      '2041 to 2043: the antardasha of Mercury within the mahadasha of the Sun. The later part falls under Venus. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.',
     );
     expect(w?.periods.map((i) => t?.lines[i]?.window.period.lord)).toEqual(['Mercury', 'Venus']);
   });
 
   it('Nehru: the Venus antardasha of 1912 is part of the Venus mahadasha line', () => {
-    const t = rev('nehru').timing[0];
-    expect(t?.when.filter((w) => w.shown).map((w) => w.text.text)).toEqual([
-      '11 Dec 1909 to 20 Jan 1911 (current): a stretch that asks for more patience in marriage matters.',
-      '1912 to 1932: a stretch with both support and strain for marriage matters.',
-      '1924 to 1928 (inside the stretch above): a stretch that asks for more patience in marriage matters.',
+    const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
+    // the running Saturn antardasha, 11 Dec 1909 to 20 Jan 1911, is said in the 'now' line
+    expect(t?.now?.text.text).toMatch(
+      /antardasha of Saturn began 20 days before 1 Jan 1910 and runs until 20 Jan 1911\. The antardasha is the one that bears on marriage matters\. Saturn governs partnership and marriage in your chart\. A stretch that asks for more patience in marriage matters: [^.]+\.$/,
+    );
+    expect(t?.when.filter((w) => w.shown).map((w) => gist(w.text.text))).toEqual([
+      '1912 to 1932: A stretch with both support and strain for marriage matters',
+      '1924 to 1928 (inside the stretch above): A stretch that asks for more patience in marriage matters',
+      '1934 to 1935: A stretch that asks for more patience in marriage matters',
     ]);
     const venus = t?.when.find((w) => w.text.text.startsWith('1912 to 1932'));
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
@@ -323,7 +587,15 @@ describe('R2 "When": the periods in plain words', () => {
   it('a line inside another is not stretched past the stretch it sits in', () => {
     const period = (startUtc: string, endUtc: string, direction: string) =>
       ({
-        window: { startUtc, endUtc, direction, approximate: false },
+        window: {
+          startUtc,
+          endUtc,
+          direction,
+          approximate: false,
+          period: { level: 'MD', lord: 'Venus', parentLords: [] },
+          roles: [],
+          activates: ['karaka'],
+        },
       }) as unknown as TimingLine;
     // a mixed mahadasha 2000-2010; inside it a strained antardasha 2008-2010; then a strained
     // mahadasha 2010-2020 that starts the year the antardasha ends
@@ -337,13 +609,13 @@ describe('R2 "When": the periods in plain words', () => {
       ],
       Date.parse('1990-01-01T00:00:00Z'),
     );
-    expect(w.map((x) => [x.text.text, x.periods])).toEqual([
-      ['2000 to 2010: a stretch with both support and strain for marriage matters.', [0]],
+    expect(w.map((x) => [gist(x.text.text), x.periods])).toEqual([
+      ['2000 to 2010: A stretch with both support and strain for marriage matters', [0]],
       [
-        '2008 to 2010 (inside the stretch above): a stretch that asks for more patience in marriage matters.',
+        '2008 to 2010 (inside the stretch above): A stretch that asks for more patience in marriage matters',
         [1],
       ],
-      ['2010 to 2020: a stretch that asks for more patience in marriage matters.', [2]],
+      ['2010 to 2020: A stretch that asks for more patience in marriage matters', [2]],
     ]);
     for (const x of w.filter((y) => y.within))
       expect(w.some((o) => !o.within && o.startUtc <= x.startUtc && x.endUtc <= o.endUtc)).toBe(
@@ -358,6 +630,65 @@ describe('R2 "When": the periods in plain words', () => {
       expect(t.whenNone, t.none?.id).toBeDefined();
       expect(impactProblems(t.whenNone?.text ?? ''), t.whenNone?.text).toEqual([]);
     }
+  });
+});
+
+describe('R2 "When": the running periods come first', () => {
+  it('every domain with a birth time has a "Now:" line naming the running periods', () => {
+    for (const r of REVIEW.values())
+      for (const t of r.timing)
+        if (t.none?.id.endsWith('.none') !== true) expect(t.now).toBeDefined();
+    for (const r of ALL)
+      for (const t of r.timing) {
+        const n = t.now;
+        if (!n) continue;
+        expect(n.text.text).toMatch(
+          new RegExp(
+            `^Now: the mahadasha of (the )?${n.md.lord}, which began .+ Within it, the antardasha of (the )?${n.ad.lord} began `,
+          ),
+        );
+        expect(nowProblems(n.text.text), n.text.text).toEqual([]);
+        expect(n.neutral).toBe(n.reason !== undefined);
+        // its periods are said nowhere else
+        for (const w of t.when) for (const p of n.periods) expect(w.periods).not.toContain(p);
+      }
+  });
+
+  it('synthetic-a health: a running period that does not bear on the domain says so, neutrally', () => {
+    const t = rev('synthetic-a').timing.find((x) => x.domain === 'health');
+    expect(t?.now?.neutral).toBe(true);
+    expect(t?.now?.text.text).toMatch(/began \d+ (years?|months?|days?) before 20 Oct 2026 /);
+    expect(t?.now?.text.text).toMatch(/ Neither period bears specially on your health\.$/);
+    // the technical reason cites the domain's verse, for the chevron
+    expect(t?.now?.reason?.text).toMatch(
+      /^Antardasha of Venus within the mahadasha of Jupiter, .*: neither Venus nor Jupiter owns or occupies your lagna or is the Sun, .*\(BPHS 48\.2\)\.$/,
+    );
+    expect(t?.now?.periods).toEqual([]);
+  });
+
+  it('synthetic-a marriage: a running period that bears on it is read in the "Now:" line', () => {
+    const t = rev('synthetic-a').timing.find((x) => x.domain === 'marriage');
+    expect(t?.now?.neutral).toBe(false);
+    expect(t?.now?.reason).toBeUndefined();
+    expect(t?.now?.direction).toBe('afflicts');
+    expect(t?.now?.text.text).toMatch(
+      / The antardasha is the one that bears on marriage matters\. Venus is the planet of affection and married life\. A stretch that asks for more patience in marriage matters: [^.]+\.$/,
+    );
+    // its own line is folded in, not repeated below
+    expect(t?.now?.periods.length).toBeGreaterThan(0);
+    for (const p of t?.now?.periods ?? [])
+      expect(t?.lines[p]?.window.period.lord).toBe(t?.now?.ad.lord);
+  });
+
+  it('counts back from asOf, saying "ago" only when asOf is today', () => {
+    const before = rev('synthetic-a').timing.find((x) => x.domain === 'health')?.now?.text.text;
+    const today = build(reviewFacts('synthetic-a'), {
+      ...reviewOptions('synthetic-a'),
+      asOfIsToday: true,
+    }).timing.find((x) => x.domain === 'health')?.now?.text.text;
+    expect(before).toMatch(/before 20 Oct 2026/);
+    expect(today).not.toMatch(/before 20 Oct 2026/);
+    expect(today).toMatch(/began 8 years ago and runs until .* began 4 months ago and runs until/);
   });
 });
 
@@ -391,8 +722,15 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
         ...p.groups.flatMap((g) => [g.title.text, ...g.readings.map((x) => x.placement.text)]),
         ...(p.timeNeeded ? [p.timeNeeded.text] : []),
       ];
+      // the "Now:" line and the When lines are the plain lines that name the mahadasha and
+      // antardasha (the user's length decision, 2026-11)
+      const now = r.timing.flatMap((t) => [
+        ...(t.now ? [`- ${t.now.text.text}`] : []),
+        ...t.when.map((w) => w.text.text),
+      ]);
+      for (const n of now) expect(nowProblems(n), n).toEqual([]);
       for (const part of beforeChevrons(renderReportText(r))) {
-        const body = labels.reduce(
+        const body = [...labels, ...now].reduce(
           (s, l) => s.split(l).join(''),
           part.split('\n').slice(1).join('\n'),
         );

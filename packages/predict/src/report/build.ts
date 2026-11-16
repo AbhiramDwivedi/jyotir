@@ -17,6 +17,7 @@ import type {
   Graha,
   HouseNumber,
   IsoDate,
+  Period,
   Report,
   Result,
   RuleMatch,
@@ -35,7 +36,7 @@ import type {
   DescriptiveReadings,
   DescriptiveSource,
 } from '../descriptive/index.js';
-import { segmentFacts, snapshotAt } from '../facts/segments.js';
+import { segmentFacts, snapshotAt, valueAt } from '../facts/segments.js';
 import type { FactsSource } from '../facts/view.js';
 import { factsView } from '../facts/view.js';
 import type { PopularMangal } from '../popular/mangal.js';
@@ -55,11 +56,16 @@ export type ReportFacts = FactsSource &
   Partial<Pick<Facts, 'panchang'>>;
 
 export interface ReportOptions {
-  /** BirthInput.asOf, echoed in the report; it also drops timing windows already over. */
+  /** BirthInput.asOf, echoed in the report; timing windows already over by it are marked past. */
   readonly asOf?: IsoDate;
   readonly gender?: 'male' | 'female' | 'unspecified';
   /** IANA zone of the birth place, when the chart used one: timing dates then follow its DST. Absent for LMT or fixed-offset charts. */
   readonly zone?: string | undefined;
+  /**
+   * asOf is the reader's today: the 'now' line of When says how long ago the running periods
+   * began ("4 months ago") rather than "4 months before 20 Oct 2026". predict never reads the clock.
+   */
+  readonly asOfIsToday?: boolean;
   /** Defaults to the production catalogue (tests pass schematic rules). */
   readonly rules?: readonly Rule[];
 }
@@ -154,11 +160,14 @@ export interface TimingLine {
   readonly ruleKey: string;
   /** Data and Why panels only, as FindingLine.locator; the reader-facing text never prints it. */
   readonly locator: string;
+  /** The period was over by asOf. */
+  readonly past: boolean;
 }
 
 /**
- * R2: one plain line of 'When' ("1912 to 1932: a supportive stretch for marriage matters"). Periods
- * read the same way are merged: one nested in another, or one following straight on.
+ * R2: one plain line of 'When' ("1912 to 1932: the mahadasha of Venus. Venus is the planet of
+ * affection and married life. A supportive stretch for marriage matters: ..."). Periods read the
+ * same way are merged: one nested in another, or one following straight on.
  */
 export interface WhenLine {
   readonly text: Text;
@@ -167,6 +176,8 @@ export interface WhenLine {
   readonly direction: TimingReading['direction'];
   /** Running at asOf. */
   readonly current: boolean;
+  /** Over by asOf: listed before the others, behind the chevron, never shown or current. */
+  readonly past: boolean;
   /** Inside an earlier line of the list that reads differently. */
   readonly within: boolean;
   /** Shown before the chevron: the current lines and the next ones, at most three in all. */
@@ -175,13 +186,45 @@ export interface WhenLine {
   readonly periods: readonly number[];
 }
 
+/** One of the periods running at asOf, as the 'now' line gives it. */
+export interface NowPeriod {
+  readonly lord: Graha;
+  readonly startUtc: string;
+  readonly endUtc: string;
+}
+
+/**
+ * R2: the first line of When, always shown: the mahadasha and antardasha running at asOf, when
+ * each began (counted back from asOf) and ends, then how they read for the domain, or that
+ * neither bears specially on it. It names the periods, so it is the one plain line that may use
+ * the words mahadasha and antardasha.
+ */
+export interface NowLine {
+  readonly text: Text;
+  readonly md: NowPeriod;
+  readonly ad: NowPeriod;
+  /** Neither ruler is among the domain's (its houses or karakas): no period reading is given. */
+  readonly neutral: boolean;
+  /** The reading of the period the line describes (the antardasha when listed, else the mahadasha). */
+  readonly direction?: TimingReading['direction'];
+  /** Technical layer, neutral only: why no reading is given, shown with the period reasons. */
+  readonly reason?: Text;
+  /** Indices into TimingReport.lines this line stands for (the current line it replaces). */
+  readonly periods: readonly number[];
+}
+
 export interface TimingReport {
   readonly domain: Domain;
   /** Absent when no period is listed. */
   readonly intro?: Text;
-  /** Windows not yet over at asOf (all of them in DomainVerdict.timing). */
+  /**
+   * Windows from birth to HORIZON_YEARS after asOf, in DomainVerdict.timing's order; those over
+   * by asOf are marked `past`.
+   */
   readonly lines: readonly TimingLine[];
   readonly none?: Text;
+  /** R2: the running periods, said first and always shown; absent without the birth time. */
+  readonly now?: NowLine;
   /** R2: the periods in plain words, merged where they read the same. */
   readonly when: readonly WhenLine[];
   /** R2: the plain form of `none`. */
@@ -862,7 +905,7 @@ export function whenRange(
   return { start: day(s), end: day(e) };
 }
 
-/** Report display only: periods starting within this many years of asOf (all are in DomainVerdict.timing). */
+/** Report display only: periods from birth to this many years after asOf (all are in DomainVerdict.timing). */
 export const HORIZON_YEARS = 30;
 
 /** The ICU arguments of one timing window line. */
@@ -1032,6 +1075,90 @@ export function whenLines(
   lines: readonly TimingLine[],
   asOfMs: number,
   dates?: WhenDates,
+  fold?: number,
+  running?: readonly number[],
+): WhenLine[] {
+  return whenFolded(cat, domain, lines, asOfMs, dates, fold, running).when;
+}
+
+/** What the 'now' line takes over from the lines folded into it. */
+export interface Folded {
+  /** The easier time after the stretch the 'now' line reads, as its When line would say it. */
+  readonly easeFrom?: string;
+}
+
+/**
+ * whenLines, with what the 'now' line takes over. `fold` is the period the 'now' line reads;
+ * `running` the other running periods (MD, AD), folded into it too when their line reads the
+ * same.
+ */
+export function whenFolded(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+  dates?: WhenDates,
+  fold?: number,
+  running: readonly number[] = [],
+): { when: WhenLine[]; folded: Folded } {
+  // Periods over by asOf are merged among themselves only, so the lines from asOf on read
+  // exactly as they would without them; the earlier lines come first, never shown or current.
+  // A past period nested in a later line that reads the same is part of that line.
+  const none = new Set<number>();
+  const out: { folded: Folded; spans: TimingReading[] } = { folded: {}, spans: [] };
+  const later = whenGroup(cat, domain, lines, asOfMs, false, none, dates, fold, running, out);
+  // The periods the 'now' line reads, when their lines are folded into it, still take the past
+  // periods nested in them.
+  const hosted = new Set<number>();
+  const extra = new Map<WhenLine, number[]>();
+  lines.forEach((l, i) => {
+    const start = Date.parse(l.window.startUtc);
+    const end = Date.parse(l.window.endUtc);
+    if (end > asOfMs) return;
+    const host = later.find(
+      (w) =>
+        w.direction === l.window.direction &&
+        Date.parse(w.startUtc) <= start &&
+        end <= Date.parse(w.endUtc),
+    );
+    if (!host) {
+      if (
+        out.spans.some(
+          (f) =>
+            f.direction === l.window.direction &&
+            Date.parse(f.startUtc) <= start &&
+            end <= Date.parse(f.endUtc),
+        )
+      )
+        hosted.add(i);
+      return;
+    }
+    hosted.add(i);
+    extra.set(host, [...(extra.get(host) ?? []), i]);
+  });
+  return {
+    when: [
+      ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+      ...later.map((w) => {
+        const more = extra.get(w);
+        return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
+      }),
+    ],
+    folded: out.folded,
+  };
+}
+
+function whenGroup(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  asOfMs: number,
+  past: boolean,
+  skip: ReadonlySet<number>,
+  dates?: WhenDates,
+  fold?: number,
+  running: readonly number[] = [],
+  out?: { folded: Folded; spans: TimingReading[] },
 ): WhenLine[] {
   interface Item {
     start: number;
@@ -1048,6 +1175,7 @@ export function whenLines(
       start: Date.parse(l.window.startUtc),
       end: Date.parse(l.window.endUtc),
     }))
+    .filter((x) => x.end <= asOfMs === past && !skip.has(x.i))
     .sort((a, b) => a.start - b.start || b.end - a.end);
   const items: Item[] = [];
   for (const { l, i, start, end } of order) {
@@ -1083,9 +1211,30 @@ export function whenLines(
       periods: [i],
     });
   }
+  // The line of the period the 'now' line reads is said there instead (TimingReport.now): the
+  // line that spans just that period (with any nested in it that read the same). So is the line
+  // of the other running period (the MD around the AD read, or the AD in the MD read) when it
+  // reads the same. Lines that read otherwise inside them still show. A folded line takes no
+  // place among the shown lines.
+  const read = fold === undefined ? undefined : lines[fold]?.window;
+  const spans = new Map<Item, TimingReading>();
+  if (fold !== undefined && read)
+    for (const p of [fold, ...running]) {
+      const w = lines[p]?.window;
+      const x = w
+        ? items.find(
+            (y) =>
+              y.periods.includes(p) &&
+              y.start === Date.parse(w.startUtc) &&
+              y.end === Date.parse(w.endUtc),
+          )
+        : undefined;
+      if (x && w && (x.periods.includes(fold) || x.direction === read.direction)) spans.set(x, w);
+    }
+  const kept = items.filter((x) => !spans.has(x));
   const isCurrent = (x: Item) => x.start <= asOfMs && asOfMs < x.end;
-  const current = items.filter(isCurrent);
-  const next = items.filter((x) => x.start > asOfMs);
+  const current = kept.filter(isCurrent);
+  const next = kept.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
   const yearOf = (ms: number): number => new Date(ms).getUTCFullYear();
   // A stretch asking for care names the easier time after it only when the lines show one: it
@@ -1104,7 +1253,18 @@ export function whenLines(
       ? { ms: after.start, approx: x.approx || after.approx }
       : undefined;
   };
-  return items.map((x) => {
+  const easeLabel = (e: { ms: number; approx: boolean }): string => {
+    const iso = new Date(e.ms).toISOString();
+    return whenRange(iso, iso, dates, !e.approx).start;
+  };
+  if (out) {
+    out.spans.push(...spans.values());
+    // The 'now' line says the easier time after the stretch it reads, as that line would have.
+    const own = [...spans.keys()].find((x) => fold !== undefined && x.periods.includes(fold));
+    const ease = own && easeAt(own);
+    if (ease) out.folded = { easeFrom: easeLabel(ease) };
+  }
+  return kept.map((x) => {
     const { start, end } = whenRange(
       new Date(x.start).toISOString(),
       new Date(x.end).toISOString(),
@@ -1112,28 +1272,214 @@ export function whenLines(
       !x.approx,
     );
     const ease = easeAt(x);
-    const easeIso = ease ? new Date(ease.ms).toISOString() : '';
+    // A line inside a stretch the 'now' line took over has no stretch above it to point at:
+    // `within` is 'now' then, and the catalogue's `other` branch leaves the pointer out.
+    const host = x.within
+      ? items.find((o) => !o.within && o.start <= x.start && x.end <= o.end)
+      : undefined;
     return {
       text: renderImpact(cat, `timing.${domain}.window`, {
         start,
         end,
         single: start === end ? 'yes' : 'no',
         current: isCurrent(x) ? 'yes' : 'no',
-        within: x.within ? 'yes' : 'no',
+        within: x.within ? (host && spans.has(host) ? 'now' : 'yes') : 'no',
         direction: x.direction,
         approx: x.approx ? 'yes' : 'no',
         ease: ease ? 'yes' : 'no',
-        easeFrom: ease ? whenRange(easeIso, easeIso, dates, !ease.approx).start : '',
+        easeFrom: ease ? easeLabel(ease) : '',
+        ...whenRuler(cat, lines, x.periods),
       }),
       startUtc: new Date(x.start).toISOString(),
       endUtc: new Date(x.end).toISOString(),
       direction: x.direction,
       current: isCurrent(x),
+      past,
       within: x.within,
       shown: shown.has(x),
       periods: [...x.periods].sort((a, b) => a - b),
     };
   });
+}
+
+/**
+ * The plain When line names the period that rules its stretch (the first it holds, which the
+ * others nest in or follow) and what that planet stands for in this chart: the domain house it
+ * rules (or both, for wealth), else the one it sits in, else its karaka role, by key so the
+ * catalogue words it per domain. Planets ruling later periods of the same line that do not nest
+ * in the first are named too.
+ */
+function whenRuler(cat: Catalog, lines: readonly TimingLine[], periods: readonly number[]): Args {
+  const main = lines[periods[0] ?? -1]?.window;
+  if (!main) return {};
+  const owned = main.roles.flatMap((r) => (r.activation === 'owns' ? [r.house] : []));
+  const occupied = main.roles.flatMap((r) => (r.activation === 'occupies' ? [r.house] : []));
+  const karaka = main.activates.includes('karaka');
+  const role = owned.length > 0 ? 'owns' : occupied.length > 0 ? 'occupies' : 'karaka';
+  const house =
+    owned.length > 1
+      ? 'both'
+      : role === 'owns'
+        ? ordinal(owned[0] ?? 0)
+        : role === 'occupies'
+          ? ordinal(occupied[0] ?? 0)
+          : 'none';
+  const parent = main.period.parentLords[0];
+  const [ms, me] = [Date.parse(main.startUtc), Date.parse(main.endUtc)];
+  const others: Graha[] = [];
+  for (const i of periods.slice(1)) {
+    const w = lines[i]?.window;
+    if (!w || w.period.lord === main.period.lord || others.includes(w.period.lord)) continue;
+    if (ms <= Date.parse(w.startUtc) && Date.parse(w.endUtc) <= me) continue;
+    others.push(w.period.lord);
+  }
+  return {
+    lord: grahaName(main.period.lord),
+    Lord: capitalise(grahaName(main.period.lord)),
+    grahaKey: main.period.lord,
+    level: main.period.level,
+    parentName: parent ? grahaName(parent) : '',
+    sameParent: parent === undefined || parent === main.period.lord ? 'yes' : 'no',
+    role,
+    roleHouse: house,
+    karakaToo: role !== 'karaka' && karaka ? 'yes' : 'no',
+    more: others.length > 0 ? 'yes' : 'no',
+    others: listOf(others.map(grahaName), render(cat, 'label.and').text),
+  };
+}
+
+/** The mahadasha and antardasha running at asOf, and how the 'now' line counts back to them. */
+interface Running {
+  readonly md: Period;
+  readonly ad: Period;
+  readonly asOf: IsoDate;
+  readonly today: boolean;
+}
+
+/** The MD and AD running at t (with an inexact birth time, the latest to have begun by t). */
+function runningPeriods(
+  periods: readonly Period[],
+  t: number,
+): { md: Period; ad: Period } | undefined {
+  const runs = (p: Period): boolean =>
+    Date.parse(p.start.earliest) <= t && t < Date.parse(p.end.latest);
+  const latest = (xs: readonly Period[]): Period | undefined =>
+    [...xs].sort((a, b) => Date.parse(b.start.earliest) - Date.parse(a.start.earliest))[0];
+  const md = latest(periods.filter((p) => p.level === 'MD' && runs(p)));
+  if (!md) return undefined;
+  const ad = latest(
+    periods.filter((p) => p.level === 'AD' && p.parentLords[0] === md.lord && runs(p)),
+  );
+  return ad ? { md, ad } : undefined;
+}
+
+const samePeriod = (a: Period, b: Period): boolean =>
+  a.level === b.level &&
+  a.lord === b.lord &&
+  a.start.earliest === b.start.earliest &&
+  a.parentLords[0] === b.parentLords[0];
+
+const DAY_MS = 86_400_000;
+
+/** "20 Oct 2026" from an IsoDate. */
+function dayLabel(d: IsoDate): string {
+  const [y = '', m = '', day = ''] = d.split('-');
+  return `${String(Number(day))} ${MONTH_ABBR[Number(m) - 1] ?? ''} ${y}`;
+}
+
+/**
+ * How long before asOf a period began: days under a month, months under two years, years
+ * beyond; "ago" when asOf is today, else "before 20 Oct 2026".
+ */
+function since(cat: Catalog, startMs: number, asOfMs: number, run: Running): string {
+  const days = Math.max(0, Math.floor((asOfMs - startMs) / DAY_MS));
+  const months = days / (365.25 / 12);
+  const [unit, n] =
+    days === 0
+      ? ['none', 0]
+      : months < 1
+        ? ['day', days]
+        : days < 2 * 365.25
+          ? ['month', Math.max(1, Math.round(months))]
+          : ['year', Math.round(days / 365.25)];
+  return render(cat, 'label.since', {
+    unit,
+    n: String(n),
+    one: n === 1 ? 'yes' : 'no',
+    today: run.today ? 'yes' : 'no',
+    asOf: dayLabel(run.asOf),
+  }).text;
+}
+
+/**
+ * The 'now' line. It reads the antardasha when that is listed for the domain, else the
+ * mahadasha when that is; when neither is, it says so, and its reason says why.
+ */
+function nowLine(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  run: Running,
+  described: number | undefined,
+  periods: readonly number[],
+  dates: WhenDates,
+  folded: Folded,
+): NowLine {
+  const key = `timing.${domain}.now`;
+  const { md, ad } = run;
+  const inexact = (p: Period): boolean =>
+    p.start.earliest !== p.start.latest || p.end.earliest !== p.end.latest;
+  const approx = inexact(md) || inexact(ad);
+  // The end as a date, or as a year when the birth time is not exact.
+  const until = (p: Period): string => {
+    if (approx) return year(p.end.latest);
+    const e = zonedYmd(Date.parse(p.end.latest), dates);
+    return `${String(e.d)} ${MONTH_ABBR[e.mo] ?? ''} ${String(e.y)}`;
+  };
+  const read = described === undefined ? undefined : lines[described]?.window;
+  // The period read names its planet and what it stands for, as the When lines do.
+  const ruler = read && described !== undefined ? whenRuler(cat, lines, [described]) : {};
+  const text = renderImpact(cat, key, {
+    Lord: ruler.Lord ?? '',
+    grahaKey: ruler.grahaKey ?? 'none',
+    role: ruler.role ?? 'none',
+    roleHouse: ruler.roleHouse ?? 'none',
+    karakaToo: ruler.karakaToo ?? 'no',
+    md: grahaName(md.lord),
+    mdSince: since(cat, Date.parse(md.start.earliest), dates.asOfMs, run),
+    mdEnd: until(md),
+    ad: grahaName(ad.lord),
+    adSince: since(cat, Date.parse(ad.start.earliest), dates.asOfMs, run),
+    adEnd: until(ad),
+    reading: read ? read.period.level : 'none',
+    direction: read ? read.direction : 'none',
+    approx: approx ? 'yes' : 'no',
+    // The easier time after the stretch read, carried over from its folded When line.
+    ease: folded.easeFrom === undefined ? 'no' : 'yes',
+    easeFrom: folded.easeFrom ?? '',
+  });
+  const period = (p: Period): NowPeriod => ({
+    lord: p.lord,
+    startUtc: p.start.earliest,
+    endUtc: p.end.latest,
+  });
+  const base = { text, md: period(md), ad: period(ad), periods };
+  if (read) return { ...base, neutral: false, direction: read.direction };
+  const { start, end } = whenRange(ad.start.earliest, ad.end.latest, dates, !inexact(ad));
+  return {
+    ...base,
+    neutral: true,
+    reason: render(cat, key, {
+      md: grahaName(md.lord),
+      ad: grahaName(ad.lord),
+      Ad: capitalise(grahaName(ad.lord)),
+      same: md.lord === ad.lord ? 'yes' : 'no',
+      single: start === end ? 'yes' : 'no',
+      start,
+      end,
+      approx: inexact(ad) ? 'yes' : 'no',
+    }),
+  };
 }
 
 function timingReport(
@@ -1142,18 +1488,17 @@ function timingReport(
   windows: readonly TimingReading[],
   asOfMs: number,
   timeKnown: boolean,
-  dates?: WhenDates,
+  dates: WhenDates,
+  run?: Running,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
-  const current = windows.filter(
-    (w) => Date.parse(w.endUtc) > asOfMs && Date.parse(w.startUtc) < horizon,
-  );
+  const listed = windows.filter((w) => Date.parse(w.startUtc) < horizon);
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
   const said = new Set<string>();
   const key = `timing.${spec.domain}`;
-  const lines = current.map((w) => {
+  const lines = listed.map((w) => {
     const first = !said.has(w.period.lord);
     said.add(w.period.lord);
     const why = timingWhy(cat, spec, w, first, and);
@@ -1162,15 +1507,54 @@ function timingReport(
       ...timingSource(spec, w, why.text),
       text: render(cat, `${key}.window`, timingArgs(w, dates)),
       why,
+      past: Date.parse(w.endUtc) <= asOfMs,
     };
   });
-  const noneId = !timeKnown ? `${key}.none` : lines.length === 0 ? `${key}.empty` : undefined;
+  // `empty` speaks of the thirty years from asOf: said when no period runs in them, even when
+  // earlier ones are listed.
+  const noneId = !timeKnown
+    ? `${key}.none`
+    : lines.every((l) => l.past)
+      ? `${key}.empty`
+      : undefined;
+  // Without the birth time no period is read for the domain, so the 'now' line is left out too.
+  const now = timeKnown ? run : undefined;
+  const at = (p: Period): number | undefined => {
+    const i = lines.findIndex((l) => samePeriod(l.window.period, p));
+    return i < 0 ? undefined : i;
+  };
+  const running = now ? [at(now.ad), at(now.md)].filter((i) => i !== undefined) : [];
+  const described = running[0];
+  const { when, folded } = whenFolded(
+    cat,
+    spec.domain,
+    lines,
+    asOfMs,
+    dates,
+    described,
+    running.slice(1),
+  );
+  const covered = new Set(when.flatMap((w) => w.periods));
   return {
     domain: spec.domain,
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    when: whenLines(cat, spec.domain, lines, asOfMs, dates),
+    ...(now
+      ? {
+          now: nowLine(
+            cat,
+            spec.domain,
+            lines,
+            now,
+            described,
+            lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
+            dates,
+            folded,
+          ),
+        }
+      : {}),
+    when,
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
 }
@@ -1526,11 +1910,22 @@ function finishLines(cat: Catalog, domains: readonly DomainReport[]): DomainRepo
   }));
 }
 
-/** R2: at most this many sentences in a domain's impact layer. */
-export const IMPACT_MAX_SENTENCES = 4;
+/**
+ * R2: at most this many findings speak in a domain's impact layer. Each finding's plain reading
+ * is two or three sentences and the row's closing passage two to four, so the paragraph runs to
+ * about 90-180 words (the user's length decision, 2026-11; STYLE.md section 6). The readings one
+ * rule gives for different planets take one place between them.
+ */
+export const IMPACT_MAX_FINDINGS = 3;
+/** The most readings one place holds: one rule read for two different planets. */
+export const IMPACT_SLOT_READINGS = 2;
 
-/** "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ". */
-const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
+/**
+ * "Married life may ..." -> "married life may ..." after "Depending on your exact birth time, ".
+ * The impact layer names no planet (STYLE.md section 6), sign or author, so no reading opens on
+ * a name that would keep its capital.
+ */
+export const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(1);
 
 /**
  * R2: "What this means for you". The plain readings of the deciding findings (role 'counted',
@@ -1539,6 +1934,12 @@ const lowerInitial = (s: string): string => s.charAt(0).toLowerCase() + s.slice(
  * birth-time window says so. With findings on both sides, both sides are said. Only the
  * families the table's inputs read (`read`, all when absent) speak here: the strength family is
  * listed, but no row reads it (OQ-DT-5), so it does not decide and is not said.
+ *
+ * Each rule reading gets its finding's arguments (matchArgs: `grahaKey`, `frame`,
+ * `companionKey`, ...) and `again`: 'yes' when an earlier reading in the paragraph is about the
+ * same planet from the other side, so the text can say "Even so, ...", 'also' when it is from
+ * the same side, and 'more' for a second planet of one rule. The text names no planet (the
+ * user's decision, 2026-11-16): `grahaKey` may only vary the wording by the planet's nature.
  */
 export function domainImpact(
   cat: Catalog,
@@ -1550,28 +1951,58 @@ export function domainImpact(
   interface Said {
     /** The plain sentence: the key it is said once by. */
     readonly text: Text;
+    readonly args: Args;
     stable: boolean;
     readonly from: string[];
   }
+  /** One place among IMPACT_MAX_FINDINGS: a rule's readings, one per planet it names. */
+  type Slot = Said[];
   const overall = renderImpact(cat, `row.${row}`, { gender });
-  const sides: Record<'supports' | 'afflicts', Said[]> = { supports: [], afflicts: [] };
+  const sides: Record<'supports' | 'afflicts', Slot[]> = { supports: [], afflicts: [] };
   for (const f of families) {
     if (read && !read.has(f.family)) continue;
     for (const l of familyLineOrder(f).deciding) {
       const side = l.match.direction;
       if (l.role !== 'counted' || (side !== 'supports' && side !== 'afflicts')) continue;
-      const text = renderImpact(cat, `rule.${l.ruleKey}`, LATER.get(l)?.args ?? { gender });
+      const args = LATER.get(l)?.args ?? { gender };
+      const text = renderImpact(cat, `rule.${l.ruleKey}`, { ...args, again: 'no' });
       const stable = l.certainty === 'stable';
-      const prior = sides[side].find((x) => x.text.text === text.text);
+      // A rule read for the same planet in another frame (from the Moon, in a division) is the
+      // same reading: the catalogue words it for its frame, but it is said once.
+      const prior = sides[side]
+        .flat()
+        .find(
+          (x) =>
+            x.text.text === text.text ||
+            (x.from[0] === l.ruleKey &&
+              x.args.grahaKey !== undefined &&
+              x.args.grahaKey === args.grahaKey &&
+              x.args.companionKey === args.companionKey),
+        );
       if (!prior) {
-        sides[side].push({ text, stable, from: [l.ruleKey] });
+        const said: Said = { text, args, stable, from: [l.ruleKey] };
+        const slot = sides[side].find((s) => s[0]?.from[0] === l.ruleKey);
+        if (!slot) {
+          sides[side].push([said]);
+          continue;
+        }
+        // The impact names no planet (STYLE.md section 6), so a rule read for a second planet
+        // would say its idea again. It adds a short continuation (`again` 'more') only where the
+        // catalogue words one, for a planet or frame whose reading means something different;
+        // otherwise the rule's one reading speaks for both. A rule read for a third planet is
+        // not said: two readings of one rule are the most a place holds.
+        const more = renderImpact(cat, `rule.${l.ruleKey}`, { ...args, again: 'more' });
+        if (more.text === text.text) {
+          const first = slot[0];
+          if (first) first.stable ||= stable;
+        } else if (slot.length < IMPACT_SLOT_READINGS) slot.push(said);
         continue;
       }
       if (!prior.from.includes(l.ruleKey)) prior.from.push(l.ruleKey);
       prior.stable ||= stable;
     }
   }
-  type Picked = ImpactLine & { readonly stable: boolean };
+  type Picked = ImpactLine & { readonly stable: boolean; readonly args: Args };
   const pickFor = (room: number): Picked[] => {
     const [s, a] = [sides.supports, sides.afflicts];
     if (room <= 0) return [];
@@ -1585,24 +2016,36 @@ export function domainImpact(
       nS = Math.min(s.length, 1 + (toA ? 0 : spare));
       nA = Math.min(a.length, 1 + (toA ? spare : 0));
     }
-    const pick = (xs: readonly Said[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
-      xs.slice(0, n).map((x) => ({ text: x.text, side, from: x.from, stable: x.stable }));
+    const pick = (xs: readonly Slot[], n: number, side: 'supports' | 'afflicts'): Picked[] =>
+      xs
+        .slice(0, n)
+        .flat()
+        .map((x) => ({ text: x.text, side, from: x.from, stable: x.stable, args: x.args }));
     return [...pick(s, nS, 'supports'), ...pick(a, nA, 'afflicts')];
   };
-  // A finding holding over only part of the birth-time window says so. When every sentence is
-  // such a finding, one lead sentence says it for all of them rather than each in turn.
-  const allUnsure = (xs: readonly Picked[]) => xs.length >= 2 && xs.every((x) => !x.stable);
-  const room = Math.min(3, IMPACT_MAX_SENTENCES - sentenceCount(overall.text));
-  let picked = pickFor(room);
-  let lead = false;
-  // The lead takes a place of its own, so it is used only when the sentences left still say
-  // every side the room would (IMPACT_MAX_SENTENCES holds either way).
-  const fewer = pickFor(room - 1);
-  const sidesOf = (xs: readonly Picked[]) => new Set(xs.map((x) => x.side)).size;
-  if (allUnsure(picked) && allUnsure(fewer) && sidesOf(fewer) === sidesOf(picked)) {
-    picked = fewer;
-    lead = true;
-  }
+  // The same planet read again by another rule says so: from the other side `again` is 'yes'
+  // ("Even so, ..."), from the same side 'also'. A second planet read by the same rule gets
+  // 'more' (whatever was said of it before): its short continuation, so the rule's opening line
+  // is not said twice. A catalogue without the branch says its usual text.
+  const again = (xs: readonly Picked[]): Picked[] =>
+    xs.map((x, i) => {
+      const earlier = xs.slice(0, i);
+      const before = earlier.filter(
+        (y) => y.args.grahaKey !== undefined && y.args.grahaKey === x.args.grahaKey,
+      );
+      const sameRule = earlier.some((y) => y.side === x.side && y.from[0] === x.from[0]);
+      if (before.length === 0 && !sameRule) return x;
+      // 'more' first: after its rule's opening line, "Even so" or a repeated lead would echo it.
+      const value = sameRule ? 'more' : before.some((y) => y.side !== x.side) ? 'yes' : 'also';
+      return {
+        ...x,
+        text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: value }),
+      };
+    });
+  // A finding holding over only part of the birth-time window says so. When every finding said
+  // is such a finding, one lead sentence says it for all of them rather than each in turn.
+  const picked = again(pickFor(IMPACT_MAX_FINDINGS));
+  const lead = picked.length >= 2 && picked.every((x) => !x.stable);
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
     side,
     from,
@@ -1630,9 +2073,6 @@ const readFamilies = (spec: DomainSpec): ReadonlySet<FamilyId> =>
       i.kind === 'd1' ? [i.family] : i.families,
     ),
   );
-
-const sentenceCount = (t: string): number =>
-  t.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((x) => x.trim().length > 0).length;
 
 /** M10: "Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain". */
 export function summaryClauses(
@@ -1721,11 +2161,13 @@ function glossTiming(locale: ContentLocale, t: TimingReport): TimingReport {
   if (t.intro) run.push(t.intro);
   if (t.none) run.push(t.none);
   for (const l of t.lines) run.push(l.text, l.why);
+  if (t.now?.reason) run.push(t.now.reason);
   const g = glossRun(locale, run);
   const at = (x: Text): Text => g.get(x) ?? x;
   return {
     ...t,
     ...(t.intro ? { intro: at(t.intro) } : {}),
+    ...(t.now?.reason ? { now: { ...t.now, reason: at(t.now.reason) } } : {}),
     ...(t.none ? { none: at(t.none) } : {}),
     lines: t.lines.map((l) => ({ ...l, text: at(l.text), why: at(l.why) })),
   };
@@ -1897,15 +2339,23 @@ export function buildReport(
     text: glossRun(contentLocale, [popular]).get(popular) ?? popular,
     impact: popularImpact(cat, mangal),
   };
+  const asOfMs = Date.parse(asOf);
+  const running = runningPeriods(valueAt(facts.dasha.periods, statedMs), asOfMs);
+  const run: Running | undefined = running && {
+    ...running,
+    asOf,
+    today: options.asOfIsToday === true,
+  };
   const timingReports = timings
     .map((t) =>
       timingReport(
         cat,
         t.spec,
         t.lines.windows,
-        Date.parse(asOf),
+        asOfMs,
         snapshot.lagnaFrame !== undefined,
-        { asOfMs: Date.parse(asOf), offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        { asOfMs, offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        run,
       ),
     )
     .map((t) => glossTiming(contentLocale, t));

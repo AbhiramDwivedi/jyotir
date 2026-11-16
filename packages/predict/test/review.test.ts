@@ -40,6 +40,7 @@ import { positionsChart } from './positions.js';
 import type { PositionSpec } from './positions.js';
 import { REVIEW_CHARTS } from './review/charts.js';
 import { reviewFacts, reviewOptions } from './review/facts.js';
+import { eachYielding, fromYielding } from './yielding.js';
 import { SAMPLE_A, SAMPLE_B, SAMPLE_C } from './samples.js';
 
 const cat = catalog('en');
@@ -54,7 +55,10 @@ function build(facts: ReportFacts, opts: ReportOptions = OPTS): AssembledReport 
 const fromPositions = (spec: PositionSpec, opts: ReportOptions = OPTS) =>
   build(positionsChart(spec), opts);
 const review = (id: string) => build(reviewFacts(id), reviewOptions(id));
-const REVIEW = REVIEW_CHARTS.map((c) => [c.id, review(c.id)] as const);
+const REVIEW = await fromYielding(REVIEW_CHARTS.length, (i) => {
+  const id = REVIEW_CHARTS[i]?.id ?? '';
+  return [id, review(id)] as const;
+});
 const domain = (r: AssembledReport, d: string) => {
   const x = r.domains.find((y) => y.domain === d);
   if (!x) throw new Error(`no ${d}`);
@@ -96,9 +100,10 @@ function randomChart(r: () => number): PositionSpec {
 }
 const GENDERS = ['male', 'female', 'unspecified'] as const;
 const gender = (i: number) => GENDERS[i % 3] ?? 'unspecified';
-const SWEEP: readonly AssembledReport[] = (() => {
+// built with top-level await, yielding to the worker (see yielding.ts)
+const SWEEP: readonly AssembledReport[] = await (() => {
   const r = rng(20261020);
-  return Array.from({ length: 240 }, (_, i) =>
+  return fromYielding(240, (i) =>
     fromPositions(randomChart(r), {
       asOf: `${String(1930 + (i % 90))}-01-01` as IsoDate,
       gender: gender(i),
@@ -120,6 +125,11 @@ function selects(els: readonly MessageFormatElement[], out: SelectEl[] = []): Se
     }
   return out;
 }
+/** The selects of an entry's text and of its plain reading (R2 impact: `frame`, `again`, ...). */
+const entrySelects = (e: { readonly text: string; readonly impact?: string }): SelectEl[] => [
+  ...selects(parse(e.text)),
+  ...(e.impact === undefined ? [] : selects(parse(e.impact))),
+];
 const loose = (s: string): string =>
   s
     .toLowerCase()
@@ -127,7 +137,7 @@ const loose = (s: string): string =>
     .replace(/[^a-z0-9]/g, '');
 
 /** Every (entry, args) the report renders at run time, over all charts used here. */
-function capture(reports: () => void): Map<string, Args[]> {
+async function capture(reports: () => Promise<void>): Promise<Map<string, Args[]>> {
   const seen = new Map<string, Args[]>();
   traceRenders((id, args) => {
     const list = seen.get(id) ?? [];
@@ -135,7 +145,7 @@ function capture(reports: () => void): Map<string, Args[]> {
     seen.set(id, list);
   });
   try {
-    reports();
+    await reports();
   } finally {
     traceRenders(undefined);
   }
@@ -204,26 +214,38 @@ const DISPLAY_ARGS = new Set([
   'asp',
 ]);
 
-describe('M1: every select takes the branch meant for its runtime value', () => {
-  const seen = capture(() => {
-    for (const c of REVIEW_CHARTS) review(c.id);
-    for (const s of [SAMPLE_A, SAMPLE_B, SAMPLE_C])
-      for (const g of GENDERS) fromPositions(s, { ...OPTS, gender: g });
-    const r = rng(7);
-    for (let i = 0; i < 120; i++) fromPositions(randomChart(r), { ...OPTS, gender: gender(i) });
+// Captured with top-level await, not in the describe body (collect), so it can yield (yielding.ts).
+const M1_SEEN = await capture(async () => {
+  const r = rng(7);
+  const builds: (() => unknown)[] = [
+    ...REVIEW_CHARTS.map((c) => () => review(c.id)),
+    ...[SAMPLE_A, SAMPLE_B, SAMPLE_C].flatMap((s) =>
+      GENDERS.map((g) => () => fromPositions(s, { ...OPTS, gender: g })),
+    ),
+    ...Array.from(
+      { length: 120 },
+      (_, i) => () => fromPositions(randomChart(r), { ...OPTS, gender: gender(i) }),
+    ),
+  ];
+  await eachYielding(builds, (b) => {
+    b();
   });
+});
+
+describe('M1: every select takes the branch meant for its runtime value', () => {
+  const seen = M1_SEEN;
   const synthetic = syntheticRuleArgs();
 
   it('no select switches on a display argument', () => {
     for (const e of entries)
-      for (const s of selects(parse(e.text)))
+      for (const s of entrySelects(e))
         expect(DISPLAY_ARGS.has(s.arg), `${e.id} selects on display arg ${s.arg}`).toBe(false);
   });
 
   it.each(entries.map((e) => [e.id] as const))('%s', (id) => {
     const e = cat.entries.get(id);
     if (!e) throw new Error(id);
-    const sels = selects(parse(e.text));
+    const sels = entrySelects(e);
     if (sels.length === 0) return;
     const runtime = [...(seen.get(id) ?? []), ...(id.startsWith('rule.') ? synthetic : [])];
     for (const args of runtime)
@@ -604,7 +626,9 @@ describe('M9: the popular mangal block states the houses and the classical reaso
   it('without a birth time only the Moon and Venus are counted, and the classical rule needs the time', () => {
     const r = [
       review('synthetic-c'),
-      ...SWEEP.filter((x) => x.domains[0]?.decisionRow === 'MAR-00'),
+      ...SWEEP.filter(
+        (x) => x.domains.find((d) => d.domain === 'marriage')?.decisionRow === 'MAR-00',
+      ),
     ].find((x) => x.popularBlock.mangal.present);
     const t = r?.popularBlock.text.text ?? '';
     expect(t).not.toMatch(/from your lagna/);
@@ -724,15 +748,19 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
     .join('\n');
   it("S2: each ruler's functional rule is said once, and the intro says a period depends on its ruler’s role", () => {
     // R1a S11: the rule is said the first time a planet rules a period, then referred back
-    for (const lord of new Set(g.timing[0]?.lines.map((l) => l.window.period.lord))) {
-      const whys = (g.timing[0]?.lines ?? [])
+    for (const lord of new Set(
+      g.timing.find((t) => t.domain === 'marriage')?.lines.map((l) => l.window.period.lord),
+    )) {
+      const whys = (g.timing.find((t) => t.domain === 'marriage')?.lines ?? [])
         .filter((l) => l.window.period.lord === lord)
         .map((l) => l.why.text);
       expect(whys.filter((t) => /For your rising sign it is [^.]*: /.test(t)).length).toBe(1);
       expect(whys.slice(1).every((t) => /, as said above\./.test(t))).toBe(true);
     }
     expect(timingText).not.toMatch(/whatever its nature/);
-    expect(g.timing[0]?.intro?.text).toMatch(/depends on its ruler's role for your rising sign/);
+    expect(g.timing.find((t) => t.domain === 'marriage')?.intro?.text).toMatch(
+      /depends on its ruler's role for your rising sign/,
+    );
   });
   it('S3: headings per domain; karaka families "in the birth chart"; merge note once per domain', () => {
     const titles = (r: AssembledReport, d: string) =>
@@ -773,15 +801,18 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
   it('S5: single-year periods, citation in the intro, plain window wording, no intro without periods', () => {
     expect(timingText).toMatch(/, in 1900:/);
     expect(timingText).not.toMatch(/1900 to 1900|testing|BPHS 34\.2/);
-    expect(g.timing[0]?.intro?.text).toMatch(/BPHS 34\.2/);
-    for (const l of g.timing[0]?.lines ?? [])
+    expect(g.timing.find((t) => t.domain === 'marriage')?.intro?.text).toMatch(/BPHS 34\.2/);
+    for (const l of g.timing.find((t) => t.domain === 'marriage')?.lines ?? [])
       expect(l.text.text).toMatch(
         /a period in which marriage matters are read as (more supported|asking more patience|both supported and asking more patience)/,
       );
     const none = fromPositions(SAMPLE_A, { asOf: '2400-01-01' as IsoDate });
-    expect(none.timing[0]?.lines).toEqual([]);
-    expect(none.timing[0]?.intro).toBeUndefined();
-    expect(none.timing[0]?.none?.text).toMatch(/No period/);
+    // every period is over by then: they are listed as earlier ones, none shows
+    const nt = none.timing.find((t) => t.domain === 'marriage');
+    expect(nt?.lines.every((l) => l.past)).toBe(true);
+    expect(nt?.when.some((w) => w.shown)).toBe(false);
+    expect(Boolean(nt?.intro)).toBe((nt?.lines.length ?? 0) > 0);
+    expect(none.timing.find((t) => t.domain === 'marriage')?.none?.text).toMatch(/No period/);
   });
 });
 
@@ -871,7 +902,10 @@ describe('glossary and reader text', () => {
       expect(t).not.toMatch(/etext:|raw_etexts|GRETIL|MAR-\d|PER-\d|marriage@|personality@/);
       expect(lintProblems(t)).toEqual([]);
       expect(
-        r.domains[0]?.families.flatMap((f) => f.lines).every((l) => l.locator.includes('etext:')),
+        r.domains
+          .find((d) => d.domain === 'marriage')
+          ?.families.flatMap((f) => f.lines)
+          .every((l) => l.locator.includes('etext:')),
       ).toBe(true);
     }
   });

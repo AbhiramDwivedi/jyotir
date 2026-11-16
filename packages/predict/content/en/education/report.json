@@ -52,7 +52,7 @@
     },
     {
       "id": "timing.education.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter or Mercury, within the thirty years from {from}. Parashara reads the gaining of learning as more active in the period of the fifth lord (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your fifth house, or is Jupiter or Mercury, from the start of your life to thirty years after {from}. Parashara reads the gaining of learning as more active in the period of the fifth lord (BPHS 48.4). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
@@ -65,7 +65,7 @@
     {
       "id": "timing.education.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which learning is read as {direction, select, supports {more supported} afflicts {asking more effort} other {both supported and asking more effort}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
-      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive stretch for learning} afflicts {a stretch that asks for more effort in learning} other {a stretch with both support and strain for learning}}{approx, select, yes {; the years are approximate} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs learning and understanding in your chart{karakaToo, select, yes {, and is also a planet of learning} other {}}} occupies {{Lord} sits where your chart speaks of learning{karakaToo, select, yes {, and is also a planet of learning} other {}}} other {{grahaKey, select, Mercury {{Lord} is the planet of quick understanding and study} other {{Lord} is the planet of wisdom and learning}}}}. {direction, select, supports {A supportive stretch for learning: study tends to come more easily, and effort in learning tends to repay you.} afflicts {A stretch that asks for more effort in learning: learning may ask more of you than usual, and a steady routine tends to help.} other {A stretch with both support and strain for learning: some studies tend to go well while others ask more of you, so steady work helps.}}{approx, select, yes { The years are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
@@ -132,6 +132,17 @@
       "sourceRefs": [
         "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
         "rule:education.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
+      "id": "timing.education.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your fifth house and is neither Jupiter nor Mercury} other {neither {ad} nor {md} owns or occupies your fifth house or is Jupiter or Mercury}}, so Parashara does not read the gaining of learning as especially active in it (BPHS 48.4).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on learning.} MD {The mahadasha is the one that bears on learning. {role, select, owns {{Lord} governs learning and understanding in your chart{karakaToo, select, yes {, and is also a planet of learning} other {}}} occupies {{Lord} sits where your chart speaks of learning{karakaToo, select, yes {, and is also a planet of learning} other {}}} other {{grahaKey, select, Mercury {{Lord} is the planet of quick understanding and study} other {{Lord} is the planet of wisdom and learning}}}}. {direction, select, supports {A supportive stretch for learning: study tends to come more easily, and effort in learning tends to repay you.} afflicts {A stretch that asks for more effort in learning: learning may ask more of you than usual, and a steady routine tends to help.} other {A stretch with both support and strain for learning: some studies tend to go well while others ask more of you, so steady work helps.}}} other {The antardasha is the one that bears on learning. {role, select, owns {{Lord} governs learning and understanding in your chart{karakaToo, select, yes {, and is also a planet of learning} other {}}} occupies {{Lord} sits where your chart speaks of learning{karakaToo, select, yes {, and is also a planet of learning} other {}}} other {{grahaKey, select, Mercury {{Lord} is the planet of quick understanding and study} other {{Lord} is the planet of wisdom and learning}}}}. {direction, select, supports {A supportive stretch for learning: study tends to come more easily, and effort in learning tends to repay you.} afflicts {A stretch that asks for more effort in learning: learning may ask more of you than usual, and a steady routine tends to help.} other {A stretch with both support and strain for learning: some studies tend to go well while others ask more of you, so steady work helps.}}}}{approx, select, yes { The dates are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:education.karaka.dasha-of-karaka@1",
+        "verse:BPHS 48.4"
       ]
     }
   ]

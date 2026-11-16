@@ -35,7 +35,7 @@ import {
   type MatchPartner,
   type Segmented,
 } from '../src/index.js';
-import { swe as loadShared, unwrap } from './helpers.js';
+import { swe as loadShared, unwrap, yieldToWorker } from './helpers.js';
 
 let swe: Swe;
 let kolkata: ZoneTable;
@@ -261,9 +261,10 @@ describe('[property] panchang and avakhada segments over random windows (seeded)
         : birth(d, hm, r.plusMinus, place);
     });
 
-  it('cover the window; adjacent differ; midpoints recomputed; dense sampling misses nothing', () => {
-    fc.assert(
-      fc.property(arb, (input) => {
+  it('cover the window; adjacent differ; midpoints recomputed; dense sampling misses nothing', async () => {
+    await fc.assert(
+      fc.asyncProperty(arb, async (input) => {
+        await yieldToWorker();
         const f = facts(input);
         const [w0, w1] = f.resolved.window.map(sec) as [number, number];
         const fams: [string, Segmented<unknown>, (v: never) => string][] = [

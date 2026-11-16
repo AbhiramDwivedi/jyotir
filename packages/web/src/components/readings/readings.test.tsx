@@ -127,7 +127,11 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
   it('Why? shows the source line, and when opened the Sanskrit verse, our translation and our note', async () => {
     show(cases.exact);
     const m = screen.getByTestId('domain-marriage');
-    const why = need(within(m).getAllByTestId('why')[0]);
+    // the first period from asOf on (the earlier ones, from birth, come first in the list)
+    const first = within(m)
+      .getAllByTestId('period')
+      .find((p) => p.dataset.past === undefined);
+    const why = need(first && within(first).getByTestId('why'));
     if (!(why instanceof HTMLDetailsElement)) throw new Error('not a details');
     expect(within(why).getByTestId('why-source').textContent).toBe('Parashara, BPHS 48.5');
     expect(why.dataset.print).toBe('closed');
@@ -198,7 +202,9 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     expect(seen(periods).match(/These are periods, not dates of events/g)).toHaveLength(1);
     const lines = within(periods).getAllByTestId('period');
     expect(lines.length).toBeGreaterThan(0);
-    expect(seen(need(lines[0]))).toMatch(/^Mahadasha of Saturn, 16 Jan 1989 to 17 Jan 2008/);
+    expect(seen(need(lines.find((l) => l.dataset.past === undefined)))).toMatch(
+      /^Mahadasha of Saturn, 16 Jan 1989 to 17 Jan 2008/,
+    );
     // each period has its own Why? with the timing rule's source
     for (const l of lines)
       expect(within(l).getByTestId('why-source').textContent).toMatch(/^Parashara, BPHS \d+\.\d+$/);

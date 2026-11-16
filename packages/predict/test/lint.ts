@@ -93,8 +93,42 @@ const PARTING =
 const ILLNESS = /\b(disease\w*|cure\w*|treatment\w*|surgery|chronic|disorder\w*)\b/i;
 /** R2: stacked hedges. One qualifier per claim. */
 const STACKED = /\b(may|might|could|can) (possibly|perhaps|potentially|tend)\b|\bperhaps\b/i;
-/** R2: short sentences. */
-export const IMPACT_MAX_WORDS = 24;
+/** R2: plain sentences, not run-ons (user's length decision, 2026-11: raised from 24). */
+export const IMPACT_MAX_WORDS = 35;
+
+/**
+ * The user's length decision (2026-11, STYLE.md section 6): "What this means for you" is one real
+ * paragraph. The minimum applies only to the domains whose rule and row impacts have been written
+ * at the new length; each per-domain leg adds its domain here.
+ */
+export const LONG_IMPACT_DOMAINS: readonly string[] = [
+  'personality',
+  'career',
+  'wealth',
+  'health',
+  'education',
+  'marriage',
+  'children',
+];
+/** The assembled "What this means for you" paragraph, in words (about 5 to 10 lines on screen). */
+export const IMPACT_MIN_WORDS = 90;
+export const IMPACT_MAX_PARAGRAPH_WORDS = 220;
+/**
+ * Review-chart paragraphs (`chart:domain`) known to exceed IMPACT_MAX_PARAGRAPH_WORDS. Keep it
+ * empty; the test requires an exact match, so a listed paragraph that fits fails too.
+ */
+export const LONG_PARAGRAPHS_TODO: readonly string[] = [];
+/**
+ * A row that can fire with no deciding finding (every input n/a or insufficient) is the whole
+ * paragraph then, so its impact alone must reach IMPACT_MIN_WORDS. Rows known to fall short go
+ * here; keep it empty.
+ */
+export const SHORT_ROWS_TODO: readonly string[] = [];
+/** A plain When line (2 to 3 lines on screen); the Now line has its own shape. */
+export const WHEN_MIN_WORDS = 30;
+export const WHEN_MAX_WORDS = 75;
+
+export const wordCount = (s: string): number => s.split(/\s+/).filter(Boolean).length;
 
 /** The impact-layer lint: the general lint, then jargon, citations, fate, parting, illness, hedges, length. */
 export function impactProblems(text: string): string[] {
@@ -115,5 +149,47 @@ export function impactProblems(text: string): string[] {
     const n = s.split(/\s+/).filter(Boolean).length;
     if (n > IMPACT_MAX_WORDS) p.push(`long sentence (${String(n)} words): "${s}"`);
   }
+  return p;
+}
+
+/**
+ * The user's decision (2026-11-16, STYLE.md section 6): "What this means for you" names no
+ * planet, in any domain. Planet details belong in "Why we say this" (the entry's `text`). Whole
+ * word and case-sensitive, so "honeymoon" or "sunny" do not trip it.
+ */
+const PLANET_NAME = /\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu)\b/;
+/** A planet by another name: "a gentle planet", "the planet of love", "another planet". */
+const PLANET_STAND_IN = /\b(a|the|another) (\w+ )?planet\b/i;
+
+/**
+ * The planet-name check for the impact layer: rule and row impacts, the assembled paragraph,
+ * the headline and the popular block's first sentence. Not for When or Now lines, which name
+ * the period's planet by design, and not for `text`.
+ */
+export function planetNameProblems(text: string): string[] {
+  const p: string[] = [];
+  const n = PLANET_NAME.exec(text);
+  if (n) p.push(`planet name "${n[0]}"`);
+  const s = PLANET_STAND_IN.exec(text);
+  if (s) p.push(`planet stand-in "${s[0]}"`);
+  return p;
+}
+
+/**
+ * The "Now:" line and the plain When lines name the period's planet and the words mahadasha and
+ * antardasha (coordinator, item B; the user's length decision, 2026-11); everything else in them
+ * is the impact lint.
+ */
+export const nowProblems = (text: string): string[] =>
+  impactProblems(text.replace(/\b(mahadasha|antardasha)\b/gi, 'period'));
+
+/** A plain When line: the impact lint with the period words allowed, and its length. */
+export function whenProblems(text: string): string[] {
+  const p = nowProblems(text);
+  const n = wordCount(text);
+  if (n < WHEN_MIN_WORDS || n > WHEN_MAX_WORDS)
+    p.push(
+      `When line of ${String(n)} words, outside ${String(WHEN_MIN_WORDS)}-${String(WHEN_MAX_WORDS)}`,
+    );
   return p;
 }

@@ -5,70 +5,70 @@
     {
       "id": "rule.marriage.bhava.benefic-in-7th@1",
       "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).",
-      "impact": "There is real support for happiness in your married life.",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Good sense and good faith tend to come into the home as well.} Venus {Affection and shared pleasures tend to come easily too.} Mercury {Talk between you tends to be easy and good-humoured too.} Moon {Care and tenderness tend to flow both ways as well.} other {Kindness tends to come into the home as well.}}} other {{frame, select, moon {You tend to feel at ease and cared for in a close partnership.} D9 {Your married life has a quiet strength that tends to show more as the years go on.} other {There is real support for happiness in your married life.}} {grahaKey, select, Jupiter {Good sense and good faith tend to guide the home, and you tend to trust each other.} Venus {Affection and shared pleasures tend to come easily between you.} Mercury {The two of you tend to talk things through with good humour.} Moon {Care and tenderness tend to flow both ways.} other {Kindness tends to come into the home.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.benefic-in-7th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.marriage.bhava.benefic-aspects-7th@1",
       "text": "{Graha} aspects the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.15).",
-      "impact": "Your married life has a protecting influence that tends to ease its difficulties.",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Good advice from people you trust also tends to help when it is needed.} Venus {Warmth also tends to return quickly after a quarrel.} Mercury {A sensible conversation also tends to clear the air.} Moon {Gentle care from both sides also tends to smooth things over.} other {Goodwill also tends to return quickly.}}} other {{frame, select, moon {Your feelings about partnership have something protecting them, so hurt tends to heal quickly.} other {Your marriage has something protecting it, so rough patches tend to pass without lasting harm.}} {grahaKey, select, Jupiter {Good advice from people you trust tends to help when it is needed.} Venus {Warmth tends to return quickly after a quarrel.} Mercury {A sensible conversation usually clears the air.} Moon {Gentle care from both sides tends to smooth things over.} other {Goodwill tends to return quickly between you.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.benefic-aspects-7th@1", "verse:BPHS 11.15"]
     },
     {
       "id": "rule.marriage.bhava.lord-in-or-aspecting-7th@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {how, select, joins {occupies its own house{frame, select, D9 { in the navamsa} other {}}} other {aspects its own house}}. Parashara reads a house watched over by its own lord as well kept (BPHS 11.14).",
-      "impact": "Your married life is well looked after and tends to stay in good order.",
+      "impact": "{again, select, more {{frame, select, moon {You tend to feel secure in that commitment as well.} D9 {That steadiness tends to grow with the years too.} other {Commitment tends to hold steady as well.}}} other {{frame, select, moon {You tend to feel secure once you have made a commitment, and doubts tend to fade with time. Looking after the small things together keeps that sense of safety alive.} D9 {Your partnership tends to grow steadier as the years go on. What the two of you build slowly tends to last.} other {Commitment comes naturally to you, and a partnership, once made, tends to hold steady. You tend to look after what you have built together.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.lord-in-or-aspecting-7th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.marriage.bhava.malefic-in-7th@1",
       "text": "{Graha} occupies the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. {nature, select, waningmoon {As a malefic in the house of marriage, Parashara reads it} mercury {As a malefic in the house of marriage, Parashara reads it} other {Parashara reads a malefic in the house of marriage}} as a source of strain in married life (BPHS 18.16).",
-      "impact": "There may be some friction at home, which patience on both sides eases.",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Pride on either side may also get in the way; letting the other be right sometimes tends to help.} Mars {Quarrels may also flare quickly; cooling off before you talk tends to help.} Saturn {Closeness may also take time to build; steady care over the years tends to help.} Rahu {Outside pressures may also unsettle things; plain talk about what you each want tends to help.} Ketu {You may also feel distant from each other at times; shared routines tend to help.} Moon {Moods on either side may also cloud things; a calm word tends to help.} Mercury {Words may also be misread; saying things plainly tends to help.} other {Small frictions may also build up; plain talk tends to help.}}} other {{frame, select, moon {You may find close partnership harder to settle into than you expected.} D9 {Married life may ask for more care as the years go on.} other {Married life may ask for more give and take than usual.}} {grahaKey, select, Sun {Pride on either side may get in the way, and letting the other be right sometimes tends to help.} Mars {Quarrels may flare quickly, and cooling off before you talk tends to help.} Saturn {Closeness may take time to build, and steady care over the years tends to warm things.} Rahu {Outside pressures or unusual expectations may unsettle things, and plain talk about what you each want tends to help.} Ketu {You may feel distant from each other at times, and shared routines tend to bring you back together.} Moon {Moods on either side may cloud things, and a calm word at the right time tends to help.} Mercury {Words may be misread, and saying things plainly tends to help.} other {Small frictions may build up, and plain talk tends to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.malefic-in-7th@1", "verse:BPHS 3.11", "verse:BPHS 18.16"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara promises full happiness from the {gender, select, male {wife} female {husband} other {spouse}} when this is so (BPHS 18.1).",
-      "impact": "Your partner is likely to be a real source of happiness to you.",
+      "impact": "{again, select, more {That contentment tends to run deep on both sides.} other {{frame, select, moon {You tend to feel deeply content in a settled partnership.} other {Marriage tends to bring you real contentment.}} {gender, select, male {Your wife} female {Your husband} other {Your partner}} tends to be capable and well regarded, and the two of you tend to be proud of each other.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-own-or-exalted@1", "verse:BPHS 18.1"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {frame, select, D9 {is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}} there, in the navamsa} other {is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}}}. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).",
-      "impact": "Married life may ask for more patience and support from both of you.",
+      "impact": "{again, select, more {{frame, select, moon {Feelings in the partnership may also run unsettled at times, and a gentle word at the right moment tends to go a long way.} D9 {This may show more as the years go on, and steady care tends to help.} other {Daily life together may also need more care, and small kindnesses tend to steady it.}}} other {{frame, select, moon {You may feel unsettled in close partnership at times, even when nothing is wrong. A gentle word at the right moment tends to go a long way.} D9 {Married life may need more care as the years go on. Small kindnesses, kept up, tend to steady it.} other {Married life may ask for more patience and support from both of you. Kindness in small daily things tends to steady it.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-debilitated-or-enemy@1", "verse:BPHS 18.5"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-combust@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara counts combustion as an affliction of the seventh lord (BPHS 18.5), and here it outweighs any dignity the lord has.",
-      "impact": "The good that marriage brings you may be weaker than it would otherwise be.",
+      "impact": "{again, select, more {{frame, select, moon {Your own feelings about it may also get pushed aside; saying what you need tends to help.} other {Other demands may also crowd in on your time together; guarding that time tends to help.}}} other {{frame, select, moon {Your own feelings about partnership may get pushed aside by other demands. Saying plainly what you need tends to help.} other {Your partnership may be overshadowed by work, family duties or a strong-willed relative. Guarding some time that belongs only to the two of you tends to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-combust@1", "verse:BPHS 18.5"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-in-dusthana@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}, and is not in its own sign or exaltation. The texts read this as strain in married life, often from circumstances outside the home (BPHS 18.2).",
-      "impact": "Pressures from outside the home may strain married life at times.",
+      "impact": "{again, select, more {{frame, select, moon {Unspoken worries may add to this; sharing them early tends to help.} other {Outside pressures may add to this; facing them together tends to help.}}} other {{frame, select, moon {You may carry worries about your partnership that you do not share. Talking them through early tends to help.} other {Married life may meet more hurdles than most, such as time apart, money worries or pressure from outside. Facing them together, rather than each alone, tends to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-in-dusthana@1", "verse:BPHS 18.2"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-with-benefic@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong and has a benefic beside it or looking on it. Parashara links this with prosperity and good standing through marriage (BPHS 18.4).",
-      "impact": "Marriage is likely to add to your comfort and standing.",
+      "impact": "Marriage tends to bring you good standing and a more comfortable life. The two of you tend to do well together in practical matters, and people tend to respect you as a pair.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-with-benefic@1", "verse:BPHS 18.4"]
     },
     {
       "id": "rule.marriage.bhavesh.7th-lord-with-malefic@2",
       "text": "{Companion} shares a sign with {lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).",
-      "impact": "At times married life may feel weighed down and need steady handling.",
+      "impact": "{companionKey, select, Saturn {A heavy sense of duty or long delays may weigh on your partnership at times.} Mars {Sharp words may pass between you more easily than you would like.} Sun {One of you may push hard for your own way, and the other may feel unheard.} Rahu {Unusual expectations, or other people's opinions, may unsettle your partnership at times.} Ketu {A sense of distance may creep into your partnership at times.} other {Pressure from outside may weigh on your partnership at times.}} Naming the problem early and dealing with it as a pair tends to help.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhavesh.7th-lord-with-malefic@2",
@@ -79,7 +79,7 @@
     {
       "id": "rule.marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the seventh house of your navamsa, is {dignity, select, exalted {exalted} other {in its own sign}} there, in the navamsa. Parashara reads marriage in the navamsa (BPHS 7.3), and a dignified seventh lord there supports married happiness.",
-      "impact": "Your chart also supports happiness in marriage.",
+      "impact": "Your married life tends to grow stronger and more content as the years go on. What you build together tends to last.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhavesh.d9-7th-lord-own-or-exalted@1",
@@ -90,14 +90,14 @@
     {
       "id": "rule.marriage.karaka.venus-dignified@1",
       "text": "Venus, the karaka (significator) of marriage, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D9 { in your navamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "Affection and the pleasures of married life are well supported.",
+      "impact": "{frame, select, D9 {Affection and charm tend to deepen in your married life as the years go on. Shared pleasures, such as music, good food or a well-kept home, tend to draw you closer.} other {Affection comes easily to you, and you tend to bring warmth and charm to a partnership. Shared pleasures, such as music, good food or a well-kept home, tend to draw you closer.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-dignified@1", "verse:BJ 20.11", "verse:BPHS 32.34"]
     },
     {
       "id": "rule.marriage.karaka.venus-debilitated-or-enemy@1",
       "text": "Venus, the karaka (significator) of marriage, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D9 { in your navamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.",
-      "impact": "Affection and harmony at home may take more effort to keep.",
+      "impact": "{frame, select, D9 {Tenderness may need more looking after as the years go on. Small, regular gestures of care tend to help more than grand ones.} other {Affection may be harder to show, or to receive, than you would like. Small, regular gestures of care tend to help more than grand ones.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.venus-debilitated-or-enemy@1",
@@ -108,21 +108,21 @@
     {
       "id": "rule.marriage.karaka.venus-combust@1",
       "text": "Venus is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Venus holds.",
-      "impact": "Warmth in married life may need more care to keep.",
+      "impact": "Busy days may crowd out tenderness and time for each other. Unhurried time together tends to bring it back.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-combust@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.marriage.karaka.benefic-in-7th-from-venus@1",
       "text": "{Graha} occupies the seventh sign from Venus. Parashara also reads the {gender, select, male {wife} female {husband} other {spouse}} from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage.",
-      "impact": "Your partner is likely to bring kindness and support to the marriage.",
+      "impact": "{gender, select, male {Your wife} female {Your husband} other {Your partner}} tends to be {grahaKey, select, Jupiter {wise and generous} Venus {affectionate and easy to please} Mercury {good company and quick-witted} Moon {caring and attentive} other {good-natured}}, and the two of you tend to get on well. Home tends to feel like a place you want to return to.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.benefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
     },
     {
       "id": "rule.marriage.karaka.malefic-in-7th-from-venus@1",
       "text": "{Graha} occupies the seventh sign from Venus{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
-      "impact": "Your partner's circumstances may at times add strain to the marriage.",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Pride} Mars {A quick temper} Saturn {A reserved manner} Rahu {Unconventional ideas} Ketu {A distant streak} Moon {Changeable moods} Mercury {A critical streak} other {Firm views}} may also show in {gender, select, male {your wife} female {your husband} other {your partner}} at times, and accepting it tends to help.} other {{gender, select, male {Your wife} female {Your husband} other {Your partner}} may have {grahaKey, select, Sun {a proud streak and firm opinions} Mars {a quick temper} Saturn {a reserved, serious manner} Rahu {unconventional ideas} Ketu {a distant streak} Moon {changeable moods} Mercury {a restless, critical mind} other {firm views of their own}}, and differences between you may need talking through. Accepting that you see some things differently tends to help.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.malefic-in-7th-from-venus@1",
@@ -133,35 +133,35 @@
     {
       "id": "rule.marriage.yoga.moon-7th-lord-12th-weak-karaka@1",
       "text": "The Moon is in your seventh house, its lord {lord} is in the twelfth, and Venus is weak. Parashara names this combination as one that withholds ease in marriage (BPHS 18.18), so married life calls for patience.",
-      "impact": "Ease in married life may come slowly, and it asks for patience.",
+      "impact": "Married life may take longer than you hope to feel easy. Time and steady care tend to help more than quick fixes.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.yoga.moon-7th-lord-12th-weak-karaka@1", "verse:BPHS 18.18"]
     },
     {
       "id": "rule.marriage.bhavesh.vargottama@1",
       "text": "{Graha}, lord of your seventh house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
-      "impact": "There is a steady, auspicious sign for your married life.",
+      "impact": "Your partnership tends to be what it appears to be, steady and sincere. Promises made between you tend to be kept.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.marriage.karaka.vargottama@1",
       "text": "Venus holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Affection in your married life has steady, auspicious support.",
+      "impact": "Your affections tend to be steady, and you do not change your mind easily about the people you love. That loyalty tends to be returned.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.personality.bhava.benefic-in-1st@1",
       "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. Parashara links a benefic there with good looks and bodily comfort (BPHS 12.4).",
-      "impact": "You tend to have a pleasing presence and to enjoy bodily ease.",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {There is a fair-minded streak in you as well, and people tend to trust your judgement.} Venus {You also have an eye for beauty, and you tend to put people at ease.} Mercury {A quick, youthful wit adds to this, and the right words tend to come easily.} Moon {You read people well too, and they tend to respond to your care.} other {Everyday life tends to run a little more smoothly for it as well.}}} other {{grahaKey, select, Jupiter {You tend to come across as warm and fair-minded, and people are inclined to trust you. A hopeful outlook tends to carry you through setbacks, and your health tends to hold up well.} Venus {You tend to have a pleasing presence and a natural sense of style. You enjoy comfort and beauty, and you tend to put others at ease without trying.} Mercury {You tend to come across as lively and quick to learn, with a gift for words. You keep a youthful air, and you can usually talk your way round a difficulty.} Moon {You tend to be gentle and approachable, with your feelings close to the surface. You read people well, and they tend to respond to your care.} other {You tend to have a pleasing presence and to enjoy bodily ease. People warm to you, and everyday life tends to run a little more smoothly.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.personality.bhava.malefic-in-1st@1",
       "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).",
-      "impact": "At times you may feel run down, and steady habits help you.",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Pride may also get in the way at times, and listening first tends to help.} Mars {A quick temper may add to this; slowing down before you act tends to help.} Saturn {Low energy may add to this at times, and a steady routine tends to help.} Rahu {A restless streak may add to this, and plain habits tend to steady you.} Ketu {You may also feel detached from your own needs at times; simple routines tend to ground you.} Moon {Your moods may also run low at times, and rest tends to lift them.} Mercury {A busy, anxious mind may add to this; writing things down tends to help.} other {This may add to the load at times, and steady habits tend to help.}}} other {{grahaKey, select, Sun {You may come across as proud or hard to approach, even when you mean well. Heat and overwork may tire you more than most people. Taking time to listen tends to soften that first impression.} Mars {You may be quick to anger and inclined to rush, which can lead to small knocks and scrapes. Pausing before you act, and taking care with speed and sharp tools, tends to help.} Saturn {You may seem older or more serious than your years, and your energy may run low at times. A steady routine and enough sleep tend to keep you going.} Rahu {You may feel restless in yourself, and other people may find you hard to read. Plain dealing and regular habits tend to settle both.} Ketu {You may feel detached at times, or unsure how you come across to others. Simple routines and time outdoors tend to ground you.} Moon {Your moods may run lower than you would like, and your energy may follow them. Rest and the company of people you trust tend to lift you.} Mercury {Your mind may race, and nerves may wear on you when life gets busy. Writing things down and taking proper breaks tend to help.} other {Life may ask more of your health and confidence than it does of most people. Steady routines and enough rest tend to help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhava.malefic-in-1st@1",
@@ -172,14 +172,14 @@
     {
       "id": "rule.personality.bhava.benefic-aspects-1st@1",
       "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).",
-      "impact": "You tend to enjoy bodily comfort and good health.",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Sound advice also tends to be close at hand when you need it.} Venus {Comfort and pleasant company also tend to find you.} Mercury {A light, curious mind also tends to keep you young.} Moon {Kindness from others also tends to come your way.} other {Other people also tend to wish you well.}}} other {Your health and spirits have something protecting them, so setbacks tend to pass lightly. {grahaKey, select, Jupiter {Sound advice tends to be close at hand when you need it.} Venus {Comfort and pleasant company tend to find you, and you enjoy them without guilt.} Mercury {A light, curious mind tends to keep you young and interested in things.} Moon {Kindness from others tends to come your way, and you tend to return it.} other {Other people tend to wish you well, and you feel it.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.personality.bhava.malefic-aspects-1st-without-benefic@1",
       "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3).",
-      "impact": "Rest and routine matter for you, as bodily comfort may be harder to keep.",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Overwork may add to this; pacing yourself tends to help.} Mars {Haste may add to this; slowing down tends to help.} Saturn {Tiredness may add to this; a fixed bedtime tends to help.} Rahu {Restlessness may add to this; plain habits tend to help.} Ketu {Feeling cut off may add to this; simple routines tend to help.} Moon {Low moods may add to this; rest tends to help.} Mercury {Nervous strain may add to this; regular breaks tend to help.} other {Other pressures may add to this; steady habits tend to help.}}} other {You may need to look after your energy more carefully than most people do, as little in your chart softens the pressure on it. {grahaKey, select, Sun {Pride and overwork may wear you down, so pacing yourself tends to help.} Mars {Haste and temper may lead to minor scrapes, so slowing down tends to help.} Saturn {Tiredness and low spirits may come more often, so a steady routine tends to help.} Rahu {Restlessness may unsettle you, so plain habits and regular hours tend to help.} Ketu {You may feel cut off at times, so simple routines and good company tend to help.} Moon {Your moods may dip without warning, so rest and kind company tend to help.} Mercury {Nervous strain may build up, so regular breaks tend to help.} other {Steady habits and enough rest tend to help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhava.malefic-aspects-1st-without-benefic@1",
@@ -190,42 +190,42 @@
     {
       "id": "rule.personality.bhavesh.lord-own-or-exalted@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your constitution and bearing.",
-      "impact": "You tend to have a sound constitution and to carry yourself well.",
+      "impact": "{again, select, more {{frame, select, moon {Your mind is steady as well, and worries tend to pass quickly.} other {Your constitution is sound as well, and you tend to recover your energy quickly.}}} other {{frame, select, moon {You tend to have a steady mind and good emotional balance. Worries tend to pass without taking hold, and you usually recover your spirits well.} other {You tend to have a sound constitution and a clear sense of who you are. When things go wrong you usually recover well, and people tend to take you at your word. Long, demanding days tend to tire you less than they tire others.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-own-or-exalted@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.personality.bhavesh.lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.",
-      "impact": "You may be prone to minor ailments, so regular care and steady habits help.",
+      "impact": "{again, select, more {{frame, select, moon {Worry may also wear on you at times, and quiet time tends to help.} other {Minor ailments may also come when you are run down, and rest tends to help.}}} other {{frame, select, moon {Worry may wear on you more than the work itself, and your spirits may need looking after. Quiet time and steady habits tend to help.} other {Minor ailments may trouble you more often than you would like, especially when you are run down. Regular rest and simple food tend to protect your well-being.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-debilitated-or-enemy@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.personality.bhavesh.lord-combust@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. Parashara counts this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
-      "impact": "Your constitution may need more looking after than most.",
+      "impact": "{again, select, more {{frame, select, moon {Your feelings may also be pushed aside when life is busy; naming them tends to help.} other {Your own needs may also get crowded out at times; guarding some time for yourself tends to help.}}} other {{frame, select, moon {Your feelings may get pushed aside when life is busy, by you as much as by others. Saying plainly what you need tends to help.} other {Your own needs may get crowded out by other people's demands, or by a strong figure in your life. Keeping some time and energy for yourself tends to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-combust@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.personality.bhavesh.lord-in-kendra-or-trikona@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara says this always gives bodily comfort (BPHS 12.1).",
-      "impact": "Life tends to give you physical comfort without much struggle.",
+      "impact": "{again, select, more {{frame, select, moon {Your spirits tend to stay buoyant as well.} other {Your efforts also tend to bring you comfort and ease.}}} other {{frame, select, moon {Your spirits tend to stay buoyant, and you find contentment in ordinary days. Small pleasures count for a lot with you.} other {Life tends to give you a fair measure of comfort and ease. You tend to stand on your own feet, and your efforts usually take you somewhere.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-in-kendra-or-trikona@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.personality.bhavesh.lord-in-dusthana@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, one of the difficult houses. Parashara reads this as taking away some bodily comfort (BPHS 12.1).",
-      "impact": "Physical comfort may sometimes be harder to come by.",
+      "impact": "{again, select, more {{frame, select, moon {You may also worry more than you need to; talking things over tends to help.} other {Comfort may also come less readily; guarding your rest tends to help.}}} other {{frame, select, moon {You may worry more than your circumstances call for, and your peace of mind may need care. Talking things over and keeping regular hours tend to help.} other {Comfort and ease may come less readily than you would like, and you may end up carrying other people's burdens. Guarding your rest and saying no when you need to tends to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-in-dusthana@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.personality.bhavesh.lord-with-malefic@2",
       "text": "{Companion} shares a sign with {lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
-      "impact": "Your well-being may feel some pressure at times, and calm habits help.",
+      "impact": "{companionKey, select, Saturn {A heavy, cautious streak may weigh on your spirits at times.} Mars {A hot, hasty streak may get the better of you at times.} Sun {Pride may get in your own way at times.} Rahu {Restless wanting may unsettle you at times.} Ketu {You may feel strangely detached from your own needs at times.} other {Some pressure may weigh on your health and spirits at times.}} Noticing the pattern early and keeping a steady routine tend to help.",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.bhavesh.lord-with-malefic@2",
@@ -236,7 +236,7 @@
     {
       "id": "rule.personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
       "text": "{Lord}, {nature, select, mercury {which the verse names whatever company it keeps} other {a natural benefic}}, rules {frame, select, lagna {your lagna} other {your Moon sign}} and stands in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara links this with intelligence and the regard of people in authority (BPHS 12.5).",
-      "impact": "You tend to be quick-minded and well regarded by people in authority.",
+      "impact": "{again, select, more {People also tend to think well of you.} other {You tend to be well liked, and people tend to think well of you. Good luck tends to meet your efforts halfway, especially when you act in good faith.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
@@ -246,7 +246,7 @@
     {
       "id": "rule.personality.karaka.sun-or-moon-dignified@1",
       "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "{grahaKey, select, Sun {Your sense of self and your vitality have good support.} Moon {Your mind and feelings tend to be steady.} other {Your temperament has good support.}}",
+      "impact": "{again, select, more {{grahaKey, select, Sun {You also tend to know your own mind and to take the lead.} Moon {Your mind is settled as well, and you recover your spirits quickly.} other {Your nature has a steady core as well.}}} other {{grahaKey, select, Sun {Your confidence and vitality are well supported. You tend to know your own mind, recover your energy well and take the lead without being asked.} Moon {Your mind tends to be settled and contented. You recover your spirits well after a setback, and people find you easy to be with.} other {Your nature has a steady core, and you tend to recover well after a setback.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-dignified@1",
@@ -257,7 +257,7 @@
     {
       "id": "rule.personality.karaka.sun-or-moon-debilitated-or-enemy@1",
       "text": "{grahaKey, select, Sun {The Sun, karaka (significator) of the self,} Moon {The Moon, karaka (significator) of the mind,} other {{Graha}}} is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
-      "impact": "{grahaKey, select, Sun {Your confidence and energy may dip at times and need care.} Moon {Your peace of mind may need more care at times.} other {Your temperament may need more care at times.}}",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Your confidence may also dip under pressure; small wins tend to rebuild it.} Moon {Worries may also linger; regular sleep tends to settle them.} other {Calm routines tend to help here too.}}} other {{grahaKey, select, Sun {Your confidence and energy may dip at times and need care. You may doubt yourself under pressure, and small wins and enough rest tend to rebuild you.} Moon {Your peace of mind may need more care at times. Worries may linger longer than they should, and regular sleep and people you trust tend to settle them.} other {Your temperament may need more care at times, and calm routines tend to help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:personality.karaka.sun-or-moon-debilitated-or-enemy@1",
@@ -268,14 +268,14 @@
     {
       "id": "rule.personality.bhavesh.vargottama@1",
       "text": "{Graha}, lord of your lagna, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Your constitution and bearing have steady, auspicious support.",
+      "impact": "The way you come across tends to match who you are inside, so people find you consistent and easy to rely on. That steadiness tends to serve you well over the years.",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.personality.karaka.vargottama@1",
       "text": "{Graha} holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "{grahaKey, select, Sun {Your sense of self has steady, auspicious support.} Moon {Your mind has steady, auspicious support.} other {Your temperament has steady, auspicious support.}}",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Your sense of purpose is steady as well.} Moon {Your feelings are steady as well.} other {This steadiness shows in more than one part of your nature.}}} other {{grahaKey, select, Sun {Your sense of purpose tends to be steady and sincere. You know what you stand for, and others tend to respect it.} Moon {Your feelings tend to be steady and sincere. You stay true to the people you care for, and they tend to know it.} other {Your nature tends to be steady and sincere, and people tend to rely on you.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:personality.karaka.vargottama@1", "verse:BJ 1.14"]
     },

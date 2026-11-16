@@ -58,7 +58,7 @@
     },
     {
       "id": "timing.health.intro",
-      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, within the thirty years from {from}. Parashara links the period of the lagna lord with good fame and happiness (BPHS 48.2); reading it as a time for good health is ours, since the lagna is the body (BPHS 12.1). He gives the Sun self and strength, which we read as bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are times to look after your health, not dates of events.",
+      "text": "The periods below are those whose ruling planet owns or occupies your lagna, or is the Sun, from the start of your life to thirty years after {from}. Parashara links the period of the lagna lord with good fame and happiness (BPHS 48.2); reading it as a time for good health is ours, since the lagna is the body (BPHS 12.1). He gives the Sun self and strength, which we read as bodily vigour (BPHS 70.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are times to look after your health, not dates of events.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
@@ -72,7 +72,7 @@
     {
       "id": "timing.health.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period to look after your health, read as {direction, select, supports {more supported} afflicts {asking more care} other {both supported and asking more care}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
-      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {direction, select, supports {a supportive time for your health} afflicts {a time to look after your health} other {a mixed time for your health, partly supported and partly needing care}}{approx, select, yes {; the years are approximate} other {}}.{ease, select, yes { This may ease from {easeFrom}, when a more supported time begins.} other {}}",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs your constitution and bearing in your chart{karakaToo, select, yes {, and is also the planet of vitality} other {}}} occupies {{Lord} sits where your chart speaks of your constitution{karakaToo, select, yes {, and is also the planet of vitality} other {}}} other {{Lord} is the planet of vitality, the strength you draw on from day to day}}. {direction, select, supports {A supportive time for your health: your energy tends to be steadier, and good habits tend to pay off.} afflicts {Health issues may affect you in this period: regular rest and timely medical advice tend to serve you well.} other {A mixed time for your health: good spells and tiring ones may come in turns, so steady habits tend to help.}}{approx, select, yes { The years are approximate.} other {}}{ease, select, yes { This may ease from {easeFrom}, when a more supported time begins.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
@@ -141,6 +141,17 @@
       "sourceRefs": [
         "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
         "rule:health.karaka.dasha-of-sun@1"
+      ]
+    },
+    {
+      "id": "timing.health.now",
+      "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your lagna and is not the Sun} other {neither {ad} nor {md} owns or occupies your lagna or is the Sun}}, so it is not among the periods read here as bearing especially on your health (BPHS 48.2).",
+      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on your health.} MD {The mahadasha is the one that bears on your health. {role, select, owns {{Lord} governs your constitution and bearing in your chart{karakaToo, select, yes {, and is also the planet of vitality} other {}}} occupies {{Lord} sits where your chart speaks of your constitution{karakaToo, select, yes {, and is also the planet of vitality} other {}}} other {{Lord} is the planet of vitality, the strength you draw on from day to day}}. {direction, select, supports {A supportive time for your health: your energy tends to be steadier, and good habits tend to pay off.} afflicts {Health issues may affect you in this period: regular rest and timely medical advice tend to serve you well.} other {A mixed time for your health: good spells and tiring ones may come in turns, so steady habits tend to help.}}} other {The antardasha is the one that bears on your health. {role, select, owns {{Lord} governs your constitution and bearing in your chart{karakaToo, select, yes {, and is also the planet of vitality} other {}}} occupies {{Lord} sits where your chart speaks of your constitution{karakaToo, select, yes {, and is also the planet of vitality} other {}}} other {{Lord} is the planet of vitality, the strength you draw on from day to day}}. {direction, select, supports {A supportive time for your health: your energy tends to be steadier, and good habits tend to pay off.} afflicts {Health issues may affect you in this period: regular rest and timely medical advice tend to serve you well.} other {A mixed time for your health: good spells and tiring ones may come in turns, so steady habits tend to help.}}}}{approx, select, yes { The dates are approximate.} other {}}{ease, select, yes { This may ease from {easeFrom}, when a more supported time begins.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1",
+        "verse:BPHS 48.2"
       ]
     }
   ]

@@ -15,10 +15,23 @@ import {
   MANGAL_POPULAR,
   RULES,
   catalog,
+  decide,
   render,
+  renderImpact,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
-import { impactProblems, lintProblems, sentences } from './lint.js';
+import {
+  IMPACT_MIN_WORDS,
+  SHORT_ROWS_TODO,
+  impactProblems,
+  lintProblems,
+  nowProblems,
+  planetNameProblems,
+  sentences,
+  whenProblems,
+  wordCount,
+} from './lint.js';
+import { eachYielding } from './yielding.js';
 
 const cat = catalog('en');
 const entries = [...cat.entries.values()];
@@ -70,6 +83,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
   [/^cause\./, RULE_ARGS],
   [timingId('(intro|empty)'), ['from']],
+  [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
   [
     timingId('window'),
     ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
@@ -136,6 +150,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^label\.placement\.lordInHouse$/, ['lordOf', 'placedIn']],
   [/^label\.placement\.striSpouse$/, ['Graha']],
   [/^(panchang-birth|graha-in-sign|graha-in-house|lord-in-house|stri-jataka)\./, []],
+  [/^label\.since$/, ['unit', 'n', 'one', 'today', 'asOf']],
   [/^(popular\.label|label\.)/, []],
 ];
 
@@ -326,18 +341,70 @@ describe('the record of the popular block', () => {
   });
 });
 
+/** The period's planet and what it stands for in the chart (build.ts whenRuler). */
+const RULER_ARGS = ['Lord', 'grahaKey', 'role', 'roleHouse', 'karakaToo'];
+const WINDOW_ARGS = [
+  'start',
+  'end',
+  'single',
+  'current',
+  'within',
+  'direction',
+  'approx',
+  'lord',
+  'level',
+  'parentName',
+  'sameParent',
+  'more',
+  'others',
+  ...RULER_ARGS,
+];
+
 /** R2: the arguments buildReport passes to each kind of impact entry. */
 const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
-  [/^rule\./, ['grahaKey', 'gender']],
+  // A rule's reading knows its planet, the frame its finding is read in (lagna, moon, D7, D9,
+  // D10), the companion of a "with a harsher planet" finding ('none' when there is none or
+  // several), and `again` when the same planet was just read from the other side (domainImpact).
+  [/^rule\./, ['grahaKey', 'gender', 'frame', 'companionKey', 'again']],
   [/^row\./, ['gender']],
-  // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
+  // Health's Now line carries the easier time after the stretch it folds in.
   [
-    /^timing\.health\.window$/,
-    ['start', 'end', 'single', 'current', 'within', 'direction', 'approx', 'ease', 'easeFrom'],
+    /^timing\.health\.now$/,
+    [
+      'md',
+      'mdSince',
+      'mdEnd',
+      'ad',
+      'adSince',
+      'adEnd',
+      'reading',
+      'direction',
+      'approx',
+      'ease',
+      'easeFrom',
+      ...RULER_ARGS,
+    ],
   ],
-  [timingId('window'), ['start', 'end', 'single', 'current', 'within', 'direction', 'approx']],
+  // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
+  [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
+  [timingId('window'), WINDOW_ARGS],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
+  [
+    timingId('now'),
+    [
+      'md',
+      'mdSince',
+      'mdEnd',
+      'ad',
+      'adSince',
+      'adEnd',
+      'reading',
+      'direction',
+      'approx',
+      ...RULER_ARGS,
+    ],
+  ],
   [/^popular\.mangal\.(present|absent)$/, ['classical']],
 ];
 
@@ -369,6 +436,8 @@ const RULE_KEYS = [
 ];
 const DIRECTION = new Map(RULES.map((r) => [`${r.id}@${String(r.version)}`, r.direction]));
 const withImpact = entries.filter((e) => e.impact !== undefined);
+/** A When line's selects multiply to thousands of combinations; rendering them all takes seconds. */
+const RENDER_ALL_TIMEOUT = 60_000;
 
 describe('impact layer (R2): every rule, row and period reading has a plain line', () => {
   it('every production rule and vargottama ref has an impact sentence', () => {
@@ -385,6 +454,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
       'timing.marriage.window',
       'timing.marriage.none',
       'timing.marriage.empty',
+      'timing.marriage.now',
       'popular.mangal.present',
       'popular.mangal.absent',
     ])
@@ -394,26 +464,44 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r8');
+    expect(cat.contentVersion).toBe('en@0.4.1-r14');
   });
 });
 
 describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e) => {
   const ast = parse(e.impact ?? '');
   const combos = selectCombos(ast);
-  const renderAll = (): string[] =>
-    combos.map(
-      (c) =>
-        render({ ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) }, id, {
-          start: '1912',
-          end: '1932',
-          from: '2026',
-          easeFrom: '1940',
-          gender: 'other',
-          grahaKey: 'Sun',
-          ...c,
-        }).text,
-    );
+  // rendered once per entry: a When line's selects multiply to thousands of combinations
+  const one = { ...cat, entries: new Map([[id, { ...e, text: e.impact ?? '' }]]) };
+  let rendered: Promise<string[]> | undefined;
+  const renderAll = (): Promise<string[]> =>
+    (rendered ??= (async () => {
+      const out: string[] = [];
+      await eachYielding(combos, (c) => {
+        out.push(
+          render(one, id, {
+            start: '1912',
+            end: '1932',
+            from: '2026',
+            easeFrom: '1940',
+            gender: 'other',
+            grahaKey: 'Sun',
+            md: 'Jupiter',
+            mdSince: '8 years before 20 Oct 2026',
+            mdEnd: '21 Aug 2034',
+            ad: 'Saturn',
+            adSince: '4 months before 20 Oct 2026',
+            adEnd: '3 Mar 2029',
+            lord: 'Venus',
+            Lord: 'Venus',
+            parentName: 'Saturn',
+            others: 'Jupiter',
+            ...c,
+          }).text,
+        );
+      });
+      return out;
+    })());
 
   it('uses only the arguments the report supplies', () => {
     const allowed = IMPACT_ALLOWED.find(([re]) => re.test(id))?.[1];
@@ -421,24 +509,118 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
     expect([...placeholders(ast)].filter((p) => !(allowed ?? []).includes(p))).toEqual([]);
   });
 
-  it('passes the impact lint (no jargon, citations, fate, LLM tells) in every branch', () => {
-    for (const t of renderAll()) expect(impactProblems(t), t).toEqual([]);
-  });
+  // The "Now:" line names the running periods (mahadasha, antardasha), their starts and ends,
+  // then one plain sentence: up to four sentences, and the only plain line with those two words.
+  const isNow = /^timing\.[a-z]+\.now$/.test(id);
 
-  it('is one or two short sentences', () => {
-    for (const t of renderAll()) {
-      const n = sentences(t).length;
-      expect(n, t).toBeGreaterThanOrEqual(1);
-      expect(n, t).toBeLessThanOrEqual(id.startsWith('rule.') ? 1 : 2);
-    }
-  });
+  it(
+    'passes the impact lint (no jargon, citations, fate, LLM tells) in every branch',
+    async () => {
+      await eachYielding(await renderAll(), (t) => {
+        expect((isNow || isWindow ? nowProblems : impactProblems)(t), t).toEqual([]);
+      });
+    },
+    RENDER_ALL_TIMEOUT,
+  );
 
-  it('is no stronger than its finding: a finding against says "may", "asks" or "tends"', () => {
-    const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;
-    for (const t of renderAll()) {
-      if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
-      if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
-    }
+  // The user's decision (2026-11-16, STYLE.md section 6): "What this means for you" names no
+  // planet. Rule and row impacts, and the popular block's first sentence; not When or Now.
+  const isPopular = /^popular\.mangal\.(present|absent)$/.test(id);
+  if (/^(rule|row)\./.test(id) || isPopular)
+    it(
+      'names no planet, not even by a stand-in, in every branch',
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          const said = isPopular ? (sentences(t)[0] ?? '') : t;
+          expect(planetNameProblems(said), t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
+
+  // The user's length decision (2026-11, STYLE.md section 6): a rule's plain reading is up to
+  // three sentences, a row's closing passage up to four; a When line names its period, the
+  // planet's role and what the stretch tends to bring.
+  const isWindow = /^timing\.[a-z]+\.window$/.test(id);
+  const maxSentences = id.startsWith('rule.')
+    ? 3
+    : id.startsWith('row.')
+      ? 4
+      : isNow
+        ? 7
+        : isWindow
+          ? 6
+          : 2;
+
+  it(
+    'has the sentence count STYLE.md section 6 allows',
+    async () => {
+      await eachYielding(await renderAll(), (t) => {
+        const n = sentences(t).length;
+        expect(n, t).toBeGreaterThanOrEqual(1);
+        expect(n, t).toBeLessThanOrEqual(maxSentences);
+      });
+    },
+    RENDER_ALL_TIMEOUT,
+  );
+
+  if (isWindow)
+    it(
+      'is a When line of 2 to 3 lines (about 35-60 words)',
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          expect(whenProblems(t), t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
+
+  it(
+    'is no stronger than its finding: a finding against says "may", "asks" or "tends"',
+    async () => {
+      const dir = id.startsWith('rule.') ? DIRECTION.get(id.slice('rule.'.length)) : undefined;
+      await eachYielding(await renderAll(), (t) => {
+        if (dir === 'afflicts') expect(t, t).toMatch(/\b(may|asks?|tends?|need)\b/);
+        if (dir === 'supports') expect(t, t).not.toMatch(/\b(strain|friction|patience|effort)\b/);
+      });
+    },
+    RENDER_ALL_TIMEOUT,
+  );
+});
+
+/**
+ * The rows a domain's table can reach with every input n/a or insufficient: no finding speaks.
+ * The insufficient rows (no birth time, a frame missing) are left out: they say only that the
+ * chart cannot be judged, and padding that to a full paragraph would be filler (STYLE.md 6).
+ */
+function rowsWithoutFindings(): Set<string> {
+  const out = new Set<string>();
+  for (const sp of DOMAIN_SPECS) {
+    const syms = Object.keys(sp.table.inputs);
+    for (let bits = 0; bits < 2 ** syms.length; bits++)
+      for (const lagnaAvailable of [true, false]) {
+        const inputs = Object.fromEntries(
+          syms.map((s, i) => [s, (bits >> i) & 1 ? 'insufficient' : 'n/a'] as const),
+        );
+        const d = decide(sp.table, { lagnaAvailable, inputs });
+        if (d.ok && d.value.state !== 'insufficient') out.add(d.value.row.id);
+      }
+  }
+  return out;
+}
+
+describe('impact length: a row with no findings is the whole paragraph (R2)', () => {
+  const rows = rowsWithoutFindings();
+  const short = (id: string): boolean =>
+    ['male', 'female', 'other'].some(
+      (gender) => wordCount(renderImpact(cat, `row.${id}`, { gender }).text) < IMPACT_MIN_WORDS,
+    );
+  it('reaches IMPACT_MIN_WORDS on its own, apart from SHORT_ROWS_TODO', () => {
+    expect(rows.size).toBeGreaterThan(0);
+    expect([...rows].filter((id) => short(id) && !SHORT_ROWS_TODO.includes(id))).toEqual([]);
+  });
+  it('SHORT_ROWS_TODO lists only such rows that are still short', () => {
+    expect(SHORT_ROWS_TODO.filter((id) => !rows.has(id) || !short(id))).toEqual([]);
   });
 });
 
@@ -471,6 +653,22 @@ describe('impact lint: the patterns themselves (R2)', () => {
     expect(impactProblems('Married life has support \u2014 and strain.').join(' ')).toMatch(
       /em dash/,
     );
+  });
+  it('catches a planet name or a stand-in, but not a word that contains one', () => {
+    for (const w of [
+      'Jupiter looks kindly on your home.',
+      'As read from your Moon, you feel at ease.',
+      'A gentle planet sits where partnership shows.',
+      'The planet of love is strong.',
+      'Another harsher planet adds to it.',
+    ])
+      expect(planetNameProblems(w), w).not.toEqual([]);
+    for (const w of [
+      'The honeymoon years tend to be easy.',
+      'A sunny temper helps at home.',
+      'A martial streak may show at work.',
+    ])
+      expect(planetNameProblems(w), w).toEqual([]);
   });
   it('accepts a plain impact sentence', () => {
     expect(

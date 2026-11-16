@@ -12,14 +12,18 @@ import { MARRIAGE } from './specs/marriage.js';
 import { PERSONALITY } from './specs/personality.js';
 import { WEALTH } from './specs/wealth.js';
 
+/**
+ * The single-chart report reads the person first: personality, work, money, health and
+ * learning, then marriage and children. (Marriage leads only in the guna milan view.)
+ */
 export const DOMAIN_SPECS: readonly DomainSpec[] = [
-  MARRIAGE,
   PERSONALITY,
   CAREER,
   WEALTH,
   HEALTH,
-  CHILDREN,
   EDUCATION,
+  MARRIAGE,
+  CHILDREN,
 ];
 
 /** Every domain's timing rules, in registry order. */

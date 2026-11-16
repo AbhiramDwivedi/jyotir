@@ -5,21 +5,21 @@
     {
       "id": "rule.health.bhava.benefic-in-1st@1",
       "text": "{Graha} occupies {frame, select, lagna {your lagna} other {your Moon sign}}. Parashara links a benefic there with bodily comfort and health (BPHS 12.4).",
-      "impact": "You tend to enjoy good health and bodily comfort.",
+      "impact": "{again, select, more {Cheerfulness tends to add to this, helping you bounce back after a hard week.} other {{grahaKey, select, Jupiter {Your health tends to be good, and you usually feel at ease in yourself. A steady store of energy sees you through daily life, and you recover well after a busy spell.} Venus {You tend to feel comfortable in yourself and to enjoy good spirits. Rest and good company restore you quickly, and pleasant surroundings do you real good.} Mercury {You tend to stay lively and adaptable. Varied interests keep your energy up, and a change of scene refreshes you more than a long rest.} Moon {You tend to feel at ease in yourself when life is settled. A calm routine gives you a steady store of energy, and familiar comforts restore you.} other {Your health tends to be good, and you usually feel at ease in yourself. A steady store of energy sees you through daily life.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhava.benefic-in-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.health.bhava.benefic-aspects-1st@1",
       "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).",
-      "impact": "You tend to enjoy bodily comfort and good health.",
+      "impact": "{again, select, more {Small dips in your health tend to pass quickly.} other {{grahaKey, select, Jupiter {You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down.} Venus {You tend to bounce back well after a tiring stretch. Rest, comfort and pleasant company restore your energy quickly.} Mercury {Good sense about your habits tends to keep you well. You notice early when you need rest and adjust in time.} Moon {Your spirits tend to lift readily after a hard spell. A settled home and regular meals keep your energy even.} other {You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhava.benefic-aspects-1st@1", "verse:BPHS 12.4"]
     },
     {
       "id": "rule.health.bhava.malefic-aspects-1st-without-benefic@1",
       "text": "{Graha} aspects {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's glance on the first house, with no benefic's, as less bodily comfort, and we read it only as a tendency for your health to need more care (BPHS 12.3).",
-      "impact": "Your health may need a little more looking after, so rest and routine help.",
+      "impact": "{again, select, more {Busy periods may draw on you from more than one side, so leave room to recover.} other {Some weeks may ask more of you than they ask of others. {grahaKey, select, Sun {You may push on when you would do better to stop.} Mars {Haste may lead you to overdo things.} Saturn {Tiredness may build slowly over busy stretches.} Rahu {Restlessness may unsettle your routine.} Ketu {Your energy may come and go without a clear reason.} Moon {Your energy may follow your moods.} Mercury {A busy mind may keep you from resting.} other {Demanding times may tire you more easily.}} Rest and an orderly routine tend to see you through.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.malefic-aspects-1st-without-benefic@1",
@@ -30,7 +30,7 @@
     {
       "id": "rule.health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
       "text": "{Graha} joins {frame, select, lagna {your lagna} other {your Moon sign}}, and no benefic aspects it{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads this as less bodily comfort, and we read it only as a tendency for your health to need more care (BPHS 12.3).",
-      "impact": "Health issues may come up at times, so rest and routine matter for you.",
+      "impact": "{again, select, more {Late nights and skipped meals may cost you more than they cost others.} other {Your health may ask for more care than usual. {grahaKey, select, Sun {Pride or duty may keep you working past the point of tiredness.} Mars {Bursts of effort may leave you drained afterwards.} Saturn {Your reserves may run down slowly, so you may not notice until you are worn out.} Rahu {Irregular hours and new excitements may cost you sleep.} Ketu {You may neglect your own needs while your attention is elsewhere.} Moon {Worry may tire you more than work does.} Mercury {Nervous energy may outrun your stamina.} other {Your energy may run lower than you would like.}} Pacing yourself and keeping regular hours tend to help.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
@@ -41,42 +41,42 @@
     {
       "id": "rule.health.bhavesh.lord-own-or-exalted@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your health and constitution.",
-      "impact": "You tend to have good health and a sound constitution.",
+      "impact": "{again, select, more {This steadiness tends to show in body and mood alike.} other {{frame, select, moon {Your spirits tend to hold up well. You feel steady in yourself and recover your good humour quickly after a hard spell.} other {Good health and reserves of strength tend to come naturally to you. You tend to hold up well under the ordinary demands of life, and you recover quickly when you do run down.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-own-or-exalted@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.health.bhavesh.lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis.",
-      "impact": "Your health may need more care, so regular rest and steady habits help.",
+      "impact": "{again, select, more {This may show in your mood as much as in your energy.} other {{frame, select, moon {Your spirits may need more care. Worry may tire you more than the work itself. Quiet time and steady habits tend to help.} other {Your health may need more care. You may find it harder to keep going when life gets hectic. A sensible pace and steady habits tend to help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-debilitated-or-enemy@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.health.bhavesh.lord-combust@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, is combust, too close to the Sun. Parashara counts this as an affliction of the lord (BPHS 12.2), and it outweighs the sign the lord holds.",
-      "impact": "Your health may need more looking after, and steady habits help.",
+      "impact": "Your stamina may run short when you take on too much. Tiredness may come sooner than you expect, often after a run of late nights. Enough sleep and an unhurried pace tend to help.",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-combust@1", "verse:BPHS 12.2"]
     },
     {
       "id": "rule.health.bhavesh.lord-in-kendra-or-trikona@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in the {house} house from it, {houseKind, select, both {both a kendra (one of the four angles) and a trikona (one of the houses of fortune)} kendra {a kendra, one of the four angles} other {a trikona, one of the houses of fortune}}. Parashara says this always gives bodily comfort (BPHS 12.1).",
-      "impact": "This tends to favour good health and physical comfort.",
+      "impact": "{again, select, more {Your mood and your energy tend to support each other.} other {{frame, select, moon {You tend to feel settled and in good humour. Your mood stays even through the ordinary ups and downs of life.} other {Physical comfort tends to come readily to you. Good health tends to stay with you through ordinary ups and downs, and daily life sits lightly on you.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-in-kendra-or-trikona@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.health.bhavesh.lord-in-dusthana@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, sits in one of the difficult houses from it. Parashara reads this as taking away some bodily comfort (BPHS 12.1).",
-      "impact": "Health issues may affect you at times, so looking after yourself helps.",
+      "impact": "{again, select, more {Worries outside your control may add to the load at times.} other {{frame, select, moon {Your spirits may need extra attention at times. Other pressures may weigh on you. Quiet time before you feel run down tends to help.} other {Your wellbeing may need extra attention at times. Other pressures, at work or at home, may draw on your energy. Looking after yourself early pays off.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-in-dusthana@1", "verse:BPHS 12.1"]
     },
     {
       "id": "rule.health.bhavesh.lord-with-malefic@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).",
-      "impact": "Your health may come under some pressure at times, and calm habits help.",
+      "impact": "Pressure and worry may weigh on your health. Overwork may tell on you, especially when you take on other people’s troubles. Calm routines and enough rest tend to steady you.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.bhavesh.lord-with-malefic@1",
@@ -87,28 +87,28 @@
     {
       "id": "rule.health.bhavesh.lagna-lord-movable-benefic-aspect@1",
       "text": "{Lord}, lord of {frame, select, lagna {your lagna} other {your Moon sign}}, stands in a movable sign and a benefic looks at it{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara links this with bodily ease (BPHS 12.6).",
-      "impact": "You tend to enjoy good health and a well-supported constitution.",
+      "impact": "An active, adaptable constitution tends to serve you well. You tend to stay active through changes of pace, and travel or a new routine rarely sets you back for long.",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lagna-lord-movable-benefic-aspect@1", "verse:BPHS 12.6"]
     },
     {
       "id": "rule.health.karaka.sun-dignified@1",
       "text": "The Sun, karaka (significator) of the self and of bodily vigour, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "Your vigour and health have good support.",
+      "impact": "Your vigour and drive have good support. You tend to have a good store of energy and to carry yourself with confidence, and you can keep going when others flag.",
       "status": "draft",
       "sourceRefs": ["rule:health.karaka.sun-dignified@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.health.karaka.sun-debilitated-or-enemy@1",
       "text": "The Sun, karaka (significator) of the self and of bodily vigour, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
-      "impact": "Your vigour and health may dip at times, and rest helps.",
+      "impact": "Your vigour may dip at times, and your energy may need guarding. Tiredness may show sooner in demanding stretches. Plenty of rest keeps you going.",
       "status": "draft",
       "sourceRefs": ["rule:health.karaka.sun-debilitated-or-enemy@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.health.yoga.benefics-in-kendra-trikona@1",
       "text": "Jupiter and Venus, with Mercury when it counts as a benefic, all stand in an angle or a house of fortune from your lagna. Parashara says benefics so placed bring bodily ease (BPHS 12.2).",
-      "impact": "Your health tends to have good support.",
+      "impact": "Your health tends to have broad support. Several good signs in your chart point the same way, so good days tend to outnumber poor ones, and you recover your balance quickly.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.yoga.benefics-in-kendra-trikona@1",
@@ -119,7 +119,7 @@
     {
       "id": "rule.health.yoga.malefic-6th-lord-saturn-rahu@1",
       "text": "A malefic stands in your sixth house, the lord of the sixth shares a sign with a malefic, and Saturn shares a sign with Rahu. Parashara links this combination with health issues, and we read it only as a tendency, never a diagnosis.",
-      "impact": "Health issues may affect you at times, so steady care and regular habits help.",
+      "impact": "Health issues may come up from time to time, and they ask for steady attention. Your chart shows strain where it speaks of illness, so minor troubles may linger if left alone. Taking small signs seriously and keeping regular check-ups tend to help.",
       "status": "draft",
       "sourceRefs": [
         "rule:health.yoga.malefic-6th-lord-saturn-rahu@1",
@@ -130,7 +130,7 @@
     {
       "id": "rule.health.bhavesh.vargottama@1",
       "text": "{Graha}, lord of your lagna, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Your health and constitution have steady support.",
+      "impact": "Your constitution tends to hold its own over the years. How you feel tends to change less with circumstance than it does for many people, and good habits keep paying off.",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },

@@ -142,8 +142,10 @@ export function DomainCard({
 }
 
 /**
- * "When": the periods in plain words (current and next shown), then behind a chevron the later
- * ones and the full list with each period's reasons and Why?.
+ * "When": the running mahadasha and antardasha first (muted when they do not bear on the
+ * domain), then the periods in plain words (current and next shown), then behind a chevron the
+ * earlier ones (from birth), the later ones and the full list with each period's reasons and
+ * Why?, past periods muted; a neutral running period's reason sits after the past ones.
  */
 function When({
   timing,
@@ -156,12 +158,38 @@ function When({
 }) {
   const seg = (x: Text) => segmentsOf(x, glossary);
   const shown = timing.when.filter((w) => w.shown);
-  const later = timing.when.filter((w) => !w.shown);
+  const earlier = timing.when.filter((w) => w.past);
+  const later = timing.when.filter((w) => !w.shown && !w.past);
+  const now = timing.now;
+  const reason = now?.reason;
+  // The neutral reason sits where the running periods fall: after the past ones.
+  const at = timing.lines.findIndex((l) => !l.past);
+  const reasonItem = reason ? (
+    <li
+      key="now"
+      className="print-avoid border-l-2 border-border pl-3"
+      data-testid="period-now"
+      data-neutral="true"
+    >
+      <p className="text-sm text-muted-foreground">
+        <GlossaryText segments={seg(reason)} />
+      </p>
+    </li>
+  ) : null;
   return (
     <section aria-labelledby={`${headingId}-when`} className="flex flex-col gap-2">
       <h4 id={`${headingId}-when`} className="font-serif text-lg font-semibold">
         {t('readings.when')}
       </h4>
+      {now ? (
+        <p
+          className={`text-base${now.neutral ? ' text-muted-foreground' : ''}`}
+          data-testid="when-now"
+          data-neutral={now.neutral ? 'true' : undefined}
+        >
+          {now.text.text}
+        </p>
+      ) : null}
       {timing.whenNone ? (
         <p className="text-base" data-testid="when-none">
           {timing.whenNone.text}
@@ -176,8 +204,26 @@ function When({
           ))}
         </ul>
       ) : null}
-      {timing.lines.length > 0 ? (
+      {timing.lines.length > 0 || reasonItem ? (
         <Chevron summary={t('readings.periodsChevron')} testId="periods">
+          {earlier.length > 0 ? (
+            <div className="flex flex-col gap-1.5">
+              <h5 className="text-sm font-semibold text-muted-foreground">
+                {t('readings.periodsEarlier')}
+              </h5>
+              <ul className="flex flex-col gap-1.5" data-testid="when-earlier">
+                {earlier.map((w) => (
+                  <li
+                    key={w.startUtc + w.direction}
+                    className="text-base text-muted-foreground"
+                    data-testid="when-line"
+                  >
+                    {w.text.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
           {later.length > 0 ? (
             <ul className="flex flex-col gap-1.5" data-testid="when-later">
               {later.map((w) => (
@@ -193,21 +239,24 @@ function When({
             </p>
           ) : null}
           <ul className="flex flex-col gap-3">
-            {timing.lines.map((l, i) => (
+            {timing.lines.flatMap((l, i) => [
+              ...(i === at && reasonItem ? [reasonItem] : []),
               <li
                 key={i}
                 className="print-avoid border-l-2 border-border pl-3"
                 data-testid="period"
+                data-past={l.past ? 'true' : undefined}
               >
-                <p className="text-base leading-relaxed">
+                <p className={`text-base leading-relaxed${l.past ? ' text-muted-foreground' : ''}`}>
                   <GlossaryText segments={seg(l.text)} />
                 </p>
                 <p className="text-sm text-muted-foreground">
                   <GlossaryText segments={seg(l.why)} />
                 </p>
                 <Why ruleKey={l.ruleKey} locator={l.locator} />
-              </li>
-            ))}
+              </li>,
+            ])}
+            {at < 0 ? reasonItem : null}
           </ul>
         </Chevron>
       ) : null}

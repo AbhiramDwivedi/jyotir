@@ -58,10 +58,13 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       'Some real support, some strain',
     );
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
-    expect(lines.map((l) => l.textContent)).toEqual([
-      '16 Jan 1989 to 17 Jan 2008 (current): a stretch that asks for more patience in marriage matters.',
-      '1995 to 1999 (inside the stretch above): a stretch with both support and strain for marriage matters.',
-      '2011 to 2014: a stretch with both support and strain for marriage matters.',
+    // each line: the years, the period and its planet, then what the stretch tends to bring
+    const gist = (s: string): string =>
+      `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
+    // the running mahadasha is folded into the Now line, so its antardasha carries no pointer
+    expect(lines.map((l) => gist(l.textContent))).toEqual([
+      '1995 to 1999: A stretch with both support and strain for marriage matters',
+      '2011 to 2014: A stretch with both support and strain for marriage matters',
     ]);
     for (const l of lines) expect(l.closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').closest('details')).toBeNull();
@@ -79,6 +82,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       ...within(readings).getAllByTestId('why'),
       ...within(readings).getAllByTestId('domain-summary'),
       ...within(readings).getAllByTestId('period'),
+      ...within(readings).queryAllByTestId('period-now'),
       ...within(readings).getAllByTestId('periods-intro'),
       screen.getByTestId('popular-text'),
     ];
@@ -102,9 +106,50 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     expect(summaries.filter((s) => s === 'How this is worked out')).toHaveLength(1);
   });
 
+  it('the periods chevron lists the earlier periods first, under their own heading', () => {
+    show();
+    const m = screen.getByTestId('domain-marriage');
+    const chevron = within(m).getByTestId('periods');
+    const earlier = within(chevron).getByTestId('when-earlier');
+    expect(closedChevron(earlier)).not.toBeNull();
+    expect(earlier.previousElementSibling?.textContent).toBe('Earlier periods');
+    const lines = within(earlier).getAllByTestId('when-line');
+    expect(lines.length).toBeGreaterThan(0);
+    const asOfYear = Number(NEHRU_SHARE.asOf.slice(0, 4));
+    for (const l of lines) {
+      expect(l.textContent).not.toMatch(/current/);
+      const years = (l.textContent.split(':')[0] ?? '').match(/\d{4}/g) ?? [];
+      expect(Number(years[years.length - 1])).toBeLessThanOrEqual(asOfYear);
+    }
+    // the earlier list comes before the later lines and the reasoned list
+    const later = within(chevron).queryByTestId('when-later');
+    if (later)
+      expect(
+        earlier.compareDocumentPosition(later) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+    const periods = within(chevron).getAllByTestId('period');
+    expect(periods.some((p) => p.dataset.past === 'true')).toBe(true);
+    expect(periods.some((p) => p.dataset.past === undefined)).toBe(true);
+  });
+
   it('what a reader sees before opening anything has no technical word and no citation', () => {
     show();
-    const text = visibleText(screen.getByTestId('readings'));
+    const readings = screen.getByTestId('readings');
+    // the "Now:" line and the When lines are the plain lines that name the mahadasha and
+    // antardasha (the user's length decision, 2026-11)
+    const now = [
+      ...within(readings).getAllByTestId('when-now'),
+      ...within(readings).getAllByTestId('when-line'),
+    ];
+    for (const n of now) {
+      const plain = n.textContent.replace(/\b(mahadasha|antardasha)\b/g, 'period');
+      expect(JARGON.exec(plain)?.[0], plain).toBeUndefined();
+    }
+    const c = readings.cloneNode(true) as Element;
+    c.querySelectorAll('[data-testid="when-now"], [data-testid="when-line"]').forEach((n) => {
+      n.remove();
+    });
+    const text = visibleText(c);
     expect(text).toMatch(/What this means for you/);
     expect(JARGON.exec(text)?.[0]).toBeUndefined();
     expect(CITATION.exec(text)?.[0]).toBeUndefined();
@@ -112,6 +157,31 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     const all = screen.getByTestId('readings').textContent;
     expect(all).toMatch(/lord of the seventh house/);
     expect(all).toMatch(/\(BPHS 18\.5\)/);
+  });
+
+  it('"When" opens with the running periods; a neutral one is muted, its reason in the chevron', () => {
+    show();
+    const now = screen.getAllByTestId('when-now');
+    // every card with periods has one, before the other plain lines and outside any chevron
+    expect(now.length).toBeGreaterThan(0);
+    for (const n of now) {
+      expect(n.closest('details')).toBeNull();
+      expect(n.textContent).toMatch(
+        /^Now: the mahadasha of .+, which began .+ before 14 Nov 1989 and runs until .+ Within it, the antardasha of /,
+      );
+      const when = n.parentElement?.querySelector('[data-testid="when"]');
+      if (when)
+        expect(n.compareDocumentPosition(when) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+    const neutral = now.filter((n) => n.dataset.neutral === 'true');
+    expect(neutral.length).toBeGreaterThan(0);
+    for (const n of neutral) {
+      expect(n.className).toMatch(/text-muted-foreground/);
+      expect(n.textContent).toMatch(/Neither period bears specially on /);
+      const reason = n.closest('section')?.querySelector('[data-testid="period-now"]');
+      expect(reason?.textContent).toMatch(/^Antardasha of .*\(BPHS 48\.\d\)\.$/);
+      if (reason) expect(closedChevron(reason)).not.toBeNull();
+    }
   });
 
   it('a chevron opens from its summary, by click or keyboard', async () => {
