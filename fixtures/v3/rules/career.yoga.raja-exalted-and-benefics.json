@@ -1,0 +1,79 @@
+{
+  "rule": "career.yoga.raja-exalted-and-benefics@1",
+  "verse": "BPHS 39.17",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-exalted-and-benefics/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "39.44: the Sun in Aries, the Moon in Taurus and Jupiter in Cancer are all in exaltation, \"tryalpair uccasthitaiḥ kheṭaiḥ\": three exalted grahas.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Cancer 10",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-exalted-and-benefics/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Only the Sun is exalted in the base chart, and no benefic stands in the 2nd or 4th: none of 39.17, 39.43-48 applies.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-exalted-and-benefics/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two exalted grahas (the Sun and the Moon) only: 39.44 begins at three.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Leo 10",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "rule": "career.yoga.yogakaraka-strong@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "13"
+      },
+      "verseSa": "कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते । केन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः ॥",
+      "translationShownEn": "When one graha is the lord of a trikona and also of a kendra, it is a yogakaraka, and especially so when it stands in a kendra or a trikona."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "17"
+      },
+      "verseSa": "यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ । नाथेनान्यतरेणाढ्यौ दृष्टौ वा योगकारकौ ॥",
+      "translationShownEn": "If Rahu and Ketu stand in a kendra or a trikona, joined or aspected by the lord of one (the other kind of house), they act as yogakarakas."
+    }
+  ],
+  "noteEn": "Parashara calls a planet that rules both an angle and a trine a bringer of success, most of all when it stands in an angle or trine, and he says the same of Rahu or Ketu when linked to such a lord. It is counted here only when the planet is strong, stands in an angle or trine and is in its own or exalted sign.",
+  "review": {
+    "status": "draft"
+  }
+}

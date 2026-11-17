@@ -46,6 +46,22 @@ function shownOf(key, own) {
 function source(key, own) {
   const v = VERSES[key];
   if (!v) throw new Error(`unknown verse ${key}`);
+  if (v.verse === 'NOT LOCATED')
+    return {
+      text: v.src.text,
+      edition: null,
+      etext: {
+        url: v.src.url,
+        commit: v.src.commit,
+        licence: v.src.licence,
+        retrieved: v.retrieved ?? RETRIEVED,
+      },
+      locator: { scheme: v.src.scheme, chapter: v.chapter, verse: v.verse, searched: v.searched },
+      verseSa: null,
+      normalisation: v.normalisation,
+      uncertainReadings: v.uncertain,
+      translationEn: null,
+    };
   return {
     text: v.src.text,
     edition: null,

@@ -1,0 +1,20 @@
+{
+  "rule": "career.yoga.raja-yoga-strong@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "11-12"
+      },
+      "verseSa": "केन्द्रकोणपती स्यातां परस्परगृहोपगौ । एकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः ॥ पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा । योगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत् ॥",
+      "translationShownEn": "The lords of a kendra and a trikona in each other’s houses, in one sign, or aspecting each other: [one is born a king or a renowned person].",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says that when the lord of an angle and the lord of a trine join, stand in one another’s signs or look at each other, one rises in status and becomes known. It is counted here only when both lords are strong: in a kendra or trikona, not weak, not burnt up by the Sun, and at least one in its own or exalted sign.",
+  "review": {
+    "status": "draft"
+  }
+}

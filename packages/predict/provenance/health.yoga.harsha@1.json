@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "health.yoga.harsha@1",
+  "family": "yoga",
+  "domain": "health",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 6,
+        "verse": "NOT LOCATED",
+        "searched": "The yogas catalog cites Phaladeepika ch. 6 for Harsha yoga without a verse number; the sanskritdocuments .itx could not be fetched on 2026-11-16, so the verse was not searched for. BPHS ch. 36 and 39 have no harsha clause (searched in the pinned e-text)."
+      },
+      "verseSa": null,
+      "normalisation": "Not read from the e-text; no verse text is quoted.",
+      "uncertainReadings": [
+        "the verse number is unknown; the reading (the 6th lord in the 6th, 8th or 12th) is the catalog’s"
+      ],
+      "translationEn": null
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog id harsha (Phaladeepika ch. 6: the lord of the 6th in the 6th, 8th or 12th; the catalog cites the chapter only, so the verse is NOT LOCATED and the rule stays draft). Tightened (reason: the finding alone holds in 25% of the ADR 0027 sample of 3,000 charts, and a rule must fire in under 1 chart in 7): the 6th lord must not be combust, not debilitated unless classically cancelled (PD 7.26), must meet its Shadbala minimum (insufficient when strength facts are missing) and must have no natural malefic with it (rules/common.ts maleficTo); editorial; 12.6% of the sample. The dusthana clause of the strength gate is not applied: the verse puts the lord there. Health reads tendencies only.",
+  "noteEn": "Mantreswara calls it Harsha yoga when the lord of the sixth house stands in the sixth, eighth or twelfth, and reads it as strength against illness and rivals. It is counted here only when that planet is not weakened or burnt up by the Sun and has no harmful planet with it. The verse number is not yet found.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/health.yoga.harsha/positive-1",
+    "V3/rules/health.yoga.harsha/negative-1",
+    "V3/rules/health.yoga.harsha/boundary-1",
+    "V3/rules/health.yoga.harsha/boundary-2",
+    "V3/rules/health.yoga.harsha/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

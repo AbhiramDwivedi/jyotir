@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.raja-lords-meeting@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3069-3070",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "35"
+      },
+      "verseSa": "वाहनेशस्तथा माने मानेशो वाहने स्थितः । बुद्धिधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक् ॥",
+      "normalisation": "E-text verbatim (lines 3069-3070): «वाहनेशस्तथा माने मानेशो वाहने स्थितः बुद्धिधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "The lord of the 4th in the 10th and the lord of the 10th in the 4th, aspected by the lords of the 5th and the 9th: here one shares in rulership.",
+      "translationShownEn": "The lord of the 4th in the 10th and the lord of the 10th in the 4th, aspected by the lords of the 5th and the 9th: here one shares in rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3071-3072",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "36"
+      },
+      "verseSa": "सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः । यस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे ॥",
+      "normalisation": "E-text verbatim (lines 3071-3072): «सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः यस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'सुहृत्' is read as the 4th house (the house of the friend, 'suhrid'), as the yogas section reads it"
+      ],
+      "translationEn": "He in whose birth the lords of the 5th, 10th, 4th and the lagna are joined with the lord of the 9th is a king, famed for his renown to the ends of the quarters.",
+      "translationShownEn": "He in whose birth the lords of the 5th, 10th, 4th and the lagna are joined with the lord of the 9th is a king, famed for his renown to the ends of the quarters."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3073-3074",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "37"
+      },
+      "verseSa": "सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ । धर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक् ॥",
+      "normalisation": "E-text verbatim (lines 3073-3074): «सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ धर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "Or the lords of the 4th and the 10th joined with the lord of the 5th (the house of the counsellor), or joined with the lord of the 9th: here one shares in rulership.",
+      "translationShownEn": "Or the lords of the 4th and the 10th joined with the lord of the 5th (the house of the counsellor), or joined with the lord of the 9th: here one shares in rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3075-3077",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "38"
+      },
+      "verseSa": "सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा । लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 3075-3077): «सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: the native becomes a king.",
+      "translationShownEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: the native becomes a king."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3078-3079",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "39"
+      },
+      "verseSa": "धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते । पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक् ॥",
+      "normalisation": "E-text verbatim (lines 3078-3079): «धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership.",
+      "translationShownEn": "Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership."
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38), raja-jupiter-9th-venus (39.39): any one makes the rule fire; grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample). The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, or Jupiter at home with Venus, and reads them as a rise to authority and wide renown.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.raja-lords-meeting/positive-1",
+    "V3/rules/career.yoga.raja-lords-meeting/negative-1",
+    "V3/rules/career.yoga.raja-lords-meeting/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

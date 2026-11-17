@@ -1,0 +1,107 @@
+{
+  "rule": "career.yoga.adhi@1",
+  "verse": "BPHS 37.5",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.adhi/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna and Moon in Aries: Mercury in Libra (7th from the Moon), Jupiter in Virgo (6th), Venus in Scorpio (8th): benefics in the 8th, 6th and 7th from the Moon (37.5); also from the lagna.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Virgo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.adhi/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "37.5 counts from the Moon only: Taurus lagna puts Virgo, Libra and Scorpio in the 5th, 6th and 7th, so there is no yoga from the lagna, but the Moon (Aries) still gives it.",
+      "chart": {
+        "lagna": "Taurus 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Virgo 10",
+          "Venus": "Scorpio 10",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.adhi/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The base chart: Mercury, Jupiter and Venus all in Aries with the Moon, in none of the 6th, 7th or 8th from it.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.adhi/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus in Sagittarius (the 9th from the Moon): all three benefics must be in the 6th, 7th or 8th, so the yoga fails.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Virgo 10",
+          "Venus": "Sagittarius 10",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "rule": "career.yoga.raja-lords-watching-lagna@1",
+  "verse": "BPHS 39.19",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-lords-watching-lagna/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "39.21: Aries lagna, the 10th lord Saturn in Libra (its exaltation sign) casts graha drishti on the lagna sign (the 7th aspect), so \"lagnaṃ paśyaṃśca rājyadaḥ\".",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Libra 10",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-watching-lagna/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The 10th lord Saturn in Gemini: neither in its own nor its exaltation sign, and Gemini does not aspect Aries by graha drishti; no clause of 39.19-30 applies.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 10",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-watching-lagna/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "39.21 needs the 10th lord in its own or exaltation sign: Saturn in Cancer (debilitated) does aspect Aries (the 10th aspect), but the clause is not met.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Cancer 10",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "rule": "career.yoga.neecha-bhanga-raja@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: Mars (the lagna lord) debilitated in Cancer; the lord of Cancer (Moon) and the lord of Mars's exaltation sign Capricorn (Saturn) are both in Aries, a kendra from the lagna: the fall is cancelled and \"rājā bhavet\".",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter (lord of the 9th and 12th, neither the lagna lord nor the 10th lord) debilitated in Capricorn with its exaltation-sign lord (the Moon, lord of Cancer) in Aries, a kendra: the fall is cancelled but the yoga is not read as a career support.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars debilitated in Cancer, but the Moon in Gemini (3rd) and Saturn in Taurus (2nd): neither lord is in a kendra from the lagna or the Moon (the Moon is not counted from itself), so nothing is cancelled.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Taurus 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

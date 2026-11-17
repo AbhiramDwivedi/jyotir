@@ -1,0 +1,29 @@
+{
+  "rule": "career.yoga.raja-sambandha@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 40,
+        "verse": "2"
+      },
+      "verseSa": "लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते । राज्यभावे तदा विप्र प्रधानत्वं नृपालये ॥",
+      "translationShownEn": "When the 11th house is aspected by its lord, and the 10th house (the house of rule) is free of the aspect and company of malefics, then, brahmin, one is a chief in the king’s court."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 40,
+        "verse": "15"
+      },
+      "verseSa": "लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते । केन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः ॥",
+      "translationShownEn": "The lagna lord (or the significator) joined with the lord of the 5th, and standing in a kendra or a trikona: the man becomes a friend of kings."
+    }
+  ],
+  "noteEn": "Parashara reads the lord of the eleventh house watching its own house with the tenth free of harm as a leading place at the court of those in power, and the lagna lord joined with the fifth lord in an angle or trine as friendship with them.",
+  "review": {
+    "status": "draft"
+  }
+}

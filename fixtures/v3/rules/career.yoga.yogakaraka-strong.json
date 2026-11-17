@@ -1,0 +1,154 @@
+{
+  "rule": "career.yoga.yogakaraka-strong@1",
+  "verse": "BPHS 34.13",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Taurus lagna: Saturn owns the 9th (Capricorn, a trikona) and the 10th (Aquarius, a kendra), so it is the yogakaraka (34.13); here it stands in Aquarius, its own sign, in the 10th, and is not combust.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "34.17: Aries lagna, Rahu in Aries (a kendra) joined by the Sun, lord of the 5th (a trikona), exalted in Aries; Ketu in Libra (a kendra) aspected by the same Sun (the 7th aspect). Jupiter and Mars, the other trikona lords, are placed so that they do not join or aspect either node.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Pisces 20",
+          "Mars": "Gemini 5",
+          "Mercury": "Taurus 12",
+          "Jupiter": "Taurus 14",
+          "Venus": "Taurus 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Ketu", "Rahu", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gemini lagna has no graha owning both a kendra (4, 7, 10) and a trikona (5, 9); Jupiter and Mercury (the kendra lords) are placed so that neither joins nor aspects Ketu in Libra (the 5th).",
+      "chart": {
+        "lagna": "Gemini 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Taurus 12",
+          "Jupiter": "Taurus 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "34.13 \"viśeṣāt\": Taurus lagna, Saturn the yogakaraka by lordship only, in Pisces (the 11th, neither a kendra nor a trikona); the strong form needs it in a kendra or trikona.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Pisces 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Taurus lagna, Saturn the yogakaraka in Aquarius (its own sign, the 10th) but 5 degrees from the Sun in the same sign: combust, so not strong.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aquarius 15",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The first positive chart with no strength facts: insufficient, not a guess.",
+      "chart": {
+        "lagna": "Taurus 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

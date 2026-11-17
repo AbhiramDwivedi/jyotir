@@ -1,0 +1,79 @@
+{
+  "rule": "career.yoga.raja-lords-meeting@1",
+  "verse": "BPHS 39.35",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-lords-meeting/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "39.38: Aries lagna, the 5th lord (Sun) joined with the 9th lord (Jupiter) in Capricorn, the 10th house: \"suteśe dharmanāthena yute ... māne sthite\".",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Capricorn 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-meeting/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Sun in Leo and Jupiter in Sagittarius: the 5th and 9th lords are apart; the lords of the 4th and 10th (Moon, Saturn) are together in Aries but no lord of the 5th or 9th is with them.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Sagittarius 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-meeting/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "39.38 names the lagna, the 4th or the 10th: the Sun and Jupiter joined in Leo (the 5th, a trine but not one of those) fall outside it (their plain meeting is the common 39.33-34, not read here).",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Leo 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

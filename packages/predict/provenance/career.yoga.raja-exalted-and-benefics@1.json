@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.raja-exalted-and-benefics@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3028-3029",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "17"
+      },
+      "verseSa": "शुभे लग्ने शुभे त्वर्थे तृतीये पापखेचरे । चतुर्थे च शुभे प्राप्ते राजा वा तत्समोऽपि वा ॥",
+      "normalisation": "E-text verbatim (lines 3028-3029): «श्भुए\\! लग्ने श्भुए\\! त्वर्थे तृतीये पापखेचरे चतुर्थे च श्भुए\\! प्राप्ते राजा वा तत्समोऽपि वा». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "A benefic in the lagna, a benefic in the 2nd, a malefic in the 3rd and a benefic in the 4th: one is a king or equal to a king.",
+      "translationShownEn": "A benefic in the lagna, a benefic in the 2nd, a malefic in the 3rd and a benefic in the 4th: one is a king or equal to a king."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3087-3089",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "43"
+      },
+      "verseSa": "उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः । ग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 3087-3089): «उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः ग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "With the lagna in a vargottama navamsa, aspected by four or more grahas other than the Moon, he too becomes a lord of the earth.",
+      "translationShownEn": "With the lagna in a vargottama navamsa, aspected by four or more grahas other than the Moon, he too becomes a lord of the earth."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3090-3095",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "44-46"
+      },
+      "verseSa": "त्र्यल्पैरुच्चस्थितैः खेटै राजा राजकुलोद्भवः । अन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः ॥ चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः । हीनवंशभवश्चापि राजा भवति निश्चितः ॥ षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात् । एवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम ॥",
+      "normalisation": "E-text verbatim (lines 3090-3095): «त्र्यल्पैरुच्चस्थितैः खेटे राजा राजकुलोद्भवः अन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः हीनवंशभवश्चापि राजा भवति निश्चितः षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात् एवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'त्र्यल्पैः' is read as 'three or so'; 'स्वोच्चत्रिकोणगैः' is read as 'in exaltation or in the moolatrikona'; the yogas section counts exalted grahas only"
+      ],
+      "translationEn": "With three or so grahas in exaltation, one of a royal family is a king; one of another family is equal to a king, rich. With four or five grahas in exaltation or in the trikona (moolatrikona) even one of low family surely becomes a king. With six in exaltation he becomes an emperor. Know many such raja yogas, best of the twice-born.",
+      "translationShownEn": "Three, four or five, or six grahas in exaltation: [one is a king, equal to a king, or an emperor, by their number].",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3096-3097",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "47"
+      },
+      "verseSa": "एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः । शुभग्रहयुते केन्द्रे राजा वा तत्समो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 3096-3097): «एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः श्भुग्रहयुते केन्द्रे राजा वा तत्समो भवेत्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter, or Venus, or Mercury alone in exaltation, joined by a benefic in a kendra: one is a king or equal to a king.",
+      "translationShownEn": "Jupiter, or Venus, or Mercury alone in exaltation, joined by a benefic in a kendra: one is a king or equal to a king."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3098-3099",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "48"
+      },
+      "verseSa": "केन्द्रस्थितैः शुभैः सर्वैः पापैश्च त्रिषडायगैः । हीनवंशोऽपि यो जातः स राजा भवति ध्रुवम् ॥",
+      "normalisation": "E-text verbatim (lines 3098-3099): «केन्द्रेस्थितैः श्भुऐः\\! सर्वैः पापैश्च त्रिषडायगैः हीनवंशोऽपि यो जातः स राजा भवति ध्रुवम्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray ! read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "With all the benefics in the kendras and the malefics in the 3rd, 6th and 11th, even one born in a low family surely becomes a king.",
+      "translationShownEn": "With all the benefics in the kendras and the malefics in the 3rd, 6th and 11th, even one born in a low family surely becomes a king."
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-benefics-1-2-4 (39.17), raja-vargottama-lagna (39.43), raja-exalted-count (39.44-46: the catalog counts exalted grahas only, not the moolatrikona the verse also names), raja-exalted-benefic-kendra (39.47), raja-benefics-kendra-malefics-upachaya (39.48). 4.4% of the ADR 0027 sample. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara reads benefics well placed, several planets in their high signs, or a steady and much-watched lagna as high standing, even for one born into a modest family.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.raja-exalted-and-benefics/positive-1",
+    "V3/rules/career.yoga.raja-exalted-and-benefics/negative-1",
+    "V3/rules/career.yoga.raja-exalted-and-benefics/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

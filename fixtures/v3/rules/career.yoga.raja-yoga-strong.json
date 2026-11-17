@@ -1,0 +1,125 @@
+{
+  "rule": "career.yoga.raja-yoga-strong@1",
+  "verse": "BPHS 34.11-12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the 5th lord (Sun, a trikona lord) and the 7th lord (Moon owns the 4th, a kendra) joined in Leo; 34.11 \"ekabhe dvau sthitau\" (both in one sign). Strong: both in a trikona, not combust (18 degrees apart), the Sun in its own sign.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the Sun (5th lord) in Leo and the Moon (4th lord) in Aries are neither joined, nor in each other's signs, nor in mutual aspect, so 34.11-12 names no yoga.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The joined Sun and Moon of the positive case, but the Moon only 8 degrees from the Sun: combust, so not strong. The yoga stands, the strength gate fails.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 18",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Sun and Moon joined in Taurus (the 2nd house, neither a kendra nor a trikona) and 18 degrees apart: the yoga stands and the gate passes, but the strong form needs every forming graha in a kendra or trikona.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Taurus 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The positive chart with no strength facts (no lacksStrength): the gate cannot be decided, so the rule is insufficient, not a guess.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

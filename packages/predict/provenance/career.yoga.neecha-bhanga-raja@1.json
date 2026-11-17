@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.neecha-bhanga-raja@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 7,
+        "verse": "26"
+      },
+      "verseSa": "नीचस्थितो जन्मनि यो ग्रहः स्यात् तद्राशिनाथोऽपि तदुच्चनाथः । स चन्द्रलग्नाद्यदि केन्द्रवर्ती राजा भवेद्धार्मिकचक्रवर्ती ॥",
+      "normalisation": "Not read from the e-text (the .itx could not be fetched on 2026-11-16): the commonly cited reading, in Devanagari, pāda marks added",
+      "uncertainReadings": [
+        "the verse number 7.26 and the reading are not checked against the e-text or a printed edition; the locator is unchecked",
+        "'तद्राशिनाथोऽपि तदुच्चनाथः' is read as 'the lord of that sign or the lord of its exaltation sign' (either one suffices), as the yogas section reads it"
+      ],
+      "translationEn": "If a graha at birth is in its debilitation sign, and the lord of that sign or the lord of its exaltation sign is in a kendra from the Moon or the lagna, one becomes a king, righteous, a sovereign.",
+      "translationShownEn": "A graha in its debilitation sign, with the lord of that sign or of its exaltation sign in a kendra from the Moon or the lagna: [the debilitation is cancelled].",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. PD 7.26 'rājā bhavet' clause of the classical neecha bhanga (catalog id neecha-bhanga, rules/yogas.ts classicalNeechaBhanga; the popular variant is not read), counted for a debilitated lagna lord or 10th lord only, which keeps it narrow (handoff decision 2). The same finding cancels that graha's debilitation in the dignity rules (the neecha-bhanga exceptions); here it is also a support. The verse text is not checked against the e-text (see PD 7.26), so the locator is unchecked and the status draft. 11.7% of the ADR 0027 sample. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Phaladipika says that when the fall of a planet is cancelled, because the lord of its fall sign or of its high sign stands in an angle from the lagna or the Moon, one rises as a king. It is counted here only when that planet is the lagna lord or the lord of the tenth house. Verse not yet checked against a printed edition.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.neecha-bhanga-raja/positive-1",
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-1",
+    "V3/rules/career.yoga.neecha-bhanga-raja/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

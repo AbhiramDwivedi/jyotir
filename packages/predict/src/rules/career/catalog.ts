@@ -38,6 +38,7 @@ import {
   vargaOf,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { CAREER_YOGA_RULES } from './yogas.js';
 
 const OWN_OR_EXALTED = 'career.bhavesh.10th-lord-own-or-exalted@1';
 const KARAKA_DIGNIFIED_ID = 'career.karaka.dignified@1';
@@ -609,4 +610,5 @@ export const CAREER_RULES: readonly Rule[] = [
   KARAKA_WITH_MALEFIC,
   LORD_STRONG,
   LORD_WEAK,
+  ...CAREER_YOGA_RULES,
 ];

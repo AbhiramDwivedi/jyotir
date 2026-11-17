@@ -1,0 +1,107 @@
+{
+  "rule": "career.yoga.raja-sambandha@1",
+  "verse": "BPHS 40.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "40.15: Aries lagna, the lagna lord (Mars) joined with the 5th lord (Sun) in Leo, the 5th house, a trikona: \"lagneśe ... pañcameśena saṃyute kendre kone sthite\".",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Leo 20",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "40.2: the 11th lord (Saturn) in Sagittarius casts graha drishti on Aquarius (the 11th), and no malefic occupies or aspects the 10th (Capricorn).",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Sagittarius 10",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Aries and the Sun in Leo: the lagna lord and the 5th lord are apart; the 11th lord Saturn in Aries does not aspect the 11th.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "40.15 names a kendra or trikona: the lagna lord and the 5th lord joined in Taurus (the 2nd) do not qualify.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Aries 20",
+          "Mars": "Taurus 20",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

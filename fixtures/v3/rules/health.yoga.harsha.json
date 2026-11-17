@@ -1,0 +1,125 @@
+{
+  "rule": "health.yoga.harsha@1",
+  "verse": "PD 6.NOT LOCATED",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.yoga.harsha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the 6th lord (Mercury) in Scorpio, the 8th house, alone, not combust, not debilitated and meeting its minimum strength: Harsha yoga (the 6th lord in the 6th, 8th or 12th).",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.harsha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The 6th lord (Mercury) in Aries, the lagna: not in the 6th, 8th or 12th.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.harsha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The positive chart with Mars (a natural malefic) in the same sign as Mercury: the yoga stands, but a harmful company fails the gate.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Scorpio 20",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.harsha/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The positive chart with Mercury stated below its Shadbala minimum (lacksStrength Mercury): the gate fails.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": ["Mercury"]
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.yoga.harsha/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The positive chart with no strength facts: insufficient, not a guess.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Scorpio 10",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": "insufficient"
+    }
+  ]
+}
