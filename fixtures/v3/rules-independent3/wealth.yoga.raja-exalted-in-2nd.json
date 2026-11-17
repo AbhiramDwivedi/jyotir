@@ -1,0 +1,136 @@
+{
+  "rule": "wealth.yoga.raja-exalted-in-2nd@1",
+  "verse": "BPHS 39.18",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.raja-exalted-in-2nd/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18: Aries lagna; the Moon in Taurus, its exaltation sign and the 2nd house.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.raja-exalted-in-2nd/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18: Gemini lagna; Jupiter in Cancer, its exaltation sign and the 2nd house.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.raja-exalted-in-2nd/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18: the Moon is exalted in Taurus but Taurus is the lagna, not the 2nd.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.raja-exalted-in-2nd/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18 lists the Moon, Jupiter, Venus and Mercury: Mars exalted in Capricorn in the 2nd from a Sagittarius lagna is not named.",
+      "chart": {
+        "lagna": "Sagittarius 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.raja-exalted-in-2nd/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18: Mercury exalted in Virgo in the 2nd from a Leo lagna.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

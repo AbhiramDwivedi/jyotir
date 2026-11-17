@@ -1,0 +1,86 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-6-exchange@1",
+  "verse": "BPHS 42.3",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-6-exchange/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.3: Aries lagna; the lagna lord Mars in the 6th (Virgo), the 6th lord Mercury in the lagna, joined by Venus (lord of the 2nd and 7th) in Virgo.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Aries 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-6-exchange/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.3 (aspected): Venus in Pisces aspects Virgo (Mars) by its 7th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Aries 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-6-exchange/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.3: Mars in the 6th and Venus with it, but the 6th lord Mercury is in Taurus, not the lagna.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

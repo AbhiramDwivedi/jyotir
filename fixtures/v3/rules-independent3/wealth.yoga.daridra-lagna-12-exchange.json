@@ -1,0 +1,108 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-12-exchange@1",
+  "verse": "BPHS 42.2",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2: Aries lagna; the lagna lord Mars in the 12th (Pisces) and the 12th lord Jupiter in the lagna, joined by Venus, lord of the 2nd and 7th (Venus in Pisces with Mars).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2 (joined or aspected): Venus in Virgo aspects Pisces, where the lagna lord Mars stands, by the 7th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2: the exchange holds but Venus (Taurus, aspecting Scorpio) neither joins nor aspects Mars (Pisces) or Jupiter (Aries).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2: Mars in the 12th but the 12th lord Jupiter in Taurus, not in the lagna: no exchange.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Taurus 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "personality.yoga.pravrajya@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "2-4"
+      },
+      "verseSa": "चतुरादिभिरेकस्थैः प्रव्रज्या बलिभिः समाः रव्यादिभिस्तपस्वी च कपाली रक्तवस्त्रभृत् ॥ एकदण्डी यतिश्चक्रधरो निर्ग्रन्थिकः क्रमात् ज्ञेया वीर्याधिकस्यैव सबलेषु बहुष्वपि ॥ सूर्येणाऽस्तं गतास्ते चेदपि वीर्यसमन्विताः अदीक्षितास्तदा ज्ञेया जनास्तद्गतभक्तयः ॥",
+      "translationShownEn": "When four or more strong grahas stand in one house, renunciation arises: in order by the Sun and the rest, an ascetic, a skull-bearer, one in red cloth, a carrier of one staff, a recluse, a wheel-bearer, a naked ascetic, according to the strongest.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says that four or more strong planets in one house point to a life turned toward renunciation. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "review": {
+    "status": "draft"
+  }
+}

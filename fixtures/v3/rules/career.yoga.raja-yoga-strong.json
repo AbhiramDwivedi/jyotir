@@ -1,0 +1,148 @@
+{
+  "rule": "career.yoga.raja-yoga-strong@1",
+  "verse": "BPHS 34.11-12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "34.11: Aries lagna, the 5th lord (Sun, a trikona lord) and the 10th lord (Saturn, a kendra lord) joined in Capricorn, the 10th (a kendra). Strong: not combust (20 degrees apart), in a kendra, Saturn in its own sign. Relevance cut: Saturn is the 10th lord and both stand in the 10th.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Capricorn 5",
+          "Moon": "Leo 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Capricorn 25",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: the Sun (5th lord) in Leo and the Moon (4th lord) in Aries are neither joined, nor in each other's signs, nor in mutual aspect, so 34.11-12 names no yoga.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The joined Sun and Moon of the positive case, but the Moon only 8 degrees from the Sun: combust, so not strong. The yoga stands, the strength gate fails.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 18",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Sun and Moon joined in Taurus (the 2nd house, neither a kendra nor a trikona) and 18 degrees apart: the yoga stands and the gate passes, but the strong form needs every forming graha in a kendra or trikona.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Taurus 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The positive chart with no strength facts (no lacksStrength): the gate cannot be decided, so the rule is insufficient, not a guess.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Leo 28",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Scorpio lagna, the 4th lord Saturn (Aquarius, a kendra) and the 5th lord Jupiter (Pisces, a trikona) joined in Pisces, the 5th house, a trikona (34.11-12). Jupiter is in its own sign and neither is combust (the Sun is in Gemini). The 10th is Leo, whose lord Sun is not a forming graha; neither stands in Leo, and neither casts graha drishti on it (Saturn from Pisces: Taurus, Virgo, Sagittarius; Jupiter: Cancer, Virgo, Scorpio).",
+      "chart": {
+        "lagna": "Scorpio 1",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Taurus 20",
+          "Mars": "Scorpio 5",
+          "Mercury": "Cancer 12",
+          "Jupiter": "Pisces 20",
+          "Venus": "Libra 16",
+          "Saturn": "Pisces 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

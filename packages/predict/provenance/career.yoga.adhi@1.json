@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.adhi@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2962-2964",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "5"
+      },
+      "verseSa": "चन्द्राद्रन्ध्रारिकामस्थैः सौम्यैः स्यादधियोगकः । तत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात् ॥",
+      "normalisation": "E-text verbatim (lines 2962-2964): «चन्द्राद्रन्ध्रारिकामस्थै सौम्यैः स्याधियोगकः तत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'सौम्यैः' is read as the three benefics Mercury, Jupiter and Venus together, as the yogas section reads it"
+      ],
+      "translationEn": "With benefics in the 8th, 6th and 7th from the Moon there is the Adhi yoga; of one born in it, according to his strength, he is a king, a minister or a commander of the army.",
+      "translationShownEn": "With benefics in the 8th, 6th and 7th from the Moon there is the Adhi yoga; of one born in it, according to his strength, he is a king, a minister or a commander of the army."
+    },
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 6,
+        "verse": "42"
+      },
+      "verseSa": "(Devanagari not retrieved)",
+      "normalisation": "Not read from the e-text (the .itx could not be fetched on 2026-11-16); the English reading is the yogas catalog’s (wisdomlib, Subrahmanya Sastri translation, ch. 6)",
+      "uncertainReadings": [
+        "the verse number 6.42 is the catalog’s, checked against that English translation only; the Sanskrit is not transcribed here"
+      ],
+      "translationEn": "Benefics (Mercury, Jupiter and Venus) in the 6th, 7th and 8th from the lagna: a leader, with lasting means.",
+      "translationShownEn": "Benefics in the 6th, 7th and 8th from the lagna: [a leader, with lasting means].",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids adhi (BPHS 37.5, counted from the Moon, any distribution of the three benefics over the 6th, 7th and 8th) and lagna-adhi (Phaladeepika 6.42, counted from the lagna). The grade by strength is not evaluated (as in the yogas section). The Moon-based finding needs no birth time, but the rule stays in the lagna frame like the other yoga rules, so it is insufficient without a lagna. PD 6.42 is cited from the catalog's English reading; its Devanagari is not transcribed (see the verse entry).  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara says that Mercury, Jupiter and Venus standing in the sixth, seventh and eighth houses from the Moon give a leader: a ruler, a minister or a commander, by the strength of the planets. Mantreswara reads the same combination from the lagna.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.adhi/positive-1",
+    "V3/rules/career.yoga.adhi/positive-2",
+    "V3/rules/career.yoga.adhi/negative-1",
+    "V3/rules/career.yoga.adhi/boundary-1",
+    "V3/rules/career.yoga.adhi/negative-tenth"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

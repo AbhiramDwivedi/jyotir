@@ -14,7 +14,9 @@
  */
 import { draftRef } from '../rules/common.js';
 import type { PeriodLineSpec, PeriodLines, TimingRule, TimingSource } from './period-lines.js';
+import { DARIDRA_RULES, DHANA_YOGA, EXALTED_IN_2ND } from '../rules/wealth/catalog.js';
 import { periodLines } from './period-lines.js';
+import { yogaFormer } from './yoga-former.js';
 
 export const DASHA_OF_2ND_LORD = 'wealth.bhava.dasha-of-2nd-lord-or-occupant@1';
 export const DASHA_OF_11TH_LORD = 'wealth.bhava.dasha-of-11th-lord-or-occupant@1';
@@ -49,6 +51,10 @@ export const WEALTH_TIMING: PeriodLineSpec = {
   karakaRule: DASHA_OF_JUPITER,
   rules: TIMING_RULES,
   leans: { maleficOccupied: [2] },
+  leanHooks: [
+    yogaFormer({ rules: [DHANA_YOGA, EXALTED_IN_2ND], reason: 'dhanaYoga', lean: 1 }),
+    yogaFormer({ rules: DARIDRA_RULES, reason: 'daridraYoga', lean: -1 }),
+  ],
   cautionHouses: [11],
 };
 

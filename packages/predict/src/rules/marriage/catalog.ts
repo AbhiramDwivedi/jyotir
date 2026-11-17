@@ -20,6 +20,7 @@ import {
   isInsufficientLord,
   lordOf,
   maleficTo,
+  neechaBhangaException,
   occupantRule,
   single,
   vargaOf,
@@ -436,12 +437,27 @@ export const MOON_7TH_LORD_12TH_WEAK_KARAKA: Rule = {
   },
 };
 
+// ------------------------------------------------------------------ neecha bhanga (PD 7.26)
+
+/** PD 7.26: the 7th lord's debilitation cancelled; exception over 7th-lord-debilitated-or-enemy. */
+export const LORD_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'marriage.bhavesh.7th-lord-neecha-bhanga',
+  target: LORD_DEBILITATED_OR_ENEMY,
+});
+
+/** PD 7.26: Venus's debilitation cancelled; exception over karaka.venus-debilitated-or-enemy. */
+export const VENUS_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'marriage.karaka.venus-neecha-bhanga',
+  target: VENUS_DEBILITATED_OR_ENEMY,
+});
+
 export const MARRIAGE_RULES: readonly Rule[] = [
   BENEFIC_IN_7TH,
   BENEFIC_ASPECTS_7TH,
   LORD_IN_OR_ASPECTING_7TH,
   MALEFIC_IN_7TH,
   LORD_DEBILITATED_OR_ENEMY,
+  LORD_NEECHA_BHANGA,
   LORD_COMBUST,
   LORD_IN_DUSTHANA,
   LORD_WITH_BENEFIC,
@@ -449,6 +465,7 @@ export const MARRIAGE_RULES: readonly Rule[] = [
   D9_LORD_OWN_OR_EXALTED,
   VENUS_DIGNIFIED,
   VENUS_DEBILITATED_OR_ENEMY,
+  VENUS_NEECHA_BHANGA,
   VENUS_COMBUST,
   BENEFIC_7TH_FROM_VENUS,
   MALEFIC_7TH_FROM_VENUS,

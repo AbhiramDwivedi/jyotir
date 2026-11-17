@@ -1,0 +1,31 @@
+{
+  "rule": "personality.yoga.bhadra@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "8-12"
+      },
+      "verseSa": "शार्दूलप्रतिभः पीनवक्षा गजगतिः पुमान् पीनाजानुभुजः प्राज्ञश्चतुरस्रश्च योगवित् ॥ सात्त्विकः शोभनाङ्घ्रश्च शोभनश्मश्रुसंयुतः कामी शङ्खगदाचक्रशरकुञ्जरचिह्नकैः ॥ ध्वजलाङ्गलचिह्नैश्च चिह्निताङ्घ्रिकराम्बुजः सुनासश्शास्त्रविद् धीरः कृष्णाकुञ्चितकेशभृत् ॥ स्वतन्त्रः सर्वकार्येषु स्वजनप्रीणनक्षमः ऐश्वर्यं भुज्यते चास्य नित्यं मित्रजनैः परैः ॥ तुलया तुलितो भारप्रमितः स्त्रीसुतान्वितः सक्षेमो भूपतिः पाति मध्यदेशं शतं समाः ॥",
+      "translationShownEn": "Wise, steady, learned in the scriptures, independent in all undertakings, able to please his own people, enjoying lordship with friends and others, a king with wife and sons: such is Bhadra.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara describes Bhadra as wise and learned, able to please those around. It forms when Mercury stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "review": {
+    "status": "draft"
+  }
+}

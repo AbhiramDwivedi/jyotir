@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.pravrajya-janma-lord@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["moon", "lagna"],
+  "direction": "modifies",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "8090-8093",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "6-7"
+      },
+      "verseSa": "जन्मभेशोऽन्यखेटैश्चेददृष्टः शनिमीक्षते तयोर्बलवशात्तत्र प्रव्रज्यामाप्नुयान्नरः ॥ निर्बलो जन्मभेशश्चेत् केवलेनार्किणेक्षितः तदा शनिभवमेव प्रव्रज्यां आप्नुयाज्जनः ॥",
+      "normalisation": "E-text verbatim (lines 8090-8093): «जन्मभेशोऽन्यखेटैश्चेददृष्टः शनिमीक्षते तयोर्बलवशात्तत्र प्रव्रज्यामाप्नुयान्नरः ६ निर्बलो जन्मभेशश्चेत् केवलेनार्किणेक्षितः तदा शनिभवमेव प्रव्रज्यां आप्नुयाज्जनः ७». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'जन्मभेश' (lord of the birth sign) is read as the lord of the Moon's sign"
+      ],
+      "translationEn": "If the lord of the birth sign is aspected by no other graha but looks at Saturn, the person attains renunciation according to the strength of the two. If the lord of the birth sign is weak and aspected by Saturn alone, the person attains renunciation of Saturn’s kind.",
+      "translationShownEn": "If the lord of the birth sign is aspected by no other graha but looks at Saturn, the person attains renunciation according to the strength of the two. If the lord of the birth sign is weak and aspected by Saturn alone, the person attains renunciation of Saturn’s kind."
+    }
+  ],
+  "interpretation": "Placement-rung 'modifies' for the catalog yoga 'pravrajya-janma-lord' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf; BPHS 79.6-7). A 'modifies' match is shown as a line and never decides (family/evaluate.ts), the editorial choice for a withdrawn-life leaning that is neither favourable nor unfavourable (handoff yogas-in-readings, decision 3). Frequency in the 3,000-chart sample 0.1% to 8.7%. The 'lord of the birth sign' is read as the lord of the Moon sign, speaking in the Moon frame (in the lagna frame only when the Moon is in the lagna sign). Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara says that when the lord of the Moon sign is seen by Saturn alone, a turn toward renunciation is indicated, by the strength of the two. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.pravrajya-janma-lord/positive-1",
+    "V3/rules/personality.yoga.pravrajya-janma-lord/negative-1",
+    "V3/rules/personality.yoga.pravrajya-janma-lord/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -2,14 +2,14 @@
 
 Draft: not yet reviewed by a qualified reader.
 
-## Personality and constitution: Asks for patience and care
+## Personality and constitution: Some real support, some strain
 
-What this means for you: You may come across as proud or hard to approach, even when you mean well. Heat and overwork may tire you more than most people. Taking time to listen tends to soften that first impression. Your own needs may get crowded out by other people's demands, or by a strong figure in your life. Keeping some time and energy for yourself tends to help. You may feel strangely detached from your own needs at times. Noticing the pattern early and keeping a steady routine tend to help. Taken together, your constitution asks for regular care and steady habits; this is a tendency, not a diagnosis. The main sign for how you are made is under strain, and nothing close to it outweighs it. Good sleep, set mealtimes and daily movement tend to make a real difference, and small problems are best seen to early.
+What this means for you: People tend to see in you a calm and generous nature. Good judgement and goodwill come naturally to you, and others are inclined to trust your counsel. You may come across as proud or hard to approach, even when you mean well. Heat and overwork may tire you more than most people. Taking time to listen tends to soften that first impression. Your own needs may get crowded out by other people's demands, or by a strong figure in your life. Keeping some time and energy for yourself tends to help. Your chart holds both kinds of sign for your health and character, and neither cancels the other. You may notice the stronger side when life is going well and the weaker one when you are tired or stretched. Building on what comes easily to you tends to carry you through the harder spells.
 
 ▸ Why we say this
-Overall: Challenging.
+Overall: Mixed.
 
-Your lagna lord is under strain, and nothing on the lagna itself outweighs it. Parashara links an afflicted lagna lord with less bodily comfort and a tendency to minor ailments (BPHS 12.2). In practice this tends to show as a constitution that needs regular care and steady habits. This is a tendency, not a diagnosis. The findings below say where the strain lies, and which placements, if any, ease it.
+Your lagna gives a mixed picture. The combinations in your chart speak well of your constitution; your lagna and your lagna lord are under strain. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.
 
 #### Lagna (rising sign), in the birth chart: Challenging
 - The Sun occupies your lagna. Parashara reads a malefic there as taking something from bodily ease and comfort (BPHS 12.4).
@@ -22,7 +22,8 @@ Your lagna lord is under strain, and nothing on the lagna itself outweighs it. P
 - The Sun shares a sign with Mercury, lord of your lagna. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 - Mercury, lord of your lagna, is in its own sign. Varahamihira grades a planet so placed as giving half of its good (Brihat Jataka 20.11), here to your constitution and bearing. (outweighed by Mercury's combustion)
 
-#### Combinations, in the birth chart: Counted elsewhere
+#### Combinations, in the birth chart: Favourable
+- Jupiter stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Hamsa, one of five great-person combinations, and describes someone wise, fair-spoken and happy (BPHS chapter 75).
 - Mercury also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
@@ -449,7 +450,6 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 
 ### House rulers
 - The ruler of your first house in your first house. You tend to enjoy bodily comfort and to rely on your own strength and effort. A spirited mind goes with a restless streak.
-  Your overall reading for personality and constitution weighs this placement with the rest of your chart, so it takes precedence.
 - The ruler of your second house in your eighth house. Land and wealth tend to come to you in plenty. Married life and ties with older siblings may ask more patience.
   Your overall reading for marriage weighs this placement with the rest of your chart, so it takes precedence.
 - The ruler of your third house in your first house. You tend to build your wealth by your own effort. You are read as brave and quick-witted, with a knack for service, even without formal schooling.
@@ -506,4 +506,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Jupiter rules your seventh house, or the seventh house of your navamsa: BPHS 80.23
 - Only benefics in your seventh house: BPHS 80.19
 
-Content en@0.4.1-r14; as of 2026-10-20.
+Content en@0.4.1-r15; as of 2026-10-20.

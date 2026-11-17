@@ -1,0 +1,60 @@
+{
+  "rule": "health.karaka.sun-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/health.karaka.sun-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: the Sun (kāraka of the 1st) debilitated in Libra; its dispositor Venus in Scorpio is 10th from the Moon and Mars, lord of its exaltation sign Aries, in Leo is 7th from the Moon.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Sun", "Venus", "Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: the Sun in Libra, Venus in Sagittarius (3rd, 11th from the Moon) and Mars in Virgo (12th, 8th): no kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 5",
+          "Venus": "Sagittarius 25",
+          "Mars": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/health.karaka.sun-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Only debilitation is cancelled: the Sun in Taurus (Venus, its enemy, owns it) with Venus 10th from the Moon gives no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Taurus 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

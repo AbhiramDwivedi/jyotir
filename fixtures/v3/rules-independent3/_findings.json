@@ -1,0 +1,89 @@
+{
+  "note": "Findings from the third independent fixture set (neecha-bhanga exceptions, career/personality/wealth/health yoga rules), written from the verse, the provenance prose and standard Jyotish facts only; no rule code, no existing author fixtures. Cases marked expectedFailure keep my reading; the runner uses it.fails so the suite stays green while each disagreement stays visible. Class a: the code disagrees with an explicit clause of the record or verse. Class b: the record prose is ambiguous or the choice is editorial (base-fact convention, rule-level versus family-level netting). All 16 neecha-bhanga rules (127 cases, charts generated from a hand-written oracle of PD 7.26) agreed with the code. Update: re-derived under the editorial gates (strength, career relevance, kendra/trikona, strong cancellers); five more rules added (pravrajya-janma-lord, four daridra rules).",
+  "findings": {
+    "F01": {
+      "class": "b",
+      "rule": "career.yoga.raja-exalted-and-benefics@1",
+      "case": "boundary-1",
+      "clause": "BPHS 39.44-46: 'four or five grahas in exaltation or in the trikona (moolatrikona)'",
+      "expected": "Sun Leo 10, Mars Aries 5, Jupiter Sagittarius 5, Saturn Aquarius 10: four grahas in moolatrikona (none exalted) form the raja yoga the verse names",
+      "actual": "no match: the catalog counts exalted grahas only (the record states this)",
+      "fix": "none needed if the editorial narrowing is kept; the record already says it. Listed for the human reviewer."
+    },
+    "F02": {
+      "class": "b",
+      "rule": "personality.yoga.durudhara@1",
+      "case": "positive-1",
+      "clause": "BPHS 37.7: a graha in the 2nd and one in the 12th from the Moon",
+      "expected": "base facts = the two flanking grahas (Mars, Venus); the record's prose names only these",
+      "actual": "match fires correctly, base facts also contain the Moon (Mars+Moon+Venus)",
+      "fix": "state in the record that the Moon is a base fact (the pivot of the yoga), or drop it from the base facts"
+    },
+    "F03": {
+      "class": "a",
+      "rule": "personality.yoga.durudhara@1",
+      "case": "boundary-2",
+      "clause": "record: 'gated sound: none of the forming grahas is combust'",
+      "expected": "no match: Mercury in Taurus 16 is 6 degrees from the Sun (Taurus 10), combust, and it is the forming graha in the 2nd from the Moon (Aries); Venus in the 12th is sound",
+      "actual": "match fires with Mercury+Moon+Venus",
+      "fix": "check the combustion gate in the durudhara rule (or whether the gate is applied to the forming graha set); possible bug",
+      "status": "resolved: the code now agrees with the expectation (gates tightened); expectedFailure removed"
+    },
+    "F04": {
+      "class": "b",
+      "rule": "personality.yoga.kemadruma@1",
+      "case": "negative-2",
+      "clause": "record: 'the affliction is asserted net of [the cancellation] (owner decision)'",
+      "expected": "rule-level evaluate returns no match when a graha of Mars..Saturn is in a kendra from the Moon (Jupiter in Capricorn, Moon in Aries)",
+      "actual": "the rule still returns the afflicts match; the netting happens through the kemadruma-cancelled exception at family level",
+      "fix": "reword the record: the rule asserts the raw kemadruma, the exception rung removes it"
+    },
+    "F05": {
+      "class": "a",
+      "rule": "personality.yoga.durudhara@1",
+      "case": "boundary-3",
+      "clause": "record: 'none of the forming grahas is ... debilitated, unless the debilitation is classically cancelled'",
+      "expected": "no match: Aries lagna, Moon Gemini; Mars in Cancer (2nd from the Moon) is debilitated; the lord of Cancer is the Moon itself (Gemini: 3rd from the lagna, not counted from itself), the lord of Mars's exaltation sign Capricorn is Saturn, in Leo (5th from the lagna, 3rd from the Moon): neither is in a kendra from the lagna or the Moon, so PD 7.26 does not cancel",
+      "actual": "match fires with Jupiter+Mars+Moon",
+      "fix": "check the debilitation gate in the durudhara rule; possible bug (an uncancelled debilitated forming graha accepted)",
+      "status": "resolved: the code now agrees with the expectation (gates tightened); expectedFailure removed"
+    },
+    "F06": {
+      "class": "b",
+      "rule": "wealth.yoga.daridra-lagna-12-exchange@1, wealth.yoga.daridra-lagna-6-exchange@1, wealth.yoga.daridra-ketu-moon-lagna@1",
+      "cases": "positive-1 and positive-2 of each",
+      "clause": "BPHS 42.2, 42.3, 42.4: the exchange (or the Moon-Ketu lagna and the lagna lord in the 8th) 'joined or aspected by the lord of a maraka'",
+      "expected": "base facts include the maraka lord (Venus, lord of the 2nd and 7th) that joins or aspects: the verse names it as part of the yoga",
+      "actual": "the matches fire on the right charts; base facts omit the maraka lord (Mars+Jupiter; Mars+Mercury; Ketu+Mars+Moon)",
+      "fix": "state in the records that the maraka lord is a condition but not a base fact, or add it to the base facts",
+      "status": "resolved: convention fixed (a daridra rule's base facts include the maraka lord the verse names, as daridra-5-9-lords does); the three detectors now add it; expectedFailure removed"
+    },
+    "F07": {
+      "class": "b",
+      "rule": "career.yoga.raja-lords-meeting@1",
+      "case": "boundary-5th-lord-with-jupiter",
+      "clause": "BPHS 39.39: Jupiter in the 9th in its own sign, joined with Venus or with the lord of the 5th",
+      "expected": "Cancer lagna, Jupiter in Pisces (9th, own sign) joined with Mars (lord of the 5th and 10th, so the career gate holds, nothing combust or in 6/8/12): match Jupiter+Mars",
+      "actual": "no match; the record lists only raja-jupiter-9th-venus, so the 5th-lord alternative of the verse seems not implemented",
+      "fix": "implement the \"lord of the 5th\" alternative of 39.39, or state in the record that it is omitted. Note the Venus alternative can never pass the career gate: Jupiter own-sign in the 9th means Aries or Cancer lagna, and neither Jupiter nor Venus in Sagittarius or Pisces owns, occupies or aspects the 10th."
+    },
+    "F08": {
+      "class": "b",
+      "rule": "personality.yoga.pravrajya-janma-lord@1",
+      "case": "positive-1",
+      "clause": "BPHS 79.6: the lord of the birth sign, aspected by no other graha, looks at Saturn",
+      "expected": "Moon Aries, Mars (lord of the sign) in Leo looking at Saturn in Scorpio by its 4th aspect, nothing else aspecting Leo: match fires, base facts = the lord and Saturn (Mars+Saturn)",
+      "actual": "match fires correctly; base facts also contain the Moon (Mars+Moon+Saturn), as in F02",
+      "fix": "state in the record that the Moon (the pivot of the birth sign) is a base fact, or drop it. Same decision as F02."
+    },
+    "F09": {
+      "class": "b",
+      "rule": "wealth.yoga.daridra-5-9-lords@1 against F06 rules",
+      "case": "positive-1",
+      "clause": "record: \"Base facts: the grahas the yoga names (D1)\"",
+      "expected": "I first expected only the two placed lords; the code includes the aspecting maraka lords (Jupiter+Moon+Saturn+Venus). I accepted that reading in the fixture, since the verse names the maraka lord.",
+      "actual": "daridra-5-9-lords includes the aspecting maraka lords, while the F06 rules (daridra-lagna-12-exchange, -6-exchange, ketu-moon-lagna) omit theirs. The same record sentence yields two conventions.",
+      "fix": "pick one convention for the maraka lord in the daridra records and make F06 or this rule agree."
+    }
+  }
+}

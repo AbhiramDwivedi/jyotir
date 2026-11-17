@@ -320,7 +320,13 @@ export const genderArg = (g: ReportOptions['gender']): string =>
 export const grahaName = (g: string): string => (g === 'Sun' || g === 'Moon' ? `the ${g}` : g);
 const capitalise = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 /** "The Moon, ..." -> "the Moon, ..." when a line is quoted mid-sentence. */
-const lowerFirst = (s: string): string => (s.startsWith('The ') ? `the ${s.slice(4)}` : s);
+/**
+ * A finding's text after a prefix ("Depending on your exact birth time, ..."): a sentence-initial
+ * common word is lowered; a name (a planet, a text's author) keeps its capital.
+ */
+const COMMON_INITIALS = /^(The|A|An|No|One|Four|Every|Planets|Kindly) /;
+const lowerFirst = (s: string): string =>
+  COMMON_INITIALS.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s;
 
 /** "Mars", "Mars and Rahu", "Mars, Rahu and the Sun". */
 function listOf(items: readonly string[], and: string): string {
@@ -2094,7 +2100,8 @@ export function summaryClauses(
     const syms = Object.keys(inputs).filter((s) => inputs[s] === state);
     if (syms.length === 0) return undefined;
     const parts = syms.map((part) => render(cat, `summary.part.${domain}`, { part }).text);
-    const plural = syms.length > 1 || several.has(syms[0] ?? '');
+    // The yoga input 'Y' names several combinations, so it is plural on its own.
+    const plural = syms.length > 1 || several.has(syms[0] ?? '') || syms[0] === 'Y';
     return render(cat, 'summary.clause', {
       side: key,
       parts: listOf(parts, and),

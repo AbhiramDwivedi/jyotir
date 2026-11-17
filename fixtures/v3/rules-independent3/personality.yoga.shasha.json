@@ -1,0 +1,132 @@
+{
+  "rule": "personality.yoga.shasha@1",
+  "verse": "BPHS 75.1-2 (own or exaltation sign and in a kendra from the lagna)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.shasha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in its own sign Capricorn, the lagna (kendra).",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Aquarius 10",
+          "Moon": "Pisces 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Pisces 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.shasha/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Saturn exalted in Libra in the 4th from the lagna Cancer (a kendra).",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Sagittarius 16",
+          "Jupiter": "Aquarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.shasha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in its own sign Capricorn, which is the 2nd from the lagna Sagittarius: not a kendra.",
+      "chart": {
+        "lagna": "Sagittarius 15",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Aquarius 12",
+          "Mars": "Aries 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.shasha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in the lagna but in its debilitation sign Aries: a kendra, but neither own nor exalted.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Leo 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Scorpio 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Aries 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.shasha/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn exalted in Libra, the 2nd from the lagna Virgo: one house outside the kendras.",
+      "chart": {
+        "lagna": "Virgo 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Aquarius 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

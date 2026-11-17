@@ -1,0 +1,19 @@
+{
+  "rule": "wealth.yoga.daridra-reversed@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "12"
+      },
+      "verseSa": "श्भुस्थानगताः पापाः पापस्थानगताः श्भुआः\\! निर्धनो जायते बालो भोजनेन प्रपीडितः ॥",
+      "translationShownEn": "With malefics in the houses of benefics and benefics in the houses of malefics, the child is born poor and troubled in the matter of food."
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when every malefic stands in a kendra or trikona and every benefic stands in the sixth, eighth or twelfth house. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -24,7 +24,9 @@ const row = (r: AssembledReport, d: string) => r.domains.find((x) => x.domain ==
 
 describe('buildReport: sample charts', () => {
   it('A: marriage mixed (MAR-99) through the Moon frame, personality favourable (PER-02)', () => {
-    const r = report(SAMPLE_A);
+    // The personality yoga rules are strength-gated, so the chart states that every graha meets its
+    // Shadbala minimum (without strength facts personality is insufficient, PER-01).
+    const r = report({ ...SAMPLE_A, lacksStrength: [] });
     expect(row(r, 'marriage')).toBe('MAR-99');
     expect(row(r, 'personality')).toBe('PER-02');
     const m = r.domains.find((d) => d.domain === 'marriage');
@@ -54,15 +56,22 @@ describe('buildReport: sample charts', () => {
     expect(r.diagnostics.some((d) => d.code === 'TIME_UNKNOWN')).toBe(true);
   });
 
-  it('C: marriage challenging (MAR-03), personality challenging (PER-03)', () => {
-    const r = report(SAMPLE_C);
-    expect(row(r, 'marriage')).toBe('MAR-03');
+  it('C: marriage debilitations cancelled (not MAR-03), personality challenging (PER-03)', () => {
+    const r = report({ ...SAMPLE_C, lacksStrength: [] });
+    // Mars, the 7th lord, debilitated in Cancer is cancelled by Saturn, lord of Capricorn, in Aries
+    // (the 7th, a kendra), and Venus in Virgo by Mercury, lord of Virgo, in Capricorn (the 4th)
+    // (PD 7.26), so neither debilitation decides marriage.
+    expect(row(r, 'marriage')).not.toBe('MAR-03');
+    // The personality inputs are challenging. Durudhara (Jupiter in the 2nd and Mercury in the 12th
+    // from the Moon) is found, but Jupiter stands in the 6th from the Libra lagna, so the 'strong'
+    // gate (not in the 6th, 8th or 12th) removes it as a supporting finding: no yoga to make the row
+    // mixed, and the row is the PER-03 of the sample's own description (samples.ts).
     expect(row(r, 'personality')).toBe('PER-03');
     const k = r.domains
       .find((d) => d.domain === 'marriage')
       ?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');
-    // Jupiter in the 7th from Venus is shown below the deciding dignity rung
-    expect(k?.lines.find((l) => l.match.baseFacts[0].graha === 'Jupiter')?.role).toBe('lower-rung');
+    // Venus's debilitation no longer decides, so Jupiter in the 7th from Venus is counted
+    expect(k?.lines.find((l) => l.match.baseFacts[0].graha === 'Jupiter')?.role).toBe('counted');
   });
 });
 
@@ -70,7 +79,7 @@ describe('buildReport: contract', () => {
   it('is a superset of contracts.ts Report and echoes asOf and the content version', () => {
     const r = report(SAMPLE_A);
     expect(r.asOf).toBe('2026-10-20');
-    expect(r.contentVersion).toBe('en@0.4.1-r14');
+    expect(r.contentVersion).toBe('en@0.4.1-r15');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
     expect(r.domains.map((d) => d.domain)).toEqual(DOMAIN_SPECS.map((s) => s.domain));
   });

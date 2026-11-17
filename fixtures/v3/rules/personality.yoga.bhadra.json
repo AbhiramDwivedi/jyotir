@@ -1,0 +1,110 @@
+{
+  "rule": "personality.yoga.bhadra@1",
+  "verse": "BPHS 75.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.bhadra/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2: Gemini lagna; Mercury in its own and exaltation sign Virgo, the 4th house.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Gemini 10",
+        "set": {
+          "Mercury": "Virgo 10"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.bhadra/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2 not met: Mercury is in Capricorn, the 8th house of a Gemini lagna.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Gemini 10"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.bhadra/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in its own sign Gemini in the lagna itself, a kendra.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Gemini 10",
+        "set": {
+          "Mercury": "Gemini 20"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.bhadra/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in Virgo but Aries lagna puts it in the 6th house.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aries 10",
+        "set": {
+          "Mercury": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.bhadra/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the kendras are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/personality.yoga.bhadra/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate: the positive case with Mercury below its Shadbala minimum: the yoga is formed, but the strong gate (editorial tightening: the forming graha at or above its Shadbala minimum) fails.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Gemini 10",
+        "set": {
+          "Mercury": "Virgo 10"
+        },
+        "lacksStrength": ["Mercury"]
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

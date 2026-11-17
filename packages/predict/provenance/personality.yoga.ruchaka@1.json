@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.ruchaka@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7905-7910",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 7905-7910): «अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः १ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः २». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'कुजादिभिः' (Mars and the rest) is read as Mars, Mercury, Jupiter, Venus, Saturn in that order"
+      ],
+      "translationEn": "Now I tell the marks of the five great men. With Mars and the rest strong, standing in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7911-7920",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "3-7"
+      },
+      "verseSa": "दीर्घाननो महोत्साहो स्वच्छकान्तिर्महाबलः चारुभ्रूर्नीलकेशश्च सुरुचिश्च रणप्रियः ॥ रक्तश्यामोऽरिहन्ता च मन्त्रविच्चोरनायकः क्रूरोभर्ता मनुष्याणां क्षामाऽङ्घ्रिर्द्विजपूजकः ॥ वीणावज्रधनुःपाशवृषचक्राङ्कितः करे मन्त्राभिचारकुशली दैर्ध्ये चैव शताङ्गुलः ॥ मुखदैर्घ्यसमं मध्यं तस्य विज्ञैः प्रकीर्तितम् तुल्यस्तुलासहस्रेण रुचको द्विजपुङ्गव ॥ भुनक्ति विन्ध्यसह्याद्रिप्रदेशं सप्ततिं समाः शस्त्रेण वह्निना वापि स प्रयाति सुरालयम् ॥",
+      "normalisation": "E-text verbatim (lines 7911-7920): «दीर्घाननो महोत्साहो स्वच्छकान्तिर्महाबलः चारुभ्रूर्नीलकेशश्च सुरुचिश्च रणप्रियः ३ रक्तश्यामोऽरिहन्ता च मन्त्रविच्चोरनायकः क्रूरोभर्ता मनुष्याणां क्षामाऽङ्घ्रिर्द्विजपूजकः ४ वीणावज्रधनुःपाशवृषचक्राङ्कितः करे मन्त्राभिचारकुशली दैर्ध्ये चैव शताङ्गुलः ५ मुखदैर्घ्यसमं मध्यं तस्य विज्ञैः प्रकीर्तितम् तुल्यस्तुलासहस्रेण रुचको द्विजपुङ्गव ६ भुनक्ति विन्ध्यसह्याद्रिप्रदेशं सप्ततिं समाः शस्त्रेण वह्निना वापि स प्रयाति सुरालयम् ७». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'चोरनायकः' (leader of robbers) and 'क्रूरोभर्ता' (stern, cruel) are read as in the e-text",
+        "'मुखदैर्घ्यसमं मध्यं' (the middle equal to the length of the face) is read loosely",
+        "'तुल्यस्तुलासहस्रेण' (equal to a thousand tulas) is read as a weight"
+      ],
+      "translationEn": "Long-faced, very energetic, of clear complexion and great strength, with fine eyebrows and dark hair, of good taste and fond of battle; red-dark in colour, a destroyer of enemies, knowing mantras, a leader of robbers, stern, a protector of men, thin in the legs, a worshipper of the twice-born; marked on the hand with a lute, a thunderbolt, a bow, a noose, a bull and a wheel, skilled in mantras and rites, a hundred finger-breadths tall; his middle equal to the length of his face, equal to a thousand tulas in weight: such is Ruchaka. He rules the Vindhya and Sahya mountain regions for seventy years and goes to the world of the gods by a weapon or by fire.",
+      "translationShownEn": "Very energetic, great in strength, of clear complexion, a conqueror of enemies, knowing mantras, a protector of men, skilled in rites: such is Ruchaka.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'ruchaka' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Mars in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.3-7). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Tightened (editorial, frequency gate): the gate is 'strong' (rules/yogas.ts strongYogaGraha): the forming graha is not combust, not in the 6th, 8th or 12th, not debilitated unless classically cancelled, and at or above its Shadbala minimum (ADR 0013). Reason: the union of the personality yoga rules, measured on the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts), must stay at or under 30%; the verse reads strength as own or exalted sign in a kendra and names no further condition, so the gate is the editorial reading of 'strong' (75.1-2 says the graha is strong, balavan). Missing strength facts make the rule insufficient, never a guess. Found in 3.5% to 7.6% of the real-sky sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Mars (D1).",
+  "noteEn": "Parashara describes Ruchaka as energetic and strong, a protector of others. It forms when Mars stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.ruchaka/positive-1",
+    "V3/rules/personality.yoga.ruchaka/negative-1",
+    "V3/rules/personality.yoga.ruchaka/boundary-1",
+    "V3/rules/personality.yoga.ruchaka/boundary-2",
+    "V3/rules/personality.yoga.ruchaka/boundary-3",
+    "V3/rules/personality.yoga.ruchaka/negative-gate"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

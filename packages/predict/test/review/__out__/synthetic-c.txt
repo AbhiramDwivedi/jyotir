@@ -4,7 +4,7 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Personality and constitution: Too little to judge yet
 
-What this means for you: Your mind tends to be settled and contented. You recover your spirits well after a setback, and people find you easy to be with. You also tend to know your own mind and to take the lead. Depending on your exact birth time, your feelings tend to be steady and sincere. You stay true to the people you care for, and they tend to know it. Worry may wear on you more than the work itself, and your spirits may need looking after. Quiet time and steady habits tend to help. Without your birth time only part of this can be read, mostly from the day and season of your birth. Take it as a partial guide to your temperament rather than a full reading of your constitution. Even a rough birth time brings the full reading, which rests on the hour you were born.
+What this means for you: Your mind tends to be settled and contented. You recover your spirits well after a setback, and people find you easy to be with. You also tend to know your own mind and to take the lead. Depending on your exact birth time, your feelings tend to be steady and sincere. You stay true to the people you care for, and they tend to know it. Your health and spirits have something protecting them, so setbacks tend to pass lightly. Sound advice tends to be close at hand when you need it. Without your birth time only part of this can be read, mostly from the day and season of your birth. Take it as a partial guide to your temperament rather than a full reading of your constitution. Even a rough birth time brings the full reading, which rests on the hour you were born.
 
 ▸ Why we say this
 Overall: Not enough data.
@@ -21,12 +21,15 @@ The findings counted from the lagna need the birth time, so they are not shown.
 #### Moon sign, read as a second lagna: Favourable
 - Jupiter aspects your Moon sign. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
 
-#### Lord of the Moon sign, read as a second lagna: Challenging
-- Venus, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.
-- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+#### Lord of the Moon sign, read as a second lagna: Favourable
+- Venus, lord of the first house counted from your Moon, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.
+- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1).
 - Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Venus, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis. (outweighed by the cancellation of Venus's debilitation)
 
 #### Combinations, read as a second lagna: Counted elsewhere
+- Depending on your exact birth time, the Moon stands without a planet beside it, but a planet stands in an angle from the Moon. Popular tradition takes this as relief from Kemadruma, though Parashara states none (BPHS chapter 37), so the difficulty no longer counts here but is not a strength either.
+- Depending on your exact birth time, no planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it. Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37). (outweighed by the relief of an unsupported Moon by a planet in an angle from it)
 - Venus also rules your Moon sign, so it is read under "Lord of the Moon sign, read as a second lagna" and not counted again here.
 
 ## Career and standing: Too little to judge yet
@@ -115,7 +118,7 @@ No periods for wealth are read without the birth time: the second and eleventh h
 
 ## Health: Too little to judge yet
 
-What this means for you: Your vigour and drive have good support. You tend to have a good store of energy and to carry yourself with confidence, and you can keep going when others flag. You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down. Your spirits may need more care. Worry may tire you more than the work itself. Quiet time and steady habits tend to help. Without your birth time only part of your health can be read, mostly from the parts of your chart that do not depend on the hour of birth. Take what is said here as a partial guide, not a full reading. Even a rough birth time brings the full reading and its times.
+What this means for you: Your vigour and drive have good support. You tend to have a good store of energy and to carry yourself with confidence, and you can keep going when others flag. You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down. You tend to feel settled and in good humour. Your mood stays even through the ordinary ups and downs of life. Without your birth time only part of your health can be read, mostly from the parts of your chart that do not depend on the hour of birth. Take what is said here as a partial guide, not a full reading. Even a rough birth time brings the full reading and its times.
 
 A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
 
@@ -135,10 +138,11 @@ The findings counted from the lagna need the birth time, so they are not shown.
 #### Moon sign, read as a second lagna: Favourable
 - Jupiter aspects your Moon sign. A benefic's aspect there, Parashara says, brings bodily comfort and health (BPHS 12.4).
 
-#### Lord of the Moon sign, read as a second lagna: Challenging
-- Venus, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis.
-- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+#### Lord of the Moon sign, read as a second lagna: Favourable
+- Venus, lord of the first house counted from your Moon, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the body, though it is not a strength either.
+- Venus, lord of your Moon sign, sits in the fifth house from it, a trikona, one of the houses of fortune. Parashara says this always gives bodily comfort (BPHS 12.1).
 - Venus, lord of your Moon sign, shares a sign with Saturn, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Venus, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis. (outweighed by the cancellation of Venus's debilitation)
 
 #### The Sun, karaka of bodily vigour, in the birth chart: Favourable
 - The Sun, karaka (significator) of the self and of bodily vigour, is in its moolatrikona. By the same grading of Varahamihira, it gives three-quarters of its good (Brihat Jataka 20.11).
@@ -189,7 +193,7 @@ No periods for learning are read without the birth time: the fifth house and its
 
 ## Marriage: Too little to judge yet
 
-What this means for you: Affection may be harder to show, or to receive, than you would like. Small, regular gestures of care tend to help more than grand ones. Depending on your exact birth time, you may feel unsettled in close partnership at times, even when nothing is wrong. A gentle word at the right moment tends to go a long way. Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here comes from the parts of your chart that do not depend on the hour. Even a rough birth time brings the full reading and its times.
+What this means for you: Depending on your exact birth time, you may feel unsettled in close partnership at times, even when nothing is wrong. Feeling understood by a partner may matter more to you than the words themselves. A gentle word at the right moment tends to go a long way. Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here comes from the parts of your chart that do not depend on the hour. Even a rough birth time brings the full reading and its times.
 
 When:
 Times for marriage matters need your birth time, so none are listed.
@@ -201,8 +205,9 @@ Without a birth time the lagna cannot be fixed, and Parashara counts the house o
 
 The findings counted from the lagna or read in the navamsa need the birth time, so they are not shown.
 
-#### Venus, karaka of marriage, in the birth chart: Challenging
-- Venus, the karaka (significator) of marriage, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka takes some ease from married life.
+#### Venus, karaka of marriage, in the birth chart: No deciding finding
+- Venus, a karaka (significator) of marriage, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.
+- Venus, the karaka (significator) of marriage, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka takes some ease from married life. (outweighed by the cancellation of Venus's debilitation)
 
 #### Lord of the seventh, from the Moon: Challenging
 - Depending on your exact birth time, Mars, lord of the seventh house counted from your Moon, is in its sign of debilitation. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
@@ -274,4 +279,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r14; as of 2026-10-20.
+Content en@0.4.1-r15; as of 2026-10-20.

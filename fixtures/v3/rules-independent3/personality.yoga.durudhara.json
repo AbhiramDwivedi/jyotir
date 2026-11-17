@@ -1,0 +1,126 @@
+{
+  "rule": "personality.yoga.durudhara@1",
+  "verse": "BPHS 37.7; 37.10",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.durudhara/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7: Moon Aries; Mars in the 2nd (Taurus) and Venus in the 12th (Pisces), neither combust nor debilitated.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F02"
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.durudhara/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7: a graha in the 2nd from the Moon only (Mars Taurus), the 12th empty: Sunapha, not Durudhara.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.durudhara/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7 excludes the Sun: Mars in the 2nd (Taurus) and only the Sun in the 12th (Pisces).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Libra 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.durudhara/boundary-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Record gate: forming graha combust. Mercury in the 2nd (Taurus 16) with the Sun in Taurus 10 (6 degrees apart) and Venus in the 12th.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Aries 12",
+          "Mars": "Libra 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.durudhara/boundary-3",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Record gate: debilitated forming graha. Moon Gemini, Mars in Cancer (2nd, debilitated), Jupiter in Taurus (12th). Aries lagna; the lord of Cancer is the Moon itself (Gemini is the 3rd from Aries, and the Moon is not counted from itself) and Saturn, lord of Capricorn, is in Leo (not a kendra from lagna or Moon): the debilitation stands.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Taurus 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

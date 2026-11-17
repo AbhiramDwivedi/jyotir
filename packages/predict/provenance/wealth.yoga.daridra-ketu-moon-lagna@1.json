@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.daridra-ketu-moon-lagna@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": ["lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3226-3227",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "4"
+      },
+      "verseSa": "लग्नेन्दू केतुसंयुक्तौ लग्नपे निधनं गते मारकेशयुते दृष्टे जातो वै निर्धनो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 3226-3227): «लग्नेन्दू केतुसंयुक्तौ लग्नपे निधनं गते मारकेशयुते दृष्टे जातो वै निर्धनो भवेत् ४». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'लग्नेन्दू' is read as the Moon in the lagna",
+        "'मारकेश' is read as the lord of the 2nd or the 7th house, as the yoga catalog does"
+      ],
+      "translationEn": "With the lagna and the Moon joined with Ketu, and the lagna lord gone to the 8th, joined or aspected by a maraka lord, one is born poor.",
+      "translationShownEn": "With the lagna and the Moon joined with Ketu, and the lagna lord in the 8th, joined or aspected by the lord of the 2nd or the 7th, one is born poor.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'daridra-ketu-moon-lagna' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): the Moon and Ketu in the lagna, the lagna lord in the 8th, joined or aspected by a different lord of the 2nd or 7th (BPHS 42.4). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the Moon and Ketu are in the lagna, the lagna lord is in the eighth house, and the lord of the second or seventh house joins or aspects it. We count it as a leaning toward money being tight, not as a fixed result.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/positive-1",
+    "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/negative-1",
+    "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/boundary-1",
+    "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/boundary-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "rule": "wealth.yoga.dhana-yoga@1",
+  "verse": "BPHS 11.3; 11.12 (the lords of the 9th and 5th, with the grahas joined)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.dhana-yoga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Dhana yoga: Aries lagna; Venus (2nd lord) in Cancer with Jupiter (9th lord), exalted there.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.dhana-yoga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus (2nd lord) in Taurus, Jupiter (9th lord) in Cancer: not in one sign.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.dhana-yoga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "One graha holding both lordships is not a yoga with itself: Taurus lagna; Mercury owns the 2nd and the 5th and stands alone in Gemini.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Libra 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Cancer 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.dhana-yoga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate: the same Venus-Jupiter conjunction, but Jupiter is below its Shadbala minimum.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": ["Jupiter"]
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "rule": "health.yoga.harsha@1",
+  "verse": "Phaladeepika ch. 6 (harsha yoga)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Harsha: Aries lagna, the 6th lord Mercury in the 8th (Scorpio), alone, not combust (Sun in Leo), not debilitated.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Harsha: the 6th lord Mercury in the 6th (Virgo), its own and exalted sign, alone.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Sagittarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Harsha is the 6th lord in a dusthana (6, 8, 12): Mercury in Libra, the 7th, is outside it.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The record tightens the verse: no natural malefic with the 6th lord. Mercury in Scorpio (8th) with Mars: not read as harsha.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The record tightens the verse: the 6th lord must not be combust. Mercury in Scorpio 16 with the Sun in Scorpio 10 (6 degrees).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The record tightens the verse: not debilitated unless cancelled (PD 7.26). Mercury in Pisces (12th, its debilitation); Jupiter, lord of Pisces, is in Sagittarius (9th, not a kendra) and the exaltation-sign lord is Mercury itself, so the debilitation stands.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Pisces 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/health.yoga.harsha/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The record tightens the verse: Shadbala minimum required. Mercury in Scorpio, alone, but below its Shadbala minimum.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": ["Mercury"]
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

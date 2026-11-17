@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-12-exchange@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "2"
+      },
+      "verseSa": "लग्नेशे च व्ययस्थाने व्ययेशे लग्नमागते मारकेशयुते दृष्टे निर्धनो जायते नरः ॥",
+      "translationShownEn": "With the lagna lord in the 12th and the 12th lord in the lagna, joined or aspected by the lord of the 2nd or the 7th, the man is born poor.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lagna lord stands in the twelfth house and the twelfth lord in the lagna, and the lord of the second or seventh house joins or aspects one of them. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

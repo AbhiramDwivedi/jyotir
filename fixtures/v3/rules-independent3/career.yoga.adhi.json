@@ -1,0 +1,131 @@
+{
+  "rule": "career.yoga.adhi@1",
+  "verse": "BPHS 37.5; Phaladeepika 6.42",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.adhi/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 37.5: benefics (Mercury, Jupiter, Venus) in the 6th, 7th and 8th from the Moon. Moon Aries; Mercury Virgo (6th), Jupiter Libra (7th), Venus Scorpio (8th). Lagna Gemini.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Libra 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Pisces 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.adhi/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 37.5: only Mercury (6th) and Jupiter (7th) from the Moon; Venus in Cancer (4th from Moon, 2nd from lagna) is outside 6-7-8 both ways. Lagna Gemini (6-7-8 from lagna is Scorpio, Sagittarius, Capricorn: empty).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Libra 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Pisces 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.adhi/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 37.5: one house outside the range. Moon Aries; Mercury Virgo (6th), Venus Libra (7th), Jupiter Sagittarius (9th, one past the 8th). Not all three benefics in 6-7-8. Lagna Gemini (Sagittarius is the 7th from the lagna but the others are not in 6-7-8 from it).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Pisces 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.adhi/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 6.42 (benefics in 6th, 7th, 8th from the lagna) and the career relevance gate: lagna Aries, Jupiter Virgo (6th) casts its 5th aspect on Capricorn (the 10th), Venus Libra (7th), Mercury Scorpio (8th); Moon in Cancer (6-7-8 from it is Sagittarius, Capricorn, Aquarius: empty, so no Moon-based adhi).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 20",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.adhi/negative-gate-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Career relevance gate: the benefics Mercury Virgo, Venus Libra, Jupiter Scorpio from the lagna Aries do not own, occupy or aspect the 10th (Capricorn): Mercury and Venus aspect Pisces and Aries, Jupiter Taurus, Cancer and Pisces. The yoga is formed but cut. (was positive-2 before the editorial gates.) Phaladeepika 6.42 (benefics in 6th, 7th, 8th from the lagna): lagna Aries, Mercury Virgo (6th), Venus Libra (7th), Jupiter Scorpio (8th); Moon in Cancer (so Moon-based adhi does not apply: Mercury Virgo is the 3rd from it).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 20",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Scorpio 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Gemini 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

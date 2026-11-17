@@ -40,7 +40,7 @@
     {
       "id": "rule.marriage.bhavesh.7th-lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your navamsa}}, {frame, select, D9 {is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}} there, in the navamsa} other {is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}}}. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).",
-      "impact": "{again, select, more {{frame, select, moon {Feelings in the partnership may also run unsettled at times, and a gentle word at the right moment tends to go a long way.} D9 {This may show more as the years go on, and steady care tends to help.} other {Daily life together may also need more care, and small kindnesses tend to steady it.}}} other {{frame, select, moon {You may feel unsettled in close partnership at times, even when nothing is wrong. A gentle word at the right moment tends to go a long way.} D9 {Married life may need more care as the years go on. Small kindnesses, kept up, tend to steady it.} other {Married life may ask for more patience and support from both of you. Kindness in small daily things tends to steady it.}}}}",
+      "impact": "{again, select, more {{frame, select, moon {Feelings in the partnership may also run unsettled at times, and a gentle word at the right moment tends to go a long way.} D9 {This may show more as the years go on, and steady care tends to help.} other {Daily life together may also need more care, and small kindnesses tend to steady it.}}} other {{frame, select, moon {You may feel unsettled in close partnership at times, even when nothing is wrong. Feeling understood by a partner may matter more to you than the words themselves. A gentle word at the right moment tends to go a long way.} D9 {Married life may need more care as the years go on. Small kindnesses, kept up, tend to steady it.} other {Married life may ask for more patience and support from both of you. Kindness in small daily things tends to steady it.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-debilitated-or-enemy@1", "verse:BPHS 18.5"]
     },
@@ -377,6 +377,148 @@
       "text": "{lord}'s combustion",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-combust@1"]
+    },
+    {
+      "id": "rule.personality.bhavesh.lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the first house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.",
+      "impact": "An early lack of confidence is likely to give way to steadiness. Setbacks in your youth tend to shape rather than limit you, and others come to see the strength you grew into.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.personality.karaka.sun-or-moon-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of the self, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.",
+      "impact": "An early lack of confidence is likely to give way to steadiness. Setbacks in your youth tend to shape rather than limit you, and others come to see the strength you grew into.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.personality.bhavesh.lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.personality.karaka.sun-or-moon-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.marriage.bhavesh.7th-lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.",
+      "impact": "Early difficulty in finding or settling with a partner is likely to ease. Delays tend to be followed by a steadier bond, and patience in married life tends to be repaid.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.marriage.karaka.venus-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of marriage, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.",
+      "impact": "Early difficulty in finding or settling with a partner is likely to ease. Delays tend to be followed by a steadier bond, and patience in married life tends to be repaid.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.venus-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.marriage.bhavesh.7th-lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.marriage.karaka.venus-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.venus-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.personality.yoga.ruchaka@1",
+      "text": "Mars stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Ruchaka, one of five great-person combinations, and describes someone energetic and strong who protects others (BPHS chapter 75).",
+      "impact": "You carry a natural vigour and the courage to act when others hold back. People tend to look to you for protection and leadership, and steady resolve is part of how you are seen.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.ruchaka@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.bhadra@1",
+      "text": "Mercury stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Bhadra, one of five great-person combinations, and describes someone wise and learned (BPHS chapter 75).",
+      "impact": "A quick, clear mind is a mark of your character. You tend to learn easily, speak with good sense and win people over by how well you reason and explain.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.bhadra@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.hamsa@1",
+      "text": "Jupiter stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Hamsa, one of five great-person combinations, and describes someone wise, fair-spoken and happy (BPHS chapter 75).",
+      "impact": "People tend to see in you a calm and generous nature. Good judgement and goodwill come naturally to you, and others are inclined to trust your counsel.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.hamsa@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.malavya@1",
+      "text": "Venus stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Malavya, one of five great-person combinations, and describes someone graceful, who enjoys comfort and lives well (BPHS chapter 75).",
+      "impact": "You tend to have a pleasing presence and a taste for beauty and comfort. Warmth and charm come easily to you, and people are drawn to your company.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.malavya@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.shasha@1",
+      "text": "Saturn stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Shasha, one of five great-person combinations, and describes someone brave, shrewd and able to command (BPHS chapter 75).",
+      "impact": "You tend to be disciplined, self-reliant and hard to shake. Others see an unhurried strength in you, and you do your best work when given real responsibility.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.shasha@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.durudhara@1",
+      "text": "Planets other than the Sun stand in the second and the twelfth house from your Moon, on both sides of it. Parashara calls this Durudhara and says one so born enjoys comforts, is generous and has good helpers (BPHS chapter 37).",
+      "impact": "Your inner life feels well supported, and you tend to be generous with what you have. Comfort and good help are likely to gather around you, and you carry yourself with ease.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.durudhara@1", "verse:BPHS 37.7"]
+    },
+    {
+      "id": "rule.personality.yoga.kemadruma@1",
+      "text": "No planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it. Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37).",
+      "impact": "You may feel more on your own than others around you, and your moods may run without much outside support. You tend to do better when you build friendships and a few steady routines, and you may need to ask for help sooner.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma@1", "verse:BPHS 37.11-12"]
+    },
+    {
+      "id": "rule.personality.yoga.kemadruma-cancelled@1",
+      "text": "The Moon stands without a planet beside it, but a planet stands in an angle from the Moon. Popular tradition takes this as relief from Kemadruma, though Parashara states none (BPHS chapter 37), so the difficulty no longer counts here but is not a strength either.",
+      "impact": "The feeling of standing alone is eased by what supports you. Friends and family tend to give you the footing you need.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma-cancelled@1", "verse:BPHS 37.11-12"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya@1",
+      "text": "Four or more planets stand together in one sign of your chart. Parashara says this points to renunciation and names the kind by the strongest of them (BPHS chapter 79).",
+      "impact": "Part of you may look beyond ordinary ambitions toward a simpler or more inward life. This is a leaning in how you see things, and it tends to show more in some seasons than in others.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya@1", "verse:BPHS 79.2-4"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-janma-lord@1",
+      "text": "The lord of your Moon sign is aspected by no planet but Saturn. Parashara says this points to renunciation, according to the strength of the two (BPHS chapter 79).",
+      "impact": "You may feel a pull toward solitude, study or a quieter way of living. It is a leaning rather than a plan, and it tends to grow stronger as you mature.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-janma-lord@1", "verse:BPHS 79.6-7"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-tirthakrit@1",
+      "text": "Jupiter stands in your ninth house and Saturn aspects the Moon, Jupiter and your lagna. Parashara says one so born may found or lead a spiritual path (BPHS chapter 79).",
+      "impact": "You may feel drawn to questions of meaning and to guiding others in how they live. It is a leaning in your outlook, and it tends to take shape through study and long reflection.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-tirthakrit@1", "verse:BPHS 79.14"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-diksita-raja@1",
+      "text": "Saturn stands alone in your ninth house, aspected by no planet. Parashara says this gives a person who takes up renunciation by formal initiation (BPHS chapter 79).",
+      "impact": "You may be drawn to a disciplined, inward path and to commitments taken up with full seriousness. It is a leaning in your outlook rather than a fixed course.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-diksita-raja@1", "verse:BPHS 79.15"]
+    },
+    {
+      "id": "cause.personality.yoga.kemadruma-cancelled@1",
+      "text": "the relief of an unsupported Moon by a planet in an angle from it",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma-cancelled@1"]
     }
   ]
 }

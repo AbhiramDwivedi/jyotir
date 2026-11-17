@@ -89,7 +89,8 @@ describe('BPHS 42.2: lagna lord and 12th lord exchanged, with a 2nd or 7th lord'
     const f = detectDaridra(view('Aries 1', planets)).find(
       (x) => x.id === 'daridra-lagna-12-exchange',
     );
-    expect(f?.grahas).toEqual(['Mars', 'Jupiter']);
+    // The maraka lord the verse names (Venus) is a forming graha too, as in 42.7.
+    expect(f?.grahas).toEqual(['Mars', 'Jupiter', 'Venus']);
     expect(f?.via).toContain('Venus, lord of the 2nd or 7th, joins Mars');
   });
   it('near miss: Venus in Capricorn neither joins nor aspects either lord', () => {

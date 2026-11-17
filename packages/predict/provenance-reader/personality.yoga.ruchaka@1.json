@@ -1,0 +1,31 @@
+{
+  "rule": "personality.yoga.ruchaka@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "3-7"
+      },
+      "verseSa": "दीर्घाननो महोत्साहो स्वच्छकान्तिर्महाबलः चारुभ्रूर्नीलकेशश्च सुरुचिश्च रणप्रियः ॥ रक्तश्यामोऽरिहन्ता च मन्त्रविच्चोरनायकः क्रूरोभर्ता मनुष्याणां क्षामाऽङ्घ्रिर्द्विजपूजकः ॥ वीणावज्रधनुःपाशवृषचक्राङ्कितः करे मन्त्राभिचारकुशली दैर्ध्ये चैव शताङ्गुलः ॥ मुखदैर्घ्यसमं मध्यं तस्य विज्ञैः प्रकीर्तितम् तुल्यस्तुलासहस्रेण रुचको द्विजपुङ्गव ॥ भुनक्ति विन्ध्यसह्याद्रिप्रदेशं सप्ततिं समाः शस्त्रेण वह्निना वापि स प्रयाति सुरालयम् ॥",
+      "translationShownEn": "Very energetic, great in strength, of clear complexion, a conqueror of enemies, knowing mantras, a protector of men, skilled in rites: such is Ruchaka.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara describes Ruchaka as energetic and strong, a protector of others. It forms when Mars stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "review": {
+    "status": "draft"
+  }
+}

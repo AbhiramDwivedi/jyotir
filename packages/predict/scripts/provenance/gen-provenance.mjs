@@ -46,6 +46,23 @@ function shownOf(key, own) {
 function source(key, own) {
   const v = VERSES[key];
   if (!v) throw new Error(`unknown verse ${key}`);
+  if (v.verse === 'NOT LOCATED')
+    return {
+      text: v.src.text,
+      edition: null,
+      etext: {
+        url: v.src.url,
+        commit: v.src.commit,
+        licence: v.src.licence,
+        retrieved: v.retrieved ?? RETRIEVED,
+      },
+      locator: { scheme: v.src.scheme, chapter: v.chapter, verse: v.verse, searched: v.searched },
+      verseSa: null,
+      normalisation: v.normalisation,
+      uncertainReadings: v.uncertain,
+      translationEn: null,
+      ...shownOf(key, own),
+    };
   return {
     text: v.src.text,
     edition: null,
@@ -58,7 +75,11 @@ function source(key, own) {
     },
     locator: { scheme: v.src.scheme, chapter: v.chapter, verse: v.verse },
     verseSa: v.sa,
-    normalisation: `E-text verbatim (lines ${v.lines}): «${v.verbatim}». ${v.normalisation}`,
+    // A verse not read from the e-text (PD 7.26) has no lines or verbatim to quote.
+    normalisation:
+      v.verbatim === undefined
+        ? v.normalisation
+        : `E-text verbatim (lines ${v.lines}): «${v.verbatim}». ${v.normalisation}`,
     uncertainReadings: v.uncertain,
     translationEn: v.en,
     ...shownOf(key, own),

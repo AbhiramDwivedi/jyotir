@@ -1,0 +1,82 @@
+{
+  "rule": "children.bhavesh.5th-lord-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Libra lagna, the 5th lord Saturn debilitated in Aries; its dispositor Mars (Leo) is 7th from the Moon and Venus, lord of its exaltation sign Libra, is 10th from the Moon (Scorpio).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aries 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: Saturn debilitated in Aries, Mars in Virgo (12th from the lagna, 8th from the Moon) and Venus in Sagittarius (3rd, 11th): no kendra, the debilitation stands.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aries 5",
+          "Mars": "Virgo 10",
+          "Venus": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Only debilitation is cancelled: Saturn in Leo (the Sun, its enemy, owns it) with Mars and Venus in kendras from the Moon gives no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Leo 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 5th from the Moon (Aquarius) is Gemini, lord Mercury, debilitated in Pisces; its dispositor Jupiter in Taurus is the 4th from the Moon.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Pisces 5",
+          "Jupiter": "Taurus 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

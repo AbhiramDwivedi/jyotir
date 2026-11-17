@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.yogakaraka-strong@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2664-2665",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "13"
+      },
+      "verseSa": "कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते । केन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः ॥",
+      "normalisation": "E-text verbatim (lines 2664-2665): «कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते केन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "When one graha is the lord of a trikona and also of a kendra, it is a yogakaraka, and especially so when it stands in a kendra or a trikona.",
+      "translationShownEn": "When one graha is the lord of a trikona and also of a kendra, it is a yogakaraka, and especially so when it stands in a kendra or a trikona."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2673-2674",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "17"
+      },
+      "verseSa": "यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ । नाथेनान्यतरेणाढ्यौ दृष्टौ वा योगकारकौ ॥",
+      "normalisation": "E-text verbatim (lines 2673-2674): «यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ नाथेनान्यतरेणाढ्यौ दृष्टौ वा योगकारकौ». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'नाथेनान्यतरेण' is read as 'the lord of the other kind of house' (a trikona lord for a node in a kendra, a kendra lord for a node in a trikona), as the yogas section reads it"
+      ],
+      "translationEn": "If Rahu and Ketu stand in a kendra or a trikona, joined or aspected by the lord of one (the other kind of house), they act as yogakarakas.",
+      "translationShownEn": "If Rahu and Ketu stand in a kendra or a trikona, joined or aspected by the lord of one (the other kind of house), they act as yogakarakas."
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. BPHS 34.13 (one graha owning a kendra and a trikona; catalog id yogakaraka) and 34.17 (Rahu or Ketu in a kendra or trikona joined or aspected by the lord of the other kind; catalog id node-yogakaraka). Strength gate (handoff decision 4, rules/yogas.ts strongYogaGraha): every forming graha is not combust, not in the 6th, 8th or 12th from the lagna, not debilitated unless classically cancelled (PD 7.26) and at or above its Shadbala minimum (ADR 0013); missing strength facts make the rule insufficient (TIME_UNKNOWN or FACT_NOT_COMPUTED), never a guess. For the node case the forming grahas are the node and the linked lord. Tightened further (the gate alone found the finding in 33% of the sample, 51% ungated): the yogakaraka, or for a node the linked lord, must stand in a kendra or trikona (34.13 'viśeṣād': especially so there; a node stands in one by the finding itself) and in its own, moolatrikona or exalted sign (BJ 20.11); editorial; 13.3% of the sample.  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara calls a planet that rules both an angle and a trine a bringer of success, most of all when it stands in an angle or trine, and he says the same of Rahu or Ketu when linked to such a lord. It is counted here only when the planet is strong, stands in an angle or trine and is in its own or exalted sign.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.yogakaraka-strong/positive-1",
+    "V3/rules/career.yoga.yogakaraka-strong/positive-2",
+    "V3/rules/career.yoga.yogakaraka-strong/negative-1",
+    "V3/rules/career.yoga.yogakaraka-strong/boundary-1",
+    "V3/rules/career.yoga.yogakaraka-strong/boundary-2",
+    "V3/rules/career.yoga.yogakaraka-strong/boundary-3",
+    "V3/rules/career.yoga.yogakaraka-strong/negative-tenth"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

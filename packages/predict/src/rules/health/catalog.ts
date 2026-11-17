@@ -17,6 +17,7 @@
  */
 import type { BaseFact, Graha, NonEmpty } from '@jyotir/engine';
 import type { Rule } from '../../types.js';
+import { insufficient } from '../../types.js';
 import {
   DIGNIFIED,
   ILL_PLACED,
@@ -29,10 +30,13 @@ import {
   isInsufficientLord,
   lordOf,
   maleficTo,
+  neechaBhangaException,
   occupantsOf,
   single,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { yogaReadingRule } from '../yoga-readings.js';
+import { classicalNeechaBhanga } from '../yogas.js';
 import {
   beneficAspects1st,
   beneficIn1st,
@@ -40,6 +44,7 @@ import {
   lagnaLordDebilitatedOrEnemy,
   lagnaLordInDusthana,
   lagnaLordInKendraOrTrikona,
+  lagnaLordNeechaBhanga,
   lagnaLordOwnOrExalted,
   lagnaLordWithMalefic,
   maleficAspects1stWithoutBenefic,
@@ -140,6 +145,16 @@ export const LORD_DEBILITATED_OR_ENEMY = lagnaLordDebilitatedOrEnemy({
   domain: 'health',
   provenanceRef: draftRef('health.bhavesh.lord-debilitated-or-enemy', 'BPHS', '12.2'),
 });
+
+/** PD 7.26 (twin of personality.bhavesh.lord-neecha-bhanga): the lagna lord's debilitation cancelled. */
+export const LORD_NEECHA_BHANGA = lagnaLordNeechaBhanga(
+  {
+    id: 'health.bhavesh.lord-neecha-bhanga',
+    domain: 'health',
+    provenanceRef: draftRef('health.bhavesh.lord-neecha-bhanga', 'PD', '7.26'),
+  },
+  LORD_DEBILITATED_OR_ENEMY,
+);
 
 /** BPHS 12.2 'lagnapo 'staṅgataḥ': the lagna lord combust; exception over lord-own-or-exalted. */
 export const LORD_COMBUST = lagnaLordCombust(
@@ -347,6 +362,43 @@ export const MALEFIC_6TH_LORD_SATURN_RAHU: Rule = {
   },
 };
 
+/** PD 7.26: the Sun's debilitation cancelled; exception over karaka.sun-debilitated-or-enemy. */
+export const SUN_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'health.karaka.sun-neecha-bhanga',
+  target: SUN_DEBILITATED_OR_ENEMY,
+});
+
+/**
+ * Phaladipika ch. 6, Harsha yoga: the lord of the 6th in the 6th, 8th or 12th, read as strength
+ * against disease and rivals. Tightened (the plain finding holds in 25% of the ADR 0027 sample):
+ * the lord must not be combust, not debilitated without a classical cancellation, must meet its
+ * Shadbala minimum, and must have no natural malefic with it. Lagna frame only.
+ */
+export const HARSHA: Rule = yogaReadingRule({
+  id: 'health.yoga.harsha',
+  domain: 'health',
+  ids: ['harsha'],
+  direction: 'supports',
+  provenanceRef: draftRef('health.yoga.harsha', 'PD', '6.NOT LOCATED'),
+  gate: (facts, f) => {
+    const lord = f.grahas[0];
+    if (lord === undefined) return false;
+    if (facts.planet(lord).combust) return false;
+    if (
+      facts.planet(lord).dignity === 'debilitated' &&
+      classicalNeechaBhanga(facts, lord) === undefined
+    )
+      return false;
+    if (companyOf(facts, 'lagna', lord).some((g) => maleficTo(facts, g, lord))) return false;
+    const sb = facts.shadbala(lord);
+    if (sb === undefined)
+      return insufficient(facts.timeKnown ? 'FACT_NOT_COMPUTED' : 'TIME_UNKNOWN', [
+        'strength.shadbala',
+      ]);
+    return sb.meetsMinimum;
+  },
+});
+
 export const HEALTH_RULES: readonly Rule[] = [
   BENEFIC_IN_1ST,
   BENEFIC_ASPECTS_1ST,
@@ -354,6 +406,7 @@ export const HEALTH_RULES: readonly Rule[] = [
   MALEFIC_JOINS_OR_ASPECTS_1ST,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED_OR_ENEMY,
+  LORD_NEECHA_BHANGA,
   LORD_COMBUST,
   LORD_IN_KENDRA_OR_TRIKONA,
   LORD_IN_DUSTHANA,
@@ -361,6 +414,8 @@ export const HEALTH_RULES: readonly Rule[] = [
   LORD_MOVABLE_BENEFIC_ASPECT,
   SUN_DIGNIFIED,
   SUN_DEBILITATED_OR_ENEMY,
+  SUN_NEECHA_BHANGA,
   BENEFICS_IN_KENDRA_TRIKONA,
   MALEFIC_6TH_LORD_SATURN_RAHU,
+  HARSHA,
 ];

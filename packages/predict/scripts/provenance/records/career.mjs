@@ -1,5 +1,5 @@
 /** The career provenance records (see ../records.mjs). Table: docs/spec/decision-tables.md section 11. */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, MOON_FRAME, ASSOC } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, MOON_FRAME, ASSOC, neechaBhangaRecord } from './shared.mjs';
 
 const D10_FRAME =
   'The D10 frame is an interpretation of BPHS 7.3 (daśāṃśe mahat phalam, "in the daśāṃśa, the great result"; BPHS 6.13 gives how the D10 signs are counted): the text does not say career, and no D10 judging rules are located (OQ-DT-16). The same house, lord and occupants are read in the D10 chart.';
@@ -297,4 +297,31 @@ export const RECORDS = [
     interpretation:
       "Timing, not a table input. An MD or AD of a career kāraka activates career: the Sun, Mercury, Jupiter and Saturn (Phaladeepika 15.17, draft; BPHS 32.34 names Mercury alone for the 10th, and 70.2b gives Mercury 'vāṇijyakarma vṛttiś ca', trade, work and livelihood). With four kārakas, four of the nine period lords activate career whatever the chart, so a line whose lord is only a kāraka (it neither owns nor occupies the 10th) is labelled 'kāraka period only', ranking the kāraka below the house and its lord (decision-tables.md section 10.2, OQ-DT-12). Direction: the same leans as career.bhava.dasha-of-10th-lord-or-occupant@1 (48.9, 48.17b-18a, BJ 20.11 for lack of strength), computed per period lord. The four kārakas are an owner decision on Phaladeepika 15.17 (decision-tables.md section 11.6), at review status draft (OQ-DT-16).",
   },
+  neechaBhangaRecord({
+    rule: 'career.bhavesh.10th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'career.bhavesh.10th-lord-debilitated@1',
+    subject: 'the lord of the 10th',
+    who: 'the tenth lord',
+    what: 'your work',
+  }),
+  neechaBhangaRecord({
+    rule: 'career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1',
+    family: 'yoga',
+    frames: ['lagna', 'moon'],
+    target: 'career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1',
+    subject: 'the lord of the 10th (the debilitated lord of BPHS 21.18)',
+    who: 'the tenth lord',
+    what: 'your work',
+  }),
+  neechaBhangaRecord({
+    rule: 'career.karaka.neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'career.karaka.debilitated-or-enemy@1',
+    subject: 'a career kāraka (the Sun, Mercury, Jupiter or Saturn)',
+    who: 'a planet that signifies work',
+    what: 'your work',
+  }),
 ];

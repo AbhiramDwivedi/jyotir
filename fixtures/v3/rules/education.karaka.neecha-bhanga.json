@@ -1,0 +1,66 @@
+{
+  "rule": "education.karaka.neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/education.karaka.neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: the kāraka Mercury debilitated in Pisces; its dispositor Jupiter in Taurus is the 4th from the Moon in Aquarius.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Pisces 5",
+          "Jupiter": "Taurus 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: Mercury in Pisces with Jupiter, both 6th from the lagna and 2nd from the Moon; Mercury is also its own exaltation lord, in no kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Pisces 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/education.karaka.neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Both kārakas debilitated, one cancelled: Mercury in Pisces is cancelled by Jupiter in Capricorn (4th from the lagna); Jupiter in Capricorn is not (Saturn in Gemini, the Moon in Aquarius).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Pisces 5",
+          "Jupiter": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

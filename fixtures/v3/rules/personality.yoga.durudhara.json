@@ -1,0 +1,122 @@
+{
+  "rule": "personality.yoga.durudhara@1",
+  "verse": "BPHS 37.7",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.durudhara/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7: the Moon in Aquarius; Jupiter in Pisces (the 2nd from the Moon) and Mercury in Capricorn (the 12th from it), neither the Sun. Taurus lagna puts Aquarius, Pisces and Capricorn in the 10th, 11th and 9th, so no forming graha stands in the 6th, 8th or 12th (the strong gate); no graha is combust.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Taurus 10",
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7 not met: only the 2nd from the Moon is occupied (Jupiter in Pisces); Mercury is in Leo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "The Sun in the 12th from the Moon does not count: Mercury leaves Capricorn and the Sun takes it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 10",
+          "Sun": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon frame is the lagna frame when the Moon stands in the lagna sign (Aquarius lagna). The strong gate then finds Mercury in Capricorn in the 12th from the lagna, so the yoga is not read there (editorial tightening: forming grahas not in the 6th, 8th or 12th).",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aquarius 10",
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is not in the lagna sign (Libra lagna), so the lagna frame does not repeat it.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Gate 'flanks': one strong graha per side is enough. The positive case with the Sun in Pisces 28 and Venus beside it in Pisces 25: Venus, a third graha on the 2nd side, is combust (3 deg from the Sun, orb 10), but Jupiter (Pisces 15, 13 deg from the Sun, orb 11) on the 2nd side and Mercury on the 12th side stay strong, so the yoga is read.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Taurus 10",
+        "lacksStrength": [],
+        "set": {
+          "Sun": "Pisces 28",
+          "Venus": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/negative-2",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Gate: the yoga of the positive case (Taurus lagna) with Jupiter, the graha on the 2nd side, below its Shadbala minimum: the strong gate (editorial tightening) fails.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Taurus 10",
+        "lacksStrength": ["Jupiter"]
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

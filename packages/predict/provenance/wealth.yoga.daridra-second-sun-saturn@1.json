@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.daridra-second-sun-saturn@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": ["lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3257-3260",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "17-18"
+      },
+      "verseSa": "बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः निःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः ॥ महाधनयुतं ख्यातं शन्यदृष्टः करोत्यसौ शनिश्चापि रवेर्दृष्ट्या फलमेवं प्रयच्छति ॥",
+      "normalisation": "E-text verbatim (lines 3257-3260): «बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः निःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः १७ महाधनयुतं ख्यातं शन्यदृष्टः करोत्यसौ शनिश्चापि रवेर्दृष्ट्या फलमेवं प्रयच्छति १८». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'तत्र' (there) is read as the 2nd house, the subject of verses 16-17",
+        "'शन्यदृष्टः' is read as 'not aspected by Saturn'; the catalog reads Saturn's aspect on the Sun as the condition for poverty, and the Sun's on Saturn the same"
+      ],
+      "translationEn": "The Sun, always aspected by Saturn, makes one destitute; unaspected by Saturn it makes one very wealthy, and Saturn too gives this result by the aspect of the Sun.",
+      "translationShownEn": "The Sun in the 2nd, aspected by Saturn, makes one destitute; and Saturn in the 2nd, aspected by the Sun, gives the same.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'daridra-second-sun-saturn' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): the Sun in the 2nd house aspected by Saturn, or Saturn in the 2nd house aspected by the Sun (BPHS 42.17-18). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the Sun in the second house is aspected by Saturn, or Saturn in the second house is aspected by the Sun. We count it as a leaning toward money being tight, not as a fixed result.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.daridra-second-sun-saturn/positive-1",
+    "V3/rules/wealth.yoga.daridra-second-sun-saturn/negative-1",
+    "V3/rules/wealth.yoga.daridra-second-sun-saturn/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

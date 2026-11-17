@@ -1,0 +1,49 @@
+{
+  "rule": "career.yoga.raja-lords-meeting@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "35"
+      },
+      "verseSa": "वाहनेशस्तथा माने मानेशो वाहने स्थितः । बुद्धिधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक् ॥",
+      "translationShownEn": "The lord of the 4th in the 10th and the lord of the 10th in the 4th, aspected by the lords of the 5th and the 9th: here one shares in rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "36"
+      },
+      "verseSa": "सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः । यस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे ॥",
+      "translationShownEn": "He in whose birth the lords of the 5th, 10th, 4th and the lagna are joined with the lord of the 9th is a king, famed for his renown to the ends of the quarters."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "37"
+      },
+      "verseSa": "सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ । धर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक् ॥",
+      "translationShownEn": "Or the lords of the 4th and the 10th joined with the lord of the 5th (the house of the counsellor), or joined with the lord of the 9th: here one shares in rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "38"
+      },
+      "verseSa": "सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा । लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत् ॥",
+      "translationShownEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: one becomes a king."
+    }
+  ],
+  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, and reads them as a rise to authority and wide renown.",
+  "review": {
+    "status": "draft"
+  }
+}

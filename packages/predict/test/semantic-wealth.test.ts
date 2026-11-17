@@ -62,6 +62,7 @@ const W1: PositionSpec = {
     Saturn: 'Libra 10',
     Rahu: 'Cancer 10',
   },
+  lacksStrength: [],
 };
 /** Quiet Aries-lagna positions (2nd Taurus, lord Venus; 11th Aquarius, lord Saturn). */
 const ARIES = {
@@ -112,6 +113,7 @@ function row(spec: string, lagnaAvailable = true): string {
     B11: 'n/a',
     L11: 'n/a',
     K: 'n/a',
+    Y: 'n/a',
   };
   for (const part of spec.split(' ').filter(Boolean)) {
     const [k, v] = part.split(':');
@@ -192,13 +194,14 @@ describe('unknown birth time gives WLT-00 (section 12.3)', () => {
 // ---------------------------------------------------------------- worked example W1
 describe('V3/semantic/wealth/example-w1 and counting/associate-not-subject-1 (section 12.4, 2.2 item 1)', () => {
   const e = () => evaluate(W1);
-  it('fires WLT-04 favourable from L2 and B2 alone', () => {
+  it('fires WLT-04 favourable from L2, B2 and the dhana yoga (Y); the yoga reads Jupiter and Venus in Pisces', () => {
     expect(e().stated.inputs).toEqual({
       B2: 'favourable',
       L2: 'favourable',
       B11: 'n/a',
       L11: 'n/a',
       K: 'n/a',
+      Y: 'favourable',
     });
     expect(e().verdict.decisionRow).toBe('WLT-04');
     expect(e().verdict.state).toBe('favourable');

@@ -82,7 +82,7 @@ export const JARGON =
   /\b(lords?|lordship|houses?|lagnas?|navamsa|navamsha|D1|D9|D10|karakas?|significators?|dashas?|antardashas?|mahadashas?|debilitat\w*|exalt\w*|moolatrikona|own sign|enemy'?s? sign|sign of an enemy|kendras?|trikonas?|dusthanas?|malefics?|benefics?|functional\w*|aspects?|aspected|aspecting|combust\w*|retrograde|vakri|vargottama|ascendant|rising sign|nakshatras?|yogas?|grahas?|bhavas?)\b/i;
 /** R2: a citation or an author's name; the impact layer cites nothing. */
 const CITATION =
-  /\b(BPHS|Brihat|Jataka|Muhurta|Chintamani|Parashara|Varahamihira|verse|texts?)\b|\d+\.\d+/i;
+  /\b(BPHS|Brihat|Jataka|Phaladipika|Muhurta|Chintamani|Parashara|Varahamihira|verse|texts?)\b|\d+\.\d+/i;
 /** R2: fate, certainty and absolutes: an impact sentence states a tendency, never an outcome. */
 const FATE =
   /\b(fate\w*|fated|destin\w*|doom\w*|curse\w*|certain(ly)?|definitely|surely|guarante\w*|inevitabl\w*|always|never|will|must|bound to)\b/i;

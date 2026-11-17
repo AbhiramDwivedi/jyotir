@@ -3,7 +3,7 @@
  * sources, and banned LLM-style and sensitive patterns. Every rule and every
  * decision-table row must have English text.
  */
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { versesSource } from './verses-source';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
@@ -44,7 +44,7 @@ const RECORDS = new Set(
     .map((f) => f.replace(/\.json$/, '')),
 );
 const VERSE_KEYS = new Set(
-  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
+  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
 /** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
@@ -303,8 +303,9 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
   });
 
   it('every verse cited in the text is among its sourceRefs', () => {
-    const cited = [...e.text.matchAll(/\b(BPHS|Brihat Jataka) (\d+\.\d+)/g)].map(
-      (m) => `verse:${m[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${m[2] ?? ''}`,
+    const cited = [...e.text.matchAll(/\b(BPHS|Brihat Jataka|Phaladipika) (\d+\.\d+)/g)].map(
+      (m) =>
+        `verse:${m[1] === 'BPHS' ? 'BPHS' : m[1] === 'Phaladipika' ? 'PD' : 'BJ'} ${m[2] ?? ''}`,
     );
     for (const c of cited) expect(e.sourceRefs, `${id} cites ${c}`).toContain(c);
   });
@@ -464,7 +465,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r14');
+    expect(cat.contentVersion).toBe('en@0.4.1-r15');
   });
 });
 
@@ -674,5 +675,24 @@ describe('impact lint: the patterns themselves (R2)', () => {
     expect(
       impactProblems('Married life may ask for more patience and support from both of you.'),
     ).toEqual([]);
+  });
+});
+
+describe('summary.part labels', () => {
+  for (const sp of DOMAIN_SPECS) {
+    it(`${sp.domain}: every table input id renders a non-empty part label`, () => {
+      for (const sym of Object.keys(sp.table.inputs)) {
+        const text = render(cat, `summary.part.${sp.domain}`, { part: sym }).text;
+        expect(text.trim(), `${sp.domain} input ${sym}`).not.toBe('');
+      }
+    });
+  }
+
+  it('no committed review output has a double space before "speak"', () => {
+    const dir = new URL('./review/__out__/', import.meta.url);
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.txt')) continue;
+      expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toMatch(/ {2}speak/);
+    }
   });
 });

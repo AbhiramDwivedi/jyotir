@@ -1,0 +1,106 @@
+{
+  "rule": "career.yoga.raja-yoga-strong@1",
+  "verse": "BPHS 34.11-12",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-yoga-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.11-12: Taurus lagna, the 4th lord Sun (kendra) joined with the 5th lord Mercury (trikona) in Leo (the 4th); both in a kendra, the Sun in its own sign, neither combust (Mercury 26 degrees from the Sun), neither in 6/8/12.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 3",
+          "Moon": "Cancer 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Leo 29",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-yoga-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.11-12 with the strength gate: the same Sun-Mercury conjunction in Leo but the Sun is below its Shadbala minimum.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 3",
+          "Moon": "Cancer 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Leo 29",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": ["Sun"]
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-yoga-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate: the Sun (4th lord) and Mercury (5th lord) in Leo, but Mercury at Leo 5 is 2 degrees from the Sun at Leo 3: combust, so a forming graha is not strong.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 3",
+          "Moon": "Cancer 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Leo 5",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-yoga-strong/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.11-12: the kendra lord Sun (Leo) and trikona lord Mercury (Virgo) are in different signs, not in one another signs, and do not aspect each other (Leo-Virgo are adjacent).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 3",
+          "Moon": "Cancer 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

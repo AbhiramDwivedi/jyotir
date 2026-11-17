@@ -15,8 +15,9 @@ import { RECORDS as MARRIAGE } from './records/marriage.mjs';
 import { RECORDS as HEALTH } from './records/health.mjs';
 import { RECORDS as PERSONALITY } from './records/personality.mjs';
 import { RECORDS as WEALTH } from './records/wealth.mjs';
+import { RECORDS as YOGA_READINGS } from './records/yoga-readings.mjs';
 
-const PARTS = [MARRIAGE, PERSONALITY, CAREER, WEALTH, HEALTH, CHILDREN, EDUCATION];
+const PARTS = [MARRIAGE, PERSONALITY, CAREER, WEALTH, HEALTH, CHILDREN, EDUCATION, YOGA_READINGS];
 
 /** @type {import('./records/marriage.mjs').RECORDS} */
 export const RECORDS = PARTS.flat();

@@ -1,0 +1,61 @@
+{
+  "rule": "career.yoga.raja-lords-watching-lagna@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "19"
+      },
+      "verseSa": "षष्ठेऽष्टमे तृतीये वा स्वस्वनीचगता ग्रहाः । लग्नं पश्येत् स्वभोच्चस्थो लग्नपो राज्ययोगदः ॥",
+      "translationShownEn": "Grahas in their own sign of debilitation in the 6th, 8th or 3rd, with the lagna lord in its own sign or in exaltation looking at the lagna, give a yoga of rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "20"
+      },
+      "verseSa": "षष्ठाष्टमव्ययाधीशा नीचस्था रिपुभेऽस्तगाः । स्वोच्चस्वभगलग्नेशो लग्नं पश्यंश्च राज्यदः ॥",
+      "translationShownEn": "The lords of the 6th, 8th and 12th, in debilitation, in an enemy’s sign or set (combust), with the lagna lord in exaltation or in its own sign looking at the lagna, give rulership."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "21"
+      },
+      "verseSa": "स्वोच्चस्वभस्थराज्येशो लग्नं पश्यंश्च राज्यदः । शुभाः केन्द्रस्थिता वाऽपि राज्यदाः नात्र संशयः ॥",
+      "translationShownEn": "The lord of the 10th in exaltation or in its own sign, looking at the lagna: [gives rulership].",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "28"
+      },
+      "verseSa": "दुःस्थानेशोऽपि नीचस्थो यदि लग्नं प्रपश्यति । तदापि राजयोगः स्यादिति ज्ञेयं द्विजोत्तम ॥",
+      "translationShownEn": "Even the lord of a difficult house, if debilitated and looking at the lagna: then also there is a raja yoga; so know, best of the twice-born."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "29-30"
+      },
+      "verseSa": "चतुर्थदशमार्थायपतिदृष्टे विलग्नभे । पदाल्लाभे तु शुक्रेण दृष्टेऽप्यारूढभे शुभे ॥ राजा वा तत्समो वापि जातको जायते ध्रुवम् । षष्ठाष्टमगते नीचे लग्नं पश्यति वा तथा ॥",
+      "translationShownEn": "The lagna aspected by the lords of the 4th, 10th, 2nd and 11th: [one is a king or equal to a king].",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists several ways in which the lords of the lagna, the tenth house and the other main houses, standing in their own or high signs or even weakened, look at the lagna; he reads these as a rise to authority.",
+  "review": {
+    "status": "draft"
+  }
+}

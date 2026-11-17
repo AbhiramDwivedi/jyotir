@@ -105,6 +105,10 @@ export const INDEPENDENT_FILES: readonly FixtureFile[] = readDir(INDEPENDENT_DIR
 export const INDEPENDENT2_DIR = repoFile('fixtures/v3/rules-independent2/');
 export const INDEPENDENT2_FILES: readonly FixtureFile[] = readDir(INDEPENDENT2_DIR);
 
+/** A third independent set (neecha bhanga and yoga rules), written from verse and provenance prose only. */
+export const INDEPENDENT3_DIR = repoFile('fixtures/v3/rules-independent3/');
+export const INDEPENDENT3_FILES: readonly FixtureFile[] = readDir(INDEPENDENT3_DIR);
+
 /** id -> (file, case) over every fixture file. */
 export const FIXTURE_CASES: ReadonlyMap<string, { file: FixtureFile; case: FixtureCase }> = new Map(
   [...FIXTURE_FILES, ...INDEPENDENT_FILES].flatMap((file) =>

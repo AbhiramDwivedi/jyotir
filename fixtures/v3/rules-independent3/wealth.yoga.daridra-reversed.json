@@ -1,0 +1,80 @@
+{
+  "rule": "wealth.yoga.daridra-reversed@1",
+  "verse": "BPHS 42.12 (malefics in the houses of benefics, benefics in the houses of malefics)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-reversed/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.12 as the record reads it: Aries lagna; malefics Sun Libra (7th), Mars Capricorn (10th), Saturn Sagittarius (9th) in kendra or trikona; benefics Moon Scorpio (8th, waxing: 32 degrees ahead of the Sun), Mercury Virgo (6th), Jupiter Pisces (12th), Venus Virgo (6th). Mercury is joined only with Venus.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Mars", "Mercury", "Moon", "Saturn", "Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-reversed/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.12: as the positive but Jupiter is in Cancer (the 4th, a kendra), not in a trika house.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-reversed/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.12: as the positive but Saturn is in Taurus, the 2nd house: neither a kendra nor a trikona.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

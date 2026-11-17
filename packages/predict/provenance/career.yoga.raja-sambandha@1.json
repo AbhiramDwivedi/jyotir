@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.raja-sambandha@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3105-3106",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 40,
+        "verse": "2"
+      },
+      "verseSa": "लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते । राज्यभावे तदा विप्र प्रधानत्वं नृपालये ॥",
+      "normalisation": "E-text verbatim (lines 3105-3106): «लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते राज्यभावे तदा विप्र प्रधानत्वं नृपालये». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'लाभे' is read as the 11th house aspected by its lord and 'राज्यभावे' as the 10th house free of malefics, as the yogas section reads it"
+      ],
+      "translationEn": "When the 11th house is aspected by its lord, and the 10th house (the house of rule) is free of the aspect and company of malefics, then, brahmin, one is a chief in the king’s court.",
+      "translationShownEn": "When the 11th house is aspected by its lord, and the 10th house (the house of rule) is free of the aspect and company of malefics, then, brahmin, one is a chief in the king’s court."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3135-3137",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 40,
+        "verse": "15"
+      },
+      "verseSa": "लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते । केन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः ॥",
+      "normalisation": "E-text verbatim (lines 3135-3137): «लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते केन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'कारके वाऽपि' ('or the significator') is not used; only the lagna lord is read, as the yogas section reads it"
+      ],
+      "translationEn": "The lagna lord (or the significator) joined with the lord of the 5th, and standing in a kendra or a trikona: the man becomes a friend of kings.",
+      "translationShownEn": "The lagna lord (or the significator) joined with the lord of the 5th, and standing in a kendra or a trikona: the man becomes a friend of kings."
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-sambandha-11th-lord (40.2) and raja-sambandha-1st-5th-lords (40.15), the ties to those in power. raja-sambandha-1st-10th-exchange (40.13) is not used: it repeats career.yoga.10th-and-lagna-lords-exchange. 12.1% of the ADR 0027 sample.  Tightened (editorial, frequency): both lords must pass the strength gate above; the verses name no strength condition. Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara reads the lord of the eleventh house watching its own house with the tenth free of harm as a leading place at the court of those in power, and the lagna lord joined with the fifth lord in an angle or trine as friendship with them.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.raja-sambandha/positive-1",
+    "V3/rules/career.yoga.raja-sambandha/positive-2",
+    "V3/rules/career.yoga.raja-sambandha/negative-1",
+    "V3/rules/career.yoga.raja-sambandha/boundary-1",
+    "V3/rules/career.yoga.raja-sambandha/negative-gate",
+    "V3/rules/career.yoga.raja-sambandha/negative-tenth"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

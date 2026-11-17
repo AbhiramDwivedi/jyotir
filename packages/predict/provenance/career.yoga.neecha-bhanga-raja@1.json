@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.neecha-bhanga-raja@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 7,
+        "verse": "26"
+      },
+      "verseSa": "नीचस्थितो जन्मनि यो ग्रहः स्यात् तद्राशिनाथोऽपि तदुच्चनाथः । स चन्द्रलग्नाद्यदि केन्द्रवर्ती राजा भवेद्धार्मिकचक्रवर्ती ॥",
+      "normalisation": "Not read from the e-text (the .itx could not be fetched on 2026-11-16): the commonly cited reading, in Devanagari, pāda marks added",
+      "uncertainReadings": [
+        "the verse number 7.26 and the reading are not checked against the e-text or a printed edition; the locator is unchecked",
+        "'तद्राशिनाथोऽपि तदुच्चनाथः' is read as 'the lord of that sign or the lord of its exaltation sign' (either one suffices), as the yogas section reads it"
+      ],
+      "translationEn": "If a graha at birth is in its debilitation sign, and the lord of that sign or the lord of its exaltation sign is in a kendra from the Moon or the lagna, one becomes a king, righteous, a sovereign.",
+      "translationShownEn": "A graha in its debilitation sign, with the lord of that sign or of its exaltation sign in a kendra from the Moon or the lagna: [the debilitation is cancelled].",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. PD 7.26 'rājā bhavet' clause of the classical neecha bhanga (catalog id neecha-bhanga, rules/yogas.ts classicalNeechaBhanga; the popular variant is not read), counted for a debilitated lagna lord or 10th lord only, which keeps it narrow (handoff decision 2). The same finding cancels that graha's debilitation in the dignity rules (the neecha-bhanga exceptions); here it is also a support. The verse says the native becomes a king and a just ruler; it says nothing of a rise after a hard start. It was read in the Subrahmanya Sastri text and translation on wisdomlib on 2026-11-16, not in the sanskritdocuments e-text or a printed edition; the status stays draft. 11.7% of the ADR 0027 sample.  Tightened (editorial, frequency): the debilitated graha must stand in a kendra or trikona from the lagna (a king-making cancellation is read where the graha has houses of strength), and at least one cancelling lord must pass the strength gate above; PD 7.26 names neither condition. Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Phaladipika says that when the fall of a planet is cancelled, because the lord of its fall sign or of its high sign stands in an angle from the lagna or the Moon, one rises as a king. It is counted here only when that planet is the lagna lord or the lord of the tenth house. Verse not yet checked against a printed edition.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.neecha-bhanga-raja/positive-1",
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-1",
+    "V3/rules/career.yoga.neecha-bhanga-raja/boundary-1",
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-gate",
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-tenth"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

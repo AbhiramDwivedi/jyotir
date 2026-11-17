@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.shasha@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7905-7910",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 7905-7910): «अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः १ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः २». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'कुजादिभिः' (Mars and the rest) is read as Mars, Mercury, Jupiter, Venus, Saturn in that order"
+      ],
+      "translationEn": "Now I tell the marks of the five great men. With Mars and the rest strong, standing in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7947-7952",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "20-22"
+      },
+      "verseSa": "तनुद्विजमुखः शूरो नातिह्रस्वः कृशोदरः मध्ये क्षामः सुजङ्घश्च मतिमान् पररन्ध्रवित् ॥ शक्तो वनाद्रिदुर्गेषु सेनानीर्दन्तुरः शशः चञ्चलो धातुवादी च स्त्रीशक्तोऽन्यधानान्वितः ॥ मालावीणामृदङ्गाऽस्त्ररेखाङ्कितकराङ्घ्रिकः भूपोऽयं वसुधा पाति जीवन् खाद्रिसमाः सुखी ॥",
+      "normalisation": "E-text verbatim (lines 7947-7952): «तनुद्विजमुखः शूरो नातिह्रस्वः कृशोदरः मध्ये क्षामः सुजङ्घश्च मतिमान् पररन्ध्रवित् २० शक्तो वनाद्रिदुर्गेषु सेनानीर्दन्तुरः शशः चञ्चलो धातुवादी च स्त्रीशक्तोऽन्यधानान्वितः २१ मालावीणामृदङ्गाऽस्त्ररेखाङ्कितकराङ्घ्रिकः भूपोऽयं वसुधा पाति जीवन् खाद्रिसमाः सुखी २२». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'तनुद्विजमुखः' is read as 'thin-faced, small-toothed'",
+        "'खाद्रिसमाः' (kha 0, adri 7) is read as seventy years",
+        "'अन्यधानान्वितः' is read as 'with the grain of others'"
+      ],
+      "translationEn": "Thin-faced with small teeth, brave, not very short, lean in the belly and the middle, with fine shanks, intelligent, a knower of others’ secrets; able in forests, mountains and strongholds, a commander of armies, with prominent teeth, hare-like; fickle, an alchemist, devoted to women, with the grain of others; the hands and feet marked with a garland, a lute, a drum, a weapon and lines. This one is a king, protects the earth, and lives happily for seventy years.",
+      "translationShownEn": "Brave, intelligent, a knower of others’ secrets, able in forests, mountains and strongholds, a commander, a king who protects the earth and lives happily for seventy years: such is Shasha.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'shasha' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Saturn in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.20-22). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Tightened (editorial, frequency gate): the gate is 'strong' (rules/yogas.ts strongYogaGraha): the forming graha is not combust, not in the 6th, 8th or 12th, not debilitated unless classically cancelled, and at or above its Shadbala minimum (ADR 0013). Reason: the union of the personality yoga rules, measured on the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts), must stay at or under 30%; the verse reads strength as own or exalted sign in a kendra and names no further condition, so the gate is the editorial reading of 'strong' (75.1-2 says the graha is strong, balavan). Missing strength facts make the rule insufficient, never a guess. Found in 3.5% to 7.6% of the real-sky sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Saturn (D1).",
+  "noteEn": "Parashara describes Shasha as brave, intelligent and shrewd, a commander who protects the land. It forms when Saturn stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.shasha/positive-1",
+    "V3/rules/personality.yoga.shasha/negative-1",
+    "V3/rules/personality.yoga.shasha/boundary-1",
+    "V3/rules/personality.yoga.shasha/boundary-2",
+    "V3/rules/personality.yoga.shasha/boundary-3",
+    "V3/rules/personality.yoga.shasha/negative-gate"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

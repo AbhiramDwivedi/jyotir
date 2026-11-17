@@ -1,0 +1,59 @@
+{
+  "rule": "marriage.karaka.venus-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/marriage.karaka.venus-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Venus debilitated in Virgo; its dispositor Mercury in Capricorn is the 4th from the Libra lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Venus", "Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: Venus in Virgo, Mercury in Sagittarius (3rd, 11th from the Moon) and Jupiter in Pisces (6th, 2nd).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Mercury": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/marriage.karaka.venus-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Only debilitation is cancelled: Venus in Leo (the Sun, its enemy, owns it) gives no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Leo 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

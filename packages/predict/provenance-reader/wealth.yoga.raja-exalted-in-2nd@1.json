@@ -1,0 +1,19 @@
+{
+  "rule": "wealth.yoga.raja-exalted-in-2nd@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "18"
+      },
+      "verseSa": "स्वोच्चस्थो हरिणाङ्को वा जीवो वा श्क्रु एव वा बुधो वा धनभावस्थः श्रियं दिशति देहिनः ॥",
+      "translationShownEn": "The Moon, Jupiter, Venus or Mercury, standing in its exaltation sign in the house of wealth (the 2nd), grants the embodied one prosperity."
+    }
+  ],
+  "noteEn": "Parashara says that the Moon, Mercury, Jupiter or Venus in its sign of exaltation in the second house, the house of wealth, brings prosperity.",
+  "review": {
+    "status": "draft"
+  }
+}

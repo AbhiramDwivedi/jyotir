@@ -1,0 +1,64 @@
+{
+  "rule": "career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 21.18 with PD 7.26: Libra lagna, the 10th lord Moon debilitated in Scorpio, Saturn in the 10th (Cancer) and Mars in the 7th (Aries); Mars, the dispositor, there and Venus in Libra (1st) are in kendras and cancel the debilitation.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5",
+          "Saturn": "Cancer 10",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Moon", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "The yoga is not formed (no malefic in the 10th or 7th), so there is nothing to cancel although the debilitated Moon is cancelled.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.10th-lord-debilitated-malefics-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The yoga is formed but not cancelled: Saturn in the 10th and the Sun in the 7th, with Mars in Virgo (12th from the lagna, 11th from the Moon) and Venus in Sagittarius (3rd, 2nd), in no kendra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5",
+          "Saturn": "Cancer 10",
+          "Sun": "Aries 10",
+          "Mars": "Virgo 10",
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

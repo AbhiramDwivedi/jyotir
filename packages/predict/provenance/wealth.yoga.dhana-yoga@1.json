@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.dhana-yoga@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3175-3176",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 41,
+        "verse": "16"
+      },
+      "verseSa": "धनदौ धर्मधीनाथौ ये वा ताभ्यां युता ग्रहाः तेऽपि स्वस्वदशाकाले धनदा नाऽत्र संशयः ॥",
+      "normalisation": "E-text verbatim (lines 3175-3176): «धनदौ धर्मधीनाथौ ये वा ताभ्यां युता ग्रहाः तेऽपि स्वस्वदशाकाले धनदा नाऽत्र संशयः १६». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'धनदौ धर्मधीनाथौ' (givers of wealth: the lords of dharma and of intelligence, the 9th and the 5th) is read as the 9th and 5th lords; the catalog's dhana yoga reads the 2nd or 11th lord as one of the grahas joined with them"
+      ],
+      "translationEn": "The lords of the 9th and the 5th give wealth, and the grahas joined with them also give wealth, each in its own period; of this there is no doubt.",
+      "translationShownEn": "The lords of the 9th and the 5th give wealth, and so do the grahas joined with them, each in its own period.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'dhana-yoga' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): the lord of the 2nd or 11th in the same sign as the lord of the 5th or 9th, two different grahas (a graha holding both lordships is not reported). The verse names the 9th and 5th lords and the grahas joined with them; reading the 2nd and 11th lords as the wealth houses (BPHS 11.3, 11.12) is editorial. Gated on strength (frequency gate, handoff yogas-in-readings): both grahas pass strongYogaGraha (not combust, not in the 6th, 8th or 12th, at or above the Shadbala minimum, not debilitated unless classically cancelled), so with the birth time unknown the rule is insufficient. The gate keeps the finding to about 1 chart in 7 (3,000-chart sample, 13.5%). The looser popular variant dhana-yoga-extended is not used (27% even gated). Lagna frame only. Base facts: the two lords (D1).",
+  "noteEn": "Parashara says the lords of the fifth and ninth houses give wealth, and so do the planets joined with them. We count it when the lord of the second or eleventh house stands in one sign with the lord of the fifth or ninth, and both are in good standing.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.dhana-yoga/positive-1",
+    "V3/rules/wealth.yoga.dhana-yoga/negative-1",
+    "V3/rules/wealth.yoga.dhana-yoga/boundary-1",
+    "V3/rules/wealth.yoga.dhana-yoga/boundary-2",
+    "V3/rules/wealth.yoga.dhana-yoga/boundary-3",
+    "V3/rules/wealth.yoga.dhana-yoga/boundary-4"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

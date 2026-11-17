@@ -1,0 +1,156 @@
+{
+  "rule": "career.yoga.raja-sambandha@1",
+  "verse": "BPHS 40.2; 40.15",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 40.15 with the gates: Aries lagna, lagna lord Mars (exalted) and 5th lord Sun joined in Capricorn, the 10th (a kendra), 26 degrees apart so Mars is not combust. Both occupy the 10th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Capricorn 2",
+          "Moon": "Taurus 12",
+          "Mars": "Capricorn 28",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 40.15: Mars (Leo) and the Sun (Virgo) are in different signs, not joined.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Leo 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 40.15: Mars and the Sun are joined, but in Virgo, the 6th house, neither a kendra nor a trikona.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 40.2 with the gates: as before but the Sun is in Virgo 10 (18 degrees from Saturn Leo 22, outside the 15 degree orb, and its 7th aspect falls on Pisces); Saturn is the 10th lord; the 10th has no malefic in it or aspecting it.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Virgo 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/negative-gate-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gates: Mars and Sun joined in Leo (5th) form the yoga but Mars at 4 degrees from the Sun is combust (strength gate) and neither owns (10th lord is Saturn), occupies or aspects the 10th (Capricorn): both cast graha drishti on Aquarius (and Mars on Scorpio, Pisces). (was positive-1 before the editorial gates.) BPHS 40.15: Aries lagna, the lagna lord Mars joined with the 5th lord Sun in Leo (5th, a trikona).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Leo 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-sambandha/negative-gate-strength-combust",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate: Saturn (11th lord, also 10th lord) in Leo aspects Aquarius but is only 12 degrees from the Sun (Leo 10), so combust and cut. (was positive-2 before the editorial gates.) BPHS 40.2: Aries lagna, the 11th lord Saturn in Leo aspects the 11th house Aquarius by its 7th aspect; the 10th (Capricorn) has no malefic in it and none aspecting it (Mars Taurus aspects Leo, Scorpio, Sagittarius; Rahu Virgo, Ketu Pisces; Sun in Leo aspects Aquarius).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -17,14 +17,14 @@ exports[`table validator over every combination > records the fire counts (repor
 
 exports[`table validator over every combination > records the fire counts (reported in the handoff) 2`] = `
 {
-  "PER-00": 125,
-  "PER-01": 61,
-  "PER-02": 6,
-  "PER-03": 6,
+  "PER-00": 625,
+  "PER-01": 369,
+  "PER-02": 12,
+  "PER-03": 12,
   "PER-97": 1,
-  "PER-98": 3,
-  "PER-98c": 3,
-  "PER-99": 45,
+  "PER-98": 7,
+  "PER-98c": 7,
+  "PER-99": 217,
 }
 `;
 
@@ -151,17 +151,17 @@ exports[`table validator over every combination > records the fire counts (repor
 exports[`table validator over every combination > records the fire counts (reported in the handoff) 4`] = `
 [
   {
-    "combinations": 61,
+    "combinations": 369,
     "row": "PER-01",
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 6,
+    "combinations": 12,
     "row": "PER-02",
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 6,
+    "combinations": 12,
     "row": "PER-03",
     "shadowedBy": "PER-00",
   },
@@ -171,52 +171,52 @@ exports[`table validator over every combination > records the fire counts (repor
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 19,
+    "combinations": 65,
     "row": "PER-98",
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 12,
+    "combinations": 50,
     "row": "PER-98",
     "shadowedBy": "PER-01",
   },
   {
-    "combinations": 4,
+    "combinations": 8,
     "row": "PER-98",
     "shadowedBy": "PER-02",
   },
   {
-    "combinations": 19,
+    "combinations": 65,
     "row": "PER-98c",
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 12,
+    "combinations": 50,
     "row": "PER-98c",
     "shadowedBy": "PER-01",
   },
   {
-    "combinations": 4,
+    "combinations": 8,
     "row": "PER-98c",
     "shadowedBy": "PER-03",
   },
   {
-    "combinations": 125,
+    "combinations": 625,
     "row": "PER-99",
     "shadowedBy": "PER-00",
   },
   {
-    "combinations": 61,
+    "combinations": 369,
     "row": "PER-99",
     "shadowedBy": "PER-01",
   },
   {
-    "combinations": 6,
+    "combinations": 12,
     "row": "PER-99",
     "shadowedBy": "PER-02",
   },
   {
-    "combinations": 6,
+    "combinations": 12,
     "row": "PER-99",
     "shadowedBy": "PER-03",
   },
@@ -226,12 +226,12 @@ exports[`table validator over every combination > records the fire counts (repor
     "shadowedBy": "PER-97",
   },
   {
-    "combinations": 3,
+    "combinations": 7,
     "row": "PER-99",
     "shadowedBy": "PER-98",
   },
   {
-    "combinations": 3,
+    "combinations": 7,
     "row": "PER-99",
     "shadowedBy": "PER-98c",
   },

@@ -1,0 +1,66 @@
+{
+  "rule": "career.karaka.neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.karaka.neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: the kāraka Saturn debilitated in Aries (7th from the Libra lagna); its dispositor Mars in Leo is 7th from the Moon in Aquarius and Venus, lord of Libra, is in Libra (1st).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: the kāraka Jupiter in Capricorn, its dispositor Saturn in Gemini (9th, 5th from the Moon) and the Moon, lord of Cancer, in Aquarius (5th; not counted from itself).",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Jupiter": "Capricorn 13"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.karaka.neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Two kārakas debilitated, one cancelled: Saturn in Aries (cancelled by Mars and Venus) and Mercury in Pisces, whose dispositor Jupiter in Gemini (9th, 5th from the Moon) and own exaltation lordship (Pisces, 6th, 2nd) give no kendra: one match only.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Saturn": "Aries 5",
+          "Mercury": "Pisces 5",
+          "Jupiter": "Gemini 13"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,12 @@
 /** The wealth provenance records (see ../records.mjs). decision-tables.md section 12. */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import {
+  MALEFIC_BPHS,
+  MALEFIC_BESIDE,
+  ASPECT,
+  MOON_FRAME,
+  ASSOC,
+  neechaBhangaRecord,
+} from './shared.mjs';
 
 const TWO_HOUSES =
   'Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house.';
@@ -414,4 +421,116 @@ export const RECORDS = [
       },
     ],
   },
+  neechaBhangaRecord({
+    rule: 'wealth.bhavesh.2nd-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.bhavesh.2nd-lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 2nd',
+    who: 'the second lord',
+    what: 'wealth',
+  }),
+  neechaBhangaRecord({
+    rule: 'wealth.bhavesh.11th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.bhavesh.11th-lord-debilitated@1',
+    subject: 'the lord of the 11th',
+    who: 'the eleventh lord',
+    what: 'gains',
+  }),
+  neechaBhangaRecord({
+    rule: 'wealth.karaka.jupiter-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.karaka.jupiter-debilitated-or-enemy@1',
+    subject: 'Jupiter, the kāraka of wealth',
+    who: 'Jupiter',
+    what: 'wealth',
+  }),
+  // ------------------------------------------------------------------ wealth: yoga (U2)
+  {
+    rule: 'wealth.yoga.dhana-yoga@1',
+    family: 'yoga',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn:
+      'Parashara says the lords of the fifth and ninth houses give wealth, and so do the planets joined with them. We count it when the lord of the second or eleventh house stands in one sign with the lord of the fifth or ninth, and both are in good standing.',
+    sources: ['BPHS 41.16'],
+    interpretation: `Placement-rung 'supports' for the catalog yoga 'dhana-yoga' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): the lord of the 2nd or 11th in the same sign as the lord of the 5th or 9th, two different grahas (a graha holding both lordships is not reported). The verse names the 9th and 5th lords and the grahas joined with them; reading the 2nd and 11th lords as the wealth houses (BPHS 11.3, 11.12) is editorial. Gated on strength (frequency gate, handoff yogas-in-readings): both grahas pass strongYogaGraha (not combust, not in the 6th, 8th or 12th, at or above the Shadbala minimum, not debilitated unless classically cancelled), so with the birth time unknown the rule is insufficient. The gate keeps the finding to about 1 chart in 7 (3,000-chart sample, 13.5%). The looser popular variant dhana-yoga-extended is not used (27% even gated). Lagna frame only. Base facts: the two lords (D1).`,
+  },
+  {
+    rule: 'wealth.yoga.raja-exalted-in-2nd@1',
+    family: 'yoga',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn:
+      'Parashara says that the Moon, Mercury, Jupiter or Venus in its sign of exaltation in the second house, the house of wealth, brings prosperity.',
+    sources: ['BPHS 39.18'],
+    interpretation: `Placement-rung 'supports' for the catalog yoga 'raja-exalted-in-2nd': the Moon, Mercury, Jupiter or Venus in its exaltation sign and in the 2nd house from the lagna (39.18). Ungated: the condition is rare (about 2.6% of the sample). Lagna frame only, since the 2nd house needs the lagna (insufficient without the birth time). Base facts: the exalted graha (D1).`,
+  },
+  ...[
+    [
+      'daridra-lagna-12-exchange',
+      '42.2',
+      'when the lagna lord stands in the twelfth house and the twelfth lord in the lagna, and the lord of the second or seventh house joins or aspects one of them',
+      'the lagna lord in the 12th and the 12th lord in the lagna, either joined or aspected by a different lord of the 2nd or 7th',
+    ],
+    [
+      'daridra-lagna-6-exchange',
+      '42.3',
+      'when the lagna lord stands in the sixth house and the sixth lord in the lagna, and the lord of the second or seventh house joins or aspects one of them',
+      'the lagna lord in the 6th and the 6th lord in the lagna, either joined or aspected by a different lord of the 2nd or 7th',
+    ],
+    [
+      'daridra-ketu-moon-lagna',
+      '42.4',
+      'when the Moon and Ketu are in the lagna, the lagna lord is in the eighth house, and the lord of the second or seventh house joins or aspects it',
+      'the Moon and Ketu in the lagna, the lagna lord in the 8th, joined or aspected by a different lord of the 2nd or 7th',
+    ],
+    [
+      'daridra-lagna-lord-trika',
+      '42.5',
+      'when the lagna lord is in the sixth, eighth or twelfth house with a malefic and the lord of the second house is in an enemy sign or its fall',
+      'the lagna lord in the 6th, 8th or 12th with a malefic, and the 2nd lord in an enemy sign or debilitated',
+    ],
+    [
+      'daridra-lagna-lord-afflicted',
+      '42.6',
+      'when the lagna lord is joined with a lord of the sixth, eighth or twelfth house, is aspected by a malefic or joined with Saturn, and no benefic aspects it',
+      'the lagna lord joined with a different lord of the 6th, 8th or 12th, aspected by a malefic or joined with Saturn, and aspected by no benefic',
+    ],
+    [
+      'daridra-5-9-lords',
+      '42.7',
+      'when the lord of the fifth house is in the sixth and the lord of the ninth is in the twelfth, each aspected by the lord of the second or seventh house',
+      'the 5th lord in the 6th and the 9th lord in the 12th, each aspected by a different lord of the 2nd or 7th',
+    ],
+    [
+      'daridra-reversed',
+      '42.12',
+      'when every malefic stands in a kendra or trikona and every benefic stands in the sixth, eighth or twelfth house',
+      'every malefic among the seven grahas in a kendra or trikona, and every benefic among them in the 6th, 8th or 12th',
+    ],
+    [
+      'daridra-second-mars-saturn',
+      '42.16-17',
+      'when Mars and Saturn are both in the second house and Mercury does not aspect them',
+      'Mars and Saturn both in the 2nd house, with no aspect from Mercury (Mercury\u2019s aspect is the cancellation the verse names)',
+    ],
+    [
+      'daridra-second-sun-saturn',
+      '42.17-18',
+      'when the Sun in the second house is aspected by Saturn, or Saturn in the second house is aspected by the Sun',
+      'the Sun in the 2nd house aspected by Saturn, or Saturn in the 2nd house aspected by the Sun',
+    ],
+  ].map(([slug, verse, note, cond]) => ({
+    rule: `wealth.yoga.${slug}@1`,
+    family: 'yoga',
+    frames: ['lagna'],
+    direction: 'afflicts',
+    noteEn: `Parashara lists this among the combinations for a hard start with money: ${note}. We count it as a leaning toward money being tight, not as a fixed result.`,
+    sources: [`BPHS ${verse}`],
+    interpretation: `Placement-rung 'afflicts' for the catalog yoga '${slug}' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): ${cond} (BPHS ${verse}). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).`,
+  })),
 ];

@@ -1,0 +1,66 @@
+{
+  "rule": "wealth.yoga.daridra-second-sun-saturn@1",
+  "verse": "BPHS 42.17-18",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-sun-saturn/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18: Libra lagna; the Sun in the 2nd (Scorpio) aspected by Saturn from Taurus.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Scorpio 10",
+          "Saturn": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-sun-saturn/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18 not met: the Sun is in the 2nd but Saturn in Gemini does not aspect it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-sun-saturn/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in the 2nd aspected by the Sun from Taurus.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Scorpio 10",
+          "Sun": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

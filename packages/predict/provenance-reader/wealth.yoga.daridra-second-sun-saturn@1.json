@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.daridra-second-sun-saturn@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "17-18"
+      },
+      "verseSa": "बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः निःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः ॥ महाधनयुतं ख्यातं शन्यदृष्टः करोत्यसौ शनिश्चापि रवेर्दृष्ट्या फलमेवं प्रयच्छति ॥",
+      "translationShownEn": "The Sun in the 2nd, aspected by Saturn, makes one destitute; and Saturn in the 2nd, aspected by the Sun, gives the same.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the Sun in the second house is aspected by Saturn, or Saturn in the second house is aspected by the Sun. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

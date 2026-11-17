@@ -1,0 +1,132 @@
+{
+  "rule": "personality.yoga.malavya@1",
+  "verse": "BPHS 75.1-2 (own or exaltation sign and in a kendra from the lagna)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.malavya/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Venus in its own sign Taurus, the lagna (kendra).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.malavya/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Venus exalted in Pisces in the 4th from the lagna Sagittarius (a kendra).",
+      "chart": {
+        "lagna": "Sagittarius 15",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Aquarius 12",
+          "Mars": "Aries 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.malavya/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Venus in its own sign Taurus, which is the 2nd from the lagna Aries: not a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Leo 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Scorpio 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.malavya/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus in the lagna but in its debilitation sign Virgo: a kendra, but neither own nor exalted.",
+      "chart": {
+        "lagna": "Virgo 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Aquarius 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.malavya/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus exalted in Pisces, the 2nd from the lagna Aquarius: one house outside the kendras.",
+      "chart": {
+        "lagna": "Aquarius 15",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Aries 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

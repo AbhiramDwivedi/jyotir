@@ -1,0 +1,158 @@
+{
+  "rule": "career.yoga.yogakaraka-strong@1",
+  "verse": "BPHS 34.13; 34.17",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.13: Taurus lagna, Saturn owns the 9th (Capricorn) and the 10th (Aquarius): a yogakaraka; it stands in the 10th, a kendra, in its own sign, and is not combust.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.13 viseshad: the yogakaraka Saturn in the 9th (Capricorn), a trikona, in its own sign.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 34.13: Saturn is the yogakaraka but stands in Gemini (2nd), neither a kendra nor a trikona.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate: the yogakaraka Saturn in the 10th in its own sign, but below its Shadbala minimum: the finding does not fire.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": ["Saturn"]
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate: Saturn in the 10th in its own sign (Aquarius 8) but with the Sun in Aquarius 4: combust (within 15 degrees), so it is not strong.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aquarius 4",
+          "Moon": "Cancer 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 8",
+          "Rahu": "Libra 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.yogakaraka-strong/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Strength gate (editorial, own/moolatrikona/exalted sign required): Saturn in Virgo (5th, a trikona), a friend sign of Mercury, not its own, moolatrikona or exalted sign.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Virgo 22",
+          "Rahu": "Sagittarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

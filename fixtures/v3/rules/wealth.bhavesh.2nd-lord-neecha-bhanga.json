@@ -1,0 +1,82 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Libra lagna, the 2nd lord Mars debilitated in Cancer; Saturn, lord of its exaltation sign Capricorn, stands in Libra, the 1st house, a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Cancer 10",
+          "Saturn": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: Mars debilitated in Cancer, its dispositor the Moon in Aquarius (5th from the lagna; not counted from itself) and Saturn in Gemini (9th, 5th from the Moon).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The dispositor the Moon counts from the lagna: the Moon in Capricorn, the 4th from Libra, cancels the debilitation of Mars in Cancer.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Cancer 10",
+          "Moon": "Capricorn 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.bhavesh.2nd-lord-neecha-bhanga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Only debilitation is cancelled: Mars in Gemini (Mercury, its enemy, owns it) with Saturn in the 1st gives no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Gemini 10",
+          "Saturn": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

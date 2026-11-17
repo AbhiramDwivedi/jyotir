@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.daridra-reversed@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": ["lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3245-3246",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "12"
+      },
+      "verseSa": "श्भुस्थानगताः पापाः पापस्थानगताः श्भुआः\\! निर्धनो जायते बालो भोजनेन प्रपीडितः ॥",
+      "normalisation": "E-text verbatim (lines 3245-3246): «श्भुस्थानगताः पापाः पापस्थानगताः श्भुआः\\! निर्धनो जायते बालो भोजनेन प्रपीडितः १२». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'श्भुस्थानगताः' and 'श्भुआः\\!' are e-text garblings of 'शुभस्थानगताः' and 'शुभाः'; 'शुभस्थान' and 'पापस्थान' are read as the houses a catalog reading puts a malefic or a benefic in (every malefic in a kendra or trikona, every benefic in the 6th, 8th or 12th)",
+        "e-text garbling ('\\!' marks) kept in the verbatim text; read as the missing conjunct in the reading above"
+      ],
+      "translationEn": "With malefics in the houses of benefics and benefics in the houses of malefics, the child is born poor and troubled in the matter of food.",
+      "translationShownEn": "With malefics in the houses of benefics and benefics in the houses of malefics, the child is born poor and troubled in the matter of food."
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'daridra-reversed' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): every malefic among the seven grahas in a kendra or trikona, and every benefic among them in the 6th, 8th or 12th (BPHS 42.12). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when every malefic stands in a kendra or trikona and every benefic stands in the sixth, eighth or twelfth house. We count it as a leaning toward money being tight, not as a fixed result.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.daridra-reversed/positive-1",
+    "V3/rules/wealth.yoga.daridra-reversed/negative-1",
+    "V3/rules/wealth.yoga.daridra-reversed/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

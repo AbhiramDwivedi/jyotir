@@ -21,8 +21,19 @@ import * as education from './verses/education.mjs';
 import * as marriage from './verses/marriage.mjs';
 import * as personality from './verses/personality.mjs';
 import * as wealth from './verses/wealth.mjs';
+import * as yogaReadings from './verses/yoga-readings.mjs';
 
-const MODULES = [common, marriage, personality, career, wealth, health, children, education];
+const MODULES = [
+  common,
+  marriage,
+  personality,
+  career,
+  wealth,
+  health,
+  children,
+  education,
+  yogaReadings,
+];
 
 export { BJ, BPHS, RETRIEVED } from './verses/sources.mjs';
 export const VERSES = mergeKeyed(

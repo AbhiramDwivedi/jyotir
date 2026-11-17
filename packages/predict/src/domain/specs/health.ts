@@ -20,6 +20,7 @@ export const HEALTH: DomainSpec = {
       'health.karaka.sun-dignified@1': 'karaka',
       'health.bhavesh.vargottama@1': 'vargottama',
       'health.yoga.benefics-in-kendra-trikona@1': 'yoga',
+      'health.yoga.harsha@1': 'yoga',
     },
     summaryByKaraka: false,
     moonOwnSignNote: true,

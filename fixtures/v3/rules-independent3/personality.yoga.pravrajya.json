@@ -1,0 +1,80 @@
+{
+  "rule": "personality.yoga.pravrajya@1",
+  "verse": "BPHS 79.2-4",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.2-4: four grahas (Mars, Jupiter, Venus, Saturn) in one house, Libra (6th from Taurus), not combust (the Sun is far), Saturn exalted, Venus own.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 12",
+          "Mars": "Libra 5",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Libra 12",
+          "Venus": "Libra 20",
+          "Saturn": "Libra 28",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Mars", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.2-4: only three grahas together in Libra.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 12",
+          "Mars": "Scorpio 5",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Libra 12",
+          "Venus": "Libra 20",
+          "Saturn": "Libra 28",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.2-4: four grahas in one house are required: Mars, Jupiter, Venus in Libra and Saturn in the next sign.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Pisces 12",
+          "Mars": "Libra 5",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Libra 12",
+          "Venus": "Libra 20",
+          "Saturn": "Scorpio 3",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

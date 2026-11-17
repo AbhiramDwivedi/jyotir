@@ -1,0 +1,126 @@
+{
+  "rule": "career.yoga.neecha-bhanga-raja@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Aries lagna: Mars (the lagna lord) debilitated in Cancer; the lord of Cancer (Moon) and the lord of Mars's exaltation sign Capricorn (Saturn) are both in Aries, a kendra from the lagna: the fall is cancelled and \"rājā bhavet\".",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter (lord of the 9th and 12th, neither the lagna lord nor the 10th lord) debilitated in Capricorn with its exaltation-sign lord (the Moon, lord of Cancer) in Aries, a kendra: the fall is cancelled but the yoga is not read as a career support.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Capricorn 10",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars debilitated in Cancer, but the Moon in Gemini (3rd) and Saturn in Taurus (2nd): neither lord is in a kendra from the lagna or the Moon (the Moon is not counted from itself), so nothing is cancelled.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Gemini 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Taurus 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate (editorial tightening): the positive case with every cancelling lord below its Shadbala minimum: no canceller passes the strength gate.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": ["Mars", "Moon"]
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Taurus lagna, the lagna lord Venus debilitated in Virgo (the 5th, a trikona), cancelled by Mercury, the lord of Virgo, in Taurus (the lagna, a kendra); Mercury is 28 degrees from the Sun, so not combust. The Moon in Leo keeps Jupiter (lord of Venus's exaltation sign Pisces, in Cancer: the 3rd from the lagna, the 12th from the Moon) out of a kendra. The 10th is Aquarius, whose lord Saturn is not a forming graha; Venus (Pisces) and Mercury (Scorpio) do not aspect it, and neither stands in it.",
+      "chart": {
+        "lagna": "Taurus 1",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 20",
+          "Mars": "Leo 5",
+          "Mercury": "Taurus 12",
+          "Jupiter": "Cancer 14",
+          "Venus": "Virgo 16",
+          "Saturn": "Libra 10",
+          "Rahu": "Sagittarius 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

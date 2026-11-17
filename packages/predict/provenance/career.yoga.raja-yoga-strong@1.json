@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "career.yoga.raja-yoga-strong@1",
+  "family": "yoga",
+  "domain": "career",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2659-2663",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 34,
+        "verse": "11-12"
+      },
+      "verseSa": "केन्द्रकोणपती स्यातां परस्परगृहोपगौ । एकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः ॥ पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा । योगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत् ॥",
+      "normalisation": "E-text verbatim (lines 2659-2663): «केन्द्रकोणपती स्यातां परस्परगृहोपगौ एकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा योगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [
+        "'ह्येकभेऽन्यतरः स्थितः' is read as 'one of them in the sign (of the other)'; the yogas section reads it as 'each in a sign of the other' (catalog id raja-yoga)"
+      ],
+      "translationEn": "If the lords of a kendra and a trikona are in each other’s houses, or both stand in one sign, or one of them stands in the sign of the other, or they look at each other with full aspect, they give a yoga; in this yoga one is born a king or a renowned person.",
+      "translationShownEn": "The lords of a kendra and a trikona in each other’s houses, in one sign, or aspecting each other: [one is born a king or a renowned person].",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. BPHS 34.11-12 (kendra and trikona lords joined, in one another's signs or in mutual aspect), with the dusthana exclusion of 34.15 as the catalog applies it (catalog id raja-yoga). Strength gate (handoff decision 4, rules/yogas.ts strongYogaGraha): every forming graha is not combust, not in the 6th, 8th or 12th from the lagna, not debilitated unless classically cancelled (PD 7.26) and at or above its Shadbala minimum (ADR 0013); missing strength facts make the rule insufficient (TIME_UNKNOWN or FACT_NOT_COMPUTED), never a guess. Tightened further (reason: the gate alone found the yoga in 24% of the ADR 0027 sample of 3,000 charts, the ungated yoga in 55%, and a rule must fire in under 1 chart in 7): every forming graha must stand in a kendra or trikona and at least one in its own, moolatrikona or exalted sign (BJ 20.11 grades those at half or more); the verse names no such condition, so this is editorial; 7.6% of the sample.  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara says that when the lord of an angle and the lord of a trine join, stand in one another’s signs or look at each other, one rises in status and becomes known. It is counted here only when both lords are strong: in a kendra or trikona, not weak, not burnt up by the Sun, and at least one in its own or exalted sign.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/career.yoga.raja-yoga-strong/positive-1",
+    "V3/rules/career.yoga.raja-yoga-strong/negative-1",
+    "V3/rules/career.yoga.raja-yoga-strong/boundary-1",
+    "V3/rules/career.yoga.raja-yoga-strong/boundary-2",
+    "V3/rules/career.yoga.raja-yoga-strong/boundary-3",
+    "V3/rules/career.yoga.raja-yoga-strong/negative-tenth"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.daridra-ketu-moon-lagna@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "4"
+      },
+      "verseSa": "लग्नेन्दू केतुसंयुक्तौ लग्नपे निधनं गते मारकेशयुते दृष्टे जातो वै निर्धनो भवेत् ॥",
+      "translationShownEn": "With the lagna and the Moon joined with Ketu, and the lagna lord in the 8th, joined or aspected by the lord of the 2nd or the 7th, one is born poor.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the Moon and Ketu are in the lagna, the lagna lord is in the eighth house, and the lord of the second or seventh house joins or aspects it. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

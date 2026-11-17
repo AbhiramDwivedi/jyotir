@@ -1,5 +1,5 @@
 /** The education provenance records (see ../records.mjs). Table: decision-tables.md section 15. */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, neechaBhangaRecord } from './shared.mjs';
 
 const LAGNA_MOON = ['lagna', 'moon'];
 const FIFTH_OWN = 'education.bhavesh.5th-lord-own-or-exalted@1';
@@ -296,4 +296,22 @@ export const RECORDS = [
     ],
     interpretation: `Timing, not a table input. A Jupiter or Mercury MD or AD activates education: Jupiter as the giver of knowledge (70.3a 'guruṇā … vidyā', only the first half of the verse; 3.13), Mercury on PD 15.15 (vidyā; owner decision), the cites of decision-tables.md section 15.5. A lord that activates only as a kāraka is labelled 'kāraka period only' (section 10.2). ${TIMING_DIRECTION}`,
   },
+  neechaBhangaRecord({
+    rule: 'education.bhavesh.5th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'education.bhavesh.5th-lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 5th',
+    who: 'the fifth lord',
+    what: 'learning',
+  }),
+  neechaBhangaRecord({
+    rule: 'education.karaka.neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'education.karaka.debilitated-or-enemy@1',
+    subject: 'an education kāraka (Jupiter or Mercury)',
+    who: 'a planet that signifies learning',
+    what: 'learning',
+  }),
 ];

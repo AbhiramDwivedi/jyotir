@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.daridra-5-9-lords@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "7"
+      },
+      "verseSa": "मन्त्रेशो धर्मनाथश्च क्रमात् षष्ठव्ययस्थितौ दृष्टौ चेन्मारकेशेन निर्धनो जायते नरः ॥",
+      "translationShownEn": "With the lord of the 5th in the 6th and the lord of the 9th in the 12th, aspected by the lord of the 2nd or the 7th, one is born poor.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lord of the fifth house is in the sixth and the lord of the ninth is in the twelfth, each aspected by the lord of the second or seventh house. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

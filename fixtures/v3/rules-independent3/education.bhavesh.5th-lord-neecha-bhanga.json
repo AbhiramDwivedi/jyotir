@@ -1,0 +1,230 @@
+{
+  "rule": "education.bhavesh.5th-lord-neecha-bhanga@1",
+  "verse": "Phaladeepika 7.26 (nicasthito janmani yo grahah syat tadrasinatho api taduccanathah; sa candralagnad yadi kendravarti)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Venus is in Virgo, its debilitation sign, and Mercury, lord of that sign, stands in the 7th from the lagna, a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Sagittarius 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Jupiter, lord of the exaltation sign Pisces, is in the 8th from the lagna, which is the 7th from the Moon in the 2nd house: a kendra from the Moon only (candralagnad).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Leo 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: neither Mercury nor Jupiter is in a kendra from the lagna (3rd, 9th) or from the Moon in the 2nd house (kendras 2, 5, 8, 11): the debilitation stands.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Leo 16",
+          "Jupiter": "Aquarius 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: the lords stand one house outside the angles (5th and 3rd from the lagna; the Moon is in the lagna so its angles are the same): a trikona or a sahaja house is not a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Venus is in Pisces, its exaltation sign, not debilitated, so there is no debilitation to cancel even with Mercury in a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Sagittarius 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Venus is in Leo, an enemy's sign, not its debilitation sign: the verse names the nica-sthita graha only, so nothing is modified although Mercury is in a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Sagittarius 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/moon-positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Phaladeepika 7.26: Moon frame (the Moon's sign is the reference, the real lagna two signs on): Mercury is in the 4th from the Moon, a kendra from the Moon.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Libra 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/moon-negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Phaladeepika 7.26: Moon frame: Mercury is in the 5th and Jupiter in the 11th from the Moon (3rd and 9th from the lagna): no kendra either way.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/education.bhavesh.5th-lord-neecha-bhanga/moon-positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Phaladeepika 7.26: Moon frame: Mercury is in the 4th from the real lagna (a kendra from the lagna) though the 6th from the Moon.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -316,7 +316,12 @@ function partDirs(r: AssembledReport, d: string, phrase: string): Set<string> {
   const dirs = new Set<string>();
   for (const f of fams.filter(pick))
     for (const l of f.lines)
-      if (l.role === 'counted' && (!graha || l.match.baseFacts[0].graha === graha))
+      // a `modifies` line (a neecha bhanga) is on neither side: it never decides (section 2 step 2)
+      if (
+        l.role === 'counted' &&
+        l.match.direction !== 'modifies' &&
+        (!graha || l.match.baseFacts[0].graha === graha)
+      )
         dirs.add(l.match.direction);
   return dirs;
 }
@@ -455,7 +460,7 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
               x !== l &&
               (x.role === 'counted' || x.role === 'lower-rung') &&
               x.match.direction === 'supports' &&
-              /lord-own|lord-in-kendra|lord-in-or-aspecting|with-benefic|dignified|vargottama|yoga\./.test(
+              /lord-own|lord-in-kendra|lord-in-or-aspecting|with-benefic|dignified|vargottama|yoga\.(?!(ruchaka|bhadra|hamsa|malavya|shasha|durudhara|kemadruma|pravrajya|dhana-yoga|raja-exalted|daridra))/.test(
                 x.ruleKey,
               ) &&
               (x.match.facts.find((f) => f.path.endsWith('.lord'))?.value ??

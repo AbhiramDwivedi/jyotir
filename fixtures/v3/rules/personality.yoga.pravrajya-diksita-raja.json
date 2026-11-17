@@ -1,0 +1,56 @@
+{
+  "rule": "personality.yoga.pravrajya-diksita-raja@1",
+  "verse": "BPHS 79.15",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-diksita-raja/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15: Libra lagna; Saturn in Gemini, the 9th, aspected by none of the other six grahas (the Sun moved to Leo).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 15"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-diksita-raja/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15 not met: the Sun in Sagittarius aspects Saturn in Gemini.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-diksita-raja/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in the 10th (Cancer), not the 9th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 15",
+          "Saturn": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

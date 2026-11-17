@@ -1,0 +1,98 @@
+{
+  "rule": "personality.yoga.hamsa@1",
+  "verse": "BPHS 75.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.hamsa/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2: Libra lagna; Jupiter exalted in Cancer, the 10th house.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Cancer 10"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2 not met: Jupiter is in Leo, the 11th house.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in its own sign Sagittarius is the 3rd house, not a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Sagittarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in its own sign Pisces is the 6th house, not a kendra.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the kendras are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate: the positive case with Jupiter below its Shadbala minimum: the yoga is formed, but the strong gate (editorial tightening: the forming graha at or above its Shadbala minimum) fails.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Cancer 10"
+        },
+        "lacksStrength": ["Jupiter"]
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}
