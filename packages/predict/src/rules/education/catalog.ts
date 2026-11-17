@@ -21,6 +21,7 @@ import {
   draftRef,
   isInsufficientLord,
   lordOf,
+  neechaBhangaException,
   single,
 } from '../common.js';
 import { matchOf } from '../match.js';
@@ -332,6 +333,20 @@ export const KARAKA_WITH_MALEFIC: Rule = {
   evaluate: (facts, frame) => karakaCompany(KARAKA_WITH_MALEFIC, 'malefic')(facts, frame),
 };
 
+// ------------------------------------------------------------------ neecha bhanga (PD 7.26)
+
+/** PD 7.26: the 5th lord's debilitation cancelled; exception over 5th-lord-debilitated-or-enemy. */
+export const FIFTH_LORD_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'education.bhavesh.5th-lord-neecha-bhanga',
+  target: FIFTH_LORD_DEBILITATED_OR_ENEMY,
+});
+
+/** PD 7.26: a kāraka's debilitation cancelled; exception over karaka.debilitated-or-enemy. */
+export const KARAKA_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'education.karaka.neecha-bhanga',
+  target: KARAKA_DEBILITATED_OR_ENEMY,
+});
+
 export const EDUCATION_RULES: readonly Rule[] = [
   BENEFIC_IN_5TH,
   BENEFIC_ASPECTS_5TH,
@@ -340,10 +355,12 @@ export const EDUCATION_RULES: readonly Rule[] = [
   FIFTH_LORD_IN_5TH,
   FIFTH_LORD_OWN_OR_EXALTED,
   FIFTH_LORD_DEBILITATED_OR_ENEMY,
+  FIFTH_LORD_NEECHA_BHANGA,
   FIFTH_LORD_COMBUST,
   FOURTH_LORD_IN_1_4_7,
   KARAKA_DIGNIFIED,
   KARAKA_DEBILITATED_OR_ENEMY,
+  KARAKA_NEECHA_BHANGA,
   KARAKA_COMBUST,
   KARAKA_WITH_BENEFIC,
   KARAKA_WITH_MALEFIC,

@@ -1,5 +1,5 @@
 /** The children provenance records (M6a, decision-tables.md section 14; see ../records.mjs). */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, neechaBhangaRecord } from './shared.mjs';
 
 /**
  * What Why? shows of BPHS 11.6, which education shares: only the clause on children. 'putra' is
@@ -225,4 +225,22 @@ export const RECORDS = [
     },
     interpretation: `Timing, not a table input. A Jupiter MD or AD activates children (32.34; 70.3a 'putra'). Direction from the same leans as children.bhava.dasha-of-5th-lord-or-occupant@1. A Jupiter period that neither owns nor occupies the 5th is labelled 'kāraka period only'.`,
   },
+  neechaBhangaRecord({
+    rule: 'children.bhavesh.5th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'children.bhavesh.5th-lord-debilitated@1',
+    subject: 'the lord of the 5th',
+    who: 'the fifth lord',
+    what: 'children',
+  }),
+  neechaBhangaRecord({
+    rule: 'children.karaka.jupiter-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'children.karaka.jupiter-debilitated-or-enemy@1',
+    subject: 'Jupiter, the kāraka of children',
+    who: 'Jupiter',
+    what: 'children',
+  }),
 ];

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "children.bhavesh.5th-lord-neecha-bhanga@1",
+  "family": "bhavesh",
+  "domain": "children",
+  "frames": ["lagna", "moon"],
+  "direction": "modifies",
+  "sources": [
+    {
+      "text": "Phaladeepika",
+      "edition": null,
+      "etext": {
+        "url": "https://sanskritdocuments.org/doc_z_misc_sociology_astrology/phaladIpika.itx",
+        "commit": null,
+        "licence": "File header: for personal study and research, \"not to be copied or reposted … without permission\" (checked 2026-10-31). No pinned commit: the file says \"Latest update: August 28, 2021\".",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 7,
+        "verse": "26"
+      },
+      "verseSa": "नीचस्थितो जन्मनि यो ग्रहः स्यात् तद्राशिनाथोऽपि तदुच्चनाथः । स चन्द्रलग्नाद्यदि केन्द्रवर्ती राजा भवेद्धार्मिकचक्रवर्ती ॥",
+      "normalisation": "Not read from the e-text (the .itx could not be fetched on 2026-11-16): the commonly cited reading, in Devanagari, pāda marks added",
+      "uncertainReadings": [
+        "the verse number 7.26 and the reading are not checked against the e-text or a printed edition; the locator is unchecked",
+        "'तद्राशिनाथोऽपि तदुच्चनाथः' is read as 'the lord of that sign or the lord of its exaltation sign' (either one suffices), as the yogas section reads it"
+      ],
+      "translationEn": "If a graha at birth is in its debilitation sign, and the lord of that sign or the lord of its exaltation sign is in a kendra from the Moon or the lagna, one becomes a king, righteous, a sovereign.",
+      "translationShownEn": "A graha in its debilitation sign, with the lord of that sign or of its exaltation sign in a kendra from the Moon or the lagna: [the debilitation is cancelled].",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Exception-rung 'modifies' over children.bhavesh.5th-lord-debilitated@1: when the lord of the 5th is debilitated in D1 (dignity exactly 'debilitated', not an enemy's sign) and the debilitation is classically cancelled, PD 7.26: the lord of the debilitation sign or of the exaltation sign in a kendra from the lagna or the Moon (yoga catalog id 'neecha-bhanga', rules/yogas.ts classicalNeechaBhanga; the Moon is not counted from itself; the popular variant cancels nothing). The cancellation removes that rule's match for this graha, so the next rung decides; it does not make the graha favourable (spec section 6.6, decision 1). An enemy-sign match is not touched. Read only in the D1 frames the target reads (lagna, Moon): PD 7.26 is a rasi-chart rule, so there is no D7, D9 or D10 cancellation. Without the birth time the cancellation is checked from the Moon only, and the debilitation stands unless the Moon shows it. Base facts: (the debilitated graha, D1) first as the subject, then the cancelling lords (D1). No BPHS verse is located (spec section 6.6); the PD 7.26 reading is not checked against the e-text, so the locator is unchecked and the review status draft. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
+  "noteEn": "Phaladipika says a planet's fall is cancelled when the lord of its fall sign, or of its exaltation sign, stands in an angle from the lagna or the Moon. When this holds for the fifth lord, its fall no longer counts against children, though it does not count as a strength either. Verse not yet checked against a printed edition.",
+  "exceptions": ["children.bhavesh.5th-lord-debilitated@1"],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/positive-1",
+    "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/negative-1",
+    "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/boundary-1",
+    "V3/rules/children.bhavesh.5th-lord-neecha-bhanga/positive-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

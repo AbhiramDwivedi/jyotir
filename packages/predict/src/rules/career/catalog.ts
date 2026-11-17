@@ -31,6 +31,7 @@ import {
   isInsufficientLord,
   lordOf,
   lordShadbala,
+  neechaBhangaException,
   occupantRule,
   occupantsOf,
   single,
@@ -565,21 +566,44 @@ export const LORD_WEAK: Rule = strengthRule(
   () => LORD_WEAK,
 );
 
+// ------------------------------------------------------------------ neecha bhanga (PD 7.26)
+
+/** PD 7.26: the 10th lord's debilitation cancelled; exception that modifies 10th-lord-debilitated. */
+export const LORD_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'career.bhavesh.10th-lord-neecha-bhanga',
+  target: LORD_DEBILITATED,
+});
+
+/** PD 7.26: the debilitated 10th lord of BPHS 21.18 cancelled; exception over that yoga. */
+export const DEBILITATED_MALEFICS_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'career.yoga.10th-lord-debilitated-malefics-neecha-bhanga',
+  target: DEBILITATED_MALEFICS_IN_10TH_AND_7TH,
+});
+
+/** PD 7.26: a kāraka's debilitation cancelled; exception over karaka.debilitated-or-enemy. */
+export const KARAKA_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'career.karaka.neecha-bhanga',
+  target: KARAKA_DEBILITATED_OR_ENEMY,
+});
+
 export const CAREER_RULES: readonly Rule[] = [
   BENEFIC_IN_10TH,
   BENEFIC_ASPECTS_10TH,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED,
+  LORD_NEECHA_BHANGA,
   LORD_COMBUST,
   LORD_IN_GOOD_HOUSE,
   LORD_IN_DUSTHANA,
   LORD_WITH_BENEFIC,
   LORD_WITH_MALEFIC,
   DEBILITATED_MALEFICS_IN_10TH_AND_7TH,
+  DEBILITATED_MALEFICS_NEECHA_BHANGA,
   LORDS_EXCHANGE,
   LORD_WITH_LAGNA_LORD_IN_LAGNA,
   KARAKA_DIGNIFIED,
   KARAKA_DEBILITATED_OR_ENEMY,
+  KARAKA_NEECHA_BHANGA,
   KARAKA_COMBUST,
   KARAKA_WITH_BENEFIC,
   KARAKA_WITH_MALEFIC,

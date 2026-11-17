@@ -31,6 +31,7 @@ import {
   lordOf,
   lordShadbala,
   maleficTo,
+  neechaBhangaException,
   single,
   vargaOf,
 } from '../common.js';
@@ -334,6 +335,20 @@ export const LORD_STRONG: Rule = {
   evaluate: (facts, frame) => lordShadbala(() => LORD_STRONG, 5, true)(facts, frame),
 };
 
+// ------------------------------------------------------------------ neecha bhanga (PD 7.26)
+
+/** PD 7.26: the 5th lord's debilitation cancelled; exception that modifies 5th-lord-debilitated. */
+export const LORD_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'children.bhavesh.5th-lord-neecha-bhanga',
+  target: LORD_DEBILITATED,
+});
+
+/** PD 7.26: Jupiter's debilitation cancelled; exception over karaka.jupiter-debilitated-or-enemy. */
+export const JUPITER_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'children.karaka.jupiter-neecha-bhanga',
+  target: JUPITER_DEBILITATED_OR_ENEMY,
+});
+
 export const CHILDREN_RULES: readonly Rule[] = [
   BENEFIC_IN_5TH,
   BENEFIC_ASPECTS_5TH,
@@ -341,9 +356,11 @@ export const CHILDREN_RULES: readonly Rule[] = [
   LORD_IN_2ND,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED,
+  LORD_NEECHA_BHANGA,
   LORD_WITH_MALEFIC,
   JUPITER_DIGNIFIED,
   JUPITER_DEBILITATED_OR_ENEMY,
+  JUPITER_NEECHA_BHANGA,
   JUPITER_COMBUST,
   BENEFIC_5TH_FROM_JUPITER,
   MALEFIC_5TH_FROM_JUPITER,

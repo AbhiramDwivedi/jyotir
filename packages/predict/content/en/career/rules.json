@@ -203,6 +203,48 @@
       "text": "the combustion of {graha}",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.combust@1"]
+    },
+    {
+      "id": "rule.career.bhavesh.10th-lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.bhavesh.10th-lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
+      "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated with malefics in the tenth and the seventh, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so this combination no longer counts against work.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
+        "verse:PD 7.26"
+      ]
+    },
+    {
+      "id": "rule.career.karaka.neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of work, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.karaka.neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.career.bhavesh.10th-lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:career.bhavesh.10th-lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.career.karaka.neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:career.karaka.neecha-bhanga@1"]
     }
   ]
 }

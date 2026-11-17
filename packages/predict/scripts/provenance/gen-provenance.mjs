@@ -58,7 +58,11 @@ function source(key, own) {
     },
     locator: { scheme: v.src.scheme, chapter: v.chapter, verse: v.verse },
     verseSa: v.sa,
-    normalisation: `E-text verbatim (lines ${v.lines}): «${v.verbatim}». ${v.normalisation}`,
+    // A verse not read from the e-text (PD 7.26) has no lines or verbatim to quote.
+    normalisation:
+      v.verbatim === undefined
+        ? v.normalisation
+        : `E-text verbatim (lines ${v.lines}): «${v.verbatim}». ${v.normalisation}`,
     uncertainReadings: v.uncertain,
     translationEn: v.en,
     ...shownOf(key, own),

@@ -54,15 +54,18 @@ describe('buildReport: sample charts', () => {
     expect(r.diagnostics.some((d) => d.code === 'TIME_UNKNOWN')).toBe(true);
   });
 
-  it('C: marriage challenging (MAR-03), personality challenging (PER-03)', () => {
+  it('C: marriage debilitations cancelled (not MAR-03), personality challenging (PER-03)', () => {
     const r = report(SAMPLE_C);
-    expect(row(r, 'marriage')).toBe('MAR-03');
+    // Mars, the 7th lord, debilitated in Cancer is cancelled by Saturn, lord of Capricorn, in Aries
+    // (the 7th, a kendra), and Venus in Virgo by Mercury, lord of Virgo, in Capricorn (the 4th)
+    // (PD 7.26), so neither debilitation decides marriage.
+    expect(row(r, 'marriage')).not.toBe('MAR-03');
     expect(row(r, 'personality')).toBe('PER-03');
     const k = r.domains
       .find((d) => d.domain === 'marriage')
       ?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');
-    // Jupiter in the 7th from Venus is shown below the deciding dignity rung
-    expect(k?.lines.find((l) => l.match.baseFacts[0].graha === 'Jupiter')?.role).toBe('lower-rung');
+    // Venus's debilitation no longer decides, so Jupiter in the 7th from Venus is counted
+    expect(k?.lines.find((l) => l.match.baseFacts[0].graha === 'Jupiter')?.role).toBe('counted');
   });
 });
 

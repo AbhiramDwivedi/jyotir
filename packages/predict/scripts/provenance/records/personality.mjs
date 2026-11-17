@@ -1,5 +1,5 @@
 /** The personality provenance records (see ../records.mjs). */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, neechaBhangaRecord } from './shared.mjs';
 
 /** BPHS 12.1 is two rules; each record shows only its own half (R1a B1). */
 const AFFLICT_12_1 = {
@@ -198,4 +198,22 @@ export const RECORDS = [
       },
     ],
   },
+  neechaBhangaRecord({
+    rule: 'personality.bhavesh.lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'personality.bhavesh.lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 1st',
+    who: 'the lagna lord',
+    what: 'the self',
+  }),
+  neechaBhangaRecord({
+    rule: 'personality.karaka.sun-or-moon-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    target: 'personality.karaka.sun-or-moon-debilitated-or-enemy@1',
+    subject: 'the Sun or the Moon, the kārakas of the self',
+    who: 'the Sun or the Moon',
+    what: 'the self',
+  }),
 ];

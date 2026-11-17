@@ -377,6 +377,58 @@
       "text": "{lord}'s combustion",
       "status": "draft",
       "sourceRefs": ["rule:personality.bhavesh.lord-combust@1"]
+    },
+    {
+      "id": "rule.personality.bhavesh.lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the first house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.",
+      "impact": "An early lack of confidence is likely to give way to steadiness. Setbacks in your youth tend to shape rather than limit you, and others come to see the strength you grew into.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.personality.karaka.sun-or-moon-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of the self, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.",
+      "impact": "An early lack of confidence is likely to give way to steadiness. Setbacks in your youth tend to shape rather than limit you, and others come to see the strength you grew into.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.personality.bhavesh.lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.bhavesh.lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.personality.karaka.sun-or-moon-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.karaka.sun-or-moon-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.marriage.bhavesh.7th-lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.",
+      "impact": "Early difficulty in finding or settling with a partner is likely to ease. Delays tend to be followed by a steadier bond, and patience in married life tends to be repaid.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.marriage.karaka.venus-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of marriage, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.",
+      "impact": "Early difficulty in finding or settling with a partner is likely to ease. Delays tend to be followed by a steadier bond, and patience in married life tends to be repaid.",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.venus-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.marriage.bhavesh.7th-lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.bhavesh.7th-lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.marriage.karaka.venus-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:marriage.karaka.venus-neecha-bhanga@1"]
     }
   ]
 }

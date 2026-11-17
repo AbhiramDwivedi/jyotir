@@ -29,6 +29,7 @@ import {
   isInsufficientLord,
   lordOf,
   maleficTo,
+  neechaBhangaException,
   occupantsOf,
   single,
 } from '../common.js';
@@ -40,6 +41,7 @@ import {
   lagnaLordDebilitatedOrEnemy,
   lagnaLordInDusthana,
   lagnaLordInKendraOrTrikona,
+  lagnaLordNeechaBhanga,
   lagnaLordOwnOrExalted,
   lagnaLordWithMalefic,
   maleficAspects1stWithoutBenefic,
@@ -140,6 +142,16 @@ export const LORD_DEBILITATED_OR_ENEMY = lagnaLordDebilitatedOrEnemy({
   domain: 'health',
   provenanceRef: draftRef('health.bhavesh.lord-debilitated-or-enemy', 'BPHS', '12.2'),
 });
+
+/** PD 7.26 (twin of personality.bhavesh.lord-neecha-bhanga): the lagna lord's debilitation cancelled. */
+export const LORD_NEECHA_BHANGA = lagnaLordNeechaBhanga(
+  {
+    id: 'health.bhavesh.lord-neecha-bhanga',
+    domain: 'health',
+    provenanceRef: draftRef('health.bhavesh.lord-neecha-bhanga', 'PD', '7.26'),
+  },
+  LORD_DEBILITATED_OR_ENEMY,
+);
 
 /** BPHS 12.2 'lagnapo 'staṅgataḥ': the lagna lord combust; exception over lord-own-or-exalted. */
 export const LORD_COMBUST = lagnaLordCombust(
@@ -347,6 +359,12 @@ export const MALEFIC_6TH_LORD_SATURN_RAHU: Rule = {
   },
 };
 
+/** PD 7.26: the Sun's debilitation cancelled; exception over karaka.sun-debilitated-or-enemy. */
+export const SUN_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'health.karaka.sun-neecha-bhanga',
+  target: SUN_DEBILITATED_OR_ENEMY,
+});
+
 export const HEALTH_RULES: readonly Rule[] = [
   BENEFIC_IN_1ST,
   BENEFIC_ASPECTS_1ST,
@@ -354,6 +372,7 @@ export const HEALTH_RULES: readonly Rule[] = [
   MALEFIC_JOINS_OR_ASPECTS_1ST,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED_OR_ENEMY,
+  LORD_NEECHA_BHANGA,
   LORD_COMBUST,
   LORD_IN_KENDRA_OR_TRIKONA,
   LORD_IN_DUSTHANA,
@@ -361,6 +380,7 @@ export const HEALTH_RULES: readonly Rule[] = [
   LORD_MOVABLE_BENEFIC_ASPECT,
   SUN_DIGNIFIED,
   SUN_DEBILITATED_OR_ENEMY,
+  SUN_NEECHA_BHANGA,
   BENEFICS_IN_KENDRA_TRIKONA,
   MALEFIC_6TH_LORD_SATURN_RAHU,
 ];

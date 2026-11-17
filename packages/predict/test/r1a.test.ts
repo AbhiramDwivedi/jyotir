@@ -316,7 +316,12 @@ function partDirs(r: AssembledReport, d: string, phrase: string): Set<string> {
   const dirs = new Set<string>();
   for (const f of fams.filter(pick))
     for (const l of f.lines)
-      if (l.role === 'counted' && (!graha || l.match.baseFacts[0].graha === graha))
+      // a `modifies` line (a neecha bhanga) is on neither side: it never decides (section 2 step 2)
+      if (
+        l.role === 'counted' &&
+        l.match.direction !== 'modifies' &&
+        (!graha || l.match.baseFacts[0].graha === graha)
+      )
         dirs.add(l.match.direction);
   return dirs;
 }

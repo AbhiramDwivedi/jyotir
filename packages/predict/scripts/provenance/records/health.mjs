@@ -6,7 +6,7 @@
  * only: no record shows the 8th house, death, longevity or the timing of an illness.
  */
 import { RECORDS as PERSONALITY } from './personality.mjs';
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME } from './shared.mjs';
+import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, neechaBhangaRecord } from './shared.mjs';
 
 /** BPHS 12.1, the clause each twin uses, worded without the house numbers (decision D4). */
 const AFFLICT_12_1 = {
@@ -239,4 +239,22 @@ export const RECORDS = [
     shown: { 'BPHS 48.18-20': PERIOD_18_20 },
     interpretation: `Timing, not a table input. A Sun MD or AD activates health: the Sun is the karaka of the 1st (32.34) and 70.1 gives it self, nature and strength ('shakti', read as bodily vigour, editorial, OQ-DT-15). A period whose lord activates only as the Sun is labelled 'karaka period only' (decision-tables.md section 10.2). Direction: the same leans as health.bhava.dasha-of-lagna-lord-or-occupant@1, with no karaka-specific change. Needs the lagna for the functional nature and houses, so with an unknown time no window is given.`,
   },
+  neechaBhangaRecord({
+    rule: 'health.bhavesh.lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'health.bhavesh.lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 1st',
+    who: 'the lagna lord',
+    what: 'health',
+  }),
+  neechaBhangaRecord({
+    rule: 'health.karaka.sun-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'health.karaka.sun-debilitated-or-enemy@1',
+    subject: 'the Sun, the kāraka of the 1st',
+    who: 'the Sun',
+    what: 'health',
+  }),
 ];

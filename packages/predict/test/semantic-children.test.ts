@@ -171,7 +171,13 @@ describe('V3/semantic/children/example-c2 (section 14.4), real positions', () =>
     expect(e.stated.state).toBe('favourable');
   });
   it('contrast: Mars in Cancer (debilitated) makes L challenging: CHI-99', () => {
-    const e = evaluate({ ...C2, planets: { ...C2.planets, Mars: 'Cancer 15' } });
+    // The Moon (lord of Cancer) in Gemini, the 12th, and Saturn (lord of Capricorn) in Leo, the
+    // 2nd from the lagna and the 3rd from the Moon: neither in a kendra, so the debilitation is
+    // not cancelled (PD 7.26). With C2's Moon in Cancer, the 1st, it would be.
+    const e = evaluate({
+      ...C2,
+      planets: { ...C2.planets, Mars: 'Cancer 15', Moon: 'Gemini 20', Saturn: 'Leo 10' },
+    });
     expect(e.stated.inputs.L).toBe('challenging');
     expect(e.stated.inputs.K).toBe('favourable');
     expect(e.stated.decisionRow).toBe('CHI-99');

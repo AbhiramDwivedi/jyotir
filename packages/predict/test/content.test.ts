@@ -44,7 +44,7 @@ const RECORDS = new Set(
     .map((f) => f.replace(/\.json$/, '')),
 );
 const VERSE_KEYS = new Set(
-  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
+  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
 /** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
@@ -303,8 +303,9 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
   });
 
   it('every verse cited in the text is among its sourceRefs', () => {
-    const cited = [...e.text.matchAll(/\b(BPHS|Brihat Jataka) (\d+\.\d+)/g)].map(
-      (m) => `verse:${m[1] === 'BPHS' ? 'BPHS' : 'BJ'} ${m[2] ?? ''}`,
+    const cited = [...e.text.matchAll(/\b(BPHS|Brihat Jataka|Phaladipika) (\d+\.\d+)/g)].map(
+      (m) =>
+        `verse:${m[1] === 'BPHS' ? 'BPHS' : m[1] === 'Phaladipika' ? 'PD' : 'BJ'} ${m[2] ?? ''}`,
     );
     for (const c of cited) expect(e.sourceRefs, `${id} cites ${c}`).toContain(c);
   });

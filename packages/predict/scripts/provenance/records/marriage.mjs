@@ -1,5 +1,12 @@
 /** The marriage provenance records (see ../records.mjs). */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import {
+  MALEFIC_BPHS,
+  MALEFIC_BESIDE,
+  ASPECT,
+  MOON_FRAME,
+  ASSOC,
+  neechaBhangaRecord,
+} from './shared.mjs';
 
 const D9_FRAME =
   'The D9 frame applies BPHS 7.3a (the navamsha is where wives are considered): the same house, lord and occupants are read in the navamsha chart.';
@@ -299,4 +306,22 @@ export const RECORDS = [
     interpretation:
       'Popular tradition, not classical. The classical rule (BPHS 80.47, cited here only for contrast) counts from the lagna only and is void with a benefic aspect or company; the popular reckoning adds the Moon and Venus as reference points and drops the benefic condition. The report states the definition, the frames in which it holds, and the classical state beside it. The verse’s result (harm to the spouse) is never rendered (plan section 2).',
   },
+  neechaBhangaRecord({
+    rule: 'marriage.bhavesh.7th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'marriage.bhavesh.7th-lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 7th',
+    who: 'the seventh lord',
+    what: 'marriage',
+  }),
+  neechaBhangaRecord({
+    rule: 'marriage.karaka.venus-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna'],
+    target: 'marriage.karaka.venus-debilitated-or-enemy@1',
+    subject: 'Venus, the kāraka of marriage',
+    who: 'Venus',
+    what: 'marriage',
+  }),
 ];

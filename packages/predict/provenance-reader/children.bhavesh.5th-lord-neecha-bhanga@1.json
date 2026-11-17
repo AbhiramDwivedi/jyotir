@@ -1,0 +1,20 @@
+{
+  "rule": "children.bhavesh.5th-lord-neecha-bhanga@1",
+  "sources": [
+    {
+      "text": "Phaladeepika",
+      "locator": {
+        "scheme": "etext:sanskritdocuments.org phaladIpika.itx",
+        "chapter": 7,
+        "verse": "26"
+      },
+      "verseSa": "नीचस्थितो जन्मनि यो ग्रहः स्यात् तद्राशिनाथोऽपि तदुच्चनाथः । स चन्द्रलग्नाद्यदि केन्द्रवर्ती राजा भवेद्धार्मिकचक्रवर्ती ॥",
+      "translationShownEn": "A graha in its debilitation sign, with the lord of that sign or of its exaltation sign in a kendra from the Moon or the lagna: [the debilitation is cancelled].",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Phaladipika says a planet's fall is cancelled when the lord of its fall sign, or of its exaltation sign, stands in an angle from the lagna or the Moon. When this holds for the fifth lord, its fall no longer counts against children, though it does not count as a strength either. Verse not yet checked against a printed edition.",
+  "review": {
+    "status": "draft"
+  }
+}

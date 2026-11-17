@@ -1,0 +1,100 @@
+{
+  "rule": "wealth.karaka.jupiter-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Jupiter (wealth kāraka) debilitated in Capricorn; its dispositor Saturn in Cancer is the 10th from the Libra lagna, a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Capricorn 15",
+          "Saturn": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: Jupiter in Capricorn, Saturn in Gemini (9th, 5th from the Moon) and the Moon, lord of Cancer, in Aquarius (5th from the lagna; not counted from itself).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Capricorn 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Birth time unknown: Jupiter in Capricorn, Saturn in Taurus, the 4th from the Moon in Aquarius; the Moon alone shows the cancellation.",
+      "chart": {
+        "base": "libra",
+        "lagna": null,
+        "set": {
+          "Jupiter": "Capricorn 15",
+          "Saturn": "Taurus 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Birth time unknown: Saturn in Cancer is a kendra only from the lagna (6th from the Moon), which is not known, so the debilitation stands.",
+      "chart": {
+        "base": "libra",
+        "lagna": null,
+        "set": {
+          "Jupiter": "Capricorn 15",
+          "Saturn": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.karaka.jupiter-neecha-bhanga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Only debilitation is cancelled: Jupiter in Taurus (Venus, its enemy, owns it) with Saturn in a kendra gives no match.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Taurus 15",
+          "Saturn": "Cancer 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -237,6 +237,45 @@
       "text": "the combustion of Jupiter",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.jupiter-combust@1"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.2nd-lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.",
+      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.wealth.bhavesh.11th-lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against gains, though it is not a strength either.",
+      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.wealth.karaka.jupiter-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of wealth, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.",
+      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.jupiter-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.wealth.bhavesh.2nd-lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.wealth.bhavesh.11th-lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.bhavesh.11th-lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.wealth.karaka.jupiter-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.karaka.jupiter-neecha-bhanga@1"]
     }
   ]
 }

@@ -1,0 +1,124 @@
+{
+  "rule": "career.bhavesh.10th-lord-neecha-bhanga@1",
+  "verse": "PD 7.26",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Libra lagna, the 10th lord Moon debilitated in Scorpio; Venus, lord of its exaltation sign Taurus, is in Libra (1st) and its dispositor Mars in Leo is 10th from the Moon.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Moon", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 not met: the Moon in Scorpio, Mars in Virgo (12th from the lagna, 11th from the Moon) and Venus in Sagittarius (3rd, 2nd): no kendra.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Moon": "Scorpio 5",
+          "Mars": "Virgo 10",
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Aries lagna, the 10th lord Saturn debilitated in Aries; Venus, lord of Libra, is the 7th from the lagna and Mars in Leo the 7th from the Moon in Aquarius.",
+      "chart": {
+        "base": "career",
+        "lagna": "Aries 10",
+        "set": {
+          "Saturn": "Aries 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn", "Mars", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Popular tradition does not cancel: Saturn in Aries with only the Sun (exalted in Aries) in a kendra (Capricorn, 10th); Mars in Gemini and Venus in Sagittarius are in no kendra.",
+      "chart": {
+        "base": "career",
+        "lagna": "Aries 10",
+        "set": {
+          "Saturn": "Aries 5",
+          "Sun": "Capricorn 10",
+          "Mars": "Gemini 10",
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Owner O3, no enemy-sign proxy: Saturn in Leo is not debilitated, so there is nothing to cancel.",
+      "chart": {
+        "base": "career",
+        "lagna": "Aries 10",
+        "set": {
+          "Saturn": "Leo 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.bhavesh.10th-lord-neecha-bhanga/positive-3",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Moon frame: the 10th from the Moon (Aquarius) is Scorpio, lord Mars, debilitated in Cancer; Saturn, lord of Capricorn, in Taurus is the 4th from the Moon.",
+      "chart": {
+        "base": "career",
+        "set": {
+          "Mars": "Cancer 10",
+          "Saturn": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

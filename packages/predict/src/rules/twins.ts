@@ -11,6 +11,7 @@
  * - personality.bhava.malefic-aspects-1st-without-benefic <- health.bhava.malefic-aspects-1st-without-benefic
  * - personality.bhavesh.lord-own-or-exalted <- health.bhavesh.lord-own-or-exalted
  * - personality.bhavesh.lord-debilitated-or-enemy <- health.bhavesh.lord-debilitated-or-enemy
+ * - personality.bhavesh.lord-neecha-bhanga <- health.bhavesh.lord-neecha-bhanga
  * - personality.bhavesh.lord-combust <- health.bhavesh.lord-combust
  * - personality.bhavesh.lord-in-kendra-or-trikona <- health.bhavesh.lord-in-kendra-or-trikona
  * - personality.bhavesh.lord-in-dusthana <- health.bhavesh.lord-in-dusthana
@@ -33,6 +34,7 @@ import {
   isInsufficientLord,
   lordOf,
   maleficTo,
+  neechaBhangaException,
   occupantRule,
   single,
 } from './common.js';
@@ -197,6 +199,18 @@ export function lagnaLordCombust(i: TwinIdentity, ownOrExalted: Rule): Rule {
   };
   return rule;
 }
+
+/**
+ * The 1st lord's debilitation classically cancelled (PD 7.26), an exception that modifies
+ * `debilitatedOrEnemy`, the same domain's lord-debilitated-or-enemy rule
+ * (docs/handoff/yogas-in-readings.md, decision 1; common.ts `neechaBhangaException`).
+ */
+export const lagnaLordNeechaBhanga = (i: TwinIdentity, debilitatedOrEnemy: Rule): Rule =>
+  neechaBhangaException({
+    id: i.id,
+    target: debilitatedOrEnemy,
+    ref: i.provenanceRef,
+  });
 
 /** The 1st lord in a kendra or trikona (BPHS 12.1b 'kendre koṇe sthito 'ṅgeśaḥ'). */
 export function lagnaLordInKendraOrTrikona(i: TwinIdentity): Rule {

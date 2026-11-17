@@ -54,6 +54,7 @@ The classical yogas (`packages/predict/src/yogas/`, ADRs 0024-0027) are only lis
    - at or above their Shadbala minimum (ADR 0013).
 
    The plain raja yoga needs the lagna, and so does Shadbala, so missing strength facts mean `insufficient('TIME_UNKNOWN')` and not a guess. The target is under 1 chart in 7 on the ADR 0027 sample of 3,000 `positionsChart` charts (the ungated rule was 55%). If the gated rule is still above that, tighten the gate and record the reason here.
+
 5. **Timing.** A yoga gives its results in the dashas of the grahas that form it. Before coding, look for the BPHS ch. 34 / 36 clause in the pinned e-text. If it is not found, mark the rule editorial.
 
 ## Work units
@@ -68,6 +69,23 @@ The classical yogas (`packages/predict/src/yogas/`, ADRs 0024-0027) are only lis
 
 (Filled in by the units.)
 
+- U1, section 14.4 (V3/semantic/children/example-c2): the contrast "Mars in Cancer makes L challenging" no longer holds on C2's positions, because the Moon in Cancer (the 1st, a kendra) cancels the debilitation (PD 7.26). The test now moves the Moon to Gemini and Saturn to Leo so no canceller is in a kendra. Proposal: state the contrast with those positions, and add the cancelled case as its own example.
+- U1, the SAMPLE_C report row (report.test.ts): marriage is no longer MAR-03. Mars debilitated in Cancer is cancelled by Saturn, lord of Capricorn, in Aries (the 7th), and Venus in Virgo by Mercury in Capricorn (the 4th). With Venus's dignity rung gone, Jupiter 7th from Venus is counted instead of shown as lower-rung. Personality stays PER-03. Proposal: re-pin the SAMPLE_C marriage row in the spec's sample table.
+
 ## Log
 
 (Each unit appends what it did, what it decided and its frequency numbers.)
+
+### U1 (shared yoga access and neecha bhanga)
+
+- `src/rules/yogas.ts`: `yogasOf(view)` (the section 9 detector, memoised per view), `classicalNeechaBhanga(view, graha)` (the classical `neecha-bhanga` yoga for that graha, or undefined) and `strongYogaGraha(view, graha)` (false in a dusthana from the lagna, combust, or debilitated without classical neecha bhanga; TIME_UNKNOWN without a lagna). `draftRef` accepts `'PD'`.
+- 16 exception rules, each `precedence: 'exception'`, direction `modifies`, family/house/karaka slot copied from its target, cited to PD 7.26 (draft, locator unchecked): `personality.bhavesh.lord-neecha-bhanga`, `personality.karaka.sun-or-moon-neecha-bhanga`, `marriage.bhavesh.7th-lord-neecha-bhanga`, `marriage.karaka.venus-neecha-bhanga`, `career.bhavesh.10th-lord-neecha-bhanga`, `career.karaka.neecha-bhanga`, `career.yoga.10th-lord-debilitated-malefics-neecha-bhanga`, `wealth.bhavesh.2nd-lord-neecha-bhanga`, `wealth.bhavesh.11th-lord-neecha-bhanga`, `wealth.karaka.jupiter-neecha-bhanga`, `health.bhavesh.lord-neecha-bhanga` (twin of personality's), `health.karaka.sun-neecha-bhanga`, `children.bhavesh.5th-lord-neecha-bhanga`, `children.karaka.jupiter-neecha-bhanga`, `education.bhavesh.5th-lord-neecha-bhanga` (not a twin: its target is education's own dignity rule), `education.karaka.neecha-bhanga`. Each has provenance, a fixture (positive, negative, boundary) and content.
+- Deviations from the plan, all small:
+  - The builder (`neechaBhangaException` in `rules/common.ts`) evaluates its target in the same frame and gates on the target's matches, rather than re-deriving the subject. It fires only where the target fires, the D1 dignity is exactly `debilitated` (not merely enemy sign), and the graha has classical neecha bhanga. Its facts carry the target's facts plus `yogas.neecha-bhanga.<graha>` for each canceller.
+  - `kind` is copied from the target, so the career yoga exception is a 'combination' (the m6a-generic subject check requires it).
+  - Frames are the target's lagna and moon frames. No varga frame: PD 7.26 is a D1 rule.
+  - A missing lagna does not make the exception insufficient. The detector then counts kendras from the Moon only, which PD 7.26 allows ("from the lagna or the Moon").
+  - `test/content.test.ts` accepts `verse:PD N.N` and maps "Phaladipika N.N" citations; `test/lint.ts` adds Phaladipika to its CITATION regex.
+- Test changes: `test/neecha-bhanga.test.ts` (helpers; a cancelled Libra-lagna Venus in Virgo lets the 12th-house placement decide; M3 section 6.6 on marriage; per-karaka cancellation removing only Saturn's slot in career). `r1a.test.ts` partDirs skips `modifies` lines; `twins.test.ts` NOT_TWINS gains education's exception; `semantic-children.test.ts` and `report.test.ts` as in the spec proposals above.
+- Jyotish ambiguities: PD 7.26 is quoted from memory, since the e-text fetch is blocked; the locator needs checking. The 'api' (also) in the verse is read as either canceller sufficing. Mercury is the lord of its own exaltation sign (Virgo), so the detector (`yogas/detect.ts` section 9) counts a Mercury debilitated in Pisces as cancelled by itself whenever Pisces is a kendra from the lagna or the Moon. Whether a graha can be its own canceller is not settled by the verse. I left the detector unchanged, so the exception follows it; the exception's facts list only the other cancellers, and with none they list just the dignity.
+- Left for U5 (snapshot drift only): `review-output.test.ts` (synthetic-c, tendulkar), the `semantic-shared.test.ts` pins for synthetic-c and tendulkar (debilitation ids replaced by neecha-bhanga ids, and in the time-unknown chart K moves from c to n), and `r2.test.ts` "one real paragraph" (a marriage impact on a review chart is 86 words, under the 90 minimum).

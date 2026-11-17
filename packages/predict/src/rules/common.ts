@@ -17,11 +17,15 @@ import type {
   RuleMatch,
 } from '@jyotir/engine';
 import type { FactsView, Insufficient, Nature, Rule } from '../types.js';
-import { insufficient } from '../types.js';
+import { insufficient, isInsufficient } from '../types.js';
 import { matchOf } from './match.js';
+import { classicalNeechaBhanga } from './yogas.js';
 
 export const BPHS_SCHEME = 'etext:sanskrit/raw_etexts@1ee0342b';
 export const BJ_SCHEME = 'etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm';
+/** Phaladipika, as cited for PD 15.17 (scripts/provenance/verses/career.mjs `PD.scheme`). */
+export const PD_SCHEME = 'etext:sanskritdocuments.org phaladIpika.itx';
+const SCHEMES = { BPHS: BPHS_SCHEME, BJ: BJ_SCHEME, PD: PD_SCHEME } as const;
 
 /**
  * ProvenanceRef of a draft M3b rule; `locator` is the first source of its record. `version` is
@@ -29,15 +33,14 @@ export const BJ_SCHEME = 'etext:wujastyk/GRETIL-mirror@0baf718 brhajj_u.htm';
  */
 export function draftRef(
   ruleId: string,
-  text: 'BPHS' | 'BJ',
+  text: keyof typeof SCHEMES,
   locator: string,
   version = 1,
 ): ProvenanceRef {
-  const scheme = text === 'BPHS' ? BPHS_SCHEME : BJ_SCHEME;
   return {
     ruleId,
     ruleVersion: version,
-    locator: `${text} ${locator} (${scheme})`,
+    locator: `${text} ${locator} (${SCHEMES[text]})`,
     reviewStatus: 'draft',
   };
 }
@@ -264,4 +267,80 @@ export function lordShadbala(
       [{ graha: l.lord, varga: 'D1' }],
     );
   };
+}
+
+/**
+ * Neecha bhanga over a debilitation rule (docs/handoff/yogas-in-readings.md, decision 1; spec
+ * section 2 step 2 and section 6.6): an `exception` that `modifies` `target`, so the debilitation
+ * is cancelled and the next rung decides; it does not make the result favourable. One match per
+ * match of `target` in the same frame whose subject (first base fact) has D1 dignity exactly
+ * 'debilitated' and a classically cancelled debilitation (PD 7.26, `classicalNeechaBhanga`); an
+ * enemy-sign match of the target stays, and nothing fires where the target does not. Read in
+ * the target's lagna and Moon frames only: PD 7.26 is a rasi-chart rule, so there is no D7 or D10
+ * cancellation. The family, house and kāraka slot are the target's, so the match lands in the
+ * target's bucket; its first base fact is the debilitated graha (the subject, and the kāraka a
+ * per-kāraka domain files it under), then the grahas that cancel. Without the birth time the
+ * cancellation is checked from the Moon only, as the yogas section does; the debilitation then
+ * stands unless the Moon shows the cancellation.
+ */
+export function neechaBhangaException(o: {
+  readonly id: string;
+  readonly target: Rule;
+  /** A twin's own ref (twins.ts); else the draft PD 7.26 ref of `id`. */
+  readonly ref?: ProvenanceRef;
+}): Rule {
+  const ref = o.ref ?? draftRef(o.id, 'PD', '7.26');
+  // The target's D1 frames: a lagna-only kāraka rule gets a lagna-only exception, so the
+  // exception never stands in a frame where there is nothing for it to cancel.
+  const frames = o.target.frames.filter((f) => f === 'lagna' || f === 'moon');
+  if (frames[0] === undefined) throw new Error(`${o.id}: ${o.target.id} has no D1 frame`);
+  const rule: Rule = {
+    id: o.id,
+    version: ref.ruleVersion,
+    domain: o.target.domain,
+    family: o.target.family,
+    ...(o.target.house !== undefined ? { house: o.target.house } : {}),
+    ...(o.target.karaka !== undefined ? { karaka: o.target.karaka } : {}),
+    frames: [frames[0], ...frames.slice(1)],
+    // The target's kind: 'dignity', or 'combination' over the 21.18 yoga (section 2.2: a yoga
+    // rule is a combination).
+    kind: o.target.kind,
+    precedence: 'exception',
+    exceptionOf: `${o.target.id}@${String(o.target.version)}`,
+    direction: 'modifies',
+    provenanceRef: ref,
+    evaluate: (facts, frame) => {
+      const target = o.target.evaluate(facts, frame);
+      if (isInsufficient(target)) return target;
+      const out: RuleMatch[] = [];
+      const seen = new Set<Graha>();
+      for (const m of target) {
+        const graha = m.baseFacts[0].graha;
+        if (graha === 'Lagna' || seen.has(graha)) continue;
+        seen.add(graha);
+        if (facts.planet(graha).dignity !== 'debilitated') continue;
+        const nb = classicalNeechaBhanga(facts, graha);
+        if (nb === undefined) continue;
+        const cancelling = nb.grahas.filter((g) => g !== graha);
+        const base: NonEmpty<BaseFact> = [
+          { graha, varga: 'D1' },
+          ...cancelling.map((g): BaseFact => ({ graha: g, varga: 'D1' })),
+        ];
+        out.push(
+          matchOf(
+            rule,
+            frame,
+            [
+              ...m.facts,
+              { path: `planets.${graha}.dignity`, value: 'debilitated' },
+              ...cancelling.map((g) => ({ path: `yogas.neecha-bhanga.${graha}`, value: g })),
+            ],
+            base,
+          ),
+        );
+      }
+      return out;
+    },
+  };
+  return rule;
 }

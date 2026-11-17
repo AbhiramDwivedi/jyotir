@@ -1,5 +1,12 @@
 /** The wealth provenance records (see ../records.mjs). decision-tables.md section 12. */
-import { MALEFIC_BPHS, MALEFIC_BESIDE, ASPECT, MOON_FRAME, ASSOC } from './shared.mjs';
+import {
+  MALEFIC_BPHS,
+  MALEFIC_BESIDE,
+  ASPECT,
+  MOON_FRAME,
+  ASSOC,
+  neechaBhangaRecord,
+} from './shared.mjs';
 
 const TWO_HOUSES =
   'Wealth reads two houses (section 2.3): the 2nd (BPHS 11.3) is the primary, the 11th (BPHS 11.12) the secondary; the rule feeds the input of its own house.';
@@ -414,4 +421,31 @@ export const RECORDS = [
       },
     ],
   },
+  neechaBhangaRecord({
+    rule: 'wealth.bhavesh.2nd-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.bhavesh.2nd-lord-debilitated-or-enemy@1',
+    subject: 'the lord of the 2nd',
+    who: 'the second lord',
+    what: 'wealth',
+  }),
+  neechaBhangaRecord({
+    rule: 'wealth.bhavesh.11th-lord-neecha-bhanga@1',
+    family: 'bhavesh',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.bhavesh.11th-lord-debilitated@1',
+    subject: 'the lord of the 11th',
+    who: 'the eleventh lord',
+    what: 'gains',
+  }),
+  neechaBhangaRecord({
+    rule: 'wealth.karaka.jupiter-neecha-bhanga@1',
+    family: 'karaka',
+    frames: ['lagna', 'moon'],
+    target: 'wealth.karaka.jupiter-debilitated-or-enemy@1',
+    subject: 'Jupiter, the kāraka of wealth',
+    who: 'Jupiter',
+    what: 'wealth',
+  }),
 ];

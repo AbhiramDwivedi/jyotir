@@ -24,6 +24,7 @@ const PAIRS: readonly (readonly [string, string])[] = [
   ],
   ['personality.bhavesh.lord-own-or-exalted', 'health.bhavesh.lord-own-or-exalted'],
   ['personality.bhavesh.lord-debilitated-or-enemy', 'health.bhavesh.lord-debilitated-or-enemy'],
+  ['personality.bhavesh.lord-neecha-bhanga', 'health.bhavesh.lord-neecha-bhanga'],
   ['personality.bhavesh.lord-combust', 'health.bhavesh.lord-combust'],
   ['personality.bhavesh.lord-in-kendra-or-trikona', 'health.bhavesh.lord-in-kendra-or-trikona'],
   ['personality.bhavesh.lord-in-dusthana', 'health.bhavesh.lord-in-dusthana'],
@@ -37,7 +38,11 @@ const PAIRS: readonly (readonly [string, string])[] = [
  * copy: education's L5 dignity rule (section 15.2, BPHS 11.14-15 editorial) reads the D1 dignity
  * (`planets.<lord>.dignity`), children's reads the frame's varga dignity (D1 and D7, owner O10).
  */
-const NOT_TWINS: ReadonlySet<string> = new Set(['education.bhavesh.5th-lord-own-or-exalted']);
+const NOT_TWINS: ReadonlySet<string> = new Set([
+  'education.bhavesh.5th-lord-own-or-exalted',
+  // Its target is education's 5th-lord-debilitated-or-enemy, not children's 5th-lord-debilitated.
+  'education.bhavesh.5th-lord-neecha-bhanga',
+]);
 
 /** Twin domain -> the domain whose rules it copies. */
 const ORIGIN: Readonly<Record<string, string>> = { health: 'personality', education: 'children' };

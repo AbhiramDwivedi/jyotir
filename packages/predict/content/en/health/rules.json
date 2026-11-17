@@ -166,6 +166,32 @@
       "text": "{lord}'s combustion",
       "status": "draft",
       "sourceRefs": ["rule:health.bhavesh.lord-combust@1"]
+    },
+    {
+      "id": "rule.health.bhavesh.lord-neecha-bhanga@1",
+      "text": "{Lord}, lord of the first house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the body, though it is not a strength either.",
+      "impact": "A weaker start in health or energy is likely to be made good. Low spells tend to pass, and your strength tends to come back with sensible care and a steady routine.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "rule.health.karaka.sun-neecha-bhanga@1",
+      "text": "{Graha}, a karaka (significator) of health, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against health, though it is not a strength either.",
+      "impact": "A weaker start in health or energy is likely to be made good. Low spells tend to pass, and your strength tends to come back with sensible care and a steady routine.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.karaka.sun-neecha-bhanga@1", "verse:PD 7.26"]
+    },
+    {
+      "id": "cause.health.bhavesh.lord-neecha-bhanga@1",
+      "text": "the cancellation of {lord}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:health.bhavesh.lord-neecha-bhanga@1"]
+    },
+    {
+      "id": "cause.health.karaka.sun-neecha-bhanga@1",
+      "text": "the cancellation of {graha}'s debilitation",
+      "status": "draft",
+      "sourceRefs": ["rule:health.karaka.sun-neecha-bhanga@1"]
     }
   ]
 }

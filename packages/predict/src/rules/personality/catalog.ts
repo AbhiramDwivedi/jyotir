@@ -13,6 +13,7 @@ import {
   draftRef,
   isInsufficientLord,
   lordOf,
+  neechaBhangaException,
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
@@ -24,6 +25,7 @@ import {
   lagnaLordInDusthana,
   lagnaLordInHouses,
   lagnaLordInKendraOrTrikona,
+  lagnaLordNeechaBhanga,
   lagnaLordOwnOrExalted,
   lagnaLordWithMalefic,
   maleficAspects1stWithoutBenefic,
@@ -78,6 +80,16 @@ export const LORD_DEBILITATED_OR_ENEMY = lagnaLordDebilitatedOrEnemy({
   domain: 'personality',
   provenanceRef: draftRef('personality.bhavesh.lord-debilitated-or-enemy', 'BPHS', '12.2'),
 });
+
+/** PD 7.26: the 1st lord's debilitation cancelled; exception that modifies lord-debilitated-or-enemy. */
+export const LORD_NEECHA_BHANGA = lagnaLordNeechaBhanga(
+  {
+    id: 'personality.bhavesh.lord-neecha-bhanga',
+    domain: 'personality',
+    provenanceRef: draftRef('personality.bhavesh.lord-neecha-bhanga', 'PD', '7.26'),
+  },
+  LORD_DEBILITATED_OR_ENEMY,
+);
 
 /** BPHS 12.2 'lagnapo 'staṅgataḥ': the 1st lord combust; exception over lord-own-or-exalted. */
 export const LORD_COMBUST = lagnaLordCombust(
@@ -184,6 +196,12 @@ export const KARAKA_DEBILITATED_OR_ENEMY: Rule = {
   evaluate: (facts, frame) => karakaDignity(KARAKA_DEBILITATED_OR_ENEMY, ILL_PLACED)(facts, frame),
 };
 
+/** PD 7.26: the Sun's or the Moon's debilitation cancelled; exception over the rule above. */
+export const KARAKA_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'personality.karaka.sun-or-moon-neecha-bhanga',
+  target: KARAKA_DEBILITATED_OR_ENEMY,
+});
+
 export const PERSONALITY_RULES: readonly Rule[] = [
   BENEFIC_IN_1ST,
   MALEFIC_IN_1ST,
@@ -191,6 +209,7 @@ export const PERSONALITY_RULES: readonly Rule[] = [
   MALEFIC_ASPECTS_1ST,
   LORD_OWN_OR_EXALTED,
   LORD_DEBILITATED_OR_ENEMY,
+  LORD_NEECHA_BHANGA,
   LORD_COMBUST,
   LORD_IN_KENDRA_OR_TRIKONA,
   LORD_IN_DUSTHANA,
@@ -198,4 +217,5 @@ export const PERSONALITY_RULES: readonly Rule[] = [
   BENEFIC_LORD_IN_KENDRA,
   KARAKA_DIGNIFIED,
   KARAKA_DEBILITATED_OR_ENEMY,
+  KARAKA_NEECHA_BHANGA,
 ];

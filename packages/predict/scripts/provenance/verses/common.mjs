@@ -1,4 +1,5 @@
 /** Verses (and what the Why? panel shows of them) cited by several domains, or by none directly. Merged by ./index.mjs. */
+import { PD } from './career.mjs';
 import { BJ, BPHS } from './sources.mjs';
 
 export const VERSES = {
@@ -176,6 +177,29 @@ export const VERSES = {
     ],
     en: 'With grahas in exaltation, moolatrikona, own sign, a friend’s sign, an enemy’s sign, the sign of debilitation, or gone to the Sun, the good is respectively complete, three-quarters, half, a quarter, little, and fruitless.',
   },
+  // Neecha bhanga (docs/handoff/yogas-in-readings.md, unit U1). NOT checked against the e-text:
+  // the sanskritdocuments.org .itx returned a Cloudflare challenge on 2026-11-16, so there are no
+  // line numbers and no `verbatim`; the reading is the commonly cited one (as for the yogas
+  // section, docs/handoff/M6c-yogas.md). The locator is unchecked and the rules stay draft.
+  'PD 7.26': {
+    src: PD,
+    chapter: 7,
+    verse: '26',
+    sa: 'नीचस्थितो जन्मनि यो ग्रहः स्यात् तद्राशिनाथोऽपि तदुच्चनाथः । स चन्द्रलग्नाद्यदि केन्द्रवर्ती राजा भवेद्धार्मिकचक्रवर्ती ॥',
+    normalisation:
+      'Not read from the e-text (the .itx could not be fetched on 2026-11-16): the commonly cited reading, in Devanagari, pāda marks added',
+    uncertain: [
+      'the verse number 7.26 and the reading are not checked against the e-text or a printed edition; the locator is unchecked',
+      "'तद्राशिनाथोऽपि तदुच्चनाथः' is read as 'the lord of that sign or the lord of its exaltation sign' (either one suffices), as the yogas section reads it",
+    ],
+    en: 'If a graha at birth is in its debilitation sign, and the lord of that sign or the lord of its exaltation sign is in a kendra from the Moon or the lagna, one becomes a king, righteous, a sovereign.',
+    retrieved: '2026-11-16',
+  },
 };
 
-export const SHOWN = {};
+export const SHOWN = {
+  'PD 7.26': {
+    en: 'A graha in its debilitation sign, with the lord of that sign or of its exaltation sign in a kendra from the Moon or the lagna: [the debilitation is cancelled].',
+    omitted: true,
+  },
+};

@@ -33,6 +33,7 @@ import {
   isInsufficientLord,
   lordOf,
   maleficTo,
+  neechaBhangaException,
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
@@ -473,12 +474,33 @@ export const JUPITER_COMBUST = subjectRule({
   fires: combustFires,
 });
 
+// ------------------------------------------------------------------ neecha bhanga (PD 7.26)
+
+/** PD 7.26: the 2nd lord's debilitation cancelled; exception over 2nd-lord-debilitated-or-enemy. */
+export const L2_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'wealth.bhavesh.2nd-lord-neecha-bhanga',
+  target: L2_DEBILITATED_OR_ENEMY,
+});
+
+/** PD 7.26: the 11th lord's debilitation cancelled; exception over 11th-lord-debilitated. */
+export const L11_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'wealth.bhavesh.11th-lord-neecha-bhanga',
+  target: L11_DEBILITATED,
+});
+
+/** PD 7.26: Jupiter's debilitation cancelled; exception over karaka.jupiter-debilitated-or-enemy. */
+export const JUPITER_NEECHA_BHANGA: Rule = neechaBhangaException({
+  id: 'wealth.karaka.jupiter-neecha-bhanga',
+  target: JUPITER_DEBILITATED_OR_ENEMY,
+});
+
 export const WEALTH_RULES: readonly Rule[] = [
   BENEFIC_IN_2ND,
   MALEFIC_IN_2ND,
   BENEFIC_ASPECTS_2ND,
   L2_OWN_OR_EXALTED,
   L2_DEBILITATED_OR_ENEMY,
+  L2_NEECHA_BHANGA,
   L2_COMBUST,
   L2_IN_2ND_KENDRA_OR_KONA,
   L2_IN_11TH,
@@ -489,11 +511,13 @@ export const WEALTH_RULES: readonly Rule[] = [
   BENEFIC_ASPECTS_11TH,
   L11_OWN_OR_EXALTED,
   L11_DEBILITATED,
+  L11_NEECHA_BHANGA,
   L11_COMBUST,
   L11_IN_11TH_KENDRA_OR_TRIKONA,
   L11_IN_2ND,
   L11_IN_TRIKA_WITH_MALEFIC,
   JUPITER_DIGNIFIED,
   JUPITER_DEBILITATED_OR_ENEMY,
+  JUPITER_NEECHA_BHANGA,
   JUPITER_COMBUST,
 ];
