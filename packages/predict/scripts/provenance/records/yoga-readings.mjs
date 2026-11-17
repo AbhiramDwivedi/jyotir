@@ -66,9 +66,9 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      'Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, or Jupiter at home with Venus, and reads them as a rise to authority and wide renown.',
-    sources: ['BPHS 39.35', 'BPHS 39.36', 'BPHS 39.37', 'BPHS 39.38', 'BPHS 39.39'],
-    interpretation: `${COMMON} Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38), raja-jupiter-9th-venus (39.39): any one makes the rule fire; grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  ${TENTH} ${TIMING}`,
+      'Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, and reads them as a rise to authority and wide renown.',
+    sources: ['BPHS 39.35', 'BPHS 39.36', 'BPHS 39.37', 'BPHS 39.38'],
+    interpretation: `${COMMON} Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38): any one makes the rule fire (the catalog's raja-jupiter-9th-venus, 39.39, is left out: with Jupiter in its own sign in the 9th, neither it nor Venus can touch the 10th, so it could never pass the relevance cut); grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  ${TENTH} ${TIMING}`,
   },
   {
     rule: 'career.yoga.raja-sambandha@1',
@@ -98,7 +98,7 @@ export const RECORDS = [
     noteEn:
       'Phaladipika says that when the fall of a planet is cancelled, because the lord of its fall sign or of its high sign stands in an angle from the lagna or the Moon, one rises as a king. It is counted here only when that planet is the lagna lord or the lord of the tenth house. Verse not yet checked against a printed edition.',
     sources: ['PD 7.26'],
-    interpretation: `${COMMON} PD 7.26 'rājā bhavet' clause of the classical neecha bhanga (catalog id neecha-bhanga, rules/yogas.ts classicalNeechaBhanga; the popular variant is not read), counted for a debilitated lagna lord or 10th lord only, which keeps it narrow (handoff decision 2). The same finding cancels that graha's debilitation in the dignity rules (the neecha-bhanga exceptions); here it is also a support. The verse text is not checked against the e-text (see PD 7.26), so the locator is unchecked and the status draft. 11.7% of the ADR 0027 sample.  ${NEECHA_GATE} ${TENTH} ${TIMING}`,
+    interpretation: `${COMMON} PD 7.26 'rājā bhavet' clause of the classical neecha bhanga (catalog id neecha-bhanga, rules/yogas.ts classicalNeechaBhanga; the popular variant is not read), counted for a debilitated lagna lord or 10th lord only, which keeps it narrow (handoff decision 2). The same finding cancels that graha's debilitation in the dignity rules (the neecha-bhanga exceptions); here it is also a support. The verse says the native becomes a king and a just ruler; it says nothing of a rise after a hard start. It was read in the Subrahmanya Sastri text and translation on wisdomlib on 2026-11-16, not in the sanskritdocuments e-text or a printed edition; the status stays draft. 11.7% of the ADR 0027 sample.  ${NEECHA_GATE} ${TENTH} ${TIMING}`,
   },
   {
     rule: 'health.yoga.harsha@1',

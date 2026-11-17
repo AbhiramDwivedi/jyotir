@@ -121,7 +121,11 @@ export const RAJA_LORDS_WATCH_LAGNA: Rule = yogaReadingRule({
   }),
 });
 
-/** BPHS 39.35-39: the lords of home, work, children, fortune and the lagna meeting. */
+/**
+ * BPHS 39.35-38: the lords of home, work, children, fortune and the lagna meeting. The catalog's
+ * raja-jupiter-9th-venus (39.39) is left out: Jupiter in its own sign in the 9th (Aries or Cancer
+ * lagna) and Venus cannot touch the 10th, so it could never pass the relevance cut.
+ */
 export const RAJA_LORDS_MEET: Rule = yogaReadingRule({
   id: 'career.yoga.raja-lords-meeting',
   domain: 'career',
@@ -130,7 +134,6 @@ export const RAJA_LORDS_MEET: Rule = yogaReadingRule({
     'raja-lords-with-9th-lord',
     'raja-4th-10th-with-trikona-lord',
     'raja-5th-lord-in-kendra',
-    'raja-jupiter-9th-venus',
   ],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-lords-meeting', 'BPHS', '39.35'),

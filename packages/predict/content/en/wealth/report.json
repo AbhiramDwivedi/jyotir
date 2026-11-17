@@ -10,7 +10,7 @@
     },
     {
       "id": "summary.part.wealth",
-      "text": "{part, select, B2 {your second house} L2 {the lord of your second house} B11 {your eleventh house} L11 {the lord of your eleventh house} K {Jupiter} other {}}",
+      "text": "{part, select, B2 {your second house} L2 {the lord of your second house} B11 {your eleventh house} L11 {the lord of your eleventh house} Y {your combinations for wealth} K {Jupiter} other {}}",
       "status": "draft",
       "sourceRefs": []
     },

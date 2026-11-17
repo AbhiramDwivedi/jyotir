@@ -10,7 +10,7 @@
     },
     {
       "id": "summary.part.personality",
-      "text": "{part, select, B {your lagna} L {your lagna lord} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}",
+      "text": "{part, select, B {your lagna} L {your lagna lord} Y {the combinations in your chart} K {the two karakas (the Sun and the Moon)} KSun {the Sun (karaka of the self)} KMoon {the Moon (karaka of the mind)} other {}}",
       "status": "draft",
       "sourceRefs": []
     },

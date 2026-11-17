@@ -2100,7 +2100,8 @@ export function summaryClauses(
     const syms = Object.keys(inputs).filter((s) => inputs[s] === state);
     if (syms.length === 0) return undefined;
     const parts = syms.map((part) => render(cat, `summary.part.${domain}`, { part }).text);
-    const plural = syms.length > 1 || several.has(syms[0] ?? '');
+    // The yoga input 'Y' names several combinations, so it is plural on its own.
+    const plural = syms.length > 1 || several.has(syms[0] ?? '') || syms[0] === 'Y';
     return render(cat, 'summary.clause', {
       side: key,
       parts: listOf(parts, and),

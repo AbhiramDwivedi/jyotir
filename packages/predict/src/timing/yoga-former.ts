@@ -1,10 +1,12 @@
 /**
  * Hook: the lord of a period is a graha that forms a yoga the domain's yoga rules actually found
  * (docs/handoff/yogas-in-readings.md, decision 5; U3 stage A). A yoga gives its results in the
- * periods of the grahas that form it. The hook runs the domain's own yoga rules, so every gate
- * of those rules (strength, combustion, uncancelled debilitation, the Y-table exceptions)
- * applies unchanged and the timing can never lean on a yoga the reading did not count. A rule
- * that is insufficient (no lagna, no strength facts) matches nothing, so no lean is given.
+ * periods of the grahas that form it. The hook runs the domain's own yoga rules' evaluate, so
+ * every gate of those rules (strength, combustion, uncancelled debilitation) applies unchanged.
+ * It does not run family exceptions or the decision table; no career, wealth or health yoga
+ * support rule currently has an exception. The timing can never lean on a yoga the reading did
+ * not count. A rule that is insufficient (no lagna, no strength facts) matches nothing, so no
+ * lean is given.
  * Source: BPHS 33.95b-96a (raw_etexts jyotiSham/parashara_hora_shastra.md, lines 2624-2625):
  * 'atra adhyāye ca ye yogāḥ saphalāḥ kathitā mayā / yogakartṛdaśāyānte jñeyāḥ sarve
  * phalapradāḥ', the yogas of that chapter bear their fruit at the end of the daśā of the planet

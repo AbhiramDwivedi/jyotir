@@ -237,7 +237,7 @@ export const DURUDHARA: Rule = yogaRule({
   direction: 'supports',
   text: 'BPHS',
   locator: '37.7',
-  gate: 'strong',
+  gate: 'flanks',
 });
 
 /** BPHS 37.11-12: no graha but the Sun in the 2nd or 12th from the Moon. */

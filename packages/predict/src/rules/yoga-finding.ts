@@ -24,9 +24,12 @@ import { classicalNeechaBhanga, strongYogaGraha, yogasOf } from './yogas.js';
  * The gate on the grahas a yoga names (the frequency gate of the yogas-in-readings plan):
  * - 'strong': every graha passes `strongYogaGraha` (not combust, not in 6, 8 or 12, at or above
  *   its Shadbala minimum, not debilitated unless classically cancelled);
- * - 'sound': no graha is combust, and none is debilitated unless classically cancelled.
+ * - 'sound': no graha is combust, and none is debilitated unless classically cancelled;
+ * - 'flanks': for a yoga formed by grahas on both sides of the Moon (durudhara), at least one
+ *   graha in the 2nd from the Moon and at least one in the 12th pass `strongYogaGraha`; the
+ *   Moon itself is not gated.
  */
-export type YogaGate = 'strong' | 'sound';
+export type YogaGate = 'strong' | 'sound' | 'flanks';
 
 export interface YogaRuleOptions {
   /** `<domain>.yoga.<slug>`. */
@@ -59,6 +62,15 @@ function gated(
   for (const f of found) {
     if (gate === 'sound') {
       if (f.grahas.every((g) => sound(view, g))) kept.push(f);
+      continue;
+    }
+    if (gate === 'flanks') {
+      const side = (house: number): readonly (boolean | Insufficient)[] =>
+        f.grahas.flatMap((g, i) => (f.houses[i] === house ? [strongYogaGraha(view, g)] : []));
+      const sides = [side(2), side(12)];
+      if (sides.every((xs) => xs.includes(true))) kept.push(f);
+      else if (sides.every((xs) => xs.includes(true) || xs.some((x) => typeof x === 'object')))
+        unknown ??= sides.flat().find((x): x is Insufficient => typeof x === 'object');
       continue;
     }
     const states = f.grahas.map((g) => strongYogaGraha(view, g));
