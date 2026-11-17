@@ -245,6 +245,83 @@
       "text": "the cancellation of {graha}'s debilitation",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.career.yoga.raja-yoga-strong@1",
+      "text": "The lord of a kendra (an angle) and the lord of a trikona (a house of fortune) are joined, or stand in each other's signs, or look at each other, and both are strong: each is in an angle or a house of fortune, none is weak or burnt up by the Sun, and one stands in its own or its high sign. Parashara says one so born rises in status and becomes known (BPHS, chapter 34, verses 11 and 12).",
+      "impact": "Your chart holds one of the classical combinations for rising status, and it is a firm one. The parts of your life that stand for who you are and for what you do work together, so responsibility tends to find you and people tend to trust you with it. Recognition may come slowly, but it tends to last.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.raja-yoga-strong@1", "verse:BPHS 34.11-12"]
+    },
+    {
+      "id": "rule.career.yoga.yogakaraka-strong@1",
+      "text": "A planet rules both an angle and a house of fortune, stands in one of them, is strong and sits in its own or its high sign; or Rahu or Ketu stands in such a house and is linked with a strong, well-placed ruler of the other kind. Parashara calls such a planet a giver of success, most of all in its own periods (BPHS, chapter 34, verses 13 and 17).",
+      "impact": "One strand of your chart is set up to give success, and it is well supported. In the stretches of life it governs, your work tends to be noticed and doors tend to open more easily than before. Use those years for the larger steps, such as a change of post or a bolder project.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.yogakaraka-strong@1", "verse:BPHS 34.13", "verse:BPHS 34.17"]
+    },
+    {
+      "id": "rule.career.yoga.adhi@1",
+      "text": "Mercury, Jupiter and Venus stand in the sixth, seventh and eighth houses from the Moon (Adhi yoga). Parashara reads this as leadership, from a commander or minister to a ruler, according to the strength of the three (BPHS, chapter 37, verse 5); Mantreswara reads the same placement from the lagna (Phaladeepika, chapter 6, verse 42).",
+      "impact": "Your chart carries a classical sign of leadership, with three kindly influences gathered around its centre. People may turn to you for direction, even when you hold no title. The more steadiness and good judgement you show, the more of this tends to come to you.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.adhi@1", "verse:BPHS 37.5", "verse:PD 6.42"]
+    },
+    {
+      "id": "rule.career.yoga.raja-lords-watching-lagna@1",
+      "text": "The lords of the lagna and of the main houses of work and fortune watch the lagna from strong places, or even weak lords of difficult houses are placed so that they look at it. Parashara reads each of these as rise to authority (BPHS, chapter 39, verses 19 to 21, 28, 29 and 30).",
+      "impact": "Your chart shows a classical sign that standing can come to you through your own character. The influences that rule your work and your fortune turn their attention to you rather than away from you. Authority tends to arrive by degrees, and it tends to stay once it is earned.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.yoga.raja-lords-watching-lagna@1",
+        "verse:BPHS 39.19",
+        "verse:BPHS 39.20",
+        "verse:BPHS 39.21",
+        "verse:BPHS 39.28",
+        "verse:BPHS 39.29-30"
+      ]
+    },
+    {
+      "id": "rule.career.yoga.raja-lords-meeting@1",
+      "text": "The rulers of the lagna, the fourth, the fifth, the ninth and the tenth houses meet in one of the ways Parashara lists, or Jupiter stands in its own sign in the ninth with Venus. He reads such meetings as a rise to authority and wide renown (BPHS, chapter 39, verses 35 to 39).",
+      "impact": "Your chart shows several of its main strands, home, learning, fortune and work, working as one team. Such an alignment tends to lift a person above the ordinary run of careers, and good timing and the right support may come when you need them. Keep your word and your base steady, and let the rest build on it.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.yoga.raja-lords-meeting@1",
+        "verse:BPHS 39.35",
+        "verse:BPHS 39.36",
+        "verse:BPHS 39.37",
+        "verse:BPHS 39.38",
+        "verse:BPHS 39.39"
+      ]
+    },
+    {
+      "id": "rule.career.yoga.raja-sambandha@1",
+      "text": "The lord of the eleventh house watches its own house with the tenth free of malefics, or the lagna lord and the fifth lord are joined in an angle or a house of fortune. Parashara reads these as ties with those in power: a leading place at the court, or friendship with kings (BPHS, chapter 40, verses 2 and 15).",
+      "impact": "Your chart shows a classical sign of closeness to people of influence. Senior people may take an interest in you and be willing to open doors, and trusted or advisory roles tend to suit you. Such help comes more readily when it is earned by reliable work.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.raja-sambandha@1", "verse:BPHS 40.2", "verse:BPHS 40.15"]
+    },
+    {
+      "id": "rule.career.yoga.raja-exalted-and-benefics@1",
+      "text": "Kindly grahas stand where Parashara names them, or several grahas are exalted, or the lagna is steady in both the main chart and the navamsa and watched by four or more grahas. He reads each of these as high standing, even for one born into a modest family (BPHS, chapter 39, verses 17, 43 to 48).",
+      "impact": "Your chart has a classical sign of high standing that does not depend on family background. Strong and kindly influences sit in the places that carry weight, and they tend to lift what you take on. Say yes to opportunities that stretch you, and prepare well for them.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.yoga.raja-exalted-and-benefics@1",
+        "verse:BPHS 39.17",
+        "verse:BPHS 39.43",
+        "verse:BPHS 39.44-46",
+        "verse:BPHS 39.47",
+        "verse:BPHS 39.48"
+      ]
+    },
+    {
+      "id": "rule.career.yoga.neecha-bhanga-raja@1",
+      "text": "The lagna lord or the lord of the tenth house is in its sign of debilitation, and the lord of that sign, or of its sign of exaltation, stands in an angle from the lagna or the Moon, so the fall is cancelled. Mantreswara says such a person becomes a king (Phaladeepika, chapter 7, verse 26); the verse text is not yet checked against a printed edition.",
+      "impact": "A weakness in your chart is cancelled, and the classical reading goes further and sees a rise that follows a hard start. An early stretch of doubt may give way to real standing. Do not read an early setback as a final verdict, because your chart tends to improve with time.",
+      "status": "draft",
+      "sourceRefs": ["rule:career.yoga.neecha-bhanga-raja@1", "verse:PD 7.26"]
     }
   ]
 }

@@ -17,7 +17,7 @@ export const VERSES = {
       'केन्द्रकोणपती स्यातां परस्परगृहोपगौ एकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा योगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत्',
     sa: 'केन्द्रकोणपती स्यातां परस्परगृहोपगौ । एकभे द्वौ स्थितौ वापि ह्येकभेऽन्यतरः स्थितः ॥ पूर्णदृष्ट्येक्षितौ वापि मिथो योगकारौ तदा । योगेऽस्मिन् जायते भूपो विख्यातो वा जनो भवेत् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'ह्येकभेऽन्यतरः स्थितः' is read as 'one of them in the sign (of the other)'; the yogas section reads it as 'each in a sign of the other' (catalog id raja-yoga)",
     ],
@@ -32,7 +32,7 @@ export const VERSES = {
     verbatim: 'कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते केन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः',
     sa: 'कोणेशत्वे यदैकस्य केन्द्रेशत्वं च जायते । केन्द्रे कोणे स्थितो वाऽसौ विशेषाद्योगकारकः ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'When one graha is the lord of a trikona and also of a kendra, it is a yogakaraka, and especially so when it stands in a kendra or a trikona.',
     retrieved: '2026-11-16',
@@ -45,7 +45,7 @@ export const VERSES = {
     verbatim: 'यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ नाथेनान्यतरेणाढ्यौ दृष्टौ वा योगकारकौ',
     sa: 'यदि केन्द्रे त्रिकोणे वा निवसेतां तमोग्रहौ । नाथेनान्यतरेणाढ्यौ दृष्टौ वा योगकारकौ ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'नाथेनान्यतरेण' is read as 'the lord of the other kind of house' (a trikona lord for a node in a kendra, a kendra lord for a node in a trikona), as the yogas section reads it",
     ],
@@ -61,7 +61,7 @@ export const VERSES = {
       'चन्द्राद्रन्ध्रारिकामस्थै सौम्यैः स्याधियोगकः तत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात्',
     sa: 'चन्द्राद्रन्ध्रारिकामस्थैः सौम्यैः स्यादधियोगकः । तत्र राजा च मन्त्री च सेनाधीशश्च बलक्रमात् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'सौम्यैः' is read as the three benefics Mercury, Jupiter and Venus together, as the yogas section reads it",
     ],
@@ -77,7 +77,7 @@ export const VERSES = {
       'श्भुए\\! लग्ने श्भुए\\! त्वर्थे तृतीये पापखेचरे चतुर्थे च श्भुए\\! प्राप्ते राजा वा तत्समोऽपि वा',
     sa: 'शुभे लग्ने शुभे त्वर्थे तृतीये पापखेचरे । चतुर्थे च शुभे प्राप्ते राजा वा तत्समोऽपि वा ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'A benefic in the lagna, a benefic in the 2nd, a malefic in the 3rd and a benefic in the 4th: one is a king or equal to a king.',
     retrieved: '2026-11-16',
@@ -91,7 +91,7 @@ export const VERSES = {
       'षष्ठेऽष्टमे तृतीये वा स्वस्वनीचगता ग्रहाः लग्नं पश्येत् स्वभोच्चस्थो लग्नपो राज्ययोगदः',
     sa: 'षष्ठेऽष्टमे तृतीये वा स्वस्वनीचगता ग्रहाः । लग्नं पश्येत् स्वभोच्चस्थो लग्नपो राज्ययोगदः ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'Grahas in their own sign of debilitation in the 6th, 8th or 3rd, with the lagna lord in its own sign or in exaltation looking at the lagna, give a yoga of rulership.',
     retrieved: '2026-11-16',
@@ -105,7 +105,7 @@ export const VERSES = {
       'षष्ठाऽष्टमव्ययाधीशा नीचस्था रिपुभेऽस्तगाः स्वोच्चस्वभगलग्नेशो लग्नं पश्यंश्च राज्यदः',
     sa: 'षष्ठाष्टमव्ययाधीशा नीचस्था रिपुभेऽस्तगाः । स्वोच्चस्वभगलग्नेशो लग्नं पश्यंश्च राज्यदः ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'The lords of the 6th, 8th and 12th, in debilitation, in an enemy’s sign or set (combust), with the lagna lord in exaltation or in its own sign looking at the lagna, give rulership.',
     retrieved: '2026-11-16',
@@ -119,7 +119,7 @@ export const VERSES = {
       'स्वोच्चस्वभस्थराज्येशो लग्नं पश्यंश्च राज्यदः श्भुआः\\! केन्द्रस्थिता वाऽपि राज्यदः नाऽत्र संशयः',
     sa: 'स्वोच्चस्वभस्थराज्येशो लग्नं पश्यंश्च राज्यदः । शुभाः केन्द्रस्थिता वाऽपि राज्यदाः नात्र संशयः ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'शुभाः केन्द्रस्थिताः' (the second half) is not used by the yogas section's raja-10th-lord-aspects-lagna",
     ],
@@ -135,7 +135,7 @@ export const VERSES = {
       'दुःस्थानेशोऽपि नीचस्थो यदि लग्नं प्रपश्यति तदाऽपि राजयोगः स्यादिति ज्ञेयं द्विजोत्तम',
     sa: 'दुःस्थानेशोऽपि नीचस्थो यदि लग्नं प्रपश्यति । तदापि राजयोगः स्यादिति ज्ञेयं द्विजोत्तम ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'Even the lord of a difficult house, if debilitated and looking at the lagna: then also there is a raja yoga; so know, best of the twice-born.',
     retrieved: '2026-11-16',
@@ -149,12 +149,12 @@ export const VERSES = {
       'चतुर्थदशमार्थायपतिदृष्टे विलग्नभे पदाल्लाभे तु श्क्रुए\\!ण दृष्टेऽप्यारूढभे श्भुए\\! राजा वा तत्समो वापि जातको जायते ध्रुवम् षष्ठाष्टमगते नीचे लग्नं पश्यति वा तथा',
     sa: 'चतुर्थदशमार्थायपतिदृष्टे विलग्नभे । पदाल्लाभे तु शुक्रेण दृष्टेऽप्यारूढभे शुभे ॥ राजा वा तत्समो वापि जातको जायते ध्रुवम् । षष्ठाष्टमगते नीचे लग्नं पश्यति वा तथा ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       'the clause on the pada and the arudha, and the last half-line (a debilitated graha in the 6th or 8th), are not used; the e-text numbers the verses 29 and then runs 30 into 31',
       "the word order of the first line is garbled; it is read as the lords of the 4th, 10th, 2nd and 11th (the yogas section's raja-lords-aspect-lagna)",
     ],
-    en: 'When the lagna is aspected by the lords of the 4th, 10th, 2nd and 11th (and when the 11th from the pada, or the arudha, is aspected by Venus or a benefic), the native is surely a king or equal to a king; so also when a debilitated graha in the 6th or 8th aspects the lagna.',
+    en: 'When the lagna is aspected by the lords of the 4th, 10th, 2nd and 11th (and when the 11th from the pada, or the arudha, is aspected by Venus or a benefic), one is surely a king or equal to a king; so also when a debilitated graha in the 6th or 8th aspects the lagna.',
     retrieved: '2026-11-16',
   },
   'BPHS 39.35': {
@@ -165,7 +165,7 @@ export const VERSES = {
     verbatim: 'वाहनेशस्तथा माने मानेशो वाहने स्थितः बुद्धिधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक्',
     sa: 'वाहनेशस्तथा माने मानेशो वाहने स्थितः । बुद्धिधर्माधिपाभ्यां तु दृष्टश्चेदिह राज्यभाक् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'The lord of the 4th in the 10th and the lord of the 10th in the 4th, aspected by the lords of the 5th and the 9th: here one shares in rulership.',
     retrieved: '2026-11-16',
@@ -178,7 +178,7 @@ export const VERSES = {
     verbatim: 'सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः यस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे',
     sa: 'सुतकर्मसुहृल्लग्ननाथा धर्मपसंयुताः । यस्य जन्मनि भूपोऽसौ कीर्त्या ख्यातो दिगन्तरे ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'सुहृत्' is read as the 4th house (the house of the friend, 'suhrid'), as the yogas section reads it",
     ],
@@ -193,7 +193,7 @@ export const VERSES = {
     verbatim: 'सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ धर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक्',
     sa: 'सुखकर्मादिपौ वापि मन्त्रिनाथेन संयुतौ । धर्मनाथेन वा युक्तौ जातश्चेदिह राज्यभाक् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'Or the lords of the 4th and the 10th joined with the lord of the 5th (the house of the counsellor), or joined with the lord of the 9th: here one shares in rulership.',
     retrieved: '2026-11-16',
@@ -206,9 +206,9 @@ export const VERSES = {
     verbatim: 'सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत्',
     sa: 'सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा । लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
-    en: 'The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: the native becomes a king.',
+    en: 'The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: one becomes a king.',
     retrieved: '2026-11-16',
   },
   'BPHS 39.39': {
@@ -219,7 +219,7 @@ export const VERSES = {
     verbatim: 'धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक्',
     sa: 'धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते । पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership.',
     retrieved: '2026-11-16',
@@ -233,7 +233,7 @@ export const VERSES = {
       'उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः ग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत्',
     sa: 'उत्तमांशगते लग्ने चन्द्रान्यैश्चतुरादिभिः । ग्रहैर्दृष्टेऽपि यो जातः सोऽपि भूमिपतिर्भवेत् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'With the lagna in a vargottama navamsa, aspected by four or more grahas other than the Moon, he too becomes a lord of the earth.',
     retrieved: '2026-11-16',
@@ -247,7 +247,7 @@ export const VERSES = {
       'त्र्यल्पैरुच्चस्थितैः खेटे राजा राजकुलोद्भवः अन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः हीनवंशभवश्चापि राजा भवति निश्चितः षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात् एवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम',
     sa: 'त्र्यल्पैरुच्चस्थितैः खेटै राजा राजकुलोद्भवः । अन्यवंशभवस्तत्र राजतुल्यो धनैर्युतः ॥ चतुर्भिः पञ्चभिर्वाऽपि खेटैः स्वोच्चत्रिकोणगैः । हीनवंशभवश्चापि राजा भवति निश्चितः ॥ षड्भिरुच्चगतैः खेटैश्चक्रवर्तित्वमाप्नुयात् । एवं बहुविधा राजयोगा ज्ञेया द्विजोत्तम ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'त्र्यल्पैः' is read as 'three or so'; 'स्वोच्चत्रिकोणगैः' is read as 'in exaltation or in the moolatrikona'; the yogas section counts exalted grahas only",
     ],
@@ -263,7 +263,7 @@ export const VERSES = {
       'एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः श्भुग्रहयुते केन्द्रे राजा वा तत्समो भवेत्',
     sa: 'एको गुरुर्भृगुर्वापि बुधो वा स्वोच्चसंस्थितः । शुभग्रहयुते केन्द्रे राजा वा तत्समो भवेत् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'Jupiter, or Venus, or Mercury alone in exaltation, joined by a benefic in a kendra: one is a king or equal to a king.',
     retrieved: '2026-11-16',
@@ -277,7 +277,7 @@ export const VERSES = {
       'केन्द्रेस्थितैः श्भुऐः\\! सर्वैः पापैश्च त्रिषडायगैः हीनवंशोऽपि यो जातः स राजा भवति ध्रुवम्',
     sa: 'केन्द्रस्थितैः शुभैः सर्वैः पापैश्च त्रिषडायगैः । हीनवंशोऽपि यो जातः स राजा भवति ध्रुवम् ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [],
     en: 'With all the benefics in the kendras and the malefics in the 3rd, 6th and 11th, even one born in a low family surely becomes a king.',
     retrieved: '2026-11-16',
@@ -290,7 +290,7 @@ export const VERSES = {
     verbatim: 'लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते राज्यभावे तदा विप्र प्रधानत्वं नृपालये',
     sa: 'लाभेशवीक्षिते लाभे पापदृग्योगवर्जिते । राज्यभावे तदा विप्र प्रधानत्वं नृपालये ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'लाभे' is read as the 11th house aspected by its lord and 'राज्यभावे' as the 10th house free of malefics, as the yogas section reads it",
     ],
@@ -306,7 +306,7 @@ export const VERSES = {
       'लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते केन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः',
     sa: 'लग्नेशे कारके वाऽपि पञ्चमेशेन संयुते । केन्द्रे कोणे स्थिते तस्मिन् राजमित्रं भवेन्नरः ॥',
     normalisation:
-      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray \! read as in the neighbouring verses',
+      'daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses',
     uncertain: [
       "'कारके वाऽपि' ('or the significator') is not used; only the lagna lord is read, as the yogas section reads it",
     ],
@@ -346,6 +346,10 @@ export const VERSES = {
 };
 
 export const SHOWN = {
+  'PD 6.NOT LOCATED': {
+    en: 'The lord of the 6th house in one of the difficult houses: [read as strength against illness and rivals]. The verse itself is not yet found.',
+    omitted: true,
+  },
   'BPHS 34.11-12': {
     en: 'The lords of a kendra and a trikona in each other’s houses, in one sign, or aspecting each other: [one is born a king or a renowned person].',
     omitted: true,
@@ -355,7 +359,7 @@ export const SHOWN = {
     omitted: true,
   },
   'BPHS 39.29-30': {
-    en: 'The lagna aspected by the lords of the 4th, 10th, 2nd and 11th: [the native is a king or equal to a king].',
+    en: 'The lagna aspected by the lords of the 4th, 10th, 2nd and 11th: [one is a king or equal to a king].',
     omitted: true,
   },
   'BPHS 39.44-46': {

@@ -9,10 +9,12 @@
         "verse": "NOT LOCATED",
         "searched": "The yogas catalog cites Phaladeepika ch. 6 for Harsha yoga without a verse number; the sanskritdocuments .itx could not be fetched on 2026-11-16, so the verse was not searched for. BPHS ch. 36 and 39 have no harsha clause (searched in the pinned e-text)."
       },
-      "verseSa": null
+      "verseSa": null,
+      "translationShownEn": "The lord of the 6th house in one of the difficult houses: [read as strength against illness and rivals]. The verse itself is not yet found.",
+      "omitted": true
     }
   ],
-  "noteEn": "Mantreswara calls it Harsha yoga when the lord of the sixth house stands in the sixth, eighth or twelfth, and reads it as strength against illness and rivals. It is counted here only when that planet is not weakened or burnt up by the Sun and has no harmful planet with it. The verse number is not yet found.",
+  "noteEn": "Mantreswara calls it Harsha yoga when the lord of the sixth house stands in one of the difficult houses of the chart, and reads it as strength against illness and rivals. It is counted here only when that planet is not weakened or burnt up by the Sun and has no harmful planet with it. The verse number is not yet found.",
   "review": {
     "status": "draft"
   }

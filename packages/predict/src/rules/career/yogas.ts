@@ -21,7 +21,7 @@ const inKendraOrTrikona = (facts: FactsView, g: Graha): boolean => {
 };
 const dignified = (facts: FactsView, g: Graha): boolean => {
   const d = facts.planet(g).dignity;
-  return d !== undefined && DIGNIFIED.has(d);
+  return DIGNIFIED.has(d);
 };
 
 /**
@@ -33,7 +33,9 @@ const dignified = (facts: FactsView, g: Graha): boolean => {
  * `core` picks the grahas that must stand in a kendra or trikona: a node is there by definition.
  */
 const tightened =
-  (core: (f: { readonly id: string; readonly grahas: readonly Graha[] }) => readonly Graha[]): YogaGate =>
+  (
+    core: (f: { readonly id: string; readonly grahas: readonly Graha[] }) => readonly Graha[],
+  ): YogaGate =>
   (facts, f) => {
     const strong = allStrong(facts, f);
     if (strong !== true) return strong;
@@ -142,7 +144,7 @@ export const NEECHA_BHANGA_RAJA: Rule = yogaReadingRule({
     const tenthLord = facts.houseLord('lagna', 10);
     return (
       (cancelled === lagnaLord || cancelled === tenthLord) &&
-      classicalNeechaBhanga(facts, cancelled as 'Sun') !== undefined
+      classicalNeechaBhanga(facts, cancelled) !== undefined
     );
   },
 });

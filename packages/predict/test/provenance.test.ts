@@ -393,11 +393,12 @@ describe('what the Why? panel shows (R1a B1)', () => {
   it('a shown clause shorter than the verse is flagged omitted', () => {
     for (const [, rec] of records)
       for (const s of rec.sources as {
-        translationEn: string;
+        translationEn: string | null;
         translationShownEn?: string;
         omitted?: true;
       }[])
         if (
+          s.translationEn !== null &&
           s.translationShownEn !== undefined &&
           s.translationShownEn.length <
             s.translationEn.replace(/ \[the connective[^\]]*\]/, '').length - 10

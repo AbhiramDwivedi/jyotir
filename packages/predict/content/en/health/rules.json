@@ -192,6 +192,13 @@
       "text": "the cancellation of {graha}'s debilitation",
       "status": "draft",
       "sourceRefs": ["rule:health.karaka.sun-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.health.yoga.harsha@1",
+      "text": "The lord of the sixth house stands in one of the difficult houses of the chart, is not weakened or burnt up by the Sun, meets its minimum strength and has no malefic with it. Mantreswara calls this Harsha yoga and reads it as strength against illness and rivals (Phaladeepika, chapter 6; the verse number is not yet found).",
+      "impact": "Your chart holds a classical sign of resilience. The part of your chart that speaks of illness and opposition is placed where it tends to lose its force, so you may recover from setbacks faster than most. This is a tendency, not a promise, and regular habits and check-ups keep it working for you.",
+      "status": "draft",
+      "sourceRefs": ["rule:health.yoga.harsha@1"]
     }
   ]
 }

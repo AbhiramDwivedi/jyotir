@@ -98,7 +98,7 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      'Mantreswara calls it Harsha yoga when the lord of the sixth house stands in the sixth, eighth or twelfth, and reads it as strength against illness and rivals. It is counted here only when that planet is not weakened or burnt up by the Sun and has no harmful planet with it. The verse number is not yet found.',
+      'Mantreswara calls it Harsha yoga when the lord of the sixth house stands in one of the difficult houses of the chart, and reads it as strength against illness and rivals. It is counted here only when that planet is not weakened or burnt up by the Sun and has no harmful planet with it. The verse number is not yet found.',
     sources: ['PD 6.NOT LOCATED'],
     interpretation: `${COMMON} Catalog id harsha (Phaladeepika ch. 6: the lord of the 6th in the 6th, 8th or 12th; the catalog cites the chapter only, so the verse is NOT LOCATED and the rule stays draft). Tightened (reason: the finding alone holds in 25% of the ADR 0027 sample of 3,000 charts, and a rule must fire in under 1 chart in 7): the 6th lord must not be combust, not debilitated unless classically cancelled (PD 7.26), must meet its Shadbala minimum (insufficient when strength facts are missing) and must have no natural malefic with it (rules/common.ts maleficTo); editorial; 12.6% of the sample. The dusthana clause of the strength gate is not applied: the verse puts the lord there. Health reads tendencies only.`,
   },

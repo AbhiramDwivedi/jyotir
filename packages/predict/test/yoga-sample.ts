@@ -25,7 +25,7 @@ const wrap = (x: number): number => ((x % 360) + 360) % 360;
 const pos = (lon: number): string => {
   const l = Math.floor(wrap(lon) * 1000) / 1000;
   const sign = Math.floor(l / 30);
-  return `${SIGNS[sign]} ${(l - sign * 30).toFixed(3)}`;
+  return `${String(SIGNS[sign])} ${(l - sign * 30).toFixed(3)}`;
 };
 
 export const SAMPLE_SIZE = 3000;

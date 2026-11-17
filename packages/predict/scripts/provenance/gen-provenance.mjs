@@ -61,6 +61,7 @@ function source(key, own) {
       normalisation: v.normalisation,
       uncertainReadings: v.uncertain,
       translationEn: null,
+      ...shownOf(key, own),
     };
   return {
     text: v.src.text,

@@ -87,8 +87,12 @@ const YOGA: Planets = {
   Rahu: 'Gemini 20',
 };
 
-function health(lagna: string | null, planets: Planets): DomainEvaluation {
-  const r = evaluateDomain(HEALTH, RULES, positionsChart({ lagna, planets }));
+function health(lagna: string | null, planets: Planets, strength = false): DomainEvaluation {
+  const r = evaluateDomain(
+    HEALTH,
+    RULES,
+    positionsChart({ lagna, planets, ...(strength ? { lacksStrength: [] } : {}) }),
+  );
   if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
   return r.value;
 }
@@ -389,12 +393,14 @@ describe('V3/semantic/health/no-forbidden-text-1', () => {
 
   it('those charts fire every health rule, so the lint reads every rule text', () => {
     const fired = new Set<string>();
-    for (const [, planets] of SETS)
-      for (const s of SIGNS) {
-        const e = health(`${s} 10`, planets);
-        for (const f of e.stated.families)
-          for (const m of [...f.because, ...(f.countedUnder ?? [])]) fired.add(ruleKey(m));
-      }
+    // The second pass carries strength facts: health.yoga.harsha is gated on Shadbala.
+    for (const strength of [false, true])
+      for (const [, planets] of SETS)
+        for (const s of SIGNS) {
+          const e = health(`${s} 10`, planets, strength);
+          for (const f of e.stated.families)
+            for (const m of [...f.because, ...(f.countedUnder ?? [])]) fired.add(ruleKey(m));
+        }
     const all = RULES.filter((r) => r.domain === 'health').map(
       (r) => `${r.id}@${String(r.version)}`,
     );

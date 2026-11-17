@@ -179,16 +179,20 @@ describe('unknown birth time gives CAR-00 (section 11.3)', () => {
 describe('V3/semantic/career/example-c1 and V3/semantic/karakas/virgo-mercury-1 (section 11.4, 2.2, 2.4)', () => {
   const e = () => evaluate(C1);
 
-  it('fires CAR-02 favourable with B, L and N favourable, Y n/a and K mixed', () => {
+  // C1 has no strength facts (it predates M5). Its Virgo lagna has a plain raja yoga (the lords
+  // of the 10th and 5th/9th), and the strong form of the yoga (career.yoga.raja-yoga-strong,
+  // yogas-in-readings decision 4) needs Shadbala, so Y is `insufficient` and, by the table's
+  // first row, so is the whole domain (a spec proposal: carry strength facts in the example).
+  it('fires CAR-01 insufficient: Y cannot be decided without strength facts', () => {
     expect(e().stated.inputs).toEqual({
       B: 'favourable',
       L: 'favourable',
-      Y: 'n/a',
+      Y: 'insufficient',
       K: 'mixed',
       N: 'favourable',
     });
-    expect(e().verdict.decisionRow).toBe('CAR-02');
-    expect(e().verdict.state).toBe('favourable');
+    expect(e().verdict.decisionRow).toBe('CAR-01');
+    expect(e().verdict.state).toBe('insufficient');
   });
 
   it('B rests on Jupiter’s aspect; Mercury’s occupant match is counted under L’s 10th-house match', () => {

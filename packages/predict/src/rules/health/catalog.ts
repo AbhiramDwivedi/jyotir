@@ -384,7 +384,10 @@ export const HARSHA: Rule = yogaReadingRule({
     const lord = f.grahas[0];
     if (lord === undefined) return false;
     if (facts.planet(lord).combust) return false;
-    if (facts.planet(lord).dignity === 'debilitated' && classicalNeechaBhanga(facts, lord) === undefined)
+    if (
+      facts.planet(lord).dignity === 'debilitated' &&
+      classicalNeechaBhanga(facts, lord) === undefined
+    )
       return false;
     if (companyOf(facts, 'lagna', lord).some((g) => maleficTo(facts, g, lord))) return false;
     const sb = facts.shadbala(lord);
