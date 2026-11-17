@@ -78,6 +78,25 @@ describe('yogas.ts helpers', () => {
     expect(classicalNeechaBhanga(v, 'Saturn')).toBeUndefined();
   });
 
+  it('classicalNeechaBhanga: Mercury does not cancel its own debilitation', () => {
+    // Mercury debilitated in Pisces (the 6th from Libra, the 2nd from Aquarius) is also the lord
+    // of its exaltation sign Virgo; PD 7.26 reads another graha's support. Jupiter, the lord of
+    // Pisces, in Leo is the 11th from the lagna and the 7th from the Moon: that cancels.
+    const self = viewOf(withPlanets({ Mercury: 'Pisces 10', Jupiter: 'Sagittarius 10' }));
+    expect(classicalNeechaBhanga(self, 'Mercury')).toBeUndefined();
+    // Moon in Virgo puts Pisces in its 7th, a kendra: still no self-cancellation. Jupiter in Leo
+    // is the 11th from the lagna and the 12th from the Moon.
+    const selfKendra = viewOf(
+      withPlanets({ Mercury: 'Pisces 10', Jupiter: 'Leo 10', Moon: 'Virgo 10' }),
+    );
+    expect(classicalNeechaBhanga(selfKendra, 'Mercury')).toBeUndefined();
+    const byJupiter = viewOf(withPlanets({ Mercury: 'Pisces 10', Jupiter: 'Leo 10' }));
+    expect([...(classicalNeechaBhanga(byJupiter, 'Mercury')?.grahas ?? [])].sort()).toEqual([
+      'Jupiter',
+      'Mercury',
+    ]);
+  });
+
   it('classicalNeechaBhanga: none for a graha that is not debilitated', () => {
     expect(classicalNeechaBhanga(viewOf(LIBRA), 'Saturn')).toBeUndefined();
   });

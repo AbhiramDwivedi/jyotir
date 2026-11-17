@@ -252,6 +252,9 @@ export function detectYogas(view: FactsView): YogaFinding[] {
       [dispositor, 'lord of the debilitation sign'],
       [exaltLord, 'lord of the exaltation sign'],
     ] as const) {
+      // A graha does not cancel its own debilitation: Mercury in Pisces is the lord of its own
+      // exaltation sign (Virgo), and PD 7.26 reads support from another graha.
+      if (who === g) continue;
       const from = kendraFrom(who);
       if (from.length === 0) continue;
       classical.push(`${who}, ${label}, in a kendra from ${from.join(' and ')}`);
