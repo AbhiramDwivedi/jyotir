@@ -229,7 +229,9 @@ describe('chart fixtures (16.3)', () => {
     const p = evaluateDomain(
       PERSONALITY,
       RULES,
-      positionsChart({ lagna: 'Sagittarius 10', planets }),
+      // The personality yoga rules are strength-gated: a chart without strength facts is
+      // insufficient (PER-01), so this chart states that every graha meets its Shadbala minimum.
+      positionsChart({ lagna: 'Sagittarius 10', planets, lacksStrength: [] }),
     );
     if (!p.ok) throw new Error('personality failed');
     expect(p.value.stated.decisionRow).toBe('PER-02');

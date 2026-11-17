@@ -7,19 +7,20 @@
       "id": "V3/rules/career.yoga.raja-sambandha/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "40.15: Aries lagna, the lagna lord (Mars) joined with the 5th lord (Sun) in Leo, the 5th house, a trikona: \"lagneśe ... pañcameśena saṃyute kendre kone sthite\".",
+      "derivedFrom": "40.15: Aries lagna, the lagna lord (Mars) joined with the 5th lord (Sun) in Capricorn, the 10th house, a kendra: \"lagneśe ... pañcameśena saṃyute kendre kone sthite\". Mars is 20 degrees from the Sun (not combust). Relevance cut: both stand in the 10th.",
       "chart": {
         "lagna": "Aries 1",
         "planets": {
-          "Sun": "Leo 10",
+          "Sun": "Capricorn 5",
           "Moon": "Aries 20",
-          "Mars": "Leo 20",
+          "Mars": "Capricorn 25",
           "Mercury": "Aries 12",
           "Jupiter": "Aries 14",
           "Venus": "Aries 16",
           "Saturn": "Aries 18",
           "Rahu": "Aries 25"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -47,7 +48,8 @@
           "Venus": "Aries 16",
           "Saturn": "Sagittarius 10",
           "Rahu": "Aries 25"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -98,6 +100,29 @@
           "Saturn": "Aries 18",
           "Rahu": "Aries 25"
         }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate (editorial tightening): the positive case with the Sun below its Shadbala minimum: both lords must pass the strength gate.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Capricorn 5",
+          "Moon": "Aries 20",
+          "Mars": "Capricorn 25",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": ["Sun"]
       },
       "expect": {
         "matches": []

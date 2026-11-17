@@ -7,19 +7,20 @@
       "id": "V3/rules/career.yoga.raja-lords-watching-lagna/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "39.21: Aries lagna, the 10th lord Saturn in Libra (its exaltation sign) casts graha drishti on the lagna sign (the 7th aspect), so \"lagnaṃ paśyaṃśca rājyadaḥ\".",
+      "derivedFrom": "39.21: Aries lagna, the 10th lord Saturn in Libra (its exaltation sign) casts graha drishti on the lagna sign (the 7th aspect), so \"lagnaṃ paśyaṃśca rājyadaḥ\". The lagna lord Mars is moved to Taurus 5 (25 degrees from the Sun, not combust) so that it passes the strength gate.",
       "chart": {
         "lagna": "Aries 1",
         "planets": {
           "Sun": "Aries 10",
           "Moon": "Aries 20",
-          "Mars": "Aries 5",
+          "Mars": "Taurus 5",
           "Mercury": "Aries 12",
           "Jupiter": "Aries 14",
           "Venus": "Aries 16",
           "Saturn": "Libra 10",
           "Rahu": "Aries 25"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -70,6 +71,29 @@
           "Saturn": "Cancer 10",
           "Rahu": "Aries 25"
         }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-watching-lagna/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate (editorial tightening): the positive case with the lagna lord Mars below its Shadbala minimum.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Taurus 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Libra 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": ["Mars"]
       },
       "expect": {
         "matches": []

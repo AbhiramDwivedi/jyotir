@@ -36,18 +36,18 @@
       "id": "V3/rules/career.yoga.yogakaraka-strong/positive-2",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "34.17: Aries lagna, Rahu in Aries (a kendra) joined by the Sun, lord of the 5th (a trikona), exalted in Aries; Ketu in Libra (a kendra) aspected by the same Sun (the 7th aspect). Jupiter and Mars, the other trikona lords, are placed so that they do not join or aspect either node.",
+      "derivedFrom": "34.17 with the relevance cut: Aries lagna, Rahu in Capricorn (the 10th, a kendra) joined by Mars, the lagna lord (a kendra and trikona lord), exalted there; Ketu in Cancer (the 4th, a kendra) aspected by Mars (the 7th aspect from Capricorn). The Sun, Jupiter and the other lords are placed so that they do not join or aspect either node. Relevance: Mars stands in the 10th.",
       "chart": {
         "lagna": "Aries 1",
         "planets": {
           "Sun": "Aries 10",
           "Moon": "Pisces 20",
-          "Mars": "Gemini 5",
+          "Mars": "Capricorn 10",
           "Mercury": "Taurus 12",
           "Jupiter": "Taurus 14",
           "Venus": "Taurus 16",
           "Saturn": "Gemini 18",
-          "Rahu": "Aries 25"
+          "Rahu": "Capricorn 25"
         },
         "lacksStrength": []
       },
@@ -55,7 +55,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Ketu", "Rahu", "Sun"],
+            "grahas": ["Ketu", "Mars"],
             "varga": "D1"
           }
         ]

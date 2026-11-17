@@ -19,7 +19,8 @@
           "Venus": "Aries 16",
           "Saturn": "Gemini 18",
           "Rahu": "Aries 25"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -70,6 +71,29 @@
           "Saturn": "Taurus 18",
           "Rahu": "Aries 25"
         }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate (editorial tightening): the positive case with every cancelling lord below its Shadbala minimum: no canceller passes the strength gate.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Cancer 10",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Gemini 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": ["Mars", "Moon"]
       },
       "expect": {
         "matches": []

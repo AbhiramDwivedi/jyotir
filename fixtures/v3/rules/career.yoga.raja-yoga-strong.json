@@ -7,17 +7,17 @@
       "id": "V3/rules/career.yoga.raja-yoga-strong/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "Aries lagna: the 5th lord (Sun, a trikona lord) and the 7th lord (Moon owns the 4th, a kendra) joined in Leo; 34.11 \"ekabhe dvau sthitau\" (both in one sign). Strong: both in a trikona, not combust (18 degrees apart), the Sun in its own sign.",
+      "derivedFrom": "34.11: Aries lagna, the 5th lord (Sun, a trikona lord) and the 10th lord (Saturn, a kendra lord) joined in Capricorn, the 10th (a kendra). Strong: not combust (20 degrees apart), in a kendra, Saturn in its own sign. Relevance cut: Saturn is the 10th lord and both stand in the 10th.",
       "chart": {
         "lagna": "Aries 1",
         "planets": {
-          "Sun": "Leo 10",
+          "Sun": "Capricorn 5",
           "Moon": "Leo 28",
           "Mars": "Aries 5",
           "Mercury": "Aries 12",
           "Jupiter": "Aries 14",
           "Venus": "Aries 16",
-          "Saturn": "Aries 18",
+          "Saturn": "Capricorn 25",
           "Rahu": "Aries 25"
         },
         "lacksStrength": []
@@ -26,7 +26,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Moon", "Sun"],
+            "grahas": ["Saturn", "Sun"],
             "varga": "D1"
           }
         ]

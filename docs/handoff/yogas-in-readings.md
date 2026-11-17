@@ -89,3 +89,15 @@ The classical yogas (`packages/predict/src/yogas/`, ADRs 0024-0027) are only lis
 - Test changes: `test/neecha-bhanga.test.ts` (helpers; a cancelled Libra-lagna Venus in Virgo lets the 12th-house placement decide; M3 section 6.6 on marriage; per-karaka cancellation removing only Saturn's slot in career). `r1a.test.ts` partDirs skips `modifies` lines; `twins.test.ts` NOT_TWINS gains education's exception; `semantic-children.test.ts` and `report.test.ts` as in the spec proposals above.
 - Jyotish ambiguities: PD 7.26 is quoted from memory, since the e-text fetch is blocked; the locator needs checking. The 'api' (also) in the verse is read as either canceller sufficing. Mercury is the lord of its own exaltation sign (Virgo), so the detector (`yogas/detect.ts` section 9) counts a Mercury debilitated in Pisces as cancelled by itself whenever Pisces is a kendra from the lagna or the Moon. Whether a graha can be its own canceller is not settled by the verse. I left the detector unchanged, so the exception follows it; the exception's facts list only the other cancellers, and with none they list just the dignity.
 - Left for U5 (snapshot drift only): `review-output.test.ts` (synthetic-c, tendulkar), the `semantic-shared.test.ts` pins for synthetic-c and tendulkar (debilitation ids replaced by neecha-bhanga ids, and in the time-unknown chart K moves from c to n), and `r2.test.ts` "one real paragraph" (a marriage impact on a review chart is 86 words, under the 90 minimum).
+
+### Real-sky frequency (strength gates and the career relevance cut)
+
+The ADR 0027 sampler gives every graha its Shadbala minimum, so strength gates cannot bite there. `packages/predict/test/real-sky-sample.ts` builds 2,000 charts through the engine (Moshier, real Shadbala; seeded; birth uniform 1950-2010; 20 cities); 78.2% of grahas meet their minimum. Union of the supports yoga rules (any frame; personality without `benefic-lagna-lord-in-kendra-or-trikona`), `test/yoga-readings-frequency-real-sky.test.ts`:
+
+| domain      | strength gates only                            | after the career relevance cut | target        |
+| ----------- | ---------------------------------------------- | ------------------------------ | ------------- |
+| career      | 36.6%                                          | 29.1%                          | 20% (NOT MET) |
+| personality | 29.3% (55.5% with the older rule: 41.7% alone) | n/a                            | 30%           |
+| wealth      | 15.9%                                          | n/a                            | 20%           |
+
+Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord, stands in the 10th, or casts graha drishti on the 10th (`touchesTenth`, `rules/career/yogas.ts`). Dropping the aspect clause gives 21.6%, still over target. Open: the career target needs a further editorial decision.

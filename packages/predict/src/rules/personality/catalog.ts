@@ -219,6 +219,7 @@ const mahapurusha = (yoga: 'ruchaka' | 'bhadra' | 'hamsa' | 'malavya' | 'shasha'
     direction: 'supports',
     text: 'BPHS',
     locator: '75.1-2',
+    gate: 'strong',
   });
 
 /** BPHS 75: Mars, Mercury, Jupiter, Venus or Saturn in own or exalted sign in a kendra. */
@@ -236,6 +237,7 @@ export const DURUDHARA: Rule = yogaRule({
   direction: 'supports',
   text: 'BPHS',
   locator: '37.7',
+  gate: 'strong',
 });
 
 /** BPHS 37.11-12: no graha but the Sun in the 2nd or 12th from the Moon. */

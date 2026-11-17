@@ -35,9 +35,9 @@
       "id": "V3/rules/career.yoga.adhi/positive-2",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "37.5 counts from the Moon only: Taurus lagna puts Virgo, Libra and Scorpio in the 5th, 6th and 7th, so there is no yoga from the lagna, but the Moon (Aries) still gives it.",
+      "derivedFrom": "37.5 counts from the Moon only: Gemini lagna puts Virgo, Libra and Scorpio in the 4th, 5th and 6th, so there is no yoga from the lagna, but the Moon (Aries) still gives it. Relevance cut: Jupiter in Virgo casts its 7th aspect on Pisces, the 10th sign from a Gemini lagna.",
       "chart": {
-        "lagna": "Taurus 1",
+        "lagna": "Gemini 1",
         "planets": {
           "Sun": "Aries 10",
           "Moon": "Aries 20",
@@ -95,6 +95,28 @@
           "Mercury": "Libra 10",
           "Jupiter": "Virgo 10",
           "Venus": "Sagittarius 10",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/career.yoga.adhi/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): the yoga of positive-2 from the Moon (Moon in Aries; Mercury, Jupiter, Venus in Libra, Virgo, Scorpio) with a Scorpio lagna: the 10th is Aquarius, whose lord Saturn is not a forming graha, no forming graha stands in it, and none casts graha drishti on it (Jupiter in Virgo: Capricorn, Pisces, Taurus; Mercury: Aries; Venus: Taurus).",
+      "chart": {
+        "lagna": "Scorpio 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Libra 10",
+          "Jupiter": "Virgo 10",
+          "Venus": "Scorpio 10",
           "Saturn": "Aries 18",
           "Rahu": "Aries 25"
         }
