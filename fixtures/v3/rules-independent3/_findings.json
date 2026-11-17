@@ -55,7 +55,8 @@
       "clause": "BPHS 42.2, 42.3, 42.4: the exchange (or the Moon-Ketu lagna and the lagna lord in the 8th) 'joined or aspected by the lord of a maraka'",
       "expected": "base facts include the maraka lord (Venus, lord of the 2nd and 7th) that joins or aspects: the verse names it as part of the yoga",
       "actual": "the matches fire on the right charts; base facts omit the maraka lord (Mars+Jupiter; Mars+Mercury; Ketu+Mars+Moon)",
-      "fix": "state in the records that the maraka lord is a condition but not a base fact, or add it to the base facts"
+      "fix": "state in the records that the maraka lord is a condition but not a base fact, or add it to the base facts",
+      "status": "resolved: convention fixed (a daridra rule's base facts include the maraka lord the verse names, as daridra-5-9-lords does); the three detectors now add it; expectedFailure removed"
     },
     "F07": {
       "class": "b",

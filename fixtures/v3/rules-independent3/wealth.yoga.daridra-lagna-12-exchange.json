@@ -30,9 +30,7 @@
             "varga": "D1"
           }
         ]
-      },
-      "expectedFailure": true,
-      "finding": "F06"
+      }
     },
     {
       "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/positive-2",
@@ -60,9 +58,7 @@
             "varga": "D1"
           }
         ]
-      },
-      "expectedFailure": true,
-      "finding": "F06"
+      }
     },
     {
       "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-12-exchange/negative-1",

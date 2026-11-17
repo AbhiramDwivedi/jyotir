@@ -3,7 +3,7 @@
  * sources, and banned LLM-style and sensitive patterns. Every rule and every
  * decision-table row must have English text.
  */
-import { readdirSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { versesSource } from './verses-source';
 import { TYPE, parse } from '@formatjs/icu-messageformat-parser';
@@ -675,5 +675,24 @@ describe('impact lint: the patterns themselves (R2)', () => {
     expect(
       impactProblems('Married life may ask for more patience and support from both of you.'),
     ).toEqual([]);
+  });
+});
+
+describe('summary.part labels', () => {
+  for (const sp of DOMAIN_SPECS) {
+    it(`${sp.domain}: every table input id renders a non-empty part label`, () => {
+      for (const sym of Object.keys(sp.table.inputs)) {
+        const text = render(cat, `summary.part.${sp.domain}`, { part: sym }).text;
+        expect(text.trim(), `${sp.domain} input ${sym}`).not.toBe('');
+      }
+    });
+  }
+
+  it('no committed review output has a double space before "speak"', () => {
+    const dir = new URL('./review/__out__/', import.meta.url);
+    for (const f of readdirSync(dir)) {
+      if (!f.endsWith('.txt')) continue;
+      expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toMatch(/ {2}speak/);
+    }
   });
 });

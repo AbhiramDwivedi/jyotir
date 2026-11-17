@@ -81,6 +81,30 @@
       }
     },
     {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-4",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Gate 'flanks': one strong graha per side is enough. The positive case with the Sun in Pisces 28 and Venus beside it in Pisces 25: Venus, a third graha on the 2nd side, is combust (3 deg from the Sun, orb 10), but Jupiter (Pisces 15, 13 deg from the Sun, orb 11) on the 2nd side and Mercury on the 12th side stay strong, so the yoga is read.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Taurus 10",
+        "lacksStrength": [],
+        "set": {
+          "Sun": "Pisces 28",
+          "Venus": "Pisces 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mercury", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
       "id": "V3/rules/personality.yoga.durudhara/negative-2",
       "kind": "negative",
       "frame": "moon",

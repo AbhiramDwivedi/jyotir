@@ -356,6 +356,16 @@ export function detectDaridra(view: FactsView): PravrajyaDaridraFinding[] {
       ...(aspects(m, x) ? [`${m}, lord of the 2nd or 7th, aspects ${x}`] : []),
     ]);
 
+  /** The grahas behind `secondSeventh`: the different 2nd or 7th lords that join or aspect `x`. */
+  const marakaLords = (x: Graha, exclude: readonly Graha[] = []): Seven[] =>
+    SEVEN.filter(
+      (m) =>
+        m !== x &&
+        !exclude.includes(m) &&
+        ownsAny(m, [2, 7]) &&
+        (sign(m) === sign(x) || aspects(m, x)),
+    );
+
   // 42.2 and 42.3: the lagna lord exchanged with the 12th or the 6th lord.
   for (const [h, id] of [
     [12, 'daridra-lagna-12-exchange'],
@@ -368,7 +378,7 @@ export function detectDaridra(view: FactsView): PravrajyaDaridraFinding[] {
       push(
         id,
         '',
-        [L1, Lh],
+        [L1, Lh, ...marakaLords(L1, [Lh]), ...marakaLords(Lh, [L1])],
         [`lagna lord in the ${ord(h)}, ${ord(h)} lord in the lagna`, ...via],
         true,
       );
@@ -381,7 +391,7 @@ export function detectDaridra(view: FactsView): PravrajyaDaridraFinding[] {
       push(
         'daridra-ketu-moon-lagna',
         '',
-        ['Moon', 'Ketu', L1],
+        ['Moon', 'Ketu', L1, ...marakaLords(L1)],
         ['Moon and Ketu in the lagna', 'lagna lord in the 8th', ...via],
         true,
       );
