@@ -1,0 +1,152 @@
+{
+  "rule": "wealth.karaka.jupiter-neecha-bhanga@1",
+  "verse": "Phaladeepika 7.26 (nicasthito janmani yo grahah syat tadrasinatho api taduccanathah; sa candralagnad yadi kendravarti)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Jupiter is in Capricorn, its debilitation sign, and Saturn, lord of that sign, stands in the 7th from the lagna, a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Moon, lord of the exaltation sign Cancer, is in the 8th from the lagna, which is the 7th from the Moon in the 2nd house: a kendra from the Moon only (candralagnad).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: neither Saturn nor Moon is in a kendra from the lagna (3rd, 9th) or from the Moon in the 2nd house (kendras 2, 5, 8, 11): the debilitation stands.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: the lords stand one house outside the angles (5th and 3rd from the lagna; the Moon is in the lagna so its angles are the same): a trikona or a sahaja house is not a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Jupiter is in Cancer, its exaltation sign, not debilitated, so there is no debilitation to cancel even with Saturn in a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.karaka.jupiter-neecha-bhanga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Jupiter is in Gemini, an enemy's sign, not its debilitation sign: the verse names the nica-sthita graha only, so nothing is modified although Saturn is in a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Gemini 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

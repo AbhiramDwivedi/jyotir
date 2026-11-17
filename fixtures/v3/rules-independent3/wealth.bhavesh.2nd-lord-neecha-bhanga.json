@@ -1,0 +1,130 @@
+{
+  "rule": "wealth.bhavesh.2nd-lord-neecha-bhanga@1",
+  "verse": "Phaladeepika 7.26 (nicasthito janmani yo grahah syat tadrasinatho api taduccanathah; sa candralagnad yadi kendravarti)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.bhavesh.2nd-lord-neecha-bhanga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Moon is in Scorpio, its debilitation sign, and Mars, lord of that sign, stands in the 7th from the lagna, a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Leo 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.bhavesh.2nd-lord-neecha-bhanga/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Venus, lord of the exaltation sign Taurus, is in the 8th from the lagna, which is the 7th from the Moon in the 2nd house: a kendra from the Moon only (candralagnad).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Leo 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Capricorn 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.bhavesh.2nd-lord-neecha-bhanga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: neither Mars nor Venus is in a kendra from the lagna (3rd, 9th) or from the Moon in the 2nd house (kendras 2, 5, 8, 11): the debilitation stands.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.bhavesh.2nd-lord-neecha-bhanga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: the lords stand one house outside the angles (5th and 3rd from the lagna; the Moon is in the lagna so its angles are the same): a trikona or a sahaja house is not a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Scorpio 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.bhavesh.2nd-lord-neecha-bhanga/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Phaladeepika 7.26: Moon is in Taurus, its exaltation sign, not debilitated, so there is no debilitation to cancel even with Mars in a kendra.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "rule": "personality.yoga.ruchaka@1",
+  "verse": "BPHS 75.1-2 (own or exaltation sign and in a kendra from the lagna)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.ruchaka/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mars in its own sign Aries, the lagna (kendra).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Aries 14",
+          "Mercury": "Leo 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.ruchaka/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mars exalted in Capricorn in the 4th from the lagna Libra (a kendra).",
+      "chart": {
+        "lagna": "Libra 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Sagittarius 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Aquarius 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.ruchaka/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mars in its own sign Aries, which is the 2nd from the lagna Pisces: not a kendra.",
+      "chart": {
+        "lagna": "Pisces 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Scorpio 22",
+          "Rahu": "Taurus 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.ruchaka/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in the lagna but in its debilitation sign Cancer: a kendra, but neither own nor exalted.",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Virgo 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Aquarius 20",
+          "Saturn": "Pisces 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.ruchaka/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars exalted in Capricorn, the 2nd from the lagna Sagittarius: one house outside the kendras.",
+      "chart": {
+        "lagna": "Sagittarius 15",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Aquarius 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Aries 16",
+          "Jupiter": "Taurus 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

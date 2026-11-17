@@ -18,7 +18,13 @@ import {
   ruleKey,
   snapshotAt,
 } from '../src/index.js';
-import { FIXTURE_FILES, INDEPENDENT2_FILES, INDEPENDENT_FILES, chartOf } from './fixtures/load.js';
+import {
+  FIXTURE_FILES,
+  INDEPENDENT2_FILES,
+  INDEPENDENT3_FILES,
+  INDEPENDENT_FILES,
+  chartOf,
+} from './fixtures/load.js';
 import type { ExpectedMatch, FixtureCase, FixtureFile } from './fixtures/load.js';
 import { vargottamaInput } from './helpers.js';
 import { positionsChart } from './positions.js';
@@ -155,6 +161,22 @@ describe.each(INDEPENDENT_FILES.map((f) => [f.rule, f] as const))(
 
 describe.each(INDEPENDENT2_FILES.map((f) => [f.rule, f] as const))(
   'second independent fixture (verse only, no rule code): %s',
+  (_k, file) => {
+    for (const c of file.cases) {
+      const t = c.expectedFailure ? it.fails : it;
+      t(c.expectedFailure ? `${c.id} [expected failure ${c.finding ?? '?'}]` : c.id, () => {
+        expect(file.author).toMatch(/independent/);
+        run(file, c);
+      });
+    }
+    it('every expected failure names its finding', () => {
+      for (const c of file.cases) if (c.expectedFailure) expect(c.finding).toMatch(/^F\d+$/);
+    });
+  },
+);
+
+describe.each(INDEPENDENT3_FILES.map((f) => [f.rule, f] as const))(
+  'third independent fixture (verse only, no rule code): %s',
   (_k, file) => {
     for (const c of file.cases) {
       const t = c.expectedFailure ? it.fails : it;

@@ -1,0 +1,102 @@
+{
+  "rule": "personality.yoga.pravrajya-diksita-raja@1",
+  "verse": "BPHS 79.15",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-diksita-raja/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15: Saturn in the 9th (Sagittarius) from the Aries lagna with no graha aspecting it (Jupiter in Cancer, Mars in Aquarius, Rahu Scorpio and Ketu Taurus do not reach Sagittarius).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-diksita-raja/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15: Saturn in the 9th but Jupiter in Aries aspects it by the 9th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Aries 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-diksita-raja/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15: Saturn in Capricorn (10th), not the 9th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-diksita-raja/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.15: Mars in Gemini aspects Sagittarius by its 7th aspect: the 9th-house Saturn is not free of aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Scorpio 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

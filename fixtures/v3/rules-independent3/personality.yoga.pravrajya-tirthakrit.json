@@ -1,0 +1,80 @@
+{
+  "rule": "personality.yoga.pravrajya-tirthakrit@1",
+  "verse": "BPHS 79.14",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-tirthakrit/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.14: Aries lagna; Saturn in Libra (exalted) aspects the lagna (7th), Jupiter in Sagittarius, the 9th (3rd aspect) and the Moon in Cancer (10th aspect).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-tirthakrit/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.14: the Moon in Taurus is not aspected by Saturn in Libra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-tirthakrit/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.14 wants Jupiter in the 9th: Jupiter in Leo (5th) is not.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aquarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "rule": "wealth.yoga.daridra-second-sun-saturn@1",
+  "verse": "BPHS 42.17-18",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-sun-saturn/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18: Aries lagna; the Sun in the 2nd (Taurus) aspected by Saturn in Scorpio (7th aspect).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Scorpio 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-sun-saturn/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18: Saturn in the 2nd (Taurus) aspected by the Sun in Scorpio (7th aspect).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Scorpio 10",
+          "Moon": "Gemini 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-sun-saturn/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18: the Sun in Taurus, Saturn in Libra aspecting Sagittarius, Aries and Cancer: no aspect on the Sun.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-sun-saturn/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.17-18 speaks of aspect: the Sun and Saturn joined in Taurus, not aspecting.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

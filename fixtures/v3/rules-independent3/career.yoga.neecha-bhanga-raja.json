@@ -1,0 +1,108 @@
+{
+  "rule": "career.yoga.neecha-bhanga-raja@1",
+  "verse": "Phaladeepika 7.26",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.neecha-bhanga-raja/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26 rajā bhavet, debilitated lagna lord: Aries lagna, Mars (lagna lord) in Cancer (debilitation); Moon, lord of Cancer, in Libra (7th, kendra). Saturn (lord of Mars exaltation sign Capricorn) in Aquarius, outside kendras. Fires for the lagna lord.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Libra 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.neecha-bhanga-raja/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26: Mars debilitated in Cancer but neither Moon (Taurus, 2nd) nor Saturn (Pisces, 12th) is in a kendra from the lagna; from the Moon in Taurus the kendras are Taurus, Leo, Scorpio, Aquarius and neither lord is there.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Gemini 20",
+          "Saturn": "Pisces 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.neecha-bhanga-raja/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Narrowing in the record: only a debilitated lagna lord or 10th lord counts. Aries lagna: the Sun (5th lord) is debilitated in Libra with Venus, lord of Libra, in Cancer (4th, kendra): a classical neecha bhanga but not the lagna or 10th lord, so no raja yoga here.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.neecha-bhanga-raja/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "PD 7.26, debilitated 10th lord: Aries lagna, Saturn (10th lord) in Aries (debilitation) with Mars, lord of Aries, in the lagna (kendra). Venus (lord of Saturn exaltation sign Libra) in Taurus, outside the kendras.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aries 22",
+          "Rahu": "Pisces 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "rule": "personality.yoga.kemadruma-cancelled@1",
+  "verse": "BPHS 37.11-12",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.kemadruma-cancelled/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma holds (nothing in 2nd/12th/Moon sign) and Jupiter stands in Capricorn, a kendra from the Moon in Aries: the cancellation.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.kemadruma-cancelled/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma does not hold (Mars in the 2nd from the Moon), so there is nothing to cancel.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.kemadruma-cancelled/negative-2",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma holds and the only graha in a kendra from the Moon is the Sun (Cancer is empty; Sun in Libra): the Sun is outside Mars..Saturn, so it does not cancel.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Libra 10",
+          "Moon": "Aries 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.kemadruma-cancelled/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma holds and Mercury stands in Cancer, the 4th from the Moon: a kendra, so cancelled.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mercury", "Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

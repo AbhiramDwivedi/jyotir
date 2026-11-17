@@ -1,0 +1,88 @@
+{
+  "rule": "career.yoga.raja-exalted-and-benefics@1",
+  "verse": "BPHS 39.17; 39.43; 39.44-46; 39.47; 39.48",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-exalted-and-benefics/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.44-46: three grahas in exaltation (Sun Aries, Moon Taurus, Mars Capricorn); Mercury Libra, Jupiter Leo, Venus Libra, Saturn Gemini not exalted. Lagna Taurus.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mars", "Moon", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-exalted-and-benefics/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.44-46 needs three or more: only two exalted (Sun Aries, Moon Taurus); Mars Scorpio, Jupiter Leo, Mercury Libra, Venus Libra, Saturn Gemini. No benefic-in-kendra or other clause is met.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Sagittarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-exalted-and-benefics/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.44-46 names exaltation or moolatrikona for four or five grahas: Sun Leo 10, Mars Aries 5, Jupiter Sagittarius 5 and Saturn Aquarius 10 are all in moolatrikona (none exalted); the verse makes this a raja yoga, the catalog counts exalted only (record says so).",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Aries 5",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 5",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mars", "Saturn", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F01"
+    }
+  ]
+}
