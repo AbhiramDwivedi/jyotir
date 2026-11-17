@@ -8,25 +8,28 @@
       "id": "V3/rules-independent3/career.yoga.raja-lords-watching-lagna/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 39.21: Aries lagna, the 10th lord Saturn exalted in Libra (7th), looking at the lagna by the 7th aspect.",
+      "derivedFrom": "BPHS 39.21 with the gates: Aries lagna, the 10th lord Saturn exalted in Libra (7th) aspects the lagna; the lagna lord Mars is in its own sign in the lagna (not combust: Sun Leo 10).",
       "chart": {
         "lagna": "Aries 15",
         "planets": {
           "Sun": "Leo 10",
           "Moon": "Taurus 12",
-          "Mars": "Scorpio 14",
+          "Mars": "Aries 14",
           "Mercury": "Gemini 16",
           "Jupiter": "Sagittarius 18",
           "Venus": "Pisces 20",
           "Saturn": "Libra 22",
           "Rahu": "Virgo 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Saturn"],
+            "grahas": [
+              "Saturn"
+            ],
             "varga": "D1"
           }
         ]
@@ -71,6 +74,29 @@
           "Saturn": "Aries 22",
           "Rahu": "Virgo 8"
         }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-watching-lagna/negative-gate-strength",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Lagna-lord gate: Saturn exalted in Libra, the 10th lord, aspects the lagna, but the lagna lord Mars is in Scorpio, the 8th from Aries, so it fails the strength gate. (was positive-1 before the editorial gates.) BPHS 39.21: Aries lagna, the 10th lord Saturn exalted in Libra (7th), looking at the lagna by the 7th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": []

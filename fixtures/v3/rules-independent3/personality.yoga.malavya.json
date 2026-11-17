@@ -20,13 +20,16 @@
           "Venus": "Taurus 20",
           "Saturn": "Capricorn 22",
           "Rahu": "Cancer 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Venus"],
+            "grahas": [
+              "Venus"
+            ],
             "varga": "D1"
           }
         ]
@@ -48,13 +51,16 @@
           "Venus": "Pisces 20",
           "Saturn": "Leo 22",
           "Rahu": "Aquarius 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Venus"],
+            "grahas": [
+              "Venus"
+            ],
             "varga": "D1"
           }
         ]

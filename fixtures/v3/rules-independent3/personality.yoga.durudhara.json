@@ -26,7 +26,10 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Mars", "Venus"],
+            "grahas": [
+              "Mars",
+              "Venus"
+            ],
             "varga": "D1"
           }
         ]
@@ -98,9 +101,7 @@
       },
       "expect": {
         "matches": []
-      },
-      "expectedFailure": true,
-      "finding": "F03"
+      }
     },
     {
       "id": "V3/rules-independent3/personality.yoga.durudhara/boundary-3",
@@ -122,9 +123,7 @@
       },
       "expect": {
         "matches": []
-      },
-      "expectedFailure": true,
-      "finding": "F05"
+      }
     }
   ]
 }

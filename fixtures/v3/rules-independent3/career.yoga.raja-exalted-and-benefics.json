@@ -8,25 +8,30 @@
       "id": "V3/rules-independent3/career.yoga.raja-exalted-and-benefics/positive-1",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 39.44-46: three grahas in exaltation (Sun Aries, Moon Taurus, Mars Capricorn); Mercury Libra, Jupiter Leo, Venus Libra, Saturn Gemini not exalted. Lagna Taurus.",
+      "derivedFrom": "BPHS 39.44-46 with the gates: lagna Libra, Sun exalted Aries (7th), Saturn exalted Libra (lagna), Jupiter exalted Cancer (the 10th, a kendra); none in 6/8/12, none combust (Mercury Scorpio, Venus Sagittarius not exalted; Moon Gemini, Mars Leo not exalted). Jupiter occupies the 10th.",
       "chart": {
-        "lagna": "Taurus 15",
+        "lagna": "Libra 15",
         "planets": {
           "Sun": "Aries 10",
-          "Moon": "Taurus 12",
-          "Mars": "Capricorn 14",
-          "Mercury": "Libra 16",
-          "Jupiter": "Leo 18",
-          "Venus": "Libra 20",
-          "Saturn": "Gemini 22",
-          "Rahu": "Sagittarius 8"
-        }
+          "Moon": "Gemini 12",
+          "Mars": "Leo 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Mars", "Moon", "Sun"],
+            "grahas": [
+              "Jupiter",
+              "Saturn",
+              "Sun"
+            ],
             "varga": "D1"
           }
         ]
@@ -76,13 +81,41 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Jupiter", "Mars", "Saturn", "Sun"],
+            "grahas": [
+              "Jupiter",
+              "Mars",
+              "Saturn",
+              "Sun"
+            ],
             "varga": "D1"
           }
         ]
       },
       "expectedFailure": true,
       "finding": "F01"
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-exalted-and-benefics/negative-gate-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gates: three exalted grahas (Sun Aries, Moon Taurus, Mars Capricorn) but lagna Taurus puts the Sun in the 12th (a strength-gate cut) and none of the three owns (10th lord is Saturn), occupies or aspects the 10th (Aquarius): Sun aspects Libra, Moon Scorpio, Mars Aries, Cancer and Leo. (was positive-1 before the editorial gates.) BPHS 39.44-46: three grahas in exaltation (Sun Aries, Moon Taurus, Mars Capricorn); Mercury Libra, Jupiter Leo, Venus Libra, Saturn Gemini not exalted. Lagna Taurus.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Capricorn 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Sagittarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }
