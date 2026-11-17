@@ -3,7 +3,10 @@
   "rule": "personality.bhava.malefic-aspects-1st-without-benefic@1",
   "family": "bhava",
   "domain": "personality",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -64,7 +67,9 @@
   "independentFixture": "V3/rules/personality.bhava.malefic-aspects-1st-without-benefic/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

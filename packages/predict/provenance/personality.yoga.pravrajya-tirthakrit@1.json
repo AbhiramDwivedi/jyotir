@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.pravrajya-tirthakrit@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": [
+    "lagna"
+  ],
+  "direction": "modifies",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "8107-8108",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "14"
+      },
+      "verseSa": "दृष्टेष्विन्द्विज्यलग्नेषु शनिना नवमे गुरुः राजयोगेऽत्र जातोऽसौ तीर्थकृन्नात्र संशयः ॥",
+      "normalisation": "E-text verbatim (lines 8107-8108): «दृष्टेष्विन्द्विज्यलग्नेषु शनिना नवमे गुरुः राजयोगेऽत्र जातोऽसौ तीर्थकृन्नात्र संशयः १४». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'तीर्थकृत्' (ford-maker) is read as a founder or leader of a religious path; 'दृष्टेषु ... शनिना' is read as aspected by Saturn"
+      ],
+      "translationEn": "With the Moon, Jupiter and the lagna aspected by Saturn, and Jupiter in the 9th, in this raja yoga one is born a tirthakrit (a founder of a path), without doubt.",
+      "translationShownEn": "With the Moon, Jupiter and the lagna aspected by Saturn, and Jupiter in the 9th, in this raja yoga one is born a tirthakrit (a founder of a path), without doubt."
+    }
+  ],
+  "interpretation": "Placement-rung 'modifies' for the catalog yoga 'pravrajya-tirthakrit' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf; BPHS 79.14). A 'modifies' match is shown as a line and never decides (family/evaluate.ts), the editorial choice for a withdrawn-life leaning that is neither favourable nor unfavourable (handoff yogas-in-readings, decision 3). Frequency in the 3,000-chart sample 0.1% to 8.7%. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara says that with Jupiter in the ninth house and Saturn aspecting the Moon, Jupiter and the lagna, one may found or lead a spiritual path. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.pravrajya-tirthakrit/positive-1",
+    "V3/rules/personality.yoga.pravrajya-tirthakrit/negative-1",
+    "V3/rules/personality.yoga.pravrajya-tirthakrit/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

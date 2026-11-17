@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.dhana-yoga@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 41,
+        "verse": "16"
+      },
+      "verseSa": "धनदौ धर्मधीनाथौ ये वा ताभ्यां युता ग्रहाः तेऽपि स्वस्वदशाकाले धनदा नाऽत्र संशयः ॥",
+      "translationShownEn": "The lords of the 9th and the 5th give wealth, and so do the grahas joined with them, each in its own period.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says the lords of the fifth and ninth houses give wealth, and so do the planets joined with them. We count it when the lord of the second or eleventh house stands in one sign with the lord of the fifth or ninth, and both are in good standing.",
+  "review": {
+    "status": "draft"
+  }
+}

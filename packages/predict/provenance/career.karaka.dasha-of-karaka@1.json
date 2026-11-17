@@ -3,7 +3,9 @@
   "rule": "career.karaka.dasha-of-karaka@1",
   "family": "karaka",
   "domain": "career",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -160,7 +162,9 @@
   "independentFixture": "V3/rules/career.karaka.dasha-of-karaka/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.durudhara@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": [
+    "moon",
+    "lagna"
+  ],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2967-2968",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "7"
+      },
+      "verseSa": "चन्द्रात् स्वान्त्योभयस्थे हि ग्रहे सूर्यं बिना क्रमात् सुनफाख्तोऽनफाख्यश्च योगो दुरधराह्वयः ॥",
+      "normalisation": "E-text verbatim (lines 2967-2968): «चन्द्रात् स्वान्त्योभयस्थे हि ग्रहे सूर्यं बिना क्रमात् सुनफाख्तोऽनफाख्यश्च योगो दुरधराह्वयः ७». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "the e-text 'सुनफाख्तोऽनफाख्यश्च' is read as 'सुनफाख्योऽनफाख्यश्च' (Sunapha, Anapha)"
+      ],
+      "translationEn": "When a graha other than the Sun stands in the 2nd from the Moon, in the 12th, or on both sides, the yoga is called in turn Sunapha, Anapha and Durudhara.",
+      "translationShownEn": "When a graha other than the Sun stands in the 2nd from the Moon, in the 12th, or on both sides, the yoga is called in turn Sunapha, Anapha and Durudhara."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2973-2974",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "10"
+      },
+      "verseSa": "उत्पन्नसुखभुग् दाता धनवाहनसंयुतः सद्भृत्यो जायते नूनं जनो दुरधराभवः ॥",
+      "normalisation": "E-text verbatim (lines 2973-2974): «उत्पन्नसुखभुग् दाता धनवाहनसंयुतः सद्भृत्यो जायते नूनं जनो दुरधराभवः १०». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [],
+      "translationEn": "One born in the Durudhara yoga enjoys comforts of his own making, is generous, has wealth and vehicles, and has good servants.",
+      "translationShownEn": "One born in the Durudhara yoga enjoys comforts of his own making, is generous, has wealth and vehicles, and has good servants."
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'durudhara' (37.7 names it; 37.10 gives the result): one or more of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd from the Moon and one or more in the 12th from it; the Sun is excluded as the verse says. Gated 'sound': none of the forming grahas is combust or debilitated, unless the debilitation is classically cancelled (frequency gate; 9.6% raw, under 1 chart in 7). Read in the Moon frame; when the Moon stands in the lagna sign that frame merges into the lagna frame (decision-tables.md section 3.1) and the rule speaks there instead. Needs no birth time. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the grahas on both sides of the Moon (D1).",
+  "noteEn": "Parashara says that when planets stand on both sides of the Moon, in the signs just before and just after it, one enjoys comforts, is generous, and has wealth and good helpers.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.durudhara/positive-1",
+    "V3/rules/personality.yoga.durudhara/negative-1",
+    "V3/rules/personality.yoga.durudhara/boundary-1",
+    "V3/rules/personality.yoga.durudhara/boundary-2",
+    "V3/rules/personality.yoga.durudhara/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

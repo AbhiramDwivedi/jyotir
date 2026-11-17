@@ -3,7 +3,10 @@
   "rule": "marriage.karaka.venus-dignified@1",
   "family": "karaka",
   "domain": "marriage",
-  "frames": ["lagna", "D9"],
+  "frames": [
+    "lagna",
+    "D9"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -79,7 +82,9 @@
   ],
   "interpretation": "Dignity-rung 'supports' when Venus, the karaka of the 7th (32.34), is exalted, in moolatrikona or in its own sign: BJ 20.11 grades the good of a graha in these as complete, three-quarters and half; a friend's sign (a quarter) does not fire. The lagna frame reads the D1 dignity; it needs no lagna, so it is evaluated with an unknown time too. The D9 frame reads Venus's D9 sign (sign-level dignity) and is dropped for a vargottama Venus (section 3.3). Base fact: (Venus, D1) or (Venus, D9). Same graha as the 7th lord (Aries, Scorpio lagna): counted under bhavesh (section 2.2).",
   "noteEn": "Varahamihira grades a planet's good as complete when exalted, three-quarters in moolatrikona and half in its own sign; we count those three, and not a friend's sign, which he grades at a quarter. When Venus also rules your seventh house, it is counted once, as the seventh lord.",
-  "exceptions": ["marriage.karaka.venus-combust@1"],
+  "exceptions": [
+    "marriage.karaka.venus-combust@1"
+  ],
   "crossChecks": [],
   "tests": [
     "V3/rules/marriage.karaka.venus-dignified/positive-1",
@@ -93,7 +98,9 @@
   "independentFixture": "V3/rules/marriage.karaka.venus-dignified/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

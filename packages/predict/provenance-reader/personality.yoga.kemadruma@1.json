@@ -1,0 +1,20 @@
+{
+  "rule": "personality.yoga.kemadruma@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "11-12"
+      },
+      "verseSa": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ॥ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः ॥",
+      "translationShownEn": "If no graha apart from the Sun stands in the 2nd or the 12th from the Moon, … the yoga is called Kemadruma. One born in it is without intelligence and learning and falls into poverty.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.",
+  "review": {
+    "status": "draft"
+  }
+}

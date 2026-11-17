@@ -3,7 +3,10 @@
   "rule": "education.karaka.combust@1",
   "family": "karaka",
   "domain": "education",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -94,7 +97,9 @@
   "independentFixture": "V3/rules/education.karaka.combust/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   },
   "disputes": [

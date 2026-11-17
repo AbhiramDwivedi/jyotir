@@ -3,7 +3,9 @@
   "rule": "children.karaka.vargottama@1",
   "family": "karaka",
   "domain": "children",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -65,7 +67,9 @@
   ],
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   },
   "disputes": [

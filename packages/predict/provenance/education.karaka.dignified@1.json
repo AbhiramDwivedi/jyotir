@@ -3,7 +3,10 @@
   "rule": "education.karaka.dignified@1",
   "family": "karaka",
   "domain": "education",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -102,7 +105,9 @@
   ],
   "interpretation": "One dignity-rung 'supports' match per kāraka (Jupiter, Mercury) in own sign, moolatrikona or exaltation. The kāraka basis is the one decision-tables.md section 15.2 cites: 3.13 Jupiter jñānasukhada, 3.27 sarvaśāstraviśārada, PD 15.15 Mercury vidyā. BJ 20.11 supplies only the grades the reader text gives (exaltation full, moolatrikona three-quarters, own sign half). Kārakas for learning: Jupiter (BPHS 3.13 jñānasukhada, 3.27 sarvaśāstraviśārada) and Mercury (PD 15.15 vidyā; no BPHS verse naming Mercury for learning was located, owner decision). Each is judged on its own and the verdicts combine by decision-tables.md section 2.4. Unlike a single-kāraka domain, a match here concerns one kāraka: the first base fact is the kāraka. Base fact: (kāraka, D1). A kāraka needs no lagna, so the rule is read with an unknown birth time too. A kāraka that is also the 5th or 4th lord is counted under the lord when the subject and kind coincide (section 2.2 item 4; example C1 of 2.4). Strength (bala) is not computed before M5 (OQ-DT-5).",
   "noteEn": "Parashara makes Jupiter the giver of knowledge and Phaladeepika makes Mercury the giver of learning. We count each in favour when it stands in its own sign, moolatrikona or exaltation.",
-  "exceptions": ["education.karaka.combust@1"],
+  "exceptions": [
+    "education.karaka.combust@1"
+  ],
   "crossChecks": [],
   "tests": [
     "V3/rules/education.karaka.dignified/positive-1",
@@ -117,7 +122,9 @@
   "independentFixture": "V3/rules/education.karaka.dignified/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

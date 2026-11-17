@@ -3,7 +3,10 @@
   "rule": "health.bhava.benefic-in-1st@1",
   "family": "bhava",
   "domain": "health",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -62,7 +65,9 @@
   ],
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

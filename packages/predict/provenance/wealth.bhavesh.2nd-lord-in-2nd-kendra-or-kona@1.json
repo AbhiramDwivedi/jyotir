@@ -3,7 +3,10 @@
   "rule": "wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
   "family": "bhavesh",
   "domain": "wealth",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -23,7 +26,9 @@
       },
       "verseSa": "धनभावफलं वच्मि शृणु त्वं द्विजसत्तम । धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा ॥ धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् । धनदश्च धने सौम्यः पापो धनविनाशकृत् ॥",
       "normalisation": "E-text verbatim (lines 827-830): «धनभावफलं वच्मि शृणु त्वं द्विजसत्तम धनेशो धनभावस्थः केन्द्रकोणगतोऽपि वा धनवृद्धिकरो ज्ञेयस्त्रिकस्थो धनहानिकृत् धनदश्च धने सौम्यः पापो धनविनाशकृत्». daṇḍas added; no letters changed",
-      "uncertainReadings": ["'त्रिकस्थ' (in a trika) is read as the 6th, 8th and 12th houses"],
+      "uncertainReadings": [
+        "'त्रिकस्थ' (in a trika) is read as the 6th, 8th and 12th houses"
+      ],
       "translationEn": "I tell the results of the 2nd house; listen, best of the twice-born. The 2nd lord in the 2nd, or in a kendra or a trikona, is known to increase wealth; in a trika it causes loss of wealth. A benefic in the 2nd gives wealth; a malefic destroys wealth.",
       "translationShownEn": "The 2nd lord in the 2nd, or in a kendra or a trikona, is known to increase wealth.",
       "omitted": true
@@ -133,7 +138,9 @@
   "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

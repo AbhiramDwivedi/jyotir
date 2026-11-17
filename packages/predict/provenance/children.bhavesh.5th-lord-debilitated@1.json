@@ -3,7 +3,11 @@
   "rule": "children.bhavesh.5th-lord-debilitated@1",
   "family": "bhavesh",
   "domain": "children",
-  "frames": ["lagna", "moon", "D7"],
+  "frames": [
+    "lagna",
+    "moon",
+    "D7"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -93,7 +97,9 @@
   "independentFixture": "V3/rules/children.bhavesh.5th-lord-debilitated/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

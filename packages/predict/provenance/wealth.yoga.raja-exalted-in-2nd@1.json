@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.raja-exalted-in-2nd@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": [
+    "lagna"
+  ],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3030-3031",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "18"
+      },
+      "verseSa": "स्वोच्चस्थो हरिणाङ्को वा जीवो वा श्क्रु एव वा बुधो वा धनभावस्थः श्रियं दिशति देहिनः ॥",
+      "normalisation": "E-text verbatim (lines 3030-3031): «स्वोच्चस्थो हरिणाङ्को वा जीवो वा श्क्रु एव वा बुधो वा धनभावस्थः श्रियं दिशति देहिनः १८». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'श्क्रु' is the e-text's garbling of 'शुक्र' (Venus)",
+        "'हरिणाङ्कः' (the deer-marked) is the Moon; 'धनभावस्थः' is read as the 2nd house"
+      ],
+      "translationEn": "The Moon, Jupiter, Venus or Mercury, standing in its exaltation sign in the house of wealth (the 2nd), grants the embodied one prosperity.",
+      "translationShownEn": "The Moon, Jupiter, Venus or Mercury, standing in its exaltation sign in the house of wealth (the 2nd), grants the embodied one prosperity."
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'raja-exalted-in-2nd': the Moon, Mercury, Jupiter or Venus in its exaltation sign and in the 2nd house from the lagna (39.18). Ungated: the condition is rare (about 2.6% of the sample). Lagna frame only, since the 2nd house needs the lagna (insufficient without the birth time). Base facts: the exalted graha (D1).",
+  "noteEn": "Parashara says that the Moon, Mercury, Jupiter or Venus in its sign of exaltation in the second house, the house of wealth, brings prosperity.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/positive-1",
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/negative-1",
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-1",
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-2",
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-3",
+    "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-4"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

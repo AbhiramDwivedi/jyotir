@@ -3,7 +3,9 @@
   "rule": "marriage.karaka.benefic-in-7th-from-venus@1",
   "family": "karaka",
   "domain": "marriage",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -69,7 +71,9 @@
   "independentFixture": "V3/rules/marriage.karaka.benefic-in-7th-from-venus/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

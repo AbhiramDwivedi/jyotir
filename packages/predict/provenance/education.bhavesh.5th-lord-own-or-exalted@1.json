@@ -3,7 +3,10 @@
   "rule": "education.bhavesh.5th-lord-own-or-exalted@1",
   "family": "bhavesh",
   "domain": "education",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -126,7 +129,9 @@
   ],
   "interpretation": "Dignity-rung 'supports' when the 5th lord of the frame is exalted, in moolatrikona or in its own sign (BJ 20.11 grades these as the complete, three-quarters and half good; 11.14-15 is the general house rule; editorial for learning). The verse tying learning to the 5th is BPHS 11.6; a rule on the 5th lord or the 5th house leans on it and on the general house rule 11.14-16 (editorial where no learning verse is located). Moolatrikona counts as own sign. Strength (bala) is not computed before M5; 'strong' is satisfied only by own sign, moolatrikona or exaltation (OQ-DT-5). Base fact: (5th lord, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "A house whose lord is in its own sign or exalted is well served, and the fifth is the house of learning. We count the fifth lord in its own sign, moolatrikona or exaltation in favour.",
-  "exceptions": ["education.bhavesh.5th-lord-combust@1"],
+  "exceptions": [
+    "education.bhavesh.5th-lord-combust@1"
+  ],
   "crossChecks": [],
   "tests": [
     "V3/rules/education.bhavesh.5th-lord-own-or-exalted/positive-1",
@@ -140,7 +145,9 @@
   "independentFixture": "V3/rules/education.bhavesh.5th-lord-own-or-exalted/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

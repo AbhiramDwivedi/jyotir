@@ -3,7 +3,9 @@
   "rule": "children.karaka.benefic-in-5th-from-jupiter@1",
   "family": "karaka",
   "domain": "children",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -69,7 +71,9 @@
   "independentFixture": "V3/rules/children.karaka.benefic-in-5th-from-jupiter/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -3,7 +3,10 @@
   "rule": "education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
   "family": "bhavesh",
   "domain": "education",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -23,7 +26,9 @@
       },
       "verseSa": "सुतेशे लग्नगे जातो विद्वान् पुत्रसुखान्वितः ।",
       "normalisation": "E-text verbatim (lines 1498-1499): «सुतेशे लग्नगे जातो विद्यान् पुत्रसुखान्वितः». daṇḍa added; e-text 'विद्यान्' read as 'विद्वान्'; only the first half, 24.49a, is quoted; 24.49b is never used",
-      "uncertainReadings": ["'विद्यान्' read as 'विद्वान्' (learned)"],
+      "uncertainReadings": [
+        "'विद्यान्' read as 'विद्वान्' (learned)"
+      ],
       "translationEn": "The 5th lord in the lagna: one born so is learned and happy with sons.",
       "translationShownEn": "The 5th lord in the lagna: one born so is learned …",
       "omitted": true
@@ -159,7 +164,9 @@
   "independentFixture": "V3/rules/education.bhavesh.5th-lord-in-1st-4th-9th-11th/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -3,7 +3,9 @@
   "rule": "marriage.karaka.venus-combust@1",
   "family": "karaka",
   "domain": "marriage",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -67,7 +69,9 @@
   "independentFixture": "V3/rules/marriage.karaka.venus-combust/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   },
   "disputes": [

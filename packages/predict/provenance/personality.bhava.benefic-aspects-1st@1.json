@@ -3,7 +3,10 @@
   "rule": "personality.bhava.benefic-aspects-1st@1",
   "family": "bhava",
   "domain": "personality",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -62,7 +65,9 @@
   "independentFixture": "V3/rules/personality.bhava.benefic-aspects-1st/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

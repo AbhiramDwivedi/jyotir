@@ -1,0 +1,19 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-afflicted@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "6"
+      },
+      "verseSa": "त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे शनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः ॥",
+      "translationShownEn": "With the lagna lord joined with a lord of a trika (6th, 8th, 12th), aspected by a malefic or joined with Saturn, and not aspected by benefics, one is poor."
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lagna lord is joined with a lord of the sixth, eighth or twelfth house, is aspected by a malefic or joined with Saturn, and no benefic aspects it. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -3,7 +3,10 @@
   "rule": "personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1",
   "family": "yoga",
   "domain": "personality",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -63,7 +66,9 @@
   "independentFixture": "V3/rules/personality.yoga.benefic-lagna-lord-in-kendra-or-trikona/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -1,0 +1,19 @@
+{
+  "rule": "personality.yoga.pravrajya-tirthakrit@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "14"
+      },
+      "verseSa": "दृष्टेष्विन्द्विज्यलग्नेषु शनिना नवमे गुरुः राजयोगेऽत्र जातोऽसौ तीर्थकृन्नात्र संशयः ॥",
+      "translationShownEn": "With the Moon, Jupiter and the lagna aspected by Saturn, and Jupiter in the 9th, in this raja yoga one is born a tirthakrit (a founder of a path), without doubt."
+    }
+  ],
+  "noteEn": "Parashara says that with Jupiter in the ninth house and Saturn aspecting the Moon, Jupiter and the lagna, one may found or lead a spiritual path. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "review": {
+    "status": "draft"
+  }
+}

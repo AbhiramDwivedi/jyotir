@@ -3,7 +3,10 @@
   "rule": "marriage.popular.mangal-dosha-moon-venus@1",
   "family": "popular",
   "domain": "marriage",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "popularTradition": true,
   "definition": "Mars in house 1, 4, 7, 8 or 12 counted separately from the lagna, from the Moon and from Venus, with no benefic condition (engine match/mangal.ts, popular block). Shown under \"Popular tradition, not in classical texts\"; never a decision-table input.",
@@ -44,7 +47,9 @@
   "independentFixture": "V3/rules/marriage.popular.mangal-dosha-moon-venus/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -3,7 +3,11 @@
   "rule": "career.bhava.benefic-aspects-10th@1",
   "family": "bhava",
   "domain": "career",
-  "frames": ["lagna", "moon", "D10"],
+  "frames": [
+    "lagna",
+    "moon",
+    "D10"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -121,7 +125,9 @@
   "independentFixture": "V3/rules/career.bhava.benefic-aspects-10th/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

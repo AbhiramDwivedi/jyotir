@@ -3,7 +3,10 @@
   "rule": "wealth.bhavesh.2nd-lord-with-benefic@1",
   "family": "bhavesh",
   "domain": "wealth",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -23,7 +26,9 @@
       },
       "verseSa": "धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे । गुरुशुक्रयुते दृष्टे धनलाभमुदीरयेत् ॥",
       "normalisation": "E-text verbatim (lines 835-837): «धनेशे केन्द्रराशिस्थे लाभेशे तत्त्रिकोणगे गुरुश्क्रुयुते दृष्टे धनलाभमुदीरयेत्». e-text 'गुरुश्क्रुयुते' read as 'गुरुशुक्रयुते'; daṇḍas added",
-      "uncertainReadings": ["'तत्त्रिकोणगे' (in a trikona from it): from what, is not stated"],
+      "uncertainReadings": [
+        "'तत्त्रिकोणगे' (in a trikona from it): from what, is not stated"
+      ],
       "translationEn": "With the 2nd lord in a kendra sign and the 11th lord in a trikona from it, joined or aspected by Jupiter and Venus, declare gain of wealth.",
       "translationShownEn": "With the 2nd lord in a kendra sign and the 11th lord in a trikona from it, joined or aspected by Jupiter and Venus, declare gain of wealth."
     },
@@ -86,7 +91,9 @@
   "independentFixture": "V3/rules/wealth.bhavesh.2nd-lord-with-benefic/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   },
   "disputes": [

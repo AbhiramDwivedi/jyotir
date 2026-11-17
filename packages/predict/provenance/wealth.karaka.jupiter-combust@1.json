@@ -3,7 +3,10 @@
   "rule": "wealth.karaka.jupiter-combust@1",
   "family": "karaka",
   "domain": "wealth",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -66,7 +69,9 @@
   "independentFixture": "V3/rules/wealth.karaka.jupiter-combust/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

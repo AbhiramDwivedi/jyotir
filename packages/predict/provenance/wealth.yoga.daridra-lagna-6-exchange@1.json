@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.daridra-lagna-6-exchange@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": [
+    "lagna"
+  ],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3224-3225",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "3"
+      },
+      "verseSa": "लग्नेशे षष्ठभावस्थे षष्ठेशे लग्नमागते मारकेशेन युग्दृष्टे धनहीनः प्रजायते ॥",
+      "normalisation": "E-text verbatim (lines 3224-3225): «लग्नेशे षष्ठभावस्थे षष्ठेशे लग्नमागते मारकेशेन युग्दृष्टे धनहीनः प्रजायते ३». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'मारकेश' is read as the lord of the 2nd or the 7th house, as the yoga catalog does"
+      ],
+      "translationEn": "With the lagna lord in the 6th and the 6th lord in the lagna, joined or aspected by the lord of a maraka, one is born without wealth.",
+      "translationShownEn": "With the lagna lord in the 6th and the 6th lord in the lagna, joined or aspected by the lord of the 2nd or the 7th, one is born without wealth.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'daridra-lagna-6-exchange' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): the lagna lord in the 6th and the 6th lord in the lagna, either joined or aspected by a different lord of the 2nd or 7th (BPHS 42.3). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lagna lord stands in the sixth house and the sixth lord in the lagna, and the lord of the second or seventh house joins or aspects one of them. We count it as a leaning toward money being tight, not as a fixed result.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.daridra-lagna-6-exchange/positive-1",
+    "V3/rules/wealth.yoga.daridra-lagna-6-exchange/negative-1",
+    "V3/rules/wealth.yoga.daridra-lagna-6-exchange/boundary-1",
+    "V3/rules/wealth.yoga.daridra-lagna-6-exchange/boundary-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

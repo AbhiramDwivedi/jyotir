@@ -3,7 +3,10 @@
   "rule": "wealth.bhavesh.11th-lord-in-2nd@1",
   "family": "bhavesh",
   "domain": "wealth",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -46,7 +49,9 @@
       },
       "verseSa": "धनेशे लाभराशिस्थे लाभेशे धनराशिगे । विवाहात्परतश्चैव बहुभाग्यं समादिशेत् ॥",
       "normalisation": "E-text verbatim (lines 1347-1348): «धनेशे लाभराशिस्थे लाभेशे धनराशिगे विवाहात्परतश्चैव बहुभाग्यं समादिशेत्». daṇḍas added; no letters changed",
-      "uncertainReadings": ["'विवाहात्परतः' (after marriage) is a timing clause and is not used"],
+      "uncertainReadings": [
+        "'विवाहात्परतः' (after marriage) is a timing clause and is not used"
+      ],
       "translationEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too.",
       "translationShownEn": "With the 2nd lord in the sign of the 11th and the 11th lord in the sign of the 2nd, declare much fortune, after marriage too."
     },
@@ -130,7 +135,9 @@
   "independentFixture": "V3/rules/wealth.bhavesh.11th-lord-in-2nd/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

@@ -3,7 +3,11 @@
   "rule": "children.karaka.jupiter-debilitated-or-enemy@1",
   "family": "karaka",
   "domain": "children",
-  "frames": ["lagna", "moon", "D7"],
+  "frames": [
+    "lagna",
+    "moon",
+    "D7"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -68,7 +72,9 @@
   "independentFixture": "V3/rules/children.karaka.jupiter-debilitated-or-enemy/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

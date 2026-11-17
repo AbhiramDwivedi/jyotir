@@ -3,7 +3,10 @@
   "rule": "personality.bhavesh.lord-with-malefic@2",
   "family": "bhavesh",
   "domain": "personality",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -65,7 +68,9 @@
   "independentFixture": "V3/rules/personality.bhavesh.lord-with-malefic/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

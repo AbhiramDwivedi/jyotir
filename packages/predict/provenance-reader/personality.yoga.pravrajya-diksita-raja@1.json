@@ -1,0 +1,19 @@
+{
+  "rule": "personality.yoga.pravrajya-diksita-raja@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "15"
+      },
+      "verseSa": "धर्मस्थानगते मन्दे ग्रहदृष्टिविवर्जिते राजयोगेऽत्र यो जातः स राजा दीक्षितो भवेत् ॥",
+      "translationShownEn": "With Saturn in the 9th house, free from the aspect of any graha, in this raja yoga one born is a king, initiated."
+    }
+  ],
+  "noteEn": "Parashara says that Saturn alone in the ninth house, aspected by no planet, points to a formally initiated life of renunciation. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "review": {
+    "status": "draft"
+  }
+}

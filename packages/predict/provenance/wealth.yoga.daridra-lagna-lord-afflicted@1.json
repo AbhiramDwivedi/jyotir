@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "wealth.yoga.daridra-lagna-lord-afflicted@1",
+  "family": "yoga",
+  "domain": "wealth",
+  "frames": [
+    "lagna"
+  ],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3230-3232",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "6"
+      },
+      "verseSa": "त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे शनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः ॥",
+      "normalisation": "E-text verbatim (lines 3230-3232): «त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे शनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः ६». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'शनियुक्तेऽधवा' (e-text) is read as 'शनियुक्तेऽथवा'"
+      ],
+      "translationEn": "With the lagna lord joined with a lord of a trika (6th, 8th, 12th), aspected by a malefic or joined with Saturn, and not aspected by benefics, one is poor.",
+      "translationShownEn": "With the lagna lord joined with a lord of a trika (6th, 8th, 12th), aspected by a malefic or joined with Saturn, and not aspected by benefics, one is poor."
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'daridra-lagna-lord-afflicted' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf): the lagna lord joined with a different lord of the 6th, 8th or 12th, aspected by a malefic or joined with Saturn, and aspected by no benefic (BPHS 42.6). One rule per verse; the common daridra yogas (daridra-malefic-lagna, daridra-trika-lords) are not used, they fire too often. The maraka lords of the verse (2nd and 7th) are read as the 2nd and 7th lords, the same house reading BPHS 11.3 gives. Not gated further (frequency in the 3,000-chart sample at most 10.0%). Lagna frame only: every condition counts houses from the lagna, so the rule is insufficient without the birth time. The rung is editorial: a classical poverty yoga is read as a 'placement' affliction, with no stronger rung to override a supporting yoga. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lagna lord is joined with a lord of the sixth, eighth or twelfth house, is aspected by a malefic or joined with Saturn, and no benefic aspects it. We count it as a leaning toward money being tight, not as a fixed result.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/positive-1",
+    "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/negative-1",
+    "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/boundary-1",
+    "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/boundary-2"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

@@ -3,7 +3,9 @@
   "rule": "marriage.yoga.moon-7th-lord-12th-weak-karaka@1",
   "family": "yoga",
   "domain": "marriage",
-  "frames": ["lagna"],
+  "frames": [
+    "lagna"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -43,7 +45,9 @@
   "independentFixture": "V3/rules/marriage.yoga.moon-7th-lord-12th-weak-karaka/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

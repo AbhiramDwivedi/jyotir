@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.malavya@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": [
+    "lagna"
+  ],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7905-7910",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 7905-7910): «अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः १ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः २». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'कुजादिभिः' (Mars and the rest) is read as Mars, Mercury, Jupiter, Venus, Saturn in that order"
+      ],
+      "translationEn": "Now I tell the marks of the five great men. With Mars and the rest strong, standing in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7940-7946",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "17-19"
+      },
+      "verseSa": "समौष्ठः कृशमध्यश्च चन्द्रकान्तिरुचिः पुमान् सुगन्धो नातिरक्ताङ्गो न ह्रस्वो नातिदीर्घकः ॥ समस्वच्छरदो हस्तिनाद आजानुबाहुधृक् मुखं विश्वाङ्गुलं दैर्घ्ये विस्तारे च दशाङ्गुलम् ॥ मालव्यो मालवाख्यं च देशं पाति ससिन्धुकम् सुखं सप्ततिवर्षान्तं भुक्त्वा याति सुरालयम् ॥",
+      "normalisation": "E-text verbatim (lines 7940-7946): «समौष्ठः कृशमध्यश्च चन्द्रकान्तिरुचिः पुमान् सुगन्धो नातिरक्ताङ्गो न ह्रस्वो नातिदीर्घकः १७ समस्वच्छरदो हस्तिनाद आजानुबाहुधृक् मुखं विश्वाङ्गुलं दैर्घ्ये विस्तारे च दशाङ्गुलम् १८ मालव्यो मालवाख्यं च देशं पाति ससिन्धुकम् सुखं सप्ततिवर्षान्तं भुक्त्वा याति सुरालयम् १९». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'समस्वच्छरदो हस्तिनाद' is read as 'even and clear teeth, an elephant’s voice'; 'विश्वाङ्गुलं' (a face of thirteen finger-breadths?) is read loosely"
+      ],
+      "translationEn": "Even lips, a slender waist, the radiance of the moon, a man; fragrant, neither very red-limbed nor short nor tall; even and clear teeth, a voice like an elephant’s; arms reaching to the knees, a face of fixed length and ten finger-breadths in breadth. Malavya protects the Malava country along with Sindhu, enjoys happiness for seventy years and goes to the world of the gods.",
+      "translationShownEn": "Fragrant, with the radiance of the moon, even and clear teeth and long arms: Malavya protects the Malava country, enjoys happiness for seventy years and goes to the world of the gods.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'malavya' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Venus in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.17-19). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Strength in the verse is read as the catalog's own-or-exalted placement, not tested by Shadbala (the 'uncertain' note of the verse). Found in 5.5% to 8.8% of the 3,000-chart sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Venus (D1).",
+  "noteEn": "Parashara describes Malavya as graceful and long-armed, a protector of a country who enjoys comfort. It forms when Venus stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.malavya/positive-1",
+    "V3/rules/personality.yoga.malavya/negative-1",
+    "V3/rules/personality.yoga.malavya/boundary-1",
+    "V3/rules/personality.yoga.malavya/boundary-2",
+    "V3/rules/personality.yoga.malavya/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": [
+      "claude (M3b rules agent)"
+    ],
+    "date": "2026-10-20"
+  }
+}

@@ -3,7 +3,10 @@
   "rule": "health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect@2",
   "family": "bhava",
   "domain": "health",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "afflicts",
   "sources": [
     {
@@ -67,7 +70,9 @@
   "independentFixture": "V3/rules/health.bhava.malefic-joins-or-aspects-1st-without-benefic-aspect/independent-1",
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }

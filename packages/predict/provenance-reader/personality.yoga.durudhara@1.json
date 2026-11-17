@@ -1,0 +1,29 @@
+{
+  "rule": "personality.yoga.durudhara@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "7"
+      },
+      "verseSa": "चन्द्रात् स्वान्त्योभयस्थे हि ग्रहे सूर्यं बिना क्रमात् सुनफाख्तोऽनफाख्यश्च योगो दुरधराह्वयः ॥",
+      "translationShownEn": "When a graha other than the Sun stands in the 2nd from the Moon, in the 12th, or on both sides, the yoga is called in turn Sunapha, Anapha and Durudhara."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "10"
+      },
+      "verseSa": "उत्पन्नसुखभुग् दाता धनवाहनसंयुतः सद्भृत्यो जायते नूनं जनो दुरधराभवः ॥",
+      "translationShownEn": "One born in the Durudhara yoga enjoys comforts of his own making, is generous, has wealth and vehicles, and has good servants."
+    }
+  ],
+  "noteEn": "Parashara says that when planets stand on both sides of the Moon, in the signs just before and just after it, one enjoys comforts, is generous, and has wealth and good helpers.",
+  "review": {
+    "status": "draft"
+  }
+}

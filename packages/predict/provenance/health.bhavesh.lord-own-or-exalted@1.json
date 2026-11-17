@@ -3,7 +3,10 @@
   "rule": "health.bhavesh.lord-own-or-exalted@1",
   "family": "bhavesh",
   "domain": "health",
-  "frames": ["lagna", "moon"],
+  "frames": [
+    "lagna",
+    "moon"
+  ],
   "direction": "supports",
   "sources": [
     {
@@ -53,7 +56,9 @@
   ],
   "interpretation": "Health twin of personality.bhavesh.lord-own-or-exalted@1 (decision-tables.md section 13.2 reuses personality's inputs; rule ids are unique, so health has its own id). Same clause, rung, direction and base facts. Dignity-rung 'supports' when the 1st lord of the frame is exalted, in moolatrikona or in its own sign: BJ 20.11 grades these complete, three-quarters and half; a friend's sign (a quarter) does not fire. Mirrors decision-tables.md worked example P1 ('own sign: supports (dignity)'). Base fact: (lord, D1). Combustion overrides it (personality.bhavesh.lord-combust@1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "Varahamihira grades a planet's good as complete when exalted, three-quarters in moolatrikona and half in its own sign; we count those three, and not a friend's sign. If the lord is combust, the combustion decides instead.",
-  "exceptions": ["health.bhavesh.lord-combust@1"],
+  "exceptions": [
+    "health.bhavesh.lord-combust@1"
+  ],
   "crossChecks": [],
   "tests": [
     "V3/rules/health.bhavesh.lord-own-or-exalted/positive-1",
@@ -63,7 +68,9 @@
   ],
   "review": {
     "status": "draft",
-    "by": ["claude (M3b rules agent)"],
+    "by": [
+      "claude (M3b rules agent)"
+    ],
     "date": "2026-10-20"
   }
 }
