@@ -119,14 +119,15 @@
       "omitted": true
     }
   ],
-  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-debilitated-in-3-6-8 (39.19), raja-trika-lords-weak (39.20), raja-10th-lord-aspects-lagna (39.21), raja-trika-lord-debilitated-aspects-lagna (39.28), raja-lords-aspect-lagna (39.29-30): each is its own condition and any one makes the rule fire; the group is one rule so that it fires in under 1 chart in 7 (9.5% of the ADR 0027 sample) and every verse is listed. Their catalog meanings are rise to authority, rulership or standing; the yoga of 39.29-30 names the arudha, which the catalog reads only as the four lords aspecting the lagna. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-debilitated-in-3-6-8 (39.19), raja-trika-lords-weak (39.20), raja-10th-lord-aspects-lagna (39.21), raja-trika-lord-debilitated-aspects-lagna (39.28), raja-lords-aspect-lagna (39.29-30): each is its own condition and any one makes the rule fire; the group is one rule so that it fires in under 1 chart in 7 (9.5% of the ADR 0027 sample) and every verse is listed. Their catalog meanings are rise to authority, rulership or standing; the yoga of 39.29-30 names the arudha, which the catalog reads only as the four lords aspecting the lagna.  Tightened (editorial, frequency): the lagna lord must pass the strength gate above; the verses name no strength condition. Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
   "noteEn": "Parashara lists several ways in which the lords of the lagna, the tenth house and the other main houses, standing in their own or high signs or even weakened, look at the lagna; he reads these as a rise to authority.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
     "V3/rules/career.yoga.raja-lords-watching-lagna/positive-1",
     "V3/rules/career.yoga.raja-lords-watching-lagna/negative-1",
-    "V3/rules/career.yoga.raja-lords-watching-lagna/boundary-1"
+    "V3/rules/career.yoga.raja-lords-watching-lagna/boundary-1",
+    "V3/rules/career.yoga.raja-lords-watching-lagna/negative-gate"
   ],
   "review": {
     "status": "draft",

@@ -57,7 +57,7 @@
       "omitted": true
     }
   ],
-  "interpretation": "Placement-rung 'supports' for the catalog yoga 'shasha' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Saturn in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.20-22). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Strength in the verse is read as the catalog's own-or-exalted placement, not tested by Shadbala (the 'uncertain' note of the verse). Found in 5.5% to 8.8% of the 3,000-chart sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Saturn (D1).",
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'shasha' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Saturn in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.20-22). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Tightened (editorial, frequency gate): the gate is 'strong' (rules/yogas.ts strongYogaGraha): the forming graha is not combust, not in the 6th, 8th or 12th, not debilitated unless classically cancelled, and at or above its Shadbala minimum (ADR 0013). Reason: the union of the personality yoga rules, measured on the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts), must stay at or under 30%; the verse reads strength as own or exalted sign in a kendra and names no further condition, so the gate is the editorial reading of 'strong' (75.1-2 says the graha is strong, balavan). Missing strength facts make the rule insufficient, never a guess. Found in 3.5% to 7.6% of the real-sky sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Saturn (D1).",
   "noteEn": "Parashara describes Shasha as brave, intelligent and shrewd, a commander who protects the land. It forms when Saturn stands in its own sign or its sign of exaltation in a kendra from the lagna.",
   "exceptions": [],
   "crossChecks": [],
@@ -66,7 +66,8 @@
     "V3/rules/personality.yoga.shasha/negative-1",
     "V3/rules/personality.yoga.shasha/boundary-1",
     "V3/rules/personality.yoga.shasha/boundary-2",
-    "V3/rules/personality.yoga.shasha/boundary-3"
+    "V3/rules/personality.yoga.shasha/boundary-3",
+    "V3/rules/personality.yoga.shasha/negative-gate"
   ],
   "review": {
     "status": "draft",

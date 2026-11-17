@@ -53,7 +53,7 @@
       "omitted": true
     }
   ],
-  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids adhi (BPHS 37.5, counted from the Moon, any distribution of the three benefics over the 6th, 7th and 8th) and lagna-adhi (Phaladeepika 6.42, counted from the lagna). The grade by strength is not evaluated (as in the yogas section). The Moon-based finding needs no birth time, but the rule stays in the lagna frame like the other yoga rules, so it is insufficient without a lagna. PD 6.42 is cited from the catalog's English reading; its Devanagari is not transcribed (see the verse entry). The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids adhi (BPHS 37.5, counted from the Moon, any distribution of the three benefics over the 6th, 7th and 8th) and lagna-adhi (Phaladeepika 6.42, counted from the lagna). The grade by strength is not evaluated (as in the yogas section). The Moon-based finding needs no birth time, but the rule stays in the lagna frame like the other yoga rules, so it is insufficient without a lagna. PD 6.42 is cited from the catalog's English reading; its Devanagari is not transcribed (see the verse entry).  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
   "noteEn": "Parashara says that Mercury, Jupiter and Venus standing in the sixth, seventh and eighth houses from the Moon give a leader: a ruler, a minister or a commander, by the strength of the planets. Mantreswara reads the same combination from the lagna.",
   "exceptions": [],
   "crossChecks": [],
@@ -61,7 +61,8 @@
     "V3/rules/career.yoga.adhi/positive-1",
     "V3/rules/career.yoga.adhi/positive-2",
     "V3/rules/career.yoga.adhi/negative-1",
-    "V3/rules/career.yoga.adhi/boundary-1"
+    "V3/rules/career.yoga.adhi/boundary-1",
+    "V3/rules/career.yoga.adhi/negative-tenth"
   ],
   "review": {
     "status": "draft",

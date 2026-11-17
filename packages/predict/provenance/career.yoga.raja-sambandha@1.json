@@ -53,7 +53,7 @@
       "translationShownEn": "The lagna lord (or the significator) joined with the lord of the 5th, and standing in a kendra or a trikona: the man becomes a friend of kings."
     }
   ],
-  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-sambandha-11th-lord (40.2) and raja-sambandha-1st-5th-lords (40.15), the ties to those in power. raja-sambandha-1st-10th-exchange (40.13) is not used: it repeats career.yoga.10th-and-lagna-lords-exchange. 12.1% of the ADR 0027 sample. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-sambandha-11th-lord (40.2) and raja-sambandha-1st-5th-lords (40.15), the ties to those in power. raja-sambandha-1st-10th-exchange (40.13) is not used: it repeats career.yoga.10th-and-lagna-lords-exchange. 12.1% of the ADR 0027 sample.  Tightened (editorial, frequency): both lords must pass the strength gate above; the verses name no strength condition. Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
   "noteEn": "Parashara reads the lord of the eleventh house watching its own house with the tenth free of harm as a leading place at the court of those in power, and the lagna lord joined with the fifth lord in an angle or trine as friendship with them.",
   "exceptions": [],
   "crossChecks": [],
@@ -61,7 +61,8 @@
     "V3/rules/career.yoga.raja-sambandha/positive-1",
     "V3/rules/career.yoga.raja-sambandha/positive-2",
     "V3/rules/career.yoga.raja-sambandha/negative-1",
-    "V3/rules/career.yoga.raja-sambandha/boundary-1"
+    "V3/rules/career.yoga.raja-sambandha/boundary-1",
+    "V3/rules/career.yoga.raja-sambandha/negative-gate"
   ],
   "review": {
     "status": "draft",

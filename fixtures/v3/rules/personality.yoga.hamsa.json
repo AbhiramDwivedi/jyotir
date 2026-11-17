@@ -12,7 +12,8 @@
         "base": "libra",
         "set": {
           "Jupiter": "Cancer 10"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -76,6 +77,22 @@
         "lagna": null
       },
       "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/personality.yoga.hamsa/negative-gate",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Gate: the positive case with Jupiter below its Shadbala minimum: the yoga is formed, but the strong gate (editorial tightening: the forming graha at or above its Shadbala minimum) fails.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Cancer 10"
+        },
+        "lacksStrength": ["Jupiter"]
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

@@ -12,7 +12,7 @@ import type { Graha } from '@jyotir/engine';
 import type { FactsView, Rule } from '../../types.js';
 import { DIGNIFIED, KENDRA_TRIKONA, draftRef } from '../common.js';
 import type { YogaGate } from '../yoga-readings.js';
-import { allStrong, yogaReadingRule } from '../yoga-readings.js';
+import { allStrong, strongAmong, yogaReadingRule } from '../yoga-readings.js';
 import { classicalNeechaBhanga } from '../yogas.js';
 
 const inKendraOrTrikona = (facts: FactsView, g: Graha): boolean => {
@@ -23,6 +23,30 @@ const dignified = (facts: FactsView, g: Graha): boolean => {
   const d = facts.planet(g).dignity;
   return DIGNIFIED.has(d);
 };
+
+/**
+ * Career relevance (editorial; a yoga is read in the domain whose bhava it touches): at least one
+ * forming graha is the 10th lord from the lagna, occupies the 10th house, or casts graha drishti
+ * on the 10th house. Added to every career yoga support rule after the union frequency, measured
+ * on the real-sky sample (test/real-sky-sample.ts), stayed above 20% with the strength gates alone.
+ */
+export const touchesTenth = (facts: FactsView, grahas: readonly Graha[]): boolean => {
+  const lord = facts.houseLord('lagna', 10);
+  const sign = facts.houseSign('lagna', 10);
+  const aspecting = sign === undefined ? [] : facts.aspectorsOfSign(sign);
+  return grahas.some(
+    (g) => g === lord || facts.houseOf('lagna', g) === 10 || aspecting.includes(g),
+  );
+};
+
+/** The relevance cut after a rule's own gate: an unknown or failed gate wins over the cut. */
+const withTenth =
+  (gate?: YogaGate): YogaGate =>
+  (facts, f) => {
+    const g = gate === undefined ? true : gate(facts, f);
+    if (g !== true) return g;
+    return touchesTenth(facts, f.grahas);
+  };
 
 /**
  * Tightened strength gate (yogas-in-readings handoff, decision 4: "tighten the gate and record
@@ -50,7 +74,7 @@ export const RAJA_YOGA_STRONG: Rule = yogaReadingRule({
   ids: ['raja-yoga'],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-yoga-strong', 'BPHS', '34.11-12'),
-  gate: tightened((f) => f.grahas),
+  gate: withTenth(tightened((f) => f.grahas)),
 });
 
 /** BPHS 34.13 and 34.17: a graha owning a kendra and a trikona, or a node so linked, strong. */
@@ -60,8 +84,10 @@ export const YOGAKARAKA_STRONG: Rule = yogaReadingRule({
   ids: ['yogakaraka', 'node-yogakaraka'],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.yogakaraka-strong', 'BPHS', '34.13'),
-  gate: tightened((f) =>
-    f.id === 'node-yogakaraka' ? f.grahas.filter((g) => g !== 'Rahu' && g !== 'Ketu') : f.grahas,
+  gate: withTenth(
+    tightened((f) =>
+      f.id === 'node-yogakaraka' ? f.grahas.filter((g) => g !== 'Rahu' && g !== 'Ketu') : f.grahas,
+    ),
   ),
 });
 
@@ -72,6 +98,7 @@ export const ADHI: Rule = yogaReadingRule({
   ids: ['adhi', 'lagna-adhi'],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.adhi', 'BPHS', '37.5'),
+  gate: withTenth(),
 });
 
 /** BPHS 39.19-21, 39.28, 39.29-30: lords of the lagna, work and the like watching the lagna. */
@@ -87,6 +114,11 @@ export const RAJA_LORDS_WATCH_LAGNA: Rule = yogaReadingRule({
   ],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-lords-watching-lagna', 'BPHS', '39.19'),
+  // Editorial tightening (frequency gate): the lagna lord passes the strength gate.
+  gate: withTenth((facts) => {
+    const lord = facts.houseLord('lagna', 1);
+    return lord === undefined ? false : strongAmong(facts, [lord]);
+  }),
 });
 
 /** BPHS 39.35-39: the lords of home, work, children, fortune and the lagna meeting. */
@@ -102,6 +134,7 @@ export const RAJA_LORDS_MEET: Rule = yogaReadingRule({
   ],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-lords-meeting', 'BPHS', '39.35'),
+  gate: withTenth(),
 });
 
 /** BPHS 40.2 and 40.15: the raja sambandha yogas, ties to those in power. */
@@ -111,6 +144,8 @@ export const RAJA_SAMBANDHA: Rule = yogaReadingRule({
   ids: ['raja-sambandha-11th-lord', 'raja-sambandha-1st-5th-lords'],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-sambandha', 'BPHS', '40.2'),
+  // Editorial tightening (frequency gate): both lords pass the strength gate.
+  gate: withTenth(allStrong),
 });
 
 /** BPHS 39.17, 39.43, 39.44-46, 39.47, 39.48: benefics and exalted grahas giving high standing. */
@@ -126,6 +161,7 @@ export const RAJA_EXALTED_AND_BENEFICS: Rule = yogaReadingRule({
   ],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.raja-exalted-and-benefics', 'BPHS', '39.17'),
+  gate: withTenth(),
 });
 
 /**
@@ -138,6 +174,15 @@ export const NEECHA_BHANGA_RAJA: Rule = yogaReadingRule({
   ids: ['neecha-bhanga'],
   direction: 'supports',
   provenanceRef: draftRef('career.yoga.neecha-bhanga-raja', 'PD', '7.26'),
+  // Editorial tightening (frequency gate): the debilitated graha stands in a kendra or trikona
+  // from the lagna, and a cancelling lord (the finding's other grahas) passes the strength gate.
+  gate: withTenth((facts, f) => {
+    const [debilitated, ...lords] = f.grahas;
+    if (debilitated === undefined || !inKendraOrTrikona(facts, debilitated)) return false;
+    const states = lords.map((g) => strongAmong(facts, [g]));
+    if (states.includes(true)) return true;
+    return states.find((x) => x !== false) ?? false;
+  }),
   keep: (facts, f) => {
     const cancelled = f.key.slice('neecha-bhanga:'.length);
     const lagnaLord = facts.houseLord('lagna', 1);

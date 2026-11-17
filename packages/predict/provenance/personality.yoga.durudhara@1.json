@@ -51,7 +51,7 @@
       "translationShownEn": "One born in the Durudhara yoga enjoys comforts of his own making, is generous, has wealth and vehicles, and has good servants."
     }
   ],
-  "interpretation": "Placement-rung 'supports' for the catalog yoga 'durudhara' (37.7 names it; 37.10 gives the result): one or more of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd from the Moon and one or more in the 12th from it; the Sun is excluded as the verse says. Gated 'sound': none of the forming grahas is combust or debilitated, unless the debilitation is classically cancelled (frequency gate; 9.6% raw, under 1 chart in 7). Read in the Moon frame; when the Moon stands in the lagna sign that frame merges into the lagna frame (decision-tables.md section 3.1) and the rule speaks there instead. Needs no birth time. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the grahas on both sides of the Moon (D1).",
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'durudhara' (37.7 names it; 37.10 gives the result): one or more of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd from the Moon and one or more in the 12th from it; the Sun is excluded as the verse says. Gated 'strong' (editorial tightening, frequency gate; was 'sound'): every forming graha passes rules/yogas.ts strongYogaGraha: not combust, not in the 6th, 8th or 12th, not debilitated unless classically cancelled, at or above its Shadbala minimum (ADR 0013). Reason: the union of the personality yoga rules must stay at or under 30% on the real-sky sample (test/real-sky-sample.ts); 0.9% of that sample, under 1 chart in 7. Missing strength facts make the rule insufficient. Read in the Moon frame; when the Moon stands in the lagna sign that frame merges into the lagna frame (decision-tables.md section 3.1) and the rule speaks there instead. Needs no birth time. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the grahas on both sides of the Moon (D1).",
   "noteEn": "Parashara says that when planets stand on both sides of the Moon, in the signs just before and just after it, one enjoys comforts, is generous, and has wealth and good helpers.",
   "exceptions": [],
   "crossChecks": [],
@@ -60,7 +60,8 @@
     "V3/rules/personality.yoga.durudhara/negative-1",
     "V3/rules/personality.yoga.durudhara/boundary-1",
     "V3/rules/personality.yoga.durudhara/boundary-2",
-    "V3/rules/personality.yoga.durudhara/boundary-3"
+    "V3/rules/personality.yoga.durudhara/boundary-3",
+    "V3/rules/personality.yoga.durudhara/negative-2"
   ],
   "review": {
     "status": "draft",
