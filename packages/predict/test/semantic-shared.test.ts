@@ -13,6 +13,11 @@
  * company is no malefic beside that lord) takes 7th-lord-with-malefic out of m-gandhi
  * bhavesh/lagna (Mars with Mercury) and synthetic-a-window bhavesh/moon (the Sun with Mercury,
  * two segments), both c to n; no row or row state moves.
+ * Moved on purpose since, re-read from the evaluator: yogas as findings (personality@0.4.0-draft
+ * gains the Y input and the yoga family now holds the great-person, durudhara, kemadruma and
+ * pravrajya findings), so personality inputs carry Y and some charts change row (PER-03 to PER-99
+ * where a supporting yoga stands against two challenging inputs); and neecha bhanga (U1), which
+ * replaces the debilitation matches it cancels.
  *
  * V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2): a graha with no lord or karaka
  * role in the domain is stated by the bhava input, and the karaka input's reading of the same
@@ -71,7 +76,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-99 mixed | B=n L=c K=f N=c | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
     ],
     personality: [
-      '1x PER-02 favourable | B=n L=f K=n | bhava/lagna=n:0/1 bhavesh/lagna=f:2/0 karaka/lagna=n:0/1',
+      '1x PER-02 favourable | B=n L=f K=n Y=f | bhava/lagna=n:0/1 bhavesh/lagna=f:2/0 karaka/lagna=n:0/1 yoga/lagna=f:1/0',
     ],
   },
   'indira-gandhi': {
@@ -79,7 +84,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-99 mixed | B=m L=c K=c N=f | bhava/lagna=f:3/0 bhavesh/lagna=c:1/0 karaka/lagna=c:1/0 bhava/moon=c:1/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=f:1/0',
     ],
     personality: [
-      '1x PER-99 mixed | B=m L=m K=n | bhava/lagna=c:1/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 bhava/moon=f:1/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0',
+      '1x PER-99 mixed | B=m L=m K=n Y=n | bhava/lagna=c:1/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 yoga/lagna=n:0/0 bhava/moon=f:1/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
     ],
   },
   'm-gandhi': {
@@ -87,7 +92,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-99 mixed | B=m L=c K=f N=m | bhava/lagna=f:3/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/1 bhava/moon=m:2/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:3/0 bhavesh/D9=f:1/0 karaka/D9=n:0/1',
     ],
     personality: [
-      '1x PER-99 mixed | B=c L=f K=f | bhava/lagna=c:3/1 bhavesh/lagna=f:4/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1 bhava/moon=c:2/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '1x PER-99 mixed | B=c L=f K=f Y=f | bhava/lagna=c:3/1 bhavesh/lagna=f:4/0 karaka/lagna=f:1/0 yoga/lagna=f:1/1 bhava/moon=c:2/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/0',
     ],
   },
   tagore: {
@@ -95,7 +100,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-99 mixed | B=n L=c K=c N=m | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=c:1/0 bhava/D9=f:1/0 bhavesh/D9=c:1/0 karaka/D9=f:1/0',
     ],
     personality: [
-      '1x PER-99 mixed | B=c L=f K=f | bhava/lagna=c:1/1 bhavesh/lagna=f:2/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1',
+      '1x PER-99 mixed | B=c L=f K=f Y=n | bhava/lagna=c:1/1 bhavesh/lagna=f:2/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1',
     ],
   },
   tendulkar: {
@@ -103,7 +108,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-99 mixed | B=m L=c K=c N=m | bhava/lagna=f:1/0 bhavesh/lagna=c:2/0 karaka/lagna=c:1/0 bhava/moon=c:1/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=m:2/0 bhavesh/D9=n:0/0 karaka/D9=c:1/0',
     ],
     personality: [
-      '1x PER-99 mixed | B=m L=c K=f | bhava/lagna=f:1/1 bhavesh/lagna=c:2/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1 bhava/moon=c:2/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '1x PER-99 mixed | B=m L=c K=f Y=n | bhava/lagna=f:1/1 bhavesh/lagna=c:2/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1 bhava/moon=c:2/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:1/0',
     ],
   },
   'synthetic-a': {
@@ -111,7 +116,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-02 favourable | B=f L=f K=f N=m | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=m:2/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
-      '1x PER-03 challenging | B=c L=c K=n | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '1x PER-99 mixed | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:2/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
     ],
   },
   'synthetic-b': {
@@ -119,18 +124,19 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-04 challenging | B=c L=c K=c N=n | bhava/lagna=c:2/0 bhavesh/lagna=c:5/0 karaka/lagna=c:2/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
-      '1x PER-99 mixed | B=c L=f K=f | bhava/lagna=c:1/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=f:2/0 karaka/moon=n:0/0',
+      '1x PER-99 mixed | B=c L=f K=f Y=n | bhava/lagna=c:1/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=f:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
     ],
   },
   'synthetic-c': {
     marriage: [
-      '7x MAR-00 insufficient | B=i L=i K=c N=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=c:1/0 yoga/lagna=i:0/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0 bhava/D9=i:0/0 bhavesh/D9=i:0/0 karaka/D9=n:0/0 yoga/D9=n:0/0',
-      '12x MAR-00 insufficient | B=i L=i K=c N=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=c:1/0 yoga/lagna=i:0/0 bhava/moon=n:0/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0 bhava/D9=i:0/0 bhavesh/D9=i:0/0 karaka/D9=n:0/0 yoga/D9=n:0/0',
+      '7x MAR-00 insufficient | B=i L=i K=n N=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=n:1/0 yoga/lagna=i:0/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0 bhava/D9=i:0/0 bhavesh/D9=i:0/0 karaka/D9=n:0/0 yoga/D9=n:0/0',
+      '12x MAR-00 insufficient | B=i L=i K=n N=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=n:1/0 yoga/lagna=i:0/0 bhava/moon=n:0/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0 bhava/D9=i:0/0 bhavesh/D9=i:0/0 karaka/D9=n:0/0 yoga/D9=n:0/0',
     ],
     personality: [
-      '9x PER-00 insufficient | B=i L=i K=f | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=c:3/0 karaka/moon=n:0/0 yoga/moon=n:0/1',
-      '3x PER-00 insufficient | B=i L=i K=f | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:3/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=c:3/0 karaka/moon=n:0/0 yoga/moon=n:0/1',
-      '7x PER-00 insufficient | B=i L=i K=f | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=c:3/0 karaka/moon=n:0/0 yoga/moon=n:0/1',
+      '7x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:0/1',
+      '2x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',
+      '3x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:3/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',
+      '7x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',
     ],
   },
   'synthetic-a-window': {
@@ -153,10 +159,10 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '2x MAR-99 mixed | B=f L=c K=f N=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=f:1/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
-      '6x PER-99 mixed | B=c L=m K=n | bhava/lagna=c:2/1 bhavesh/lagna=f:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
-      '26x PER-03 challenging | B=c L=c K=n | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
-      '14x PER-99 mixed | B=n L=m K=n | bhava/lagna=n:0/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0',
-      '2x PER-03 challenging | B=n L=c K=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=n:0/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0',
+      '6x PER-99 mixed | B=c L=m K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=f:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '26x PER-99 mixed | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:2/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '14x PER-99 mixed | B=n L=m K=n Y=n | bhava/lagna=n:0/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '2x PER-03 challenging | B=n L=c K=n Y=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
     ],
   },
 };
@@ -179,6 +185,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged:  | under: personality.bhava.malefic-in-1st@1',
       'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 | under: ',
       'karaka/lagna | judged:  | under: personality.karaka.sun-or-moon-dignified@1',
+      'yoga/lagna | judged: personality.yoga.malavya@1 | under: ',
     ],
   },
   'indira-gandhi': {
@@ -197,9 +204,11 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged: personality.bhava.malefic-in-1st@1 | under: personality.bhava.benefic-aspects-1st@1',
       'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 | under: ',
       'karaka/lagna | judged:  | under: ',
+      'yoga/lagna | judged:  | under: ',
       'bhava/moon | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 | under: ',
       'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
     ],
   },
   'm-gandhi': {
@@ -218,11 +227,11 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: personality.bhava.benefic-in-1st@1',
       'bhavesh/lagna | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
-      'yoga/lagna | judged:  | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
+      'yoga/lagna | judged: personality.yoga.malavya@1 | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
       'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
-      'yoga/moon | judged:  | under: ',
+      'yoga/moon | judged: personality.yoga.kemadruma-cancelled@1 | under: ',
     ],
   },
   tagore: {
@@ -244,7 +253,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   tendulkar: {
     marriage: [
       'bhava/lagna | judged: marriage.bhava.benefic-in-7th@1 | under: ',
-      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
+      'bhavesh/lagna | judged: marriage.bhavesh.7th-lord-neecha-bhanga@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
       'karaka/lagna | judged: marriage.karaka.venus-combust@1 | under: ',
       'bhava/moon | judged: marriage.bhava.malefic-in-7th@1 | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 | under: ',
@@ -259,9 +268,9 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
       'yoga/lagna | judged:  | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
       'bhava/moon | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-with-malefic@2 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-neecha-bhanga@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
-      'yoga/moon | judged:  | under: ',
+      'yoga/moon | judged: personality.yoga.pravrajya-janma-lord@1 | under: ',
     ],
   },
   'synthetic-a': {
@@ -280,7 +289,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-in-1st@1 | under: personality.bhava.malefic-in-1st@1',
       'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged:  | under: ',
-      'yoga/lagna | judged:  | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
+      'yoga/lagna | judged: personality.yoga.bhadra@1 personality.yoga.hamsa@1 | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
@@ -303,16 +312,18 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged: personality.bhava.malefic-aspects-1st-without-benefic@1 | under: ',
       'bhavesh/lagna | judged: personality.bhavesh.vargottama@1 | under: ',
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 | under: ',
+      'yoga/lagna | judged: personality.yoga.pravrajya@1 | under: ',
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 | under: ',
       'karaka/moon | judged:  | under: ',
+      'yoga/moon | judged:  | under: ',
     ],
   },
   'synthetic-c': {
     marriage: [
       'bhava/lagna | judged:  | under: ',
       'bhavesh/lagna | judged:  | under: ',
-      'karaka/lagna | judged: marriage.karaka.venus-debilitated-or-enemy@1 | under: ',
+      'karaka/lagna | judged: marriage.karaka.venus-neecha-bhanga@1 | under: ',
       'yoga/lagna | judged:  | under: ',
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: marriage.bhavesh.7th-lord-debilitated-or-enemy@1 marriage.bhavesh.7th-lord-with-malefic@2 | under: ',
@@ -329,9 +340,9 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'karaka/lagna | judged: personality.karaka.sun-or-moon-dignified@1 personality.karaka.vargottama@1 | under: ',
       'yoga/lagna | judged:  | under: ',
       'bhava/moon | judged: personality.bhava.benefic-aspects-1st@1 | under: ',
-      'bhavesh/moon | judged: personality.bhavesh.lord-debilitated-or-enemy@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-with-malefic@2 | under: ',
+      'bhavesh/moon | judged: personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-neecha-bhanga@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
-      'yoga/moon | judged:  | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
+      'yoga/moon | judged: personality.yoga.kemadruma-cancelled@1 | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
     ],
   },
   'synthetic-a-window': {
@@ -350,7 +361,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/lagna | judged: personality.bhava.benefic-aspects-1st@1 personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1 | under: personality.bhava.benefic-in-1st@1 personality.bhava.malefic-aspects-1st-without-benefic@1 personality.bhava.malefic-in-1st@1',
       'bhavesh/lagna | judged: personality.bhavesh.lord-combust@1 personality.bhavesh.lord-in-dusthana@1 personality.bhavesh.lord-in-kendra-or-trikona@1 personality.bhavesh.lord-own-or-exalted@1 personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/lagna | judged:  | under: ',
-      'yoga/lagna | judged:  | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
+      'yoga/lagna | judged: personality.yoga.bhadra@1 personality.yoga.hamsa@1 personality.yoga.malavya@1 personality.yoga.pravrajya-diksita-raja@1 | under: personality.yoga.benefic-lagna-lord-in-kendra-or-trikona@1',
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
