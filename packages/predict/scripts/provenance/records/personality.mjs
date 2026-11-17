@@ -275,7 +275,7 @@ export const RECORDS = [
     noteEn:
       'Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.',
     sources: ['BPHS 37.11-12'],
-    interpretation: `Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or 12th from the Moon or in the Moon's sign (a graha with the Moon prevents it in this reading; the texts differ). The same verse gives the cancellation, recorded as the exception personality.yoga.kemadruma-cancelled. The rule itself matches the raw yoga; the cancellation is applied afterwards by that exception at the family level (owner decision). Raw frequency 29.4%, net of the exception about 4.0%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). Needs no birth time. ${MOON_FRAME} Base facts: the Moon (D1).`,
+    interpretation: `Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or 12th from the Moon or in the Moon's sign (a graha with the Moon prevents it in this reading; the texts differ). 37.11-12 states no cancellation; its second clause (no graha but the Moon in a kendra from the lagna) is a second way the yoga forms, not yet implemented. The popular relief is recorded as the exception personality.yoga.kemadruma-cancelled, labelled popular tradition. The rule itself matches the raw yoga; the cancellation is applied afterwards by that exception at the family level (owner decision). Raw frequency 29.4%, net of the exception about 4.0%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). Needs no birth time. ${MOON_FRAME} Base facts: the Moon (D1).`,
   },
   {
     rule: 'personality.yoga.kemadruma-cancelled@1',
@@ -283,10 +283,10 @@ export const RECORDS = [
     frames: ['moon', 'lagna'],
     direction: 'modifies',
     noteEn:
-      'Parashara gives the relief in the same verse as the difficulty: when a planet stands in an angle, the unsupported Moon is not read as a hardship. The difficulty is then set aside, though this does not count as a strength.',
+      'In popular tradition, when a planet stands in an angle from the Moon, the unsupported Moon is not read as a hardship. Parashara states no such relief. The difficulty is then set aside, though this does not count as a strength.',
     sources: ['BPHS 37.11-12'],
     exceptions: ['personality.yoga.kemadruma@1'],
-    interpretation: `Exception-rung 'modifies' over personality.yoga.kemadruma@1: the catalog yoga 'kemadruma-cancelled' (kemadruma holds and one or more of Mars, Mercury, Jupiter, Venus, Saturn in a kendra from the Moon). The exception fires only where the target fires in the same frame, and its match removes the target's match, so the next rung decides; it does not make the result favourable (spec section 2 step 2, section 6.6). The catalog marks the kendra-from-the-Moon reading as common practice; 37.11-12 states the cancelling clause as a graha in a kendra from the lagna, so the locator is the same verse and the reading is editorial. Base facts: the grahas in kendra from the Moon (D1). ${MOON_FRAME}`,
+    interpretation: `Exception-rung 'modifies' over personality.yoga.kemadruma@1: the catalog yoga 'kemadruma-cancelled' (kemadruma holds and one or more of Mars, Mercury, Jupiter, Venus, Saturn in a kendra from the Moon). The exception fires only where the target fires in the same frame, and its match removes the target's match, so the next rung decides; it does not make the result favourable (spec section 2 step 2, section 6.6). Popular tradition (owner decision): 37.11-12 (raw_etexts 1ee0342, lines 2975-2978) states no cancellation; its clause about a kendra from the lagna is a second formation route, not a relief. The locator is cited only for the yoga being relieved; the relief itself is not classical and the reader text says so. Base facts: the grahas in kendra from the Moon (D1). ${MOON_FRAME}`,
   },
   ...[
     [

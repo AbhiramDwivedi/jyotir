@@ -101,3 +101,31 @@ The ADR 0027 sampler gives every graha its Shadbala minimum, so strength gates c
 | wealth      | 15.9%                                          | n/a                            | 20%           |
 
 Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord, stands in the 10th, or casts graha drishti on the 10th (`touchesTenth`, `rules/career/yogas.ts`). Dropping the aspect clause gives 21.6%, still over target. Open: the career target needs a further editorial decision.
+
+## Build log U2–U5 and review (2026-11-16)
+
+- U2a/U2b: yoga support rules in career, health, wealth, personality; neecha bhanga (PD 7.26) exceptions in all domains. U3: `yogaFormer` timing lean (BPHS 33.95b-96a, extension to other chapters editorial); career `rajaYoga`, wealth `dhanaYoga`/`daridraYoga`, health `harshaYoga`. Personality has no When lines; Stage B (new yoga windows) not built.
+- U4/U4b: strength gates (`strongYogaGraha`), career 10th-house relevance cut, real-sky sample (2,000 engine charts, 78.2% of grahas meet Shadbala minimum), independent fixtures `rules-independent3/` (findings F01–F09).
+- U5: content r15, review snapshots.
+- Independent Opus review fixes: empty Y summary label (personality, wealth); durudhara gate = one strong graha each side of the Moon, Moon ungated; `raja-jupiter-9th-venus` removed from career (cannot touch the 10th); daridra base facts include the verse's maraka lord (F06 resolved); neecha-bhanga-raja text cut to PD 7.26's own reading; adhi text covers Moon and lagna; career citations "chapter N".
+- Kemadruma (owner-side Jyotish call): BPHS 37.11-12 (raw_etexts 1ee0342, lines 2975-2978) states **no** cancellation; its clause on a kendra from the lagna is a second formation route. The kendra-from-the-Moon relief is kept as popular tradition and the reader text says Parashara states no such relief.
+
+### Measured (real sky, N=2,000)
+
+Yoga support union: career 29.1% (cap 30%), personality 30.6% (cap 31%), wealth 15.9% (cap 20%). Caps are regression guards just above measurement, not independent targets.
+
+### Spec proposals (for the spec agent)
+
+- §11.2: Y inputs read the new yoga findings for career, wealth, personality; health Y reads harsha.
+- §6.6 vs neecha-bhanga raja: a cancelled debilitation of the 10th/lagna lord shows as neutral (bhavesh) and as a raja yoga (Y) in one report. Both stand on the texts; the spec should say how the report presents them together.
+- Career union cap 30% instead of the planned 20% (raja yogas of BPHS ch. 34 would otherwise go).
+
+### Follow-ups
+
+- F01 moolatrikona excluded from raja-exalted-and-benefics (kept, editorial).
+- F02/F08 Moon in durudhara / pravrajya-janma-lord base facts.
+- F07 BPHS 39.39 "or with the 5th lord" not in the detector.
+- Kemadruma second formation route (no graha but the Moon in a kendra from the lagna) not implemented; would raise frequency above 1/7.
+- PD 7.26 checked against an online translation only; lagna-adhi Devanagari placeholder; harsha verse not located.
+- Daridra timing has no dedicated tests; Stage B yoga windows.
+- "Phaladeepika" spelling remains in career karaka and health rules (sourceRef check).
