@@ -3,11 +3,7 @@
   "rule": "marriage.bhava.malefic-in-7th@1",
   "family": "bhava",
   "domain": "marriage",
-  "frames": [
-    "lagna",
-    "moon",
-    "D9"
-  ],
+  "frames": ["lagna", "moon", "D9"],
   "direction": "afflicts",
   "sources": [
     {
@@ -95,9 +91,7 @@
   "independentFixture": "V3/rules/marriage.bhava.malefic-in-7th/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

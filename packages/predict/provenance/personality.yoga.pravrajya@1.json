@@ -3,9 +3,7 @@
   "rule": "personality.yoga.pravrajya@1",
   "family": "yoga",
   "domain": "personality",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "modifies",
   "sources": [
     {
@@ -45,9 +43,7 @@
   ],
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

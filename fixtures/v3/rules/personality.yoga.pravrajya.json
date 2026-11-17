@@ -21,12 +21,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": [
-              "Mars",
-              "Mercury",
-              "Sun",
-              "Venus"
-            ],
+            "grahas": ["Mars", "Mercury", "Sun", "Venus"],
             "varga": "D1"
           }
         ]
@@ -68,13 +63,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": [
-              "Jupiter",
-              "Mars",
-              "Mercury",
-              "Sun",
-              "Venus"
-            ],
+            "grahas": ["Jupiter", "Mars", "Mercury", "Sun", "Venus"],
             "varga": "D1"
           }
         ]

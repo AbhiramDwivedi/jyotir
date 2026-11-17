@@ -3,9 +3,7 @@
   "rule": "health.yoga.benefics-in-kendra-trikona@1",
   "family": "yoga",
   "domain": "health",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "supports",
   "sources": [
     {
@@ -47,9 +45,7 @@
       },
       "verseSa": "तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः । क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ॥",
       "normalisation": "E-text verbatim (lines 111-112): «तत्रार्कशनिभूपुत्राः क्षीणेन्दुराहुकेतवः क्रूराः शेषग्रहा सौम्याः क्रूरः क्रूरयुतो बुधः ११». daṇḍas added; no letters changed",
-      "uncertainReadings": [
-        "'शेषग्रहा' (visarga dropped before s-) kept as in the e-text"
-      ],
+      "uncertainReadings": ["'शेषग्रहा' (visarga dropped before s-) kept as in the e-text"],
       "translationEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel.",
       "translationShownEn": "Among them the Sun, Saturn, Mars (the son of the earth), the waning Moon, Rahu and Ketu are cruel; the remaining grahas are gentle; Mercury joined with a cruel one is cruel."
     }
@@ -69,9 +65,7 @@
   "independentFixture": "V3/rules/health.yoga.benefics-in-kendra-trikona/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   },
   "disputes": [

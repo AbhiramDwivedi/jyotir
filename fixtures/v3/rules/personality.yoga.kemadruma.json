@@ -19,9 +19,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Moon"
-            ],
+            "grahas": ["Moon"],
             "varga": "D1"
           }
         ]
@@ -56,9 +54,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Moon"
-            ],
+            "grahas": ["Moon"],
             "varga": "D1"
           }
         ]
@@ -98,9 +94,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Moon"
-            ],
+            "grahas": ["Moon"],
             "varga": "D1"
           }
         ]

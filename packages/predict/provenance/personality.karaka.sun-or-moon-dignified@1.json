@@ -3,9 +3,7 @@
   "rule": "personality.karaka.sun-or-moon-dignified@1",
   "family": "karaka",
   "domain": "personality",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "supports",
   "sources": [
     {
@@ -71,9 +69,7 @@
       },
       "verseSa": "kālātmā dinakṛn manas tuhinaguḥ satvaṃ kujo jño vaco jīvo jñāna-sukhe sitaś ca madano duḥkhaṃ dineśātmajaḥ /",
       "normalisation": "E-text verbatim (lines 215): «BJ_02.01a/.kāla.ātmā.dina.kṛn.manas.tuhinaguḥ.satvaṃ.kujo.jño.vaco.jīvo.jñāna.sukhe.sitaś.ca.madano.duḥkhaṃ.dina.īśa.ātmajaḥ/». GRETIL IAST; '.' separators resolved by sandhi",
-      "uncertainReadings": [
-        "'satvaṃ' as in the file (for sattvaṃ, strength)"
-      ],
+      "uncertainReadings": ["'satvaṃ' as in the file (for sattvaṃ, strength)"],
       "translationEn": "Of Kala (time), the soul is the Sun, the mind the Moon, strength Mars, speech Mercury, knowledge and happiness Jupiter, desire Venus, and sorrow Saturn (the son of the lord of the day).",
       "translationShownEn": "Of Kala (time), the soul is the Sun, the mind the Moon, strength Mars, speech Mercury, knowledge and happiness Jupiter, desire Venus, and sorrow Saturn (the son of the lord of the day)."
     }
@@ -91,9 +87,7 @@
   "independentFixture": "V3/rules/personality.karaka.sun-or-moon-dignified/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

@@ -24,15 +24,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Jupiter",
-              "Mars",
-              "Mercury",
-              "Moon",
-              "Saturn",
-              "Sun",
-              "Venus"
-            ],
+            "grahas": ["Jupiter", "Mars", "Mercury", "Moon", "Saturn", "Sun", "Venus"],
             "varga": "D1"
           }
         ]

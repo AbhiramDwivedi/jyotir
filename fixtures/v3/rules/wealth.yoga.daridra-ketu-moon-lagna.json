@@ -21,11 +21,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Ketu",
-              "Moon",
-              "Venus"
-            ],
+            "grahas": ["Ketu", "Moon", "Venus"],
             "varga": "D1"
           }
         ]
@@ -66,11 +62,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Ketu",
-              "Moon",
-              "Venus"
-            ],
+            "grahas": ["Ketu", "Moon", "Venus"],
             "varga": "D1"
           }
         ]

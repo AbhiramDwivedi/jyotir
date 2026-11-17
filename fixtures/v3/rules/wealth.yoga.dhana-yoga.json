@@ -21,10 +21,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Mars",
-              "Mercury"
-            ],
+            "grahas": ["Mars", "Mercury"],
             "varga": "D1"
           }
         ]
@@ -72,9 +69,7 @@
           "Mars": "Sagittarius 10",
           "Mercury": "Sagittarius 20"
         },
-        "lacksStrength": [
-          "Mars"
-        ]
+        "lacksStrength": ["Mars"]
       },
       "expect": {
         "matches": []

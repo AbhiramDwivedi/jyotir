@@ -3,9 +3,7 @@
   "rule": "education.bhava.dasha-of-5th-lord-or-occupant@1",
   "family": "bhava",
   "domain": "education",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "supports",
   "sources": [
     {
@@ -70,9 +68,7 @@
       },
       "verseSa": "त्रिषडायगतानां च त्रिषडायाधिपैर्युजाम् ॥ शुभानामपि खेटानां दशा पापफलप्रदा । मारकस्थानगानां च मारकेशयुजामपि ॥ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा । एवं भावेशसम्बन्धादूहनीयं दशाफलम् ॥",
       "normalisation": "E-text verbatim (lines 4680-4684): «त्रिषडायगतानां च त्रिषडायाधिपैर्युजम् १८ श्भुआ\\!नामपि खेटानां दशा पापफलप्रदा मारकस्थानगानां च मारकेशयुजामपि १९ रन्ध्रस्थानगतानां च दशाऽनिष्टफलप्रदा एवं भावेशसम्बन्धादूरनीयं दशाफलम् २०». e-text 'युजम्' read as 'युजाम्'; 'श्भुआ\\!नामपि' as 'शुभानामपि'; 'दूरनीयं' as 'दूहनीयं' (र for ह)",
-      "uncertainReadings": [
-        "'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"
-      ],
+      "uncertainReadings": ["'ऊहनीयं' (to be inferred) is an emendation of the e-text 'ऊरनीयं'"],
       "translationEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; [so too] of those in the maraka places or joined with maraka lords; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
       "translationShownEn": "Of grahas gone to the 3rd, 6th or 11th, or joined with the lords of the 3rd, 6th and 11th, even of benefics, the period gives evil results; and of those gone to the 8th the period gives unwanted results. Thus the results of a period are to be inferred from the relations of the house lords.",
       "omitted": true
@@ -157,9 +153,7 @@
   "independentFixture": "V3/rules/education.bhava.dasha-of-5th-lord-or-occupant/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

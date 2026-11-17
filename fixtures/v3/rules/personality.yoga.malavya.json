@@ -18,9 +18,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Venus"
-            ],
+            "grahas": ["Venus"],
             "varga": "D1"
           }
         ]

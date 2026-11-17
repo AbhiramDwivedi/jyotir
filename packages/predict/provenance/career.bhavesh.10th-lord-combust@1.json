@@ -3,10 +3,7 @@
   "rule": "career.bhavesh.10th-lord-combust@1",
   "family": "bhavesh",
   "domain": "career",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "afflicts",
   "sources": [
     {
@@ -57,9 +54,7 @@
   ],
   "interpretation": "Exception-rung 'afflicts' when the lord of the 10th is combust (the engine's combustion orbs, D1). It overrides career.bhavesh.10th-lord-own-or-exalted@1 for the same graha (the section 2 encoding). Combustion is read as loss of strength under 21.3a 'balona' (editorial, decision-tables.md section 11.2). Read in the lagna and Moon frames only; combustion is a D1 fact. Base facts: (10th lord, D1), (Sun, D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
   "noteEn": "A tenth lord close enough to the Sun to be combust is read as losing strength, which Parashara links with obstacles in work. Combustion outweighs the lord’s own-sign or exalted dignity.",
-  "exceptions": [
-    "career.bhavesh.10th-lord-own-or-exalted@1"
-  ],
+  "exceptions": ["career.bhavesh.10th-lord-own-or-exalted@1"],
   "crossChecks": [],
   "tests": [
     "V3/rules/career.bhavesh.10th-lord-combust/positive-1",
@@ -73,9 +68,7 @@
   "independentFixture": "V3/rules/career.bhavesh.10th-lord-combust/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

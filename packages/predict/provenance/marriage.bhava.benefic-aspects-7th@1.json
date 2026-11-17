@@ -3,10 +3,7 @@
   "rule": "marriage.bhava.benefic-aspects-7th@1",
   "family": "bhava",
   "domain": "marriage",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "supports",
   "sources": [
     {
@@ -93,9 +90,7 @@
   "independentFixture": "V3/rules/marriage.bhava.benefic-aspects-7th/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

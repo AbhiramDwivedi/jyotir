@@ -3,10 +3,7 @@
   "rule": "career.bhavesh.10th-lord-in-good-house@1",
   "family": "bhavesh",
   "domain": "career",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "supports",
   "sources": [
     {
@@ -26,9 +23,7 @@
       },
       "verseSa": "कर्मेशे लग्नगे जातो विद्वान् ख्यातो धनी कविः । बाल्ये रोगी सुखी पश्चाद् धनवृद्धिर्दिने दिने ॥",
       "normalisation": "E-text verbatim (lines 1638-1639): «कर्मेशे लग्नगे जातो विद्वान् ख्यातो धनी कवीः बाल्ये रोगी सुखी पश्चाद् धनवृद्धिर्दिने दिने». e-text 'कवीः' read as 'कविः'; daṇḍas added",
-      "uncertainReadings": [
-        "'कविः' (a poet) is an emendation of the e-text 'कवीः'"
-      ],
+      "uncertainReadings": ["'कविः' (a poet) is an emendation of the e-text 'कवीः'"],
       "translationEn": "The lord of the 10th in the lagna: one is learned, famous, wealthy, a poet; sickly in childhood, happy later, with wealth growing day by day.",
       "translationShownEn": "The lord of the 10th in the lagna: one is learned, famous, wealthy, a poet; happy later, with wealth growing day by day.",
       "omitted": true
@@ -262,9 +257,7 @@
   "independentFixture": "V3/rules/career.bhavesh.10th-lord-in-good-house/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

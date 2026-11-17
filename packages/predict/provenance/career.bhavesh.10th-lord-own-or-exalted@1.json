@@ -3,11 +3,7 @@
   "rule": "career.bhavesh.10th-lord-own-or-exalted@1",
   "family": "bhavesh",
   "domain": "career",
-  "frames": [
-    "lagna",
-    "moon",
-    "D10"
-  ],
+  "frames": ["lagna", "moon", "D10"],
   "direction": "supports",
   "sources": [
     {
@@ -142,9 +138,7 @@
   "independentFixture": "V3/rules/career.bhavesh.10th-lord-own-or-exalted/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

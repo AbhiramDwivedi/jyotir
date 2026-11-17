@@ -3,10 +3,7 @@
   "rule": "children.bhavesh.5th-lord-in-2nd@1",
   "family": "bhavesh",
   "domain": "children",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "supports",
   "sources": [
     {
@@ -48,9 +45,7 @@
   "independentFixture": "V3/rules/children.bhavesh.5th-lord-in-2nd/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

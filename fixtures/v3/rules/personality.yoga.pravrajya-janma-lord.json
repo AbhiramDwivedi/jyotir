@@ -19,11 +19,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": [
-              "Mars",
-              "Moon",
-              "Saturn"
-            ],
+            "grahas": ["Mars", "Moon", "Saturn"],
             "varga": "D1"
           }
         ]
@@ -59,19 +55,13 @@
           "Saturn": "Aries 10",
           "Sun": "Leo 15"
         },
-        "lacksStrength": [
-          "Mars"
-        ]
+        "lacksStrength": ["Mars"]
       },
       "expect": {
         "matches": [
           {
             "direction": "modifies",
-            "grahas": [
-              "Mars",
-              "Moon",
-              "Saturn"
-            ],
+            "grahas": ["Mars", "Moon", "Saturn"],
             "varga": "D1"
           }
         ]

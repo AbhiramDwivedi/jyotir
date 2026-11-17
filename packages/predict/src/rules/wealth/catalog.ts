@@ -523,11 +523,7 @@ export const EXALTED_IN_2ND: Rule = yogaRule({
   locator: '39.18',
 });
 
-const daridra = (
-  slug: string,
-  yoga: YogaId,
-  locator: string,
-): Rule =>
+const daridra = (slug: string, yoga: YogaId, locator: string): Rule =>
   yogaRule({
     id: `wealth.yoga.${slug}`,
     domain: 'wealth',

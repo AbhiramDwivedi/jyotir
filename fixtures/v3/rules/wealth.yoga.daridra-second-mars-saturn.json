@@ -19,10 +19,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Mars",
-              "Saturn"
-            ],
+            "grahas": ["Mars", "Saturn"],
             "varga": "D1"
           }
         ]

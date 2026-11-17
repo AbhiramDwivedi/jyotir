@@ -3,9 +3,7 @@
   "rule": "wealth.yoga.daridra-lagna-lord-afflicted@1",
   "family": "yoga",
   "domain": "wealth",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "afflicts",
   "sources": [
     {
@@ -25,9 +23,7 @@
       },
       "verseSa": "त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे शनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः ॥",
       "normalisation": "E-text verbatim (lines 3230-3232): «त्रिकेशेन समायुक्ते पापदृष्टे विलग्नपे शनियुक्तेऽधवा सौम्यैरदृष्टे निर्धनो नरः ६». verse numbers replaced by daṇḍas; no letters changed",
-      "uncertainReadings": [
-        "'शनियुक्तेऽधवा' (e-text) is read as 'शनियुक्तेऽथवा'"
-      ],
+      "uncertainReadings": ["'शनियुक्तेऽधवा' (e-text) is read as 'शनियुक्तेऽथवा'"],
       "translationEn": "With the lagna lord joined with a lord of a trika (6th, 8th, 12th), aspected by a malefic or joined with Saturn, and not aspected by benefics, one is poor.",
       "translationShownEn": "With the lagna lord joined with a lord of a trika (6th, 8th, 12th), aspected by a malefic or joined with Saturn, and not aspected by benefics, one is poor."
     }
@@ -44,9 +40,7 @@
   ],
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

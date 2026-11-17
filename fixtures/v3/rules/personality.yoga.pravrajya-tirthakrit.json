@@ -20,11 +20,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": [
-              "Jupiter",
-              "Moon",
-              "Saturn"
-            ],
+            "grahas": ["Jupiter", "Moon", "Saturn"],
             "varga": "D1"
           }
         ]

@@ -3,10 +3,7 @@
   "rule": "marriage.bhavesh.7th-lord-with-malefic@2",
   "family": "bhavesh",
   "domain": "marriage",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "afflicts",
   "sources": [
     {
@@ -71,9 +68,7 @@
   "independentFixture": "V3/rules/marriage.bhavesh.7th-lord-with-malefic/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

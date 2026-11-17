@@ -3,9 +3,7 @@
   "rule": "wealth.yoga.daridra-5-9-lords@1",
   "family": "yoga",
   "domain": "wealth",
-  "frames": [
-    "lagna"
-  ],
+  "frames": ["lagna"],
   "direction": "afflicts",
   "sources": [
     {
@@ -25,9 +23,7 @@
       },
       "verseSa": "मन्त्रेशो धर्मनाथश्च क्रमात् षष्ठव्ययस्थितौ दृष्टौ चेन्मारकेशेन निर्धनो जायते नरः ॥",
       "normalisation": "E-text verbatim (lines 3233-3234): «मन्त्रेशो धर्मनाथश्च क्रमात् षष्ठव्ययस्थितौ दृष्टौ चेन्मारकेशेन निर्धनो जायते नरः ७». verse numbers replaced by daṇḍas; no letters changed",
-      "uncertainReadings": [
-        "'मन्त्रेश' is the 5th lord and 'धर्मनाथ' the 9th lord"
-      ],
+      "uncertainReadings": ["'मन्त्रेश' is the 5th lord and 'धर्मनाथ' the 9th lord"],
       "translationEn": "With the lord of the 5th in the 6th and the lord of the 9th in the 12th, respectively, aspected by a maraka lord, one is born poor.",
       "translationShownEn": "With the lord of the 5th in the 6th and the lord of the 9th in the 12th, aspected by the lord of the 2nd or the 7th, one is born poor.",
       "omitted": true
@@ -44,9 +40,7 @@
   ],
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

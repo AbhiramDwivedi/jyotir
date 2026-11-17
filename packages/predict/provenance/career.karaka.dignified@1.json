@@ -3,11 +3,7 @@
   "rule": "career.karaka.dignified@1",
   "family": "karaka",
   "domain": "career",
-  "frames": [
-    "lagna",
-    "moon",
-    "D10"
-  ],
+  "frames": ["lagna", "moon", "D10"],
   "direction": "supports",
   "sources": [
     {
@@ -194,9 +190,7 @@
   "independentFixture": "V3/rules/career.karaka.dignified/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

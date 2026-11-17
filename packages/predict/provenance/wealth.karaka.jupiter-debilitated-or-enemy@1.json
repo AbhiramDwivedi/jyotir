@@ -3,10 +3,7 @@
   "rule": "wealth.karaka.jupiter-debilitated-or-enemy@1",
   "family": "karaka",
   "domain": "wealth",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "afflicts",
   "sources": [
     {
@@ -26,9 +23,7 @@
       },
       "verseSa": "भावं न वीक्षते सम्यक् सुप्तो वृद्धो मृतोऽथवा । पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् ॥",
       "normalisation": "E-text verbatim (lines 787-789): «भावं न वीक्षते सम्यक् सुप्तो वृद्धोमृतोऽथवा पीडितो वाऽस्य भावस्य फलं नष्टं वदेद् ध्रुवम् १६». e-text 'वृद्धोमृतोऽथवा' divided as 'वृद्धो मृतोऽथवा'",
-      "uncertainReadings": [
-        "'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"
-      ],
+      "uncertainReadings": ["'सुप्तो वृद्धो मृतः' are avastha names, not used by any rule"],
       "translationEn": "— or does not aspect the house properly, or is asleep, old or \"dead\" [avasthas], or afflicted: declare surely that the results of that house are lost.",
       "translationShownEn": "— declare surely that the results of that house are lost when [its lord] is afflicted.",
       "omitted": true
@@ -93,9 +88,7 @@
   "independentFixture": "V3/rules/wealth.karaka.jupiter-debilitated-or-enemy/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

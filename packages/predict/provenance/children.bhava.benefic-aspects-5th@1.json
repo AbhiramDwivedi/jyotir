@@ -3,10 +3,7 @@
   "rule": "children.bhava.benefic-aspects-5th@1",
   "family": "bhava",
   "domain": "children",
-  "frames": [
-    "lagna",
-    "moon"
-  ],
+  "frames": ["lagna", "moon"],
   "direction": "supports",
   "sources": [
     {
@@ -99,9 +96,7 @@
   "independentFixture": "V3/rules/children.bhava.benefic-aspects-5th/independent-1",
   "review": {
     "status": "draft",
-    "by": [
-      "claude (M3b rules agent)"
-    ],
+    "by": ["claude (M3b rules agent)"],
     "date": "2026-10-20"
   }
 }

@@ -20,11 +20,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Mars",
-              "Saturn",
-              "Venus"
-            ],
+            "grahas": ["Mars", "Saturn", "Venus"],
             "varga": "D1"
           }
         ]
@@ -64,11 +60,7 @@
         "matches": [
           {
             "direction": "afflicts",
-            "grahas": [
-              "Mars",
-              "Saturn",
-              "Venus"
-            ],
+            "grahas": ["Mars", "Saturn", "Venus"],
             "varga": "D1"
           }
         ]
