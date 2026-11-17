@@ -1,0 +1,112 @@
+{
+  "rule": "wealth.yoga.daridra-ketu-moon-lagna@1",
+  "verse": "BPHS 42.4",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-ketu-moon-lagna/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4: Aries lagna; the Moon and Ketu in the lagna (Rahu in Libra), the lagna lord Mars in the 8th (Scorpio) joined by Venus, lord of the 2nd and 7th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Mars", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F06"
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-ketu-moon-lagna/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4 (aspected): Venus in Taurus aspects Scorpio (Mars) by its 7th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Mars", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F06"
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-ketu-moon-lagna/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4: the lagna lord Mars is in the 7th (Libra), not the 8th.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Aries 12",
+          "Mars": "Libra 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-ketu-moon-lagna/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4 needs the Moon and Ketu both in the lagna: the Moon is in Taurus (2nd), Ketu in Aries.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

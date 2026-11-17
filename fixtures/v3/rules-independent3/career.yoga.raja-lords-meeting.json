@@ -1,0 +1,108 @@
+{
+  "rule": "career.yoga.raja-lords-meeting@1",
+  "verse": "BPHS 39.35-39",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.38: Aries lagna, the 5th lord (Sun) joined with the 9th lord (Jupiter) in the 4th (Cancer), a kendra.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Sun"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.39: Jupiter in the 9th (Sagittarius) in its own sign, joined with Venus. Aries lagna.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.38: the 5th lord (Sun) in the 4th (Cancer) but the 9th lord Jupiter is in Leo (5th), not joined with it, and the lagna lord Mars is in the lagna, not with the Sun.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.38 requires the joined lords to stand in the lagna, 4th or 10th: Sun and Jupiter are joined, but in Leo, the 5th house.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

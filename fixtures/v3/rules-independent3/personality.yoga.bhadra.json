@@ -1,0 +1,130 @@
+{
+  "rule": "personality.yoga.bhadra@1",
+  "verse": "BPHS 75.1-2 (own or exaltation sign and in a kendra from the lagna)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.bhadra/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in its own sign Gemini, the lagna (kendra).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Leo 12",
+          "Mars": "Libra 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Scorpio 18",
+          "Venus": "Capricorn 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.bhadra/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Mercury exalted in Virgo in the 4th from the lagna Gemini (a kendra).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Leo 12",
+          "Mars": "Libra 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Scorpio 18",
+          "Venus": "Capricorn 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Mercury"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.bhadra/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in its own sign Gemini, which is the 2nd from the lagna Taurus: not a kendra.",
+      "chart": {
+        "lagna": "Taurus 15",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Libra 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Cancer 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.bhadra/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in the lagna but in its debilitation sign Pisces: a kendra, but neither own nor exalted.",
+      "chart": {
+        "lagna": "Pisces 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Cancer 14",
+          "Mercury": "Pisces 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Libra 20",
+          "Saturn": "Scorpio 22",
+          "Rahu": "Taurus 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.bhadra/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury exalted in Virgo, the 2nd from the lagna Leo: one house outside the kendras.",
+      "chart": {
+        "lagna": "Leo 15",
+        "planets": {
+          "Sun": "Virgo 10",
+          "Moon": "Libra 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aries 22",
+          "Rahu": "Libra 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "rule": "personality.yoga.hamsa@1",
+  "verse": "BPHS 75.1-2 (own or exaltation sign and in a kendra from the lagna)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.hamsa/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in its own sign Sagittarius, the lagna (kendra).",
+      "chart": {
+        "lagna": "Sagittarius 15",
+        "planets": {
+          "Sun": "Capricorn 10",
+          "Moon": "Aquarius 12",
+          "Mars": "Aries 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Leo 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.hamsa/positive-2",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter exalted in Cancer in the 4th from the lagna Aries (a kendra).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Taurus 10",
+          "Moon": "Gemini 12",
+          "Mars": "Leo 14",
+          "Mercury": "Virgo 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Sagittarius 22",
+          "Rahu": "Gemini 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.hamsa/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in its own sign Sagittarius, which is the 2nd from the lagna Scorpio: not a kendra.",
+      "chart": {
+        "lagna": "Scorpio 15",
+        "planets": {
+          "Sun": "Sagittarius 10",
+          "Moon": "Capricorn 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Aries 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Gemini 20",
+          "Saturn": "Cancer 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.hamsa/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter in the lagna but in its debilitation sign Capricorn: a kendra, but neither own nor exalted.",
+      "chart": {
+        "lagna": "Capricorn 15",
+        "planets": {
+          "Sun": "Aquarius 10",
+          "Moon": "Pisces 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Capricorn 18",
+          "Venus": "Leo 20",
+          "Saturn": "Virgo 22",
+          "Rahu": "Pisces 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.hamsa/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter exalted in Cancer, the 2nd from the lagna Gemini: one house outside the kendras.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Cancer 10",
+          "Moon": "Leo 12",
+          "Mars": "Libra 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Capricorn 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Leo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

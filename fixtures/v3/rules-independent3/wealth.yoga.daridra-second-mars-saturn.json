@@ -1,0 +1,80 @@
+{
+  "rule": "wealth.yoga.daridra-second-mars-saturn@1",
+  "verse": "BPHS 42.16-17",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-mars-saturn/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.16: Aries lagna; Mars and Saturn both in the 2nd (Taurus), Mercury in Cancer (aspecting Capricorn) so no Mercury aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-mars-saturn/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.16 cancellation: Mercury in Scorpio aspects Taurus by its 7th aspect, so Mars and Saturn there give great wealth.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Scorpio 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-second-mars-saturn/negative-2",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.16: only Mars in the 2nd, Saturn in Gemini.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Gemini 12",
+          "Mars": "Taurus 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Leo 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

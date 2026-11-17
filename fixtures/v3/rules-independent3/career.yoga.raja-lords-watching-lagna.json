@@ -1,0 +1,80 @@
+{
+  "rule": "career.yoga.raja-lords-watching-lagna@1",
+  "verse": "BPHS 39.19-21; 39.28; 39.29-30",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-watching-lagna/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.21: Aries lagna, the 10th lord Saturn exalted in Libra (7th), looking at the lagna by the 7th aspect.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-watching-lagna/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.21: the 10th lord is in its own sign (Saturn in Capricorn, 10th) but its aspects fall on Pisces, Cancer and Libra, not on the lagna.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-watching-lagna/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.21 asks the 10th lord in exaltation or its own sign: Saturn debilitated in Aries (the lagna) is neither, and sits in the lagna rather than looking at it; no other clause is met (it is not the lord of the 6th, 8th or 12th).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Scorpio 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Pisces 20",
+          "Saturn": "Aries 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}
