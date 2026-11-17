@@ -127,6 +127,29 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-sambandha/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): the chart of positive-1 with a Libra lagna: the lagna lord Venus and the 5th lord Saturn (Aquarius) joined in Aries, the 7th house, a kendra (40.15), both strong. The 10th is Cancer, whose lord Moon is not a forming graha; neither forming graha stands in Cancer, and Venus (7th: Libra) and Saturn (3rd, 7th, 10th: Gemini, Libra, Capricorn) do not aspect it.",
+      "chart": {
+        "lagna": "Libra 1",
+        "planets": {
+          "Sun": "Capricorn 5",
+          "Moon": "Aries 20",
+          "Mars": "Capricorn 25",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

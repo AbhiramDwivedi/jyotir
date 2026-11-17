@@ -74,6 +74,28 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-meeting/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Scorpio lagna, the 5th lord Jupiter (Pisces) joined with the lagna lord Mars in Scorpio, the lagna, a kendra (39.38). The 10th is Leo, whose lord Sun (Sagittarius) is not a forming graha; neither forming graha stands in Leo, and Mars (4th, 7th, 8th: Capricorn, Taurus, Gemini) and Jupiter (5th, 7th, 9th: Pisces, Taurus, Cancer) do not aspect it.",
+      "chart": {
+        "lagna": "Scorpio 3",
+        "planets": {
+          "Sun": "Sagittarius 24",
+          "Moon": "Gemini 5",
+          "Mars": "Scorpio 7",
+          "Mercury": "Aquarius 26",
+          "Jupiter": "Scorpio 11",
+          "Venus": "Scorpio 3",
+          "Saturn": "Libra 4",
+          "Rahu": "Scorpio 7"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

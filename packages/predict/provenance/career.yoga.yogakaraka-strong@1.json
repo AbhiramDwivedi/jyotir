@@ -61,7 +61,8 @@
     "V3/rules/career.yoga.yogakaraka-strong/negative-1",
     "V3/rules/career.yoga.yogakaraka-strong/boundary-1",
     "V3/rules/career.yoga.yogakaraka-strong/boundary-2",
-    "V3/rules/career.yoga.yogakaraka-strong/boundary-3"
+    "V3/rules/career.yoga.yogakaraka-strong/boundary-3",
+    "V3/rules/career.yoga.yogakaraka-strong/negative-tenth"
   ],
   "review": {
     "status": "draft",

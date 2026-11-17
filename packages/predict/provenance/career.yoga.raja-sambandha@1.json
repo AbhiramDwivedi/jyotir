@@ -62,7 +62,8 @@
     "V3/rules/career.yoga.raja-sambandha/positive-2",
     "V3/rules/career.yoga.raja-sambandha/negative-1",
     "V3/rules/career.yoga.raja-sambandha/boundary-1",
-    "V3/rules/career.yoga.raja-sambandha/negative-gate"
+    "V3/rules/career.yoga.raja-sambandha/negative-gate",
+    "V3/rules/career.yoga.raja-sambandha/negative-tenth"
   ],
   "review": {
     "status": "draft",

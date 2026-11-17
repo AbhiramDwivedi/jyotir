@@ -127,7 +127,8 @@
     "V3/rules/career.yoga.raja-lords-watching-lagna/positive-1",
     "V3/rules/career.yoga.raja-lords-watching-lagna/negative-1",
     "V3/rules/career.yoga.raja-lords-watching-lagna/boundary-1",
-    "V3/rules/career.yoga.raja-lords-watching-lagna/negative-gate"
+    "V3/rules/career.yoga.raja-lords-watching-lagna/negative-gate",
+    "V3/rules/career.yoga.raja-lords-watching-lagna/negative-tenth"
   ],
   "review": {
     "status": "draft",

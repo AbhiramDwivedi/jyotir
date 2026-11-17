@@ -39,7 +39,8 @@
     "V3/rules/career.yoga.neecha-bhanga-raja/positive-1",
     "V3/rules/career.yoga.neecha-bhanga-raja/negative-1",
     "V3/rules/career.yoga.neecha-bhanga-raja/boundary-1",
-    "V3/rules/career.yoga.neecha-bhanga-raja/negative-gate"
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-gate",
+    "V3/rules/career.yoga.neecha-bhanga-raja/negative-tenth"
   ],
   "review": {
     "status": "draft",

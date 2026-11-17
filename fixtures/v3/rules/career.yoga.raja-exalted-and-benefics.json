@@ -74,6 +74,28 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-exalted-and-benefics/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): the three exalted grahas of positive-1 (Sun in Aries, Moon in Taurus, Jupiter in Cancer) with a Taurus lagna. The 10th is Aquarius, whose lord Saturn is not a forming graha; none of the three stands in Aquarius, and none aspects it (Sun and Moon 7th: Scorpio; Jupiter 5th, 7th, 9th: Scorpio, Capricorn, Pisces).",
+      "chart": {
+        "lagna": "Taurus 1",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 10",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Cancer 10",
+          "Venus": "Aries 16",
+          "Saturn": "Aries 18",
+          "Rahu": "Aries 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }
