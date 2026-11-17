@@ -4,7 +4,7 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Personality and constitution: Some real support, some strain
 
-What this means for you: Your health and spirits have something protecting them, so setbacks tend to pass lightly. Sound advice tends to be close at hand when you need it. Your confidence and vitality are well supported. You tend to know your own mind, recover your energy well and take the lead without being asked. Minor ailments may trouble you more often than you would like, especially when you are run down. Regular rest and simple food tend to protect your well-being. Worry may also wear on you at times, and quiet time tends to help. Your chart holds both kinds of sign for your health and character, and neither cancels the other. You may notice the stronger side when life is going well and the weaker one when you are tired or stretched. Building on what comes easily to you tends to carry you through the harder spells.
+What this means for you: Your health and spirits have something protecting them, so setbacks tend to pass lightly. Sound advice tends to be close at hand when you need it. Minor ailments may trouble you more often than you would like, especially when you are run down. Regular rest and simple food tend to protect your well-being. You may feel restless in yourself, and other people may find you hard to read. Plain dealing and regular habits tend to settle both. Your chart holds both kinds of sign for your health and character, and neither cancels the other. You may notice the stronger side when life is going well and the weaker one when you are tired or stretched. Building on what comes easily to you tends to carry you through the harder spells.
 
 ▸ Why we say this
 Overall: Mixed.
@@ -30,8 +30,12 @@ Your lagna gives a mixed picture. The Sun (karaka of the self) speaks well of yo
 - Ketu aspects your Moon sign, and no benefic aspects it. Parashara reads this as less bodily comfort, as a tendency (BPHS 12.3). (already outweighed by the finding above)
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
-- Jupiter, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis.
-- Mars shares a sign with Jupiter, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Jupiter, lord of the first house counted from your Moon, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the self, though it is not a strength either.
+- Mars shares a sign with Jupiter, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
+- Jupiter, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis. (outweighed by the cancellation of Jupiter's debilitation)
+
+#### Combinations, read as a second lagna: No deciding finding
+- The lord of your Moon sign is aspected by no planet but Saturn. Parashara says this points to renunciation, according to the strength of the two (BPHS chapter 79).
 
 ## Career and standing: Some real support, some strain
 
@@ -115,17 +119,18 @@ The periods below are those whose ruling planet owns or occupies your tenth hous
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of work and standing. Your tenth house and the Sun (a karaka) speak well for work and standing; your tenth lord and Jupiter (a karaka) are under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of work and standing. Your tenth house and the Sun (a karaka) speak well for work and standing; your tenth lord is under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Lord of the tenth, from the lagna: Challenging
 - Mercury, lord of the tenth house from your lagna, is in its sign of debilitation. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and we read debilitation as that lack of strength.
 - Mercury, lord of the tenth house from your lagna, sits in the seventh house counted from your lagna. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.115). (already outweighed by the finding above)
 
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the birth chart: Mixed
-- Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.
+- Jupiter, a karaka (significator) of work, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
 - Jupiter, a karaka (significator) of work, shares a sign with Mars, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for. (outweighed by the cancellation of Jupiter's debilitation)
 - Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Favourable
@@ -140,10 +145,11 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 - Mercury, lord of the tenth house counted from your Moon, sits in the fourth house counted from your Moon. Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.112). (already outweighed by the finding above)
 
 #### Sun, Mercury, Jupiter and Saturn, karakas of work, in the birth chart: Mixed
-- Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.
+- Jupiter, a karaka (significator) of work, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.
 - The Sun, a karaka (significator) of work (Phaladeepika 15.17), is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 - The Sun, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14). (already outweighed by the finding above)
 - Jupiter, a karaka (significator) of work, shares a sign with Mars, a malefic. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16). (already outweighed by the finding above)
+- Jupiter, a karaka (significator) of work, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for. (outweighed by the cancellation of Jupiter's debilitation)
 - Mercury also rules the tenth house, so it is read under "Lord of the tenth, from the Moon" and not counted again here.
 
 #### Strength, from the Moon: Favourable
@@ -151,7 +157,7 @@ Your chart gives a mixed picture of work and standing. Your tenth house and the 
 
 ## Wealth and income: Some real support, some strain
 
-What this means for you: Your earnings have a protecting influence. A dip in income tends to recover quickly, and friends step in when you need them. Savings may count for less than they otherwise would. Money matters may be crowded out by other demands on your time, so bills and accounts slip down the list. Keeping your own accounts in view makes a real difference. The general backing for money matters may be thinner than usual. Luck may do less of the work and planning more, so careful plans pay better than hopeful ones. Taking advice before big decisions helps. Your chart holds both kinds of sign for money, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Saving in the easier spells tends to carry you through the harder ones.
+What this means for you: Your earnings have a protecting influence. A dip in income tends to recover quickly, and friends step in when you need them. Savings may count for less than they otherwise would. Money matters may be crowded out by other demands on your time, so bills and accounts slip down the list. Keeping your own accounts in view makes a real difference. Quick spending or quarrels over property may cost you. Money tends to leave faster than it arrives when tempers or impatience are involved. A pause of a day or two before any large outlay saves a good deal. Your chart holds both kinds of sign for money, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Saving in the easier spells tends to carry you through the harder ones.
 
 When:
 - Now: the mahadasha of Jupiter, which began 12 years before 20 Oct 2026 and runs until 8 Dec 2030. Within it, the antardasha of the Moon began 6 months before 20 Oct 2026 and runs until 9 Aug 2027. The antardasha is the one that bears on money matters. The Moon governs income and gains in your chart. A stretch with both support and strain for money matters: gains and outgoings may come in turns, so careful planning tends to help.
@@ -209,7 +215,7 @@ The periods below are those whose ruling planet owns or occupies your second or 
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of wealth. Your eleventh house speaks well for wealth; the lord of your second house and Jupiter are under strain; your second house and the lord of your eleventh house pull both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of wealth. Your eleventh house speaks well for wealth; the lord of your second house is under strain; your second house and the lord of your eleventh house pull both ways. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Houses of wealth and gains, from the lagna: Counted elsewhere
 - Venus also rules the second house, so it is read under "Lords of the houses of wealth and gains, from the lagna" and not counted again here.
@@ -226,8 +232,9 @@ Your chart gives a mixed picture of wealth. Your eleventh house speaks well for 
 #### Lords of the houses of wealth and gains, from the lagna: Favourable
 - The Moon, lord of your eleventh house, sits in the fourth house from your lagna, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2).
 
-#### Jupiter, karaka of wealth, in the birth chart: Challenging
-- Jupiter, the karaka (significator) of wealth, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), so wealth takes less support from it.
+#### Jupiter, karaka of wealth, in the birth chart: No deciding finding
+- Jupiter, a karaka (significator) of wealth, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.
+- Jupiter, the karaka (significator) of wealth, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), so wealth takes less support from it. (outweighed by the cancellation of Jupiter's debilitation)
 
 #### Houses of wealth and gains, from the Moon: Mixed
 - Jupiter occupies your second house, counted from your Moon. Parashara says a benefic in the second house gives wealth.
@@ -244,12 +251,13 @@ Your chart gives a mixed picture of wealth. Your eleventh house speaks well for 
 - Venus, lord of your eleventh house counted from your Moon, is combust, too close to the Sun. Parashara names this among the afflictions that hold back gain (BPHS 22.11), and here it outweighs any dignity the lord has.
 - Venus, lord of your eleventh house, sits in the fifth house counted from your Moon, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2). (already outweighed by the finding above)
 
-#### Jupiter, karaka of wealth, in the birth chart: Challenging
-- Jupiter, the karaka (significator) of wealth, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), so wealth takes less support from it.
+#### Jupiter, karaka of wealth, in the birth chart: No deciding finding
+- Jupiter, a karaka (significator) of wealth, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.
+- Jupiter, the karaka (significator) of wealth, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), so wealth takes less support from it. (outweighed by the cancellation of Jupiter's debilitation)
 
 ## Health: Some real support, some strain
 
-What this means for you: You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down. Your health may need more care. You may find it harder to keep going when life gets hectic. A sensible pace and steady habits tend to help. This may show in your mood as much as in your energy. Some weeks may ask more of you than they ask of others. Your energy may come and go without a clear reason. Rest and an orderly routine tend to see you through. Your chart holds signs on both sides for your health, and neither cancels the other. Health issues may affect you in some stretches of life, while others bring steadier energy; the times below show which is which. In the harder spells, regular rest and timely medical advice tend to serve you well.
+What this means for you: You tend to enjoy an even level of energy and a settled sense of wellbeing. Busy spells tend to pass without wearing you down. Your health may need more care. You may find it harder to keep going when life gets hectic. A sensible pace and steady habits tend to help. Some weeks may ask more of you than they ask of others. Your energy may come and go without a clear reason. Rest and an orderly routine tend to see you through. Your chart holds signs on both sides for your health, and neither cancels the other. Health issues may affect you in some stretches of life, while others bring steadier energy; the times below show which is which. In the harder spells, regular rest and timely medical advice tend to serve you well.
 
 A chart shows tendencies, not a fixed outcome, and what you do counts for more than any of them. Good food, exercise and rest are up to you whatever the chart says. Astrology can also simply be wrong, and a chart is not a diagnosis, so see a doctor about any symptom.
 
@@ -318,15 +326,16 @@ Your chart gives a mixed picture for your health. The Sun (karaka of bodily vigo
 - Rahu joins your Moon sign, and no benefic aspects it. Parashara reads this as less bodily comfort, and we read it only as a tendency for your health to need more care (BPHS 12.3).
 
 #### Lord of the Moon sign, read as a second lagna: Challenging
-- Jupiter, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis.
-- Jupiter, lord of your Moon sign, shares a sign with Mars, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
+- Jupiter, lord of the first house counted from your Moon, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against the body, though it is not a strength either.
+- Jupiter, lord of your Moon sign, shares a sign with Mars, a malefic. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
+- Jupiter, lord of your Moon sign, is debilitated. Parashara counts this against the body's ease (BPHS 12.2); we read it only as a tendency for your health to need more care, not a diagnosis. (outweighed by the cancellation of Jupiter's debilitation)
 
 #### The Sun, karaka of bodily vigour, in the birth chart: Favourable
 - The Sun, karaka (significator) of the self and of bodily vigour, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11).
 
 ## Learning and education: Some real support, some strain
 
-What this means for you: Your studies tend to meet encouragement. Elders take an interest in you and point you the right way, and a good teacher can make a lasting mark on you. You may also take to a second, quite different subject with ease. You tend to take to learning, and people may come to know you for what you know. Explaining ideas or writing them down may come naturally, and others may turn to you to make a subject clear. Your grasp of broader ideas may need more care. Good advice may be harder to come by. Seeking out one teacher you trust tends to help. Both the broad sense of a subject and its details may take longer to settle. Your chart holds both kinds of sign for learning, and neither cancels the other. Some subjects or stages of study may come easily while others ask more of you, and the periods below show which stretches lean which way. Building on what comes easily tends to carry you through the rest.
+What this means for you: Your studies tend to meet encouragement. Elders take an interest in you and point you the right way, and a good teacher can make a lasting mark on you. You may also take to a second, quite different subject with ease. You tend to take to learning, and people may come to know you for what you know. Explaining ideas or writing them down may come naturally, and others may turn to you to make a subject clear. Quick study may need more care. Facts and figures may not stick at first. Going over your notes more than once tends to help. Your chart holds both kinds of sign for learning, and neither cancels the other. Some subjects or stages of study may come easily while others ask more of you, and the periods below show which stretches lean which way. Building on what comes easily tends to carry you through the rest.
 
 When:
 - Now: the mahadasha of Jupiter, which began 12 years before 20 Oct 2026 and runs until 8 Dec 2030. Within it, the antardasha of the Moon began 6 months before 20 Oct 2026 and runs until 9 Aug 2027. The mahadasha is the one that bears on learning. Jupiter sits where your chart speaks of learning, and is also a planet of learning. A stretch with both support and strain for learning: some studies tend to go well while others ask more of you, so steady work helps.
@@ -392,7 +401,7 @@ The periods below are those whose ruling planet owns or occupies your fifth hous
 ▸ Why we say this
 Overall: Mixed.
 
-Your reading for learning gives a mixed picture. Your fifth house and the lord of your fifth house speak well for your learning; the two planets of learning (Jupiter and Mercury) are under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reason for each.
+Your reading for learning gives a mixed picture. Your fifth house and the lord of your fifth house speak well for your learning; Mercury (the planet of learning) is under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reason for each.
 
 #### Fifth house, in the birth chart: Favourable
 - Jupiter occupies your fifth house. Parashara counts a benefic joining a house as a good sign for it (BPHS 11.14), and the fifth is the house of learning.
@@ -401,9 +410,10 @@ Your reading for learning gives a mixed picture. Your fifth house and the lord o
 - Saturn, lord of your fifth house, stands in your ninth house. Parashara calls one born with the fifth lord in the first house learned (BPHS 24.49), in the fourth of good intellect (BPHS 24.52), in the ninth an author (BPHS 24.57), and in the eleventh learned and an author (BPHS 24.59).
 
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Challenging
-- Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
+- Jupiter, a karaka (significator) of learning, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against learning, though it is not a strength either.
 - Mercury, the planet of learning, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
 - Jupiter, the planet of knowledge, shares a sign with Mars, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11). (outweighed by the cancellation of Jupiter's debilitation)
 
 #### Fifth house, from the Moon sign, counted from your Moon sign: Favourable
 - Venus occupies the fifth house counted from your Moon sign. Parashara counts a benefic joining a house as a good sign for it (BPHS 11.14), and the fifth is the house of learning.
@@ -412,13 +422,14 @@ Your reading for learning gives a mixed picture. Your fifth house and the lord o
 - Mars, lord of the fifth house counted from your Moon sign, is exalted. By the same grading of Varahamihira, it gives its full good (Brihat Jataka 20.11), here to your learning.
 
 #### Jupiter and Mercury, the planets of learning, in the birth chart: Challenging
-- Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
+- Jupiter, a karaka (significator) of learning, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against learning, though it is not a strength either.
 - Mercury, the planet of learning, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11).
 - Jupiter, the planet of knowledge, shares a sign with Mars, a malefic. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way. (already outweighed by the finding above)
+- Jupiter, the planet of knowledge, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11). (outweighed by the cancellation of Jupiter's debilitation)
 
 ## Marriage: Some real support, some strain
 
-What this means for you: There is real support for happiness in your married life. The two of you tend to talk things through with good humour. Affection and shared pleasures tend to come easily too. Married life may ask for more patience and support from both of you. Kindness in small daily things tends to steady it. Feelings in the partnership may also run unsettled at times, and a gentle word at the right moment tends to go a long way. Busy days may crowd out tenderness and time for each other. Unhurried time together tends to bring it back. Your chart holds both kinds of sign for marriage, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Leaning on what is good between you in the harder spells tends to help.
+What this means for you: There is real support for happiness in your married life. The two of you tend to talk things through with good humour. Affection and shared pleasures tend to come easily too. Sharp words may pass between you more easily than you would like. Naming the problem early and dealing with it as a pair tends to help. Busy days may crowd out tenderness and time for each other. Unhurried time together tends to bring it back. Your chart holds both kinds of sign for marriage, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Leaning on what is good between you in the harder spells tends to help.
 
 When:
 - Now: the mahadasha of Jupiter, which began 12 years before 20 Oct 2026 and runs until 8 Dec 2030. Within it, the antardasha of the Moon began 6 months before 20 Oct 2026 and runs until 9 Aug 2027. The mahadasha is the one that bears on marriage matters. Jupiter governs partnership and marriage in your chart. A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.
@@ -486,8 +497,9 @@ Your chart gives a mixed picture of marriage. The lord of your seventh house and
 - Mercury occupies the seventh house from your lagna. Parashara counts a benefic in a house as support for its affairs, here married happiness (BPHS 11.14).
 
 #### Lord of the seventh, from the lagna: Challenging
-- Jupiter, lord of the seventh house from your lagna, is in its sign of debilitation. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5).
-- Mars shares a sign with Jupiter, lord of the seventh house from your lagna. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16). (already outweighed by the finding above)
+- Jupiter, lord of the seventh house from your lagna, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against marriage, though it is not a strength either.
+- Mars shares a sign with Jupiter, lord of the seventh house from your lagna. A malefic beside the seventh lord brings strain to married life, Parashara says, more so when the lord is weak (BPHS 18.16).
+- Jupiter, lord of the seventh house from your lagna, is in its sign of debilitation. The texts read this as a weakness in what marriage brings, so married life may need more patience and support (BPHS 18.5). (outweighed by the cancellation of Jupiter's debilitation)
 
 #### Venus, karaka of marriage, in the birth chart: Challenging
 - Venus is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Venus holds.
@@ -507,7 +519,7 @@ Your chart gives a mixed picture of marriage. The lord of your seventh house and
 
 ## Children: Some real support, some strain
 
-What this means for you: Children's matters have real support in your chart. Guiding and teaching others tends to come naturally, and younger people tend to value your counsel. Kindness also tends to mark the way you care for others. Children's matters tend to go smoothly for you, and the joys of family life tend to be close at hand. Creative work and teaching may suit you too. Help with children's matters may come more slowly than you would like. Leaning on people you trust tends to make up for much of it. Your chart holds both kinds of sign for children's matters, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. In the harder spells, holding on to what already works at home tends to help.
+What this means for you: Children's matters have real support in your chart. Guiding and teaching others tends to come naturally, and younger people tend to value your counsel. Kindness also tends to mark the way you care for others. Children's matters tend to go smoothly for you, and the joys of family life tend to be close at hand. Creative work and teaching may suit you too. Help with children's matters may come more slowly as the years go on. Leaning on people you trust tends to make up for much of it. Your chart holds both kinds of sign for children's matters, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. In the harder spells, holding on to what already works at home tends to help.
 
 When:
 - Now: the mahadasha of Jupiter, which began 12 years before 20 Oct 2026 and runs until 8 Dec 2030. Within it, the antardasha of the Moon began 6 months before 20 Oct 2026 and runs until 9 Aug 2027. The mahadasha is the one that bears on children's matters. Jupiter sits where your chart speaks of children, and is also the planet of children. A stretch with both support and strain for children's matters: some things to do with children tend to go well while others ask more of you.
@@ -561,7 +573,7 @@ The periods below are those whose ruling planet owns or occupies your fifth hous
 ▸ Why we say this
 Overall: Mixed.
 
-Your chart gives a mixed picture of children's matters. Your fifth house and the lord of your fifth house speak well for children's matters; Jupiter and your saptamsa are under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
+Your chart gives a mixed picture of children's matters. Your fifth house and the lord of your fifth house speak well for children's matters; your saptamsa is under strain. Parashara weighs each factor on its own (BPHS 11.14). The findings below give the reasons, and the periods show which side is more active when.
 
 #### Fifth house, from the lagna: Favourable
 - Jupiter occupies the fifth house from your lagna. Parashara counts a benefic in a house as support for its affairs, here children (BPHS 11.14).
@@ -569,8 +581,9 @@ Your chart gives a mixed picture of children's matters. Your fifth house and the
 #### Lord of the fifth, from the lagna: Favourable
 - Saturn, lord of the fifth house from your lagna, sits in the ninth house counted from your lagna, which is the fifth itself, an angle or a house of fortune. Parashara reads a fifth lord so placed as happiness from children (BPHS 16.1).
 
-#### Jupiter, karaka of children, in the birth chart: Challenging
-- Jupiter, the karaka (significator) of children, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on.
+#### Jupiter, karaka of children, in the birth chart: Counted elsewhere
+- Jupiter, a karaka (significator) of children, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against children, though it is not a strength either.
+- Jupiter, the karaka (significator) of children, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on. (outweighed by the cancellation of Jupiter's debilitation)
 - Saturn also rules the fifth house, so it is read under "Lord of the fifth, from the lagna" and not counted again here.
 
 #### Strength, from the lagna: Favourable
@@ -583,8 +596,9 @@ Your chart gives a mixed picture of children's matters. Your fifth house and the
 - Mars, lord of the fifth house counted from your Moon, is exalted. A fifth lord so placed counts as support for children's matters (BPHS 11.14).
 - Mars, lord of the fifth house counted from your Moon, sits in the second house counted from your Moon. Parashara links a fifth lord in the second with good standing for the family (BPHS 24.50). (already outweighed by the finding above)
 
-#### Jupiter, karaka of children, in the birth chart: Challenging
-- Jupiter, the karaka (significator) of children, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on.
+#### Jupiter, karaka of children, in the birth chart: No deciding finding
+- Jupiter, a karaka (significator) of children, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against children, though it is not a strength either.
+- Jupiter, the karaka (significator) of children, is debilitated. By the same grading of Varahamihira, it gives none of its good (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on. (outweighed by the cancellation of Jupiter's debilitation)
 
 #### Strength, from the Moon: Favourable
 - Mars, lord of the fifth house counted from your Moon, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.
@@ -673,4 +687,4 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your eighth house: BPHS 24.140
 
-Content en@0.4.1-r14; as of 2026-10-20.
+Content en@0.4.1-r15; as of 2026-10-20.
