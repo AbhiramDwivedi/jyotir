@@ -4,7 +4,7 @@ Draft: not yet reviewed by a qualified reader.
 
 ## Personality and constitution: Well supported
 
-What this means for you: You tend to have a sound constitution and a clear sense of who you are. When things go wrong you usually recover well, and people tend to take you at your word. Long, demanding days tend to tire you less than they tire others. Taken together, you are likely to have a sound constitution and a steady temperament. The main signs for body and character in your chart point the same way, so this is a settled reading. In daily life it tends to show as an even mood and enough energy to meet each day.
+What this means for you: You tend to have a sound constitution and a clear sense of who you are. When things go wrong you usually recover well, and people tend to take you at your word. Long, demanding days tend to tire you less than they tire others. You tend to have a pleasing presence and a taste for beauty and comfort. Warmth and charm come easily to you, and people are drawn to your company. Taken together, you are likely to have a sound constitution and a steady temperament. The main signs for body and character in your chart point the same way, so this is a settled reading. In daily life it tends to show as an even mood and enough energy to meet each day.
 
 ▸ Why we say this
 Overall: Favourable.
@@ -22,6 +22,9 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 #### Sun and Moon, in the birth chart: Counted elsewhere
 - The Moon also rules your lagna, so it is read under "Lagna lord, in the birth chart" and not counted again here.
+
+#### Combinations, in the birth chart: Favourable
+- Venus stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Malavya, one of five great-person combinations, and describes someone graceful, who enjoys comfort and lives well (BPHS chapter 75).
 
 ## Career and standing: Well supported
 
@@ -475,4 +478,4 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your fourth house: BPHS 24.136
 
-Content en@0.4.1-r14; as of 1910-01-01.
+Content en@0.4.1-r15; as of 1910-01-01.

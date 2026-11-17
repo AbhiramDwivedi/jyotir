@@ -20,6 +20,9 @@ Your lagna gives a mixed picture. Your lagna lord and the Moon (karaka of the mi
 #### Sun and Moon, in the birth chart: Favourable
 - The Moon, karaka (significator) of the mind, is in its own sign. Varahamihira grades a planet so placed as giving half of its good (Brihat Jataka 20.11).
 
+#### Combinations, in the birth chart: No deciding finding
+- Four or more planets stand together in one sign of your chart. Parashara says this points to renunciation and names the kind by the strongest of them (BPHS chapter 79).
+
 #### Lord of the Moon sign, read as a second lagna: Favourable
 - The Moon rules your Moon sign, so this reading would repeat the Moon's own condition, which is given under Sun and Moon.
 
@@ -614,4 +617,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your twelfth house: BPHS 24.132
 - The ruler of your twelfth house in your twelfth house: BPHS 24.144
 
-Content en@0.4.1-r14; as of 2026-10-20.
+Content en@0.4.1-r15; as of 2026-10-20.
