@@ -27,11 +27,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter",
-              "Saturn",
-              "Sun"
-            ],
+            "grahas": ["Jupiter", "Saturn", "Sun"],
             "varga": "D1"
           }
         ]
@@ -81,12 +77,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter",
-              "Mars",
-              "Saturn",
-              "Sun"
-            ],
+            "grahas": ["Jupiter", "Mars", "Saturn", "Sun"],
             "varga": "D1"
           }
         ]

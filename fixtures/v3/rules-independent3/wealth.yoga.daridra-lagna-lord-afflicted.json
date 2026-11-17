@@ -1,0 +1,80 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-afflicted@1",
+  "verse": "BPHS 42.6 (lagna lord joined with a trika lord, aspected by a malefic or joined with Saturn, aspected by no benefic)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-afflicted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.6: Aries lagna; the lagna lord Mars is in Gemini joined with Mercury (lord of the 6th Virgo) and with Saturn; Gemini is aspected by no one (Jupiter Cancer, Venus Leo, Moon Taurus, Sun Aries, Rahu Virgo, Ketu Pisces cast nothing on Gemini). Base facts read as the lagna lord, the trika lord and Saturn.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Leo 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Mercury", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-afflicted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.6: the same conjunction in Gemini, but Jupiter in Aquarius aspects Gemini by its 5th aspect: a benefic aspects the lagna lord.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Aquarius 18",
+          "Venus": "Leo 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-afflicted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.6: Mars joined with Saturn in Gemini and unaspected, but Mercury (the only other-lord candidate) has moved to Cancer: the lagna lord is joined with no lord of the 6th, 8th or 12th other than itself (Mars is also the 8th lord, but it is the same graha).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Cancer 18",
+          "Venus": "Leo 20",
+          "Saturn": "Gemini 22",
+          "Rahu": "Virgo 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

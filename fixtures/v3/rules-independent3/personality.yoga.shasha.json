@@ -27,9 +27,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Saturn"
-            ],
+            "grahas": ["Saturn"],
             "varga": "D1"
           }
         ]
@@ -58,9 +56,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Saturn"
-            ],
+            "grahas": ["Saturn"],
             "varga": "D1"
           }
         ]

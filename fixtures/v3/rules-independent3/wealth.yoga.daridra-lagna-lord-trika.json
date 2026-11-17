@@ -1,0 +1,102 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-trika@1",
+  "verse": "BPHS 42.5 (lagna lord in the 6th, 8th or 12th with a malefic, 2nd lord in an enemy sign or debilitated)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-trika/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5: Aries lagna; the lagna lord Mars in Virgo, the 6th, joined with Saturn; the 2nd lord Venus (Taurus) debilitated in Virgo. Base facts read as lagna lord, malefic and 2nd lord.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Virgo 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Mars", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-trika/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5: Mars with Saturn in the 6th as in the positive, but the 2nd lord Venus is in its own sign Taurus: neither debilitated nor in an enemy sign.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Virgo 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-trika/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5: Mars in the 6th and Venus debilitated, but Mars is joined only with Venus (a benefic) and Saturn stands in Aquarius: no malefic joins the lagna lord.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Virgo 14",
+          "Mercury": "Libra 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Virgo 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-lagna-lord-trika/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5: Mars with Saturn and Venus debilitated, but all in Libra, the 7th house: one past the 6th, not a trika house (Venus in Libra is in its own sign).",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Libra 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Libra 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Aquarius 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

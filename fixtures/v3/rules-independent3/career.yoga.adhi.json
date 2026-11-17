@@ -26,11 +26,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter",
-              "Mercury",
-              "Venus"
-            ],
+            "grahas": ["Jupiter", "Mercury", "Venus"],
             "varga": "D1"
           }
         ]
@@ -102,11 +98,7 @@
         "matches": [
           {
             "direction": "supports",
-            "grahas": [
-              "Jupiter",
-              "Mercury",
-              "Venus"
-            ],
+            "grahas": ["Jupiter", "Mercury", "Venus"],
             "varga": "D1"
           }
         ]

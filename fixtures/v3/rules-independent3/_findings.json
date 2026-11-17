@@ -1,5 +1,5 @@
 {
-  "note": "Findings from the third independent fixture set (neecha-bhanga exceptions, career/personality/wealth/health yoga rules), written from the verse, the provenance prose and standard Jyotish facts only; no rule code, no existing author fixtures. Cases marked expectedFailure keep my reading; the runner uses it.fails so the suite stays green while each disagreement stays visible. Class a: the code disagrees with an explicit clause of the record or verse. Class b: the record prose is ambiguous or the choice is editorial (base-fact convention, rule-level versus family-level netting). All 16 neecha-bhanga rules (127 cases, charts generated from a hand-written oracle of PD 7.26) agreed with the code.",
+  "note": "Findings from the third independent fixture set (neecha-bhanga exceptions, career/personality/wealth/health yoga rules), written from the verse, the provenance prose and standard Jyotish facts only; no rule code, no existing author fixtures. Cases marked expectedFailure keep my reading; the runner uses it.fails so the suite stays green while each disagreement stays visible. Class a: the code disagrees with an explicit clause of the record or verse. Class b: the record prose is ambiguous or the choice is editorial (base-fact convention, rule-level versus family-level netting). All 16 neecha-bhanga rules (127 cases, charts generated from a hand-written oracle of PD 7.26) agreed with the code. Update: re-derived under the editorial gates (strength, career relevance, kendra/trikona, strong cancellers); five more rules added (pravrajya-janma-lord, four daridra rules).",
   "findings": {
     "F01": {
       "class": "b",
@@ -65,6 +65,24 @@
       "expected": "Cancer lagna, Jupiter in Pisces (9th, own sign) joined with Mars (lord of the 5th and 10th, so the career gate holds, nothing combust or in 6/8/12): match Jupiter+Mars",
       "actual": "no match; the record lists only raja-jupiter-9th-venus, so the 5th-lord alternative of the verse seems not implemented",
       "fix": "implement the \"lord of the 5th\" alternative of 39.39, or state in the record that it is omitted. Note the Venus alternative can never pass the career gate: Jupiter own-sign in the 9th means Aries or Cancer lagna, and neither Jupiter nor Venus in Sagittarius or Pisces owns, occupies or aspects the 10th."
+    },
+    "F08": {
+      "class": "b",
+      "rule": "personality.yoga.pravrajya-janma-lord@1",
+      "case": "positive-1",
+      "clause": "BPHS 79.6: the lord of the birth sign, aspected by no other graha, looks at Saturn",
+      "expected": "Moon Aries, Mars (lord of the sign) in Leo looking at Saturn in Scorpio by its 4th aspect, nothing else aspecting Leo: match fires, base facts = the lord and Saturn (Mars+Saturn)",
+      "actual": "match fires correctly; base facts also contain the Moon (Mars+Moon+Saturn), as in F02",
+      "fix": "state in the record that the Moon (the pivot of the birth sign) is a base fact, or drop it. Same decision as F02."
+    },
+    "F09": {
+      "class": "b",
+      "rule": "wealth.yoga.daridra-5-9-lords@1 against F06 rules",
+      "case": "positive-1",
+      "clause": "record: \"Base facts: the grahas the yoga names (D1)\"",
+      "expected": "I first expected only the two placed lords; the code includes the aspecting maraka lords (Jupiter+Moon+Saturn+Venus). I accepted that reading in the fixture, since the verse names the maraka lord.",
+      "actual": "daridra-5-9-lords includes the aspecting maraka lords, while the F06 rules (daridra-lagna-12-exchange, -6-exchange, ketu-moon-lagna) omit theirs. The same record sentence yields two conventions.",
+      "fix": "pick one convention for the maraka lord in the daridra records and make F06 or this rule agree."
     }
   }
 }
