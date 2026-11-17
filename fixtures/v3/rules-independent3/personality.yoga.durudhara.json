@@ -98,9 +98,7 @@
       },
       "expect": {
         "matches": []
-      },
-      "expectedFailure": true,
-      "finding": "F03"
+      }
     },
     {
       "id": "V3/rules-independent3/personality.yoga.durudhara/boundary-3",
@@ -122,9 +120,7 @@
       },
       "expect": {
         "matches": []
-      },
-      "expectedFailure": true,
-      "finding": "F05"
+      }
     }
   ]
 }

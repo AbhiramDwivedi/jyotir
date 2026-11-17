@@ -1,0 +1,102 @@
+{
+  "rule": "wealth.yoga.daridra-5-9-lords@1",
+  "verse": "BPHS 42.7 (5th lord in the 6th, 9th lord in the 12th, each aspected by a maraka lord)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-5-9-lords/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7: Gemini lagna; the 5th lord Venus (Libra) in Scorpio, the 6th; the 9th lord Saturn (Aquarius) in Taurus, the 12th. The maraka lords are the 2nd lord Moon (Cancer) and the 7th lord Jupiter (Sagittarius): Moon in Taurus aspects Scorpio by its 7th aspect, Jupiter in Virgo aspects Taurus by its 9th aspect, two different lords. Base facts read as every graha the verse names: the two lords placed and the two maraka lords that aspect them (Venus, Saturn, Moon, Jupiter).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Moon", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-5-9-lords/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7: the placements are as in the positive (Venus in the 6th, Saturn in the 12th) but Jupiter is in Libra (aspects Aquarius, Aries, Gemini) and Moon in Taurus aspects only Scorpio: Saturn is aspected by no maraka lord.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Libra 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-5-9-lords/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7: the 9th lord Saturn is in the 12th and both are aspected as in the positive, but the 5th lord Venus is in Sagittarius, the 7th, one house past the 6th.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Gemini 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/wealth.yoga.daridra-5-9-lords/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7: Venus (5th lord) in the 6th and Saturn (9th lord) in the 12th, but the 12th-house Saturn in Taurus is the only one with no maraka aspect and Jupiter aspects Venus alone: Jupiter in Taurus (joined with Saturn, so no aspect on it) aspects Scorpio by its 7th aspect; the Moon is in Cancer and aspects Capricorn.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Cancer 12",
+          "Mars": "Sagittarius 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Taurus 18",
+          "Venus": "Scorpio 20",
+          "Saturn": "Taurus 22",
+          "Rahu": "Capricorn 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

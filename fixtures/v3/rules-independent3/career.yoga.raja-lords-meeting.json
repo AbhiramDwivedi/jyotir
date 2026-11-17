@@ -36,25 +36,26 @@
       "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/positive-2",
       "kind": "positive",
       "frame": "lagna",
-      "derivedFrom": "BPHS 39.39: Jupiter in the 9th (Sagittarius) in its own sign, joined with Venus. Aries lagna.",
+      "derivedFrom": "BPHS 39.38 with the gates: Aries lagna, the 5th lord Sun joined with the lagna lord Mars in Capricorn, the 10th house (a kendra); 26 degrees apart so Mars is not combust. Both occupy the 10th.",
       "chart": {
         "lagna": "Aries 15",
         "planets": {
-          "Sun": "Leo 10",
+          "Sun": "Capricorn 2",
           "Moon": "Taurus 12",
-          "Mars": "Aries 14",
+          "Mars": "Capricorn 28",
           "Mercury": "Gemini 16",
-          "Jupiter": "Sagittarius 18",
-          "Venus": "Sagittarius 20",
+          "Jupiter": "Cancer 18",
+          "Venus": "Pisces 20",
           "Saturn": "Aquarius 22",
           "Rahu": "Virgo 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
           {
             "direction": "supports",
-            "grahas": ["Jupiter", "Venus"],
+            "grahas": ["Mars", "Sun"],
             "varga": "D1"
           }
         ]
@@ -103,6 +104,60 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/negative-gate-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Career relevance gate: Jupiter and Venus joined in Sagittarius (9th from Aries) form the yoga but neither owns, occupies or aspects the 10th (Capricorn): Jupiter aspects Aries, Gemini, Leo; Venus Gemini. (was positive-2 before the editorial gates.) BPHS 39.39: Jupiter in the 9th (Sagittarius) in its own sign, joined with Venus. Aries lagna.",
+      "chart": {
+        "lagna": "Aries 15",
+        "planets": {
+          "Sun": "Leo 10",
+          "Moon": "Taurus 12",
+          "Mars": "Aries 14",
+          "Mercury": "Gemini 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Sagittarius 20",
+          "Saturn": "Aquarius 22",
+          "Rahu": "Virgo 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/career.yoga.raja-lords-meeting/boundary-5th-lord-with-jupiter",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.39: Cancer lagna, Jupiter in the 9th (Pisces) in its own sign, joined with Mars, lord of the 5th (Scorpio) and also of the 10th (Aries): Mars is the 10th lord, so the career gate holds. Mars not combust (Sun Gemini), neither is in 6/8/12. The verse reads \"joined with Venus or with the lord of the 5th\"; the record lists only raja-jupiter-9th-venus.",
+      "chart": {
+        "lagna": "Cancer 15",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Libra 12",
+          "Mars": "Pisces 14",
+          "Mercury": "Cancer 16",
+          "Jupiter": "Pisces 18",
+          "Venus": "Taurus 20",
+          "Saturn": "Libra 22",
+          "Rahu": "Aquarius 8"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Jupiter", "Mars"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F07"
     }
   ]
 }

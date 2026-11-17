@@ -1,0 +1,82 @@
+{
+  "rule": "personality.yoga.pravrajya-janma-lord@1",
+  "verse": "BPHS 79.6-7 (the lord of the birth sign aspected by no other graha, looking at Saturn)",
+  "runner": "rule",
+  "author": "independent (third agent: verse, provenance prose and standard Jyotish facts only; no rule code, no existing fixtures)",
+  "cases": [
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-janma-lord/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 79.6: the Moon is in Aries, so the lord of the birth sign is Mars, in Leo. Mars looks at Saturn in Scorpio by its 4th aspect; Saturn in Scorpio aspects Pisces, Taurus and Capricorn, not Leo. No other graha aspects Leo (Sun Pisces, Moon Aries, Mercury Taurus, Jupiter Virgo, Venus Cancer, Rahu Taurus, Ketu Scorpio cast nothing on Leo).",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 12",
+          "Mars": "Leo 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Scorpio 22",
+          "Rahu": "Taurus 8"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      },
+      "expectedFailure": true,
+      "finding": "F08"
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-janma-lord/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 79.6: as the positive but Saturn stands in Capricorn; Mars in Leo aspects Scorpio, Aquarius and Pisces, so it does not look at Saturn.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 12",
+          "Mars": "Leo 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Virgo 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Capricorn 22",
+          "Rahu": "Taurus 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules-independent3/personality.yoga.pravrajya-janma-lord/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "BPHS 79.6: Mars looks at Saturn as in the positive, but Jupiter in Sagittarius also aspects Leo by its 9th aspect, so the lord of the birth sign is aspected by another graha.",
+      "chart": {
+        "lagna": "Gemini 15",
+        "planets": {
+          "Sun": "Pisces 10",
+          "Moon": "Aries 12",
+          "Mars": "Leo 14",
+          "Mercury": "Taurus 16",
+          "Jupiter": "Sagittarius 18",
+          "Venus": "Cancer 20",
+          "Saturn": "Scorpio 22",
+          "Rahu": "Taurus 8"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

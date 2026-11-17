@@ -20,7 +20,8 @@
           "Venus": "Virgo 20",
           "Saturn": "Capricorn 22",
           "Rahu": "Pisces 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -48,7 +49,8 @@
           "Venus": "Pisces 20",
           "Saturn": "Libra 22",
           "Rahu": "Virgo 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [

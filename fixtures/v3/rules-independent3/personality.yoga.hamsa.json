@@ -20,7 +20,8 @@
           "Venus": "Cancer 20",
           "Saturn": "Leo 22",
           "Rahu": "Aquarius 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
@@ -48,7 +49,8 @@
           "Venus": "Scorpio 20",
           "Saturn": "Sagittarius 22",
           "Rahu": "Gemini 8"
-        }
+        },
+        "lacksStrength": []
       },
       "expect": {
         "matches": [
