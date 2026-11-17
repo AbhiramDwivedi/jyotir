@@ -1,0 +1,90 @@
+{
+  "rule": "wealth.yoga.daridra-ketu-moon-lagna@1",
+  "verse": "BPHS 42.4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4: Libra lagna with the Moon and Ketu in it (Rahu in Aries), the lagna lord Venus in the 8th (Taurus), joined by Mars, lord of the 2nd and 7th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aries 20",
+          "Moon": "Libra 5",
+          "Venus": "Taurus 10",
+          "Mars": "Taurus 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.4 not met: the Moon, Ketu and the lagna lord are placed but Mars (Leo) neither joins nor aspects Venus.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aries 20",
+          "Moon": "Libra 5",
+          "Venus": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect instead of conjunction: Mars in Scorpio, the 7th from Taurus, aspects Venus.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aries 20",
+          "Moon": "Libra 5",
+          "Venus": "Taurus 10",
+          "Mars": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Ketu", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-ketu-moon-lagna/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord Venus is in Aries, the 7th, not the 8th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Rahu": "Aries 20",
+          "Moon": "Libra 5",
+          "Venus": "Aries 10",
+          "Mars": "Aries 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

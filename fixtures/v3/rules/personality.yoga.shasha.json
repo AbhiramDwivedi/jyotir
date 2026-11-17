@@ -1,0 +1,87 @@
+{
+  "rule": "personality.yoga.shasha@1",
+  "verse": "BPHS 75.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.shasha/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2: Libra lagna; Saturn exalted in Libra, the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.shasha/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2 not met: Saturn is in Gemini, the 9th house.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.shasha/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in its own sign Capricorn, the 4th house, a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.shasha/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn in its own sign Aquarius is the 5th house, not a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Saturn": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.shasha/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the kendras are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

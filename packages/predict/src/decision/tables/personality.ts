@@ -1,13 +1,14 @@
-/** DRAFT table personality@0.3.0-draft, transcribed from decision-tables.md section 7.3. Not reviewed. */
+/** DRAFT table personality@0.4.0-draft, transcribed from decision-tables.md section 7.3, plus the Y input and its
+ * rows (docs/handoff/yogas-in-readings.md, unit U2). Not reviewed. */
 import type { DecisionTable } from '../types.js';
 import { and, anyIn, allIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
-export type PersonalityInput = 'B' | 'L' | 'K';
-const ALL = ['B', 'L', 'K'] as const;
+export type PersonalityInput = 'B' | 'L' | 'K' | 'Y';
+const ALL = ['B', 'L', 'K', 'Y'] as const;
 
 export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
   domain: 'personality',
-  version: 'personality@0.3.0-draft',
+  version: 'personality@0.4.0-draft',
   inputs: {
     B: {
       kind: 'd1',
@@ -20,6 +21,12 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       meaning: 'D1(bhavesh): the lagna lord, and the Moon-sign lord in the Moon frame',
     },
     K: { kind: 'd1', family: 'karaka', meaning: 'D1(karaka): the Sun and the Moon' },
+    Y: {
+      kind: 'd1',
+      family: 'yoga',
+      meaning:
+        'D1(yoga): the great-person yogas (BPHS 75), durudhara and kemadruma (BPHS 37); the pravrajya yogas (BPHS 79) are shown, never deciding',
+    },
   },
   rows: [
     {
@@ -37,7 +44,7 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       id: 'PER-01',
       when: anyIn(ALL, 'insufficient'),
       state: 'insufficient',
-      spec: 'any of B, L, K is `insufficient`',
+      spec: 'any of B, L, K, Y is `insufficient`',
       principle: [],
       basis: 'structural',
       principleText: 'plan §6.4. K is included because PER-02 and PER-03 read it',
@@ -49,9 +56,10 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
         isIn('L', 'favourable'),
         isIn('B', 'favourable', 'n/a'),
         isIn('K', 'favourable', 'mixed', 'n/a'),
+        isIn('Y', 'favourable', 'n/a'),
       ),
       state: 'favourable',
-      spec: 'L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a}',
+      spec: 'L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** Y ∈ {favourable, n/a}',
       principle: ['BPHS 12.1', 'BPHS 12.4', 'BPHS 12.5'],
       basis: 'classical',
       principleText:
@@ -64,9 +72,10 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
         isIn('L', 'challenging'),
         isIn('B', 'challenging', 'n/a'),
         isIn('K', 'challenging', 'mixed', 'n/a'),
+        isIn('Y', 'challenging', 'n/a'),
       ),
       state: 'challenging',
-      spec: 'L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a}',
+      spec: 'L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a} **and** Y ∈ {challenging, n/a}',
       principle: ['BPHS 12.1', 'BPHS 12.2', 'BPHS 12.3'],
       basis: 'classical',
       principleText:
@@ -77,7 +86,7 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       id: 'PER-97',
       when: allIn(ALL, 'n/a'),
       state: 'no-indication',
-      spec: 'B, L, K all `n/a`',
+      spec: 'B, L, K, Y all `n/a`',
       principle: [],
       basis: 'structural',
       principleText: '§1.1',
@@ -87,7 +96,7 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       id: 'PER-98',
       when: and(noneIn(ALL, 'challenging', 'mixed'), anyIn(ALL, 'favourable')),
       state: 'leans-favourable',
-      spec: 'none of B, L, K is challenging or mixed, at least one is favourable',
+      spec: 'none of B, L, K, Y is challenging or mixed, at least one is favourable',
       principle: [],
       basis: 'structural',
       principleText: '§1.1',
@@ -97,7 +106,7 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       id: 'PER-98c',
       when: and(noneIn(ALL, 'favourable', 'mixed'), anyIn(ALL, 'challenging')),
       state: 'leans-challenging',
-      spec: 'none of B, L, K is favourable or mixed, at least one is challenging',
+      spec: 'none of B, L, K, Y is favourable or mixed, at least one is challenging',
       principle: [],
       basis: 'structural',
       principleText: 'Mirror of PER-98',

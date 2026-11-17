@@ -1,14 +1,15 @@
-/** DRAFT table wealth@0.1.0-draft, transcribed from decision-tables.md section 12.3. Not reviewed. */
+/** DRAFT table wealth@0.2.0-draft, transcribed from decision-tables.md section 12.3, plus the Y input and its rows
+ * (docs/handoff/yogas-in-readings.md, unit U2). Not reviewed. */
 import type { DecisionTable } from '../types.js';
 import { allIn, and, anyIn, count, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
-export type WealthInput = 'B2' | 'L2' | 'B11' | 'L11' | 'K';
-const ALL = ['B2', 'L2', 'B11', 'L11', 'K'] as const;
+export type WealthInput = 'B2' | 'L2' | 'B11' | 'L11' | 'K' | 'Y';
+const ALL = ['B2', 'L2', 'B11', 'L11', 'K', 'Y'] as const;
 const LORDS = ['L2', 'L11'] as const;
 
 export const WEALTH_TABLE: DecisionTable<WealthInput> = {
   domain: 'wealth',
-  version: 'wealth@0.1.0-draft',
+  version: 'wealth@0.2.0-draft',
   inputs: {
     B2: { kind: 'd1', family: 'bhava', house: 2, meaning: 'D1(bhava) for the 2nd house' },
     L2: { kind: 'd1', family: 'bhavesh', house: 2, meaning: 'D1(bhavesh) for the 2nd lord' },
@@ -22,6 +23,12 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
     },
     L11: { kind: 'd1', family: 'bhavesh', house: 11, meaning: 'D1(bhavesh) for the 11th lord' },
     K: { kind: 'd1', family: 'karaka', meaning: 'D1(karaka) Jupiter' },
+    Y: {
+      kind: 'd1',
+      family: 'yoga',
+      meaning:
+        'D1(yoga): the dhana and daridra combinations (BPHS 41.16, 39.18, 42.2-18), lagna frame only',
+    },
   },
   rows: [
     {
@@ -42,7 +49,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       id: 'WLT-01',
       when: anyIn(ALL, 'insufficient'),
       state: 'insufficient',
-      spec: 'any of B2, L2, B11, L11, K is `insufficient`',
+      spec: 'any of B2, L2, B11, L11, K, Y is `insufficient`',
       principle: [],
       basis: 'structural',
       principleText: 'plan §6.4',
@@ -59,9 +66,10 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
         isIn('B2', 'favourable', 'n/a'),
         isIn('B11', 'favourable', 'n/a'),
         isIn('K', 'favourable', 'mixed', 'n/a'),
+        isIn('Y', 'favourable', 'n/a'),
       ),
       state: 'favourable',
-      spec: 'L2 = L11 = favourable **and** B2 ∈ {favourable, n/a} **and** B11 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a}',
+      spec: 'L2 = L11 = favourable **and** B2 ∈ {favourable, n/a} **and** B11 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** Y ∈ {favourable, n/a}',
       principle: ['BPHS 13.1', 'BPHS 13.2', 'BPHS 13.4', 'BPHS 13.10', 'BPHS 22.2'],
       basis: 'classical',
       principleText:
@@ -79,9 +87,10 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
         isIn('B2', 'challenging', 'n/a'),
         isIn('B11', 'n/a'),
         isIn('K', 'challenging', 'mixed', 'n/a'),
+        isIn('Y', 'challenging', 'n/a'),
       ),
       state: 'challenging',
-      spec: 'L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a}',
+      spec: 'L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a} **and** Y ∈ {challenging, n/a}',
       principle: ['BPHS 13.2', 'BPHS 13.6', 'BPHS 22.11'],
       basis: 'classical',
       principleText:
@@ -97,11 +106,11 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       when: and(
         count(LORDS, ['favourable'], 1, 1),
         count(LORDS, ['n/a'], 1, 1),
-        anyIn(['B2', 'B11', 'K'], 'favourable'),
-        noneIn(['B2', 'B11', 'K'], 'challenging', 'mixed'),
+        anyIn(['B2', 'B11', 'K', 'Y'], 'favourable'),
+        noneIn(['B2', 'B11', 'K', 'Y'], 'challenging', 'mixed'),
       ),
       state: 'favourable',
-      spec: 'one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K} = favourable, **and** none of B2, B11, K is challenging or mixed',
+      spec: 'one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K, Y} = favourable, **and** none of B2, B11, K, Y is challenging or mixed',
       principle: ['BPHS 13.1', 'BPHS 13.2', 'BPHS 22.2'],
       basis: 'editorial',
       principleText:
@@ -117,12 +126,12 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       when: and(
         count(LORDS, ['challenging'], 1, 1),
         count(LORDS, ['n/a'], 1, 1),
-        anyIn(['B2', 'K'], 'challenging'),
+        anyIn(['B2', 'K', 'Y'], 'challenging'),
         isIn('B11', 'n/a'),
-        noneIn(['B2', 'K'], 'favourable', 'mixed'),
+        noneIn(['B2', 'K', 'Y'], 'favourable', 'mixed'),
       ),
       state: 'challenging',
-      spec: 'one of {L2, L11} = challenging, the other n/a, **and** at least one of {B2, K} = challenging, **and** B11 = n/a, **and** neither B2 nor K is favourable or mixed',
+      spec: 'one of {L2, L11} = challenging, the other n/a, **and** at least one of {B2, K, Y} = challenging, **and** B11 = n/a, **and** none of B2, K, Y is favourable or mixed',
       principle: ['BPHS 13.2', 'BPHS 22.11'],
       basis: 'editorial',
       principleText:
@@ -137,7 +146,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       id: 'WLT-97',
       when: allIn(ALL, 'n/a'),
       state: 'no-indication',
-      spec: 'B2, L2, B11, L11, K all `n/a`',
+      spec: 'B2, L2, B11, L11, K, Y all `n/a`',
       principle: [],
       basis: 'structural',
       principleText: '§1.1',
@@ -151,7 +160,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       id: 'WLT-98',
       when: and(noneIn(ALL, 'challenging', 'mixed'), anyIn(ALL, 'favourable')),
       state: 'leans-favourable',
-      spec: 'none of the five is challenging or mixed, at least one is favourable',
+      spec: 'none of the six is challenging or mixed, at least one is favourable',
       principle: [],
       basis: 'structural',
       principleText: '§1.1',
@@ -165,7 +174,7 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
       id: 'WLT-98c',
       when: and(noneIn(ALL, 'favourable', 'mixed'), anyIn(ALL, 'challenging')),
       state: 'leans-challenging',
-      spec: 'none of the five is favourable or mixed, at least one is challenging',
+      spec: 'none of the six is favourable or mixed, at least one is challenging',
       principle: [],
       basis: 'structural',
       principleText: 'Mirror of WLT-98',

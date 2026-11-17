@@ -1,0 +1,31 @@
+{
+  "rule": "personality.yoga.hamsa@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "13-16"
+      },
+      "verseSa": "हंसो हंसस्वरो गौरः सुमुखोन्नतनासिकः श्लेष्मलो मधुपिङ्गाक्षो रक्तवर्णनखः सुधीः ॥ पीनगण्डस्थलो वृत्तशिराः सुचरणो नृपः मत्स्याऽङ्कुशधनुःशङ्खकञ्जखट्वाङ्गचिह्नकैः ॥ चिह्नताङ्घ्रिकरः स्त्रीषु कामार्तो नैति तुष्टताम् षण्ण्वत्यङ्गुलो दैर्घ्ये जलक्रीडारतः सुखी ॥ गङ्गायमुनयोर्मध्यदेशं पाति शतं समाः वनान्ते निधनं याति भुक्त्वा सर्वसुखं भुवि ॥",
+      "translationShownEn": "Hamsa is fair, with a swan’s voice, wise, a king, fond of water-sport and happy; he protects the land between the Ganga and the Yamuna and enjoys every pleasure on earth.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara describes Hamsa as fair-spoken, wise and happy, a protector of the land. It forms when Jupiter stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "review": {
+    "status": "draft"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "rule": "personality.yoga.malavya@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "17-19"
+      },
+      "verseSa": "समौष्ठः कृशमध्यश्च चन्द्रकान्तिरुचिः पुमान् सुगन्धो नातिरक्ताङ्गो न ह्रस्वो नातिदीर्घकः ॥ समस्वच्छरदो हस्तिनाद आजानुबाहुधृक् मुखं विश्वाङ्गुलं दैर्घ्ये विस्तारे च दशाङ्गुलम् ॥ मालव्यो मालवाख्यं च देशं पाति ससिन्धुकम् सुखं सप्ततिवर्षान्तं भुक्त्वा याति सुरालयम् ॥",
+      "translationShownEn": "Fragrant, with the radiance of the moon, even and clear teeth and long arms: Malavya protects the Malava country, enjoys happiness for seventy years and goes to the world of the gods.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara describes Malavya as graceful and long-armed, a protector of a country who enjoys comfort. It forms when Venus stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "review": {
+    "status": "draft"
+  }
+}

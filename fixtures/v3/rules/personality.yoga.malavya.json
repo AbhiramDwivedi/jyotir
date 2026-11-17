@@ -1,0 +1,81 @@
+{
+  "rule": "personality.yoga.malavya@1",
+  "verse": "BPHS 75.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.malavya/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2: Libra lagna; Venus in its own sign Libra, the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": ["Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.malavya/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2 not met: Venus is in Scorpio, the 2nd house.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.malavya/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus exalted in Pisces is the 6th house, not a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.malavya/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus in its own sign Taurus is the 8th house, not a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.malavya/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the kendras are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

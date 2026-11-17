@@ -276,6 +276,83 @@
       "text": "the cancellation of {graha}'s debilitation",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.jupiter-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.wealth.yoga.dhana-yoga@1",
+      "text": "The lord of your second or eleventh house shares a sign with the lord of your fifth or ninth house, and both are in good standing. Parashara says the lords of the fifth and ninth houses give wealth, and the planets joined with them do too (BPHS chapter 41).",
+      "impact": "Money tends to come to you through more than one door, and your savings are likely to grow steadily. Gains from your own work and from fortunate openings tend to reinforce each other over the years.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.dhana-yoga@1", "verse:BPHS 41.16"]
+    },
+    {
+      "id": "rule.wealth.yoga.raja-exalted-in-2nd@1",
+      "text": "One of the Moon, Mercury, Jupiter or Venus stands in its sign of exaltation in your second house, the house of wealth. Parashara says this brings prosperity (BPHS chapter 39).",
+      "impact": "Your money matters have a firm footing. Income and savings are likely to come more readily than for most, and what you build tends to hold its value.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.raja-exalted-in-2nd@1", "verse:BPHS 39.18"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-lagna-12-exchange@1",
+      "text": "The lord of your lagna stands in the twelfth house and the twelfth lord in your lagna, with a lord of the second or seventh house joined to or aspecting one of them. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
+      "impact": "Money may feel tight early in life, and spending tends to run ahead of saving. You may need to guard against outflows and build a reserve before taking on large commitments.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-lagna-12-exchange@1", "verse:BPHS 42.2"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-lagna-6-exchange@1",
+      "text": "The lord of your lagna stands in the sixth house and the sixth lord in your lagna, with a lord of the second or seventh house joined to or aspecting one of them. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
+      "impact": "Debts, disputes or running costs may take a share of what you earn. Steady records and a habit of paying down what you owe tend to matter more for you than for most.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-lagna-6-exchange@1", "verse:BPHS 42.3"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-ketu-moon-lagna@1",
+      "text": "The Moon and Ketu stand together in your lagna and the lord of your lagna is in the eighth house, with a lord of the second or seventh house joined to or aspecting it. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
+      "impact": "Your sense of security around money may feel unsettled at times, and income can arrive unevenly. You may need a cushion for lean months and some patience with slow years.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-ketu-moon-lagna@1", "verse:BPHS 42.4"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-lagna-lord-trika@1",
+      "text": "The lord of your lagna stands in the sixth, eighth or twelfth house with a harsh planet, and the lord of your second house is in an enemy sign or in its fall. Parashara says such a person may be poor even if born to means (BPHS chapter 42).",
+      "impact": "Wealth may not follow the advantages you start with. Income tends to need careful protection, and it may ask you to be wary of ventures that promise quick returns.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-lagna-lord-trika@1", "verse:BPHS 42.5"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-lagna-lord-afflicted@1",
+      "text": "The lord of your lagna is joined with a lord of the sixth, eighth or twelfth house, and is aspected by a harsh planet or joined with Saturn, with no gentle planet looking on. Parashara lists this among the combinations for poverty (BPHS chapter 42).",
+      "impact": "Your own drive may be pulled away from earning by worries or obligations. You may need outside advice and firm limits to keep your finances from slipping.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-lagna-lord-afflicted@1", "verse:BPHS 42.6"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-5-9-lords@1",
+      "text": "The lord of your fifth house stands in the sixth and the lord of your ninth house in the twelfth, each aspected by a lord of the second or seventh house. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
+      "impact": "Fortune may seem to be slow in coming your way, and earlier plans can fall short of what you hoped. You may need to rely on your own steady work more than on luck.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-5-9-lords@1", "verse:BPHS 42.7"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-reversed@1",
+      "text": "Every harsh planet stands in an angle or a trikona, and every gentle planet in the sixth, eighth or twelfth house. Parashara says one so born is poor and troubled over food (BPHS chapter 42).",
+      "impact": "Comforts and resources may seem to reach others more easily than you. You may need to be deliberate about building security, since it tends not to arrive by itself.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-reversed@1", "verse:BPHS 42.12"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-second-mars-saturn@1",
+      "text": "Mars and Saturn both stand in your second house and Mercury does not aspect them. Parashara says they take wealth away, and that Mercury’s aspect turns this into great wealth (BPHS chapter 42).",
+      "impact": "Money you hold may slip away through haste or hardship, and savings tend to build slowly. You may need to be careful before committing funds and to keep part of what you earn untouched.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-second-mars-saturn@1", "verse:BPHS 42.16-17"]
+    },
+    {
+      "id": "rule.wealth.yoga.daridra-second-sun-saturn@1",
+      "text": "The Sun stands in your second house aspected by Saturn, or Saturn stands there aspected by the Sun. Parashara says this leaves one without means (BPHS chapter 42).",
+      "impact": "Wealth may come late and with some labour, and family money may not carry you far. You may need to depend on your own earning and to guard against spending out of pride.",
+      "status": "draft",
+      "sourceRefs": ["rule:wealth.yoga.daridra-second-sun-saturn@1", "verse:BPHS 42.17-18"]
     }
   ]
 }

@@ -1,0 +1,19 @@
+{
+  "rule": "personality.yoga.pravrajya-janma-lord@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "6-7"
+      },
+      "verseSa": "जन्मभेशोऽन्यखेटैश्चेददृष्टः शनिमीक्षते तयोर्बलवशात्तत्र प्रव्रज्यामाप्नुयान्नरः ॥ निर्बलो जन्मभेशश्चेत् केवलेनार्किणेक्षितः तदा शनिभवमेव प्रव्रज्यां आप्नुयाज्जनः ॥",
+      "translationShownEn": "If the lord of the birth sign is aspected by no other graha but looks at Saturn, the person attains renunciation according to the strength of the two. If the lord of the birth sign is weak and aspected by Saturn alone, the person attains renunciation of Saturn’s kind."
+    }
+  ],
+  "noteEn": "Parashara says that when the lord of the Moon sign is seen by Saturn alone, a turn toward renunciation is indicated, by the strength of the two. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "review": {
+    "status": "draft"
+  }
+}

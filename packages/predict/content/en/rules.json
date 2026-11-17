@@ -429,6 +429,96 @@
       "text": "the cancellation of {graha}'s debilitation",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.venus-neecha-bhanga@1"]
+    },
+    {
+      "id": "rule.personality.yoga.ruchaka@1",
+      "text": "Mars stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Ruchaka, one of five great-person combinations, and describes someone energetic and strong who protects others (BPHS chapter 75).",
+      "impact": "You carry a natural vigour and the courage to act when others hold back. People tend to look to you for protection and leadership, and steady resolve is part of how you are seen.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.ruchaka@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.bhadra@1",
+      "text": "Mercury stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Bhadra, one of five great-person combinations, and describes someone wise and learned (BPHS chapter 75).",
+      "impact": "A quick, clear mind is a mark of your character. You tend to learn easily, speak with good sense and win people over by how well you reason and explain.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.bhadra@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.hamsa@1",
+      "text": "Jupiter stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Hamsa, one of five great-person combinations, and describes someone wise, fair-spoken and happy (BPHS chapter 75).",
+      "impact": "People tend to see in you a calm and generous nature. Good judgement and goodwill come naturally to you, and others are inclined to trust your counsel.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.hamsa@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.malavya@1",
+      "text": "Venus stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Malavya, one of five great-person combinations, and describes someone graceful, who enjoys comfort and lives well (BPHS chapter 75).",
+      "impact": "You tend to have a pleasing presence and a taste for beauty and comfort. Warmth and charm come easily to you, and people are drawn to your company.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.malavya@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.shasha@1",
+      "text": "Saturn stands in its own sign or its sign of exaltation in a kendra from your lagna. Parashara calls this Shasha, one of five great-person combinations, and describes someone brave, shrewd and able to command (BPHS chapter 75).",
+      "impact": "You tend to be disciplined, self-reliant and hard to shake. Others see an unhurried strength in you, and you do your best work when given real responsibility.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.shasha@1", "verse:BPHS 75.1-2"]
+    },
+    {
+      "id": "rule.personality.yoga.durudhara@1",
+      "text": "Planets other than the Sun stand in the second and the twelfth house from your Moon, on both sides of it. Parashara calls this Durudhara and says one so born enjoys comforts, is generous and has good helpers (BPHS chapter 37).",
+      "impact": "Your inner life feels well supported, and you tend to be generous with what you have. Comfort and good help are likely to gather around you, and you carry yourself with ease.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.durudhara@1", "verse:BPHS 37.7"]
+    },
+    {
+      "id": "rule.personality.yoga.kemadruma@1",
+      "text": "No planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it, and nothing in an angle from the Moon relieves this. Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37).",
+      "impact": "You may feel more on your own than others around you, and your moods may run without much outside support. You tend to do better when you build friendships and a few steady routines, and you may need to ask for help sooner.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma@1", "verse:BPHS 37.11-12"]
+    },
+    {
+      "id": "rule.personality.yoga.kemadruma-cancelled@1",
+      "text": "The Moon stands without a planet beside it, but a planet stands in an angle from the Moon. Parashara gives this relief in the same verse as Kemadruma, so the difficulty no longer counts, though it is not a strength either (BPHS chapter 37).",
+      "impact": "The feeling of standing alone is eased by what supports you. Friends and family tend to give you the footing you need.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma-cancelled@1", "verse:BPHS 37.11-12"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya@1",
+      "text": "Four or more planets stand together in one sign of your chart. Parashara says this points to renunciation and names the kind by the strongest of them (BPHS chapter 79).",
+      "impact": "Part of you may look beyond ordinary ambitions toward a simpler or more inward life. This is a leaning in how you see things, and it tends to show more in some seasons than in others.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya@1", "verse:BPHS 79.2-4"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-janma-lord@1",
+      "text": "The lord of your Moon sign is aspected by no planet but Saturn. Parashara says this points to renunciation, according to the strength of the two (BPHS chapter 79).",
+      "impact": "You may feel a pull toward solitude, study or a quieter way of living. It is a leaning rather than a plan, and it tends to grow stronger as you mature.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-janma-lord@1", "verse:BPHS 79.6-7"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-tirthakrit@1",
+      "text": "Jupiter stands in your ninth house and Saturn aspects the Moon, Jupiter and your lagna. Parashara says one so born may found or lead a spiritual path (BPHS chapter 79).",
+      "impact": "You may feel drawn to questions of meaning and to guiding others in how they live. It is a leaning in your outlook, and it tends to take shape through study and long reflection.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-tirthakrit@1", "verse:BPHS 79.14"]
+    },
+    {
+      "id": "rule.personality.yoga.pravrajya-diksita-raja@1",
+      "text": "Saturn stands alone in your ninth house, aspected by no planet. Parashara says this gives a person who takes up renunciation by formal initiation (BPHS chapter 79).",
+      "impact": "You may be drawn to a disciplined, inward path and to commitments taken up with full seriousness. It is a leaning in your outlook rather than a fixed course.",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.pravrajya-diksita-raja@1", "verse:BPHS 79.15"]
+    },
+    {
+      "id": "cause.personality.yoga.kemadruma-cancelled@1",
+      "text": "the relief of an unsupported Moon by a planet in an angle from it",
+      "status": "draft",
+      "sourceRefs": ["rule:personality.yoga.kemadruma-cancelled@1"]
     }
   ]
 }

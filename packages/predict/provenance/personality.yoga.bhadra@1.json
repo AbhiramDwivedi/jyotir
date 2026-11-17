@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.bhadra@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["lagna"],
+  "direction": "supports",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7905-7910",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "1-2"
+      },
+      "verseSa": "अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः ॥ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः ॥",
+      "normalisation": "E-text verbatim (lines 7905-7910): «अथ वक्ष्याम्यहं पञ्चमहापुरुषलक्षणम् स्वभोच्चगतकेन्द्रस्थैर्बलिभिश्च कुजादिभिः १ क्रमशो रुचको भद्रो हंसो मालव्य एव च शशश्चैते बुधैः सर्वैर्महान्तः पुरुषाः स्मृताः २». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'कुजादिभिः' (Mars and the rest) is read as Mars, Mercury, Jupiter, Venus, Saturn in that order"
+      ],
+      "translationEn": "Now I tell the marks of the five great men. With Mars and the rest strong, standing in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "translationShownEn": "With Mars and the rest strong, in their own sign or exaltation sign and in a kendra, there arise in order Ruchaka, Bhadra, Hamsa, Malavya and Shasha; the wise call them all great men.",
+      "omitted": true
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "7921-7931",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 75,
+        "verse": "8-12"
+      },
+      "verseSa": "शार्दूलप्रतिभः पीनवक्षा गजगतिः पुमान् पीनाजानुभुजः प्राज्ञश्चतुरस्रश्च योगवित् ॥ सात्त्विकः शोभनाङ्घ्रश्च शोभनश्मश्रुसंयुतः कामी शङ्खगदाचक्रशरकुञ्जरचिह्नकैः ॥ ध्वजलाङ्गलचिह्नैश्च चिह्निताङ्घ्रिकराम्बुजः सुनासश्शास्त्रविद् धीरः कृष्णाकुञ्चितकेशभृत् ॥ स्वतन्त्रः सर्वकार्येषु स्वजनप्रीणनक्षमः ऐश्वर्यं भुज्यते चास्य नित्यं मित्रजनैः परैः ॥ तुलया तुलितो भारप्रमितः स्त्रीसुतान्वितः सक्षेमो भूपतिः पाति मध्यदेशं शतं समाः ॥",
+      "normalisation": "E-text verbatim (lines 7921-7931): «शार्दूलप्रतिभः पीनवक्षा गजगतिः पुमान् पीनाजानुभुजः प्राज्ञश्चतुरस्रश्च योगवित् ८ सात्त्विकः शोभनाङ्घ्रश्च शोभनश्मश्रुसंयुतः कामी शङ्खगदाचक्रशरकुञ्जरचिह्नकैः ९ ध्वजलाङ्गलचिह्नैश्च चिह्निताङ्घ्रिकराम्बुजः सुनासश्शास्त्रविद् धीरः कृष्णाकुञ्चितकेशभृत् १० स्वतन्त्रः सर्वकार्येषु स्वजनप्रीणनक्षमः ऐश्वर्यं भुज्यते चास्य नित्यं मित्रजनैः परैः ११ तुलया तुलितो भारप्रमितः स्त्रीसुतान्वितः सक्षेमो भूपतिः पाति मध्यदेशं शतं समाः १२». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'सात्त्विकः' (of a gentle, sattvic nature) is read as in the e-text",
+        "'भारप्रमितः' (his weight a load) is read loosely"
+      ],
+      "translationEn": "Lion-like, broad-chested, with an elephant’s gait, thick in the knees and arms, wise, square-built, a knower of yoga; of a gentle nature, with fine feet and a fine moustache, amorous; marked with a conch, a mace, a wheel, an arrow and an elephant, and with a banner and a plough on the hands and feet; with a fine nose, learned in the scriptures, steady, with dark curling hair; independent in all undertakings, able to please his own people, always enjoying lordship together with friends and others; weighed on a scale, his weight a full load, with wife and sons, secure, a king, he protects the middle country for a hundred years.",
+      "translationShownEn": "Wise, steady, learned in the scriptures, independent in all undertakings, able to please his own people, enjoying lordship with friends and others, a king with wife and sons: such is Bhadra.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'supports' for the catalog yoga 'bhadra' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): Mercury in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is 75.8-12). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Strength in the verse is read as the catalog's own-or-exalted placement, not tested by Shadbala (the 'uncertain' note of the verse). Found in 5.5% to 8.8% of the 3,000-chart sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: Mercury (D1).",
+  "noteEn": "Parashara describes Bhadra as wise and learned, able to please those around. It forms when Mercury stands in its own sign or its sign of exaltation in a kendra from the lagna.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.bhadra/positive-1",
+    "V3/rules/personality.yoga.bhadra/negative-1",
+    "V3/rules/personality.yoga.bhadra/boundary-1",
+    "V3/rules/personality.yoga.bhadra/boundary-2",
+    "V3/rules/personality.yoga.bhadra/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

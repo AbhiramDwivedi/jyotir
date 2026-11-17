@@ -1,0 +1,104 @@
+{
+  "rule": "personality.yoga.kemadruma@1",
+  "verse": "BPHS 37.11-12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.11-12: the Moon in Aquarius with no planet but the Sun in Pisces, Capricorn or with it (Jupiter in Gemini, Mercury in Scorpio).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.11-12 not met: Jupiter in Pisces, the 2nd from the Moon.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "The Sun in the 12th from the Moon does not prevent it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5",
+          "Sun": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/boundary-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "A planet with the Moon (Venus in Aquarius) prevents it, as the catalog reads the verse.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5",
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Moon in the lagna sign: Aquarius lagna, read once in the lagna frame.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aquarius 10",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

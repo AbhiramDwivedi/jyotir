@@ -1,0 +1,51 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.kemadruma@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["moon", "lagna"],
+  "direction": "afflicts",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "2975-2978",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 37,
+        "verse": "11-12"
+      },
+      "verseSa": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ॥ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः ॥",
+      "normalisation": "E-text verbatim (lines 2975-2978): «चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ११ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः १२». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा' (or no graha but the Moon in a kendra from the lagna) is a second condition in the verse; the yoga catalog reads only the first (none in the 2nd, 12th or with the Moon)",
+        "'ग्रहः कश्चित्' is read as any of Mars, Mercury, Jupiter, Venus, Saturn, the Sun being excepted by 'विना भानुं'"
+      ],
+      "translationEn": "If no graha apart from the Sun stands in the 2nd or the 12th from the Moon, or if no graha apart from the Moon stands in a kendra from the lagna, the yoga is called Kemadruma. One born in it is much despised, without intelligence or learning, and falls into poverty.",
+      "translationShownEn": "If no graha apart from the Sun stands in the 2nd or the 12th from the Moon, … the yoga is called Kemadruma. One born in it is without intelligence and learning and falls into poverty.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or 12th from the Moon or in the Moon's sign (a graha with the Moon prevents it in this reading; the texts differ). The same verse gives the cancellation, recorded as the exception personality.yoga.kemadruma-cancelled, so the affliction is asserted net of it (owner decision). Raw frequency 29.4%, net of the exception about 4.0%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). Needs no birth time. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the Moon (D1).",
+  "noteEn": "Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.kemadruma/positive-1",
+    "V3/rules/personality.yoga.kemadruma/negative-1",
+    "V3/rules/personality.yoga.kemadruma/boundary-1",
+    "V3/rules/personality.yoga.kemadruma/boundary-2",
+    "V3/rules/personality.yoga.kemadruma/boundary-3"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "rule": "personality.yoga.kemadruma-cancelled@1",
+  "verse": "BPHS 37.11-12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Common practice, ch. 37: kemadruma holds (Jupiter in Gemini, Mercury in Scorpio) and Mars in Leo and Mercury in Scorpio are both kendras from the Moon in Aquarius.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Mercury", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma does not hold (Jupiter in Pisces), so there is nothing to cancel.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Kemadruma holds but no planet is in a kendra from the Moon (Mars, Venus, Mercury, Saturn in Gemini, Jupiter in Aries).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Gemini 10",
+          "Venus": "Gemini 25",
+          "Mercury": "Gemini 15",
+          "Jupiter": "Aries 15"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

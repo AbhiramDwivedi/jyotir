@@ -1,0 +1,76 @@
+{
+  "rule": "wealth.yoga.daridra-reversed@1",
+  "verse": "BPHS 42.12",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-reversed/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.12: Libra lagna; the Sun, Mars and Saturn (malefics) in kendras or trikonas, and the waxing Moon, Mercury, Jupiter and Venus in the 6th, 8th and 12th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 5",
+          "Mars": "Aries 10",
+          "Saturn": "Capricorn 10",
+          "Moon": "Pisces 20",
+          "Jupiter": "Pisces 15",
+          "Venus": "Virgo 10",
+          "Mercury": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Mars", "Mercury", "Moon", "Saturn", "Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-reversed/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.12 not met: Jupiter, a benefic, is in the 10th (Cancer), a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 5",
+          "Mars": "Aries 10",
+          "Saturn": "Capricorn 10",
+          "Moon": "Pisces 20",
+          "Jupiter": "Cancer 15",
+          "Venus": "Virgo 10",
+          "Mercury": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-reversed/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is waning in the 12th (Virgo), so it counts as a malefic in a dusthana.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Libra 5",
+          "Mars": "Aries 10",
+          "Saturn": "Capricorn 10",
+          "Moon": "Virgo 25",
+          "Jupiter": "Pisces 15",
+          "Venus": "Virgo 10",
+          "Mercury": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

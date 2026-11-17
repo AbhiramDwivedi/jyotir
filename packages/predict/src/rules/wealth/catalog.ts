@@ -37,6 +37,8 @@ import {
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { yogaRule } from '../yoga-finding.js';
+import type { YogaId } from '../../yogas/types.js';
 
 const FRAMES = ['lagna', 'moon'] as const;
 
@@ -494,6 +496,56 @@ export const JUPITER_NEECHA_BHANGA: Rule = neechaBhangaException({
   target: JUPITER_DEBILITATED_OR_ENEMY,
 });
 
+// ------------------------------------------------------------------ yoga (U2)
+// Catalog yogas read as findings (rules/yoga-finding.ts), lagna frame only, placement rung.
+// Frequency (ADR 0027 sample, test/yoga-readings-frequency-wealth-personality.test.ts): each is
+// found in under 1 chart in 7; the common ids (daridra-malefic-lagna, daridra-trika-lords) and
+// the popular dhana-yoga-extended (27% even gated) are left out.
+
+/** BPHS 41.16: the 2nd or 11th lord in one sign with the 5th or 9th lord; both lords strong. */
+export const DHANA_YOGA: Rule = yogaRule({
+  id: 'wealth.yoga.dhana-yoga',
+  domain: 'wealth',
+  yoga: 'dhana-yoga',
+  direction: 'supports',
+  text: 'BPHS',
+  locator: '41.16',
+  gate: 'strong',
+});
+
+/** BPHS 39.18: the Moon, Mercury, Jupiter or Venus exalted in the 2nd. */
+export const EXALTED_IN_2ND: Rule = yogaRule({
+  id: 'wealth.yoga.raja-exalted-in-2nd',
+  domain: 'wealth',
+  yoga: 'raja-exalted-in-2nd',
+  direction: 'supports',
+  text: 'BPHS',
+  locator: '39.18',
+});
+
+const daridra = (slug: string, yoga: YogaId, locator: string): Rule =>
+  yogaRule({
+    id: `wealth.yoga.${slug}`,
+    domain: 'wealth',
+    yoga,
+    direction: 'afflicts',
+    text: 'BPHS',
+    locator,
+  });
+
+/** BPHS 42.2-18: the daridra (poverty) yogas that are not common; one rule per verse. */
+export const DARIDRA_RULES: readonly Rule[] = [
+  daridra('daridra-lagna-12-exchange', 'daridra-lagna-12-exchange', '42.2'),
+  daridra('daridra-lagna-6-exchange', 'daridra-lagna-6-exchange', '42.3'),
+  daridra('daridra-ketu-moon-lagna', 'daridra-ketu-moon-lagna', '42.4'),
+  daridra('daridra-lagna-lord-trika', 'daridra-lagna-lord-trika', '42.5'),
+  daridra('daridra-lagna-lord-afflicted', 'daridra-lagna-lord-afflicted', '42.6'),
+  daridra('daridra-5-9-lords', 'daridra-5-9-lords', '42.7'),
+  daridra('daridra-reversed', 'daridra-reversed', '42.12'),
+  daridra('daridra-second-mars-saturn', 'daridra-second-mars-saturn', '42.16-17'),
+  daridra('daridra-second-sun-saturn', 'daridra-second-sun-saturn', '42.17-18'),
+];
+
 export const WEALTH_RULES: readonly Rule[] = [
   BENEFIC_IN_2ND,
   MALEFIC_IN_2ND,
@@ -520,4 +572,7 @@ export const WEALTH_RULES: readonly Rule[] = [
   JUPITER_DEBILITATED_OR_ENEMY,
   JUPITER_NEECHA_BHANGA,
   JUPITER_COMBUST,
+  DHANA_YOGA,
+  EXALTED_IN_2ND,
+  ...DARIDRA_RULES,
 ];

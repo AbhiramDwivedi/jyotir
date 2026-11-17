@@ -54,13 +54,15 @@ describe('buildReport: sample charts', () => {
     expect(r.diagnostics.some((d) => d.code === 'TIME_UNKNOWN')).toBe(true);
   });
 
-  it('C: marriage debilitations cancelled (not MAR-03), personality challenging (PER-03)', () => {
+  it('C: marriage debilitations cancelled (not MAR-03), personality mixed with a supporting yoga (PER-99)', () => {
     const r = report(SAMPLE_C);
     // Mars, the 7th lord, debilitated in Cancer is cancelled by Saturn, lord of Capricorn, in Aries
     // (the 7th, a kendra), and Venus in Virgo by Mercury, lord of Virgo, in Capricorn (the 4th)
     // (PD 7.26), so neither debilitation decides marriage.
     expect(row(r, 'marriage')).not.toBe('MAR-03');
-    expect(row(r, 'personality')).toBe('PER-03');
+    // The personality inputs are challenging as before; Durudhara (Jupiter in the 2nd and Mercury in the
+    // 12th from the Moon, both sound) now stands as a supporting yoga finding, so the row is mixed.
+    expect(row(r, 'personality')).toBe('PER-99');
     const k = r.domains
       .find((d) => d.domain === 'marriage')
       ?.families.find((f) => f.family === 'karaka' && f.frame === 'lagna');

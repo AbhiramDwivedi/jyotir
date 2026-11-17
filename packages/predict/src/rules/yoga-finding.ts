@@ -1,0 +1,149 @@
+/**
+ * A catalog yoga as a rule of a domain's yoga family (docs/handoff/yogas-in-readings.md, unit U2).
+ * The rule reads the finding the "Yogas in your chart" section reads (rules/yogas.ts `yogasOf`),
+ * so the two never disagree. Every such rule is a 'combination' on the placement rung; its base
+ * facts are the grahas the yoga names, in D1.
+ *
+ * Frames. A lagna yoga is read in the lagna frame only (and says TIME_UNKNOWN when the yoga needs
+ * the lagna and there is none). A Moon yoga is read in the Moon frame;
+ * when the Moon stands in the lagna sign that frame is merged into the lagna frame
+ * (decision-tables.md section 3.1) and is never evaluated, so the rule then speaks in the lagna
+ * frame instead. A rule built here never lists a frame it does not read.
+ */
+import type { BaseFact, Domain, FactRef, Graha, NonEmpty, RuleMatch } from '@jyotir/engine';
+import type { FactsView, Insufficient, Rule } from '../types.js';
+import { isInsufficient } from '../types.js';
+import { moonMergesIntoLagna } from '../frames/dedupe.js';
+import { yogaDefinition } from '../yogas/catalog.js';
+import type { YogaFinding, YogaId } from '../yogas/types.js';
+import { draftRef, frameMissing } from './common.js';
+import { matchOf } from './match.js';
+import { classicalNeechaBhanga, strongYogaGraha, yogasOf } from './yogas.js';
+
+/**
+ * The gate on the grahas a yoga names (the frequency gate of the yogas-in-readings plan):
+ * - 'strong': every graha passes `strongYogaGraha` (not combust, not in 6, 8 or 12, at or above
+ *   its Shadbala minimum, not debilitated unless classically cancelled);
+ * - 'sound': no graha is combust, and none is debilitated unless classically cancelled.
+ */
+export type YogaGate = 'strong' | 'sound';
+
+export interface YogaRuleOptions {
+  /** `<domain>.yoga.<slug>`. */
+  readonly id: string;
+  readonly domain: Domain;
+  readonly yoga: YogaId;
+  readonly direction: 'supports' | 'afflicts' | 'modifies';
+  /** The text the rule cites and the locator inside it (provenance keeps the whole reading). */
+  readonly text: 'BPHS' | 'PD';
+  readonly locator: string;
+  readonly gate?: YogaGate;
+}
+
+const sound = (view: FactsView, g: Graha): boolean => {
+  const p = view.planet(g);
+  if (p.combust) return false;
+  return p.dignity !== 'debilitated' || classicalNeechaBhanga(view, g) !== undefined;
+};
+
+/** The findings of one yoga id that pass the gate; insufficient when a needed fact is unknown. */
+function gated(
+  view: FactsView,
+  id: YogaId,
+  gate: YogaGate | undefined,
+): readonly YogaFinding[] | Insufficient {
+  const found = yogasOf(view).filter((f) => f.id === id);
+  if (gate === undefined) return found;
+  const kept: YogaFinding[] = [];
+  let unknown: Insufficient | undefined;
+  for (const f of found) {
+    if (gate === 'sound') {
+      if (f.grahas.every((g) => sound(view, g))) kept.push(f);
+      continue;
+    }
+    const states = f.grahas.map((g) => strongYogaGraha(view, g));
+    if (states.includes(false)) continue;
+    const missing = states.find((x): x is Insufficient => typeof x === 'object');
+    if (missing === undefined) kept.push(f);
+    else unknown ??= missing;
+  }
+  return unknown ?? kept;
+}
+
+const baseOf = (f: YogaFinding): NonEmpty<BaseFact> => {
+  const gs: readonly Graha[] = f.grahas.length > 0 ? f.grahas : ['Moon'];
+  const [first, ...rest] = gs.map((g): BaseFact => ({ graha: g, varga: 'D1' }));
+  return [first as BaseFact, ...rest];
+};
+
+const factsOf = (f: YogaFinding): readonly FactRef[] => [
+  { path: `yogas.${f.id}`, value: f.key },
+  ...f.grahas.map((g, i): FactRef => ({ path: `yogas.${f.id}.${g}`, value: f.houses[i] ?? 0 })),
+];
+
+/** The frames a yoga rule lists, from its catalog frame. */
+export function yogaFrames(yoga: YogaId): NonEmpty<'lagna' | 'moon'> {
+  return yogaDefinition(yoga).frame === 'lagna' ? ['lagna'] : ['moon', 'lagna'];
+}
+
+export function yogaRule(o: YogaRuleOptions): Rule {
+  const def = yogaDefinition(o.yoga);
+  const rule: Rule = {
+    id: o.id,
+    version: 1,
+    domain: o.domain,
+    family: 'yoga',
+    frames: yogaFrames(o.yoga),
+    kind: 'combination',
+    precedence: 'placement',
+    direction: o.direction,
+    provenanceRef: draftRef(o.id, o.text, o.locator),
+    evaluate: (facts, frame) => {
+      if (def.frame === 'moon' && frame === 'lagna' && !moonMergesIntoLagna(facts)) return [];
+      if (def.needsLagna) {
+        const missing = frameMissing(facts, 'lagna');
+        if (missing) return missing;
+      }
+      const found = gated(facts, o.yoga, o.gate);
+      if (!Array.isArray(found)) return found as Insufficient;
+      return (found as readonly YogaFinding[]).map((f) =>
+        matchOf(rule, frame, factsOf(f), baseOf(f)),
+      );
+    },
+  };
+  return rule;
+}
+
+/**
+ * The exception over a yoga rule: a finding of the cancelling yoga `by` removes the target's
+ * match, so the next rung decides (`modifies`, never favourable). The cancelling finding's own
+ * grahas are the base facts.
+ */
+export function yogaCancelException(o: {
+  readonly id: string;
+  readonly target: Rule;
+  readonly by: YogaId;
+  readonly text: 'BPHS' | 'PD';
+  readonly locator: string;
+}): Rule {
+  const rule: Rule = {
+    id: o.id,
+    version: 1,
+    domain: o.target.domain,
+    family: o.target.family,
+    frames: o.target.frames,
+    kind: o.target.kind,
+    precedence: 'exception',
+    exceptionOf: `${o.target.id}@${String(o.target.version)}`,
+    direction: 'modifies',
+    provenanceRef: draftRef(o.id, o.text, o.locator),
+    evaluate: (facts, frame) => {
+      const target = o.target.evaluate(facts, frame);
+      if (isInsufficient(target) || target.length === 0) return target;
+      return yogasOf(facts)
+        .filter((f) => f.id === o.by)
+        .map((f): RuleMatch => matchOf(rule, frame, factsOf(f), baseOf(f)));
+    },
+  };
+  return rule;
+}

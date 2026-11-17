@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "rule": "personality.yoga.pravrajya@1",
+  "family": "yoga",
+  "domain": "personality",
+  "frames": ["lagna"],
+  "direction": "modifies",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "8081-8087",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-10-20"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 79,
+        "verse": "2-4"
+      },
+      "verseSa": "चतुरादिभिरेकस्थैः प्रव्रज्या बलिभिः समाः रव्यादिभिस्तपस्वी च कपाली रक्तवस्त्रभृत् ॥ एकदण्डी यतिश्चक्रधरो निर्ग्रन्थिकः क्रमात् ज्ञेया वीर्याधिकस्यैव सबलेषु बहुष्वपि ॥ सूर्येणाऽस्तं गतास्ते चेदपि वीर्यसमन्विताः अदीक्षितास्तदा ज्ञेया जनास्तद्गतभक्तयः ॥",
+      "normalisation": "E-text verbatim (lines 8081-8087): «चतुरादिभिरेकस्थैः प्रव्रज्या बलिभिः समाः रव्यादिभिस्तपस्वी च कपाली रक्तवस्त्रभृत् २ एकदण्डी यतिश्चक्रधरो निर्ग्रन्थिकः क्रमात् ज्ञेया वीर्याधिकस्यैव सबलेषु बहुष्वपि ३ सूर्येणाऽस्तं गतास्ते चेदपि वीर्यसमन्विताः अदीक्षितास्तदा ज्ञेया जनास्तद्गतभक्तयः ४». verse numbers replaced by daṇḍas; no letters changed",
+      "uncertainReadings": [
+        "'सूर्येणाऽस्तं गतास्ते' is read as combust, in the Sun's rays",
+        "the catalog's yoga reads four or more of the seven grahas in one house, strength not tested"
+      ],
+      "translationEn": "When four or more strong grahas stand in one house, renunciation arises. In order by the Sun and the rest: an ascetic, a skull-bearer, one in red cloth, a carrier of one staff, a recluse, a wheel-bearer, a naked ascetic, according to the strongest when several are strong. If they have gone to the Sun [are combust] though strong, the people are uninitiated and devoted to those [orders].",
+      "translationShownEn": "When four or more strong grahas stand in one house, renunciation arises: in order by the Sun and the rest, an ascetic, a skull-bearer, one in red cloth, a carrier of one staff, a recluse, a wheel-bearer, a naked ascetic, according to the strongest.",
+      "omitted": true
+    }
+  ],
+  "interpretation": "Placement-rung 'modifies' for the catalog yoga 'pravrajya' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf; BPHS 79.2-4). A 'modifies' match is shown as a line and never decides (family/evaluate.ts), the editorial choice for a withdrawn-life leaning that is neither favourable nor unfavourable (handoff yogas-in-readings, decision 3). Frequency in the 3,000-chart sample 0.1% to 8.7%. Base facts: the grahas the yoga names (D1).",
+  "noteEn": "Parashara says that four or more strong planets in one house point to a life turned toward renunciation. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.",
+  "exceptions": [],
+  "crossChecks": [],
+  "tests": [
+    "V3/rules/personality.yoga.pravrajya/positive-1",
+    "V3/rules/personality.yoga.pravrajya/negative-1",
+    "V3/rules/personality.yoga.pravrajya/boundary-1"
+  ],
+  "review": {
+    "status": "draft",
+    "by": ["claude (M3b rules agent)"],
+    "date": "2026-10-20"
+  }
+}

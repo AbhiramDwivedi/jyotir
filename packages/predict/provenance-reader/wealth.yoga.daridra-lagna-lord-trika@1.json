@@ -1,0 +1,19 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-trika@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "5"
+      },
+      "verseSa": "षष्ठाष्टमव्ययगते लग्नपे पापसंयुते धनेशे रिपुभे नीचे राजवंश्योऽपि निर्धनः ॥",
+      "translationShownEn": "With the lagna lord in the 6th, 8th or 12th joined with a malefic, and the 2nd lord in an enemy sign or debilitated, one is poor even if born in a royal line."
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when the lagna lord is in the sixth, eighth or twelfth house with a malefic and the lord of the second house is in an enemy sign or its fall. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

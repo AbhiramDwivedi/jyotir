@@ -1,0 +1,82 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-afflicted@1",
+  "verse": "BPHS 42.6",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.6: Libra lagna; the lagna lord Venus in Sagittarius with Jupiter, lord of the 6th, and with Saturn, and no benefic aspect on it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10",
+          "Jupiter": "Sagittarius 20",
+          "Saturn": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Jupiter", "Saturn", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.6 not met: Venus is with the 6th lord Jupiter but no malefic aspects it and Saturn is elsewhere.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10",
+          "Jupiter": "Sagittarius 20",
+          "Saturn": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "A benefic aspect blocks it: the waxing Moon in Gemini aspects Venus in Sagittarius.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10",
+          "Jupiter": "Sagittarius 20",
+          "Saturn": "Sagittarius 25",
+          "Moon": "Gemini 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-afflicted/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus is with Saturn but with no lord of the 6th, 8th or 12th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Sagittarius 10",
+          "Jupiter": "Pisces 20",
+          "Saturn": "Sagittarius 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

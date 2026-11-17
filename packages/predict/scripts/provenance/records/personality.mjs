@@ -216,4 +216,106 @@ export const RECORDS = [
     who: 'the Sun or the Moon',
     what: 'the self',
   }),
+  // ------------------------------------------------------------------ personality: yoga (U2)
+  ...[
+    [
+      'ruchaka',
+      'Mars',
+      '75.3-7',
+      'Parashara describes Ruchaka as energetic and strong, a protector of others',
+    ],
+    [
+      'bhadra',
+      'Mercury',
+      '75.8-12',
+      'Parashara describes Bhadra as wise and learned, able to please those around',
+    ],
+    [
+      'hamsa',
+      'Jupiter',
+      '75.13-16',
+      'Parashara describes Hamsa as fair-spoken, wise and happy, a protector of the land',
+    ],
+    [
+      'malavya',
+      'Venus',
+      '75.17-19',
+      'Parashara describes Malavya as graceful and long-armed, a protector of a country who enjoys comfort',
+    ],
+    [
+      'shasha',
+      'Saturn',
+      '75.20-22',
+      'Parashara describes Shasha as brave, intelligent and shrewd, a commander who protects the land',
+    ],
+  ].map(([id, graha, verse, note]) => ({
+    rule: `personality.yoga.${id}@1`,
+    family: 'yoga',
+    frames: ['lagna'],
+    direction: 'supports',
+    noteEn: `${note}. It forms when ${graha} stands in its own sign or its sign of exaltation in a kendra from the lagna.`,
+    sources: ['BPHS 75.1-2', `BPHS ${verse}`],
+    interpretation: `Placement-rung 'supports' for the catalog yoga '${id}' (yogas/catalog.ts, found by rules/yogas.ts yogasOf): ${graha} in its own or exaltation sign and in a kendra from the lagna (75.1-2: strong, own or exalted sign, kendra; the description of the person is ${verse}). Counted from the lagna only: the from-the-Moon variants are popular practice, which BPHS 75 does not say. Strength in the verse is read as the catalog's own-or-exalted placement, not tested by Shadbala (the 'uncertain' note of the verse). Found in 5.5% to 8.8% of the 3,000-chart sample, under 1 chart in 7. Lagna frame only: the kendra count needs the lagna, so the rule is insufficient without the birth time. Base facts: ${graha} (D1).`,
+  })),
+  {
+    rule: 'personality.yoga.durudhara@1',
+    family: 'yoga',
+    frames: ['moon', 'lagna'],
+    direction: 'supports',
+    noteEn:
+      'Parashara says that when planets stand on both sides of the Moon, in the signs just before and just after it, one enjoys comforts, is generous, and has wealth and good helpers.',
+    sources: ['BPHS 37.7', 'BPHS 37.10'],
+    interpretation: `Placement-rung 'supports' for the catalog yoga 'durudhara' (37.7 names it; 37.10 gives the result): one or more of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd from the Moon and one or more in the 12th from it; the Sun is excluded as the verse says. Gated 'sound': none of the forming grahas is combust or debilitated, unless the debilitation is classically cancelled (frequency gate; 9.6% raw, under 1 chart in 7). Read in the Moon frame; when the Moon stands in the lagna sign that frame merges into the lagna frame (decision-tables.md section 3.1) and the rule speaks there instead. Needs no birth time. ${MOON_FRAME} Base facts: the grahas on both sides of the Moon (D1).`,
+  },
+  {
+    rule: 'personality.yoga.kemadruma@1',
+    family: 'yoga',
+    frames: ['moon', 'lagna'],
+    direction: 'afflicts',
+    noteEn:
+      'Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.',
+    sources: ['BPHS 37.11-12'],
+    interpretation: `Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or 12th from the Moon or in the Moon's sign (a graha with the Moon prevents it in this reading; the texts differ). The same verse gives the cancellation, recorded as the exception personality.yoga.kemadruma-cancelled, so the affliction is asserted net of it (owner decision). Raw frequency 29.4%, net of the exception about 4.0%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). Needs no birth time. ${MOON_FRAME} Base facts: the Moon (D1).`,
+  },
+  {
+    rule: 'personality.yoga.kemadruma-cancelled@1',
+    family: 'yoga',
+    frames: ['moon', 'lagna'],
+    direction: 'modifies',
+    noteEn:
+      'Parashara gives the relief in the same verse as the difficulty: when a planet stands in an angle, the unsupported Moon is not read as a hardship. The difficulty is then set aside, though this does not count as a strength.',
+    sources: ['BPHS 37.11-12'],
+    exceptions: ['personality.yoga.kemadruma@1'],
+    interpretation: `Exception-rung 'modifies' over personality.yoga.kemadruma@1: the catalog yoga 'kemadruma-cancelled' (kemadruma holds and one or more of Mars, Mercury, Jupiter, Venus, Saturn in a kendra from the Moon). The exception fires only where the target fires in the same frame, and its match removes the target's match, so the next rung decides; it does not make the result favourable (spec section 2 step 2, section 6.6). The catalog marks the kendra-from-the-Moon reading as common practice; 37.11-12 states the cancelling clause as a graha in a kendra from the lagna, so the locator is the same verse and the reading is editorial. Base facts: the grahas in kendra from the Moon (D1). ${MOON_FRAME}`,
+  },
+  ...[
+    [
+      'pravrajya',
+      '79.2-4',
+      'Parashara says that four or more strong planets in one house point to a life turned toward renunciation',
+    ],
+    [
+      'pravrajya-janma-lord',
+      '79.6-7',
+      'Parashara says that when the lord of the Moon sign is seen by Saturn alone, a turn toward renunciation is indicated, by the strength of the two',
+    ],
+    [
+      'pravrajya-tirthakrit',
+      '79.14',
+      'Parashara says that with Jupiter in the ninth house and Saturn aspecting the Moon, Jupiter and the lagna, one may found or lead a spiritual path',
+    ],
+    [
+      'pravrajya-diksita-raja',
+      '79.15',
+      'Parashara says that Saturn alone in the ninth house, aspected by no planet, points to a formally initiated life of renunciation',
+    ],
+  ].map(([id, verse, note]) => ({
+    rule: `personality.yoga.${id}@1`,
+    family: 'yoga',
+    frames: id === 'pravrajya-janma-lord' ? ['moon', 'lagna'] : ['lagna'],
+    direction: 'modifies',
+    noteEn: `${note}. We show it as a leaning in how you look at life, not as a prediction, and it does not change the overall reading.`,
+    sources: [`BPHS ${verse}`],
+    interpretation: `Placement-rung 'modifies' for the catalog yoga '${id}' (yogas/pravrajya-daridra.ts, found by rules/yogas.ts yogasOf; BPHS ${verse}). A 'modifies' match is shown as a line and never decides (family/evaluate.ts), the editorial choice for a withdrawn-life leaning that is neither favourable nor unfavourable (handoff yogas-in-readings, decision 3). Frequency in the 3,000-chart sample 0.1% to 8.7%. ${id === 'pravrajya-janma-lord' ? "The 'lord of the birth sign' is read as the lord of the Moon sign, speaking in the Moon frame (in the lagna frame only when the Moon is in the lagna sign). " : ''}Base facts: the grahas the yoga names (D1).`,
+  })),
 ];

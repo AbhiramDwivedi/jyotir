@@ -1,0 +1,73 @@
+{
+  "rule": "personality.yoga.pravrajya@1",
+  "verse": "BPHS 79.2-4",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.pravrajya/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.2-4: four of the seven grahas, the Sun, Mars, Mercury and Venus, in Sagittarius.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Sagittarius 15",
+          "Mars": "Sagittarius 20",
+          "Mercury": "Sagittarius 25",
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Mercury", "Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.2-4 not met: three grahas in Sagittarius (the Sun, Mercury and Venus).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Sagittarius 15",
+          "Mercury": "Sagittarius 25",
+          "Venus": "Sagittarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Five grahas in one sign still make the yoga.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Sagittarius 15",
+          "Mars": "Sagittarius 20",
+          "Mercury": "Sagittarius 25",
+          "Venus": "Sagittarius 5",
+          "Jupiter": "Sagittarius 28"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Jupiter", "Mars", "Mercury", "Sun", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}

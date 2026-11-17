@@ -17,6 +17,8 @@ import {
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
+import { yogaCancelException, yogaRule } from '../yoga-finding.js';
+import type { YogaId } from '../../yogas/types.js';
 import {
   beneficAspects1st,
   beneficIn1st,
@@ -202,6 +204,77 @@ export const KARAKA_NEECHA_BHANGA: Rule = neechaBhangaException({
   target: KARAKA_DEBILITATED_OR_ENEMY,
 });
 
+// ------------------------------------------------------------------ yoga (U2)
+// Catalog yogas read as findings (rules/yoga-finding.ts), placement rung. The five great-person
+// yogas are counted from the lagna only (the from-Moon variants are popular, BPHS 75 does not say
+// them). Frequency (ADR 0027 sample, test/yoga-readings-frequency-wealth-personality.test.ts):
+// each deciding rule is found in under 1 chart in 7. Left out for exceeding that, even gated on
+// combustion and uncancelled debilitation: gajakesari, sunapha, anapha, vesi, vasi, ubhayachari.
+
+const mahapurusha = (yoga: 'ruchaka' | 'bhadra' | 'hamsa' | 'malavya' | 'shasha'): Rule =>
+  yogaRule({
+    id: `personality.yoga.${yoga}`,
+    domain: 'personality',
+    yoga,
+    direction: 'supports',
+    text: 'BPHS',
+    locator: '75.1-2',
+  });
+
+/** BPHS 75: Mars, Mercury, Jupiter, Venus or Saturn in own or exalted sign in a kendra. */
+export const RUCHAKA: Rule = mahapurusha('ruchaka');
+export const BHADRA: Rule = mahapurusha('bhadra');
+export const HAMSA: Rule = mahapurusha('hamsa');
+export const MALAVYA: Rule = mahapurusha('malavya');
+export const SHASHA: Rule = mahapurusha('shasha');
+
+/** BPHS 37.7, 37.10: a graha other than the Sun on both sides of the Moon. */
+export const DURUDHARA: Rule = yogaRule({
+  id: 'personality.yoga.durudhara',
+  domain: 'personality',
+  yoga: 'durudhara',
+  direction: 'supports',
+  text: 'BPHS',
+  locator: '37.7',
+});
+
+/** BPHS 37.11-12: no graha but the Sun in the 2nd or 12th from the Moon. */
+export const KEMADRUMA: Rule = yogaRule({
+  id: 'personality.yoga.kemadruma',
+  domain: 'personality',
+  yoga: 'kemadruma',
+  direction: 'afflicts',
+  text: 'BPHS',
+  locator: '37.11-12',
+});
+
+/** A graha in a kendra from the Moon (common practice, ch. 37): exception over kemadruma. */
+export const KEMADRUMA_CANCELLED: Rule = yogaCancelException({
+  id: 'personality.yoga.kemadruma-cancelled',
+  target: KEMADRUMA,
+  by: 'kemadruma-cancelled',
+  text: 'BPHS',
+  locator: '37.11-12',
+});
+
+const pravrajya = (slug: string, yoga: YogaId, locator: string): Rule =>
+  yogaRule({
+    id: `personality.yoga.${slug}`,
+    domain: 'personality',
+    yoga,
+    direction: 'modifies',
+    text: 'BPHS',
+    locator,
+  });
+
+/** BPHS 79: the pravrajya yogas, a leaning to a withdrawn life; shown, never deciding. */
+export const PRAVRAJYA_RULES: readonly Rule[] = [
+  pravrajya('pravrajya', 'pravrajya', '79.2-4'),
+  pravrajya('pravrajya-janma-lord', 'pravrajya-janma-lord', '79.6-7'),
+  pravrajya('pravrajya-tirthakrit', 'pravrajya-tirthakrit', '79.14'),
+  pravrajya('pravrajya-diksita-raja', 'pravrajya-diksita-raja', '79.15'),
+];
+
 export const PERSONALITY_RULES: readonly Rule[] = [
   BENEFIC_IN_1ST,
   MALEFIC_IN_1ST,
@@ -218,4 +291,13 @@ export const PERSONALITY_RULES: readonly Rule[] = [
   KARAKA_DIGNIFIED,
   KARAKA_DEBILITATED_OR_ENEMY,
   KARAKA_NEECHA_BHANGA,
+  RUCHAKA,
+  BHADRA,
+  HAMSA,
+  MALAVYA,
+  SHASHA,
+  DURUDHARA,
+  KEMADRUMA,
+  KEMADRUMA_CANCELLED,
+  ...PRAVRAJYA_RULES,
 ];

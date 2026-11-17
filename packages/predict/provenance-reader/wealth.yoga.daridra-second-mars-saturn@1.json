@@ -1,0 +1,20 @@
+{
+  "rule": "wealth.yoga.daridra-second-mars-saturn@1",
+  "sources": [
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 42,
+        "verse": "16-17"
+      },
+      "verseSa": "अथ दारिद्र्ययोगांस्त् कथयामि सभङ्गकान् धनसंस्थौ तु भौमार्की कथितौ धननाशकौ ॥ बुधेक्षितौ महावित्तं कुरुतो नात्र संशयः निःस्वतां कुरुते तत्र रविर्नित्यं यमेक्षितः ॥",
+      "translationShownEn": "Mars and Saturn standing in the 2nd are said to take wealth away; aspected by Mercury they give great wealth.",
+      "omitted": true
+    }
+  ],
+  "noteEn": "Parashara lists this among the combinations for a hard start with money: when Mars and Saturn are both in the second house and Mercury does not aspect them. We count it as a leaning toward money being tight, not as a fixed result.",
+  "review": {
+    "status": "draft"
+  }
+}

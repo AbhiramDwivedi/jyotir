@@ -1,0 +1,71 @@
+{
+  "rule": "personality.yoga.pravrajya-janma-lord@1",
+  "verse": "BPHS 79.6-7",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-janma-lord/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 79.6-7: the Moon in Aries, so Mars is the lord of the birth sign; Mars in Leo aspects Saturn in Aquarius and is aspected by no graha but Saturn.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 10",
+          "Saturn": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-janma-lord/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 79.6-7 not met: Mercury in Aquarius also aspects Mars in Leo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 10",
+          "Saturn": "Aquarius 5",
+          "Mercury": "Aquarius 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-janma-lord/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "The lord of the birth sign weak and aspected by Saturn alone: Mars below its Shadbala minimum in Gemini, aspected by Saturn from Aries and aspecting it not.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Moon": "Aries 20",
+          "Mars": "Gemini 10",
+          "Saturn": "Aries 10",
+          "Sun": "Leo 15"
+        },
+        "lacksStrength": ["Mars"]
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Moon", "Saturn"],
+            "varga": "D1"
+          }
+        ]
+      }
+    }
+  ]
+}
