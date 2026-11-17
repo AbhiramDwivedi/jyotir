@@ -44,7 +44,10 @@ describe('decision engine diagnostics', () => {
       ...PERSONALITY_TABLE,
       rows: [PERSONALITY_TABLE.rows[0]],
     } as unknown as typeof PERSONALITY_TABLE;
-    const ctx = { lagnaAvailable: true, inputs: { B: 'n/a', L: 'n/a', K: 'n/a', Y: 'n/a' } } as const;
+    const ctx = {
+      lagnaAvailable: true,
+      inputs: { B: 'n/a', L: 'n/a', K: 'n/a', Y: 'n/a' },
+    } as const;
     expect(decide(t, ctx)).toEqual({
       ok: false,
       diagnostics: [
@@ -271,11 +274,15 @@ describe('validator details', () => {
       rows: [PERSONALITY_TABLE.rows[7]],
     } as unknown as typeof PERSONALITY_TABLE;
     const r = validateTable(t);
-    expect(pick(r.mixedWithoutContradiction, { B: 'favourable', L: 'n/a', K: 'n/a' })).toBe(true);
-    expect(pick(r.mixedWithoutContradiction, { B: 'favourable', L: 'challenging', K: 'n/a' })).toBe(
+    expect(
+      pick(r.mixedWithoutContradiction, { B: 'favourable', L: 'n/a', K: 'n/a', Y: 'n/a' }),
+    ).toBe(true);
+    expect(
+      pick(r.mixedWithoutContradiction, { B: 'favourable', L: 'challenging', K: 'n/a', Y: 'n/a' }),
+    ).toBe(false);
+    expect(pick(r.mixedWithoutContradiction, { B: 'mixed', L: 'n/a', K: 'n/a', Y: 'n/a' })).toBe(
       false,
     );
-    expect(pick(r.mixedWithoutContradiction, { B: 'mixed', L: 'n/a', K: 'n/a' })).toBe(false);
     expect(r.tailOrderOk).toBe(false);
   });
   it('insufficient leak with the lagna available; asymmetry entries always have a mirror state', () => {
@@ -284,7 +291,9 @@ describe('validator details', () => {
       rows: PERSONALITY_TABLE.rows.filter((x) => x.id !== 'PER-01'),
     } as unknown as typeof PERSONALITY_TABLE;
     const r = validateTable(t);
-    expect(pick(r.insufficientLeaks, { B: 'insufficient', L: 'n/a', K: 'n/a' })).toBe(true);
+    expect(pick(r.insufficientLeaks, { B: 'insufficient', L: 'n/a', K: 'n/a', Y: 'n/a' })).toBe(
+      true,
+    );
     // mirrors that no row covers are not reported as asymmetric (they are uncovered)
     const only02 = {
       ...PERSONALITY_TABLE,
@@ -296,7 +305,10 @@ describe('validator details', () => {
       rows: [PERSONALITY_TABLE.rows[2], PERSONALITY_TABLE.rows[7]],
     } as unknown as typeof PERSONALITY_TABLE;
     expect(validateTable(with99).asymmetric).toContainEqual({
-      ctx: { lagnaAvailable: true, inputs: { B: 'favourable', L: 'favourable', K: 'favourable' } },
+      ctx: {
+        lagnaAvailable: true,
+        inputs: { B: 'favourable', L: 'favourable', K: 'favourable', Y: 'favourable' },
+      },
       state: 'favourable',
       mirrorState: 'mixed',
     });

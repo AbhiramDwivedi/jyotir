@@ -460,7 +460,7 @@ describe('S4: a planet malefic for a reason of the chart, and also in favour, sa
               x !== l &&
               (x.role === 'counted' || x.role === 'lower-rung') &&
               x.match.direction === 'supports' &&
-              /lord-own|lord-in-kendra|lord-in-or-aspecting|with-benefic|dignified|vargottama|yoga\./.test(
+              /lord-own|lord-in-kendra|lord-in-or-aspecting|with-benefic|dignified|vargottama|yoga\.(?!(ruchaka|bhadra|hamsa|malavya|shasha|durudhara|kemadruma|pravrajya|dhana-yoga|raja-exalted|daridra))/.test(
                 x.ruleKey,
               ) &&
               (x.match.facts.find((f) => f.path.endsWith('.lord'))?.value ??
