@@ -98,6 +98,29 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-watching-lagna/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Cancer lagna, Jupiter (lord of the 6th, Sagittarius) debilitated in Capricorn, the 7th house, so it casts its 7th aspect on the lagna (39.28), while the lagna lord Moon (Libra) passes the strength gate. The 10th is Aries, whose lord Mars (Gemini) is not a forming graha; Jupiter is not in Aries and its aspects fall on Taurus, Cancer and Virgo (5th, 7th, 9th).",
+      "chart": {
+        "lagna": "Cancer 21",
+        "planets": {
+          "Sun": "Pisces 3",
+          "Moon": "Libra 27",
+          "Mars": "Gemini 4",
+          "Mercury": "Taurus 25",
+          "Jupiter": "Capricorn 23",
+          "Venus": "Aquarius 20",
+          "Saturn": "Scorpio 20",
+          "Rahu": "Leo 23"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

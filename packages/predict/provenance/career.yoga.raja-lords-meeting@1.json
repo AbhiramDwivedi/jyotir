@@ -121,7 +121,8 @@
   "tests": [
     "V3/rules/career.yoga.raja-lords-meeting/positive-1",
     "V3/rules/career.yoga.raja-lords-meeting/negative-1",
-    "V3/rules/career.yoga.raja-lords-meeting/boundary-1"
+    "V3/rules/career.yoga.raja-lords-meeting/boundary-1",
+    "V3/rules/career.yoga.raja-lords-meeting/negative-tenth"
   ],
   "review": {
     "status": "draft",

@@ -265,13 +265,15 @@ describe('R2 "What this means for you"', () => {
     // covers them).
     const win = (d: string) => rev('synthetic-a-window').domains.find((x) => x.domain === d);
     expect(win('marriage')?.impact[0]?.text.text).toBe(LEAD);
-    // Personality: the supporting Bhadra yoga (Mercury strong in a kendra, whole window) now takes
-    // the first place, and the two places that follow go to the strain: a malefic in the lagna and
-    // the combust lagna lord. None of the three depends on the birth time, so each is said plainly
-    // (the lord in a malefic's company, which did depend on it, no longer fits the cap of three).
+    // Personality: the supporting Hamsa yoga now takes the first place (Jupiter in its own sign
+    // Sagittarius, a kendra from the Gemini lagna that holds 22:55 to 00:55 of the window). Bhadra
+    // is out under the strong gate: Mercury is combust all window (Sun 78.5, Mercury 69.7 degrees,
+    // 8.8 apart, inside Mercury's 14). The two places that follow go to the strain: a malefic in
+    // the lagna and the combust lagna lord. None of the three depends on the birth time, so each
+    // is said plainly (the lord in a malefic's company no longer fits the cap of three).
     const per = (win('personality')?.impact ?? []).filter((i) => i.side !== 'overall');
     expect(per.map((i) => i.from[0])).toEqual([
-      'personality.yoga.bhadra@1',
+      'personality.yoga.hamsa@1',
       'personality.bhava.malefic-in-1st@1',
       'personality.bhavesh.lord-combust@1',
     ]);

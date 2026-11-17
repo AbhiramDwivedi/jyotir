@@ -98,6 +98,29 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.neecha-bhanga-raja/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Taurus lagna, the lagna lord Venus debilitated in Virgo (the 5th, a trikona), cancelled by Mercury, the lord of Virgo, in Taurus (the lagna, a kendra); Mercury is 28 degrees from the Sun, so not combust. The Moon in Leo keeps Jupiter (lord of Venus's exaltation sign Pisces, in Cancer: the 3rd from the lagna, the 12th from the Moon) out of a kendra. The 10th is Aquarius, whose lord Saturn is not a forming graha; Venus (Pisces) and Mercury (Scorpio) do not aspect it, and neither stands in it.",
+      "chart": {
+        "lagna": "Taurus 1",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Leo 20",
+          "Mars": "Leo 5",
+          "Mercury": "Taurus 12",
+          "Jupiter": "Cancer 14",
+          "Venus": "Virgo 16",
+          "Saturn": "Libra 10",
+          "Rahu": "Sagittarius 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

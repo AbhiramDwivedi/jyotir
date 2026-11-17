@@ -378,7 +378,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'नीचभङ्ग',
     frame: 'lagna',
     condition:
-      'A graha in its debilitation sign, and the graha exalted in that sign in a kendra from the lagna or the Moon, or the lord of that sign joined with or aspecting it.',
+      'A graha in its debilitation sign, and the graha exalted in that sign in a kendra from the lagna or the Moon (the Moon is not counted from itself), or the lord of that sign joined with or aspecting it.',
     meaning: 'In common practice these links are also read as easing a debilitated planet.',
     source: PD_7_26,
     tradition: 'popular',

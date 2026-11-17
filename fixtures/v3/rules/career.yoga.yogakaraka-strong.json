@@ -149,6 +149,29 @@
         }
       },
       "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.yoga.yogakaraka-strong/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): the Saturn of positive-1 in Aquarius with a Libra lagna: Saturn owns the 4th (Capricorn, a kendra) and the 5th (Aquarius, a trikona), so it is still the yogakaraka, in its own sign in the 5th, not combust. The 10th is Cancer, whose lord is the Moon, not Saturn; Saturn is not in Cancer and casts graha drishti on Gemini, Leo and Scorpio (3rd, 7th, 10th), not on Cancer.",
+      "chart": {
+        "lagna": "Libra 10",
+        "planets": {
+          "Sun": "Aries 10",
+          "Moon": "Aries 20",
+          "Mars": "Aries 5",
+          "Mercury": "Aries 12",
+          "Jupiter": "Aries 14",
+          "Venus": "Aries 16",
+          "Saturn": "Aquarius 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

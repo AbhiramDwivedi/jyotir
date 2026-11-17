@@ -122,7 +122,8 @@
   "tests": [
     "V3/rules/career.yoga.raja-exalted-and-benefics/positive-1",
     "V3/rules/career.yoga.raja-exalted-and-benefics/negative-1",
-    "V3/rules/career.yoga.raja-exalted-and-benefics/boundary-1"
+    "V3/rules/career.yoga.raja-exalted-and-benefics/boundary-1",
+    "V3/rules/career.yoga.raja-exalted-and-benefics/negative-tenth"
   ],
   "review": {
     "status": "draft",

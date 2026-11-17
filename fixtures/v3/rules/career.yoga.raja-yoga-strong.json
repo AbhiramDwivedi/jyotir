@@ -120,6 +120,29 @@
         }
       },
       "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-yoga-strong/negative-tenth",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "Relevance cut (editorial): Scorpio lagna, the 4th lord Saturn (Aquarius, a kendra) and the 5th lord Jupiter (Pisces, a trikona) joined in Pisces, the 5th house, a trikona (34.11-12). Jupiter is in its own sign and neither is combust (the Sun is in Gemini). The 10th is Leo, whose lord Sun is not a forming graha; neither stands in Leo, and neither casts graha drishti on it (Saturn from Pisces: Taurus, Virgo, Sagittarius; Jupiter: Cancer, Virgo, Scorpio).",
+      "chart": {
+        "lagna": "Scorpio 1",
+        "planets": {
+          "Sun": "Gemini 10",
+          "Moon": "Taurus 20",
+          "Mars": "Scorpio 5",
+          "Mercury": "Cancer 12",
+          "Jupiter": "Pisces 20",
+          "Venus": "Libra 16",
+          "Saturn": "Pisces 10",
+          "Rahu": "Aries 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

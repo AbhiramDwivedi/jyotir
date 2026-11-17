@@ -205,3 +205,66 @@ describe('per karaka: a cancellation removes only its own karaka match', () => {
     expect(slot('Mercury').state).toBe('challenging');
   });
 });
+
+describe('the Moon is never a kendra from itself (Moon frame)', () => {
+  // Aries lagna (kendras Aries, Cancer, Libra, Capricorn). Mars debilitated in Cancer: the lord of
+  // Cancer is the Moon, the lord of Capricorn (Mars's exaltation sign) is Saturn.
+  const ARIES: PositionSpec = {
+    lagna: 'Aries 10',
+    planets: {
+      Sun: 'Leo 10',
+      Moon: 'Gemini 20',
+      Mars: 'Cancer 5',
+      Mercury: 'Virgo 5',
+      Jupiter: 'Taurus 15',
+      Venus: 'Libra 25',
+      Saturn: 'Leo 15',
+      Rahu: 'Aquarius 20',
+    },
+  };
+  const aries = (set: Partial<PositionSpec['planets']>): PositionSpec => ({
+    lagna: ARIES.lagna ?? null,
+    planets: { ...ARIES.planets, ...set },
+  });
+
+  it('Moon in Gemini (3rd from the lagna), Saturn in Leo (5th; 3rd from the Moon): not cancelled', () => {
+    const v = viewOf(ARIES);
+    expect(v.planet('Mars').dignity).toBe('debilitated');
+    expect(classicalNeechaBhanga(v, 'Mars')).toBeUndefined();
+    expect(yogasOf(v).some((f) => f.key === 'neecha-bhanga-popular:Mars')).toBe(false);
+  });
+
+  it('durudhara with Mars (debilitated, uncancelled) on one side does not match', () => {
+    // Moon in Gemini: Mars in Cancer is the 2nd from it, Jupiter in Taurus the 12th.
+    const v = viewOf(ARIES);
+    expect(yogasOf(v).some((f) => f.id === 'durudhara')).toBe(true);
+    const rule = RULES.find((r) => r.id === 'personality.yoga.durudhara');
+    expect(ids(rule?.evaluate(v, 'lagna') as RuleMatch[] | undefined)).toEqual([]);
+  });
+
+  it('durudhara with a combust flanker (Mercury 6 degrees from the Sun) does not match', () => {
+    // Moon in Aries; Sun Taurus 10 and Mercury Taurus 16 (2nd from the Moon), Venus in Pisces
+    // (12th). Mercury is within 14 degrees of the Sun, so it is combust.
+    const v = viewOf(
+      aries({
+        Moon: 'Aries 20',
+        Sun: 'Taurus 10',
+        Mercury: 'Taurus 16',
+        Venus: 'Pisces 10',
+        Mars: 'Leo 5',
+        Jupiter: 'Leo 10',
+        Saturn: 'Virgo 5',
+      }),
+    );
+    expect(v.planet('Mercury').combust).toBe(true);
+    expect(yogasOf(v).some((f) => f.id === 'durudhara')).toBe(true);
+    const rule = RULES.find((r) => r.id === 'personality.yoga.durudhara');
+    const out = rule?.evaluate(v, 'lagna');
+    expect(Array.isArray(out) ? out.length : -1).toBe(0);
+  });
+
+  it('Moon in Libra (the 7th from the lagna, a kendra) still cancels it', () => {
+    const nb = classicalNeechaBhanga(viewOf(aries({ Moon: 'Libra 20' })), 'Mars');
+    expect([...(nb?.grahas ?? [])].sort()).toEqual(['Mars', 'Moon']);
+  });
+});
