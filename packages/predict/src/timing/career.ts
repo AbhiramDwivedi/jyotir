@@ -11,6 +11,8 @@
 import { draftRef } from '../rules/common.js';
 import type { PeriodLineSpec, PeriodLines, TimingRule, TimingSource } from './period-lines.js';
 import { lordJoinedByLords, lordsExchange, periodLines } from './period-lines.js';
+import { yogaFormer } from './yoga-former.js';
+import { CAREER_YOGA_RULES } from '../rules/career/yogas.js';
 
 export const DASHA_OF_10TH_LORD = 'career.bhava.dasha-of-10th-lord-or-occupant@1';
 export const DASHA_OF_CAREER_KARAKA = 'career.karaka.dasha-of-karaka@1';
@@ -42,6 +44,7 @@ export const CAREER_TIMING: PeriodLineSpec = {
   leanHooks: [
     lordJoinedByLords({ lord: 10, joinedBy: [5, 9], reason: 'trikonaLordJoins' }),
     lordsExchange({ houses: [10, 1], reason: 'lagnaExchange' }),
+    yogaFormer({ rules: CAREER_YOGA_RULES, reason: 'rajaYoga', lean: 1 }),
   ],
   cautionHouses: [],
 };

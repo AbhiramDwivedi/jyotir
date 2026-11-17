@@ -9,7 +9,9 @@
  * disease or a danger (section 13.5).
  */
 import { draftRef } from '../rules/common.js';
+import { HARSHA } from '../rules/health/catalog.js';
 import type { PeriodLineSpec, TimingRule } from './period-lines.js';
+import { yogaFormer } from './yoga-former.js';
 
 export const DASHA_OF_LAGNA_LORD = 'health.bhava.dasha-of-lagna-lord-or-occupant@1';
 export const DASHA_OF_SUN = 'health.karaka.dasha-of-sun@1';
@@ -37,5 +39,6 @@ export const HEALTH_TIMING: PeriodLineSpec = {
   karakaRule: DASHA_OF_SUN,
   rules: HEALTH_TIMING_RULES,
   leans: { maleficOccupied: [1] },
+  leanHooks: [yogaFormer({ rules: [HARSHA], reason: 'harshaYoga', lean: 1 })],
   cautionHouses: [],
 };
