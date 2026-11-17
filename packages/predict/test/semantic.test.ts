@@ -410,11 +410,17 @@ describe('V3/semantic/personality/moon-in-lagna-1 (section 7.4)', () => {
       'bhava/lagna',
       'bhavesh/lagna',
       'karaka/lagna',
+      'yoga/lagna',
     ]);
     for (const f of e().verdict.families) expect(f.mergedFrames).toEqual(['moon']);
   });
   it('B mixed (independent aspects), L favourable, K challenging with the Moon in countedUnder', () => {
-    expect(e().stated.inputs).toEqual({ B: 'mixed', L: 'favourable', K: 'challenging' });
+    expect(e().stated.inputs).toEqual({
+      B: 'mixed',
+      L: 'favourable',
+      K: 'challenging',
+      Y: 'n/a',
+    });
     expect(fv(e(), 'karaka', 'lagna').countedUnder?.map((x) => x.ruleId)).toEqual([
       'personality.karaka.test-moon-own',
     ]);
@@ -487,7 +493,12 @@ describe('V3/semantic/personality/insufficient-karaka-1', () => {
       planets: { ...P1.planets, Sun: { sign: SIGN.Gemini, dignity: 'neutral' } },
       aspects: [asp('Jupiter', SIGN.Cancer, 5)],
     });
-    expect(e.stated.inputs).toEqual({ B: 'favourable', L: 'favourable', K: 'insufficient' });
+    expect(e.stated.inputs).toEqual({
+      B: 'favourable',
+      L: 'favourable',
+      K: 'insufficient',
+      Y: 'n/a',
+    });
     expect(e.verdict.decisionRow).toBe('PER-01');
   });
 });
