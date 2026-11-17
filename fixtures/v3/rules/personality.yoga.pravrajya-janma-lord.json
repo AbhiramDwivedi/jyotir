@@ -6,7 +6,7 @@
     {
       "id": "V3/rules/personality.yoga.pravrajya-janma-lord/positive-1",
       "kind": "positive",
-      "frame": "lagna",
+      "frame": "moon",
       "derivedFrom": "BPHS 79.6-7: the Moon in Aries, so Mars is the lord of the birth sign; Mars in Leo aspects Saturn in Aquarius and is aspected by no graha but Saturn.",
       "chart": {
         "base": "libra",
@@ -32,7 +32,7 @@
     {
       "id": "V3/rules/personality.yoga.pravrajya-janma-lord/negative-1",
       "kind": "negative",
-      "frame": "lagna",
+      "frame": "moon",
       "derivedFrom": "BPHS 79.6-7 not met: Mercury in Aquarius also aspects Mars in Leo.",
       "chart": {
         "base": "libra",
@@ -49,7 +49,7 @@
     {
       "id": "V3/rules/personality.yoga.pravrajya-janma-lord/boundary-1",
       "kind": "boundary",
-      "frame": "lagna",
+      "frame": "moon",
       "derivedFrom": "The lord of the birth sign weak and aspected by Saturn alone: Mars below its Shadbala minimum in Gemini, aspected by Saturn from Aries and aspecting it not.",
       "chart": {
         "base": "libra",

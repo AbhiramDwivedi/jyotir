@@ -7,7 +7,7 @@
       "id": "V3/rules/personality.yoga.kemadruma-cancelled/positive-1",
       "kind": "positive",
       "frame": "moon",
-      "derivedFrom": "Common practice, ch. 37: kemadruma holds (Jupiter in Gemini, Mercury in Scorpio) and Mars in Leo is a kendra from the Moon in Aquarius.",
+      "derivedFrom": "Common practice, ch. 37: kemadruma holds (Jupiter in Gemini, Mercury in Scorpio) and Mars in Leo and Mercury in Scorpio are both kendras from the Moon in Aquarius.",
       "chart": {
         "base": "libra",
         "set": {
@@ -21,6 +21,7 @@
             "direction": "modifies",
             "grahas": [
               "Mars",
+              "Mercury",
               "Moon",
               "Venus"
             ],
