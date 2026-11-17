@@ -36,7 +36,7 @@
     }
   ],
   "interpretation": "Exception-rung 'modifies' over personality.yoga.kemadruma@1: the catalog yoga 'kemadruma-cancelled' (kemadruma holds and one or more of Mars, Mercury, Jupiter, Venus, Saturn in a kendra from the Moon). The exception fires only where the target fires in the same frame, and its match removes the target's match, so the next rung decides; it does not make the result favourable (spec section 2 step 2, section 6.6). The catalog marks the kendra-from-the-Moon reading as common practice; 37.11-12 states the cancelling clause as a graha in a kendra from the lagna, so the locator is the same verse and the reading is editorial. Base facts: the grahas in kendra from the Moon (D1). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign.",
-  "noteEn": "Parashara gives the relief in the same verse as the difficulty: when a planet stands in an angle, the unsupported Moon is not read as a hardship. The difficulty is then left out of the reading, though this does not count as a strength.",
+  "noteEn": "Parashara gives the relief in the same verse as the difficulty: when a planet stands in an angle, the unsupported Moon is not read as a hardship. The difficulty is then set aside, though this does not count as a strength.",
   "exceptions": [
     "personality.yoga.kemadruma@1"
   ],
