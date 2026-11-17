@@ -14,8 +14,11 @@ test('R2: the visible report has no technical words until a chevron is opened', 
 }) => {
   const errors = watchConsole(page);
   await generateNehru(page);
-  // the "Now:" line under When is the one plain line that names the mahadasha and antardasha
-  const now = await page.getByTestId('when-now').allInnerTexts();
+  // the "Now:" line and the When lines may name the mahadasha and antardasha (STYLE.md section 6)
+  const now = [
+    ...(await page.getByTestId('when-now').allInnerTexts()),
+    ...(await page.getByTestId('when-line').allInnerTexts()),
+  ];
   for (const n of now)
     expect(JARGON.exec(n.replace(/\b(mahadasha|antardasha)\b/g, 'period'))?.[0]).toBeUndefined();
   const before = now.reduce((s, n) => s.split(n).join(''), await readingsText(page));
