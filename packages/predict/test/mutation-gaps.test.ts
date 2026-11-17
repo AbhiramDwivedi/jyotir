@@ -44,14 +44,14 @@ describe('decision engine diagnostics', () => {
       ...PERSONALITY_TABLE,
       rows: [PERSONALITY_TABLE.rows[0]],
     } as unknown as typeof PERSONALITY_TABLE;
-    const ctx = { lagnaAvailable: true, inputs: { B: 'n/a', L: 'n/a', K: 'n/a' } } as const;
+    const ctx = { lagnaAvailable: true, inputs: { B: 'n/a', L: 'n/a', K: 'n/a', Y: 'n/a' } } as const;
     expect(decide(t, ctx)).toEqual({
       ok: false,
       diagnostics: [
         {
           code: 'INVALID_INPUT',
           severity: 'error',
-          message: `personality@0.3.0-draft: no row matches ${JSON.stringify(ctx)}`,
+          message: `personality@0.4.0-draft: no row matches ${JSON.stringify(ctx)}`,
         },
       ],
     });
@@ -59,7 +59,7 @@ describe('decision engine diagnostics', () => {
   it('a decision carries no diagnostics', () => {
     const r = decide(PERSONALITY_TABLE, {
       lagnaAvailable: true,
-      inputs: { B: 'n/a', L: 'n/a', K: 'n/a' },
+      inputs: { B: 'n/a', L: 'n/a', K: 'n/a', Y: 'n/a' },
     });
     expect(r.diagnostics).toEqual([]);
   });

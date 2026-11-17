@@ -1,0 +1,75 @@
+{
+  "rule": "wealth.yoga.daridra-5-9-lords@1",
+  "verse": "BPHS 42.7",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-5-9-lords/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7: Cancer lagna; the 5th lord Mars in the 6th (Sagittarius) and the 9th lord Jupiter in the 12th (Gemini); the Sun, lord of the 2nd, in Gemini aspects Mars, and Saturn, lord of the 7th, in Aries aspects Jupiter.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Cancer 10",
+        "set": {
+          "Mars": "Sagittarius 10",
+          "Jupiter": "Gemini 10",
+          "Sun": "Gemini 25",
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Mars",
+              "Saturn",
+              "Sun"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-5-9-lords/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.7 not met: nothing aspects the 9th lord Jupiter (Saturn is in Aquarius).",
+      "chart": {
+        "base": "libra",
+        "lagna": "Cancer 10",
+        "set": {
+          "Mars": "Sagittarius 10",
+          "Jupiter": "Gemini 10",
+          "Sun": "Gemini 25",
+          "Saturn": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-5-9-lords/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 9th lord Jupiter is in Pisces, not the 12th.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Cancer 10",
+        "set": {
+          "Mars": "Sagittarius 10",
+          "Jupiter": "Pisces 10",
+          "Sun": "Gemini 25",
+          "Saturn": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

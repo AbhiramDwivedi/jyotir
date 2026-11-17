@@ -1,0 +1,64 @@
+{
+  "rule": "wealth.yoga.daridra-second-mars-saturn@1",
+  "verse": "BPHS 42.16-17",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-mars-saturn/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.16-17: Libra lagna; Mars and Saturn both in the 2nd (Scorpio), with no aspect from Mercury.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 10",
+          "Saturn": "Scorpio 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mars",
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-mars-saturn/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.16-17 not met: Saturn is in Gemini, not the 2nd.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-second-mars-saturn/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mercury in Taurus aspects the 2nd: the verse says its aspect turns the result to great wealth, so the combination is not read.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 10",
+          "Saturn": "Scorpio 20",
+          "Mercury": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

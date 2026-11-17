@@ -112,6 +112,7 @@ function row(spec: string, lagnaAvailable = true): string {
     B11: 'n/a',
     L11: 'n/a',
     K: 'n/a',
+    Y: 'n/a',
   };
   for (const part of spec.split(' ').filter(Boolean)) {
     const [k, v] = part.split(':');

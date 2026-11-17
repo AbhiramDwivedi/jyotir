@@ -1,0 +1,95 @@
+{
+  "rule": "personality.yoga.durudhara@1",
+  "verse": "BPHS 37.7",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.durudhara/positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7: the Moon in Aquarius; Jupiter in Pisces (the 2nd from the Moon) and Mercury in Capricorn (the 12th from it), neither the Sun.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Mercury",
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.7 not met: only the 2nd from the Moon is occupied (Jupiter in Pisces); Mercury is in Leo.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "The Sun in the 12th from the Moon does not count: Mercury leaves Capricorn and the Sun takes it.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mercury": "Leo 10",
+          "Sun": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon frame is the lagna frame when the Moon stands in the lagna sign: Aquarius lagna, the yoga is read there once.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aquarius 10"
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter",
+              "Mercury",
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.durudhara/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The Moon is not in the lagna sign (Libra lagna), so the lagna frame does not repeat it.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

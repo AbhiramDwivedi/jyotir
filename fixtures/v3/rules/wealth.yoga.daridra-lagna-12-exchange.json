@@ -1,0 +1,103 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-12-exchange@1",
+  "verse": "BPHS 42.2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-12-exchange/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2: Libra lagna; the lagna lord Venus in the 12th (Virgo), the 12th lord Mercury in the lagna, and Mars, lord of the 2nd and 7th, joined with Mercury.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Mercury": "Libra 5",
+          "Mars": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-12-exchange/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.2 not met: the exchange holds but Mars (Leo) neither joins nor aspects either lord.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Mercury": "Libra 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-12-exchange/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect instead of conjunction: Mars in Aries, the 7th from Libra, aspects Mercury in the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Mercury": "Libra 5",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mercury",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-12-exchange/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 12th lord Mercury is in Aquarius, not in the lagna, so there is no exchange.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Mercury": "Aquarius 5",
+          "Mars": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-12-exchange/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the lagna lord is not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "rule": "wealth.yoga.dhana-yoga@1",
+  "verse": "BPHS 41.16",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 41.16: Libra lagna; the 2nd lord Mars and the 9th lord Mercury stand together in Sagittarius, a 3rd house, neither combust (the Sun is in Leo), not debilitated, at their Shadbala minimum.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 15",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Sagittarius 20"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mars",
+              "Mercury"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 41.16 not met: no 2nd or 11th lord shares a sign with a 5th or 9th lord (Mars in Leo, Mercury in Capricorn, the Sun in Sagittarius, Saturn in Gemini).",
+      "chart": {
+        "base": "libra",
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lords are together but the 9th lord Mercury is combust, 5 degrees from the Sun in Sagittarius: the strength gate fails, so the combination is not read.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Sagittarius 10",
+          "Mercury": "Sagittarius 20"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The 2nd lord Mars stands below its Shadbala minimum: the strength gate fails.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 15",
+          "Mars": "Sagittarius 10",
+          "Mercury": "Sagittarius 20"
+        },
+        "lacksStrength": [
+          "Mars"
+        ]
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lords are together in the 6th house (Pisces), a dusthana: the strength gate fails.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Sun": "Leo 15",
+          "Mars": "Pisces 10",
+          "Mercury": "Pisces 25"
+        },
+        "lacksStrength": []
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.dhana-yoga/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the lords are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

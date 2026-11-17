@@ -1,0 +1,68 @@
+{
+  "rule": "personality.yoga.pravrajya-tirthakrit@1",
+  "verse": "BPHS 79.14",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-tirthakrit/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.14: Libra lagna; Jupiter in Gemini, the 9th; Saturn in Aries aspects Jupiter (3rd), the lagna (7th) and the Moon in Capricorn (10th).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Saturn": "Aries 10",
+          "Moon": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": [
+              "Jupiter",
+              "Moon",
+              "Saturn"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-tirthakrit/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 79.14 not met: Jupiter is in Cancer, the 10th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Cancer 10",
+          "Saturn": "Aries 10",
+          "Moon": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.pravrajya-tirthakrit/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn does not aspect the Moon in Pisces.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Saturn": "Aries 10",
+          "Moon": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

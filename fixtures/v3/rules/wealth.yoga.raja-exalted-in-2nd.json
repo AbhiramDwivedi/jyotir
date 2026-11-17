@@ -1,0 +1,114 @@
+{
+  "rule": "wealth.yoga.raja-exalted-in-2nd@1",
+  "verse": "BPHS 39.18",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18: Aries lagna, the 2nd house is Taurus, and the Moon stands exalted in Taurus.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aries 10",
+        "set": {
+          "Moon": "Taurus 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Moon"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 39.18 not met: the Moon is in Gemini, the 3rd house, not in the 2nd.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aries 10",
+        "set": {
+          "Moon": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Jupiter exalted in Cancer, the 2nd house from a Gemini lagna.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Gemini 10",
+        "set": {
+          "Jupiter": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Jupiter"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Saturn exalted in Libra in the 2nd house of a Virgo lagna: the verse names only the Moon, Mercury, Jupiter and Venus.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Virgo 10",
+        "set": {
+          "Saturn": "Libra 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Venus exalted in Pisces but in the 12th house of an Aries lagna.",
+      "chart": {
+        "base": "libra",
+        "lagna": "Aries 10",
+        "set": {
+          "Venus": "Pisces 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.raja-exalted-in-2nd/boundary-4",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the 2nd house is not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

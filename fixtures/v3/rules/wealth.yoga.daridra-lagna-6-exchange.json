@@ -1,0 +1,93 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-6-exchange@1",
+  "verse": "BPHS 42.3",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-6-exchange/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.3: Libra lagna; the lagna lord Venus in the 6th (Pisces), the 6th lord Jupiter in the lagna, and Mars, lord of the 2nd and 7th, joined with Jupiter.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 5",
+          "Jupiter": "Libra 5",
+          "Mars": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-6-exchange/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.3 not met: the exchange holds but Mars (Gemini) neither joins nor aspects either lord.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 5",
+          "Jupiter": "Libra 5",
+          "Mars": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-6-exchange/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Aspect instead of conjunction: Mars in Aries aspects Jupiter in the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Pisces 5",
+          "Jupiter": "Libra 5",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Jupiter",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-6-exchange/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord Venus is in Aquarius, the 5th, not the 6th.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Aquarius 5",
+          "Jupiter": "Libra 5",
+          "Mars": "Libra 20"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}

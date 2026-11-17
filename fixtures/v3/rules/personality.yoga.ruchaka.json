@@ -1,0 +1,91 @@
+{
+  "rule": "personality.yoga.ruchaka@1",
+  "verse": "BPHS 75.1-2",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/personality.yoga.ruchaka/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2: Libra lagna; Mars exalted in Capricorn, the 4th house, a kendra.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Capricorn 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mars"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.ruchaka/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 75.1-2 not met: Mars is in Leo, the 11th house.",
+      "chart": {
+        "base": "libra"
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.ruchaka/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in its own sign Aries, the 7th house.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "supports",
+            "grahas": [
+              "Mars"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.ruchaka/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Counted from the Moon only: Mars in its own sign Scorpio is the 10th from the Moon in Aquarius but the 2nd from the lagna. The verse counts from the lagna.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Mars": "Scorpio 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.ruchaka/boundary-3",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Without the birth time the kendras are not known: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    }
+  ]
+}

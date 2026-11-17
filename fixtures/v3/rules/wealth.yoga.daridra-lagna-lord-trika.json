@@ -1,0 +1,96 @@
+{
+  "rule": "wealth.yoga.daridra-lagna-lord-trika@1",
+  "verse": "BPHS 42.5",
+  "runner": "rule",
+  "cases": [
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-trika/positive-1",
+      "kind": "positive",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5: Libra lagna; the lagna lord Venus in the 12th (Virgo) with Saturn, a malefic, and the 2nd lord Mars debilitated in Cancer.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Saturn": "Virgo 20",
+          "Mars": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mars",
+              "Saturn",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-trika/negative-1",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "BPHS 42.5 not met: the 2nd lord Mars is in its own sign Aries.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Saturn": "Virgo 20",
+          "Mars": "Aries 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-trika/boundary-1",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "Mars in Gemini, the sign of its enemy Mercury, is enough for the second clause.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Saturn": "Virgo 20",
+          "Mars": "Gemini 10"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": [
+              "Mars",
+              "Saturn",
+              "Venus"
+            ],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/wealth.yoga.daridra-lagna-lord-trika/boundary-2",
+      "kind": "boundary",
+      "frame": "lagna",
+      "derivedFrom": "The lagna lord is in the 12th with Jupiter, a benefic, not a malefic.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Venus": "Virgo 10",
+          "Jupiter": "Virgo 20",
+          "Saturn": "Aquarius 5",
+          "Mars": "Cancer 10"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    }
+  ]
+}
