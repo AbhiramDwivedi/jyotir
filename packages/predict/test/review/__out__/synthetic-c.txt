@@ -35,10 +35,10 @@ The findings counted from the lagna need the birth time, so they are not shown.
 ## Career and standing: Too little to judge yet
 One part of this reading changes if your birth time is off by a few minutes, so take it with some caution.
 
-What this means for you: Some of what follows depends on your exact birth time, so take it with some caution. Your persistence tends to bring good results at work. Work that needs order and long service tends to open doors, one leading to the next, and the moves you make tend to land well. Your skill at work may go less noticed than it deserves. Others may get the credit for clever work, especially when you work quietly. Putting your ideas on record helps. Good counsel at work may be harder to find or to give. Advice may need weighing before you act on it, and a second opinion on big decisions is worth having. A second area of your work may also ask for extra care; knowing where it lies is half the help. Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here comes from the parts of your chart that do not depend on the hour of birth. Even a rough birth time brings the full reading and its times.
+What this means for you: Some of what follows depends on your exact birth time, so take it with some caution. Your persistence is likely to bring good results at work. Work that needs order and long service often opens doors, one leading to the next, and the moves you make usually land well. Your skill at work may go less noticed than it deserves. Others may get the credit for clever work, especially when you work quietly. Putting your ideas on record helps. Good advice at work may be harder to find or to give. Weigh advice before you act on it, and get a second opinion on big decisions. A second area of your work may also need extra care; knowing where it lies is half the help. Without your birth time, only part of this can be read, so no overall judgement is given. What you see here comes from the parts of your chart that do not depend on the hour. If you know even roughly when you were born, add it to get the full reading and its dates.
 
 When:
-Times for work need your birth time, so none are listed.
+The good and hard times for your work can only be found from your birth time, so none are shown here.
 
 ▸ Why we say this
 Overall: Not enough data.
@@ -279,4 +279,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r19; as of 2026-10-20.
+Content en@0.4.1-r20; as of 2026-10-20.
