@@ -219,7 +219,7 @@ const SAMPLE_RULE_ARGS = {
 };
 /** The longest clause list a summary can carry (every input on some side). */
 const SAMPLE_CLAUSES =
-  'Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain; your navamsa pulls both ways';
+  'Your seventh house and Venus are good for marriage; the lord of your seventh house is weak; your navamsa pulls both ways';
 /** Rows whose first sentences are templated from the family verdicts (M10). */
 const TEMPLATED = /^row\.(MAR|PER)-(98c?|99)$/;
 
