@@ -24,8 +24,8 @@ import { VerdictLabel } from './verdict';
 import { Why } from './why';
 import { t, tn } from '../../i18n';
 
-/** An h4 inside a card: small caps label, visibly below the card's serif h3. */
-const SUBHEAD = 'text-sm font-semibold uppercase tracking-wide text-muted-foreground';
+/** An h4 inside a card: small muted label, visibly below the card's serif h3. */
+const SUBHEAD = 'text-sm font-semibold tracking-wide text-muted-foreground';
 
 /**
  * One domain, impact first (R2): the plain headline under the title and verdict badge, "What
