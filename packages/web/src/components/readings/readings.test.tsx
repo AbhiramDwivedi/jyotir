@@ -67,7 +67,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     const personality = screen.getByTestId('domain-personality');
     expect(within(marriage).getByRole('heading', { level: 3 }).textContent).toBe('Marriage');
     expect(within(personality).getByRole('heading', { level: 3 }).textContent).toBe(
-      'Personality and constitution',
+      'Personality and temperament',
     );
     for (const card of [marriage, personality]) {
       const v = within(card).getByTestId('verdict');
@@ -91,7 +91,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
           Node.DOCUMENT_POSITION_FOLLOWING,
       ).toBeTruthy();
     expect(screen.getByTestId('popular').textContent).toMatch(
-      /^Popular tradition, not in classical texts/,
+      /^Mangal dosha \(a marriage-matching check\): popular tradition/,
     );
   });
 

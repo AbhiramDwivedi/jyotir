@@ -23,7 +23,7 @@ test('R2: the visible report has no technical words until a chevron is opened', 
     expect(JARGON.exec(n.replace(/\b(mahadasha|antardasha)\b/g, 'period'))?.[0]).toBeUndefined();
   const before = now.reduce((s, n) => s.split(n).join(''), await readingsText(page));
   expect(before).toContain('What this means for you');
-  expect(before).toContain('Some real support, some strain');
+  expect(before).toContain('Good and hard times mixed');
   expect(before).toContain('Why we say this');
   expect(JARGON.exec(before)?.[0]).toBeUndefined();
   expect(CITATION.exec(before)?.[0]).toBeUndefined();

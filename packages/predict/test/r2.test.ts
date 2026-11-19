@@ -123,7 +123,7 @@ describe('R2 headline: the state in plain words', () => {
         if (prior) expect(d.headline.text).toBe(prior);
         byState.set(d.state, d.headline.text);
       }
-    expect(byState.get('mixed')).toBe('Some real support, some strain');
+    expect(byState.get('mixed')).toBe('Good and hard times mixed');
     expect(new Set(byState.values()).size).toBe(byState.size);
   });
 });
@@ -246,7 +246,7 @@ describe('R2 "What this means for you"', () => {
     const care = m?.impact.filter((i) => i.side === 'afflicts') ?? [];
     expect(care).toHaveLength(2);
     expect(care[0]?.text.text).toMatch(
-      /^Married life may need more patience and support from both of you\. Kindness /,
+      /^Married life may need more patience and give and take from both of you\. Kindness /,
     );
     expect(care[1]?.text.text).toMatch(/^This may show more as the years go on/);
     for (const c of care)
@@ -258,10 +258,10 @@ describe('R2 "What this means for you"', () => {
       }
   });
 
-  it('a finding that depends on the birth time says so: each, or once for all', () => {
-    const LEAD = 'Each of these points depends on your exact birth time.';
+  it('a finding that depends on the birth time says so, once for the paragraph', () => {
+    const LEAD =
+      'Some of what follows depends on your exact birth time, so take it with some caution.';
     let leads = 0;
-    let prefixed = 0;
     for (const r of ALL)
       for (const d of r.domains) {
         const counted = d.families
@@ -286,16 +286,14 @@ describe('R2 "What this means for you"', () => {
         const hasLead = d.impact[0]?.text.text === LEAD;
         if (hasLead) {
           leads++;
-          expect(findings.length).toBeGreaterThanOrEqual(2);
-          for (const i of findings) expect(unsure(i)).toBe(true);
-        }
-        for (const i of findings) {
-          const says = i.text.text.startsWith('Depending on your exact birth time, ');
-          if (says) prefixed++;
-          if (perPlanet(i)) {
-            if (says) expect(unsure(i) && !hasLead, i.text.text).toBe(true);
-          } else expect(says, i.text.text).toBe(unsure(i) && !hasLead);
-        }
+          expect(findings.some(unsure)).toBe(true);
+        } else
+          for (const i of findings) if (!perPlanet(i)) expect(unsure(i), i.text.text).toBe(false);
+        // The novice review (2026-11-19): no reading opens on the birth-time qualifier.
+        for (const i of findings)
+          expect(i.text.text.startsWith('Depending on your exact birth time, '), i.text.text).toBe(
+            false,
+          );
       }
     // synthetic-a-window: every deciding finding of marriage holds over part of the window, so
     // one lead says it for all (the other domains' findings there need not, and the loop above
@@ -320,7 +318,6 @@ describe('R2 "What this means for you"', () => {
       false,
     ]);
     expect(leads).toBeGreaterThan(0);
-    expect(prefixed + leads).toBeGreaterThan(0);
   });
 });
 
@@ -796,7 +793,7 @@ describe('R2 popular block: a plain sentence first', () => {
       if (p.mangal.present) expect(p.impact.text).toMatch(/popular method/);
     }
     expect(rev('nehru').popularBlock.impact.text).toBe(
-      'By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method that checks from three starting points finds it, as it does for most people.',
+      'By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method finds it, as it does for most people, so it is set aside here and is no cause for worry.',
     );
   });
 });

@@ -348,7 +348,9 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
 describe('the record of the popular block', () => {
   it('exists and is labelled', () => {
     expect(RECORDS).toContain(`${MANGAL_POPULAR}@1`);
-    expect(render(cat, 'popular.label').text).toBe('Popular tradition, not in classical texts');
+    expect(render(cat, 'popular.label').text).toBe(
+      'Mangal dosha (a marriage-matching check): popular tradition',
+    );
   });
   it('timing rules have records', () => {
     for (const t of DOMAIN_TIMING_RULES) expect(RECORDS).toContain(t.key);
@@ -480,7 +482,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r18');
+    expect(cat.contentVersion).toBe('en@0.4.1-r19');
   });
 });
 

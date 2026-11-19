@@ -52,7 +52,7 @@
     },
     {
       "id": "label.timeSensitiveInput.career",
-      "text": "{varga, select, D10 {The reading from the dashamsa (the tenth-division chart) is only a few minutes of birth time wide, so a small change in your birth time could change it. Take it as less settled than the rest.} other {This reading depends closely on your exact birth time.}}",
+      "text": "{varga, select, D10 {One part of this reading changes if your birth time is off by a few minutes, so take it with some caution.} other {This reading depends closely on your exact birth time.}}",
       "status": "draft",
       "sourceRefs": []
     },
