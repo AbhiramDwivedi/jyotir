@@ -127,14 +127,14 @@
     {
       "id": "popular.mangal.present",
       "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
-      "impact": "{classical, select, present {By the classical rule you have mangal dosha, and the popular method agrees. In matching, it is set aside when both partners have it.} cancelled {By the classical rule, the mangal dosha in your chart is set aside. The popular method, which counts from three points, says you have it; most charts have it that way.} absent {By the classical rule you do not have mangal dosha. The popular method, which counts from three points, says you do; most charts have it that way.} other {The classical rule needs your birth time. The popular method, which counts from three points, says you have mangal dosha; most charts have it that way.}}",
+      "impact": "{classical, select, present {By the classical rule you have mangal dosha, a point many families check when matching for marriage. The popular method agrees, and in matching it is set aside when both partners have it.} cancelled {By the classical rule you have mangal dosha, a point many families check when matching for marriage, but it is set aside for you. A popular method that checks from three starting points finds it, as it does for most people.} absent {By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method that checks from three starting points finds it, as it does for most people.} other {The classical rule for mangal dosha, a point many families check when matching for marriage, needs your birth time. A popular method that checks from three starting points finds it, as it does for most people.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
     {
       "id": "popular.mangal.absent",
       "text": "{classical, select, absent {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.} other {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
-      "impact": "{classical, select, absent {Neither the classical rule nor the popular method finds mangal dosha in your chart.} other {The popular method does not find mangal dosha in your chart. The classical rule needs your birth time.}}",
+      "impact": "{classical, select, absent {Neither the classical rule nor the popular method finds mangal dosha for you. It is a point many families check when matching for marriage.} other {The popular method does not find mangal dosha for you, a point many families check when matching for marriage. The classical rule needs your birth time.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -158,7 +158,7 @@
     },
     {
       "id": "summary.clause",
-      "text": "{side, select, good {{parts} {plural, select, yes {speak} other {speaks}} well {goodFor}} strain {{parts} {plural, select, yes {are} other {is}} under strain} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
+      "text": "{side, select, good {{parts} {plural, select, yes {are} other {is}} good {goodFor}} strain {{parts} {plural, select, yes {are} other {is}} weak} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -188,7 +188,7 @@
     },
     {
       "id": "label.mergeNote",
-      "text": "Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are one, shown under the lagna.",
+      "text": "Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are the same. They are shown once, under the lagna.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -272,7 +272,7 @@
     },
     {
       "id": "label.headline",
-      "text": "{state, select, favourable {Well supported} leansfavourable {Leaning towards support} mixed {Some real support, some strain} leanschallenging {Leaning towards strain} challenging {Asks for patience and care} noindication {No strong lean either way} other {Too little to judge yet}}",
+      "text": "{state, select, favourable {Well supported} leansfavourable {Leaning towards support} mixed {Some real support, some strain} leanschallenging {Leaning towards strain} challenging {Needs patience and care} noindication {No strong lean either way} other {Too little to judge yet}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -290,7 +290,7 @@
     },
     {
       "id": "label.placements.intro",
-      "text": "What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.",
+      "text": "What the classical texts say about each placement, one at a time. The readings above weigh them together; here each one stands on its own.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -326,7 +326,7 @@
     },
     {
       "id": "label.placements.precedence",
-      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so it takes precedence.",
+      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so go by that reading where the two differ.",
       "status": "draft",
       "sourceRefs": []
     },

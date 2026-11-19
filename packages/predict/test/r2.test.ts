@@ -796,7 +796,7 @@ describe('R2 popular block: a plain sentence first', () => {
       if (p.mangal.present) expect(p.impact.text).toMatch(/popular method/);
     }
     expect(rev('nehru').popularBlock.impact.text).toBe(
-      'By the classical rule you do not have mangal dosha. The popular method, which counts from three points, says you do; most charts have it that way.',
+      'By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method that checks from three starting points finds it, as it does for most people.',
     );
   });
 });
