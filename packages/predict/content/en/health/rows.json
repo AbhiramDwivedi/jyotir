@@ -5,56 +5,56 @@
     {
       "id": "row.HLT-00",
       "text": "Without a birth time the lagna, the rising sign, cannot be fixed, and Parashara reads the body and its health from it (BPHS 11.2). So no overall judgement on your health is given here. The reading from your Moon sign is shown below as a partial guide, together with the condition of the Sun. If you can find your birth time, even roughly, enter it with how sure you are (for example, about 6 am, give or take half an hour), and the full reading will follow.",
-      "impact": "Without your birth time only part of your health can be read, mostly from the parts of your chart that do not depend on the hour of birth. Take what is said here as a partial guide, not a full reading. Even a rough birth time brings the full reading and its times.",
+      "impact": "Without your birth time, only part of your health can be read, so no overall judgement is given. What you see here comes from the parts of your chart that do not depend on the hour. If you know even roughly when you were born, add it to get the full reading and its dates.",
       "status": "draft",
       "sourceRefs": ["row:HLT-00", "verse:BPHS 11.2"]
     },
     {
       "id": "row.HLT-01",
       "text": "One of the things this reading needs could not be worked out for your chart, so no overall judgement on your health is given. The findings that could be read are listed below with their reasons; take them as separate indications. The missing part is usually a condition this report does not yet read, and the reading will be completed when it is available.",
-      "impact": "Part of what this reading needs is missing for your chart, so no overall judgement is given. Take what can be read as single signs, not a verdict. Each says something about one side of your health, but they have not been weighed against each other.",
+      "impact": "Part of what this reading needs is missing, so no overall judgement is given. Take each point that can be read on its own, not as a verdict. Each one says something about one side of your health, but they have not been weighed against each other.",
       "status": "draft",
       "sourceRefs": ["row:HLT-01"]
     },
     {
       "id": "row.HLT-02",
-      "text": "Your lagna lord is well disposed, the combinations Parashara names for bodily ease are present (BPHS 12.2), and nothing on the lagna itself or in the Sun speaks against them. Parashara links such a chart with good health and bodily ease (BPHS 12.6). Health is read here only as a tendency: the chart inclines you towards good health rather than frequent complaint. The findings below say which placements give this reading.",
-      "impact": "Taken together, your chart leans clearly towards good health. The main signs for your health point the same way, so this is a settled reading, though still a tendency and not a promise. It tends to show as steady energy and a constitution that serves you well.",
+      "text": "Your lagna lord is well disposed, the combinations Parashara names for bodily ease are present (BPHS 12.2), and nothing on the lagna itself or in the Sun goes against them. Parashara links such a chart with good health and bodily ease (BPHS 12.6). Health is read here only as a tendency: the chart inclines you towards good health rather than frequent complaint. The findings below say which placements give this reading.",
+      "impact": "Overall, your health is likely to be good. The main points for your health agree, so this is a firm reading, though still a tendency and not a promise. It often shows as steady strength and a constitution that serves you well.",
       "status": "draft",
       "sourceRefs": ["row:HLT-02", "verse:BPHS 12.2", "verse:BPHS 12.6", "verse:BPHS 11.14"]
     },
     {
       "id": "row.HLT-03",
-      "text": "Your lagna lord is under strain, the combination Parashara names as a sign of strain on the body is present, and nothing on the lagna itself eases it. In practice this tends to show as health that needs care and steady habits, and health issues may come up at times. This is a tendency, not a diagnosis, and nothing here names a condition or says what will happen. The findings below say where the strain lies, and which placements, if any, ease it.",
-      "impact": "Taken together, your health needs looking after, and health issues may affect you in some stretches of life. Most of the main signs ask for care, so this is a firm reading, though a tendency and not a diagnosis. Steady habits and timely medical advice tend to serve you well.",
+      "text": "Your lagna lord is weak, the combination Parashara names as a sign of strain on the body is present, and nothing on the lagna itself eases it. In practice this tends to show as health that needs care and steady habits, and health issues may come up at times. This is a tendency, not a diagnosis, and nothing here names a condition or says what will happen. The findings below say where the strain lies, and which placements, if any, ease it.",
+      "impact": "Overall, your health needs looking after, and health issues may affect you at some times of life. Most of the main points ask for care, so this is a firm reading, though a tendency and not a diagnosis. Steady habits and timely medical advice serve you well.",
       "status": "draft",
       "sourceRefs": ["row:HLT-03", "verse:BPHS 17.13-14", "verse:BPHS 12.2", "verse:BPHS 12.3"]
     },
     {
       "id": "row.HLT-97",
       "text": "Neither the lagna nor its lord shows a marked condition in your chart, the Sun is in an ordinary sign, and the two combinations Parashara names for the body are not present, so the classical rules used here give no lean either way. Nothing here points to a difficulty, and nothing marks out a particular strength. Your health is then more a matter of ordinary habits than of anything in the chart.",
-      "impact": "Nothing marked shows either way for your health in this chart, since neither a particular strength nor a particular difficulty stands out among the signs read here. Your wellbeing then rests more on everyday habits, rest and care than on anything the chart points to. In a chart like this, regular sleep and time to unwind each day tend to count for more than any single sign. Noticing how you feel through busy stretches, and asking for medical advice whenever something seems wrong, tends to serve you well over the years.",
+      "impact": "Nothing stands out either way for your health, since no particular strength and no particular difficulty shows among the points read here. How well you feel then rests more on everyday habits, rest and the care you take than on anything fixed at birth. With a reading like this, regular sleep, good meals and some time to unwind each day make more difference than any single point. Notice how you feel through busy times, and see a doctor whenever something seems wrong, since that habit serves you well over the years.",
       "status": "draft",
       "sourceRefs": ["row:HLT-97"]
     },
     {
       "id": "row.HLT-98",
-      "text": "Your chart leans towards good health. {clauses}, and none of the deciding findings speaks against it, though they fall short of a full favourable reading. A full reading needs the lagna lord and the combinations Parashara names to agree, which they do not do here, so only a lean is stated. This is a tendency, not a promise. The findings below give the reasons.",
-      "impact": "On balance your chart leans towards good health. Some of the signs read for health speak for it, and none of the deciding ones points the other way, though they fall short of a full reading in your favour. Take it as a real tendency rather than a promise: your constitution tends to respond well to the care you give it.",
+      "text": "Your chart leans towards good health. {clauses}, and none of the deciding findings goes against it. They are not enough for a full favourable reading. A full reading needs the lagna lord and the combinations Parashara names to agree, which they do not do here, so only a lean is stated. This is a tendency, not a promise. The findings below give the reasons.",
+      "impact": "Overall, the reading leans towards good health. Some of the main points favour good health, and none of them goes against it. They are not enough for a firm reading, so take this as a real lean rather than a promise. Your constitution usually responds well to the care you give it, so regular sleep and steady habits pay off over the years.",
       "status": "draft",
       "sourceRefs": ["row:HLT-98"]
     },
     {
       "id": "row.HLT-98c",
-      "text": "Your chart leans towards strain on your health, which may need care. {clauses}, and none of the deciding findings speaks in favour, though not broadly enough for a full challenging reading. This is a particular point to look after rather than a general weakness. The findings below show where it lies, and regular habits tend to keep it in check. Health is read here only as a tendency, never as a diagnosis.",
-      "impact": "One part of your health may need looking after, rather than your health in general. The signs that ask for care are few, and none of the deciding ones speaks in its favour, so this is a lean and not a firm reading. Regular habits and timely medical advice tend to keep it in check.",
+      "text": "Your chart leans towards strain on your health, which may need care. {clauses}, and none of the deciding findings favours it, though not broadly enough for a full challenging reading. This is a particular point to look after rather than a general weakness. The findings below show where it lies, and regular habits tend to keep it in check. Health is read here only as a tendency, never as a diagnosis.",
+      "impact": "One part of your health may need looking after, rather than your health in general. Only a few points ask for care, and none of the main points favours your health. So this is a lean, not a firm reading. Regular habits and timely medical advice help keep it in check.",
       "status": "draft",
       "sourceRefs": ["row:HLT-98c"]
     },
     {
       "id": "row.HLT-99",
       "text": "Your chart gives a mixed picture for your health. {clauses}. Parashara weighs each factor on its own (BPHS 12.1). The findings below give the reason for each.",
-      "impact": "Your chart holds signs on both sides for your health, and neither cancels the other. Health issues may affect you in some stretches of life, while others bring steadier energy; the times below show which is which. In the harder spells, regular rest and timely medical advice tend to serve you well.",
+      "impact": "Your chart has points on both sides for your health, and neither cancels the other. Health issues may affect you at some times of life, while other times feel steadier. The dates below show which is which. In the harder times, regular rest and timely medical advice serve you well.",
       "status": "draft",
       "sourceRefs": ["row:HLT-99", "verse:BPHS 12.1"]
     }
