@@ -885,7 +885,7 @@ describe('S14: the glossary', () => {
       expect(e?.match.some((m) => new RegExp(m, 'i').test(`your ${o} house`))).toBe(true);
       expect(lintProblems(e?.text ?? '')).toEqual([]);
     });
-    expect(byId.get('glossary.house-7')?.text).toMatch(/governs marriage and partnership/);
+    expect(byId.get('glossary.house-7')?.text).toMatch(/is about marriage and partnership/);
     expect(byId.get('glossary.house-8')?.text).not.toMatch(/longevity|life|death/i);
     const r = rev('tendulkar');
     expect(r.glossary).toContain('glossary.house-7');

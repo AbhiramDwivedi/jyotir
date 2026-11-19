@@ -156,7 +156,7 @@ test('S7, N1, N3: unknown time on a phone and on paper', async ({ page }) => {
   await expect(page.getByTestId('md-dates').first()).toHaveText(/^from birth \(/);
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-code="TIME_UNKNOWN"]')).toBeVisible();
-  await expect(page.getByText('Open one to see its antardashas.')).toBeHidden();
+  await expect(page.getByText('Open one to see its sub-periods (antardashas).')).toBeHidden();
   // S13: the engine line is the footer, not the print header
   await expect(page.getByTestId('print-header')).not.toContainText('Engine');
   await expect(page.getByTestId('provenance')).toBeVisible();
