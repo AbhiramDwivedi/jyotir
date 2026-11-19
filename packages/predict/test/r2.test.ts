@@ -39,6 +39,10 @@ import {
   LONG_PARAGRAPHS_TODO,
   impactProblems,
   nowProblems,
+  PLAIN_DOMAINS,
+  plainDomainProblems,
+  plainProblems,
+  plainTimingProblems,
   planetNameProblems,
   sentences,
   whenProblems,
@@ -100,9 +104,13 @@ const SWEEP: readonly AssembledReport[] = await (() => {
 })();
 const ALL: readonly AssembledReport[] = [...REVIEW.values(), ...SWEEP];
 const cat = catalog('en');
-/** A When line's years and its direction head, without the planet and the longer wording. */
+/**
+ * A When line's years and its direction head, without the planet and the longer wording. A
+ * plain domain's line (PLAIN_DOMAINS) is "years: head. what helps."; the others name the period
+ * first, then "A stretch ...: what helps".
+ */
 const gist = (s: string): string =>
-  `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
+  `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? /^[^:]+: ([^.]+)\./.exec(s)?.[1] ?? ''}`;
 
 describe('R2 headline: the state in plain words', () => {
   it('every domain has a plain headline, one per state', () => {
@@ -169,6 +177,35 @@ describe('R2 "What this means for you"', () => {
     },
   );
 
+  // Plain language (owner's feedback, 2026-11-18; STYLE.md section 6): for the domains in
+  // PLAIN_DOMAINS, what a reader sees on a card (the paragraph, the Now line and the shown When
+  // lines) passes the plain lint, with no repeated openings and few "tends to".
+  it.each([...PLAIN_DOMAINS])('reads plainly on the review charts: %s', (domain) => {
+    let checked = 0;
+    for (const [id, r] of REVIEW)
+      for (const d of r.domains) {
+        if (d.domain !== domain) continue;
+        const paragraph = d.impact.map((i) => i.text.text).join(' ');
+        const t = r.timing.find((x) => x.domain === domain);
+        const lines = [
+          ...(t?.now ? [t.now.text.text] : []),
+          ...(t?.when.filter((w) => w.shown).map((w) => w.text.text) ?? []),
+        ];
+        for (const i of d.impact)
+          expect(plainProblems(i.text.text), `${id}: ${i.text.text}`).toEqual([]);
+        for (const l of lines) expect(plainTimingProblems(l), `${id}: ${l}`).toEqual([]);
+        // the quiet line is one fixed, muted sentence pair by design, so it is left out of the
+        // repeated-opening count (it is still linted line by line above)
+        const varied = [
+          ...(t?.now ? [t.now.text.text] : []),
+          ...(t?.when.filter((w) => w.shown && !w.quiet).map((w) => w.text.text) ?? []),
+        ];
+        expect(plainDomainProblems(paragraph, varied), `${id}: ${paragraph}`).toEqual([]);
+        checked++;
+      }
+    expect(checked).toBeGreaterThan(0);
+  });
+
   it('each sentence traces to a deciding finding on the same side, or to the row', () => {
     for (const r of ALL)
       for (const d of r.domains) {
@@ -209,7 +246,7 @@ describe('R2 "What this means for you"', () => {
     const care = m?.impact.filter((i) => i.side === 'afflicts') ?? [];
     expect(care).toHaveLength(2);
     expect(care[0]?.text.text).toMatch(
-      /^Married life may ask for more patience and support from both of you\. Kindness /,
+      /^Married life may need more patience and support from both of you\. Kindness /,
     );
     expect(care[1]?.text.text).toMatch(/^This may show more as the years go on/);
     for (const c of care)
@@ -481,7 +518,10 @@ describe('R2 "When": the periods in plain words', () => {
             );
             expect(Date.parse(l?.window.endUtc ?? '')).toBeLessThanOrEqual(Date.parse(w.endUtc));
           }
-          expect(whenProblems(w.text.text), w.text.text).toEqual([]);
+          // a plain domain's When line has its own, shorter shape (plainTimingProblems)
+          if (!PLAIN_DOMAINS.includes(t.domain))
+            expect(whenProblems(w.text.text), w.text.text).toEqual([]);
+          else expect(plainTimingProblems(w.text.text), w.text.text).toEqual([]);
         }
       }
   });
@@ -554,12 +594,12 @@ describe('R2 "When": the periods in plain words', () => {
       Date.parse('2000-06-01T00:00:00Z'),
     );
     expect(w.map((x) => [gist(x.text.text), x.past, x.current, x.shown, x.periods])).toEqual([
-      ['1990 to 2000: A supportive stretch for marriage matters', true, false, false, [0]],
-      ['2000 to 2010 (current): A supportive stretch for marriage matters', false, true, true, [1]],
+      ['1990 to 2000: a good time for married life', true, false, false, [0]],
+      ['2000 to 2010 (now): a good time for married life', false, true, true, [1]],
     ]);
-    // the whole line: the period, its planet in plain words, then what the stretch tends to bring
+    // the whole line: the dates, what the time is like, what helps; no period or planet name
     expect(w[0]?.text.text).toBe(
-      '1990 to 2000: the mahadasha of Venus. Venus is the planet of affection and married life. A supportive stretch for marriage matters: affection and agreement tend to come more easily, and plans made together tend to hold.',
+      '1990 to 2000: a good time for married life. Affection and agreement come more easily, and plans you make together are more likely to hold.',
     );
   });
 
@@ -590,7 +630,7 @@ describe('R2 "When": the periods in plain words', () => {
     const t = rev('synthetic-b').timing.find((t) => t.domain === 'marriage');
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
-      '2041 to 2043: the antardasha of Mercury within the mahadasha of the Sun. The later part falls under Venus. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.',
+      '2041 to 2043: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.',
     );
     expect(w?.periods.map((i) => t?.lines[i]?.window.period.lord)).toEqual(['Mercury', 'Venus']);
   });
@@ -599,18 +639,19 @@ describe('R2 "When": the periods in plain words', () => {
     const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
     // the running Saturn antardasha, 11 Dec 1909 to 20 Jan 1911, is said in the 'now' line
     expect(t?.now?.text.text).toMatch(
-      /antardasha of Saturn began 20 days before 1 Jan 1910 and runs until 20 Jan 1911\. The antardasha is the one that bears on marriage matters\. Saturn governs partnership and marriage in your chart\. A stretch that asks for more patience in marriage matters: [^.]+\.$/,
+      /^Right now, until 20 Jan 1911: a slower, harder time for married life\. [^.]+\.$/,
     );
+    expect(t?.now?.periods.map((i) => t.lines[i]?.window.period.lord)).toEqual(['Saturn']);
     expect(t?.when.filter((w) => w.shown && !w.quiet).map((w) => gist(w.text.text))).toEqual([
-      '1912 to 1932: A stretch with both support and strain for marriage matters',
-      '1924 to 1928 (inside the stretch above): A stretch that asks for more patience in marriage matters',
-      '1934 to 1935: A stretch that asks for more patience in marriage matters',
+      '1912 to 1932: a time of ups and downs for married life',
+      '1924 to 1928 (part of the time above): a slower, harder time for married life',
+      '1934 to 1935: a slower, harder time for married life',
     ]);
     // the years between the Now line and the Venus line, and between 1932 and 1934, are
     // listed as quiet so the list leaves no gap
     expect(t?.when.filter((w) => w.shown && w.quiet).map((w) => w.text.text)).toEqual([
-      '20 Jan 1911 to 17 Jan 1912: an ordinary time for marriage matters, with nothing special either way.',
-      '1932 to 1934: an ordinary time for marriage matters, with nothing special either way.',
+      '20 Jan 1911 to 17 Jan 1912: an ordinary time for married life. Nothing about this time pushes it one way or the other.',
+      '1932 to 1934: an ordinary time for married life. Nothing about this time pushes it one way or the other.',
     ]);
     const venus = t?.when.find((w) => w.text.text.startsWith('1912 to 1932'));
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
@@ -642,12 +683,9 @@ describe('R2 "When": the periods in plain words', () => {
       Date.parse('1990-01-01T00:00:00Z'),
     );
     expect(w.map((x) => [gist(x.text.text), x.periods])).toEqual([
-      ['2000 to 2010: A stretch with both support and strain for marriage matters', [0]],
-      [
-        '2008 to 2010 (inside the stretch above): A stretch that asks for more patience in marriage matters',
-        [1],
-      ],
-      ['2010 to 2020: A stretch that asks for more patience in marriage matters', [2]],
+      ['2000 to 2010: a time of ups and downs for married life', [0]],
+      ['2008 to 2010 (part of the time above): a slower, harder time for married life', [1]],
+      ['2010 to 2020: a slower, harder time for married life', [2]],
     ]);
     for (const x of w.filter((y) => y.within))
       expect(w.some((o) => !o.within && o.startUtc <= x.startUtc && x.endUtc <= o.endUtc)).toBe(
@@ -674,11 +712,15 @@ describe('R2 "When": the running periods come first', () => {
       for (const t of r.timing) {
         const n = t.now;
         if (!n) continue;
-        expect(n.text.text).toMatch(
-          new RegExp(
-            `^Now: the mahadasha of (the )?${n.md.lord}, which began .+ Within it, the antardasha of (the )?${n.ad.lord} began `,
-          ),
-        );
+        // a plain domain's Now line names no period: the dates and what the time is like
+        if (PLAIN_DOMAINS.includes(t.domain))
+          expect(n.text.text).toMatch(/^Right now, until [^:]+: /);
+        else
+          expect(n.text.text).toMatch(
+            new RegExp(
+              `^Now: the mahadasha of (the )?${n.md.lord}, which began .+ Within it, the antardasha of (the )?${n.ad.lord} began `,
+            ),
+          );
         expect(nowProblems(n.text.text), n.text.text).toEqual([]);
         expect(n.neutral).toBe(n.reason !== undefined);
         // its periods are said nowhere else
@@ -704,7 +746,7 @@ describe('R2 "When": the running periods come first', () => {
     expect(t?.now?.reason).toBeUndefined();
     expect(t?.now?.direction).toBe('afflicts');
     expect(t?.now?.text.text).toMatch(
-      / The antardasha is the one that bears on marriage matters\. Venus is the planet of affection and married life\. A stretch that asks for more patience in marriage matters: [^.]+\.$/,
+      /^Right now, until [^:]+: a slower, harder time for married life\. [^.]+\.$/,
     );
     // its own line is folded in, not repeated below
     expect(t?.now?.periods.length).toBeGreaterThan(0);
@@ -903,6 +945,8 @@ describe('"When" starts at birth and leaves no gap (user feedback, 2026-11)', ()
             expect(w.direction).toBe('none');
             expect(w.within).toBe(false);
             expect(nowProblems(w.text.text), w.text.text).toEqual([]);
+            if (PLAIN_DOMAINS.includes(t.domain))
+              expect(plainTimingProblems(w.text.text), w.text.text).toEqual([]);
           }
     expect(quiet).toBeGreaterThan(0);
   });

@@ -193,10 +193,10 @@ No periods for learning are read without the birth time: the fifth house and its
 
 ## Marriage: Too little to judge yet
 
-What this means for you: Depending on your exact birth time, you may feel unsettled in close partnership at times, even when nothing is wrong. Feeling understood by a partner may matter more to you than the words themselves. A gentle word at the right moment tends to go a long way. Without your birth time only part of this can be read, so no overall judgement is given; take it as a partial picture. What is read here comes from the parts of your chart that do not depend on the hour. Even a rough birth time brings the full reading and its times.
+What this means for you: Depending on your exact birth time, you may feel unsettled in close partnership at times, even when nothing is wrong. Feeling understood may matter more to you than the words themselves. A gentle word at the right moment goes a long way. Without your birth time, only part of this can be read, so no overall judgement is given. What you see here comes from the parts of your chart that do not depend on the hour. If you know even roughly when you were born, add it to get the full reading and its dates.
 
 When:
-Times for marriage matters need your birth time, so none are listed.
+The good and hard times for married life can only be found from your birth time, so none are shown here.
 
 ▸ Why we say this
 Overall: Not enough data.
@@ -279,4 +279,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r16; as of 2026-10-20.
+Content en@0.4.1-r17; as of 2026-10-20.

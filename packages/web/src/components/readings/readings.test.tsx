@@ -259,7 +259,7 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     }
     const marriage = screen.getByTestId('domain-marriage');
     expect(within(marriage).getByTestId('when-none').textContent).toBe(
-      'Times for marriage matters need your birth time, so none are listed.',
+      'The good and hard times for married life can only be found from your birth time, so none are shown here.',
     );
     // the technical reason is behind the chevron
     expect(

@@ -58,14 +58,15 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       'Some real support, some strain',
     );
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
-    // each line: the years, the period and its planet, then what the stretch tends to bring
+    // each marriage line (plain language, STYLE.md section 6): the years, then what the time is
+    // like and what helps, with no period or planet name
     const gist = (s: string): string =>
-      `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
+      `${s.split(': ')[0] ?? ''}: ${/^[^:]+: ([^.]+)\./.exec(s)?.[1] ?? ''}`;
     // the running mahadasha is folded into the Now line, so its antardasha carries no pointer
     expect(lines.filter((l) => l.dataset.quiet !== 'true').map((l) => gist(l.textContent))).toEqual(
       [
-        '1995 to 1999: A stretch with both support and strain for marriage matters',
-        '2011 to 2014: A stretch with both support and strain for marriage matters',
+        '1995 to 1999: a time of ups and downs for married life',
+        '2011 to 2014: a time of ups and downs for married life',
       ],
     );
     // the years between them that no period bears on are said plainly, muted (user feedback,
@@ -73,7 +74,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     const quiet = lines.filter((l) => l.dataset.quiet === 'true');
     expect(quiet.length).toBeGreaterThan(0);
     for (const q of quiet) {
-      expect(q.textContent).toMatch(/^\d{4} to \d{4}: an ordinary time for marriage matters/);
+      expect(q.textContent).toMatch(/^\d{4} to \d{4}: an ordinary time for married life/);
       expect(q.className).toContain('text-muted-foreground');
     }
     for (const l of lines) expect(l.closest('details')).toBeNull();
@@ -176,8 +177,9 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     expect(now.length).toBeGreaterThan(0);
     for (const n of now) {
       expect(n.closest('details')).toBeNull();
+      // a plain-language domain (PLAIN_DOMAINS in predict's test/lint.ts) names no period
       expect(n.textContent).toMatch(
-        /^Now: the mahadasha of .+, which began .+ before 14 Nov 1989 and runs until .+ Within it, the antardasha of /,
+        /^(Now: the mahadasha of .+, which began .+ before 14 Nov 1989 and runs until .+ Within it, the antardasha of |Right now, until [^:]+: )/,
       );
       const when = n.parentElement?.querySelector('[data-testid="when"]');
       if (when)
@@ -187,7 +189,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     expect(neutral.length).toBeGreaterThan(0);
     for (const n of neutral) {
       expect(n.className).toMatch(/text-muted-foreground/);
-      expect(n.textContent).toMatch(/Neither period bears specially on /);
+      expect(n.textContent).toMatch(/Neither period bears specially on |an ordinary time for /);
       const reason = n.closest('section')?.querySelector('[data-testid="period-now"]');
       expect(reason?.textContent).toMatch(/^Antardasha of .*\(BPHS 48\.\d\)\.$/);
       if (reason) expect(closedChevron(reason)).not.toBeNull();

@@ -22,12 +22,17 @@ import {
 import type { ContentEntry } from '../src/index.js';
 import {
   IMPACT_MIN_WORDS,
+  PLAIN_DOMAINS,
   SHORT_ROWS_TODO,
   impactProblems,
   lintProblems,
   nowProblems,
   planetNameProblems,
+  plainDomainProblems,
+  plainProblems,
+  plainTimingProblems,
   sentences,
+  tendCount,
   whenProblems,
   wordCount,
 } from './lint.js';
@@ -47,6 +52,12 @@ const VERSE_KEYS = new Set(
   [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
+/** The domain an entry belongs to: `rule.<domain>.*`, `timing.<domain>.*`, or a row of its table. */
+const ROW_DOMAIN = new Map<string, string>(
+  DOMAIN_SPECS.flatMap((s) => s.table.rows.map((r) => [`row.${r.id}`, s.domain] as const)),
+);
+const domainOf = (id: string): string | undefined =>
+  ROW_DOMAIN.get(id) ?? /^(?:rule|timing)\.([a-z]+)\./.exec(id)?.[1];
 /** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
 const TIMED = DOMAIN_SPECS.filter((s) => s.timing).map((s) => s.domain);
 const timingId = (rest: string): RegExp => new RegExp(`^timing\\.(${TIMED.join('|')})\\.${rest}$`);
@@ -468,7 +479,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r16');
+    expect(cat.contentVersion).toBe('en@0.4.1-r17');
   });
 });
 
@@ -568,7 +579,23 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
     RENDER_ALL_TIMEOUT,
   );
 
-  if (isWindow)
+  // Plain language (owner's feedback, 2026-11-18; STYLE.md section 6): for a domain in
+  // PLAIN_DOMAINS every branch passes the plain lint, and a When, Now, none or empty line says
+  // no period, planet, lord or house.
+  const plain = PLAIN_DOMAINS.includes(domainOf(id) ?? '');
+  const isTimingLine = /^timing\.[a-z]+\.(window|now|quiet)$/.test(id);
+  if (plain)
+    it(
+      'passes the plain-language lint in every branch',
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          expect((isTimingLine ? plainTimingProblems : plainProblems)(t), t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
+
+  if (isWindow && !plain)
     it(
       'is a When line of 2 to 3 lines (about 35-60 words)',
       async () => {
@@ -677,6 +704,70 @@ describe('impact lint: the patterns themselves (R2)', () => {
   it('accepts a plain impact sentence', () => {
     expect(
       impactProblems('Married life may ask for more patience and support from both of you.'),
+    ).toEqual([]);
+  });
+});
+
+describe('plain-language lint: the patterns themselves (STYLE.md section 6)', () => {
+  it('catches the stilted words the owner flagged, but not their plain uses', () => {
+    for (const w of [
+      'This bears on marriage.',
+      'A stretch that asks for more patience in marriage matters.',
+      'Your seventh house speaks well for marriage.',
+      'The lord of your seventh house is under strain.',
+      'Saturn governs partnership.',
+      'Taken together, this is a settled reading.',
+      'Your chart holds both kinds of sign for marriage.',
+      'This counts as a good point.',
+      'The later part falls under Venus.',
+    ])
+      expect(plainProblems(w), w).not.toEqual([]);
+    for (const w of [
+      'Affection comes easily to you, and you bring warmth to a partnership.',
+      'Overall, your chart has points on both sides for marriage.',
+      'Shared pleasures often draw you closer.',
+    ])
+      expect(plainProblems(w), w).toEqual([]);
+  });
+  it('holds a sentence to 25 words and "tends to" to one an entry', () => {
+    const long = `${Array.from({ length: 26 }, () => 'word').join(' ')}.`;
+    expect(plainProblems(long).join(' ')).toMatch(/25/);
+    const fine = Array.from({ length: 25 }, (_, i) => (i % 2 ? 'calm' : 'days')).join(' ');
+    expect(plainProblems(`${fine}.`)).toEqual([]);
+    expect(tendCount('You tend to rest. It tends to help. Tending to it helps.')).toBe(2);
+    expect(plainProblems('You tend to rest. It tends to help.')).not.toEqual([]);
+    expect(plainProblems('You tend to rest well, and it helps.')).toEqual([]);
+  });
+  it('keeps astrological terms and planet names out of a When or Now line', () => {
+    for (const w of [
+      '1912 to 1932: the mahadasha of Venus, a good time for married life and for plans made together.',
+      '1912 to 1932: a good time for married life, since the lord of your seventh house is strong then.',
+      'Right now, until 20 Jan 1911: Saturn makes this a slower, harder time for married life, so be patient.',
+      '1912 to 1932: a good time for married life, as the planet of love is strong in these years.',
+      '1912 to 1932: a good time.',
+    ])
+      expect(plainTimingProblems(w), w).not.toEqual([]);
+    for (const w of [
+      '1990 to 2000: a good time for married life. Affection and agreement come more easily, and plans you make together are more likely to hold.',
+      'Right now, until 20 Jan 1911: a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.',
+    ])
+      expect(plainTimingProblems(w), w).toEqual([]);
+  });
+  it('catches repeated openings, too many "tends to" and long sentences across a domain', () => {
+    const same = 'Your chart is kind. Your chart is warm. Your chart is calm. Your chart is fair.';
+    expect(plainDomainProblems(same, []).join(' ')).toMatch(/your chart is/);
+    const tends =
+      'You tend to rest. You often tend to sleep. Days tend to pass. Talk tends to help.';
+    expect(plainDomainProblems(tends, [])).not.toEqual([]);
+    const wordy = `${Array.from({ length: 22 }, () => 'word').join(' ')}. ${Array.from({ length: 22 }, () => 'word').join(' ')}.`;
+    expect(plainDomainProblems(wordy, [])).not.toEqual([]);
+    expect(
+      plainDomainProblems(
+        'Affection comes easily to you. Shared pleasures often draw you closer.',
+        [
+          '1990 to 2000: a good time for married life. Plans you make together are more likely to hold.',
+        ],
+      ),
     ).toEqual([]);
   });
 });
