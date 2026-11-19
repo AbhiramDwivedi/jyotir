@@ -782,19 +782,28 @@ describe('R2 "When": the running periods come first', () => {
   });
 
   it('counts back from asOf, saying "ago" only when asOf is today', () => {
-    // only a domain not yet in PLAIN_DOMAINS says when the running periods began
-    const domain = rev('synthetic-a').timing.find(
-      (x) => !PLAIN_DOMAINS.includes(x.domain) && x.now,
-    )?.domain;
+    // Every domain's plain Now line now leaves out when the running periods began, so this reads
+    // the 'since' arguments the 'now' entries are rendered with (the technical layer).
+    const domain = rev('synthetic-a').timing.find((x) => x.now)?.domain;
     expect(domain).toBeDefined();
-    const before = rev('synthetic-a').timing.find((x) => x.domain === domain)?.now?.text.text;
-    const today = build(reviewFacts('synthetic-a'), {
-      ...reviewOptions('synthetic-a'),
-      asOfIsToday: true,
-    }).timing.find((x) => x.domain === domain)?.now?.text.text;
+    const since = (asOfIsToday: boolean): string => {
+      const seen: string[] = [];
+      traceRenders((id, args) => {
+        if (id === `timing.${String(domain)}.now`)
+          seen.push(`${String(args.mdSince)} | ${String(args.adSince)}`);
+      });
+      try {
+        build(reviewFacts('synthetic-a'), { ...reviewOptions('synthetic-a'), asOfIsToday });
+      } finally {
+        traceRenders(undefined);
+      }
+      return seen.join('\n');
+    };
+    const before = since(false);
+    const today = since(true);
     expect(before).toMatch(/before 20 Oct 2026/);
     expect(today).not.toMatch(/before 20 Oct 2026/);
-    expect(today).toMatch(/began 8 years ago and runs until .* began 4 months ago and runs until/);
+    expect(today).toMatch(/^8 years ago \| 4 months ago$/m);
   });
 });
 
