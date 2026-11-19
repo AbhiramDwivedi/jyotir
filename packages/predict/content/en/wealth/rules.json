@@ -5,91 +5,91 @@
     {
       "id": "rule.wealth.bhava.benefic-in-2nd@1",
       "text": "{Graha} occupies your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara says a benefic in the second house gives wealth.",
-      "impact": "{again, select, more {Family money and gifts from those close to you tend to add to your savings too.} other {{grahaKey, select, Jupiter {What you save and keep has real support. Money you put by tends to stay and grow, and family funds are well looked after. Teaching, counsel or a generous turn done for others tends to come back to you as gain.} Venus {Comforts, good taste and pleasant dealings tend to bring money your way. What you put by tends to stay with you and grow over the years, and you are likely to enjoy spending some of it on a good home.} Mercury {Trade, numbers and clear dealing tend to add to what you hold. Savings build through good bookkeeping and sensible bargains, and a knack for spotting value helps them along.} Moon {Steady dealings with people tend to keep money coming in. Family money tends to be well kept and to grow with your circle, and you feel easier with something set aside.} other {What you save and keep has real support. Money you put by tends to stay and grow, and family funds are well looked after. Careful keeping adds to it year by year.}}}}",
+      "impact": "{again, select, more {Family money and gifts from those close to you may add to your savings too.} other {{grahaKey, select, Jupiter {What you save has real support, and money you put by often stays and grows. Family funds are well looked after. Teaching, advice or a kind turn done for others may come back to you as gain.} Venus {Comfort, good taste and easy dealings with people may bring money your way. What you put by often stays and grows over the years, and you may enjoy spending some of it on a good home.} Mercury {Trade, numbers and clear dealing may add to what you hold. Savings build through good bookkeeping and sensible bargains, and a knack for spotting value helps.} Moon {Steady dealings with people may keep money coming in. Family money is usually well kept and grows with your circle, and you feel easier with something set aside.} other {What you save has real support, and money you put by often stays and grows. Family funds are well looked after, and careful keeping adds to them year by year.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhava.benefic-in-2nd@1", "verse:BPHS 13.1-2"]
     },
     {
       "id": "rule.wealth.bhava.malefic-in-2nd@1",
       "text": "{Graha} occupies your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara says a malefic in the second house takes from wealth, which we read as strain on finances.",
-      "impact": "{again, select, more {Large or sudden purchases may also eat into your savings, so it pays to sleep on them.} other {{grahaKey, select, Saturn {Money may build slowly, through long and patient work. Outgoings tend to press on your reserves, and savings can feel thin for longer than you would like. Small, regular saving does more for you than waiting for a windfall.} Mars {Quick spending or quarrels over property may cost you. Money tends to leave faster than it arrives when tempers or impatience are involved. A pause of a day or two before any large outlay saves a good deal.} Sun {Spending for pride or position may run high. Keeping up appearances, or meeting what others expect of you, tends to eat into your reserves. A plain budget, kept to, protects what you have.} Rahu {Money from unusual sources may come and go suddenly. Savings may rise and fall without warning, and tempting schemes may promise more than they give. A reserve you leave untouched is your best guard.} Ketu {Money may slip away through neglect. Savings may thin out while your mind is on other things, and small leaks can go unnoticed for a long time. A regular look at your accounts keeps them in hand.} Moon {Savings may rise and fall with your moods. Spending may follow how you feel, more on a low day than you meant. A fixed habit of saving, set up to run by itself, evens this out.} Mercury {Hasty deals or careless paperwork may cost you. Outgoings tend to press on your reserves, often through small print or terms agreed too quickly. Reading every contract through before you sign is worth the time.} other {Savings may leak away more easily than you expect. Outgoings tend to press on your reserves, and money set aside may be called on sooner than planned. A plain budget, kept to, protects what you have.}}}}",
+      "impact": "{again, select, more {Large or sudden purchases may also eat into your savings, so it pays to sleep on them.} other {{grahaKey, select, Saturn {Money may build slowly, through long and patient work. Costs may press on your savings, which can feel thin for longer than you would like. Small, regular saving does more for you than waiting for a windfall.} Mars {Quick spending or quarrels over property may cost you. Money often goes out faster than it comes in when tempers run high or you are in a hurry. Waiting a day or two before a large purchase saves a good deal.} Sun {Spending for pride or position may run high. Keeping up appearances, or meeting what others expect of you, may eat into your savings. A simple budget that you keep to protects what you have.} Rahu {Money from unusual sources may come and go suddenly. Savings may rise and fall without warning, and tempting schemes may promise more than they give. Money set aside and left alone is your best guard.} Ketu {Money may slip away through neglect. Savings may thin out while your mind is on other things, and small leaks can go unnoticed for a long time. A regular look at your accounts keeps them in hand.} Moon {Savings may rise and fall with your moods, and you may spend more on a low day than you meant. A fixed habit of saving, set up to run by itself, evens this out.} Mercury {Hasty deals or careless paperwork may cost you, often through small print or terms agreed too quickly. Reading every contract in full before you agree to it is worth the time.} other {Savings may slip away more easily than you expect. Costs may press on them, and money set aside may be needed sooner than planned. A simple budget that you keep to protects what you have.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhava.malefic-in-2nd@1", "verse:BPHS 13.1-2", "verse:BPHS 3.11"]
     },
     {
       "id": "rule.wealth.bhava.benefic-aspects-2nd@1",
       "text": "{Graha} aspects your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).",
-      "impact": "{again, select, more {Even a bad year for money tends to leave your reserves largely intact.} other {{grahaKey, select, Jupiter {Your savings have a protecting influence. Setbacks to what you keep tend to be lighter than they first seem, and good counsel on money is close at hand when you need it.} Venus {What you keep tends to be guarded by goodwill. Family and friends tend to help when savings run low, and losses are easier to repair than you fear.} Mercury {A clear head tends to protect your savings. Careful accounts and a good bargain keep what you hold in order, and mistakes tend to be caught before they cost much.} Moon {Your savings tend to be looked after. Family money tends to be within reach when it is needed, and lean spells pass without lasting harm.} other {Your savings have a protecting influence. Setbacks to what you keep tend to be lighter than they first seem and easier to repair.}}}}",
+      "impact": "{again, select, more {Even a bad year for money usually leaves most of your savings in place.} other {{grahaKey, select, Jupiter {Your savings have some protection. Setbacks to what you keep are often lighter than they first seem, and good advice on money is close at hand when you need it.} Venus {Goodwill helps guard what you keep. Family and friends may help when savings run low, and losses are easier to repair than you fear.} Mercury {A clear head helps protect your savings. Careful accounts and good bargains keep what you hold in order, and mistakes are often caught before they cost much.} Moon {Your savings are usually looked after. Family money is often within reach when it is needed, and lean spells pass without lasting harm.} other {Your savings have some protection. Setbacks to what you keep are often lighter than they first seem, and easier to repair.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhava.benefic-aspects-2nd@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.wealth.bhava.benefic-in-11th@1",
       "text": "{Graha} occupies your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara counts a benefic in a house as support for its affairs, here income and gains (BPHS 11.14).",
-      "impact": "{again, select, more {A second line of income, beside your main one, tends to open in time.} other {{grahaKey, select, Jupiter {Income and gains have real support. Money tends to come in through more than one channel, and teaching, advice or older friends open the way to gain.} Venus {Pleasant work and good partnerships tend to bring income. Money tends to reward the work you do, often through people who enjoy dealing with you.} Mercury {Business, writing or quick dealing tends to bring income. New openings for gain tend to appear, and a sharp eye for them pays.} Moon {Work with the public tends to bring a steady inflow. Income tends to come through people you know and to rise as your circle widens.} other {Income and gains have real support. Money tends to come in through more than one channel, and friends and contacts help it along.}}}}",
+      "impact": "{again, select, more {A second source of income, beside your main one, may open in time.} other {{grahaKey, select, Jupiter {Income and gains have real support. Money may come in from more than one source, and teaching, advice or older friends may open the way to gain.} Venus {Pleasant work and good partnerships may bring income. Money often rewards the work you do, through people who enjoy dealing with you.} Mercury {Business, writing or quick dealing may bring income. New chances to earn often appear, and a sharp eye for them pays.} Moon {Work with the public may bring a steady flow of income. It often comes through people you know, and it may rise as your circle grows.} other {Income and gains have real support. Money may come in from more than one source, and friends and contacts help it along.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhava.benefic-in-11th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.wealth.bhava.benefic-aspects-11th@1",
       "text": "{Graha} aspects your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on, here income and gains (BPHS 11.14).",
-      "impact": "{again, select, more {Losses on the earning side tend to be made good before long.} other {{grahaKey, select, Jupiter {Your earnings have a protecting influence. A dip in income tends to recover quickly, and friends step in when you need them.} Venus {Goodwill tends to keep your income steady. Partners and patrons tend to stand by you, and a lean spell lifts sooner than feared.} Mercury {Quick thinking tends to keep your income moving. A new opening tends to appear when an old one closes, and well-placed contacts help.} Moon {People tend to help your income along. Friends and the public bring gain, and slow spells tend to lift before long.} other {Your earnings have a protecting influence. A dip in income tends to recover sooner than it first seems, and well-placed contacts help.}}}}",
+      "impact": "{again, select, more {Losses on the earning side are usually made good before long.} other {{grahaKey, select, Jupiter {Your earnings have some protection. A dip in income often recovers quickly, and friends step in when you need them.} Venus {Goodwill helps keep your income steady. Partners and backers often stand by you, and a lean spell may lift sooner than you feared.} Mercury {Quick thinking helps keep your income moving. A new opening often appears when an old one closes, and well-placed contacts help.} Moon {People help your income along. Friends and the public may bring gain, and slow spells usually lift before long.} other {Your earnings have some protection. A dip in income often recovers sooner than it first seems, and well-placed contacts help.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhava.benefic-aspects-11th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-own-or-exalted@1",
       "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara says one whose second lord is so placed supports others and is well known (BPHS 13.10).",
-      "impact": "What you hold tends to be well kept and to earn you standing. Money tends to stay with you and be put to good use. Relatives and friends may look to you for help, and giving it adds to your good name rather than draining you.",
+      "impact": "What you hold is likely to be well kept and put to good use, and it earns you standing. Relatives and friends may look to you for help. Giving it adds to your good name rather than draining you.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-own-or-exalted@1", "verse:BPHS 13.10"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, debilitated {in its sign of debilitation} other {in the sign of an enemy}}. Parashara says the results of a house are lost when its lord is afflicted, and we read a weak lord that way (BPHS 11.16).",
-      "impact": "Savings may build slowly and ask for more care. Money set aside may be drawn on sooner than planned, often for needs that seem pressing at the time. A plain budget and small, regular saving tend to steady it.",
+      "impact": "Savings may build slowly and need more care. Money set aside may be needed sooner than planned, often for things that seem urgent at the time. A simple budget and small, regular saving help steady it.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-debilitated-or-enemy@1", "verse:BPHS 11.16"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-combust@1",
       "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara says a house loses its results when its lord is afflicted (BPHS 11.16), and here this outweighs any dignity the lord has.",
-      "impact": "Savings may count for less than they otherwise would. Money matters may be crowded out by other demands on your time, so bills and accounts slip down the list. Keeping your own accounts in view makes a real difference.",
+      "impact": "Your savings may do less for you than they could. Other demands on your time may push money to the back of your mind, so bills and accounts slip down the list. Keeping an eye on your own accounts makes a real difference.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-combust@1", "verse:BPHS 11.16"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1",
       "text": "{Lord}, lord of your second house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, which is the second house itself, a kendra or a trikona. Parashara says a second lord there increases wealth.",
-      "impact": "Your wealth tends to grow over time. What you build rests on solid ground, so savings made in your working years are likely to hold their value later. Patient, regular saving suits you better than quick gains.",
+      "impact": "Your wealth may grow steadily over time. What you build rests on solid ground, so savings made in your working years are likely to hold their value later. Patient, regular saving suits you better than quick gains.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-2nd-kendra-or-kona@1", "verse:BPHS 13.1-2"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-in-11th@1",
       "text": "{Lord}, lord of your second house, sits in your eleventh house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara reads the second lord in the eleventh as a sign of a wealthy person (BPHS 13.4).",
-      "impact": "What you earn and what you keep tend to work together. Gains tend to turn into lasting savings rather than slipping away, and income finds its way into property or the family purse.",
+      "impact": "What you earn and what you keep work well together. Gains often turn into lasting savings rather than slipping away, and income finds its way into property or the family purse.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-11th@1", "verse:BPHS 13.4"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-in-trika@1",
       "text": "{Lord}, lord of your second house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara says a second lord in the sixth, eighth or twelfth loses wealth, which we read as strain on finances.",
-      "impact": "Money may be harder to build and keep than you would like. Costs, debts or sudden outgoings may draw on what you put by. Clear records and a reserve for bad months tend to help.",
+      "impact": "Money may be harder to build and keep than you would like. Costs, debts or sudden bills may draw on what you put by. Clear records and savings for bad months help.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-in-trika@1", "verse:BPHS 13.1-2"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-with-benefic@1",
       "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, has a benefic in its sign or looking on it. Parashara links such company with gain of wealth, though his verse asks for Jupiter and Venus (BPHS 13.5).",
-      "impact": "Money matters tend to have a helping hand. Good advice and generous people tend to add to what you keep, and joint ventures and family help work in your favour.",
+      "impact": "Money often comes with a helping hand. Good advice and generous people may add to what you keep, and joint ventures and family help work in your favour.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-with-benefic@1", "verse:BPHS 13.5"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-with-malefic@1",
       "text": "{Lord}, lord of your second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, {companionHow, select, joins {shares a sign with} other {is aspected by}} {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts malefics joined to or aspecting the second and eleventh lords together as a source of want; applying this to the second lord alone, and reading it as financial strain, is ours (BPHS 13.6).",
-      "impact": "Money matters may feel weighed down at times. The demands of others, rash outlays or disputes may draw on what you keep. Caution over lending, and over borrowing, keeps the drain in check.",
+      "impact": "Money may feel weighed down at times. Other people's demands, rash spending or disputes may draw on what you keep. Care over lending, and over borrowing, keeps the drain in check.",
       "status": "draft",
       "sourceRefs": [
         "rule:wealth.bhavesh.2nd-lord-with-malefic@1",
@@ -100,35 +100,35 @@
     {
       "id": "rule.wealth.bhavesh.11th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara says an exalted eleventh lord gives much gain (BPHS 22.2), and we count its own sign the same way.",
-      "impact": "Income and gains tend to come with good steadiness. The work you do tends to pay as it should, and gains through friends and well-placed contacts come readily.",
+      "impact": "Income and gains are likely to come steadily. The work you do usually pays as it should, and gains through friends and well-placed contacts come readily.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-own-or-exalted@1", "verse:BPHS 22.2"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-debilitated@1",
       "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is in its sign of debilitation. Parashara says gain fails when this lord is so placed, which we read as gains coming slowly (BPHS 22.11).",
-      "impact": "Income may come slowly and ask for steady work. Rewards may lag behind what you put in, and raises may take longer than they do for others. Patience over pay and returns tends to be repaid in time.",
+      "impact": "Income may come slowly and need steady work. Rewards may lag behind what you put in, and pay rises may take longer than they do for others. Patience over pay is often repaid in time.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-debilitated@1", "verse:BPHS 22.11"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-combust@1",
       "text": "{Lord}, lord of your eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara names this among the afflictions that hold back gain (BPHS 22.11), and here it outweighs any dignity the lord has.",
-      "impact": "Gains may come more slowly than your effort deserves. Others may take the credit for your work, and with it some of the reward. A record of what you have done makes your part easy to see.",
+      "impact": "Gains may come more slowly than your effort deserves. Others may take the credit for your work, and with it some of the reward. Keeping a record of what you have done makes your part easy to see.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-combust@1", "verse:BPHS 22.11"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-in-11th-kendra-or-trikona@1",
       "text": "{Lord}, lord of your eleventh house, sits in the {house} house {frame, select, lagna {from your lagna} other {counted from your Moon}}, which is the eleventh house itself, a kendra or a trikona. Parashara says this gives much gain (BPHS 22.2).",
-      "impact": "Income and gains tend to come readily. Work tends to turn into income without long delays, and new sources of income open over the years.",
+      "impact": "Income and gains are likely to come readily. Work often turns into income without long delays, and new sources of income may open over the years.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-in-11th-kendra-or-trikona@1", "verse:BPHS 22.2"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-in-2nd@1",
       "text": "{Lord}, lord of your eleventh house, sits in your second house, {frame, select, lagna {from your lagna} other {counted from your Moon}}. Parashara reads the eleventh lord in the second as a sign of a wealthy person (BPHS 13.4).",
-      "impact": "Gains tend to flow into what you keep. What comes in tends to be held rather than spent, and over the years this builds into family wealth.",
+      "impact": "Gains often flow into what you keep. What comes in is more likely to be held than spent, and over the years this may build into family wealth.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-in-2nd@1", "verse:BPHS 13.4"]
     },
@@ -146,14 +146,14 @@
     {
       "id": "rule.wealth.karaka.jupiter-dignified@1",
       "text": "Jupiter, the karaka (significator) of wealth, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "Money matters have a steady backing. Good judgement about money tends to come naturally, and generosity and sound advice come back to you as gain.",
+      "impact": "Money has steady backing. Good judgement about money often comes naturally, and generosity and sound advice may come back to you as gain.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.jupiter-dignified@1", "verse:BJ 20.11", "verse:BPHS 32.34"]
     },
     {
       "id": "rule.wealth.karaka.jupiter-debilitated-or-enemy@1",
       "text": "Jupiter, the karaka (significator) of wealth, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), so wealth takes less support from it.",
-      "impact": "The general backing for money matters may be thinner than usual. Luck may do less of the work and planning more, so careful plans pay better than hopeful ones. Taking advice before big decisions helps.",
+      "impact": "The general backing for money may be thinner than usual. Luck may do less of the work, so careful plans pay better than hopeful ones. Taking advice before big decisions helps.",
       "status": "draft",
       "sourceRefs": [
         "rule:wealth.karaka.jupiter-debilitated-or-enemy@1",
@@ -165,28 +165,28 @@
     {
       "id": "rule.wealth.karaka.jupiter-combust@1",
       "text": "Jupiter is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Jupiter holds.",
-      "impact": "Support for money matters may be weaker than it otherwise would be. Windfalls may be fewer, and steady work counts for more than strokes of luck. Building savings slowly suits you better than waiting for a break.",
+      "impact": "Luck may help less with money than it could. Windfalls may be fewer, so steady work does more for you than lucky breaks. Building savings slowly suits you better than waiting for good fortune.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.jupiter-combust@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.wealth.bhavesh.2nd-lord-vargottama@1",
       "text": "{Graha}, lord of your second house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
-      "impact": "Your savings tend to hold their value. What you keep stays steady through good years and lean ones, so money put by early is likely to be there when you need it.",
+      "impact": "Your savings usually hold their value. What you keep stays steady through good years and lean ones, so money put by early is likely to be there when you need it.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-vargottama@1",
       "text": "{Graha}, lord of your eleventh house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
-      "impact": "Your income tends to stay on an even keel. What you earn tends to come in steadily over the years, with fewer sharp rises and falls than most people see.",
+      "impact": "Your income is likely to stay on an even keel. What you earn usually comes in steadily over the years, with fewer sharp rises and falls than most people see.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.wealth.karaka.vargottama@1",
       "text": "Jupiter holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Money matters have steady support. Help with money, whether from luck, advice or family, tends to hold through changing times, so lean years are easier to ride out.",
+      "impact": "Money has steady support. Help with money, whether from luck, advice or family, usually holds through changing times, so lean years are easier to get through.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.vargottama@1", "verse:BJ 1.14"]
     },
@@ -241,21 +241,21 @@
     {
       "id": "rule.wealth.bhavesh.2nd-lord-neecha-bhanga@1",
       "text": "{Lord}, lord of the second house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.",
-      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "impact": "Early money troubles are likely to ease with time. Savings may be slow to build at first, but losses are often made good. Careful handling of what you earn steadies your finances.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.2nd-lord-neecha-bhanga@1", "verse:PD 7.26"]
     },
     {
       "id": "rule.wealth.bhavesh.11th-lord-neecha-bhanga@1",
       "text": "{Lord}, lord of the eleventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against gains, though it is not a strength either.",
-      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "impact": "Early money troubles are likely to ease with time. Savings may be slow to build at first, but losses are often made good. Careful handling of what you earn steadies your finances.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.bhavesh.11th-lord-neecha-bhanga@1", "verse:PD 7.26"]
     },
     {
       "id": "rule.wealth.karaka.jupiter-neecha-bhanga@1",
       "text": "{Graha}, a karaka (significator) of wealth, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against wealth, though it is not a strength either.",
-      "impact": "An early strain on your money is likely to ease with time. Savings may be slow to build at first, but losses tend to be recovered, and careful handling of what you earn steadies your finances.",
+      "impact": "Early money troubles are likely to ease with time. Savings may be slow to build at first, but losses are often made good. Careful handling of what you earn steadies your finances.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.karaka.jupiter-neecha-bhanga@1", "verse:PD 7.26"]
     },
@@ -280,77 +280,77 @@
     {
       "id": "rule.wealth.yoga.dhana-yoga@1",
       "text": "The lord of your second or eleventh house shares a sign with the lord of your fifth or ninth house, and both are in good standing. Parashara says the lords of the fifth and ninth houses give wealth, and the planets joined with them do too (BPHS chapter 41).",
-      "impact": "Money tends to come to you through more than one door, and your savings are likely to grow steadily. Gains from your own work and from fortunate openings tend to reinforce each other over the years.",
+      "impact": "Money may reach you from more than one direction, and your savings are likely to grow steadily. Gains from your own work and from lucky openings often add to each other over the years.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.dhana-yoga@1", "verse:BPHS 41.16"]
     },
     {
       "id": "rule.wealth.yoga.raja-exalted-in-2nd@1",
       "text": "One of the Moon, Mercury, Jupiter or Venus stands in its sign of exaltation in your second house, the house of wealth. Parashara says this brings prosperity (BPHS chapter 39).",
-      "impact": "Your money matters have a firm footing. Income and savings are likely to come more readily than for most, and what you build tends to hold its value.",
+      "impact": "Your finances have a firm footing. Income and savings are likely to come more readily than for most people, and what you build usually holds its value.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.raja-exalted-in-2nd@1", "verse:BPHS 39.18"]
     },
     {
       "id": "rule.wealth.yoga.daridra-lagna-12-exchange@1",
       "text": "The lord of your lagna stands in the twelfth house and the twelfth lord in your lagna, with a lord of the second or seventh house joined to or aspecting one of them. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
-      "impact": "Money may feel tight early in life, and spending tends to run ahead of saving. You may need to guard against outflows and build a reserve before taking on large commitments.",
+      "impact": "Money may feel tight early in life, and spending may run ahead of saving. Watching what goes out, and putting some money by before big commitments, helps.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-lagna-12-exchange@1", "verse:BPHS 42.2"]
     },
     {
       "id": "rule.wealth.yoga.daridra-lagna-6-exchange@1",
       "text": "The lord of your lagna stands in the sixth house and the sixth lord in your lagna, with a lord of the second or seventh house joined to or aspecting one of them. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
-      "impact": "Debts, disputes or running costs may take a share of what you earn. Steady records and a habit of paying down what you owe tend to matter more for you than for most.",
+      "impact": "Debts, disputes or running costs may take a share of what you earn. Keeping clear records and paying down what you owe may matter more for you than for most people.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-lagna-6-exchange@1", "verse:BPHS 42.3"]
     },
     {
       "id": "rule.wealth.yoga.daridra-ketu-moon-lagna@1",
       "text": "The Moon and Ketu stand together in your lagna and the lord of your lagna is in the eighth house, with a lord of the second or seventh house joined to or aspecting it. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
-      "impact": "Your sense of security around money may feel unsettled at times, and income can arrive unevenly. You may need a cushion for lean months and some patience with slow years.",
+      "impact": "You may feel unsure about money at times, and income may come in unevenly. Some savings for lean months, and patience with slow years, help.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-ketu-moon-lagna@1", "verse:BPHS 42.4"]
     },
     {
       "id": "rule.wealth.yoga.daridra-lagna-lord-trika@1",
       "text": "The lord of your lagna stands in the sixth, eighth or twelfth house with a harsh planet, and the lord of your second house is in an enemy sign or in its fall. Parashara says such a person may be poor even if born to means (BPHS chapter 42).",
-      "impact": "Wealth may not follow the advantages you start with. Income tends to need careful protection, and it may ask you to be wary of ventures that promise quick returns.",
+      "impact": "Money may not follow the advantages you start with. Your income may need careful protecting, so be wary of ventures that promise quick returns.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-lagna-lord-trika@1", "verse:BPHS 42.5"]
     },
     {
       "id": "rule.wealth.yoga.daridra-lagna-lord-afflicted@1",
       "text": "The lord of your lagna is joined with a lord of the sixth, eighth or twelfth house, and is aspected by a harsh planet or joined with Saturn, with no gentle planet looking on. Parashara lists this among the combinations for poverty (BPHS chapter 42).",
-      "impact": "Your own drive may be pulled away from earning by worries or obligations. You may need outside advice and firm limits to keep your finances from slipping.",
+      "impact": "Worries or duties may pull your drive away from earning. Outside advice and firm limits help keep your finances from slipping.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-lagna-lord-afflicted@1", "verse:BPHS 42.6"]
     },
     {
       "id": "rule.wealth.yoga.daridra-5-9-lords@1",
       "text": "The lord of your fifth house stands in the sixth and the lord of your ninth house in the twelfth, each aspected by a lord of the second or seventh house. Parashara lists this among the combinations for a hard start with money (BPHS chapter 42).",
-      "impact": "Fortune may seem to be slow in coming your way, and earlier plans can fall short of what you hoped. You may need to rely on your own steady work more than on luck.",
+      "impact": "Good fortune may be slow to come your way, and early plans may fall short of what you hoped. Your own steady work may do more for you than luck.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-5-9-lords@1", "verse:BPHS 42.7"]
     },
     {
       "id": "rule.wealth.yoga.daridra-reversed@1",
       "text": "Every harsh planet stands in an angle or a trikona, and every gentle planet in the sixth, eighth or twelfth house. Parashara says one so born is poor and troubled over food (BPHS chapter 42).",
-      "impact": "Comforts and resources may seem to reach others more easily than you. You may need to be deliberate about building security, since it tends not to arrive by itself.",
+      "impact": "Comfort and money may seem to reach others more easily than you. Building security on purpose helps, since it may not arrive by itself.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-reversed@1", "verse:BPHS 42.12"]
     },
     {
       "id": "rule.wealth.yoga.daridra-second-mars-saturn@1",
       "text": "Mars and Saturn both stand in your second house and Mercury does not aspect them. Parashara says they take wealth away, and that Mercury’s aspect turns this into great wealth (BPHS chapter 42).",
-      "impact": "Money you hold may slip away through haste or hardship, and savings tend to build slowly. You may need to be careful before committing funds and to keep part of what you earn untouched.",
+      "impact": "Money you hold may slip away through haste or hard times, and savings may build slowly. Think twice before committing money, and keep part of what you earn untouched.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-second-mars-saturn@1", "verse:BPHS 42.16-17"]
     },
     {
       "id": "rule.wealth.yoga.daridra-second-sun-saturn@1",
       "text": "The Sun stands in your second house aspected by Saturn, or Saturn stands there aspected by the Sun. Parashara says this leaves one without means (BPHS chapter 42).",
-      "impact": "Wealth may come late and with some labour, and family money may not carry you far. You may need to depend on your own earning and to guard against spending out of pride.",
+      "impact": "Wealth may come late and with some effort, and family money may not carry you far. Your own earning matters most, and so does not spending out of pride.",
       "status": "draft",
       "sourceRefs": ["rule:wealth.yoga.daridra-second-sun-saturn@1", "verse:BPHS 42.17-18"]
     }
