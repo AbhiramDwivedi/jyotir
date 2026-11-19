@@ -27,7 +27,7 @@ export function ShareCard({ share }: { share: ShareV1 }) {
   return (
     <Card className="no-print">
       <CardHeader>
-        <CardTitle>{t('share.title')}</CardTitle>
+        <CardTitle as="h3">{t('share.title')}</CardTitle>
         <CardDescription>
           {t('share.disclosure', { fields: disclosedFields(payload).join(', ') })}
         </CardDescription>

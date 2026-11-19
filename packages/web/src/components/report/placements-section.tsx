@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 function Reading({ r }: { r: PlacementReading }) {
   return (
     <li className="flex flex-col gap-1 py-3" data-testid="placement-reading" data-placement={r.id}>
-      <h4 className="font-semibold">{r.placement.text}</h4>
+      <h5 className="font-semibold">{r.placement.text}</h5>
       <p className="text-sm">{r.text.text}</p>
       {(r.precedence ?? []).map((p) => (
         <p
@@ -39,9 +39,16 @@ function Reading({ r }: { r: PlacementReading }) {
 export function PlacementsSection({ placements: p }: { placements: PlacementsReport }) {
   if (p.groups.length === 0) return null;
   return (
-    <Card aria-labelledby="placements-heading" className="print-section" data-testid="placements">
+    <Card
+      id="placements"
+      aria-labelledby="placements-heading"
+      className="print-section scroll-mt-4"
+      data-testid="placements"
+    >
       <CardHeader>
-        <CardTitle id="placements-heading">{p.title.text}</CardTitle>
+        <CardTitle as="h3" id="placements-heading">
+          {p.title.text}
+        </CardTitle>
         <CardDescription>{p.intro.text}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -61,7 +68,7 @@ export function PlacementsSection({ placements: p }: { placements: PlacementsRep
         ) : null}
         {p.groups.map((g) => (
           <section key={g.module} data-placement-group={g.module}>
-            <h3 className="font-medium">{g.title.text}</h3>
+            <h4 className="font-serif text-lg font-semibold">{g.title.text}</h4>
             <ul className="divide-y divide-border">
               {g.readings.map((r) => (
                 <Reading key={r.id} r={r} />

@@ -182,9 +182,9 @@ function BavTable({ model }: { model: StrengthModel }) {
 export function StrengthSection({ model }: { model: StrengthModel | undefined }) {
   if (model === undefined) {
     return (
-      <Card data-testid="strength">
+      <Card id="strength" className="scroll-mt-4" data-testid="strength">
         <CardHeader>
-          <CardTitle>{t('strength.title')}</CardTitle>
+          <CardTitle as="h3">{t('strength.title')}</CardTitle>
         </CardHeader>
         <CardContent>
           <p className="text-sm" data-testid="strength-time-unknown">
@@ -195,14 +195,14 @@ export function StrengthSection({ model }: { model: StrengthModel | undefined })
     );
   }
   return (
-    <Card data-testid="strength">
+    <Card id="strength" className="scroll-mt-4" data-testid="strength">
       <CardHeader>
-        <CardTitle>{t('strength.title')}</CardTitle>
+        <CardTitle as="h3">{t('strength.title')}</CardTitle>
         <CardDescription>{t('strength.note')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
         <section className="flex flex-col gap-2">
-          <h3 className="font-medium">{t('strength.shadbala.title')}</h3>
+          <h4 className="font-serif text-lg font-semibold">{t('strength.shadbala.title')}</h4>
           <p className="text-sm text-muted-foreground" data-testid="shadbala-note">
             {t('strength.shadbala.note')}
           </p>
@@ -214,7 +214,7 @@ export function StrengthSection({ model }: { model: StrengthModel | undefined })
           <ShadbalaTable model={model} />
         </section>
         <section className="flex flex-col gap-2">
-          <h3 className="font-medium">{t('strength.sav.title')}</h3>
+          <h4 className="font-serif text-lg font-semibold">{t('strength.sav.title')}</h4>
           <p className="text-sm text-muted-foreground">{t('strength.sav.note')}</p>
           {model.ashtakavargaVaries ? (
             <Alert tone="warning" data-testid="ashtakavarga-varies-note">

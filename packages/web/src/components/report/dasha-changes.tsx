@@ -45,7 +45,7 @@ export function DashaChanges({
   return (
     <Card data-testid="dasha-changes">
       <CardHeader>
-        <CardTitle>{t('report.changes.title')}</CardTitle>
+        <CardTitle as="h3">{t('report.changes.title')}</CardTitle>
         <CardDescription>
           {t('report.changes.note', {
             from: year,
