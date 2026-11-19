@@ -2031,8 +2031,9 @@ function precedenceLines(
   });
   // One short line per reading, however many domains it disagrees with: the section intro
   // already says single placements often disagree, so the note is never repeated on one item.
-  if (against.length === 0) return [];
-  const domain = against.length === 1 ? against[0]!.domain : 'several';
+  const [first] = against;
+  if (first === undefined) return [];
+  const domain = against.length === 1 ? first.domain : 'several';
   return [render(cat, 'label.placements.precedence', { domain })];
 }
 
