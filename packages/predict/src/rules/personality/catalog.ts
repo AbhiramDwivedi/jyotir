@@ -17,7 +17,8 @@ import {
   occupantRule,
 } from '../common.js';
 import { matchOf } from '../match.js';
-import { yogaCancelException, yogaRule } from '../yoga-finding.js';
+import { withoutMoon, yogaCancelException, yogaRule } from '../yoga-finding.js';
+import type { BaseGrahas } from '../yoga-finding.js';
 import type { YogaId } from '../../yogas/types.js';
 import {
   beneficAspects1st,
@@ -238,9 +239,13 @@ export const DURUDHARA: Rule = yogaRule({
   text: 'BPHS',
   locator: '37.7',
   gate: 'flanks',
+  base: withoutMoon,
 });
 
-/** BPHS 37.11-12: no graha but the Sun in the 2nd or 12th from the Moon. */
+/**
+ * BPHS 37.11-12: no graha but the Sun in the 1st, 2nd or 12th from the Moon, or no graha but the
+ * Moon in a kendra from the lagna.
+ */
 export const KEMADRUMA: Rule = yogaRule({
   id: 'personality.yoga.kemadruma',
   domain: 'personality',
@@ -248,6 +253,7 @@ export const KEMADRUMA: Rule = yogaRule({
   direction: 'afflicts',
   text: 'BPHS',
   locator: '37.11-12',
+  lagnaRoute: true,
 });
 
 /** A graha in a kendra from the Moon (common practice, ch. 37): exception over kemadruma. */
@@ -259,7 +265,7 @@ export const KEMADRUMA_CANCELLED: Rule = yogaCancelException({
   locator: '37.11-12',
 });
 
-const pravrajya = (slug: string, yoga: YogaId, locator: string): Rule =>
+const pravrajya = (slug: string, yoga: YogaId, locator: string, base?: BaseGrahas): Rule =>
   yogaRule({
     id: `personality.yoga.${slug}`,
     domain: 'personality',
@@ -267,12 +273,13 @@ const pravrajya = (slug: string, yoga: YogaId, locator: string): Rule =>
     direction: 'modifies',
     text: 'BPHS',
     locator,
+    ...(base === undefined ? {} : { base }),
   });
 
 /** BPHS 79: the pravrajya yogas, a leaning to a withdrawn life; shown, never deciding. */
 export const PRAVRAJYA_RULES: readonly Rule[] = [
   pravrajya('pravrajya', 'pravrajya', '79.2-4'),
-  pravrajya('pravrajya-janma-lord', 'pravrajya-janma-lord', '79.6-7'),
+  pravrajya('pravrajya-janma-lord', 'pravrajya-janma-lord', '79.6-7', withoutMoon),
   pravrajya('pravrajya-tirthakrit', 'pravrajya-tirthakrit', '79.14'),
   pravrajya('pravrajya-diksita-raja', 'pravrajya-diksita-raja', '79.15'),
 ];

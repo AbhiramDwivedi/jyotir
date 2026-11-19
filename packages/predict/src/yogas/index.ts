@@ -44,7 +44,7 @@ export function yogaReport(facts: FactsSource): Result<YogaReport> {
     definition: d,
     status:
       timeKnown || !d.needsLagna
-        ? !timeKnown && d.group === 'neecha-bhanga'
+        ? !timeKnown && (d.group === 'neecha-bhanga' || d.id === 'kemadruma')
           ? 'partial'
           : 'evaluated'
         : 'not-evaluated',

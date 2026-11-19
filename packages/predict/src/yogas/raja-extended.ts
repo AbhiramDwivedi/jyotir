@@ -157,9 +157,9 @@ export const RAJA_EXTENDED_DEFINITIONS: readonly RajaExtendedDefinition[] = [
   ),
   def(
     'raja-jupiter-9th-venus',
-    'Raja yoga (Jupiter in the 9th with Venus)',
-    'Jupiter in its own sign in house 9 from the lagna, in the same sign as Venus.',
-    'Parashara reads Jupiter at home in the ninth with Venus as a rise to authority.',
+    'Raja yoga (Jupiter in the 9th with Venus or the 5th lord)',
+    'Jupiter in its own sign in house 9 from the lagna, in the same sign as Venus or as the lord of the 5th.',
+    'Parashara reads Jupiter at home in the ninth, joined by Venus or by the lord of the fifth, as a rise to authority.',
     '39.39',
   ),
   def(
@@ -517,18 +517,23 @@ export function detectRajaExtended(view: FactsView): RajaExtendedFinding[] {
       );
   }
 
-  // 39.39: Jupiter in its own sign in the 9th, with Venus.
-  if (
-    house('Jupiter') === 9 &&
-    SIGN_LORDS[sign('Jupiter')] === 'Jupiter' &&
-    together('Jupiter', 'Venus')
-  )
-    push(
-      'raja-jupiter-9th-venus',
-      '',
-      ['Jupiter', 'Venus'],
-      ['Jupiter in own sign in the 9th, with Venus'],
-    );
+  // 39.39: Jupiter in its own sign in the 9th, joined by Venus or by the lord of the 5th.
+  if (house('Jupiter') === 9 && SIGN_LORDS[sign('Jupiter')] === 'Jupiter') {
+    const l5 = lord(5);
+    const venus = together('Jupiter', 'Venus');
+    const fifth = together('Jupiter', l5);
+    if (venus || fifth)
+      push(
+        'raja-jupiter-9th-venus',
+        '',
+        ['Jupiter', ...(venus ? (['Venus'] as const) : []), ...(fifth ? [l5] : [])],
+        [
+          'Jupiter in own sign in the 9th',
+          ...(venus ? ['with Venus'] : []),
+          ...(fifth ? [`with the 5th lord ${l5}`] : []),
+        ],
+      );
+  }
 
   // 39.41: the Moon and Venus 3rd and 11th from each other, or in mutual aspect.
   {

@@ -168,8 +168,8 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '6x PER-99 mixed | B=c L=m K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=f:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
       '15x PER-03 challenging | B=c L=c K=n Y=n | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
       '11x PER-99 mixed | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
-      '14x PER-99 mixed | B=n L=m K=n Y=n | bhava/lagna=n:0/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
-      '2x PER-03 challenging | B=n L=c K=n Y=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '14x PER-99 mixed | B=n L=m K=n Y=c | bhava/lagna=n:0/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=c:1/0',
+      '2x PER-03 challenging | B=n L=c K=n Y=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:1/0',
     ],
   },
 };
@@ -372,7 +372,7 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
       'bhava/moon | judged:  | under: ',
       'bhavesh/moon | judged: personality.bhavesh.lord-with-malefic@2 | under: ',
       'karaka/moon | judged:  | under: ',
-      'yoga/moon | judged:  | under: ',
+      'yoga/moon | judged: personality.yoga.kemadruma-cancelled@1 personality.yoga.kemadruma@1 | under: ',
     ],
   },
 };

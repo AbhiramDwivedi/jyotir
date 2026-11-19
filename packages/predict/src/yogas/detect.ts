@@ -7,7 +7,7 @@
 import { EXALT, GRAHAS, SIGN_LORDS } from '@jyotir/engine';
 import type { Graha, HouseNumber, SignIndex } from '@jyotir/engine';
 import type { FactsView } from '../types.js';
-import { MAHAPURUSHA, yogaDefinition } from './catalog.js';
+import { KEMADRUMA_VIA, MAHAPURUSHA, yogaDefinition } from './catalog.js';
 import { detectNabhasa } from './nabhasa.js';
 import { detectDaridra, detectPravrajya } from './pravrajya-daridra.js';
 import { detectRajaExtended } from './raja-extended.js';
@@ -37,6 +37,12 @@ const ord = (n: number): string => {
 };
 
 /** Every yoga present in one time segment, in catalog order within each group. */
+/** The popular relief over kemadruma: the five grahas in a kendra from the Moon (the Moon's own sign counts). */
+export function reliefGrahas(view: FactsView): readonly Graha[] {
+  const moon = view.planet('Moon').sign;
+  return FIVE.filter((g) => KENDRA.includes(houseFrom(moon, view.planet(g).sign)));
+}
+
 export function detectYogas(view: FactsView): YogaFinding[] {
   const sign = (g: Graha): SignIndex => view.planet(g).sign;
   const lagna = view.lagnaSign();
@@ -127,11 +133,23 @@ export function detectYogas(view: FactsView): YogaFinding[] {
     return { in2, in12 };
   };
   const c = flank(moon, 'Moon', { second: 'sunapha', twelfth: 'anapha', both: 'durudhara' });
-  // A graha (not Sun, Rahu, Ketu) in the Moon's own sign also prevents Kemadruma.
+  // Kemadruma (BPHS 37.11-12) forms by either route. (1) No graha but the Sun in the 1st, 2nd or
+  // 12th from the Moon: none of the five in the Moon's own sign or on either side. (2) No graha
+  // but the Moon in a kendra from the lagna: none of the Sun and the five there (needs the lagna).
   const withMoon = FIVE.filter((g) => sign(g) === moon);
-  if (c.in2.length === 0 && c.in12.length === 0 && withMoon.length === 0) {
-    push('kemadruma', '', ['Moon'], ['no planet 2nd or 12th from the Moon or with it']);
-    const kendra = FIVE.filter((g) => KENDRA.includes(houseFrom(moon, sign(g))));
+  const routeMoon = c.in2.length === 0 && c.in12.length === 0 && withMoon.length === 0;
+  const lagnaKendraGrahas: readonly Graha[] = ['Sun', ...FIVE];
+  const routeLagna =
+    lagna !== undefined &&
+    lagnaKendraGrahas.every((g) => !KENDRA.includes(houseFrom(lagna, sign(g))));
+  if (routeMoon || routeLagna) {
+    push(
+      'kemadruma',
+      '',
+      ['Moon'],
+      [...(routeMoon ? [KEMADRUMA_VIA.moon] : []), ...(routeLagna ? [KEMADRUMA_VIA.lagna] : [])],
+    );
+    const kendra = reliefGrahas(view);
     if (kendra.length > 0)
       push(
         'kemadruma-cancelled',

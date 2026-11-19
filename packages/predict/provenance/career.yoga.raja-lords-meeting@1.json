@@ -91,17 +91,42 @@
       "uncertainReadings": [],
       "translationEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: one becomes a king.",
       "translationShownEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: one becomes a king."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "edition": null,
+      "etext": {
+        "url": "https://github.com/sanskrit/raw_etexts/blob/1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91/jyotiSham/parashara_hora_shastra.md",
+        "commit": "1ee0342b08fd823dcc7e4261cf43a3b8e4b6cc91",
+        "lines": "3078-3079",
+        "licence": "none stated (no LICENSE file or licence line in repository, checked 2026-10-20)",
+        "retrieved": "2026-11-16"
+      },
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "39"
+      },
+      "verseSa": "धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते । पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक् ॥",
+      "normalisation": "E-text verbatim (lines 3078-3079): «धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक्». daṇḍas added; e-text garbles of श्भु-, श्क्रु- (शुभ-, शुक्र-) and the stray backslash-and-exclamation marks read as in the neighbouring verses",
+      "uncertainReadings": [],
+      "translationEn": "Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership.",
+      "translationShownEn": "Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership."
     }
   ],
-  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38): any one makes the rule fire (the catalog's raja-jupiter-9th-venus, 39.39, is left out: with Jupiter in its own sign in the 9th, neither it nor Venus can touch the 10th, so it could never pass the relevance cut); grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
-  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, and reads them as a rise to authority and wide renown.",
+  "interpretation": "Placement-rung (editorial, as the other M6a yoga rules), lagna frame only, one combination match whose base facts are the forming grahas (D1). The finding is the yogas section’s (yogas/detect.ts, yogas/raja-extended.ts), read through rules/yogas.ts. Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38), raja-jupiter-9th-venus (39.39): any one makes the rule fire (39.39 is Jupiter in its own sign in the 9th, joined by Venus or by the lord of the 5th; Jupiter is then the 9th lord, so the finding is a meeting of the 9th and 5th lords when the 5th lord is the partner. It was removed in 6b4d9c1 because only Venus was read, which cannot touch the 10th, and is back now that the 5th-lord partner is detected: with a Cancer lagna Mars, lord of the 5th and 10th, joins Jupiter in Pisces and passes the relevance cut; the Venus-only finding never does); grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  Career relevance cut (editorial: a yoga is read in the domain whose bhava it touches): at least one forming graha is the 10th lord from the lagna, stands in the 10th house, or casts graha drishti on the 10th house. Reason: the union of the career yoga rules found a chart in 36.6% of the real-sky sample (2,000 charts from the engine, test/real-sky-sample.ts) with the strength gates alone, against a target of 20%; the cut brings it to 29.1%. The verses give the result in the periods of the grahas that form the yoga; the natal finding is a supporting reading and the timing is not read here (editorial).",
+  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, among them Jupiter at home in the ninth with the lord of the fifth, and reads them as a rise to authority and wide renown.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
     "V3/rules/career.yoga.raja-lords-meeting/positive-1",
     "V3/rules/career.yoga.raja-lords-meeting/negative-1",
     "V3/rules/career.yoga.raja-lords-meeting/boundary-1",
-    "V3/rules/career.yoga.raja-lords-meeting/negative-tenth"
+    "V3/rules/career.yoga.raja-lords-meeting/negative-tenth",
+    "V3/rules/career.yoga.raja-lords-meeting/positive-39",
+    "V3/rules/career.yoga.raja-lords-meeting/negative-39-venus",
+    "V3/rules/career.yoga.raja-lords-meeting/negative-39-apart",
+    "V3/rules/career.yoga.raja-lords-meeting/negative-39-sun-cut"
   ],
   "review": {
     "status": "draft",

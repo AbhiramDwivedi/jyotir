@@ -52,9 +52,9 @@ function Finding({ f }: { f: YogaFinding }) {
   return (
     <li className="flex flex-col gap-1 py-3" data-testid="yoga-finding" data-yoga={f.key}>
       <div className="flex flex-wrap items-baseline gap-2">
-        <h4 className="font-semibold">
+        <h5 className="font-semibold">
           {f.name} <span lang="sa">({f.sanskrit})</span>
-        </h4>
+        </h5>
         {f.tradition === 'popular' ? (
           <Badge variant="outline" data-testid="yoga-popular">
             {t('yogas.popular')}
@@ -108,7 +108,7 @@ function FindingGroups({
 }: {
   findings: readonly YogaFinding[];
   common: ReadonlySet<YogaId>;
-  heading: 'h3' | 'h4';
+  heading: 'h4' | 'h5';
   testId?: string;
 }) {
   const main = findings.filter((f) => !common.has(f.id));
@@ -119,7 +119,9 @@ function FindingGroups({
         const note = groupNote(group);
         return (
           <section key={group} data-yoga-group={group}>
-            <Heading className="font-medium">{t(`yogas.group.${group}`)}</Heading>
+            <Heading className="font-serif text-lg font-semibold">
+              {t(`yogas.group.${group}`)}
+            </Heading>
             {note ? <p className="text-sm text-muted-foreground">{note}</p> : null}
             <ul className="divide-y divide-border">
               {fs.map((f) => (
@@ -131,7 +133,7 @@ function FindingGroups({
       })}
       {rest.length > 0 ? (
         <section data-testid="yogas-common">
-          <Heading className="font-medium">{t('yogas.common.title')}</Heading>
+          <Heading className="font-serif text-lg font-semibold">{t('yogas.common.title')}</Heading>
           <p className="text-sm text-muted-foreground">{t('yogas.common.note')}</p>
           <ul className="divide-y divide-border">
             {rest.map((f) => (
@@ -162,9 +164,9 @@ function outcome(c: YogaCheck, report: YogaReport): Outcome {
 export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
   if (!yogas.ok) {
     return (
-      <Card data-testid="yogas">
+      <Card id="yogas" className="scroll-mt-4" data-testid="yogas">
         <CardHeader>
-          <CardTitle>{t('yogas.title')}</CardTitle>
+          <CardTitle as="h3">{t('yogas.title')}</CardTitle>
         </CardHeader>
         <CardContent>
           <Alert tone="warning" data-testid="yogas-failed">
@@ -180,9 +182,9 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
     report.checked.filter((c) => c.definition.common === true).map((c) => c.definition.id),
   );
   return (
-    <Card data-testid="yogas">
+    <Card id="yogas" className="scroll-mt-4" data-testid="yogas">
       <CardHeader>
-        <CardTitle>{t('yogas.title')}</CardTitle>
+        <CardTitle as="h3">{t('yogas.title')}</CardTitle>
         <CardDescription>{t('yogas.note')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -195,7 +197,7 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
           <FindingGroups
             findings={report.found}
             common={common}
-            heading="h3"
+            heading="h4"
             testId="yogas-found"
           />
         ) : (
@@ -205,9 +207,9 @@ export function YogasSection({ yogas }: { yogas: Result<YogaReport> }) {
         )}
         {report.timeDependent.length > 0 ? (
           <div className="flex flex-col gap-1" data-testid="yogas-time-dependent">
-            <h3 className="font-medium">{t('yogas.timeDependent.title')}</h3>
+            <h4 className="font-serif text-lg font-semibold">{t('yogas.timeDependent.title')}</h4>
             <p className="text-sm text-muted-foreground">{t('yogas.timeDependent.note')}</p>
-            <FindingGroups findings={report.timeDependent} common={common} heading="h4" />
+            <FindingGroups findings={report.timeDependent} common={common} heading="h5" />
           </div>
         ) : null}
         <details data-testid="yogas-checked">

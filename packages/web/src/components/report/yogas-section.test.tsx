@@ -28,7 +28,7 @@ describe('YogasSection', () => {
   it('Nehru (Cancer lagna): shows the published yogas with Sanskrit names and sources', () => {
     render(<YogasSection yogas={nehru()} />);
     const found = within(screen.getByTestId('yogas-found'));
-    const names = found.getAllByRole('heading', { level: 4 }).map((h) => h.textContent);
+    const names = found.getAllByRole('heading', { level: 5 }).map((h) => h.textContent);
     const joined = names.join(' | ');
     for (const n of ['Malavya yoga', 'Sunapha yoga', 'Ubhayachari yoga', 'Harsha yoga'])
       expect(joined).toContain(n);
@@ -52,7 +52,7 @@ describe('YogasSection', () => {
     );
     expect(groups).toContain('pancha-mahapurusha');
     expect(new Set(groups).size).toBe(groups.length);
-    expect(found.querySelector('[data-yoga-group="chandra"] h3')?.textContent).toBe(
+    expect(found.querySelector('[data-yoga-group="chandra"] h4')?.textContent).toBe(
       'Chandra (from the Moon)',
     );
     // Nehru's seven grahas fill six signs: Damini, a sankhya nabhasa yoga, marked common.

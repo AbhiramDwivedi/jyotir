@@ -24,7 +24,7 @@
       "verseSa": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ॥ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः ॥",
       "normalisation": "E-text verbatim (lines 2975-2978): «चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ११ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः १२». verse numbers replaced by daṇḍas; no letters changed",
       "uncertainReadings": [
-        "'वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा' (or no graha but the Moon in a kendra from the lagna) is a second condition in the verse; the yoga catalog reads only the first (none in the 2nd, 12th or with the Moon)",
+        "'वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा' is read (owner decision) as a second formation route: no graha but the Moon in a kendra from the lagna (the Sun counts, the nodes do not); the catalog reads both routes",
         "'ग्रहः कश्चित्' is read as any of Mars, Mercury, Jupiter, Venus, Saturn, the Sun being excepted by 'विना भानुं'"
       ],
       "translationEn": "If no graha apart from the Sun stands in the 2nd or the 12th from the Moon, or if no graha apart from the Moon stands in a kendra from the lagna, the yoga is called Kemadruma. One born in it is much despised, without intelligence or learning, and falls into poverty.",
@@ -39,7 +39,10 @@
   "tests": [
     "V3/rules/personality.yoga.kemadruma-cancelled/positive-1",
     "V3/rules/personality.yoga.kemadruma-cancelled/negative-1",
-    "V3/rules/personality.yoga.kemadruma-cancelled/boundary-1"
+    "V3/rules/personality.yoga.kemadruma-cancelled/boundary-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/route2-positive-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/no-time-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/no-time-2"
   ],
   "review": {
     "status": "draft",

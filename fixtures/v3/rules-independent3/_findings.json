@@ -17,7 +17,8 @@
       "clause": "BPHS 37.7: a graha in the 2nd and one in the 12th from the Moon",
       "expected": "base facts = the two flanking grahas (Mars, Venus); the record's prose names only these",
       "actual": "match fires correctly, base facts also contain the Moon (Mars+Moon+Venus)",
-      "fix": "state in the record that the Moon is a base fact (the pivot of the yoga), or drop it from the base facts"
+      "fix": "state in the record that the Moon is a base fact (the pivot of the yoga), or drop it from the base facts",
+      "status": "resolved for the base facts: the Moon is dropped (it is the pivot the yoga is read from, not a forming graha); the rule's base facts are the flanking grahas only and the 'flanks' gate still reads the finding's grahas and houses. positive-1 keeps its expectedFailure mark because it was masked: Mars in Taurus is the 12th from the Gemini lagna, so the strength gate (editorial) drops it and the rule returns no match, whatever the base facts are. Fixture case not edited."
     },
     "F03": {
       "class": "a",
@@ -65,7 +66,8 @@
       "clause": "BPHS 39.39: Jupiter in the 9th in its own sign, joined with Venus or with the lord of the 5th",
       "expected": "Cancer lagna, Jupiter in Pisces (9th, own sign) joined with Mars (lord of the 5th and 10th, so the career gate holds, nothing combust or in 6/8/12): match Jupiter+Mars",
       "actual": "no match; the record lists only raja-jupiter-9th-venus, so the 5th-lord alternative of the verse seems not implemented",
-      "fix": "implement the \"lord of the 5th\" alternative of 39.39, or state in the record that it is omitted. Note the Venus alternative can never pass the career gate: Jupiter own-sign in the 9th means Aries or Cancer lagna, and neither Jupiter nor Venus in Sagittarius or Pisces owns, occupies or aspects the 10th."
+      "fix": "implement the \"lord of the 5th\" alternative of 39.39, or state in the record that it is omitted. Note the Venus alternative can never pass the career gate: Jupiter own-sign in the 9th means Aries or Cancer lagna, and neither Jupiter nor Venus in Sagittarius or Pisces owns, occupies or aspects the 10th.",
+      "status": "resolved: the detector now fires for the 5th lord as well as Venus, the finding names the partners that qualify, and raja-jupiter-9th-venus is back in career.yoga.raja-lords-meeting; expectedFailure removed"
     },
     "F08": {
       "class": "b",
@@ -74,7 +76,8 @@
       "clause": "BPHS 79.6: the lord of the birth sign, aspected by no other graha, looks at Saturn",
       "expected": "Moon Aries, Mars (lord of the sign) in Leo looking at Saturn in Scorpio by its 4th aspect, nothing else aspecting Leo: match fires, base facts = the lord and Saturn (Mars+Saturn)",
       "actual": "match fires correctly; base facts also contain the Moon (Mars+Moon+Saturn), as in F02",
-      "fix": "state in the record that the Moon (the pivot of the birth sign) is a base fact, or drop it. Same decision as F02."
+      "fix": "state in the record that the Moon (the pivot of the birth sign) is a base fact, or drop it. Same decision as F02.",
+      "status": "resolved: same decision as F02, the Moon is dropped; the base facts are the lord of the Moon's sign and Saturn; expectedFailure removed"
     },
     "F09": {
       "class": "b",

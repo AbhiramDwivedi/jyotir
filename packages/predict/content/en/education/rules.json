@@ -5,14 +5,14 @@
     {
       "id": "rule.education.bhava.benefic-in-5th@1",
       "text": "{Graha} occupies {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}. Parashara counts a benefic joining a house as a good sign for it (BPHS 11.14), and the fifth is the house of learning.",
-      "impact": "{again, select, more {You may also take to a second, quite different subject with ease.} other {{grahaKey, select, Jupiter {Your studies tend to meet encouragement. Elders take an interest in you and point you the right way, and a good teacher can make a lasting mark on you.} Venus {You tend to enjoy what you study. Music, craft or literature may draw you, and you learn best when the subject gives you pleasure.} Mercury {Reading and figures tend to come readily to you. You pick up new subjects fast and enjoy talking them over.} Moon {You tend to learn well by listening and to keep hold of what interests you. A calm setting and a teacher you like bring out your best.} other {Your studies tend to meet encouragement. Learning finds a friendly setting, with help close by.}}}}",
+      "impact": "{again, select, more {You may also take to a second, quite different subject with ease.} other {{grahaKey, select, Jupiter {Your studies often meet encouragement. Older people take an interest in you and point you the right way, and a good teacher can make a lasting mark on you.} Venus {You usually enjoy what you study. Music, craft or books may draw you, and you learn best when a subject gives you pleasure.} Mercury {Reading and numbers come readily to you. You pick up new subjects fast and enjoy talking them over with others.} Moon {You learn well by listening, and you hold on to what interests you. A calm setting and a teacher you like bring out your best.} other {Your studies often meet encouragement. You learn among friendly people, with help close by.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:education.bhava.benefic-in-5th@1", "verse:BPHS 11.14", "verse:BPHS 11.6"]
     },
     {
       "id": "rule.education.bhava.benefic-aspects-5th@1",
       "text": "{Graha}, a benefic, looks on {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}. Parashara counts a house that benefics look on as doing well (BPHS 11.14), and the fifth is the house of learning.",
-      "impact": "{again, select, more {A poor exam or a lost year tends to be made up later.} other {{grahaKey, select, Jupiter {Your education has a protecting influence. Setbacks in school or college tend to be lighter than they first seem, and a good teacher is usually close by.} Venus {Your studies tend to be guarded by goodwill. Classmates and teachers tend to be on your side, and a bad term passes quickly.} Mercury {A quick mind tends to rescue your studies when they wobble. You find a way through difficult subjects with practice.} Moon {Support at home tends to steady your studies. Family and friends help when school or college gets hard.} other {Your education has a protecting influence. Setbacks in school or college tend to be lighter than they first seem, and help is usually close by.}}}}",
+      "impact": "{again, select, more {A poor exam or a lost year is often made up later.} other {{grahaKey, select, Jupiter {Setbacks at school or college are often lighter than they first seem. A good teacher is usually close by when you need one.} Venus {Goodwill surrounds your studies. Classmates and teachers are usually on your side, and a bad term passes quickly.} Mercury {A quick mind often rescues your studies when they wobble. With practice, you find a way through hard subjects.} Moon {Home helps your studies along. Family and friends step in when school or college gets hard.} other {Setbacks at school or college are often lighter than they first seem. Help is usually close by when you need it.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhava.benefic-aspects-5th@1",
@@ -23,14 +23,14 @@
     {
       "id": "rule.education.bhava.10th-lord-in-5th@1",
       "text": "{Lord}, lord of {frame, select, lagna {your tenth house} other {the tenth house counted from your Moon sign}}, sits in {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}. Parashara says this gives a person all learning (BPHS 24.113).",
-      "impact": "Your studies are likely to feed straight into your working life. Training and qualifications tend to open doors at work, and you are inclined to keep learning long after school.",
+      "impact": "Your studies are likely to feed straight into your working life. Training and qualifications often open doors at work, and you may keep learning long after school.",
       "status": "draft",
       "sourceRefs": ["rule:education.bhava.10th-lord-in-5th@1", "verse:BPHS 24.113"]
     },
     {
       "id": "rule.education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
       "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara calls one born with the fifth lord in the first house learned (BPHS 24.49), in the fourth of good intellect (BPHS 24.52), in the ninth an author (BPHS 24.57), and in the eleventh learned and an author (BPHS 24.59).",
-      "impact": "You tend to take to learning, and people may come to know you for what you know. Explaining ideas or writing them down may come naturally, and others may turn to you to make a subject clear.",
+      "impact": "You take to learning readily, and people may come to know you for what you know. Explaining ideas or writing them down comes naturally, and others often turn to you to make a subject clear.",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-in-1st-4th-9th-11th@1",
@@ -44,7 +44,7 @@
     {
       "id": "rule.education.bhavesh.5th-lord-in-5th@1",
       "text": "{Lord} is lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}} and sits in it. Parashara counts a house joined by its own lord as doing well (BPHS 11.14).",
-      "impact": "{again, select, more {A second way of learning suits you too, so mixing methods helps.} other {Your learning has a steady support of its own. {grahaKey, select, Sun {You learn best when the goal is clear and the subject carries some standing.} Moon {You learn best by listening, and you remember what moves you.} Mars {You learn best by doing, and tests of skill bring out your best.} Mercury {You learn quickly, and talking ideas over helps them stick.} Jupiter {You learn best from good teachers, and broad questions hold your interest.} Venus {You learn best when you enjoy the subject, and craft and taste come easily.} Saturn {You learn slowly but thoroughly, and what you master stays with you.} other {What you study tends to stay with you.}} What you study for yourself tends to go deeper than what is set for you.}}",
+      "impact": "{again, select, more {A second way of learning suits you too, so mixing methods helps.} other {You have your own way of learning, and it works for you. {grahaKey, select, Sun {You learn best when the goal is clear and the subject carries some standing.} Moon {You learn best by listening, and you remember what moves you.} Mars {You learn best by doing, and tests of skill bring out your best.} Mercury {You learn quickly, and talking ideas over helps them stick.} Jupiter {You learn best from good teachers, and big questions hold your interest.} Venus {You learn best when you enjoy the subject, and craft and taste come easily.} Saturn {You learn slowly but thoroughly, and what you master stays with you.} other {What you study usually stays with you.}} What you choose to study often goes deeper than what is set for you.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-in-5th@1",
@@ -55,7 +55,7 @@
     {
       "id": "rule.education.bhavesh.5th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your learning.",
-      "impact": "{again, select, more {Other subjects may come to you almost as easily.} other {Your studies have strong backing. You are inclined to do well in {grahaKey, select, Sun {subjects that lead to public life or positions of trust.} Moon {subjects that deal with people, such as literature or history.} Mars {practical and technical subjects such as engineering.} Mercury {languages and accounts, and in anything that rewards a quick mind.} Jupiter {law or teaching, and in subjects that ask for sound judgement.} Venus {the arts and music, and in work that asks for a good eye.} Saturn {subjects that reward care, such as history or research.} other {the subjects you choose.}} Exams and set work tend to go well for you.}}",
+      "impact": "{again, select, more {Other subjects may come to you almost as easily.} other {Study is likely to go well for you. You may do well in {grahaKey, select, Sun {subjects that lead to public life or positions of trust.} Moon {subjects that deal with people, such as literature or history.} Mars {practical and technical subjects such as engineering.} Mercury {languages and accounts, and in anything that rewards a quick mind.} Jupiter {law or teaching, and in subjects that ask for sound judgement.} Venus {the arts and music, and in work that asks for a good eye.} Saturn {subjects that reward care, such as history or research.} other {the subjects you choose.}} Work you put into set tasks and exams is often well repaid.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-own-or-exalted@1",
@@ -66,7 +66,7 @@
     {
       "id": "rule.education.bhavesh.5th-lord-debilitated-or-enemy@1",
       "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, is {dignity, select, debilitated {debilitated} other {in an enemy's sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
-      "impact": "{again, select, more {A second subject may also come slowly at first, so give it time.} other {Learning may ask more of you than it does of others. Progress may come in fits and starts. {grahaKey, select, Sun {Clear goals and a teacher you respect tend to help.} Moon {A calm and regular place to study tends to help.} Mars {Learning through hands-on practice tends to help more than long reading.} Mercury {Short, regular practice tends to help more than long sessions.} Jupiter {Asking questions until a subject is clear tends to help.} Venus {Linking study to something you enjoy tends to help.} Saturn {A slow, fixed routine tends to help more than bursts of work.} other {Steady habits tend to help.}}}}",
+      "impact": "{again, select, more {A second subject may also come slowly at first, so give it time.} other {Learning may take you more effort than it takes others, and progress may come in fits and starts. {grahaKey, select, Sun {Clear goals and a teacher you respect often help.} Moon {A calm, regular place to study often helps.} Mars {Hands-on practice often helps more than long reading.} Mercury {Short, regular practice often helps more than long sessions.} Jupiter {Asking questions until a subject is clear often helps.} Venus {Linking study to something you enjoy often helps.} Saturn {A slow, fixed routine often helps more than bursts of work.} other {Steady habits help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-debilitated-or-enemy@1",
@@ -78,7 +78,7 @@
     {
       "id": "rule.education.bhavesh.5th-lord-combust@1",
       "text": "{Lord}, lord of {frame, select, lagna {your fifth house} other {the fifth house counted from your Moon sign}}, is combust, too close to the Sun. Varahamihira says a planet so close to the Sun gives none of its good (Brihat Jataka 20.11), and it outweighs the sign the lord holds.",
-      "impact": "Your own understanding may be overshadowed at times. The views of teachers or elders may crowd out your own. Working problems through for yourself tends to help.",
+      "impact": "Your own ideas may be pushed aside at times by the views of teachers or older people. Working problems through for yourself, before you ask, makes a real difference.",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.5th-lord-combust@1",
@@ -89,7 +89,7 @@
     {
       "id": "rule.education.bhavesh.4th-lord-in-1st-4th-7th@1",
       "text": "{Lord}, lord of {frame, select, lagna {your fourth house} other {the fourth house counted from your Moon sign}}, stands in {frame, select, lagna {your {house} house} other {the {house} house counted from your Moon sign}}. Parashara names learning for the fourth lord in the first house (BPHS 24.37), the fourth (BPHS 24.40) and the seventh (BPHS 24.43).",
-      "impact": "Your schooling tends to get a helping hand from home. Your family is inclined to back your education, and a quiet place to study tends to be at hand.",
+      "impact": "Your schooling gets a helping hand from home. Your family is likely to back your education, and a quiet place to study is usually at hand.",
       "status": "draft",
       "sourceRefs": [
         "rule:education.bhavesh.4th-lord-in-1st-4th-7th@1",
@@ -101,7 +101,7 @@
     {
       "id": "rule.education.karaka.dignified@1",
       "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11), here to your learning.",
-      "impact": "{again, select, more {Breadth of understanding and quickness of mind tend to serve you together.} other {{grahaKey, select, Jupiter {Your grasp of ideas is well supported. Good guidance tends to come your way, and law or teaching may suit you.} Mercury {Your quickness in study is well supported. You pick up languages and figures readily and put ideas into words with ease.} other {Your learning has good support. Study tends to come with some ease.}}}}",
+      "impact": "{again, select, more {A broad grasp of ideas and a quick mind work together for you.} other {{grahaKey, select, Jupiter {You are likely to grasp ideas well. Good guidance often comes your way, and law or teaching may suit you.} Mercury {You are likely to be quick at your studies. You pick up languages and numbers readily and put ideas into words with ease.} other {Study often comes to you with some ease, and you enjoy learning.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.karaka.dignified@1",
@@ -113,7 +113,7 @@
     {
       "id": "rule.education.karaka.debilitated-or-enemy@1",
       "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} is {dignity, select, debilitated {debilitated} other {in an enemy's sign}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11).",
-      "impact": "{again, select, more {Both the broad sense of a subject and its details may take longer to settle.} other {{grahaKey, select, Jupiter {Your grasp of broader ideas may need more care. Good advice may be harder to come by. Seeking out one teacher you trust tends to help.} Mercury {Quick study may need more care. Facts and figures may not stick at first. Going over your notes more than once tends to help.} other {Your learning may need more care. Steady habits tend to help.}}}}",
+      "impact": "{again, select, more {Both the broad sense of a subject and its details may take longer to settle.} other {{grahaKey, select, Jupiter {The bigger ideas behind a subject may need more care, and good advice may be harder to find. Seeking out one teacher you trust helps.} Mercury {Quick study may need more care, and facts and figures may not stick at first. Going over your notes more than once helps.} other {Your learning may need more care. Steady habits help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.karaka.debilitated-or-enemy@1",
@@ -125,21 +125,21 @@
     {
       "id": "rule.education.karaka.combust@1",
       "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} is combust, too close to the Sun. Varahamihira says a planet so close to the Sun gives none of its good (Brihat Jataka 20.11), and it outweighs the sign the planet holds.",
-      "impact": "{again, select, more {Reading slowly and asking questions both tend to pay off for you.} other {{grahaKey, select, Jupiter {Your judgement in study may need more care. The deeper sense of a subject may come later than the facts. Asking why, as well as what, tends to help.} Mercury {Your thinking may run ahead of itself at times. Haste may lead to careless slips in written work. Checking your work slowly tends to help.} other {Your learning may need more care. Checking your work slowly tends to help.}}}}",
+      "impact": "{again, select, more {Reading slowly and asking questions may both pay off for you.} other {{grahaKey, select, Jupiter {Your judgement in study may need more care, and the deeper sense of a subject may come later than the facts. Asking why, as well as what, helps.} Mercury {Your thinking may run ahead of itself at times, and haste may lead to careless slips in written work. Checking your work slowly makes a difference.} other {Your learning may need more care. Checking your work slowly makes a difference.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:education.karaka.combust@1", "verse:BJ 20.11", "verse:BPHS 3.13"]
     },
     {
       "id": "rule.education.karaka.with-benefic@1",
       "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with a benefic. Parashara counts a house joined by benefics as doing well (BPHS 11.14), and a planet is read the same way.",
-      "impact": "{again, select, more {Study partners and mentors both tend to help.} other {{grahaKey, select, Jupiter {Your learning tends to find good company. Friends and teachers back your studies, and good books seem to find you.} Mercury {Your studies tend to find good company. You learn well alongside others, in classes or study groups.} other {Your learning tends to find good company. Others tend to back your studies.}}}}",
+      "impact": "{again, select, more {Study partners and mentors both help you along.} other {{grahaKey, select, Jupiter {You learn in good company. Friends and teachers back your studies, and good books seem to find you.} Mercury {You learn in good company, and you do well alongside others, in classes or study groups.} other {You learn in good company. Others often back your studies.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:education.karaka.with-benefic@1", "verse:BPHS 11.14", "verse:BPHS 3.13"]
     },
     {
       "id": "rule.education.karaka.with-malefic@1",
       "text": "{grahaKey, select, Jupiter {Jupiter, the planet of knowledge,} Mercury {Mercury, the planet of learning,} other {{Graha}}} shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara counts a house joined by malefics as less well served (BPHS 11.15), and a planet is read the same way.",
-      "impact": "{again, select, more {Noise and interruptions may also cost you more than they cost others.} other {{grahaKey, select, Jupiter {Your learning may be held back at times. Outside pressures may cut into your time for study. Guarding a fixed hour for it tends to help.} Mercury {Your concentration may be broken at times. Worries or quarrels may pull you away from study. A quiet, fixed hour each day tends to help.} other {Your learning may be held back at times. A fixed hour for study tends to help.}}}}",
+      "impact": "{again, select, more {Noise and interruptions may also cost you more than they cost others.} other {{grahaKey, select, Jupiter {Your learning may be held back at times, as outside pressures cut into your time for study. Guarding a fixed hour for it helps.} Mercury {Your concentration may be broken at times, and worries or quarrels may pull you away from study. A quiet, fixed hour each day helps.} other {Your learning may be held back at times. A fixed hour for study helps.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:education.karaka.with-malefic@1",
@@ -151,21 +151,21 @@
     {
       "id": "rule.education.bhavesh.5th-lord-vargottama@1",
       "text": "{Graha}, lord of your fifth house, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "What you learn tends to keep its value over the years. Lessons from school and early study stay useful long after, and you may come back to them in later life.",
+      "impact": "What you learn usually keeps its value over the years. Lessons from school and early study stay useful long after, and you may come back to them in later life.",
       "status": "draft",
       "sourceRefs": ["rule:education.bhavesh.5th-lord-vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.education.bhavesh.4th-lord-vargottama@1",
       "text": "{Graha}, lord of your fourth house, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Your schooling has lasting backing from home. Family support for your studies tends to hold through changes, such as a move or a lean year.",
+      "impact": "Your family is likely to stand behind your schooling. That help usually holds through changes, such as a move or a hard year.",
       "status": "draft",
       "sourceRefs": ["rule:education.bhavesh.4th-lord-vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.education.karaka.vargottama@1",
       "text": "{Graha}, a planet of learning, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "{again, select, more {Both your breadth and your quickness tend to last.} other {{grahaKey, select, Jupiter {Your understanding has lasting support. What you understand tends to deepen with the years.} Mercury {Your quick mind has lasting support. Skills you learn young tend to stay sharp.} other {Your learning has lasting support. What you learn tends to last.}}}}",
+      "impact": "{again, select, more {Your broad grasp and your quick mind both usually last.} other {{grahaKey, select, Jupiter {Your understanding often deepens with the years. What you grasp once usually stays with you.} Mercury {Your quick mind is likely to last. Skills you learn young usually stay sharp.} other {What you learn usually stays with you for life.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:education.karaka.vargottama@1", "verse:BJ 1.14"]
     },
@@ -184,14 +184,14 @@
     {
       "id": "rule.education.bhavesh.5th-lord-neecha-bhanga@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against learning, though it is not a strength either.",
-      "impact": "A slow or interrupted start in your studies is likely to be made good. Learning may come late or by a longer road, but what you learn tends to stay with you.",
+      "impact": "A slow or interrupted start in your studies is likely to be made good. Learning may come late or by a longer road, but what you learn usually stays with you.",
       "status": "draft",
       "sourceRefs": ["rule:education.bhavesh.5th-lord-neecha-bhanga@1", "verse:PD 7.26"]
     },
     {
       "id": "rule.education.karaka.neecha-bhanga@1",
       "text": "{Graha}, a karaka (significator) of learning, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against learning, though it is not a strength either.",
-      "impact": "A slow or interrupted start in your studies is likely to be made good. Learning may come late or by a longer road, but what you learn tends to stay with you.",
+      "impact": "A slow or interrupted start in your studies is likely to be made good. Learning may come late or by a longer road, but what you learn usually stays with you.",
       "status": "draft",
       "sourceRefs": ["rule:education.karaka.neecha-bhanga@1", "verse:PD 7.26"]
     },

@@ -66,9 +66,9 @@ export const RECORDS = [
     frames: ['lagna'],
     direction: 'supports',
     noteEn:
-      'Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, and reads them as a rise to authority and wide renown.',
-    sources: ['BPHS 39.35', 'BPHS 39.36', 'BPHS 39.37', 'BPHS 39.38'],
-    interpretation: `${COMMON} Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38): any one makes the rule fire (the catalog's raja-jupiter-9th-venus, 39.39, is left out: with Jupiter in its own sign in the 9th, neither it nor Venus can touch the 10th, so it could never pass the relevance cut); grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  ${TENTH} ${TIMING}`,
+      'Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, among them Jupiter at home in the ninth with the lord of the fifth, and reads them as a rise to authority and wide renown.',
+    sources: ['BPHS 39.35', 'BPHS 39.36', 'BPHS 39.37', 'BPHS 39.38', 'BPHS 39.39'],
+    interpretation: `${COMMON} Catalog ids raja-4th-10th-exchange (39.35), raja-lords-with-9th-lord (39.36), raja-4th-10th-with-trikona-lord (39.37), raja-5th-lord-in-kendra (39.38), raja-jupiter-9th-venus (39.39): any one makes the rule fire (39.39 is Jupiter in its own sign in the 9th, joined by Venus or by the lord of the 5th; Jupiter is then the 9th lord, so the finding is a meeting of the 9th and 5th lords when the 5th lord is the partner. It was removed in 6b4d9c1 because only Venus was read, which cannot touch the 10th, and is back now that the 5th-lord partner is detected: with a Cancer lagna Mars, lord of the 5th and 10th, joins Jupiter in Pisces and passes the relevance cut; the Venus-only finding never does); grouped so that it fires in under 1 chart in 7 (8.7% of the ADR 0027 sample).  ${TENTH} ${TIMING}`,
   },
   {
     rule: 'career.yoga.raja-sambandha@1',

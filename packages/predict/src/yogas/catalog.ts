@@ -28,6 +28,11 @@ const BPHS_75 = src('BPHS', 'ch. 75 (pañca-mahāpuruṣa yogas)', true);
 const BPHS_37 = src('BPHS', 'ch. 37 (candra yogas)', true);
 // A kemadruma cancellation is not confirmed in ch. 37, so this stays unchecked.
 const BPHS_37_KEMADRUMA_CANCEL = src('BPHS', 'ch. 37 (candra yogas)');
+/** The `via` reasons of a kemadruma finding, one per formation route (BPHS 37.11); rules read them back. */
+export const KEMADRUMA_VIA = {
+  moon: 'no planet 2nd or 12th from the Moon or with it',
+  lagna: 'no planet but the Moon in a kendra from the lagna',
+} as const;
 // Checked: https://enjoylearningsanskrit.com/scriptures/parashara/chapter-38 (v. 1)
 const BPHS_38 = src('BPHS', 'ch. 38 (sūrya yogas)', true);
 const BPHS_34_11_12 = src('BPHS', '34.11-12', true);
@@ -146,7 +151,7 @@ const OTHER_DEFS: readonly YogaDefinition[] = [
     sanskrit: 'केमद्रुम योग',
     frame: 'moon',
     condition:
-      "None of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or the 12th from the Moon, and none of them in the Moon's own sign (the Sun, Rahu and Ketu do not count in any of the three places). The texts differ on whether a graha with the Moon prevents Kemadruma; this reading says it does.",
+      "Either (1) none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or the 12th from the Moon, and none of them in the Moon's own sign (the Sun, Rahu and Ketu do not count in any of the three places), or (2) none of the Sun, Mars, Mercury, Jupiter, Venus, Saturn in a kendra (1, 4, 7, 10) from the lagna (only the Moon is excepted; Rahu and Ketu do not count; this needs the lagna). BPHS 37.11 gives both. The texts differ on whether a graha with the Moon prevents Kemadruma by the first route; this reading says it does.",
     meaning:
       'The texts read an unsupported Moon as a tendency to feel alone or to struggle for means.',
     source: BPHS_37,

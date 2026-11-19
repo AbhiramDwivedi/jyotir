@@ -63,8 +63,10 @@ describe('a reading against its domain verdict says which wins (ADR 0033)', () =
     const readings = rep.value.placements.groups.flatMap((g) => g.readings);
     const r = readings.find((x) => x.id === 'lord-in-house.11.6');
     expect(r?.precedence?.map((p) => p.text)).toEqual([
-      'Your overall reading for health weighs this placement with the rest of your chart, so it takes precedence.',
+      'Your overall reading for health above takes this into account, so go by that.',
     ]);
+    // A reading carries at most one such line, however many domains it disagrees with.
+    expect(readings.every((x) => (x.precedence?.length ?? 0) <= 1)).toBe(true);
     // Five readings on this chart disagree with a verdict; the rest stand without the line.
     expect(readings.filter((x) => x.precedence).map((x) => x.id)).toHaveLength(5);
   });

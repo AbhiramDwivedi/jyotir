@@ -111,3 +111,36 @@ describe('BPHS ch. 39 and 40, Aries lagna', () => {
     );
   });
 });
+
+describe('BPHS 39.39: Jupiter in its own sign in the 9th, with Venus or the 5th lord', () => {
+  const found = (lagna: string, over: Partial<Planets>) => {
+    const facts = positionsChart({ lagna, planets: { ...BASE, ...over } });
+    const [seg] = segmentFacts(facts);
+    return detectRajaExtended(factsView(seg.value)).find((f) => f.id === 'raja-jupiter-9th-venus');
+  };
+  it('Aries lagna: Jupiter in Sagittarius (the 9th, its own sign) with the 5th lord, the Sun', () => {
+    const f = found('Aries 1', { Jupiter: 'Sagittarius 10', Sun: 'Sagittarius 20' });
+    expect(f?.grahas).toEqual(['Sun', 'Jupiter']);
+    expect(f?.via).toContain('with the 5th lord Sun');
+  });
+  it('Cancer lagna: Jupiter in Pisces with Mars, lord of the 5th and 10th', () => {
+    const f = found('Cancer 1', { Jupiter: 'Pisces 10', Mars: 'Pisces 20' });
+    expect(f?.grahas).toEqual(['Mars', 'Jupiter']);
+  });
+  it('Venus alone still counts, and the finding names Venus only', () => {
+    const f = found('Cancer 1', { Jupiter: 'Pisces 10', Venus: 'Pisces 20' });
+    expect(f?.grahas).toEqual(['Jupiter', 'Venus']);
+    expect(f?.via).toEqual(['Jupiter in own sign in the 9th', 'with Venus']);
+  });
+  it('Venus and the 5th lord together name all three', () => {
+    const f = found('Cancer 1', { Jupiter: 'Pisces 10', Mars: 'Pisces 20', Venus: 'Pisces 22' });
+    expect(f?.grahas).toEqual(['Mars', 'Jupiter', 'Venus']);
+  });
+  it('near misses: the 5th lord elsewhere, Jupiter not in its own sign, or not in the 9th', () => {
+    expect(found('Aries 1', { Jupiter: 'Sagittarius 10', Sun: 'Scorpio 20' })).toBeUndefined();
+    // Cancer lagna, Jupiter exalted in Cancer (the lagna), not the 9th.
+    expect(found('Cancer 1', { Jupiter: 'Cancer 10', Mars: 'Cancer 20' })).toBeUndefined();
+    // Aries lagna, Jupiter in Pisces is the 12th.
+    expect(found('Aries 1', { Jupiter: 'Pisces 10', Sun: 'Pisces 20' })).toBeUndefined();
+  });
+});

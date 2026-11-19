@@ -26,7 +26,11 @@ export function Readings({
 }) {
   return (
     <div className="flex flex-col gap-6" data-testid="readings">
-      <section aria-labelledby="readings-heading" className="print-section flex flex-col gap-4">
+      <section
+        id="readings"
+        aria-labelledby="readings-heading"
+        className="print-section report-section flex flex-col gap-4"
+      >
         <h2 id="readings-heading" className="font-serif text-2xl font-semibold sm:text-3xl">
           {t('readings.heading')}
         </h2>
@@ -66,11 +70,14 @@ function Popular({
   return (
     <Card
       aria-labelledby="popular-heading"
-      className="print-section border-dashed"
+      id="popular"
+      className="print-section scroll-mt-4 border-dashed"
       data-testid="popular"
     >
       <CardHeader>
-        <CardTitle id="popular-heading">{p.label.text}</CardTitle>
+        <CardTitle as="h3" id="popular-heading">
+          {p.label.text}
+        </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         <p className="text-base leading-relaxed" data-testid="popular-impact">

@@ -123,9 +123,23 @@ Yoga support union: career 29.1% (cap 30%), personality 30.6% (cap 31%), wealth 
 ### Follow-ups
 
 - F01 moolatrikona excluded from raja-exalted-and-benefics (kept, editorial).
-- F02/F08 Moon in durudhara / pravrajya-janma-lord base facts.
-- F07 BPHS 39.39 "or with the 5th lord" not in the detector.
-- Kemadruma second formation route (no graha but the Moon in a kendra from the lagna) not implemented; would raise frequency above 1/7.
+- F02/F08 resolved: the Moon is out of the base facts of durudhara and pravrajya-janma-lord.
+- F07 resolved: BPHS 39.39 fires with Venus or the 5th lord (detector) and is back in career.yoga.raja-lords-meeting; only Cancer lagna with Mars passes the 10th-house cut. The career text does not name it, because that rule makes one match for five yogas and cannot say which fired (content en@0.4.1-r21).
+- Kemadruma second route (BPHS 37.11, no graha but the Moon in a kendra from the lagna) implemented; real-sky raw 31.4% -> 37.3%, net of relief 3.8% -> 6.4%.
 - PD 7.26 checked against an online translation only; lagna-adhi Devanagari placeholder; harsha verse not located.
 - Daridra timing has no dedicated tests; Stage B yoga windows.
 - "Phaladeepika" spelling remains in career karaka and health rules (sourceRef check).
+
+## Jyotish gaps (2026-11-19)
+
+Built on omarchy's `fix/plain-report-feedback` (content r20). Commits 77dea9b and 02c0eac.
+
+- **Kemadruma route 2** (BPHS 37.11, the "विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा" clause): no graha but the Moon in a kendra from the lagna.
+  - The Sun counts; Rahu and Ketu are left aside, as in route 1, and the text says so.
+  - The `route` fact (moon, lagna or both) selects the reason text of both kemadruma and its popular relief.
+  - Unknown time when route 1 fails: if the relief holds, the net reading is neutral on either outcome, so neither rule fires. Otherwise the result is TIME_UNKNOWN.
+  - Real sky: raw 31.4% to 37.3%, net 3.8% to 6.4%.
+- **F02/F08:** the Moon is the pivot, not a base fact, in durudhara and pravrajya-janma-lord.
+- **Open:**
+  - The independent3 durudhara `positive-1` still fails. Mars in Taurus is the 12th from the Gemini lagna and fails the strength gate. Recorded under F02; fixing it means a decision on the gate.
+  - The window template's "At another time within your birth-time range" wording is used when no time was given. Wording issue, pre-existing.

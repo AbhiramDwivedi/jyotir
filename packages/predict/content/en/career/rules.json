@@ -5,42 +5,42 @@
     {
       "id": "rule.career.bhava.benefic-in-10th@1",
       "text": "{Graha} occupies the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}. Parashara counts a benefic in a house as support for its affairs, here work and standing (BPHS 11.14).",
-      "impact": "{again, select, more {Colleagues and clients tend to remember you well, and that helps your name grow.} other {{grahaKey, select, Jupiter {Your working life has real support behind it. Roles that call for advice, teaching or sound judgement tend to suit you, and people tend to trust your word. Over time, others may seek you out for a considered view.} Venus {Your work tends to bring you goodwill and pleasant surroundings. Work with an artistic or diplomatic side tends to suit you, and tact wins you friends. A pleasant manner smooths your dealings with clients.} Mercury {Your skill is likely to be noticed at work. Work with words, figures or business dealings tends to suit you, and a quick mind carries you forward. Employers tend to come back to you.} Moon {You are likely to do well in work that meets the public. Caring for people or serving them tends to suit you, and others warm to you. A good name tends to spread by word of mouth.} other {Your working life has real support behind it. What you do tends to be well received, and goodwill from others follows your work. Openings tend to come through people who have seen you at it.}}}}",
+      "impact": "{again, select, more {Colleagues and clients often remember you well, and that helps your name grow.} other {{grahaKey, select, Jupiter {Your working life has real support behind it. Roles that call for advice, teaching or sound judgement often suit you, and people are likely to trust your word. Over time, others may seek you out for a considered view.} Venus {Your work often brings you goodwill and pleasant surroundings. Work with an artistic or diplomatic side suits you, and tact wins you friends. A pleasant manner smooths your dealings with clients.} Mercury {Your skill is likely to be noticed at work. Work with words, figures or business dealings suits you, and a quick mind carries you forward. Employers often come back to you.} Moon {You are likely to do well in work that meets the public. Caring for people or serving them suits you, and others warm to you. A good name often spreads by word of mouth.} other {Your working life has real support behind it. What you do is usually well received, and goodwill from others follows your work. Openings often come through people who have seen you at it.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhava.benefic-in-10th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.career.bhava.benefic-aspects-10th@1",
       "text": "{Graha} aspects the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).",
-      "impact": "{again, select, more {Help from someone senior tends to arrive when the work gets hard.} other {{grahaKey, select, Jupiter {Your career has a protecting influence. Setbacks at work tend to be lighter than they first seem, and sound advice is often close at hand. A lost job or a failed venture tends to lead somewhere better.} Mercury {Quick thinking tends to get you out of tight corners at work. A clear plan or a ready answer settles most difficulties before they grow, and you are good at finding the way round a blocked road.} Venus {Goodwill tends to protect your standing at work. Working relations tend to stay cordial, and disagreements are soon smoothed over. People you have treated well tend to speak up for you.} Moon {The people you work with and for tend to stand by you. Public goodwill tends to protect your standing, and being responsive to what people need repays you many times over.} other {Your working life has a protecting influence. Troubles at work tend to be lighter than they first seem, and help is often close at hand when a plan goes wrong.}}}}",
+      "impact": "{again, select, more {Help from someone senior often arrives when the work gets hard.} other {{grahaKey, select, Jupiter {Your career has a protective side. Setbacks at work are often lighter than they first seem, and sound advice is usually close at hand. A lost job or a failed venture may lead somewhere better.} Mercury {Quick thinking often gets you out of tight corners at work. A clear plan or a ready answer settles most problems before they grow. You are good at finding a way round a blocked road.} Venus {Goodwill helps protect your standing at work. Working relations usually stay friendly, and disagreements are soon smoothed over. People you have treated well often speak up for you.} Moon {The people you work with and for often stand by you. Public goodwill helps protect your standing, and meeting people's needs repays you many times over.} other {Your working life has a protective side. Troubles at work are often lighter than they first seem, and help is usually close at hand when a plan goes wrong.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhava.benefic-aspects-10th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara says a strong tenth lord, in its own sign or exalted, gives a good name and good works (BPHS 21.2).",
-      "impact": "{again, select, more {More than one kind of work may suit you, so a change of field tends to go better than you expect.} other {{grahaKey, select, Sun {Work that puts you in charge is likely to bring you a good name. Your authority tends to be accepted without much argument, and responsibility may come to you early.} Moon {Work with the public is likely to bring you recognition. Your way with people tends to win lasting goodwill, and people tend to remember you kindly.} Mars {Work that needs drive and command tends to bring you respect. You tend to lead from the front and to be followed for it. Tasks others shy away from may be where you shine.} Mercury {Your skill with words, figures and trade is likely to set you apart. Your competence tends to be plain for others to see, and clients tend to come back.} Jupiter {Work that calls for counsel or teaching is likely to earn you trust. Your judgement tends to carry weight with the people who matter, and others may seek you out for advice.} Venus {Work with the arts and fine things tends to suit you and to be well received. Your taste tends to be valued by those who employ you, and a pleasant manner smooths the way.} Saturn {Work that needs order and long service is likely to bring you standing. Your persistence tends to be rewarded with trust, and responsibility grows with the years.} other {Your work is likely to bring you a good name. Your ability tends to carry weight and to be seen as such, and responsibility grows with the years.}}}}",
+      "impact": "{again, select, more {More than one kind of work may suit you, so a change of field may go better than you expect.} other {{grahaKey, select, Sun {Work that puts you in charge is likely to bring you a good name. People usually accept your authority without much argument, and responsibility may come to you early.} Moon {Work with the public is likely to bring you recognition. Your way with people wins lasting goodwill, and others often remember you kindly.} Mars {Work that needs drive and command is likely to bring you respect. You often lead from the front, and people follow you for it. Tasks others shy away from may be where you shine.} Mercury {Your skill with words, figures and trade is likely to set you apart. Others can see your competence plainly, and clients often come back.} Jupiter {Work that calls for advice or teaching is likely to earn you trust. Your judgement often carries weight with the people who matter, and others may come to you for guidance.} Venus {Work with the arts and fine things is likely to suit you and be well received. Those who employ you often value your taste, and a pleasant manner smooths the way.} Saturn {Work that needs order and long service is likely to bring you standing. Your persistence is often rewarded with trust, and responsibility grows with the years.} other {Your work is likely to bring you a good name. Others see your ability and give it weight, and responsibility grows with the years.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-own-or-exalted@1", "verse:BPHS 21.2"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-debilitated@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your dashamsa}}, is in its sign of debilitation. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3), and we read debilitation as that lack of strength.",
-      "impact": "{again, select, more {Other work you take on may also be slow to repay the effort at first.} other {{grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for counsel or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} may be slow to repay you at first. Early roles may feel below what you can do, and promotion may take its time. Patient skill-building narrows that gap.}}",
+      "impact": "{again, select, more {Other work you take on may also be slow to repay the effort at first.} other {{grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for advice or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} may be slow to repay you at first. Early roles may feel below what you can do, and promotion may take its time. Patient skill-building narrows that gap.}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-debilitated@1", "verse:BPHS 21.3"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-combust@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is combust, too close to the Sun. Parashara reads a tenth lord without strength as a deficiency in work (BPHS 21.3); we read combustion as that lack of strength, and it outweighs any dignity the lord has.",
-      "impact": "{again, select, more {Keeping a written record of what you deliver tends to keep your share visible.} other {Your own part in your work may be overshadowed at times. Others, often those above you, may take the credit for {grahaKey, select, Sun {your authority} Moon {your way with people} Mars {your drive} Mercury {your skill} Jupiter {your judgement} Venus {your sense of style} Saturn {your persistence} other {your ability}}. Making your contribution plain, without pushing, gets it seen.}}",
+      "impact": "{again, select, more {Your share may be overlooked elsewhere too, so keep a written record of what you deliver.} other {Your own part in your work may be overshadowed at times. Others, often those above you, may take the credit for {grahaKey, select, Sun {your authority} Moon {your way with people} Mars {your drive} Mercury {your skill} Jupiter {your judgement} Venus {your sense of style} Saturn {your persistence} other {your ability}}. Making your contribution plain, without pushing, gets it seen.}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-combust@1", "verse:BPHS 21.3"]
     },
     {
       "id": "rule.career.bhavesh.10th-lord-in-good-house@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}. {houseKey, select, 1 {Parashara says a tenth lord here makes one learned and famous (BPHS 24.109)} 2 {Parashara says a tenth lord here makes one wealthy and honoured by those in power (BPHS 24.110)} 9 {Parashara says a tenth lord here gives the standing of a ruler, or of one equal to a ruler (BPHS 24.117)} 10 {Parashara says a tenth lord here makes one skilled in every kind of work (BPHS 24.118)} 3 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.111)} 4 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.112)} 5 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.113)} 7 {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.115)} other {Parashara gives a tenth lord here good results, though not for work by name (BPHS 24.119)}}.",
-      "impact": "{again, select, more {Openings in other directions tend to come up as well.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} tends to bring good results at work. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for counsel or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} tends to open doors, one leading to the next, and the moves you make tend to land well.}}",
+      "impact": "{again, select, more {Openings in other directions may come up as well.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} is likely to bring good results at work. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for advice or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} often opens doors, one leading to the next, and the moves you make usually land well.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhavesh.10th-lord-in-good-house@1",
@@ -70,7 +70,7 @@
     {
       "id": "rule.career.bhavesh.10th-lord-with-benefic@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with a benefic. Parashara reads a tenth lord with a benefic beside it as bringing steady gain in work (BPHS 21.4).",
-      "impact": "{again, select, more {Good working partnerships tend to add to this.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} tends to bring steady gain at work. Helpful colleagues and patrons tend to appear when needed, and earnings build up over time.}}",
+      "impact": "{again, select, more {Good working partnerships may add to this.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} is likely to bring steady gain at work. Helpful colleagues and patrons often appear when needed, and earnings build up over time.}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-with-benefic@1", "verse:BPHS 21.4"]
     },
@@ -88,7 +88,7 @@
     {
       "id": "rule.career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is in its sign of debilitation, with a malefic in the tenth house and a malefic in the seventh, which is the tenth counted from the tenth. Parashara reads this combination as a deficiency in work (BPHS 21.18).",
-      "impact": "Your work may ask a great deal of you, and its rewards may be slow to show. Pressure may come from more than one side at once, from the job itself and from the people around it. Modest goals, built on one by one, make the climb lighter.",
+      "impact": "Your work may take a great deal of effort, and its rewards may be slow to show. Pressure may come from the job itself and from the people around it, sometimes both at once. Modest goals, reached one by one, make the climb lighter.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.10th-lord-debilitated-malefics-in-10th-and-7th@1",
@@ -98,7 +98,7 @@
     {
       "id": "rule.career.yoga.10th-and-lagna-lords-exchange@1",
       "text": "{Lord}, lord of the tenth house, sits in your lagna, and the lord of your lagna sits in your tenth house. Parashara links this exchange of places with a gain of standing in the periods of the two lords (BPHS 48.17b-18a), and asks that work be judged from the bond between these two lords (BPHS 21.22).",
-      "impact": "Your own nature and your working life support each other. The work you choose tends to fit who you are, so the work sits easily with you. Your standing tends to rise in stages, each step resting on the last.",
+      "impact": "Your own nature and your working life support each other. The work you choose often fits who you are, so it sits easily with you. Your standing may rise in stages, each step resting on the last.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.10th-and-lagna-lords-exchange@1",
@@ -109,21 +109,21 @@
     {
       "id": "rule.career.yoga.10th-lord-with-lagna-lord-in-lagna@1",
       "text": "{Lord}, lord of the tenth house, sits in your lagna with the lord of your lagna, and the Moon is in a kendra or a trikona (one of the angles, or one of the houses of fortune). Parashara says one so placed is devoted to good work (BPHS 21.15).",
-      "impact": "You are likely to take to your work with devotion and to do it well. Work tends to feel like part of who you are rather than something apart from it, and others notice the care you put in.",
+      "impact": "You are likely to take to your work with devotion and to do it well. Work often feels like part of who you are, not something apart from it. Others notice the care you put in.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.10th-lord-with-lagna-lord-in-lagna@1", "verse:BPHS 21.15"]
     },
     {
       "id": "rule.career.karaka.dignified@1",
       "text": "{Graha}, a karaka (significator) of work (Phaladeepika 15.17), is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D10 { in your dashamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "{again, select, more {A second, quite different talent also serves you at work.} other {{grahaKey, select, Sun {Your capacity to lead at work has strength of its own. Positions of charge and dealings with those in power tend to suit you, and people tend to accept your direction.} Mercury {Your skill and business sense are a real asset at work. Accounts, writing, a craft or commerce tend to come easily to you, and clear thinking sets you apart.} Jupiter {Your judgement tends to be valued at work. Advice, teaching and the law tend to suit you, and others come to you for a considered view.} Saturn {Your staying power is a real asset at work. Long service, large undertakings and orderly work tend to suit you, and your record speaks for you.} other {Your working life has real strength of its own to draw on. Your abilities tend to show and to be put to good use.}}}}",
+      "impact": "{again, select, more {A second, quite different talent also serves you at work.} other {{grahaKey, select, Sun {Your capacity to lead at work has strength of its own. Positions of charge and dealings with those in power often suit you, and people usually accept your direction.} Mercury {Your skill and business sense are a real asset at work. Accounts, writing, a craft or commerce often come easily to you, and clear thinking sets you apart.} Jupiter {Your judgement is often valued at work. Advice, teaching and the law suit you, and others come to you for a considered view.} Saturn {Your staying power is a real asset at work. Long service, large undertakings and orderly work often suit you, and your record shows what you can do.} other {Your working life has real strength of its own to draw on. Your abilities often show and are put to good use.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.dignified@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.career.karaka.debilitated-or-enemy@1",
       "text": "{Graha}, a karaka (significator) of work, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D10 { in your dashamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), and a weak karaka gives less of what it stands for.",
-      "impact": "{again, select, more {A second area of your work may also ask for extra care; knowing where it lies is half the help.} other {{grahaKey, select, Sun {Your standing with those in authority may need care. Recognition from superiors may come slowly, and pushing for it tends to backfire. Working through proper channels pays off.} Mercury {Skill and business sense may need more care at work. Details and agreements may slip. Checking figures and putting terms in writing guards against that.} Jupiter {Good counsel at work may be harder to find or to give. Advice may need weighing before you act on it, and a second opinion on big decisions is worth having.} Saturn {Steady progress at work may need more care. Routine work may feel heavy at times, and long tasks may drag. A fixed daily rhythm keeps the load manageable.} other {Your working life may need more care to keep steady. Some of your gifts may come through only in part. Steady habits help.}}}}",
+      "impact": "{again, select, more {A second area of your work may also need extra care; knowing where it lies is half the help.} other {{grahaKey, select, Sun {Your standing with those in authority may need care. Recognition from superiors may come slowly, and pushing for it often backfires. Working through proper channels pays off.} Mercury {Skill and business sense may need more care at work. Details and agreements may slip. Checking figures and putting terms in writing guards against that.} Jupiter {Good advice at work may be harder to find or to give. Weigh advice before you act on it, and get a second opinion on big decisions.} Saturn {Steady progress at work may need more care. Routine work may feel heavy at times, and long tasks may drag. A fixed daily rhythm keeps the load manageable.} other {Your working life may need more care to keep steady. Some of your gifts may come through only in part. Steady habits help.}}}}",
       "status": "draft",
       "sourceRefs": [
         "rule:career.karaka.debilitated-or-enemy@1",
@@ -141,21 +141,21 @@
     {
       "id": "rule.career.karaka.with-benefic@1",
       "text": "{Graha}, a karaka (significator) of work, shares a sign with a benefic. Parashara counts a benefic's company as support for what a planet stands for (BPHS 11.14).",
-      "impact": "{again, select, more {Goodwill at work tends to reach you from more than one direction.} other {{grahaKey, select, Sun {Those in authority tend to look kindly on your work. Your authority tends to come across as fair, and leadership sits easily with you.} Mercury {Your dealings at work tend to be well received. Your bargains tend to be fair and well liked, and business partnerships go smoothly.} Jupiter {Your counsel tends to be welcome at work. Advice and teaching tend to win you friends, and mentors and pupils alike value you.} Saturn {Long service tends to be repaid. The load tends to be eased by help from others, and teams you belong to hold together.} other {Your working life has a kind influence beside it. Help tends to come when the work needs it.}}}}",
+      "impact": "{again, select, more {Goodwill at work may reach you from more than one direction.} other {{grahaKey, select, Sun {Those in authority often look kindly on your work. Your authority comes across as fair, and leadership sits easily with you.} Mercury {Your dealings at work are usually well received. People see your bargains as fair, and business partnerships go smoothly.} Jupiter {Your advice is usually welcome at work. Teaching and guiding others win you friends, and mentors and pupils alike value you.} Saturn {Long service is likely to be repaid. Help from others often eases the load, and teams you belong to hold together.} other {Your working life has gentle support beside it. Help often comes when the work needs it.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.with-benefic@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.career.karaka.with-malefic@1",
       "text": "{Graha}, a karaka (significator) of work, shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads a malefic's company as a source of strain in what a planet stands for (BPHS 11.16).",
-      "impact": "{again, select, more {Pressure may come from a second quarter too, so keep some slack in your week.} other {{grahaKey, select, Sun {Clashes with those in charge may come up at work. Pride on either side may stir friction. Choosing your battles keeps the peace.} Mercury {Your dealings at work may meet some strain. Hasty words or sharp bargains may cause trouble. Slowing down before you sign or speak helps.} Jupiter {Advice you give or receive at work may meet some strain. Good judgement may be pulled off course at times. Holding to your principles keeps you steady.} Saturn {Hard work may feel heavier at times. Pressure may build in your duties. Breaking large tasks into small steps lightens them.} other {Your working life may meet some strain that asks for steady handling. Pressure may build at times.}}}}",
+      "impact": "{again, select, more {Pressure may come from a second quarter too, so keep some slack in your week.} other {{grahaKey, select, Sun {Clashes with those in charge may come up at work. Pride on either side may stir friction. Choosing your battles keeps the peace.} Mercury {Your dealings at work may meet some strain. Hasty words or sharp bargains may cause trouble. Slowing down before you agree to terms or speak helps.} Jupiter {Advice you give or receive at work may meet some strain. Good judgement may be pulled off course at times. Holding to your principles keeps you steady.} Saturn {Hard work may feel heavier at times. Pressure may build in your duties. Breaking large tasks into small steps lightens them.} other {Your working life may meet some strain that needs steady handling. Pressure may build at times.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.with-malefic@1", "verse:BPHS 11.16", "verse:BPHS 3.11"]
     },
     {
       "id": "rule.career.strength.10th-lord-strong@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong. Parashara says a strong tenth lord gives a good name and good works (BPHS 21.2).",
-      "impact": "{again, select, more {Another line of work may also do well for you.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} is likely to win you respect at work. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for counsel or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} tends to carry weight with the right people, and your efforts there tend to be noticed.}}",
+      "impact": "{again, select, more {Another line of work may also do well for you.} other {{grahaKey, select, Sun {Your authority} Moon {Your way with people} Mars {Your drive} Mercury {Your skill} Jupiter {Your judgement} Venus {Your sense of style} Saturn {Your persistence} other {Your ability}} is likely to win you respect at work. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for advice or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} often carries weight with the right people, and your efforts there are usually noticed.}}",
       "status": "draft",
       "sourceRefs": ["rule:career.strength.10th-lord-strong@1", "verse:BPHS 21.2"]
     },
@@ -169,14 +169,14 @@
     {
       "id": "rule.career.bhavesh.vargottama@1",
       "text": "{Graha}, lord of your tenth house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
-      "impact": "{again, select, more {A second line of work tends to stay with you as well.} other {Your working life has steady, lasting support. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for counsel or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} tends to stay a firm direction over the years, and changes of job tend to keep you in the same broad line.}}",
+      "impact": "{again, select, more {A second line of work may stay with you as well.} other {Your working life has steady, lasting support. {grahaKey, select, Sun {Work that puts you in charge} Moon {Work with the public} Mars {Work that needs drive and command} Mercury {Work with words, figures and trade} Jupiter {Work that calls for advice or teaching} Venus {Work with the arts and fine things} Saturn {Work that needs order and long service} other {Your chosen line of work}} is likely to stay your direction over the years. Changes of job usually keep you in the same broad line.}}",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.career.karaka.vargottama@1",
       "text": "{Graha}, a karaka (significator) of work, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "{again, select, more {Another of your working strengths holds steady in the same way.} other {Part of your working life rests on firm ground. {grahaKey, select, Sun {Your authority at work tends to hold through changing times, and people in charge take you seriously.} Mercury {Your skill in dealings and accounts tends to hold through changing times, and it stays in demand.} Jupiter {Your standing as someone whose advice is sound tends to hold through changing times.} Saturn {Your capacity for long, orderly service tends to hold through changing times, and others rely on it.} other {What you bring to your work tends to hold through changing times.}}}}",
+      "impact": "{again, select, more {Another of your working strengths holds steady in the same way.} other {Part of your working life rests on firm ground. {grahaKey, select, Sun {Your authority at work usually holds through changing times, and people in charge take you seriously.} Mercury {Your skill in dealings and accounts usually holds through changing times, and it stays in demand.} Jupiter {Your name as someone whose advice is sound usually holds through changing times.} Saturn {Your capacity for long, orderly service usually holds through changing times, and others rely on it.} other {What you bring to your work usually holds through changing times.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.vargottama@1", "verse:BJ 1.14"]
     },
@@ -207,14 +207,14 @@
     {
       "id": "rule.career.bhavesh.10th-lord-neecha-bhanga@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.",
-      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work is often followed by recovery, and what looked like a handicap may turn into steady progress.",
       "status": "draft",
       "sourceRefs": ["rule:career.bhavesh.10th-lord-neecha-bhanga@1", "verse:PD 7.26"]
     },
     {
       "id": "rule.career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
       "text": "{Lord}, lord of the tenth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated with malefics in the tenth and the seventh, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so this combination no longer counts against work.",
-      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work is often followed by recovery, and what looked like a handicap may turn into steady progress.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.10th-lord-debilitated-malefics-neecha-bhanga@1",
@@ -224,7 +224,7 @@
     {
       "id": "rule.career.karaka.neecha-bhanga@1",
       "text": "{Graha}, a karaka (significator) of work, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against work, though it is not a strength either.",
-      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work tends to be followed by recovery, and what looked like a handicap may turn into steady progress.",
+      "impact": "An early weakness in your working life is likely to be made good. A slow start or a setback at work is often followed by recovery, and what looked like a handicap may turn into steady progress.",
       "status": "draft",
       "sourceRefs": ["rule:career.karaka.neecha-bhanga@1", "verse:PD 7.26"]
     },
@@ -249,28 +249,28 @@
     {
       "id": "rule.career.yoga.raja-yoga-strong@1",
       "text": "The lord of a kendra (an angle) and the lord of a trikona (a house of fortune) are joined, or stand in each other's signs, or look at each other, and both are strong: each is in an angle or a house of fortune, none is weak or burnt up by the Sun, and one stands in its own or its high sign. Parashara says one so born rises in status and becomes known (BPHS, chapter 34).",
-      "impact": "Your chart holds one of the classical combinations for rising status, and it is a firm one. The parts of your life that stand for who you are and for what you do work together, so responsibility tends to find you and people tend to trust you with it. Recognition may come slowly, but it tends to last.",
+      "impact": "You have one of the classic patterns for rising status, and a strong one. Your character and your work pull together, so responsibility often finds you and people trust you with it. Recognition may come slowly, but it usually lasts.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.raja-yoga-strong@1", "verse:BPHS 34.11-12"]
     },
     {
       "id": "rule.career.yoga.yogakaraka-strong@1",
       "text": "A planet rules both an angle and a house of fortune, stands in one of them, is strong and sits in its own or its high sign; or Rahu or Ketu stands in such a house and is linked with a strong, well-placed ruler of the other kind. Parashara calls such a planet a giver of success, most of all in its own periods (BPHS, chapter 34).",
-      "impact": "One strand of your chart is set up to give success, and it is well supported. In the stretches of life it governs, your work tends to be noticed and doors tend to open more easily than before. Use those years for the larger steps, such as a change of post or a bolder project.",
+      "impact": "One part of your chart is set up to bring success, and it is well supported. In the years when it is active, your work is more likely to be noticed and doors may open more easily. Use those years for the larger steps, such as a change of job or a bolder project.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.yogakaraka-strong@1", "verse:BPHS 34.13", "verse:BPHS 34.17"]
     },
     {
       "id": "rule.career.yoga.adhi@1",
       "text": "Mercury, Jupiter and Venus stand in the sixth, seventh and eighth houses from your Moon or from your lagna (Adhi yoga). Parashara reads the placement from the Moon as leadership, from a commander or minister to a ruler, according to the strength of the three (BPHS, chapter 37); Mantreswara reads it from the lagna as well (Phaladipika, chapter 6).",
-      "impact": "Your chart carries a classical sign of leadership, with three kindly influences gathered around its centre. People may turn to you for direction, even when you hold no title. The more steadiness and good judgement you show, the more of this tends to come to you.",
+      "impact": "You have a classic pattern for leadership. People may turn to you for direction, even when you hold no title. The more steadiness and good judgement you show, the more of this may come to you.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.adhi@1", "verse:BPHS 37.5", "verse:PD 6.42"]
     },
     {
       "id": "rule.career.yoga.raja-lords-watching-lagna@1",
       "text": "The lords of the lagna and of the main houses of work and fortune watch the lagna from strong places, or even weak lords of difficult houses are placed so that they look at it. Parashara reads each of these as rise to authority (BPHS, chapter 39).",
-      "impact": "Your chart shows a classical sign that standing can come to you through your own character. The influences that rule your work and your fortune turn their attention to you rather than away from you. Authority tends to arrive by degrees, and it tends to stay once it is earned.",
+      "impact": "Standing may come to you through your own character. Your work and your fortune both point back to you, not away from you. Authority often arrives by degrees, and it usually stays once it is earned.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.raja-lords-watching-lagna@1",
@@ -284,7 +284,7 @@
     {
       "id": "rule.career.yoga.raja-lords-meeting@1",
       "text": "The rulers of the lagna, the fourth, the fifth, the ninth and the tenth houses meet in one of the ways Parashara lists. He reads such meetings as a rise to authority and wide renown (BPHS, chapter 39).",
-      "impact": "Your chart shows several of its main strands, home, learning, fortune and work, working as one team. Such an alignment tends to lift a person above the ordinary run of careers, and good timing and the right support may come when you need them. Keep your word and your base steady, and let the rest build on it.",
+      "impact": "The parts of your life to do with home, learning, fortune and work pull together as one team. Such a line-up may lift you above the ordinary run of careers, and the right support may come when you need it. Keep your word and your base steady, and let the rest build on it.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.raja-lords-meeting@1",
@@ -298,14 +298,14 @@
     {
       "id": "rule.career.yoga.raja-sambandha@1",
       "text": "The lord of the eleventh house watches its own house with the tenth free of malefics, or the lagna lord and the fifth lord are joined in an angle or a house of fortune. Parashara reads these as ties with those in power: a leading place at the court, or friendship with kings (BPHS, chapter 40).",
-      "impact": "Your chart shows a classical sign of closeness to people of influence. Senior people may take an interest in you and be willing to open doors, and trusted or advisory roles tend to suit you. Such help comes more readily when it is earned by reliable work.",
+      "impact": "You may find yourself close to people of influence. Senior people may take an interest in you and open doors, and trusted or advisory roles often suit you. Such help comes more readily when you earn it with reliable work.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.raja-sambandha@1", "verse:BPHS 40.2", "verse:BPHS 40.15"]
     },
     {
       "id": "rule.career.yoga.raja-exalted-and-benefics@1",
       "text": "Kindly grahas stand where Parashara names them, or several grahas are exalted, or the lagna is steady in both the main chart and the navamsa and watched by four or more grahas. He reads each of these as high standing, even for one born into a modest family (BPHS, chapter 39).",
-      "impact": "Your chart has a classical sign of high standing that does not depend on family background. Strong and kindly influences sit in the places that carry weight, and they tend to lift what you take on. Say yes to opportunities that stretch you, and prepare well for them.",
+      "impact": "High standing may come to you whatever your family background. Much of your chart is strong where it matters most, and that may lift what you take on. Take up chances that push you a little further, and prepare well for them.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.yoga.raja-exalted-and-benefics@1",
@@ -319,7 +319,7 @@
     {
       "id": "rule.career.yoga.neecha-bhanga-raja@1",
       "text": "The lagna lord or the lord of the tenth house is in its sign of debilitation, and the lord of that sign, or of its sign of exaltation, stands in an angle from the lagna or the Moon, so the fall is cancelled. Mantreswara says such a person becomes a king and a just ruler (Phaladipika, chapter 7, verse 26); the verse has been checked against an online translation, not yet against a printed edition.",
-      "impact": "A weakness in your chart is cancelled, and the classical reading goes further and sees a chart that reaches real standing. Take that as the old reading, not a promise. An early setback is not a final verdict, because a cancelled weakness may give way to real standing in time.",
+      "impact": "One weak point here is cancelled out, and the old reading goes further: it sees a rise to real standing. Take that as tradition, not a promise. An early setback is not the final word, and a cancelled weakness may give way to standing in time.",
       "status": "draft",
       "sourceRefs": ["rule:career.yoga.neecha-bhanga-raja@1", "verse:PD 7.26"]
     }

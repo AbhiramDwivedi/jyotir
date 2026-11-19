@@ -29,7 +29,7 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
     );
     for (const [id, title] of [
       ['domain-marriage', 'Marriage'],
-      ['domain-personality', 'Personality and constitution'],
+      ['domain-personality', 'Personality and temperament'],
     ] as const) {
       const card = page.getByTestId(id);
       await expect(card.getByRole('heading', { level: 3 })).toHaveText(title);
@@ -55,7 +55,7 @@ test.describe('readings (Nehru, 1889-11-14 23:30 LMT, Allahabad)', () => {
     expect(await top('popular')).toBeLessThan(await top('chart-details'));
     expect(await top('chart-details')).toBeLessThan(await top('glossary'));
     await expect(page.getByTestId('popular').getByRole('heading')).toHaveText(
-      'Popular tradition, not in classical texts',
+      'Mangal dosha (a marriage-matching check): popular tradition',
     );
     // the draft badge's tooltip
     const badge = page.getByTestId('domain-marriage').getByTestId('draft-badge');

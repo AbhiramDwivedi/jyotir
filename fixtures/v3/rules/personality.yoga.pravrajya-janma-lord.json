@@ -19,7 +19,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": ["Mars", "Moon", "Saturn"],
+            "grahas": ["Mars", "Saturn"],
             "varga": "D1"
           }
         ]
@@ -61,7 +61,7 @@
         "matches": [
           {
             "direction": "modifies",
-            "grahas": ["Mars", "Moon", "Saturn"],
+            "grahas": ["Mars", "Saturn"],
             "varga": "D1"
           }
         ]

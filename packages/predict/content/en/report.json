@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r15",
+  "contentVersion": "0.4.1-r21",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -16,9 +16,19 @@
       ]
     },
     {
+      "id": "timing.marriage.quiet",
+      "text": "{start} to {end}: no period listed here affects married life in particular.",
+      "impact": "{start} to {end}{current, select, yes { (now)} other {}}: an ordinary time for married life. Nothing about this time pushes it one way or the other.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1"
+      ]
+    },
+    {
       "id": "timing.marriage.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which marriage matters are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
-      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs partnership and marriage in your chart{karakaToo, select, yes {, and is also the planet of affection} other {}}} occupies {{Lord} sits where your chart speaks of partnership and marriage{karakaToo, select, yes {, and is also the planet of affection} other {}}} other {{Lord} is the planet of affection and married life}}. {direction, select, supports {A supportive stretch for marriage matters: affection and agreement tend to come more easily, and plans made together tend to hold.} afflicts {A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.} other {A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.}}{approx, select, yes { The years are approximate.} other {}}",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (now, part of the time above)} other { (now)}}} other {{within, select, yes { (part of the time above)} other {}}}}: {direction, select, supports {a good time for married life. Affection and agreement come more easily, and plans you make together are more likely to hold.} afflicts {a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.} other {a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.}}{approx, select, yes { The years are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -83,14 +93,14 @@
     {
       "id": "timing.marriage.none",
       "text": "No periods for marriage matters are read without the birth time: the seventh house and its lord are counted from the lagna.",
-      "impact": "Times for marriage matters need your birth time, so none are listed.",
+      "impact": "The good and hard times for married life can only be found from your birth time, so none are shown here.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1"]
     },
     {
       "id": "timing.marriage.empty",
       "text": "No period ruled by the lord of your seventh house, a planet in it, or Venus falls within the thirty years from {from}.",
-      "impact": "No stretch in the thirty years from {from} stands out for marriage matters.",
+      "impact": "No time in the thirty years from {from} stands out for married life, either as easier or as harder.",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -100,7 +110,7 @@
     {
       "id": "timing.marriage.now",
       "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your seventh house and is not Venus} other {neither {ad} nor {md} owns or occupies your seventh house or is Venus}}, so Parashara does not read marriage matters as especially active in it (BPHS 48.1).",
-      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on marriage matters.} MD {The mahadasha is the one that bears on marriage matters. {role, select, owns {{Lord} governs partnership and marriage in your chart{karakaToo, select, yes {, and is also the planet of affection} other {}}} occupies {{Lord} sits where your chart speaks of partnership and marriage{karakaToo, select, yes {, and is also the planet of affection} other {}}} other {{Lord} is the planet of affection and married life}}. {direction, select, supports {A supportive stretch for marriage matters: affection and agreement tend to come more easily, and plans made together tend to hold.} afflicts {A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.} other {A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.}}} other {The antardasha is the one that bears on marriage matters. {role, select, owns {{Lord} governs partnership and marriage in your chart{karakaToo, select, yes {, and is also the planet of affection} other {}}} occupies {{Lord} sits where your chart speaks of partnership and marriage{karakaToo, select, yes {, and is also the planet of affection} other {}}} other {{Lord} is the planet of affection and married life}}. {direction, select, supports {A supportive stretch for marriage matters: affection and agreement tend to come more easily, and plans made together tend to hold.} afflicts {A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.} other {A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.}}}}{approx, select, yes { The dates are approximate.} other {}}",
+      "impact": "Right now, until {until}: {reading, select, none {an ordinary time for married life.{within, select, supports {} afflicts {} mixed {} other { Nothing about this time pushes it one way or the other.}}} other {{direction, select, supports {a good time for married life.{within, select, supports {} afflicts {} mixed {} other { Affection comes more easily now, and it is a good time to make plans together.}}} afflicts {a slower, harder time for married life.{within, select, supports {} afflicts {} mixed {} other { Things may take longer than you hope, and patience and honest talk help most.}}} other {a time of ups and downs for married life.{within, select, supports {} afflicts {} mixed {} other { Good days and hard days may take turns, and small kindnesses help through both.}}}}}}{within, select, supports { It is part of a longer good time that lasts to {withinEnd}.} afflicts { It is part of a longer, harder time that lasts to {withinEnd}.} mixed { It is part of a longer time of ups and downs that lasts to {withinEnd}.} other {}}{approx, select, yes { The dates are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
@@ -109,22 +119,41 @@
       ]
     },
     {
+      "id": "timing.again",
+      "text": "{single, select, yes {{start}} other {{start} to {end}}}: this time reads the same way as the earlier line of the same kind in this list, for the same reasons.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (now, part of the time above)} other { (now)}}} other {{within, select, yes { (part of the time above)} other {}}}}: {kind, select, none {an ordinary time} supports {another good time} afflicts {{domain, select, health {another time to take more care} wealth {another tighter time} education {another harder time} other {another slower, harder time}}} other {another time of ups and downs}}.{domain, select, health {{ease, select, yes { This may ease from {easeFrom}.} other {}}} other {}}{approx, select, yes { The years are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:children.karaka.dasha-of-jupiter@1",
+        "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:education.karaka.dasha-of-karaka@1",
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
+      ]
+    },
+    {
       "id": "popular.label",
-      "text": "Popular tradition, not in classical texts",
+      "text": "Mangal dosha (a marriage-matching check): popular tradition",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
     },
     {
       "id": "popular.mangal.present",
       "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
-      "impact": "{classical, select, present {By the classical rule you have mangal dosha, and the popular method agrees. In matching, it is set aside when both partners have it.} cancelled {By the classical rule, the mangal dosha in your chart is set aside. The popular method, which counts from three points, says you have it; most charts have it that way.} absent {By the classical rule you do not have mangal dosha. The popular method, which counts from three points, says you do; most charts have it that way.} other {The classical rule needs your birth time. The popular method, which counts from three points, says you have mangal dosha; most charts have it that way.}}",
+      "impact": "{classical, select, present {By the classical rule you have mangal dosha, a point many families check when matching for marriage, and the popular method agrees. In matching it is set aside when both partners have it, and it is only one of many points weighed.} cancelled {By the classical rule your chart would have mangal dosha, a point families check when matching for marriage, but an exception in the same rule cancels it. A popular method also finds it, as it does for most people, so it is set aside here and is no cause for worry.} absent {By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method finds it, as it does for most people, so it is set aside here and is no cause for worry.} other {The classical rule for mangal dosha, a point many families check when matching for marriage, needs your birth time. A popular method finds it, as it does for most people, so on its own it is no cause for worry.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
     {
       "id": "popular.mangal.absent",
       "text": "{classical, select, absent {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your lagna, your Moon or Venus, so neither Parashara's classical rule (BPHS 80.47) nor the popular reckoning finds mangal dosha in your chart.} other {Mars is not in the first, fourth, seventh, eighth or twelfth house counted from your Moon or Venus, so the popular reckoning does not find mangal dosha in your chart. Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
-      "impact": "{classical, select, absent {Neither the classical rule nor the popular method finds mangal dosha in your chart.} other {The popular method does not find mangal dosha in your chart. The classical rule needs your birth time.}}",
+      "impact": "{classical, select, absent {Neither the classical rule nor the popular method finds mangal dosha for you. It is a point many families check when matching for marriage.} other {The popular method does not find mangal dosha for you, a point many families check when matching for marriage. The classical rule needs your birth time.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -148,7 +177,7 @@
     },
     {
       "id": "summary.clause",
-      "text": "{side, select, good {{parts} {plural, select, yes {speak} other {speaks}} well {goodFor}} strain {{parts} {plural, select, yes {are} other {is}} under strain} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
+      "text": "{side, select, good {{parts} {plural, select, yes {are} other {is}} good {goodFor}} strain {{parts} {plural, select, yes {are} other {is}} weak} other {{parts} {plural, select, yes {pull} other {pulls}} both ways}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -160,7 +189,7 @@
     },
     {
       "id": "label.since",
-      "text": "{unit, select, none {{today, select, yes {today} other {on {asOf}}}} other {{n} {unit, select, day {{one, select, yes {day} other {days}}} month {{one, select, yes {month} other {months}}} other {{one, select, yes {year} other {years}}}} {today, select, yes {ago} other {before {asOf}}}}}",
+      "text": "{unit, select, birth {at birth} none {{today, select, yes {today} other {on {asOf}}}} other {{n} {unit, select, day {{one, select, yes {day} other {days}}} month {{one, select, yes {month} other {months}}} other {{one, select, yes {year} other {years}}}} {today, select, yes {ago} other {before {asOf}}}}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -172,13 +201,13 @@
     },
     {
       "id": "label.domain.personality",
-      "text": "Personality and constitution",
+      "text": "Personality and temperament",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "label.mergeNote",
-      "text": "Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are one, shown under the lagna.",
+      "text": "Your Moon is in your lagna sign, so the readings from the lagna and from the Moon are the same. They are shown once, under the lagna.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -232,7 +261,7 @@
     },
     {
       "id": "label.timeSensitive",
-      "text": "Depending on your exact birth time, this reading may instead be: {alts}.",
+      "text": "The overall picture here could be different if your birth time is off by a little, so take it with some caution.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -262,13 +291,13 @@
     },
     {
       "id": "label.headline",
-      "text": "{state, select, favourable {Well supported} leansfavourable {Leaning towards support} mixed {Some real support, some strain} leanschallenging {Leaning towards strain} challenging {Asks for patience and care} noindication {No strong lean either way} other {Too little to judge yet}}",
+      "text": "{state, select, favourable {Mostly good} leansfavourable {Fairly good} mixed {Good and hard times mixed} leanschallenging {Needs some care} challenging {Needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "label.impactDependsOnTime",
-      "text": "Each of these points depends on your exact birth time.",
+      "text": "Some of what follows depends on your exact birth time, so take it with some caution.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -280,7 +309,7 @@
     },
     {
       "id": "label.placements.intro",
-      "text": "What the classical texts say of each placement in your chart, one at a time. The readings above weigh these together; here each stands on its own.",
+      "text": "What the classical texts say about each placement, one at a time. These single placements often disagree with each other; the readings above weigh them together.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -316,7 +345,7 @@
     },
     {
       "id": "label.placements.precedence",
-      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so it takes precedence.",
+      "text": "{domain, select, several {Your overall readings above take this into account, so go by those.} other {Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} above takes this into account, so go by that.}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -328,7 +357,7 @@
     },
     {
       "id": "label.placement.yoga",
-      "text": "Nithya yoga of your birth: {name}",
+      "text": "Sun and Moon combination (nithya yoga) of your birth: {name}",
       "status": "draft",
       "sourceRefs": []
     },

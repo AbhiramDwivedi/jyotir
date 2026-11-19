@@ -332,7 +332,7 @@ describe('S3: summaries are built from the findings shown', () => {
   it('Tendulkar: only the Sun is named as speaking well, not both karakas', () => {
     const s = dom(rev('tendulkar'), 'personality').summary.text;
     expect(s).not.toMatch(/the two karakas/);
-    expect(s).toMatch(/The Sun \(karaka of the self\) speaks well of your constitution/);
+    expect(s).toMatch(/The Sun \(karaka of the self\) is good for your constitution/);
   });
 
   it('over every chart: each part is on the side its shown findings are', () => {
@@ -340,11 +340,11 @@ describe('S3: summaries are built from the findings shown', () => {
     for (const r of ALL)
       for (const d of r.domains) {
         const m = /\. (.*)\. The findings below/.exec(d.summary.text);
-        if (!m || !/(speaks?|speak) well|under strain|pulls? both ways/.test(m[1] ?? '')) continue;
+        if (!m || !/(is|are) good for|(is|are) weak\b|pulls? both ways/.test(m[1] ?? '')) continue;
         for (const clause of (m[1] ?? '').split('; ')) {
-          const side = /speaks? well/.test(clause)
+          const side = /(is|are) good for/.test(clause)
             ? 'good'
-            : /under strain/.test(clause)
+            : /(is|are) weak\b/.test(clause)
               ? 'strain'
               : 'mixed';
           // a part may itself be the subject of a capitalised clause start
@@ -885,7 +885,7 @@ describe('S14: the glossary', () => {
       expect(e?.match.some((m) => new RegExp(m, 'i').test(`your ${o} house`))).toBe(true);
       expect(lintProblems(e?.text ?? '')).toEqual([]);
     });
-    expect(byId.get('glossary.house-7')?.text).toMatch(/governs marriage and partnership/);
+    expect(byId.get('glossary.house-7')?.text).toMatch(/is about marriage and partnership/);
     expect(byId.get('glossary.house-8')?.text).not.toMatch(/longevity|life|death/i);
     const r = rev('tendulkar');
     expect(r.glossary).toContain('glossary.house-7');

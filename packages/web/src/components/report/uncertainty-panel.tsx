@@ -22,7 +22,7 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
   return (
     <Card id="uncertainty" className="scroll-mt-4" data-testid="uncertainty">
       <CardHeader>
-        <CardTitle>{t('unc.title')}</CardTitle>
+        <CardTitle as="h3">{t('unc.title')}</CardTitle>
         <CardDescription>
           {t('unc.window', { from: fmtLocal(u.windowLocal[0]), to: fmtLocal(u.windowLocal[1]) })}
         </CardDescription>
@@ -30,7 +30,7 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
       <CardContent className="flex flex-col gap-4">
         {segs.length > 1 ? (
           <div>
-            <h3 className="mb-1 text-base font-semibold">{t('unc.lagnaByTime')}</h3>
+            <h4 className="mb-1 font-serif text-lg font-semibold">{t('unc.lagnaByTime')}</h4>
             <ul className="text-sm">
               {segs.map((s) => (
                 <li key={s.fromLocal}>
@@ -41,7 +41,7 @@ export function UncertaintyPanel({ facts, birthDate }: { facts: FullFacts; birth
           </div>
         ) : null}
         <div>
-          <h3 className="mb-1 text-base font-semibold">{t('unc.changes')}</h3>
+          <h4 className="mb-1 font-serif text-lg font-semibold">{t('unc.changes')}</h4>
           {events.length === 0 ? (
             <p className="text-sm">{t('unc.noChanges')}</p>
           ) : (

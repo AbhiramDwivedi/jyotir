@@ -24,7 +24,7 @@
       "verseSa": "चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ॥ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः ॥",
       "normalisation": "E-text verbatim (lines 2975-2978): «चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित् स्याद्वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा ११ योगः केमद्रुमो नाम तत्र जातोऽतिगर्हितः बुद्धिविद्याविहीनश्च दरिद्रापत्तिसंयुतः १२». verse numbers replaced by daṇḍas; no letters changed",
       "uncertainReadings": [
-        "'वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा' (or no graha but the Moon in a kendra from the lagna) is a second condition in the verse; the yoga catalog reads only the first (none in the 2nd, 12th or with the Moon)",
+        "'वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा' is read (owner decision) as a second formation route: no graha but the Moon in a kendra from the lagna (the Sun counts, the nodes do not); the catalog reads both routes",
         "'ग्रहः कश्चित्' is read as any of Mars, Mercury, Jupiter, Venus, Saturn, the Sun being excepted by 'विना भानुं'"
       ],
       "translationEn": "If no graha apart from the Sun stands in the 2nd or the 12th from the Moon, or if no graha apart from the Moon stands in a kendra from the lagna, the yoga is called Kemadruma. One born in it is much despised, without intelligence or learning, and falls into poverty.",
@@ -32,8 +32,8 @@
       "omitted": true
     }
   ],
-  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): none of Mars, Mercury, Jupiter, Venus, Saturn in the 2nd or 12th from the Moon or in the Moon's sign (a graha with the Moon prevents it in this reading; the texts differ). 37.11-12 states no cancellation; its second clause (no graha but the Moon in a kendra from the lagna) is a second way the yoga forms, not yet implemented. The popular relief is recorded as the exception personality.yoga.kemadruma-cancelled, labelled popular tradition. The rule itself matches the raw yoga; the cancellation is applied afterwards by that exception at the family level (owner decision). Raw frequency 29.4%, net of the exception about 4.0%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). Needs no birth time. The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the Moon (D1).",
-  "noteEn": "Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.",
+  "interpretation": "Placement-rung 'afflicts' for the catalog yoga 'kemadruma' (37.11-12): the yoga forms by either of the verse's two routes. Route 1 ('चन्द्रादाद्यधनाऽन्त्यस्थो विना भानुं न चेद्ग्रहः कश्चित्'): none of Mars, Mercury, Jupiter, Venus, Saturn in the 1st, 2nd or 12th from the Moon (a graha with the Moon prevents it; the Sun, Rahu and Ketu do not count). Route 2 ('वा विना चन्द्रं लग्नात् केन्द्रगतोऽथ वा', owner decision 2026-11-19 from the e-text, raw_etexts 1ee0342b, lines 2975-2978): none of the Sun, Mars, Mercury, Jupiter, Venus, Saturn in a kendra (1, 4, 7, 10) from the lagna; only the Moon is excepted, so the Sun counts, and the nodes do not, as in route 1. The finding's reason says which route formed it and the reader text varies on it. Route 2 needs the lagna: with no birth time and route 1 failing the rule is insufficient (TIME_UNKNOWN); route 1 alone needs no birth time, and across a birth-time window the finding follows the detector per segment. 37.11-12 states no cancellation. The popular relief is recorded as the exception personality.yoga.kemadruma-cancelled, labelled popular tradition, and applies to either route. The rule itself matches the raw yoga; the cancellation is applied afterwards by that exception at the family level (owner decision). Real-sky sample (2,000 charts): route 1 alone gave raw 31.4%, net of the exception 3.8%; with route 2 raw 37.3%, net 6.4%. Moon frame; speaks in the lagna frame only when the Moon is in the lagna sign (section 3.1 merge). The Moon frame applies BPHS 12.11 (the same results are to be read from the Moon), so the house is also counted from the Moon’s sign. Base facts: the Moon (D1).",
+  "noteEn": "Parashara says that when no planet other than the Sun stands in the second or twelfth house from the Moon, or when no planet other than the Moon stands in an angle from the lagna, the Moon is left unsupported, and one may feel alone or struggle for means. This is shown only when nothing in an angle from the Moon relieves it.",
   "exceptions": [],
   "crossChecks": [],
   "tests": [
@@ -41,6 +41,13 @@
     "V3/rules/personality.yoga.kemadruma/negative-1",
     "V3/rules/personality.yoga.kemadruma/boundary-1",
     "V3/rules/personality.yoga.kemadruma/boundary-2",
+    "V3/rules/personality.yoga.kemadruma/route2-positive-1",
+    "V3/rules/personality.yoga.kemadruma/route2-negative-1",
+    "V3/rules/personality.yoga.kemadruma/route2-boundary-1",
+    "V3/rules/personality.yoga.kemadruma/no-time-1",
+    "V3/rules/personality.yoga.kemadruma/no-time-2",
+    "V3/rules/personality.yoga.kemadruma/no-time-3",
+    "V3/rules/personality.yoga.kemadruma/route2-moon-in-kendra-1",
     "V3/rules/personality.yoga.kemadruma/boundary-3"
   ],
   "review": {

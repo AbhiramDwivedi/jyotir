@@ -374,11 +374,11 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
   [/\bnone speaks (in favour|against)/, () => false],
   [/navamsa.{0,60}does not contradict/, (c) => c.N === 'favourable' || c.N === 'n/a'],
   [
-    /none of the deciding findings speaks against/,
+    /none of the deciding findings (speaks|goes) against/,
     (c) => Object.values(c).every((s) => s !== 'challenging' && s !== 'mixed'),
   ],
   [
-    /none of the deciding findings speaks in favour/,
+    /none of the deciding findings (speaks in favour|favours)/,
     (c) => Object.values(c).every((s) => s !== 'favourable' && s !== 'mixed'),
   ],
   [/navamsa.{0,40} confirms/, (c) => chal(c, 'N')],
@@ -386,9 +386,12 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
   [/navamsa.{0,40} does not overturn/, (c) => !chal(c, 'N') && c.N !== 'insufficient'],
   [/navamsa.{0,40} does not offset/, (c) => !fav(c, 'N')],
   [/Your lagna lord is well disposed/, (c) => fav(c, 'L')],
-  [/Your lagna lord is under strain/, (c) => chal(c, 'L')],
+  [/Your lagna lord is (under strain|weak)/, (c) => chal(c, 'L')],
   [/Your lagna and its lord are/, () => false],
-  [/nothing on the lagna itself speaks against/, (c) => c.B !== 'challenging' && c.B !== 'mixed'],
+  [
+    /nothing on the lagna itself (speaks|goes) against/,
+    (c) => c.B !== 'challenging' && c.B !== 'mixed',
+  ],
   [/nothing on the lagna itself outweighs/, (c) => c.B !== 'favourable' && c.B !== 'mixed'],
   [/the Sun and the Moon do not contradict/, (c) => c.K !== 'challenging'],
   [/Sun and (the )?Moon findings show which parts of your nature remain steady/, () => false],
@@ -440,6 +443,7 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   bj: 'first',
   hasBridge: 'no',
   bridge: '',
+  route: 'none',
   how: 'joins',
   nature: 'natural',
   companion: 'Saturn',
@@ -499,7 +503,7 @@ describe('M6: uncertain birth time is carried to each line', () => {
     const m = domain(r, 'marriage');
     expect(m.certainty).toBe('time-sensitive');
     expect(m.timeSensitive?.text).toMatch(
-      /^Depending on your exact birth time, this reading may instead be/,
+      /^The overall picture here could be different if your birth time is off/,
     );
   });
   it('a line that holds in only part of the window is qualified; other-segment findings are given too', () => {
@@ -675,12 +679,12 @@ describe('M10: mixed summaries name the families, briefly', () => {
         N: 'n/a',
       }),
     ).toBe(
-      'Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain',
+      'Your seventh house and Venus are good for marriage; the lord of your seventh house is weak',
     );
     expect(
       summaryClauses(cat, 'personality', { B: 'mixed', L: 'favourable', K: 'challenging' }),
     ).toBe(
-      'Your lagna lord speaks well of your constitution; the two karakas (the Sun and the Moon) are under strain; your lagna pulls both ways',
+      'Your lagna lord is good for your constitution; the two karakas (the Sun and the Moon) are weak; your lagna pulls both ways',
     );
   });
   it('MAR-99 and PER-99 stay within about 70 words, without filler', () => {
@@ -691,9 +695,7 @@ describe('M10: mixed summaries name the families, briefly', () => {
           expect(d.summary.text).not.toMatch(/average it away|both are real/);
         }
     const m = domain(review('m-gandhi'), 'marriage').summary.text;
-    expect(m).toMatch(
-      /Venus speaks well for marriage; the lord of your seventh house is under strain/,
-    );
+    expect(m).toMatch(/Venus is good for marriage; the lord of your seventh house is weak/);
   });
 });
 
@@ -784,10 +786,12 @@ describe('S2-S5: functional gloss, headings, tautologies, timing', () => {
       planets: { ...SAMPLE_A.planets, Moon: 'Libra 20' },
     });
     for (const d of merged.domains)
-      expect(d.mergeNote?.text).toMatch(/readings from the lagna and from the Moon are one/);
+      expect(d.mergeNote?.text).toMatch(/readings from the lagna and from the Moon are the same/);
     const text = renderReportText(merged);
     expect(merged.domains.length).toBe(DOMAIN_SPECS.length);
-    expect(text.match(/are one, shown under the lagna/g)?.length).toBe(merged.domains.length);
+    expect(text.match(/are the same\. They are shown once, under the lagna/g)?.length).toBe(
+      merged.domains.length,
+    );
     for (const d of merged.domains)
       for (const f of d.families) expect(f.frameLabel.text).not.toMatch(/both readings/);
   });

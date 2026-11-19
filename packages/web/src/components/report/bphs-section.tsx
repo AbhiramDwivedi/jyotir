@@ -138,9 +138,9 @@ function BhavaTable({ rows }: { rows: NonNullable<BphsModel['bhavas']> }) {
  */
 export function BphsSection({ model }: { model: BphsModel }) {
   return (
-    <Card data-testid="bphs">
+    <Card id="bphs" className="scroll-mt-4" data-testid="bphs">
       <CardHeader>
-        <CardTitle>{t('bphs.title')}</CardTitle>
+        <CardTitle as="h3">{t('bphs.title')}</CardTitle>
         <CardDescription>{t('bphs.note')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-6">
@@ -150,16 +150,16 @@ export function BphsSection({ model }: { model: BphsModel }) {
           </Alert>
         ) : null}
         <section className="flex flex-col gap-2">
-          <h3 className="font-medium">{t('bphs.vargas.title')}</h3>
+          <h4 className="font-serif text-lg font-semibold">{t('bphs.vargas.title')}</h4>
           <VargaTable model={model} />
         </section>
         <section className="flex flex-col gap-2">
-          <h3 className="font-medium">{t('bphs.vimshopaka.title')}</h3>
+          <h4 className="font-serif text-lg font-semibold">{t('bphs.vimshopaka.title')}</h4>
           <p className="text-sm text-muted-foreground">{t('bphs.vimshopaka.note')}</p>
           <VimshopakaTable model={model} />
         </section>
         <section className="flex flex-col gap-2">
-          <h3 className="font-medium">{t('bphs.karakas.title')}</h3>
+          <h4 className="font-serif text-lg font-semibold">{t('bphs.karakas.title')}</h4>
           <ul className="text-sm" data-testid="chara-karakas">
             {model.karakas.map((k) => (
               <li key={k.role} data-role={k.role}>
@@ -176,7 +176,7 @@ export function BphsSection({ model }: { model: BphsModel }) {
         </section>
         {model.bhavas !== undefined ? (
           <section className="flex flex-col gap-2">
-            <h3 className="font-medium">{t('bphs.bhava.title')}</h3>
+            <h4 className="font-serif text-lg font-semibold">{t('bphs.bhava.title')}</h4>
             <p className="text-sm text-muted-foreground">{t('bphs.bhava.note')}</p>
             <BhavaTable rows={model.bhavas} />
           </section>
@@ -187,7 +187,7 @@ export function BphsSection({ model }: { model: BphsModel }) {
         )}
         {model.points !== undefined ? (
           <section className="flex flex-col gap-2">
-            <h3 className="font-medium">{t('bphs.points.title')}</h3>
+            <h4 className="font-serif text-lg font-semibold">{t('bphs.points.title')}</h4>
             <ul className="text-sm" data-testid="special-points">
               {model.points.map((p) => (
                 <li key={p.key}>

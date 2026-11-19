@@ -5,49 +5,49 @@
     {
       "id": "rule.children.bhava.benefic-in-5th@1",
       "text": "{Graha} occupies the fifth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your saptamsa}}. Parashara counts a benefic in a house as support for its affairs, here children (BPHS 11.14).",
-      "impact": "{again, select, more {{grahaKey, select, Jupiter {Younger people also tend to value your counsel.} Venus {Kindness also tends to mark the way you care for others.} Mercury {Play and talk also tend to bring you close to younger people.} Moon {You also tend to sense what others need and to look after them gently.} other {Caring for others also tends to feel rewarding.}}} other {{frame, select, moon {You tend to feel warmly towards young people, and caring for them comes easily.} D7 {This side of life has a quiet strength that tends to show more over the years.} other {Children's matters have real support in your chart.}} {grahaKey, select, Jupiter {Guiding and teaching others tends to come naturally, and younger people tend to value your counsel.} Venus {Kindness and a light touch tend to mark the way you care for others.} Mercury {Games and shared learning tend to bring you close to the young people in your life.} Moon {You tend to sense what others need and to look after them gently.} other {Caring for others tends to feel rewarding.}}}}",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Younger people may also value your advice.} Venus {Kindness also marks the way you care for others.} Mercury {Play and talk also bring you close to younger people.} Moon {You also sense what others need and look after them gently.} other {Caring for others also feels rewarding.}}} other {{frame, select, moon {You feel warmly towards young people, and caring for them comes easily.} D7 {A quiet strength runs through this part of your life, and it often shows more as the years go on.} other {Life with children is likely to go well, and what you give the young people around you often comes back as warmth.}} {grahaKey, select, Jupiter {Guiding and teaching others comes naturally, and younger people value your advice.} Venus {Kindness and a light touch mark the way you care for others.} Mercury {Games and shared learning bring you close to the young people in your life.} Moon {You sense what others need and look after them gently.} other {Caring for others feels rewarding.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:children.bhava.benefic-in-5th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.children.bhava.benefic-aspects-5th@1",
       "text": "{Graha} aspects the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}. A benefic's aspect, Parashara says, protects the affairs of the house it falls on (BPHS 11.14).",
-      "impact": "{again, select, more {{grahaKey, select, Jupiter {Good advice also tends to be at hand when you need it.} Venus {Home also tends to feel warm and welcoming to the young.} Mercury {Clear talk also tends to sort out small troubles.} Moon {Gentle care also tends to smooth things over.} other {Goodwill also tends to surround this part of life.}}} other {{frame, select, moon {Your hopes in this area have something protecting them, so worry tends to settle.} other {This side of your life has something protecting it, so worries about children's matters tend to ease.}} {grahaKey, select, Jupiter {Good advice tends to be at hand when you need it.} Venus {Home tends to feel warm and welcoming to the young.} Mercury {Clear talk tends to sort out small troubles.} Moon {Gentle care tends to smooth things over.} other {Goodwill tends to surround this part of life.}}}}",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Good advice is also close at hand when you need it.} Venus {Home also feels warm and welcoming to the young.} Mercury {Talking things through also settles small troubles.} Moon {Gentle care also smooths things over.} other {Goodwill also surrounds this part of life.}}} other {{frame, select, moon {Your hopes for family life usually stay bright, and worries settle before long.} other {When worries about life with children come up, they usually ease before long.}} {grahaKey, select, Jupiter {Good advice is close at hand when you need it.} Venus {Home feels warm and welcoming to the young.} Mercury {Talking things through settles small troubles.} Moon {Gentle care smooths things over.} other {Goodwill surrounds this part of life.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:children.bhava.benefic-aspects-5th@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the {house} house counted from {frame, select, lagna {your lagna} other {your Moon}}, which is the fifth itself, an angle or a house of fortune. Parashara reads a fifth lord so placed as happiness from children (BPHS 16.1).",
-      "impact": "{again, select, more {{frame, select, moon {You tend to take real pleasure in family life as well.} other {Family life tends to go smoothly as well.}}} other {{frame, select, moon {You tend to take real pleasure in family life and in the young people around you. Your hopes here tend to feel within reach.} other {Children's matters tend to go smoothly for you, and the joys of family life tend to be close at hand. Creative work and teaching may suit you too.}}}}",
+      "impact": "{again, select, more {{frame, select, moon {You take real pleasure in family life as well.} other {Family life often goes smoothly as well.}}} other {{frame, select, moon {You take real pleasure in family life and in the young people around you. Your hopes here often feel within reach.} other {Things to do with children often go smoothly for you, and the joys of family life are close at hand. Creative work and teaching may suit you too.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-in-5th-kendra-or-trikona@1", "verse:BPHS 16.1"]
     },
     {
       "id": "rule.children.bhavesh.5th-lord-in-2nd@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, sits in the second house counted from {frame, select, lagna {your lagna} other {your Moon}}. Parashara links a fifth lord in the second with good standing for the family (BPHS 24.50).",
-      "impact": "Family life and your standing among relatives tend to support each other. Children's matters tend to bring you a sense of pride and a warm home.",
+      "impact": "Your family is likely to be well thought of among relatives. Life with children often brings you a sense of pride and a warm home.",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-in-2nd@1", "verse:BPHS 24.50"]
     },
     {
       "id": "rule.children.bhavesh.5th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your saptamsa}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D7 { there, in the saptamsa} other {}}. A fifth lord so placed counts as support for children's matters (BPHS 11.14).",
-      "impact": "{again, select, more {{frame, select, moon {You tend to feel content in family life as well.} D7 {That support tends to deepen over the years, too.} other {This side of life is well supported as well.}}} other {{frame, select, moon {You tend to feel secure and content in family life.} D7 {Support for this side of life tends to deepen over the years.} other {This side of life is well supported.}} The joy you find in caring for others tends to be quiet and steady.}}",
+      "impact": "{again, select, more {{frame, select, moon {You feel content in family life as well.} D7 {That contentment often grows over the years, too.} other {This part of life is likely to go well too.}}} other {{frame, select, moon {You often feel secure and content in family life.} D7 {Life with children often brings more contentment as the years go on.} other {Life with children is likely to bring you contentment.}} Caring for others brings you a quiet happiness that lasts.}}",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-own-or-exalted@1", "verse:BPHS 11.14"]
     },
     {
       "id": "rule.children.bhavesh.5th-lord-debilitated@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} moon {counted from your Moon} other {of your saptamsa}}, is debilitated{frame, select, D7 { there, in the saptamsa} other {}}. Parashara's verse on a debilitated fifth lord speaks of children coming with difficulty (BPHS 16.7), which this report words only as delay or effort.",
-      "impact": "{again, select, more {{frame, select, moon {You may also worry about this more than you need to; talking it over tends to help.} D7 {Plans may also take longer to settle; a pace you do not force tends to help.} other {This area may also ask for more patience; steady support tends to help.}}} other {{frame, select, moon {You may worry about children's matters more than you need to.} D7 {Plans in this area may take longer to settle as the years go on.} other {Children's matters may ask for more patience than you would like.}} Steady support from those close to you tends to help.}}",
+      "impact": "{again, select, more {{frame, select, moon {You may also worry about this more than you need to, and talking it over helps.} D7 {Plans may also take longer to settle, so let them go at their own pace.} other {This part of life may also be slower, so be patient with it.}}} other {{frame, select, moon {You may worry about life with children more than you need to.} D7 {Plans to do with children may take longer to settle as the years go on.} other {Plans for children may need more patience than you would like.}} Help from those close to you makes a difference.}}",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-debilitated@1", "verse:BPHS 16.7"]
     },
     {
       "id": "rule.children.bhavesh.5th-lord-with-malefic@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, shares a sign with {companion}{companionNature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {, a malefic}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. A malefic beside the fifth lord is read as a weight on children's matters (BPHS 11.15).",
-      "impact": "{companionKey, select, Saturn {Delays or a heavy sense of duty may weigh on this side of your life.} Mars {Hasty decisions or short tempers may unsettle family life at times.} Sun {Pride or high expectations may put pressure on the young people around you.} Rahu {Outside pressures or unusual worries may unsettle this area at times.} Ketu {You may feel oddly distant from this side of life at times.} other {Some strain may weigh on this side of your life at times.}} Easing off and talking things through tends to help.",
+      "impact": "{companionKey, select, Saturn {Delays or a heavy sense of duty may weigh on life with children.} Mars {Hasty decisions or short tempers may unsettle family life at times.} Sun {Pride or high expectations may put pressure on the young people around you.} Rahu {Outside pressures or unusual worries may unsettle family life at times.} Ketu {You may feel a little distant from family life at times.} other {Some strain may weigh on life with children at times.}} Easing off and talking things through helps.",
       "status": "draft",
       "sourceRefs": [
         "rule:children.bhavesh.5th-lord-with-malefic@1",
@@ -58,7 +58,7 @@
     {
       "id": "rule.children.karaka.jupiter-dignified@1",
       "text": "Jupiter, the karaka (significator) of children, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}{frame, select, D7 { in your saptamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}} other {Varahamihira grades a planet so placed as giving {dignity, select, exalted {its full good} moolatrikona {three-quarters of its good} other {half of its good}}}} (Brihat Jataka 20.11).",
-      "impact": "{frame, select, D7 {Guidance and good fortune tend to gather around children's matters over the years. You tend to be a generous presence for the young.} other {Guidance and good fortune tend to surround children's matters in your life. You tend to be a generous, sensible presence for the young.}}",
+      "impact": "{frame, select, D7 {Good advice and good fortune often gather around your family life as the years go on. You are a generous presence for young people.} other {Good advice and good fortune are often there for you in family life. You are a generous, sensible presence for young people, and they often look to you for guidance.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:children.karaka.jupiter-dignified@1",
@@ -69,7 +69,7 @@
     {
       "id": "rule.children.karaka.jupiter-debilitated-or-enemy@1",
       "text": "Jupiter, the karaka (significator) of children, is {dignity, select, debilitated {debilitated} other {in the sign of an enemy}}{frame, select, D7 { in your saptamsa} other {}}. {bj, select, again {By the same grading of Varahamihira, it gives {dignity, select, debilitated {none} other {little}} of its good} other {Varahamihira grades a planet {dignity, select, debilitated {in debilitation as giving none} other {in an enemy's sign as giving little}} of its good}} (Brihat Jataka 20.11), and a weak karaka gives children's matters less to rest on.",
-      "impact": "{frame, select, D7 {Help with children's matters may come more slowly as the years go on. Leaning on people you trust tends to make up for much of it.} other {Help with children's matters may come more slowly than you would like. Leaning on people you trust tends to make up for much of it.}}",
+      "impact": "{frame, select, D7 {Outside help with plans for children may come more slowly as the years go on. Asking people you trust for help often makes up for much of it.} other {Outside help with plans for children may come more slowly than you would like. Asking people you trust for help often makes up for much of it.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:children.karaka.jupiter-debilitated-or-enemy@1",
@@ -80,21 +80,21 @@
     {
       "id": "rule.children.karaka.jupiter-combust@1",
       "text": "Jupiter is combust, too close to the Sun. Varahamihira treats the good of a combust planet as lost (Brihat Jataka 20.11), and this outweighs the sign Jupiter holds.",
-      "impact": "Work or other duties may leave less room than you want for family life. Setting aside unhurried time for the young people around you tends to help.",
+      "impact": "Work or other duties may leave less room than you want for family life. Setting aside unhurried time for the young people around you helps.",
       "status": "draft",
       "sourceRefs": ["rule:children.karaka.jupiter-combust@1", "verse:BJ 20.11"]
     },
     {
       "id": "rule.children.karaka.benefic-in-5th-from-jupiter@1",
       "text": "{Graha} occupies the fifth sign from Jupiter. Parashara also reads children from the fifth from Jupiter (BPHS 32.23), and a benefic there supports them.",
-      "impact": "{again, select, more {{grahaKey, select, Jupiter {Their good sense also tends to make you proud.} Venus {Their affection also tends to lighten your days.} Mercury {Their lively talk also tends to keep you young.} Moon {Their closeness also tends to comfort you.} other {Their company also tends to please you.}}} other {The young people in your life tend to bring you {grahaKey, select, Jupiter {pride in their good sense} Venus {affection and light-hearted company} Mercury {lively talk and curiosity} Moon {tenderness and closeness} other {real pleasure}}. Time spent with them tends to feel well spent.}}",
+      "impact": "{again, select, more {{grahaKey, select, Jupiter {Their good sense also makes you proud.} Venus {Their affection also lightens your days.} Mercury {Their lively talk also keeps you young at heart.} Moon {Their closeness also comforts you.} other {Their company also pleases you.}}} other {The young people in your life often bring you {grahaKey, select, Jupiter {pride in their good sense} Venus {affection and light-hearted company} Mercury {lively talk and curiosity} Moon {tenderness and closeness} other {real pleasure}}. Time with them feels well spent.}}",
       "status": "draft",
       "sourceRefs": ["rule:children.karaka.benefic-in-5th-from-jupiter@1", "verse:BPHS 32.23"]
     },
     {
       "id": "rule.children.karaka.malefic-in-5th-from-jupiter@1",
       "text": "{Graha} occupies the fifth sign from Jupiter{nature, select, waningmoon {; the Moon, waning when you were born, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads children from this sign too (BPHS 32.23), and a malefic there adds weight.",
-      "impact": "{again, select, more {{grahaKey, select, Saturn {Delays and a sense of duty} Mars {Quick tempers and hurry} Sun {High expectations} Rahu {Unusual worries} Ketu {A sense of distance} Moon {Changeable moods} Mercury {Restless worry} other {Extra weight}} may also show here at times.} other {Children's matters may carry {grahaKey, select, Saturn {delays and a sense of duty} Mars {quick tempers and hurry} Sun {high expectations} Rahu {unusual worries} Ketu {a sense of distance} Moon {changeable moods} Mercury {restless worry} other {extra weight}} at times. Keeping your expectations gentle tends to help.}}",
+      "impact": "{again, select, more {{grahaKey, select, Saturn {Delays and a sense of duty} Mars {Quick tempers and hurry} Sun {High expectations} Rahu {Unusual worries} Ketu {A sense of distance} Moon {Changeable moods} Mercury {Restless worry} other {Extra worry}} may also come into family life at times.} other {At times, life with children may bring {grahaKey, select, Saturn {delays and a sense of duty} Mars {quick tempers and hurry} Sun {high expectations} Rahu {unusual worries} Ketu {a sense of distance} Moon {changeable moods} Mercury {restless worry} other {extra worry}}. Keeping your expectations gentle helps.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:children.karaka.malefic-in-5th-from-jupiter@1",
@@ -105,21 +105,21 @@
     {
       "id": "rule.children.strength.5th-lord-strong@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is strong. Parashara ties a strong fifth lord to a count of children (BPHS 16.12); we read it only as support for children's matters.",
-      "impact": "{again, select, more {{frame, select, moon {Your hopes here tend to feel secure as well.} other {This side of life has a firm footing as well.}}} other {{frame, select, moon {Your hopes for family life tend to feel secure, and what you give tends to come back to you. Steady guidance of younger people tends to bear fruit.} other {This side of your life has a firm footing, and what you put into it tends to come back to you. Steady guidance of younger people tends to bear fruit.}}}}",
+      "impact": "{again, select, more {{frame, select, moon {Your hopes here feel secure as well.} other {What you put in here comes back to you as well.}}} other {{frame, select, moon {Your hopes for family life often feel secure, and what you give comes back to you. Steady guidance of younger people pays off.} other {Effort you put into family life often comes back to you many times over. Patient guidance of younger people pays off.}}}}",
       "status": "draft",
       "sourceRefs": ["rule:children.strength.5th-lord-strong@1", "verse:BPHS 16.12"]
     },
     {
       "id": "rule.children.bhavesh.vargottama@1",
       "text": "{Graha}, lord of your fifth house, holds the same sign in the navamsa as in the birth chart (vargottama). Varahamihira calls such a placement auspicious (Brihat Jataka 1.14), and it is counted once.",
-      "impact": "What you hope for in family life tends to match what you find. That steadiness tends to hold over the years.",
+      "impact": "What you hope for in family life often matches what you find. That steadiness holds over the years.",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.vargottama@1", "verse:BJ 1.14"]
     },
     {
       "id": "rule.children.karaka.vargottama@1",
       "text": "Jupiter, the karaka (significator) of children, holds the same sign in the navamsa as in the birth chart (vargottama), a placement Varahamihira calls auspicious (Brihat Jataka 1.14).",
-      "impact": "Your wish to guide and protect others tends to be sincere and lasting. Younger people tend to sense that and trust you.",
+      "impact": "Your wish to guide and protect others is sincere and deep. Younger people often sense that and trust you.",
       "status": "draft",
       "sourceRefs": ["rule:children.karaka.vargottama@1", "verse:BJ 1.14"]
     },
@@ -162,14 +162,14 @@
     {
       "id": "rule.children.bhavesh.5th-lord-neecha-bhanga@1",
       "text": "{Lord}, lord of the fifth house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against children, though it is not a strength either.",
-      "impact": "Delays or worries around children are likely to ease. What seems slow at first tends to come right in time, and the bond with your children tends to grow steadier as the years pass.",
+      "impact": "A worry that could have slowed plans for children is likely to ease. What seems slow at first often comes right in time, and family life may grow steadier over the years.",
       "status": "draft",
       "sourceRefs": ["rule:children.bhavesh.5th-lord-neecha-bhanga@1", "verse:PD 7.26"]
     },
     {
       "id": "rule.children.karaka.jupiter-neecha-bhanga@1",
       "text": "{Graha}, a karaka (significator) of children, is debilitated, but the lord of its sign or of its exaltation sign stands in a kendra from the lagna or the Moon. Phaladipika counts such a debilitation cancelled (Phaladipika 7.26), so it no longer counts against children, though it is not a strength either.",
-      "impact": "Delays or worries around children are likely to ease. What seems slow at first tends to come right in time, and the bond with your children tends to grow steadier as the years pass.",
+      "impact": "A worry that could have slowed plans for children is likely to ease. What seems slow at first often comes right in time, and family life may grow steadier over the years.",
       "status": "draft",
       "sourceRefs": ["rule:children.karaka.jupiter-neecha-bhanga@1", "verse:PD 7.26"]
     },

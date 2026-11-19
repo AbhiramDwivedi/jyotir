@@ -17,6 +17,7 @@ import type {
   Graha,
   HouseNumber,
   IsoDate,
+  IsoUtc,
   Period,
   Report,
   Result,
@@ -173,7 +174,14 @@ export interface WhenLine {
   readonly text: Text;
   readonly startUtc: string;
   readonly endUtc: string;
-  readonly direction: TimingReading['direction'];
+  /** 'none' only on a quiet line. */
+  readonly direction: TimingReading['direction'] | 'none';
+  /**
+   * A stretch no listed period covers ("1992 to 1995: an ordinary time for work, ..."), so the
+   * list runs on from birth to the horizon without holes. It stands for no period and never
+   * counts toward the WHEN_SHOWN lines.
+   */
+  readonly quiet?: boolean;
   /** Running at asOf. */
   readonly current: boolean;
   /** Over by asOf: listed before the others, behind the chevron, never shown or current. */
@@ -381,6 +389,12 @@ export function companionOf(m: RuleMatch): Graha | undefined {
 const namesCompanion = (cat: Catalog, ruleKey: string): boolean =>
   cat.entries.get(`rule.${ruleKey}`)?.text.includes('{companionNature,') ?? false;
 
+/** The route of a kemadruma finding: 'moon' (BPHS 37.11), 'lagna' (the second half) or 'both'. */
+function kemadrumaRoute(m: RuleMatch): string {
+  const route = m.facts.find((f) => f.path === 'yogas.kemadruma.route')?.value;
+  return typeof route === 'string' ? route : 'none';
+}
+
 /**
  * ICU arguments for a rule line, read from the match itself (and from the
  * chart, for the BPHS 3.11 nature reason). Select arguments are raw keys
@@ -449,6 +463,8 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     bj: 'first',
     hasBridge: 'no',
     bridge: '',
+    // Which formation route a kemadruma finding took (fact `yogas.kemadruma.route`).
+    route: kemadrumaRoute(m),
   };
 }
 
@@ -858,6 +874,11 @@ export interface WhenDates {
   readonly asOfMs: number;
   readonly offsetSec: number;
   readonly tz?: string | undefined;
+  /**
+   * The earliest possible birth instant. Nothing in When starts before it; with it the When list
+   * gets its quiet lines (from birth to the horizon).
+   */
+  readonly birthMs?: number | undefined;
 }
 
 const zoneFormats = new Map<string, Intl.DateTimeFormat>();
@@ -1091,6 +1112,9 @@ export function whenLines(
 export interface Folded {
   /** The easier time after the stretch the 'now' line reads, as its When line would say it. */
   readonly easeFrom?: string;
+  /** The end of the longest running line folded into the 'now' line (all read alike). */
+  readonly untilUtc?: string;
+  readonly untilApprox?: boolean;
 }
 
 /**
@@ -1142,16 +1166,115 @@ export function whenFolded(
     hosted.add(i);
     extra.set(host, [...(extra.get(host) ?? []), i]);
   });
+  const when = [
+    ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+    ...later.map((w) => {
+      const more = extra.get(w);
+      return more ? changed(w, { periods: [...w.periods, ...more].sort((a, b) => a - b) }) : w;
+    }),
+  ];
   return {
-    when: [
-      ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
-      ...later.map((w) => {
-        const more = extra.get(w);
-        return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
-      }),
-    ],
+    when: withQuiet(cat, domain, lines, when, out.spans, asOfMs, dates),
     folded: out.folded,
   };
+}
+
+/**
+ * The When list with its quiet lines (user feedback, 2026-11: "the dasha section is not
+ * contiguous"). Only periods whose ruler bears on the domain are listed (BPHS 48), so the list
+ * has holes; each stretch from birth to the horizon (HORIZON_YEARS after asOf) that no line and
+ * no period said in the 'now' line covers gets a quiet line, in its place in time. A hole that
+ * would print as one point ("1995 to 1995", or the same day near asOf) is absorbed: at the
+ * precision the lines are given in, the lines on either side already meet. Quiet lines are
+ * shown only when current or before the last shown period line, so the shown lines read on
+ * without a hole, and they never count toward WHEN_SHOWN. Without the birth instant (`dates`
+ * without birthMs) nothing is added.
+ */
+function withQuiet(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  when: readonly WhenLine[],
+  folded: readonly TimingReading[],
+  asOfMs: number,
+  dates: WhenDates | undefined,
+): WhenLine[] {
+  const birth = dates?.birthMs;
+  if (dates === undefined || birth === undefined) return [...when];
+  const horizon = asOfMs + HORIZON_YEARS * 365.25 * DAY_MS;
+  const spans = [
+    ...when.map((w) => [Date.parse(w.startUtc), Date.parse(w.endUtc)] as const),
+    ...folded.map((w) => [Date.parse(w.startUtc), Date.parse(w.endUtc)] as const),
+  ].sort((a, b) => a[0] - b[0]);
+  const holes: (readonly [number, number])[] = [];
+  let at = birth;
+  for (const [s, e] of spans) {
+    if (s > at && at < horizon) holes.push([at, Math.min(s, horizon)]);
+    at = Math.max(at, e);
+  }
+  if (at < horizon) holes.push([at, horizon]);
+  const exact = !lines.some((l) => l.window.approximate);
+  const lastShown = Math.max(
+    ...when.filter((w) => w.shown).map((w) => Date.parse(w.startUtc)),
+    -Infinity,
+  );
+  // With no period from asOf on, `empty` already says the years ahead hold nothing special.
+  const ahead = lines.some((l) => !l.past);
+  const out = [...when];
+  for (const [s, e] of holes) {
+    const past = e <= asOfMs;
+    if (!past && !ahead) continue;
+    const startUtc = new Date(s).toISOString();
+    const endUtc = new Date(e).toISOString();
+    const { start, end } = whenRange(startUtc, endUtc, dates, exact);
+    if (start === end) continue;
+    const current = s <= asOfMs && asOfMs < e;
+    const line = quietLine(
+      cat,
+      domain,
+      s,
+      e,
+      start,
+      end,
+      asOfMs,
+      !past && (current || s < lastShown),
+    );
+    // Before the first line that starts after the hole: lines before it start before the hole
+    // and, not covering it, end by its start.
+    const i = out.findIndex((w) => Date.parse(w.startUtc) >= e);
+    out.splice(i < 0 ? out.length : i, 0, line);
+  }
+  return out;
+}
+
+/** One quiet line, from s to e, its ends already given as text. */
+function quietLine(
+  cat: Catalog,
+  domain: Domain,
+  s: number,
+  e: number,
+  start: string,
+  end: string,
+  asOfMs: number,
+  shown: boolean,
+): WhenLine {
+  const current = s <= asOfMs && asOfMs < e;
+  const args: Args = { start, end, current: current ? 'yes' : 'no' };
+  return remember(
+    {
+      text: renderImpact(cat, `timing.${domain}.quiet`, args),
+      startUtc: new Date(s).toISOString(),
+      endUtc: new Date(e).toISOString(),
+      direction: 'none',
+      quiet: true,
+      current,
+      past: e <= asOfMs,
+      within: false,
+      shown,
+      periods: [],
+    },
+    { ...args, single: 'no', within: 'no', approx: 'no', ease: 'no', easeFrom: '' },
+  );
 }
 
 function whenGroup(
@@ -1268,7 +1391,15 @@ function whenGroup(
     // The 'now' line says the easier time after the stretch it reads, as that line would have.
     const own = [...spans.keys()].find((x) => fold !== undefined && x.periods.includes(fold));
     const ease = own && easeAt(own);
-    if (ease) out.folded = { easeFrom: easeLabel(ease) };
+    // The running lines folded in all read as the 'now' line does: it says the time lasts to
+    // the end of the longest of them.
+    const longest = [...spans.keys()].sort((a, b) => b.end - a.end)[0];
+    out.folded = {
+      ...(ease ? { easeFrom: easeLabel(ease) } : {}),
+      ...(longest
+        ? { untilUtc: new Date(longest.end).toISOString(), untilApprox: longest.approx }
+        : {}),
+    };
   }
   return kept.map((x) => {
     const { start, end } = whenRange(
@@ -1278,34 +1409,56 @@ function whenGroup(
       !x.approx,
     );
     const ease = easeAt(x);
-    // A line inside a stretch the 'now' line took over has no stretch above it to point at:
-    // `within` is 'now' then, and the catalogue's `other` branch leaves the pointer out.
-    const host = x.within
-      ? items.find((o) => !o.within && o.start <= x.start && x.end <= o.end)
-      : undefined;
-    return {
-      text: renderImpact(cat, `timing.${domain}.window`, {
-        start,
-        end,
-        single: start === end ? 'yes' : 'no',
-        current: isCurrent(x) ? 'yes' : 'no',
-        within: x.within ? (host && spans.has(host) ? 'now' : 'yes') : 'no',
-        direction: x.direction,
-        approx: x.approx ? 'yes' : 'no',
-        ease: ease ? 'yes' : 'no',
-        easeFrom: ease ? easeLabel(ease) : '',
-        ...whenRuler(cat, lines, x.periods),
-      }),
-      startUtc: new Date(x.start).toISOString(),
-      endUtc: new Date(x.end).toISOString(),
+    // A line inside a stretch the 'now' line took over is marked too: the 'now' line is the
+    // line above it (user feedback, 2026-11: a nested range is always marked).
+    const args: Args = {
+      start,
+      end,
+      single: start === end ? 'yes' : 'no',
+      current: isCurrent(x) ? 'yes' : 'no',
+      within: x.within ? 'yes' : 'no',
       direction: x.direction,
-      current: isCurrent(x),
-      past,
-      within: x.within,
-      shown: shown.has(x),
-      periods: [...x.periods].sort((a, b) => a - b),
+      approx: x.approx ? 'yes' : 'no',
+      ease: ease ? 'yes' : 'no',
+      easeFrom: ease ? easeLabel(ease) : '',
     };
+    return remember(
+      {
+        text: renderImpact(cat, `timing.${domain}.window`, {
+          ...args,
+          ...whenRuler(cat, lines, x.periods),
+        }),
+        startUtc: new Date(x.start).toISOString(),
+        endUtc: new Date(x.end).toISOString(),
+        direction: x.direction,
+        current: isCurrent(x),
+        past,
+        within: x.within,
+        shown: shown.has(x),
+        periods: [...x.periods].sort((a, b) => a - b),
+      },
+      args,
+    );
   });
+}
+
+/**
+ * The arguments each When line was rendered with, so a later pass can say it again in its short
+ * form (`timing.again`) without working the dates out twice.
+ */
+const whenArgs = new WeakMap<WhenLine, Args>();
+
+function remember(w: WhenLine, args: Args): WhenLine {
+  whenArgs.set(w, args);
+  return w;
+}
+
+/** A copy of a When line with some fields changed, keeping its render arguments. */
+function changed(w: WhenLine, patch: Partial<WhenLine>, args?: Partial<Args>): WhenLine {
+  const prev = whenArgs.get(w) ?? {};
+  const next = { ...w, ...patch };
+  whenArgs.set(next, { ...prev, ...(args ?? {}) } as Args);
+  return next;
 }
 
 /**
@@ -1395,19 +1548,23 @@ function dayLabel(d: IsoDate): string {
 
 /**
  * How long before asOf a period began: days under a month, months under two years, years
- * beyond; "ago" when asOf is today, else "before 20 Oct 2026".
+ * beyond; "ago" when asOf is today, else "before 20 Oct 2026". A period that began before the
+ * (earliest possible) birth began "at birth": the report starts there.
  */
-function since(cat: Catalog, startMs: number, asOfMs: number, run: Running): string {
+function since(cat: Catalog, startMs: number, dates: WhenDates, run: Running): string {
+  const asOfMs = dates.asOfMs;
   const days = Math.max(0, Math.floor((asOfMs - startMs) / DAY_MS));
   const months = days / (365.25 / 12);
   const [unit, n] =
-    days === 0
-      ? ['none', 0]
-      : months < 1
-        ? ['day', days]
-        : days < 2 * 365.25
-          ? ['month', Math.max(1, Math.round(months))]
-          : ['year', Math.round(days / 365.25)];
+    dates.birthMs !== undefined && startMs < dates.birthMs
+      ? ['birth', 0]
+      : days === 0
+        ? ['none', 0]
+        : months < 1
+          ? ['day', days]
+          : days < 2 * 365.25
+            ? ['month', Math.max(1, Math.round(months))]
+            : ['year', Math.round(days / 365.25)];
   return render(cat, 'label.since', {
     unit,
     n: String(n),
@@ -1415,6 +1572,19 @@ function since(cat: Catalog, startMs: number, asOfMs: number, run: Running): str
     today: run.today ? 'yes' : 'no',
     asOf: dayLabel(run.asOf),
   }).text;
+}
+
+/** What the 'now' line takes over from the current When lines (foldCurrent). */
+interface NowFold {
+  /** It says the time lasts to here (a running line that reads the same, or a quiet one). */
+  readonly untilMs?: number;
+  readonly untilApprox?: boolean;
+  /** The longer running line around it that reads otherwise, said in the same line. */
+  readonly within?: {
+    readonly direction: TimingReading['direction'];
+    readonly endMs: number;
+    readonly approx: boolean;
+  };
 }
 
 /**
@@ -1430,12 +1600,25 @@ function nowLine(
   periods: readonly number[],
   dates: WhenDates,
   folded: Folded,
+  fold: NowFold = {},
 ): NowLine {
   const key = `timing.${domain}.now`;
   const { md, ad } = run;
   const inexact = (p: Period): boolean =>
     p.start.earliest !== p.start.latest || p.end.earliest !== p.end.latest;
   const approx = inexact(md) || inexact(ad);
+  // A date the line takes from a When line it folds in: a day, or a year when not exact.
+  const label = (ms: number, inexactEnd: boolean): string => {
+    const e = zonedYmd(ms, dates);
+    return approx || inexactEnd
+      ? String(e.y)
+      : `${String(e.d)} ${MONTH_ABBR[e.mo] ?? ''} ${String(e.y)}`;
+  };
+  // A period running at birth is given from birth, as the When lines give it.
+  const fromBirth = (iso: string): string =>
+    dates.birthMs !== undefined && Date.parse(iso) < dates.birthMs
+      ? new Date(dates.birthMs).toISOString()
+      : iso;
   // The end as a date, or as a year when the birth time is not exact.
   const until = (p: Period): string => {
     if (approx) return year(p.end.latest);
@@ -1445,17 +1628,28 @@ function nowLine(
   const read = described === undefined ? undefined : lines[described]?.window;
   // The period read names its planet and what it stands for, as the When lines do.
   const ruler = read && described !== undefined ? whenRuler(cat, lines, [described]) : {};
+  // The end the line gives: of the period read (else the antardasha), or later when a running
+  // line that reads the same, or the ordinary time around a neutral one, is folded in.
+  const readEnd = Date.parse(read?.period.level === 'MD' ? md.end.latest : ad.end.latest);
+  const untilMs = Math.max(readEnd, fold.untilMs ?? readEnd);
   const text = renderImpact(cat, key, {
+    until:
+      untilMs === readEnd
+        ? until(read?.period.level === 'MD' ? md : ad)
+        : label(untilMs, fold.untilApprox === true),
+    within: fold.within?.direction ?? 'none',
+    // the longer time is given in years, as the When lines give it
+    withinEnd: fold.within ? String(zonedYmd(fold.within.endMs, dates).y) : '',
     Lord: ruler.Lord ?? '',
     grahaKey: ruler.grahaKey ?? 'none',
     role: ruler.role ?? 'none',
     roleHouse: ruler.roleHouse ?? 'none',
     karakaToo: ruler.karakaToo ?? 'no',
     md: grahaName(md.lord),
-    mdSince: since(cat, Date.parse(md.start.earliest), dates.asOfMs, run),
+    mdSince: since(cat, Date.parse(md.start.earliest), dates, run),
     mdEnd: until(md),
     ad: grahaName(ad.lord),
-    adSince: since(cat, Date.parse(ad.start.earliest), dates.asOfMs, run),
+    adSince: since(cat, Date.parse(ad.start.earliest), dates, run),
     adEnd: until(ad),
     reading: read ? read.period.level : 'none',
     direction: read ? read.direction : 'none',
@@ -1466,12 +1660,17 @@ function nowLine(
   });
   const period = (p: Period): NowPeriod => ({
     lord: p.lord,
-    startUtc: p.start.earliest,
+    startUtc: fromBirth(p.start.earliest),
     endUtc: p.end.latest,
   });
   const base = { text, md: period(md), ad: period(ad), periods };
   if (read) return { ...base, neutral: false, direction: read.direction };
-  const { start, end } = whenRange(ad.start.earliest, ad.end.latest, dates, !inexact(ad));
+  const { start, end } = whenRange(
+    fromBirth(ad.start.earliest),
+    ad.end.latest,
+    dates,
+    !inexact(ad),
+  );
   return {
     ...base,
     neutral: true,
@@ -1488,6 +1687,170 @@ function nowLine(
   };
 }
 
+/**
+ * Does the domain's 'now' line say how long it lasts and the longer time around it? (The plain
+ * domains' lines do; career's technical line, reworded separately, does not yet.)
+ */
+const nowFolds = (cat: Catalog, domain: Domain): boolean => {
+  const t = cat.entries.get(`timing.${domain}.now`)?.impact ?? '';
+  return t.includes('{until}') && t.includes('{within');
+};
+
+/**
+ * One current line per domain (user feedback, 2026-11): the 'now' line takes over every current
+ * When line that is not inside another. A running line that reads as it does extends it ("until"
+ * its end); a longer running line that reads otherwise is said in the same line ("within a
+ * longer time to 2034 of ups and downs"); with a neutral 'now' line, the ordinary time around it
+ * (a current quiet line) extends it to the end of the mahadasha, any part of that quiet line
+ * before the mahadasha staying as an earlier line and any part after it as a later one. The
+ * folded lines' periods go to NowLine.periods, so every year stays in some line. The shown flags
+ * are then worked out again, as whenGroup and withQuiet set them.
+ */
+function foldCurrent(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  when: readonly WhenLine[],
+  folded: Folded,
+  run: Running | undefined,
+  described: number | undefined,
+  dates: WhenDates,
+  asOfMs: number,
+): { when: WhenLine[]; fold: NowFold } {
+  const base: NowFold = folded.untilUtc
+    ? { untilMs: Date.parse(folded.untilUtc), untilApprox: folded.untilApprox === true }
+    : {};
+  if (!run || !nowFolds(cat, domain)) return { when: [...when], fold: base };
+  const read = described === undefined ? undefined : lines[described]?.window;
+  const ms = (iso: string): number => Date.parse(iso);
+  const birth = dates.birthMs ?? -Infinity;
+  const mdStart = Math.max(birth, ms(run.md.start.earliest));
+  const mdEnd = ms(run.md.end.latest);
+  const exact = !lines.some((l) => l.window.approximate);
+  let untilMs = base.untilMs;
+  let untilApprox = base.untilApprox === true;
+  let within: NowFold['within'];
+  const out: WhenLine[] = [];
+  const quietPart = (s: number, e: number): void => {
+    const { start, end } = whenRange(
+      new Date(s).toISOString(),
+      new Date(e).toISOString(),
+      dates,
+      exact,
+    );
+    if (start !== end) out.push(quietLine(cat, domain, s, e, start, end, asOfMs, false));
+  };
+  for (const w of when) {
+    if (!w.current || w.within || w.past) {
+      out.push(w);
+      continue;
+    }
+    const s = ms(w.startUtc);
+    const e = ms(w.endUtc);
+    if (w.quiet) {
+      if (read) {
+        out.push(w);
+        continue;
+      }
+      // neutral: the ordinary time around it, as far as the mahadasha runs
+      if (s < mdStart) quietPart(s, mdStart);
+      const to = Math.min(e, mdEnd);
+      untilMs = Math.max(untilMs ?? to, to);
+      if (to < e) quietPart(to, e);
+      continue;
+    }
+    if (!read) {
+      out.push(w);
+      continue;
+    }
+    const approx = lines.some((l, i) => w.periods.includes(i) && l.window.approximate);
+    if (w.direction === read.direction) {
+      if (untilMs === undefined || e > untilMs) {
+        untilMs = e;
+        untilApprox = approx;
+      }
+    } else if (!within || e > within.endMs)
+      within = { direction: w.direction as TimingReading['direction'], endMs: e, approx };
+    // a second line that reads otherwise could not be said in the one line: keep it
+    else out.push(w);
+  }
+  // the parts kept before and after the mahadasha go in their place in time
+  out.sort((a, b) => ms(a.startUtc) - ms(b.startUtc) || (a.within ? 1 : 0) - (b.within ? 1 : 0));
+  const fold: NowFold = {
+    ...(untilMs !== undefined ? { untilMs, untilApprox } : {}),
+    ...(within ? { within } : {}),
+  };
+  return { when: reshown(out, asOfMs), fold };
+}
+
+/** The shown flags again, by whenGroup's and withQuiet's rules, after lines were folded. */
+function reshown(when: readonly WhenLine[], asOfMs: number): WhenLine[] {
+  const ahead = when.filter(
+    (w) => !w.quiet && !w.past && (w.current || Date.parse(w.startUtc) > asOfMs),
+  );
+  const current = ahead.filter((w) => w.current);
+  const order = [...current, ...ahead.filter((w) => !w.current)];
+  const shown = new Set(order.slice(0, Math.max(WHEN_SHOWN, current.length)));
+  const lastShown = Math.max(...[...shown].map((w) => Date.parse(w.startUtc)), -Infinity);
+  return when.map((w) => {
+    const is = w.quiet
+      ? !w.past && (w.current || Date.parse(w.startUtc) < lastShown)
+      : shown.has(w);
+    return is === w.shown ? w : changed(w, { shown: is });
+  });
+}
+
+/**
+ * The full sentence once per kind (user feedback, 2026-11): in the order a reader meets them
+ * (the 'now' line, the shown lines, the earlier ones, the later ones), a line that reads as one
+ * already said in full is said again short ("1916 to 1918: an ordinary time.", "2041 to 2044:
+ * another slower, harder time."). Only the domains whose 'now' line folds (nowFolds) are
+ * shortened; career's lines name a different ruler each and are reworded separately.
+ */
+function shortForms(
+  cat: Catalog,
+  domain: Domain,
+  nowKind: string | undefined,
+  when: readonly WhenLine[],
+): WhenLine[] {
+  if (!nowFolds(cat, domain)) return [...when];
+  const kindOfDirection = (d: string): string =>
+    d === 'none' || d === 'supports' || d === 'afflicts' ? d : 'mixed';
+  const kindOf = (w: WhenLine): string => (w.quiet ? 'none' : kindOfDirection(w.direction));
+  const said = new Set<string>(nowKind === undefined ? [] : [kindOfDirection(nowKind)]);
+  const order = [
+    ...when.filter((w) => w.shown),
+    ...when.filter((w) => w.past),
+    ...when.filter((w) => !w.shown && !w.past),
+  ];
+  const short = new Map<WhenLine, WhenLine>();
+  for (const w of order) {
+    const kind = kindOf(w);
+    if (!said.has(kind)) {
+      said.add(kind);
+      continue;
+    }
+    const args = whenArgs.get(w);
+    if (!args) continue;
+    short.set(
+      w,
+      changed(w, {
+        text: renderImpact(cat, 'timing.again', {
+          single: 'no',
+          within: 'no',
+          approx: 'no',
+          ease: 'no',
+          easeFrom: '',
+          ...args,
+          kind,
+          domain,
+        }),
+      }),
+    );
+  }
+  return when.map((w) => short.get(w) ?? w);
+}
+
 function timingReport(
   cat: Catalog,
   spec: PeriodLineSpec,
@@ -1498,7 +1861,16 @@ function timingReport(
   run?: Running,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
-  const listed = windows.filter((w) => Date.parse(w.startUtc) < horizon);
+  // Nothing before birth (user feedback, 2026-11): a period over by the earliest possible birth
+  // instant is left out, and the one running at birth is listed from birth.
+  const birth = dates.birthMs ?? -Infinity;
+  const listed = windows
+    .filter((w) => Date.parse(w.startUtc) < horizon && Date.parse(w.endUtc) > birth)
+    .map((w): TimingReading =>
+      Date.parse(w.startUtc) < birth
+        ? { ...w, startUtc: new Date(birth).toISOString() as IsoUtc }
+        : w,
+    );
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
@@ -1531,7 +1903,7 @@ function timingReport(
   };
   const running = now ? [at(now.ad), at(now.md)].filter((i) => i !== undefined) : [];
   const described = running[0];
-  const { when, folded } = whenFolded(
+  const { when: whenAll, folded } = whenFolded(
     cat,
     spec.domain,
     lines,
@@ -1540,26 +1912,41 @@ function timingReport(
     described,
     running.slice(1),
   );
-  const covered = new Set(when.flatMap((w) => w.periods));
+  const current = foldCurrent(
+    cat,
+    spec.domain,
+    lines,
+    whenAll,
+    folded,
+    now,
+    described,
+    dates,
+    asOfMs,
+  );
+  const covered = new Set(current.when.flatMap((w) => w.periods));
+  const nowText = now
+    ? nowLine(
+        cat,
+        spec.domain,
+        lines,
+        now,
+        described,
+        lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
+        dates,
+        folded,
+        current.fold,
+      )
+    : undefined;
+  // The kind the 'now' line says in full; a line that also says the longer time around it
+  // gives neither kind's advice, so the next line of each kind is said in full.
+  const nowKind = !nowText || current.fold.within ? undefined : (nowText.direction ?? 'none');
+  const when = shortForms(cat, spec.domain, nowKind, current.when);
   return {
     domain: spec.domain,
     ...(lines.length > 0 ? { intro: render(cat, `${key}.intro`, { from }) } : {}),
     lines,
     ...(noneId ? { none: render(cat, noneId, { from }) } : {}),
-    ...(now
-      ? {
-          now: nowLine(
-            cat,
-            spec.domain,
-            lines,
-            now,
-            described,
-            lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
-            dates,
-            folded,
-          ),
-        }
-      : {}),
+    ...(nowText ? { now: nowText } : {}),
     when,
     ...(noneId ? { whenNone: renderImpact(cat, noneId, { from }) } : {}),
   };
@@ -1636,22 +2023,26 @@ const DISAGREES: Readonly<Record<DescriptiveLean['direction'], readonly DomainSt
 };
 
 /**
- * ADR 0033: a reading never stands flat against its domain's verdict. For each domain whose
- * verdict (at the stated instant) the reading's direction disagrees with, one line saying the
- * domain reading weighs more of the chart and takes precedence (decision-tables section 4: only
- * the decision table combines the evidence, and one placement is one input to it).
+ * ADR 0033: a reading never stands flat against its domain's verdict. When the reading's
+ * direction disagrees with one or more domains' verdicts (at the stated instant), one line saying
+ * the overall reading takes precedence, naming the domain when there is only one (decision-tables
+ * section 4: only the decision table combines the evidence, and one placement is one input to it).
  */
 function precedenceLines(
   cat: Catalog,
   e: DescriptiveEntry,
   verdicts: ReadonlyMap<Domain, DomainState>,
 ): readonly Text[] {
-  return (e.domains ?? []).flatMap((l) => {
+  const against = (e.domains ?? []).filter((l) => {
     const state = verdicts.get(l.domain);
-    return state !== undefined && DISAGREES[l.direction].includes(state)
-      ? [render(cat, 'label.placements.precedence', { domain: l.domain })]
-      : [];
+    return state !== undefined && DISAGREES[l.direction].includes(state);
   });
+  // One short line per reading, however many domains it disagrees with: the section intro
+  // already says single placements often disagree, so the note is never repeated on one item.
+  const [first] = against;
+  if (first === undefined) return [];
+  const domain = against.length === 1 ? first.domain : 'several';
+  return [render(cat, 'label.placements.precedence', { domain })];
 }
 
 /**
@@ -2048,10 +2439,11 @@ export function domainImpact(
         text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: value }),
       };
     });
-  // A finding holding over only part of the birth-time window says so. When every finding said
-  // is such a finding, one lead sentence says it for all of them rather than each in turn.
+  // A finding holding over only part of the birth-time window says so, once: one lead sentence
+  // opens the paragraph whenever any finding said is such a finding, rather than "Depending on
+  // your exact birth time, ..." opening sentence after sentence (novice review, 2026-11-19).
   const picked = again(pickFor(IMPACT_MAX_FINDINGS));
-  const lead = picked.length >= 2 && picked.every((x) => !x.stable);
+  const lead = picked.some((x) => !x.stable);
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
     side,
     from,
@@ -2361,7 +2753,12 @@ export function buildReport(
         t.lines.windows,
         asOfMs,
         snapshot.lagnaFrame !== undefined,
-        { asOfMs, offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        {
+          asOfMs,
+          offsetSec: facts.resolved.offsetSec,
+          tz: options.zone,
+          birthMs: Date.parse(facts.resolved.window[0]),
+        },
         run,
       ),
     )

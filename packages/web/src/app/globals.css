@@ -152,7 +152,7 @@ details.more-detail > summary {
   }
   .no-print,
   .screen-only,
-  nav,
+  nav:not(.print-toc),
   form,
   button,
   input,
@@ -246,4 +246,19 @@ details.more-detail > summary {
     color: inherit;
     text-decoration: none;
   }
+  /* The contents list prints (no page numbers); the site's other <nav>s do not. */
+  .print-toc {
+    break-inside: avoid;
+  }
+  .print-toc details > summary {
+    font-weight: 600;
+  }
+}
+
+/* Report: each major (h2) section opens with a rule and room, so one ends and the next starts. */
+.report-section {
+  border-top: 3px solid var(--gold);
+  padding-top: 1.5rem;
+  scroll-margin-top: 1rem;
+  margin-top: 1rem;
 }

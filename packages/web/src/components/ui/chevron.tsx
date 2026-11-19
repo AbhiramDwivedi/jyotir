@@ -37,7 +37,7 @@ export function Chevron({
         </svg>
         {summary}
       </summary>
-      <div className="mt-3 flex flex-col gap-4">{children}</div>
+      <div className="mt-3 flex flex-col gap-4 border-l-2 border-primary/40 pl-4">{children}</div>
     </details>
   );
 }

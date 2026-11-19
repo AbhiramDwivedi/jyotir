@@ -16,18 +16,24 @@ import {
   RULES,
   catalog,
   decide,
+  glossary,
   render,
   renderImpact,
 } from '../src/index.js';
 import type { ContentEntry } from '../src/index.js';
 import {
   IMPACT_MIN_WORDS,
+  PLAIN_DOMAINS,
   SHORT_ROWS_TODO,
   impactProblems,
   lintProblems,
   nowProblems,
   planetNameProblems,
+  plainDomainProblems,
+  plainProblems,
+  plainTimingProblems,
   sentences,
+  tendCount,
   whenProblems,
   wordCount,
 } from './lint.js';
@@ -47,6 +53,12 @@ const VERSE_KEYS = new Set(
   [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
+/** The domain an entry belongs to: `rule.<domain>.*`, `timing.<domain>.*`, or a row of its table. */
+const ROW_DOMAIN = new Map<string, string>(
+  DOMAIN_SPECS.flatMap((s) => s.table.rows.map((r) => [`row.${r.id}`, s.domain] as const)),
+);
+const domainOf = (id: string): string | undefined =>
+  ROW_DOMAIN.get(id) ?? /^(?:rule|timing)\.([a-z]+)\./.exec(id)?.[1];
 /** The domains with period lines, whose `timing.<domain>.*` entries the report renders. */
 const TIMED = DOMAIN_SPECS.filter((s) => s.timing).map((s) => s.domain);
 const timingId = (rest: string): RegExp => new RegExp(`^timing\\.(${TIMED.join('|')})\\.${rest}$`);
@@ -76,6 +88,7 @@ const RULE_ARGS = [
   'bj',
   'hasBridge',
   'bridge',
+  'route',
 ];
 const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^row\./, ['gender', 'clauses']],
@@ -83,7 +96,10 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
   [/^cause\./, RULE_ARGS],
   [timingId('(intro|empty)'), ['from']],
+  // The short form of a later When line of a kind already said in full (user feedback, 2026-11).
+  [/^timing\.again$/, ['start', 'end', 'single']],
   [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
+  [timingId('quiet'), ['start', 'end']],
   [
     timingId('window'),
     ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
@@ -204,10 +220,11 @@ const SAMPLE_RULE_ARGS = {
   bj: 'first',
   hasBridge: 'yes',
   bridge: 'lord of your lagna in its own sign',
+  route: 'moon',
 };
 /** The longest clause list a summary can carry (every input on some side). */
 const SAMPLE_CLAUSES =
-  'Your seventh house and Venus speak well for marriage; the lord of your seventh house is under strain; your navamsa pulls both ways';
+  'Your seventh house and Venus are good for marriage; the lord of your seventh house is weak; your navamsa pulls both ways';
 /** Rows whose first sentences are templated from the family verdicts (M10). */
 const TEMPLATED = /^row\.(MAR|PER)-(98c?|99)$/;
 
@@ -335,7 +352,9 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
 describe('the record of the popular block', () => {
   it('exists and is labelled', () => {
     expect(RECORDS).toContain(`${MANGAL_POPULAR}@1`);
-    expect(render(cat, 'popular.label').text).toBe('Popular tradition, not in classical texts');
+    expect(render(cat, 'popular.label').text).toBe(
+      'Mangal dosha (a marriage-matching check): popular tradition',
+    );
   });
   it('timing rules have records', () => {
     for (const t of DOMAIN_TIMING_RULES) expect(RECORDS).toContain(t.key);
@@ -344,6 +363,8 @@ describe('the record of the popular block', () => {
 
 /** The period's planet and what it stands for in the chart (build.ts whenRuler). */
 const RULER_ARGS = ['Lord', 'grahaKey', 'role', 'roleHouse', 'karakaToo'];
+// A plain Now line's end (folded stretches included) and the longer time it sits inside.
+const NOW_FOLD_ARGS = ['until', 'within', 'withinEnd'];
 const WINDOW_ARGS = [
   'start',
   'end',
@@ -368,6 +389,11 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   // several), and `again` when the same planet was just read from the other side (domainImpact).
   [/^rule\./, ['grahaKey', 'gender', 'frame', 'companionKey', 'again']],
   [/^row\./, ['gender']],
+  // The short form of a later When line: its window args, the kind of time and the domain.
+  [
+    /^timing\.again$/,
+    ['start', 'end', 'single', 'current', 'within', 'kind', 'domain', 'approx', 'ease', 'easeFrom'],
+  ],
   // Health's Now line carries the easier time after the stretch it folds in.
   [
     /^timing\.health\.now$/,
@@ -383,12 +409,15 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'approx',
       'ease',
       'easeFrom',
+      ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
   ],
   // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
   [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
   [timingId('window'), WINDOW_ARGS],
+  // A stretch no listed period covers: its years and whether it runs at asOf.
+  [timingId('quiet'), ['start', 'end', 'current']],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
   [
@@ -403,6 +432,7 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'reading',
       'direction',
       'approx',
+      ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
   ],
@@ -465,7 +495,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r15');
+    expect(cat.contentVersion).toBe('en@0.4.1-r21');
   });
 });
 
@@ -485,6 +515,8 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
             end: '1932',
             from: '2026',
             easeFrom: '1940',
+            until: '3 Mar 2029',
+            withinEnd: '2034',
             gender: 'other',
             grahaKey: 'Sun',
             md: 'Jupiter',
@@ -543,6 +575,8 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   // three sentences, a row's closing passage up to four; a When line names its period, the
   // planet's role and what the stretch tends to bring.
   const isWindow = /^timing\.[a-z]+\.window$/.test(id);
+  // The short form: its years, the kind of time, and for health when it eases; years approximate.
+  const isAgain = id === 'timing.again';
   const maxSentences = id.startsWith('rule.')
     ? 3
     : id.startsWith('row.')
@@ -551,7 +585,9 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
         ? 7
         : isWindow
           ? 6
-          : 2;
+          : isAgain
+            ? 3
+            : 2;
 
   it(
     'has the sentence count STYLE.md section 6 allows',
@@ -565,7 +601,26 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
     RENDER_ALL_TIMEOUT,
   );
 
-  if (isWindow)
+  // Plain language (owner's feedback, 2026-11-18; STYLE.md section 6): for a domain in
+  // PLAIN_DOMAINS every branch passes the plain lint, and a When, Now, none or empty line says
+  // no period, planet, lord or house.
+  const plain = PLAIN_DOMAINS.includes(domainOf(id) ?? '');
+  const isTimingLine = /^timing\.[a-z]+\.(window|now|quiet)$/.test(id);
+  if (plain || isAgain)
+    it(
+      'passes the plain-language lint in every branch',
+      async () => {
+        await eachYielding(await renderAll(), (t) => {
+          const problems = isAgain
+            ? plainTimingProblems(t, true)
+            : (isTimingLine ? plainTimingProblems : plainProblems)(t);
+          expect(problems, t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
+
+  if (isWindow && !plain)
     it(
       'is a When line of 2 to 3 lines (about 35-60 words)',
       async () => {
@@ -678,6 +733,70 @@ describe('impact lint: the patterns themselves (R2)', () => {
   });
 });
 
+describe('plain-language lint: the patterns themselves (STYLE.md section 6)', () => {
+  it('catches the stilted words the owner flagged, but not their plain uses', () => {
+    for (const w of [
+      'This bears on marriage.',
+      'A stretch that asks for more patience in marriage matters.',
+      'Your seventh house speaks well for marriage.',
+      'The lord of your seventh house is under strain.',
+      'Saturn governs partnership.',
+      'Taken together, this is a settled reading.',
+      'Your chart holds both kinds of sign for marriage.',
+      'This counts as a good point.',
+      'The later part falls under Venus.',
+    ])
+      expect(plainProblems(w), w).not.toEqual([]);
+    for (const w of [
+      'Affection comes easily to you, and you bring warmth to a partnership.',
+      'Overall, your chart has points on both sides for marriage.',
+      'Shared pleasures often draw you closer.',
+    ])
+      expect(plainProblems(w), w).toEqual([]);
+  });
+  it('holds a sentence to 25 words and "tends to" to one an entry', () => {
+    const long = `${Array.from({ length: 26 }, () => 'word').join(' ')}.`;
+    expect(plainProblems(long).join(' ')).toMatch(/25/);
+    const fine = Array.from({ length: 25 }, (_, i) => (i % 2 ? 'calm' : 'days')).join(' ');
+    expect(plainProblems(`${fine}.`)).toEqual([]);
+    expect(tendCount('You tend to rest. It tends to help. Tending to it helps.')).toBe(2);
+    expect(plainProblems('You tend to rest. It tends to help.')).not.toEqual([]);
+    expect(plainProblems('You tend to rest well, and it helps.')).toEqual([]);
+  });
+  it('keeps astrological terms and planet names out of a When or Now line', () => {
+    for (const w of [
+      '1912 to 1932: the mahadasha of Venus, a good time for married life and for plans made together.',
+      '1912 to 1932: a good time for married life, since the lord of your seventh house is strong then.',
+      'Right now, until 20 Jan 1911: Saturn makes this a slower, harder time for married life, so be patient.',
+      '1912 to 1932: a good time for married life, as the planet of love is strong in these years.',
+      '1912 to 1932: a good time.',
+    ])
+      expect(plainTimingProblems(w), w).not.toEqual([]);
+    for (const w of [
+      '1990 to 2000: a good time for married life. Affection and agreement come more easily, and plans you make together are more likely to hold.',
+      'Right now, until 20 Jan 1911: a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.',
+    ])
+      expect(plainTimingProblems(w), w).toEqual([]);
+  });
+  it('catches repeated openings, too many "tends to" and long sentences across a domain', () => {
+    const same = 'Your chart is kind. Your chart is warm. Your chart is calm. Your chart is fair.';
+    expect(plainDomainProblems(same, []).join(' ')).toMatch(/your chart is/);
+    const tends =
+      'You tend to rest. You often tend to sleep. Days tend to pass. Talk tends to help.';
+    expect(plainDomainProblems(tends, [])).not.toEqual([]);
+    const wordy = `${Array.from({ length: 22 }, () => 'word').join(' ')}. ${Array.from({ length: 22 }, () => 'word').join(' ')}.`;
+    expect(plainDomainProblems(wordy, [])).not.toEqual([]);
+    expect(
+      plainDomainProblems(
+        'Affection comes easily to you. Shared pleasures often draw you closer.',
+        [
+          '1990 to 2000: a good time for married life. Plans you make together are more likely to hold.',
+        ],
+      ),
+    ).toEqual([]);
+  });
+});
+
 describe('summary.part labels', () => {
   for (const sp of DOMAIN_SPECS) {
     it(`${sp.domain}: every table input id renders a non-empty part label`, () => {
@@ -694,5 +813,36 @@ describe('summary.part labels', () => {
       if (!f.endsWith('.txt')) continue;
       expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toMatch(/ {2}speak/);
     }
+  });
+});
+
+/**
+ * Plain language for the descriptive readings ("Your placements") and the glossary (owner's
+ * feedback, 2026-11-18; STYLE.md section 6.1). These were rewritten to the plain standard in one
+ * pass, so unlike the domains they are not gated by PLAIN_DOMAINS: every entry passes now.
+ */
+describe('plain-language lint: descriptive readings and the glossary', () => {
+  const DESC = new URL('../content/en/descriptive/', import.meta.url);
+  for (const f of readdirSync(DESC).filter((x) => x.endsWith('.json'))) {
+    it(`every ${f} entry passes the plain lint`, () => {
+      const texts = JSON.parse(readFileSync(new URL(f, DESC), 'utf8')) as Record<string, string>;
+      const bad = Object.entries(texts).flatMap(([id, t]) =>
+        plainProblems(t).map((p) => `${id}: ${p}`),
+      );
+      expect(bad).toEqual([]);
+    });
+  }
+  // A glossary entry exists to explain the technical words, so it has to name them ("house",
+  // "lord", "lagna") and their sources (BPHS, Parashara): the jargon and citation checks of the
+  // impact layer do not apply. For the same reason "sign" here is the zodiac sign, not the vague
+  // "signs read for" the stilted-word check is after. Every other plain check holds.
+  const GLOSSARY_EXEMPT = /^(jargon|citation) |^stilted "signs?" \(signs \(not zodiac\)\)$/i;
+  it('every glossary entry passes the plain lint, less the checks a glossary cannot meet', () => {
+    const bad = glossary('en').flatMap((g) =>
+      plainProblems(g.text)
+        .filter((p) => !GLOSSARY_EXEMPT.test(p))
+        .map((p) => `${g.id}: ${p}`),
+    );
+    expect(bad).toEqual([]);
   });
 });
