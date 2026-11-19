@@ -24,6 +24,9 @@ import { VerdictLabel } from './verdict';
 import { Why } from './why';
 import { t, tn } from '../../i18n';
 
+/** An h4 inside a card: small caps label, visibly below the card's serif h3. */
+const SUBHEAD = 'text-sm font-semibold uppercase tracking-wide text-muted-foreground';
+
 /**
  * One domain, impact first (R2): the plain headline under the title and verdict badge, "What
  * this means for you", for marriage "When"; the technical text (summary, family findings with
@@ -48,10 +51,15 @@ export function DomainCard({
   const headingId = `reading-${d.domain}`;
 
   return (
-    <Card aria-labelledby={headingId} data-testid={`domain-${d.domain}`} className="print-section">
+    <Card
+      id={`domain-${d.domain}`}
+      aria-labelledby={headingId}
+      data-testid={`domain-${d.domain}`}
+      className="print-section scroll-mt-4"
+    >
       <CardHeader className="gap-3">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h3 id={headingId} className="font-serif text-2xl font-semibold">
+          <h3 id={headingId} className="font-serif text-2xl font-semibold sm:text-3xl">
             {d.title.text}
           </h3>
           <VerdictLabel tone={verdictTone(d.state)} text={d.stateLabel.text} />
@@ -95,7 +103,7 @@ export function DomainCard({
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
         <section aria-labelledby={`${headingId}-impact`} className="flex flex-col gap-1.5">
-          <h4 id={`${headingId}-impact`} className="font-serif text-lg font-semibold">
+          <h4 id={`${headingId}-impact`} className={SUBHEAD}>
             {t('readings.impactHeading')}
           </h4>
           <p className="text-base leading-relaxed" data-testid="domain-impact">
@@ -178,7 +186,7 @@ function When({
   ) : null;
   return (
     <section aria-labelledby={`${headingId}-when`} className="flex flex-col gap-2">
-      <h4 id={`${headingId}-when`} className="font-serif text-lg font-semibold">
+      <h4 id={`${headingId}-when`} className={SUBHEAD}>
         {t('readings.when')}
       </h4>
       {now ? (

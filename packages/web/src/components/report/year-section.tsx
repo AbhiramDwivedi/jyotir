@@ -53,7 +53,7 @@ function SaturnCard({
   return (
     <Card data-testid="saturn-status">
       <CardHeader>
-        <CardTitle>{t('year.saturn.title')}</CardTitle>
+        <CardTitle as="h3">{t('year.saturn.title')}</CardTitle>
         <CardDescription>{t('year.saturn.note')}</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3 text-sm">
@@ -165,8 +165,9 @@ export function YearSection({
 
   return (
     <section
+      id="year"
       aria-labelledby="year-heading"
-      className="print-section flex flex-col gap-4"
+      className="print-section report-section flex flex-col gap-4"
       data-testid="year-section"
     >
       <div className="flex flex-col gap-1">
@@ -205,7 +206,7 @@ export function YearSection({
           <Card data-testid="year-timeline">
             <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
               <div>
-                <CardTitle>{t('year.timeline.title')}</CardTitle>
+                <CardTitle as="h3">{t('year.timeline.title')}</CardTitle>
                 <CardDescription>{t('year.timeline.note')}</CardDescription>
               </div>
               <label className="no-print flex items-center gap-2 text-sm">
@@ -267,7 +268,7 @@ export function YearSection({
 
           <Card data-testid="slow-planets">
             <CardHeader>
-              <CardTitle>{t('year.slow.title', { date: fmtDate(asOfIso) })}</CardTitle>
+              <CardTitle as="h3">{t('year.slow.title', { date: fmtDate(asOfIso) })}</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">

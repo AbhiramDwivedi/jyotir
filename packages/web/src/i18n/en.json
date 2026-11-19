@@ -252,6 +252,8 @@
   "readings.popularChevron": "How this is worked out",
   "readings.overall": "Overall reading: {state}.",
   "readings.failed": "The readings could not be prepared for this chart. The chart details below are complete.",
+  "toc.title": "Contents",
+  "toc.label": "Report contents",
   "readings.appendix": "Chart details",
   "readings.appendixNote": "The positions, divisional charts, periods and calendar facts the readings rest on.",
   "glossary.heading": "Glossary",

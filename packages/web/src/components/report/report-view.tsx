@@ -48,6 +48,8 @@ import { OtherDashas } from './other-dashas';
 import { otherDashaModel } from '../../lib/other-dasha-model';
 import { KeyValue } from './key-value';
 import { Notices } from './notices';
+import { ReportIndex } from './report-index';
+import { reportToc } from '../../lib/report-toc';
 import { PlanetTable } from './planet-table';
 import { ShareCard } from './share-card';
 import { UncertaintyPanel } from './uncertainty-panel';
@@ -186,6 +188,17 @@ export function ReportView({
 
       <Notices items={[...extraNotices, ...notices(diagnostics)]} />
 
+      <ReportIndex
+        items={reportToc({
+          report: reading?.ok ? reading.report : undefined,
+          year: Number(share.asOf.slice(0, 4)),
+          uncertain: share.timeAccuracy !== 'exact',
+          hasLagna: lagna !== undefined,
+          hasYogas: yogas !== undefined,
+          hasGlossary: reading?.ok === true && reading.glossary.length > 0,
+        })}
+      />
+
       {reading?.ok ? (
         <Readings
           report={reading.report}
@@ -210,8 +223,9 @@ export function ReportView({
       />
 
       <section
+        id="chart-details"
         aria-labelledby="appendix-heading"
-        className="print-section print-appendix flex flex-col gap-6"
+        className="print-section print-appendix report-section flex flex-col gap-6"
         data-testid="chart-details"
       >
         <div className="flex flex-col gap-1">
@@ -228,10 +242,10 @@ export function ReportView({
           <UncertaintyPanel facts={facts} birthDate={share.localDate} />
         ) : null}
 
-        <Card>
+        <Card id="charts" className="scroll-mt-4">
           <CardHeader className="flex-row flex-wrap items-center justify-between gap-3">
             <div>
-              <CardTitle>{t('report.charts')}</CardTitle>
+              <CardTitle as="h3">{t('report.charts')}</CardTitle>
               <CardDescription>
                 {timeKnown
                   ? share.timeAccuracy === 'exact'
@@ -274,9 +288,9 @@ export function ReportView({
           </CardContent>
         </Card>
 
-        <Card>
+        <Card id="planets" className="scroll-mt-4">
           <CardHeader>
-            <CardTitle>{t('report.planets')}</CardTitle>
+            <CardTitle as="h3">{t('report.planets')}</CardTitle>
             <CardDescription data-testid="planets-note">
               {timeKnown
                 ? t('report.planets.stated', { time: share.localTime ?? atLocal })
@@ -302,9 +316,9 @@ export function ReportView({
         </Card>
 
         {lagna ? (
-          <Card>
+          <Card id="houses" className="scroll-mt-4">
             <CardHeader>
-              <CardTitle>{t('houses.title')}</CardTitle>
+              <CardTitle as="h3">{t('houses.title')}</CardTitle>
               <CardDescription>{t('houses.note')}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -321,9 +335,9 @@ export function ReportView({
 
         <BphsSection model={bphsModel(facts, at)} />
 
-        <Card>
+        <Card id="dasha" className="scroll-mt-4">
           <CardHeader>
-            <CardTitle>{t('report.dasha')}</CardTitle>
+            <CardTitle as="h3">{t('report.dasha')}</CardTitle>
             <CardDescription>
               {t('report.dasha.note')}{' '}
               <span className="screen-only">{t('report.dasha.openHint')}</span>
@@ -379,9 +393,9 @@ export function ReportView({
         </Card>
 
         <div className="grid gap-6 md:grid-cols-2">
-          <Card>
+          <Card id="panchang" className="scroll-mt-4">
             <CardHeader>
-              <CardTitle>{t('report.panchang')}</CardTitle>
+              <CardTitle as="h3">{t('report.panchang')}</CardTitle>
             </CardHeader>
             <CardContent>
               <KeyValue
@@ -406,9 +420,9 @@ export function ReportView({
               />
             </CardContent>
           </Card>
-          <Card>
+          <Card id="avakhada" className="scroll-mt-4">
             <CardHeader>
-              <CardTitle>{t('report.avakhada')}</CardTitle>
+              <CardTitle as="h3">{t('report.avakhada')}</CardTitle>
             </CardHeader>
             <CardContent>
               <KeyValue
@@ -445,7 +459,7 @@ export function ReportView({
         <section
           id="glossary"
           aria-labelledby="glossary-heading"
-          className="print-section flex flex-col gap-3"
+          className="print-section report-section flex flex-col gap-3"
           data-testid="glossary"
         >
           <h2 id="glossary-heading" className="font-serif text-2xl font-semibold sm:text-3xl">
