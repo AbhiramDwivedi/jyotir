@@ -504,7 +504,7 @@
   "yogas.note": "A yoga is a named pattern of planets that the classical books describe. Each one below says what the books say about it, where it comes from and how the houses were counted. These are readings from the tradition, not predictions.",
   "yogas.failed": "The yogas could not be calculated, so this section is not shown.",
   "yogas.none": "None of the yogas we checked is fully present in this chart.",
-  "yogas.timeUnknown": "Your birth time is not known, so the yogas that need the rising sign could not be checked. Only the others are shown. A birth time would let us check the rest.",
+  "yogas.timeUnknown": "Your birth time is not known, so the yogas that need the rising sign (lagna) could not be checked. Only the others are shown. A birth time would let us check the rest.",
   "yogas.timeDependent.title": "Yogas that depend on the exact birth time",
   "yogas.timeDependent.note": "Each of these holds only for some of your possible birth times. The rising sign changes within that range, so a yoga counts only if the birth fell in the right part.",
   "yogas.varies": "Details depend on the exact birth time",

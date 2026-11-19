@@ -80,7 +80,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     for (const l of lines) expect(l.closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').textContent).toMatch(
-      /^By the classical rule you do not have mangal dosha\./,
+      /^By the classical rule you do not have mangal dosha,/,
     );
   });
 
