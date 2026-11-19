@@ -62,11 +62,12 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     // like and what helps, with no period or planet name
     const gist = (s: string): string =>
       `${s.split(': ')[0] ?? ''}: ${/^[^:]+: ([^.]+)\./.exec(s)?.[1] ?? ''}`;
-    // the running mahadasha is folded into the Now line, so its antardasha carries no pointer
+    // the running mahadasha is folded into the Now line; its antardasha says it is part of it,
+    // and a later line of the same kind is said short (user feedback, 2026-11)
     expect(lines.filter((l) => l.dataset.quiet !== 'true').map((l) => gist(l.textContent))).toEqual(
       [
-        '1995 to 1999: a time of ups and downs for married life',
-        '2011 to 2014: a time of ups and downs for married life',
+        '1995 to 1999 (part of the time above): a time of ups and downs for married life',
+        '2011 to 2014: another time of ups and downs',
       ],
     );
     // the years between them that no period bears on are said plainly, muted (user feedback,

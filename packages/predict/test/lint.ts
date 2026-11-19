@@ -266,16 +266,26 @@ export function plainProblems(text: string): string[] {
 const TIMING_TERMS =
   /\b(mahadasha|antardasha|dasha|sub-?period|period of|lord|lords|ruler|rules|ruled|house|houses|karaka|functional|planets?|transit)\b/i;
 
-/** The plain lint for a visible When or Now line. */
-export function plainTimingProblems(text: string): string[] {
+/**
+ * A When line said again short (`timing.again`, user feedback 2026-11: the full sentence once
+ * per kind): "1916 to 1918: an ordinary time." Every other check stands.
+ */
+export const PLAIN_WHEN_SHORT_MIN_WORDS = 4;
+export const PLAIN_WHEN_SHORT_MAX_WORDS = 25;
+
+/** The plain lint for a visible When or Now line; `short` for a line said again short. */
+export function plainTimingProblems(text: string, short = false): string[] {
   const p = plainProblems(text);
   const t = TIMING_TERMS.exec(text);
   if (t) p.push(`timing term "${t[0]}"`);
   p.push(...planetNameProblems(text));
   const n = wordCount(text);
-  if (n < PLAIN_WHEN_MIN_WORDS || n > PLAIN_WHEN_MAX_WORDS)
+  const [min, max] = short
+    ? [PLAIN_WHEN_SHORT_MIN_WORDS, PLAIN_WHEN_SHORT_MAX_WORDS]
+    : [PLAIN_WHEN_MIN_WORDS, PLAIN_WHEN_MAX_WORDS];
+  if (n < min || n > max)
     p.push(
-      `plain When line of ${String(n)} words, outside ${String(PLAIN_WHEN_MIN_WORDS)}-${String(PLAIN_WHEN_MAX_WORDS)}`,
+      `plain ${short ? 'short ' : ''}When line of ${String(n)} words, outside ${String(min)}-${String(max)}`,
     );
   return p;
 }

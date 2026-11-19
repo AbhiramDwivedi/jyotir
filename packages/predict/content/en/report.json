@@ -110,12 +110,31 @@
     {
       "id": "timing.marriage.now",
       "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your seventh house and is not Venus} other {neither {ad} nor {md} owns or occupies your seventh house or is Venus}}, so Parashara does not read marriage matters as especially active in it (BPHS 48.1).",
-      "impact": "Right now, until {reading, select, MD {{mdEnd}} other {{adEnd}}}: {reading, select, none {an ordinary time for married life. Nothing about this time leans it one way or the other.} other {{direction, select, supports {a good time for married life. Affection comes more easily now, and it is a good time to make plans together.} afflicts {a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.} other {a time of ups and downs for married life. Good days and hard days may take turns, and small kindnesses help through both.}}}}{approx, select, yes { The dates are approximate.} other {}}",
+      "impact": "Right now, until {until}: {reading, select, none {an ordinary time for married life.{within, select, supports {} afflicts {} mixed {} other { Nothing about this time pushes it one way or the other.}}} other {{direction, select, supports {a good time for married life.{within, select, supports {} afflicts {} mixed {} other { Affection comes more easily now, and it is a good time to make plans together.}}} afflicts {a slower, harder time for married life.{within, select, supports {} afflicts {} mixed {} other { Things may take longer than you hope, and patience and honest talk help most.}}} other {a time of ups and downs for married life.{within, select, supports {} afflicts {} mixed {} other { Good days and hard days may take turns, and small kindnesses help through both.}}}}}}{within, select, supports { It is part of a longer good time that lasts to {withinEnd}.} afflicts { It is part of a longer, harder time that lasts to {withinEnd}.} mixed { It is part of a longer time of ups and downs that lasts to {withinEnd}.} other {}}{approx, select, yes { The dates are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
         "rule:marriage.karaka.dasha-of-venus@1",
         "verse:BPHS 48.1"
+      ]
+    },
+    {
+      "id": "timing.again",
+      "text": "{single, select, yes {{start}} other {{start} to {end}}}: this time reads the same way as the earlier line of the same kind in this list, for the same reasons.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (now, part of the time above)} other { (now)}}} other {{within, select, yes { (part of the time above)} other {}}}}: {kind, select, none {an ordinary time} supports {another good time} afflicts {{domain, select, health {another time to take more care} wealth {another tighter time} education {another harder time} other {another slower, harder time}}} other {another time of ups and downs}}.{domain, select, health {{ease, select, yes { This may ease from {easeFrom}.} other {}}} other {}}{approx, select, yes { The years are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1",
+        "rule:children.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:children.karaka.dasha-of-jupiter@1",
+        "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:education.karaka.dasha-of-karaka@1",
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1",
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
       ]
     },
     {

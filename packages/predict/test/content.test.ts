@@ -95,6 +95,8 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^collapse\./, [...RULE_ARGS, 'grahas', 'Grahas', 'plural']],
   [/^cause\./, RULE_ARGS],
   [timingId('(intro|empty)'), ['from']],
+  // The short form of a later When line of a kind already said in full (user feedback, 2026-11).
+  [/^timing\.again$/, ['start', 'end', 'single']],
   [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
   [timingId('quiet'), ['start', 'end']],
   [
@@ -357,6 +359,8 @@ describe('the record of the popular block', () => {
 
 /** The period's planet and what it stands for in the chart (build.ts whenRuler). */
 const RULER_ARGS = ['Lord', 'grahaKey', 'role', 'roleHouse', 'karakaToo'];
+// A plain Now line's end (folded stretches included) and the longer time it sits inside.
+const NOW_FOLD_ARGS = ['until', 'within', 'withinEnd'];
 const WINDOW_ARGS = [
   'start',
   'end',
@@ -381,6 +385,11 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   // several), and `again` when the same planet was just read from the other side (domainImpact).
   [/^rule\./, ['grahaKey', 'gender', 'frame', 'companionKey', 'again']],
   [/^row\./, ['gender']],
+  // The short form of a later When line: its window args, the kind of time and the domain.
+  [
+    /^timing\.again$/,
+    ['start', 'end', 'single', 'current', 'within', 'kind', 'domain', 'approx', 'ease', 'easeFrom'],
+  ],
   // Health's Now line carries the easier time after the stretch it folds in.
   [
     /^timing\.health\.now$/,
@@ -396,6 +405,7 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'approx',
       'ease',
       'easeFrom',
+      ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
   ],
@@ -418,6 +428,7 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'reading',
       'direction',
       'approx',
+      ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
   ],
@@ -500,6 +511,8 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
             end: '1932',
             from: '2026',
             easeFrom: '1940',
+            until: '3 Mar 2029',
+            withinEnd: '2034',
             gender: 'other',
             grahaKey: 'Sun',
             md: 'Jupiter',
@@ -558,6 +571,8 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   // three sentences, a row's closing passage up to four; a When line names its period, the
   // planet's role and what the stretch tends to bring.
   const isWindow = /^timing\.[a-z]+\.window$/.test(id);
+  // The short form: its years, the kind of time, and for health when it eases; years approximate.
+  const isAgain = id === 'timing.again';
   const maxSentences = id.startsWith('rule.')
     ? 3
     : id.startsWith('row.')
@@ -566,7 +581,9 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
         ? 7
         : isWindow
           ? 6
-          : 2;
+          : isAgain
+            ? 3
+            : 2;
 
   it(
     'has the sentence count STYLE.md section 6 allows',
@@ -585,12 +602,15 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   // no period, planet, lord or house.
   const plain = PLAIN_DOMAINS.includes(domainOf(id) ?? '');
   const isTimingLine = /^timing\.[a-z]+\.(window|now|quiet)$/.test(id);
-  if (plain)
+  if (plain || isAgain)
     it(
       'passes the plain-language lint in every branch',
       async () => {
         await eachYielding(await renderAll(), (t) => {
-          expect((isTimingLine ? plainTimingProblems : plainProblems)(t), t).toEqual([]);
+          const problems = isAgain
+            ? plainTimingProblems(t, true)
+            : (isTimingLine ? plainTimingProblems : plainProblems)(t);
+          expect(problems, t).toEqual([]);
         });
       },
       RENDER_ALL_TIMEOUT,
