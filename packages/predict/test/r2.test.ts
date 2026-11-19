@@ -435,10 +435,24 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
     // synthetic-a wealth: the Now line reads the Jupiter mahadasha; its line goes, the lines
     // that read otherwise inside it still show.
     const t = rev('synthetic-a').timing.find((x) => x.domain === 'wealth');
-    expect(t?.now?.text.text).toMatch(/The mahadasha is the one that bears on money matters/);
-    expect(t?.when.some((w) => w.current && /mahadasha of Jupiter\./.test(w.text.text))).toBe(
-      false,
-    );
+    // a plain domain's Now line names no period, so the period it reads is checked by its index
+    expect(t?.now?.text.text).toMatch(/^Right now, until 21 Aug 2034: /);
+    expect(
+      t?.now?.periods.map((i) => {
+        const p = t.lines[i]?.window.period;
+        return `${p?.level ?? ''} ${p?.lord ?? ''}`;
+      }),
+    ).toContain('MD Jupiter');
+    expect(
+      t?.when.some(
+        (w) =>
+          w.current &&
+          w.periods.some((i) => {
+            const p = t.lines[i]?.window.period;
+            return p?.level === 'MD' && p.lord === 'Jupiter';
+          }),
+      ),
+    ).toBe(false);
     expect(t?.when.some((w) => w.within && w.shown)).toBe(true);
     // Tendulkar wealth: the Moon antardasha is read; the Jupiter mahadasha around it reads the
     // same, so its line goes too.
