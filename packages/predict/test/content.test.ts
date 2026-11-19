@@ -84,6 +84,7 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^cause\./, RULE_ARGS],
   [timingId('(intro|empty)'), ['from']],
   [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
+  [timingId('quiet'), ['start', 'end']],
   [
     timingId('window'),
     ['level', 'lord', 'parent', 'parentName', 'single', 'start', 'end', 'direction', 'approx'],
@@ -389,6 +390,8 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
   [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
   [timingId('window'), WINDOW_ARGS],
+  // A stretch no listed period covers: its years and whether it runs at asOf.
+  [timingId('quiet'), ['start', 'end', 'current']],
   [timingId('empty'), ['from']],
   [timingId('none'), []],
   [
@@ -465,7 +468,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r15');
+    expect(cat.contentVersion).toBe('en@0.4.1-r16');
   });
 });
 

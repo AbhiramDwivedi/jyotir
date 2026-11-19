@@ -63,6 +63,16 @@
       ]
     },
     {
+      "id": "timing.education.quiet",
+      "text": "{start} to {end}: no period listed here bears specially on learning.",
+      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for learning, with nothing special either way.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:education.bhava.dasha-of-5th-lord-or-occupant@1",
+        "rule:education.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
       "id": "timing.education.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which learning is read as {direction, select, supports {more supported} afflicts {asking more effort} other {both supported and asking more effort}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
       "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs learning and understanding in your chart{karakaToo, select, yes {, and is also a planet of learning} other {}}} occupies {{Lord} sits where your chart speaks of learning{karakaToo, select, yes {, and is also a planet of learning} other {}}} other {{grahaKey, select, Mercury {{Lord} is the planet of quick understanding and study} other {{Lord} is the planet of wisdom and learning}}}}. {direction, select, supports {A supportive stretch for learning: study tends to come more easily, and effort in learning tends to repay you.} afflicts {A stretch that asks for more effort in learning: learning may ask more of you than usual, and a steady routine tends to help.} other {A stretch with both support and strain for learning: some studies tend to go well while others ask more of you, so steady work helps.}}{approx, select, yes { The years are approximate.} other {}}",

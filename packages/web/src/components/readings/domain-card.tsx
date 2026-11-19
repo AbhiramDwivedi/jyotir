@@ -198,7 +198,12 @@ function When({
       {shown.length > 0 ? (
         <ul className="flex flex-col gap-1.5" data-testid="when">
           {shown.map((w) => (
-            <li key={w.startUtc + w.direction} className="text-base" data-testid="when-line">
+            <li
+              key={w.startUtc + w.direction}
+              className={w.quiet ? 'text-base text-muted-foreground' : 'text-base'}
+              data-testid="when-line"
+              data-quiet={w.quiet ? 'true' : undefined}
+            >
               {w.text.text}
             </li>
           ))}
@@ -217,6 +222,7 @@ function When({
                     key={w.startUtc + w.direction}
                     className="text-base text-muted-foreground"
                     data-testid="when-line"
+                    data-quiet={w.quiet ? 'true' : undefined}
                   >
                     {w.text.text}
                   </li>
@@ -227,7 +233,12 @@ function When({
           {later.length > 0 ? (
             <ul className="flex flex-col gap-1.5" data-testid="when-later">
               {later.map((w) => (
-                <li key={w.startUtc + w.direction} className="text-base" data-testid="when-line">
+                <li
+                  key={w.startUtc + w.direction}
+                  className={w.quiet ? 'text-base text-muted-foreground' : 'text-base'}
+                  data-testid="when-line"
+                  data-quiet={w.quiet ? 'true' : undefined}
+                >
                   {w.text.text}
                 </li>
               ))}

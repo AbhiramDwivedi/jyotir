@@ -375,9 +375,22 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
       for (const t of r.timing) {
         const n = t.now;
         if (!n || n.neutral) continue;
-        for (const p of [n.md, n.ad])
+        for (const [level, p] of [
+          ['MD', n.md],
+          ['AD', n.ad],
+        ] as const)
           for (const w of t.when)
-            if (w.startUtc === p.startUtc && w.endUtc === p.endUtc && !w.past) {
+            if (
+              w.startUtc === p.startUtc &&
+              w.endUtc === p.endUtc &&
+              !w.past &&
+              // the line reads this period itself (a merged line of two antardashas can span a
+              // mahadasha that began before birth once both are clamped to birth)
+              w.periods.some((i) => {
+                const period = t.lines[i]?.window.period;
+                return period?.level === level && period.lord === p.lord;
+              })
+            ) {
               checked++;
               expect(w.direction, `${t.domain}: ${w.text.text}`).not.toBe(n.direction);
             }
@@ -455,6 +468,11 @@ describe('R2 "When": the periods in plain words', () => {
         );
         expect(idx).toEqual(t.lines.map((_, i) => i));
         for (const w of t.when) {
+          if (w.quiet) {
+            expect(w.periods).toEqual([]);
+            expect(nowProblems(w.text.text), w.text.text).toEqual([]);
+            continue;
+          }
           for (const i of w.periods) {
             const l = t.lines[i];
             expect(l?.window.direction).toBe(w.direction);
@@ -471,12 +489,14 @@ describe('R2 "When": the periods in plain words', () => {
   it('the current lines and the next ones show, at most three; nothing earlier than shown hides', () => {
     for (const r of ALL)
       for (const t of r.timing) {
-        const shown = t.when.filter((w) => w.shown);
-        const current = t.when.filter((w) => w.current);
-        for (const c of current) expect(c.shown).toBe(true);
+        // quiet lines show between the shown period lines but never count toward the three
+        const periodLines = t.when.filter((w) => !w.quiet);
+        const shown = periodLines.filter((w) => w.shown);
+        const current = periodLines.filter((w) => w.current);
+        for (const c of t.when.filter((w) => w.current)) expect(c.shown).toBe(true);
         expect(shown.length).toBeLessThanOrEqual(Math.max(WHEN_SHOWN, current.length));
-        if (t.when.length > 0) expect(shown.length).toBeGreaterThan(0);
-        if (t.when.filter((w) => !w.past).length >= WHEN_SHOWN)
+        if (periodLines.length > 0) expect(shown.length).toBeGreaterThan(0);
+        if (periodLines.filter((w) => !w.past).length >= WHEN_SHOWN)
           expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
         const lastShown = Math.max(...shown.map((w) => Date.parse(w.startUtc)));
         for (const w of t.when.filter((x) => !x.shown && !x.past))
@@ -581,10 +601,16 @@ describe('R2 "When": the periods in plain words', () => {
     expect(t?.now?.text.text).toMatch(
       /antardasha of Saturn began 20 days before 1 Jan 1910 and runs until 20 Jan 1911\. The antardasha is the one that bears on marriage matters\. Saturn governs partnership and marriage in your chart\. A stretch that asks for more patience in marriage matters: [^.]+\.$/,
     );
-    expect(t?.when.filter((w) => w.shown).map((w) => gist(w.text.text))).toEqual([
+    expect(t?.when.filter((w) => w.shown && !w.quiet).map((w) => gist(w.text.text))).toEqual([
       '1912 to 1932: A stretch with both support and strain for marriage matters',
       '1924 to 1928 (inside the stretch above): A stretch that asks for more patience in marriage matters',
       '1934 to 1935: A stretch that asks for more patience in marriage matters',
+    ]);
+    // the years between the Now line and the Venus line, and between 1932 and 1934, are
+    // listed as quiet so the list leaves no gap
+    expect(t?.when.filter((w) => w.shown && w.quiet).map((w) => w.text.text)).toEqual([
+      '20 Jan 1911 to 17 Jan 1912: an ordinary time for marriage matters, with nothing special either way.',
+      '1932 to 1934: an ordinary time for marriage matters, with nothing special either way.',
     ]);
     const venus = t?.when.find((w) => w.text.text.startsWith('1912 to 1932'));
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
@@ -772,5 +798,112 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
         text.indexOf(r.popularBlock.text.text),
       );
     }
+  });
+});
+
+describe('"When" starts at birth and leaves no gap (user feedback, 2026-11)', () => {
+  // Independent facts: the published birth data of the review charts (test/review/charts.ts).
+  const BIRTHS = [
+    // Tendulkar 1973-04-24 16:20 IST = 10:50 UTC
+    { id: 'tendulkar', birthUtc: '1973-04-24T10:50:00Z', asOfYear: 2026 },
+    // Nehru 1889-11-14 23:30 LMT at 81.85E (UTC+5:27:24) = 18:02:36 UTC
+    { id: 'nehru', birthUtc: '1889-11-14T18:02:36Z', asOfYear: 1910 },
+  ] as const;
+  const years = (text: string): number[] =>
+    [...text.matchAll(/\b(1[89]\d\d|20\d\d)\b/g)].map((m) => Number(m[1]));
+
+  for (const { id, birthUtc } of BIRTHS)
+    it(`${id}: no When line, period line or Now period starts before birth`, () => {
+      const birth = Date.parse(birthUtc);
+      const birthYear = new Date(birth).getUTCFullYear();
+      // a minute of slack for the rounding of a birth time given to the minute
+      const atBirth = (iso: string) => Date.parse(iso) >= birth - 60_000;
+      for (const t of rev(id).timing) {
+        for (const w of t.when) {
+          expect(atBirth(w.startUtc), `${t.domain}: ${w.text.text}`).toBe(true);
+          for (const y of years(w.text.text))
+            expect(y, w.text.text).toBeGreaterThanOrEqual(birthYear);
+        }
+        for (const l of t.lines) {
+          expect(atBirth(l.window.startUtc), `${t.domain}: ${l.window.startUtc}`).toBe(true);
+          expect(Date.parse(l.window.endUtc)).toBeGreaterThan(birth);
+        }
+        if (t.now) {
+          expect(atBirth(t.now.md.startUtc)).toBe(true);
+          expect(atBirth(t.now.ad.startUtc)).toBe(true);
+          for (const y of years(t.now.text.text))
+            expect(y, t.now.text.text).toBeGreaterThanOrEqual(birthYear);
+        }
+      }
+    });
+
+  for (const { id, birthUtc, asOfYear } of BIRTHS)
+    it(`${id}: every year from birth to the horizon is in some When line or the Now line`, () => {
+      const birthYear = new Date(Date.parse(birthUtc)).getUTCFullYear();
+      // HORIZON_YEARS = 30 after asOf; the last year may hold only part of a period
+      const lastYear = asOfYear + 29;
+      for (const t of rev(id).timing) {
+        if (t.when.length === 0 && !t.now) continue;
+        const spans: (readonly [string, string])[] = t.when.map((w) => [w.startUtc, w.endUtc]);
+        if (t.now) {
+          spans.push([t.now.md.startUtc, t.now.md.endUtc], [t.now.ad.startUtc, t.now.ad.endUtc]);
+          for (const i of t.now.periods) {
+            const l = t.lines[i];
+            if (l) spans.push([l.window.startUtc, l.window.endUtc]);
+          }
+        }
+        const yearSpans = spans.map(([s, e]) => [
+          new Date(Date.parse(s)).getUTCFullYear(),
+          new Date(Date.parse(e)).getUTCFullYear(),
+        ]);
+        // a domain with no line after asOf says so in one sentence instead; check up to its
+        // last line then
+        const last = t.when.some((w) => !w.past)
+          ? lastYear
+          : Math.max(asOfYear, ...yearSpans.map(([, e]) => e ?? 0));
+        for (let y = birthYear; y <= last; y++)
+          expect(
+            yearSpans.some(([s, e]) => (s ?? 0) <= y && y <= (e ?? 0)),
+            `${id} ${t.domain}: ${String(y)} is in no line`,
+          ).toBe(true);
+      }
+    });
+
+  it('the lines that are not inside another are in order and do not overlap', () => {
+    for (const r of ALL)
+      for (const t of r.timing) {
+        // with an uncertain birth time a window runs from its earliest start to its latest
+        // end, so neighbours overlap by the uncertainty: check only the order then
+        const exact = t.lines.every((l) => !l.window.approximate);
+        for (const group of [t.when.filter((w) => w.past), t.when.filter((w) => !w.past)]) {
+          const top = group.filter((w) => !w.within);
+          for (let i = 1; i < top.length; i++) {
+            const a = top[i - 1];
+            const b = top[i];
+            if (!a || !b) continue;
+            const msg = `${t.domain}: ${a.text.text} / ${b.text.text}`;
+            expect(Date.parse(b.startUtc), msg).toBeGreaterThan(Date.parse(a.startUtc));
+            if (exact)
+              expect(Date.parse(b.startUtc), msg).toBeGreaterThanOrEqual(
+                Date.parse(a.endUtc) - 1000,
+              );
+          }
+        }
+      }
+  });
+
+  it('a quiet line names no period, reads plainly and is not counted among the three shown', () => {
+    let quiet = 0;
+    for (const r of [...REVIEW.values()])
+      for (const t of r.timing)
+        for (const w of t.when)
+          if (w.quiet) {
+            quiet++;
+            expect(w.periods).toEqual([]);
+            expect(w.direction).toBe('none');
+            expect(w.within).toBe(false);
+            expect(nowProblems(w.text.text), w.text.text).toEqual([]);
+          }
+    expect(quiet).toBeGreaterThan(0);
   });
 });

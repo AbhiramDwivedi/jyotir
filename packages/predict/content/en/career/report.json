@@ -68,6 +68,16 @@
       ]
     },
     {
+      "id": "timing.career.quiet",
+      "text": "{start} to {end}: no period listed here bears specially on work and standing.",
+      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for work and standing, with nothing special either way.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
+        "rule:career.karaka.dasha-of-karaka@1"
+      ]
+    },
+    {
       "id": "timing.career.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which work and standing are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
       "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs work and public standing in your chart{karakaToo, select, yes {, and is also one of the planets of work} other {}}} occupies {{Lord} sits where your chart speaks of work and public standing{karakaToo, select, yes {, and is also one of the planets of work} other {}}} other {{Lord} is one of the planets of work, and stands for {grahaKey, select, Sun {authority and public standing} Mercury {skill and trade} Jupiter {counsel and learned work} other {steady labour and service}}}}. {direction, select, supports {A supportive stretch for work and standing: effort tends to be noticed, and progress comes more readily.} afflicts {A stretch that asks for more patience in work and standing: progress may be slower or harder won, and careful, steady work tends to carry you through.} other {A stretch with both support and strain for work and standing: some efforts tend to go well while others ask more, so pacing yourself helps.}}{approx, select, yes { The years are approximate.} other {}}",

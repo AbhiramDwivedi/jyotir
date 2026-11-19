@@ -39,7 +39,7 @@ export function DashaChanges({
   /** Show the change list; the year section hides it because its timeline merges the changes. */
   list?: boolean;
 }) {
-  const changes = dashaChanges(periods, asOfIso, zone);
+  const changes = dashaChanges(periods, asOfIso, zone, min);
   const { fromMs } = changeWindow(asOfIso, zone);
   const year = Number(asOfIso.slice(0, 4));
   return (

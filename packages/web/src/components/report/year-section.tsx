@@ -156,7 +156,7 @@ export function YearSection({
     Number(asOfIso.slice(8, 10)),
     zone,
   );
-  const changes = dashaChanges(periods, asOfIso, zone);
+  const changes = dashaChanges(periods, asOfIso, zone, min);
   const items = buildTimeline(changes, report).filter(
     (i) => fast || i.kind !== 'ingress' || !i.fast,
   );

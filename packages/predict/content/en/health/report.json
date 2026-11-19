@@ -70,6 +70,16 @@
       ]
     },
     {
+      "id": "timing.health.quiet",
+      "text": "{start} to {end}: no period listed here bears specially on your health.",
+      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for your health, with nothing special either way.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:health.bhava.dasha-of-lagna-lord-or-occupant@1",
+        "rule:health.karaka.dasha-of-sun@1"
+      ]
+    },
+    {
       "id": "timing.health.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period to look after your health, read as {direction, select, supports {more supported} afflicts {asking more care} other {both supported and asking more care}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
       "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs your constitution and bearing in your chart{karakaToo, select, yes {, and is also the planet of vitality} other {}}} occupies {{Lord} sits where your chart speaks of your constitution{karakaToo, select, yes {, and is also the planet of vitality} other {}}} other {{Lord} is the planet of vitality, the strength you draw on from day to day}}. {direction, select, supports {A supportive time for your health: your energy tends to be steadier, and good habits tend to pay off.} afflicts {Health issues may affect you in this period: regular rest and timely medical advice tend to serve you well.} other {A mixed time for your health: good spells and tiring ones may come in turns, so steady habits tend to help.}}{approx, select, yes { The years are approximate.} other {}}{ease, select, yes { This may ease from {easeFrom}, when a more supported time begins.} other {}}",

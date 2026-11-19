@@ -64,6 +64,17 @@
       ]
     },
     {
+      "id": "timing.wealth.quiet",
+      "text": "{start} to {end}: no period listed here bears specially on money matters.",
+      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for money matters, with nothing special either way.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:wealth.bhava.dasha-of-2nd-lord-or-occupant@1",
+        "rule:wealth.bhava.dasha-of-11th-lord-or-occupant@1",
+        "rule:wealth.karaka.dasha-of-jupiter@1"
+      ]
+    },
+    {
       "id": "timing.wealth.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which money matters are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
       "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs {roleHouse, select, second {savings and family resources} eleventh {income and gains} other {both your savings and your income}} in your chart{karakaToo, select, yes {, and is also the planet of plenty} other {}}} occupies {{Lord} sits where your chart speaks of {roleHouse, select, second {savings and family resources} other {income and gains}}{karakaToo, select, yes {, and is also the planet of plenty} other {}}} other {{Lord} is the planet of plenty and good fortune}}. {direction, select, supports {A supportive stretch for money matters: income tends to come more steadily, and savings tend to grow.} afflicts {A stretch that asks for more patience in money matters: money may come in more slowly or go out faster, and careful planning tends to help.} other {A stretch with both support and strain for money matters: gains and outgoings may come in turns, so careful planning tends to help.}}{approx, select, yes { The years are approximate.} other {}}",

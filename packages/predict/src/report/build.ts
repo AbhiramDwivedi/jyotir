@@ -17,6 +17,7 @@ import type {
   Graha,
   HouseNumber,
   IsoDate,
+  IsoUtc,
   Period,
   Report,
   Result,
@@ -173,7 +174,14 @@ export interface WhenLine {
   readonly text: Text;
   readonly startUtc: string;
   readonly endUtc: string;
-  readonly direction: TimingReading['direction'];
+  /** 'none' only on a quiet line. */
+  readonly direction: TimingReading['direction'] | 'none';
+  /**
+   * A stretch no listed period covers ("1992 to 1995: an ordinary time for work, ..."), so the
+   * list runs on from birth to the horizon without holes. It stands for no period and never
+   * counts toward the WHEN_SHOWN lines.
+   */
+  readonly quiet?: boolean;
   /** Running at asOf. */
   readonly current: boolean;
   /** Over by asOf: listed before the others, behind the chevron, never shown or current. */
@@ -858,6 +866,11 @@ export interface WhenDates {
   readonly asOfMs: number;
   readonly offsetSec: number;
   readonly tz?: string | undefined;
+  /**
+   * The earliest possible birth instant. Nothing in When starts before it; with it the When list
+   * gets its quiet lines (from birth to the horizon).
+   */
+  readonly birthMs?: number | undefined;
 }
 
 const zoneFormats = new Map<string, Intl.DateTimeFormat>();
@@ -1142,16 +1155,91 @@ export function whenFolded(
     hosted.add(i);
     extra.set(host, [...(extra.get(host) ?? []), i]);
   });
+  const when = [
+    ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
+    ...later.map((w) => {
+      const more = extra.get(w);
+      return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
+    }),
+  ];
   return {
-    when: [
-      ...whenGroup(cat, domain, lines, asOfMs, true, hosted, dates),
-      ...later.map((w) => {
-        const more = extra.get(w);
-        return more ? { ...w, periods: [...w.periods, ...more].sort((a, b) => a - b) } : w;
-      }),
-    ],
+    when: withQuiet(cat, domain, lines, when, out.spans, asOfMs, dates),
     folded: out.folded,
   };
+}
+
+/**
+ * The When list with its quiet lines (user feedback, 2026-11: "the dasha section is not
+ * contiguous"). Only periods whose ruler bears on the domain are listed (BPHS 48), so the list
+ * has holes; each stretch from birth to the horizon (HORIZON_YEARS after asOf) that no line and
+ * no period said in the 'now' line covers gets a quiet line, in its place in time. A hole that
+ * would print as one point ("1995 to 1995", or the same day near asOf) is absorbed: at the
+ * precision the lines are given in, the lines on either side already meet. Quiet lines are
+ * shown only when current or before the last shown period line, so the shown lines read on
+ * without a hole, and they never count toward WHEN_SHOWN. Without the birth instant (`dates`
+ * without birthMs) nothing is added.
+ */
+function withQuiet(
+  cat: Catalog,
+  domain: Domain,
+  lines: readonly TimingLine[],
+  when: readonly WhenLine[],
+  folded: readonly TimingReading[],
+  asOfMs: number,
+  dates: WhenDates | undefined,
+): WhenLine[] {
+  const birth = dates?.birthMs;
+  if (dates === undefined || birth === undefined) return [...when];
+  const horizon = asOfMs + HORIZON_YEARS * 365.25 * DAY_MS;
+  const spans = [
+    ...when.map((w) => [Date.parse(w.startUtc), Date.parse(w.endUtc)] as const),
+    ...folded.map((w) => [Date.parse(w.startUtc), Date.parse(w.endUtc)] as const),
+  ].sort((a, b) => a[0] - b[0]);
+  const holes: (readonly [number, number])[] = [];
+  let at = birth;
+  for (const [s, e] of spans) {
+    if (s > at && at < horizon) holes.push([at, Math.min(s, horizon)]);
+    at = Math.max(at, e);
+  }
+  if (at < horizon) holes.push([at, horizon]);
+  const exact = !lines.some((l) => l.window.approximate);
+  const lastShown = Math.max(
+    ...when.filter((w) => w.shown).map((w) => Date.parse(w.startUtc)),
+    -Infinity,
+  );
+  // With no period from asOf on, `empty` already says the years ahead hold nothing special.
+  const ahead = lines.some((l) => !l.past);
+  const out = [...when];
+  for (const [s, e] of holes) {
+    const past = e <= asOfMs;
+    if (!past && !ahead) continue;
+    const startUtc = new Date(s).toISOString();
+    const endUtc = new Date(e).toISOString();
+    const { start, end } = whenRange(startUtc, endUtc, dates, exact);
+    if (start === end) continue;
+    const current = s <= asOfMs && asOfMs < e;
+    const line: WhenLine = {
+      text: renderImpact(cat, `timing.${domain}.quiet`, {
+        start,
+        end,
+        current: current ? 'yes' : 'no',
+      }),
+      startUtc,
+      endUtc,
+      direction: 'none',
+      quiet: true,
+      current,
+      past,
+      within: false,
+      shown: !past && (current || s < lastShown),
+      periods: [],
+    };
+    // Before the first line that starts after the hole: lines before it start before the hole
+    // and, not covering it, end by its start.
+    const i = out.findIndex((w) => Date.parse(w.startUtc) >= e);
+    out.splice(i < 0 ? out.length : i, 0, line);
+  }
+  return out;
 }
 
 function whenGroup(
@@ -1395,19 +1483,23 @@ function dayLabel(d: IsoDate): string {
 
 /**
  * How long before asOf a period began: days under a month, months under two years, years
- * beyond; "ago" when asOf is today, else "before 20 Oct 2026".
+ * beyond; "ago" when asOf is today, else "before 20 Oct 2026". A period that began before the
+ * (earliest possible) birth began "at birth": the report starts there.
  */
-function since(cat: Catalog, startMs: number, asOfMs: number, run: Running): string {
+function since(cat: Catalog, startMs: number, dates: WhenDates, run: Running): string {
+  const asOfMs = dates.asOfMs;
   const days = Math.max(0, Math.floor((asOfMs - startMs) / DAY_MS));
   const months = days / (365.25 / 12);
   const [unit, n] =
-    days === 0
-      ? ['none', 0]
-      : months < 1
-        ? ['day', days]
-        : days < 2 * 365.25
-          ? ['month', Math.max(1, Math.round(months))]
-          : ['year', Math.round(days / 365.25)];
+    dates.birthMs !== undefined && startMs < dates.birthMs
+      ? ['birth', 0]
+      : days === 0
+        ? ['none', 0]
+        : months < 1
+          ? ['day', days]
+          : days < 2 * 365.25
+            ? ['month', Math.max(1, Math.round(months))]
+            : ['year', Math.round(days / 365.25)];
   return render(cat, 'label.since', {
     unit,
     n: String(n),
@@ -1436,6 +1528,11 @@ function nowLine(
   const inexact = (p: Period): boolean =>
     p.start.earliest !== p.start.latest || p.end.earliest !== p.end.latest;
   const approx = inexact(md) || inexact(ad);
+  // A period running at birth is given from birth, as the When lines give it.
+  const fromBirth = (iso: string): string =>
+    dates.birthMs !== undefined && Date.parse(iso) < dates.birthMs
+      ? new Date(dates.birthMs).toISOString()
+      : iso;
   // The end as a date, or as a year when the birth time is not exact.
   const until = (p: Period): string => {
     if (approx) return year(p.end.latest);
@@ -1452,10 +1549,10 @@ function nowLine(
     roleHouse: ruler.roleHouse ?? 'none',
     karakaToo: ruler.karakaToo ?? 'no',
     md: grahaName(md.lord),
-    mdSince: since(cat, Date.parse(md.start.earliest), dates.asOfMs, run),
+    mdSince: since(cat, Date.parse(md.start.earliest), dates, run),
     mdEnd: until(md),
     ad: grahaName(ad.lord),
-    adSince: since(cat, Date.parse(ad.start.earliest), dates.asOfMs, run),
+    adSince: since(cat, Date.parse(ad.start.earliest), dates, run),
     adEnd: until(ad),
     reading: read ? read.period.level : 'none',
     direction: read ? read.direction : 'none',
@@ -1466,12 +1563,17 @@ function nowLine(
   });
   const period = (p: Period): NowPeriod => ({
     lord: p.lord,
-    startUtc: p.start.earliest,
+    startUtc: fromBirth(p.start.earliest),
     endUtc: p.end.latest,
   });
   const base = { text, md: period(md), ad: period(ad), periods };
   if (read) return { ...base, neutral: false, direction: read.direction };
-  const { start, end } = whenRange(ad.start.earliest, ad.end.latest, dates, !inexact(ad));
+  const { start, end } = whenRange(
+    fromBirth(ad.start.earliest),
+    ad.end.latest,
+    dates,
+    !inexact(ad),
+  );
   return {
     ...base,
     neutral: true,
@@ -1498,7 +1600,16 @@ function timingReport(
   run?: Running,
 ): TimingReport {
   const horizon = asOfMs + HORIZON_YEARS * 365.25 * 86_400_000;
-  const listed = windows.filter((w) => Date.parse(w.startUtc) < horizon);
+  // Nothing before birth (user feedback, 2026-11): a period over by the earliest possible birth
+  // instant is left out, and the one running at birth is listed from birth.
+  const birth = dates.birthMs ?? -Infinity;
+  const listed = windows
+    .filter((w) => Date.parse(w.startUtc) < horizon && Date.parse(w.endUtc) > birth)
+    .map((w): TimingReading =>
+      Date.parse(w.startUtc) < birth
+        ? { ...w, startUtc: new Date(birth).toISOString() as IsoUtc }
+        : w,
+    );
   const from = year(new Date(asOfMs).toISOString());
   const and = render(cat, 'label.and').text;
   // S2/S11: each ruler's functional rule is said the first time it rules a period, then referred back.
@@ -2361,7 +2472,12 @@ export function buildReport(
         t.lines.windows,
         asOfMs,
         snapshot.lagnaFrame !== undefined,
-        { asOfMs, offsetSec: facts.resolved.offsetSec, tz: options.zone },
+        {
+          asOfMs,
+          offsetSec: facts.resolved.offsetSec,
+          tz: options.zone,
+          birthMs: Date.parse(facts.resolved.window[0]),
+        },
         run,
       ),
     )

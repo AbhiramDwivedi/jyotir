@@ -189,6 +189,12 @@ describe('dashaChanges on constructed periods', () => {
     ]);
   });
 
+  it('leaves out changes before the birth date (the report starts at the birth)', () => {
+    // born 15 Jun 2026: the March and May changes come before the birth, July and August after
+    const c = dashaChanges(pds, '2026-06-15', utcZone, '2026-06-15');
+    expect(c.map((x) => x.at.earliest)).toEqual(['2026-07-01T00:00:00Z', '2026-08-01T00:00:00Z']);
+  });
+
   it('leaves out changes outside the window and treats the end as exclusive', () => {
     // as-of 2024: the window is 2024 and 2025, ending before 1 Jan 2026
     expect(dashaChanges(pds, '2024-06-01', utcZone)).toEqual([]);

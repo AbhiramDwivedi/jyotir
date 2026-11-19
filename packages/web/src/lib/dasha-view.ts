@@ -177,14 +177,27 @@ export function changeWindow(asOfIso: string, zone: Zone): { fromMs: number; toM
 /**
  * Every MD, AD and PD change that falls in the window, chronologically. Every MD and AD boundary
  * is also a PD boundary, so consecutive PDs cover all changes; the level is the highest one whose
- * lord differs.
+ * lord differs. With `birthIso` (the birth date, YYYY-MM-DD) no change before that day is listed:
+ * the report starts at the birth (user feedback, 2026-11).
  */
 export function dashaChanges(
   periods: readonly Period[],
   asOfIso: string,
   zone: Zone,
+  birthIso?: string,
 ): DashaChange[] {
-  const { fromMs, toMs } = changeWindow(asOfIso, zone);
+  const window = changeWindow(asOfIso, zone);
+  const birthMs =
+    birthIso === undefined
+      ? -Infinity
+      : zonedMidnightMs(
+          Number(birthIso.slice(0, 4)),
+          Number(birthIso.slice(5, 7)),
+          Number(birthIso.slice(8, 10)),
+          zone,
+        );
+  const fromMs = Math.max(window.fromMs, birthMs);
+  const { toMs } = window;
   const pds = periods.filter((p) => p.level === 'PD');
   const out: DashaChange[] = [];
   for (let i = 1; i < pds.length; i++) {

@@ -62,10 +62,20 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     const gist = (s: string): string =>
       `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? ''}`;
     // the running mahadasha is folded into the Now line, so its antardasha carries no pointer
-    expect(lines.map((l) => gist(l.textContent))).toEqual([
-      '1995 to 1999: A stretch with both support and strain for marriage matters',
-      '2011 to 2014: A stretch with both support and strain for marriage matters',
-    ]);
+    expect(lines.filter((l) => l.dataset.quiet !== 'true').map((l) => gist(l.textContent))).toEqual(
+      [
+        '1995 to 1999: A stretch with both support and strain for marriage matters',
+        '2011 to 2014: A stretch with both support and strain for marriage matters',
+      ],
+    );
+    // the years between them that no period bears on are said plainly, muted (user feedback,
+    // 2026-11: the list left gaps)
+    const quiet = lines.filter((l) => l.dataset.quiet === 'true');
+    expect(quiet.length).toBeGreaterThan(0);
+    for (const q of quiet) {
+      expect(q.textContent).toMatch(/^\d{4} to \d{4}: an ordinary time for marriage matters/);
+      expect(q.className).toContain('text-muted-foreground');
+    }
     for (const l of lines) expect(l.closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').closest('details')).toBeNull();
     expect(screen.getByTestId('popular-impact').textContent).toMatch(

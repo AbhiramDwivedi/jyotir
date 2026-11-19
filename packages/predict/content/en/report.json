@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r15",
+  "contentVersion": "0.4.1-r16",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -13,6 +13,16 @@
         "verse:BPHS 48.1",
         "verse:BPHS 34.2",
         "verse:BPHS 70.3"
+      ]
+    },
+    {
+      "id": "timing.marriage.quiet",
+      "text": "{start} to {end}: no period listed here bears specially on marriage matters.",
+      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for marriage matters, with nothing special either way.",
+      "status": "draft",
+      "sourceRefs": [
+        "rule:marriage.bhava.dasha-of-7th-lord-or-occupant@1",
+        "rule:marriage.karaka.dasha-of-venus@1"
       ]
     },
     {
@@ -160,7 +170,7 @@
     },
     {
       "id": "label.since",
-      "text": "{unit, select, none {{today, select, yes {today} other {on {asOf}}}} other {{n} {unit, select, day {{one, select, yes {day} other {days}}} month {{one, select, yes {month} other {months}}} other {{one, select, yes {year} other {years}}}} {today, select, yes {ago} other {before {asOf}}}}}",
+      "text": "{unit, select, birth {at birth} none {{today, select, yes {today} other {on {asOf}}}} other {{n} {unit, select, day {{one, select, yes {day} other {days}}} month {{one, select, yes {month} other {months}}} other {{one, select, yes {year} other {years}}}} {today, select, yes {ago} other {before {asOf}}}}}",
       "status": "draft",
       "sourceRefs": []
     },

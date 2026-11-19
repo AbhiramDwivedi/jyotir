@@ -23,8 +23,8 @@ const isCurrent = (p: Period, current: readonly Period[]): boolean =>
  * Vimshottari mahadashas; each expands to its antardashas and each of those to its pratyantars,
  * every one with exact start and end date-times and its duration. The as-of period of each level
  * is open and highlighted; with an uncertain birth time every period that is current for some
- * birth time in the window is marked, and periods that began before the birth read "from birth"
- * (or "before birth").
+ * birth time in the window is marked; periods over before the birth are left out and the one
+ * running at birth reads "from birth".
  */
 export function DashaTimeline({
   tree,
@@ -47,19 +47,22 @@ export function DashaTimeline({
 }) {
   const all = current.flat();
   const several = new Set(current.map((c) => c[0]?.lord)).size > 1;
+  // The report starts at the birth (user feedback, 2026-11): a period over by the earliest
+  // possible birth has no row; the one running at birth reads "from birth".
+  const beforeBirth = (p: Period) => periodStart(p, birthWindow).kind === 'before-birth';
   /** One period's dates, start to end, and how long it lasts (when it starts after the birth). */
   const row = (p: Period) => {
     const start = periodStart(p, birthWindow);
     const from = startLabel(p, start, zone, balance, p.level);
     return {
-      // A period that ended before the birth shows no dates (the report starts at the birth).
-      text: start.kind === 'before-birth' ? from : `${from} → ${fmtInstantBounds(p.end, zone)}`,
+      text: `${from} → ${fmtInstantBounds(p.end, zone)}`,
       dur: start.kind === 'date' ? fmtDuration(p.start.earliest, p.end.earliest) : undefined,
     };
   };
   return (
     <ol className="flex flex-col gap-2" data-testid="dasha-timeline">
       {tree.map(({ md, antardashas, pratyantars }) => {
+        if (beforeBirth(md)) return null;
         const now = isCurrent(md, all);
         const mdRow = row(md);
         return (
@@ -88,6 +91,7 @@ export function DashaTimeline({
               </summary>
               <ul className="flex flex-col gap-1 px-4 pb-3">
                 {antardashas.map((ad, i) => {
+                  if (beforeBirth(ad)) return null;
                   const cur = isCurrent(ad, all);
                   const adRow = row(ad);
                   return (
@@ -115,6 +119,7 @@ export function DashaTimeline({
                         </summary>
                         <ul className="mt-1 flex flex-col gap-0.5 border-l border-border pl-3">
                           {(pratyantars[i] ?? []).map((pd) => {
+                            if (beforeBirth(pd)) return null;
                             const pdCur = isCurrent(pd, all);
                             const pdRow = row(pd);
                             return (
