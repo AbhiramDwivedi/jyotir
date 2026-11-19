@@ -374,11 +374,11 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
   [/\bnone speaks (in favour|against)/, () => false],
   [/navamsa.{0,60}does not contradict/, (c) => c.N === 'favourable' || c.N === 'n/a'],
   [
-    /none of the deciding findings speaks against/,
+    /none of the deciding findings (speaks|goes) against/,
     (c) => Object.values(c).every((s) => s !== 'challenging' && s !== 'mixed'),
   ],
   [
-    /none of the deciding findings speaks in favour/,
+    /none of the deciding findings (speaks in favour|favours)/,
     (c) => Object.values(c).every((s) => s !== 'favourable' && s !== 'mixed'),
   ],
   [/navamsa.{0,40} confirms/, (c) => chal(c, 'N')],
@@ -386,7 +386,7 @@ const CLAIMS: readonly (readonly [RegExp, (c: Ctx) => boolean])[] = [
   [/navamsa.{0,40} does not overturn/, (c) => !chal(c, 'N') && c.N !== 'insufficient'],
   [/navamsa.{0,40} does not offset/, (c) => !fav(c, 'N')],
   [/Your lagna lord is well disposed/, (c) => fav(c, 'L')],
-  [/Your lagna lord is under strain/, (c) => chal(c, 'L')],
+  [/Your lagna lord is (under strain|weak)/, (c) => chal(c, 'L')],
   [/Your lagna and its lord are/, () => false],
   [/nothing on the lagna itself speaks against/, (c) => c.B !== 'challenging' && c.B !== 'mixed'],
   [/nothing on the lagna itself outweighs/, (c) => c.B !== 'favourable' && c.B !== 'mixed'],

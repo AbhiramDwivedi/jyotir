@@ -745,8 +745,10 @@ describe('R2 "When": the running periods come first', () => {
   it('synthetic-a health: a running period that does not bear on the domain says so, neutrally', () => {
     const t = rev('synthetic-a').timing.find((x) => x.domain === 'health');
     expect(t?.now?.neutral).toBe(true);
-    expect(t?.now?.text.text).toMatch(/began \d+ (years?|months?|days?) before 20 Oct 2026 /);
-    expect(t?.now?.text.text).toMatch(/ Neither period bears specially on your health\.$/);
+    // a plain domain (PLAIN_DOMAINS): the end date and an ordinary time, no period named
+    expect(t?.now?.text.text).toMatch(
+      /^Right now, until \d+ \w{3} \d{4}: an ordinary time for your health\. Nothing about this time leans it one way or the other\.$/,
+    );
     // the technical reason cites the domain's verse, for the chevron
     expect(t?.now?.reason?.text).toMatch(
       /^Antardasha of Venus within the mahadasha of Jupiter, .*: neither Venus nor Jupiter owns or occupies your lagna or is the Sun, .*\(BPHS 48\.2\)\.$/,
@@ -769,11 +771,16 @@ describe('R2 "When": the running periods come first', () => {
   });
 
   it('counts back from asOf, saying "ago" only when asOf is today', () => {
-    const before = rev('synthetic-a').timing.find((x) => x.domain === 'health')?.now?.text.text;
+    // only a domain not yet in PLAIN_DOMAINS says when the running periods began
+    const domain = rev('synthetic-a').timing.find(
+      (x) => !PLAIN_DOMAINS.includes(x.domain) && x.now,
+    )?.domain;
+    expect(domain).toBeDefined();
+    const before = rev('synthetic-a').timing.find((x) => x.domain === domain)?.now?.text.text;
     const today = build(reviewFacts('synthetic-a'), {
       ...reviewOptions('synthetic-a'),
       asOfIsToday: true,
-    }).timing.find((x) => x.domain === 'health')?.now?.text.text;
+    }).timing.find((x) => x.domain === domain)?.now?.text.text;
     expect(before).toMatch(/before 20 Oct 2026/);
     expect(today).not.toMatch(/before 20 Oct 2026/);
     expect(today).toMatch(/began 8 years ago and runs until .* began 4 months ago and runs until/);
