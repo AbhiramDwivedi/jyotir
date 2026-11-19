@@ -37,6 +37,12 @@ const ord = (n: number): string => {
 };
 
 /** Every yoga present in one time segment, in catalog order within each group. */
+/** The popular relief over kemadruma: the five grahas in a kendra from the Moon (the Moon's own sign counts). */
+export function reliefGrahas(view: FactsView): readonly Graha[] {
+  const moon = view.planet('Moon').sign;
+  return FIVE.filter((g) => KENDRA.includes(houseFrom(moon, view.planet(g).sign)));
+}
+
 export function detectYogas(view: FactsView): YogaFinding[] {
   const sign = (g: Graha): SignIndex => view.planet(g).sign;
   const lagna = view.lagnaSign();
@@ -143,7 +149,7 @@ export function detectYogas(view: FactsView): YogaFinding[] {
       ['Moon'],
       [...(routeMoon ? [KEMADRUMA_VIA.moon] : []), ...(routeLagna ? [KEMADRUMA_VIA.lagna] : [])],
     );
-    const kendra = FIVE.filter((g) => KENDRA.includes(houseFrom(moon, sign(g))));
+    const kendra = reliefGrahas(view);
     if (kendra.length > 0)
       push(
         'kemadruma-cancelled',

@@ -39,7 +39,10 @@
   "tests": [
     "V3/rules/personality.yoga.kemadruma-cancelled/positive-1",
     "V3/rules/personality.yoga.kemadruma-cancelled/negative-1",
-    "V3/rules/personality.yoga.kemadruma-cancelled/boundary-1"
+    "V3/rules/personality.yoga.kemadruma-cancelled/boundary-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/route2-positive-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/no-time-1",
+    "V3/rules/personality.yoga.kemadruma-cancelled/no-time-2"
   ],
   "review": {
     "status": "draft",

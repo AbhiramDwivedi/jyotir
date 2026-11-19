@@ -139,7 +139,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '12x MAR-00 insufficient | B=i L=i K=n N=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=n:1/0 yoga/lagna=i:0/0 bhava/moon=n:0/0 bhavesh/moon=c:2/0 karaka/moon=n:0/0 yoga/moon=n:0/0 bhava/D9=i:0/0 bhavesh/D9=i:0/0 karaka/D9=n:0/0 yoga/D9=n:0/0',
     ],
     personality: [
-      '7x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=i:0/1',
+      '7x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:0/1',
       '2x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',
       '3x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:3/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',
       '7x PER-00 insufficient | B=i L=i K=f Y=i | bhava/lagna=i:0/0 bhavesh/lagna=i:0/0 karaka/lagna=f:2/0 yoga/lagna=i:0/0 bhava/moon=f:1/0 bhavesh/moon=f:3/0 karaka/moon=n:0/0 yoga/moon=n:1/1',

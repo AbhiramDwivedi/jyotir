@@ -15,6 +15,7 @@ import type { FactsView, Insufficient, Rule } from '../types.js';
 import { isInsufficient } from '../types.js';
 import { moonMergesIntoLagna } from '../frames/dedupe.js';
 import { KEMADRUMA_VIA, yogaDefinition } from '../yogas/catalog.js';
+import { reliefGrahas } from '../yogas/detect.js';
 import type { YogaFinding, YogaId } from '../yogas/types.js';
 import { draftRef, frameMissing } from './common.js';
 import { matchOf } from './match.js';
@@ -102,6 +103,8 @@ const baseOf = (f: YogaFinding, base?: BaseGrahas): NonEmpty<BaseFact> => {
   return [first as BaseFact, ...rest];
 };
 
+const KEMADRUMA_ROUTE = 'yogas.kemadruma.route';
+
 /** Which route formed a kemadruma finding: 'moon', 'lagna' or 'both' (the text says which). */
 const kemadrumaRoute = (f: YogaFinding): string => {
   const moon = f.via.includes(KEMADRUMA_VIA.moon);
@@ -112,7 +115,7 @@ const kemadrumaRoute = (f: YogaFinding): string => {
 const factsOf = (f: YogaFinding): readonly FactRef[] => [
   { path: `yogas.${f.id}`, value: f.key },
   ...(f.id === 'kemadruma'
-    ? [{ path: 'yogas.kemadruma.route', value: kemadrumaRoute(f) } satisfies FactRef]
+    ? [{ path: KEMADRUMA_ROUTE, value: kemadrumaRoute(f) } satisfies FactRef]
     : []),
   ...f.grahas.map((g, i): FactRef => ({ path: `yogas.${f.id}.${g}`, value: f.houses[i] ?? 0 })),
 ];
@@ -143,6 +146,11 @@ export function yogaRule(o: YogaRuleOptions): Rule {
       const found = gated(facts, o.yoga, o.gate);
       if (!Array.isArray(found)) return found as Insufficient;
       if (o.lagnaRoute && found.length === 0) {
+        // No finding and no lagna: route 1 failed and route 2 cannot be checked. If the popular
+        // relief holds (a graha in a kendra from the Moon) the net reading is neutral whichever way
+        // route 2 would fall (kemadruma then cancelled, or not formed), so there is nothing to say
+        // and nothing to cancel. Only without the relief does the unknown route 2 matter.
+        if (reliefGrahas(facts).length > 0) return [];
         const missing = frameMissing(facts, 'lagna');
         if (missing) return missing;
       }
@@ -182,7 +190,18 @@ export function yogaCancelException(o: {
       if (isInsufficient(target) || target.length === 0) return target;
       return yogasOf(facts)
         .filter((f) => f.id === o.by)
-        .map((f): RuleMatch => matchOf(rule, frame, factsOf(f), baseOf(f)));
+        .map((f): RuleMatch =>
+          matchOf(
+            rule,
+            frame,
+            // The target's route fact reaches this rule's text args too.
+            [
+              ...factsOf(f),
+              ...target.flatMap((t) => t.facts.filter((x) => x.path === KEMADRUMA_ROUTE)),
+            ],
+            baseOf(f),
+          ),
+        );
     },
   };
   return rule;

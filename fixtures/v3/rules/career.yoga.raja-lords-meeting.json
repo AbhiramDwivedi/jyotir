@@ -168,6 +168,28 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/career.yoga.raja-lords-meeting/negative-39-sun-cut",
+      "kind": "negative",
+      "frame": "lagna",
+      "derivedFrom": "39.39 formed, cut by relevance (editorial): Aries lagna, Jupiter in Sagittarius (the 9th, its own sign) joined by the Sun, lord of the 5th (Leo), so the yoga is found. The 10th is Capricorn, lord Saturn (in Scorpio here). Neither Jupiter nor the Sun is the 10th lord or stands in Capricorn, and by graha drishti Jupiter reaches the 5th, 7th and 9th from Sagittarius (Aries, Gemini, Leo) and the Sun the 7th (Gemini), none of them Capricorn: touchesTenth fails, no match.",
+      "chart": {
+        "lagna": "Aries 1",
+        "planets": {
+          "Sun": "Sagittarius 20",
+          "Moon": "Taurus 20",
+          "Mars": "Aries 5",
+          "Mercury": "Virgo 12",
+          "Jupiter": "Sagittarius 10",
+          "Venus": "Libra 16",
+          "Saturn": "Scorpio 18",
+          "Rahu": "Libra 25"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
     }
   ]
 }

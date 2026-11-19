@@ -54,6 +54,57 @@
       "expect": {
         "matches": []
       }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/route2-positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "Route 2 only: Venus with the Moon in Aquarius fails the first route, but no graha but the Moon is in a kendra from the Libra lagna (Libra, Capricorn, Aries, Cancer), so kemadruma holds by BPHS 37.11, second half. Relief: from the Moon in Aquarius, Venus in Aquarius (1st), Mars in Leo (7th) and Mercury in Scorpio (10th) are kendras (Jupiter and Saturn in Gemini, the 5th, are not).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5",
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "modifies",
+            "grahas": ["Mars", "Mercury", "Moon", "Venus"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/no-time-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "No birth time, route 1 fails (Mercury in Capricorn, the 12th from the Moon), Mars in Leo is a kendra from the Moon: the net reading is neutral whether or not route 2 would form it, so the relief does not fire either.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma-cancelled/no-time-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "No birth time, route 1 fails (Mercury in Capricorn, Jupiter in Pisces) and no graha is in a kendra from the Moon (Mars Gemini, Venus Libra, Saturn Gemini): whether kemadruma forms depends on the unknown lagna, so insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null,
+        "set": {
+          "Mars": "Gemini 10",
+          "Venus": "Libra 5"
+        }
+      },
+      "expect": "insufficient"
     }
   ]
 }
