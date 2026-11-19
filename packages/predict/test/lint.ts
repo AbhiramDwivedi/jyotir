@@ -183,6 +183,132 @@ export function planetNameProblems(text: string): string[] {
 export const nowProblems = (text: string): string[] =>
   impactProblems(text.replace(/\b(mahadasha|antardasha)\b/gi, 'period'));
 
+/**
+ * Plain language (owner's feedback, 2026-11-18; STYLE.md section 6, docs/research/plain-language.md).
+ * The domains whose visible text has been rewritten to the plain standard. For these the checks
+ * below apply on top of the impact lint, and the When and Now lines lose their period names. A
+ * domain joins when its `rule.*`, `row.*` and `timing.<domain>.*` impacts are rewritten.
+ */
+export const PLAIN_DOMAINS: readonly string[] = ['marriage'];
+
+/**
+ * Stilted, translationese or vague words the audit found in the visible layer, each with a plain
+ * replacement in STYLE.md's "say this, not that" table. Case-insensitive.
+ */
+const STILTED: readonly (readonly [string, RegExp])[] = [
+  ['bears on', /\bbears?\b(?! arms)/i],
+  ['bearing', /\bbearing\b/i],
+  ['speaks well', /\bspeaks? (well|for|against|on)\b/i],
+  ['under strain', /\bunder strain\b/i],
+  ['governs', /\bgovern(s|ed|ing)?\b/i],
+  ['stretch', /\bstretch(es)?\b/i],
+  ['asks for more patience', /\basks? (for )?more patience\b/i],
+  ['counts as', /\bcounts? (as|for|against)\b/i],
+  ['read as', /\b(is|are|be) read as\b|\bread as\b/i],
+  [
+    'X matters',
+    /\b(marriage|money|children's|health|career|work|learning) matters\b|\bmatters of\b/i,
+  ],
+  ['taken together', /\btaken together\b/i],
+  ['settled reading', /\bsettled reading\b/i],
+  ['deciding ones', /\bdeciding\b/i],
+  ['signs (not zodiac)', /\bsigns?\b/i],
+  ['in your chart', /\bin your chart\b/i],
+  ['planet of', /\b(is the|one of the) planets? of\b/i],
+  ['falls under', /\bfalls? under\b/i],
+  ['which began', /\bwhich began\b/i],
+  ['X before <date>', /\b(years?|months?|days?) before \d/i],
+  ['the native', /\bthe native\b/i],
+];
+/** At most this many words in a visible sentence (GOV.UK and Plain English Campaign: 25). */
+export const PLAIN_MAX_SENTENCE_WORDS = 25;
+/** The visible paragraph's average sentence length (Plain English Campaign: 15 to 20). */
+export const PLAIN_MAX_AVERAGE_WORDS = 20;
+/** "tend(s) to" in one entry's impact (one branch as rendered), and in one domain's visible text. */
+export const PLAIN_MAX_TEND_PER_ENTRY = 1;
+export const PLAIN_MAX_TEND_PER_DOMAIN = 3;
+/** A three-word sentence opening shared by more than this many visible sentences of one domain. */
+export const PLAIN_MAX_SAME_OPENING = 3;
+/** A plain When or Now line, in words: the dates, what the time is like, what helps. */
+export const PLAIN_WHEN_MIN_WORDS = 15;
+export const PLAIN_WHEN_MAX_WORDS = 40;
+
+const TEND = /\btend(s|ed)? to\b/gi;
+export const tendCount = (text: string): number => (text.match(TEND) ?? []).length;
+
+/** The plain lint for one impact (any kind): the impact lint, stilted words, sentence length. */
+export function plainProblems(text: string): string[] {
+  const p = impactProblems(text);
+  for (const [name, re] of STILTED) {
+    const m = re.exec(text);
+    if (m) p.push(`stilted "${m[0]}" (${name})`);
+  }
+  for (const s of sentences(text)) {
+    const n = wordCount(s);
+    if (n > PLAIN_MAX_SENTENCE_WORDS) p.push(`plain sentence over 25 (${String(n)} words): "${s}"`);
+  }
+  const t = tendCount(text);
+  if (t > PLAIN_MAX_TEND_PER_ENTRY) p.push(`"tends to" ${String(t)} times`);
+  return p;
+}
+
+/**
+ * The words of the timing machinery: the visible When and Now lines say none of them (owner's
+ * feedback, 2026-11-18). Period and planet names live behind the chevron.
+ */
+const TIMING_TERMS =
+  /\b(mahadasha|antardasha|dasha|sub-?period|period of|lord|lords|ruler|rules|ruled|house|houses|karaka|functional|planets?|transit)\b/i;
+
+/** The plain lint for a visible When or Now line. */
+export function plainTimingProblems(text: string): string[] {
+  const p = plainProblems(text);
+  const t = TIMING_TERMS.exec(text);
+  if (t) p.push(`timing term "${t[0]}"`);
+  p.push(...planetNameProblems(text));
+  const n = wordCount(text);
+  if (n < PLAIN_WHEN_MIN_WORDS || n > PLAIN_WHEN_MAX_WORDS)
+    p.push(
+      `plain When line of ${String(n)} words, outside ${String(PLAIN_WHEN_MIN_WORDS)}-${String(PLAIN_WHEN_MAX_WORDS)}`,
+    );
+  return p;
+}
+
+const opening = (s: string): string =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z' ]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 3)
+    .join(' ');
+
+/**
+ * The plain checks over one domain's whole visible text on one chart (paragraph, Now and When
+ * lines): repeated openings, "tends to" overall, and the average sentence length of `paragraph`.
+ */
+export function plainDomainProblems(paragraph: string, lines: readonly string[]): string[] {
+  const p: string[] = [];
+  const all = [...sentences(paragraph), ...lines.flatMap(sentences)];
+  const seen = new Map<string, number>();
+  for (const s of all) {
+    const o = opening(s);
+    if (o.split(' ').length === 3) seen.set(o, (seen.get(o) ?? 0) + 1);
+  }
+  for (const [o, n] of seen)
+    if (n > PLAIN_MAX_SAME_OPENING) p.push(`opening "${o}" on ${String(n)} sentences`);
+  const t = tendCount([paragraph, ...lines].join(' '));
+  if (t > PLAIN_MAX_TEND_PER_DOMAIN) p.push(`"tends to" ${String(t)} times in the domain`);
+  const ps = sentences(paragraph);
+  if (ps.length > 0) {
+    const avg = wordCount(paragraph) / ps.length;
+    if (avg > PLAIN_MAX_AVERAGE_WORDS)
+      p.push(
+        `average sentence of ${avg.toFixed(1)} words, over ${String(PLAIN_MAX_AVERAGE_WORDS)}`,
+      );
+  }
+  return p;
+}
+
 /** A plain When line: the impact lint with the period words allowed, and its length. */
 export function whenProblems(text: string): string[] {
   const p = nowProblems(text);

@@ -339,20 +339,20 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 ## Marriage: Some real support, some strain
 
-What this means for you: Your married life has a quiet strength that tends to show more as the years go on. Good sense and good faith tend to guide the home, and you tend to trust each other. One of you may push hard for your own way, and the other may feel unheard. Naming the problem early and dealing with it as a pair tends to help. Busy days may crowd out tenderness and time for each other. Unhurried time together tends to bring it back. Your chart holds both kinds of sign for marriage, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Leaning on what is good between you in the harder spells tends to help.
+What this means for you: Your married life has a quiet strength that shows more as the years go on. Good sense and good faith usually guide the home, and you trust each other. One of you may push hard for your own way, and the other may feel unheard. Naming the problem early and dealing with it as a pair helps. Busy days may crowd out tenderness and time for each other. Unhurried time together brings it back. Your chart has points on both sides for marriage, and neither cancels the other. Which side you feel more depends on the time of life you are in, and the dates below show which is which. In the harder times, lean on what is good between you.
 
 When:
-- Now: the mahadasha of Ketu, which began 7 years before 1 Jan 1880 and runs until 31 May 1880. Within it, the antardasha of Mercury began 7 months before 1 Jan 1880 and runs until 31 May 1880. The antardasha is the one that bears on marriage matters. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 1879 to 1900 (current): the antardasha of Mercury within the mahadasha of Ketu. The later part falls under Venus. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 1900 to 1904: an ordinary time for marriage matters, with nothing special either way.
-- 1904 to 1906: the antardasha of Mercury within the mahadasha of the Sun. The later part falls under Venus. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
+- Right now, until 31 May 1880: a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.
+- 1879 to 1900 (now): a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
+- 1900 to 1904: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1904 to 1906: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
 
 ▸ All periods and their reasons
 Earlier periods:
-- 1861 to 1874: the mahadasha of Mercury. The later part falls under Venus. Mercury governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 1874 to 1879: an ordinary time for marriage matters, with nothing special either way.
+- 1861 to 1874: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
+- 1874 to 1879: an ordinary time for married life. Nothing about this time pushes it one way or the other.
 
-- 1906 to 1910: an ordinary time for marriage matters, with nothing special either way.
+- 1906 to 1910: an ordinary time for married life. Nothing about this time pushes it one way or the other.
 
 The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, from the start of your life to thirty years after 1880. Parashara reads matters of marriage as more active in them (BPHS 48.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.
 - Mahadasha of Mercury, 1861 to 1873: a period in which marriage matters are read as asking more patience. Mercury rules your seventh house and sits in your second house. For your rising sign it is a functional malefic: a natural benefic, it rules angles, your fourth and seventh houses, and Parashara says a benefic ruling an angle does not give good results. Against it: its role as a functional malefic; its place in your second house, one of the houses Parashara calls cruel; the company of The Sun, ruler of your sixth house and Venus, ruler of your third and eighth houses; and its overall strength, below the minimum the classical texts set for it, which Parashara counts as a weakness of the seventh lord (BPHS 18.5). Parashara also asks for care in marriage matters in the period of the seventh lord (BPHS 48.5).
@@ -543,4 +543,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your sixth house: BPHS 24.126
 - The ruler of your twelfth house in your sixth house: BPHS 24.138
 
-Content en@0.4.1-r16; as of 1880-01-01.
+Content en@0.4.1-r17; as of 1880-01-01.

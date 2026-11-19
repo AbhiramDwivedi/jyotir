@@ -318,28 +318,28 @@ Your Moon is in your lagna sign, so the readings from the lagna and from the Moo
 
 ## Marriage: Some real support, some strain
 
-What this means for you: Affection comes easily to you, and you tend to bring warmth and charm to a partnership. Shared pleasures, such as music, good food or a well-kept home, tend to draw you closer. Married life may ask for more patience and support from both of you. Kindness in small daily things tends to steady it. This may show more as the years go on, and steady care tends to help. Your chart holds both kinds of sign for marriage, and neither cancels the other. Which side you feel more depends on the stretch of life you are in, and the times below show which is which. Leaning on what is good between you in the harder spells tends to help.
+What this means for you: Affection comes easily to you, and you bring warmth and charm to a partnership. Shared pleasures, such as music, good food or a well-kept home, often draw you closer. Married life may need more patience and support from both of you. Kindness in small daily things helps steady it. This may show more as the years go on, and steady care makes a difference. Your chart has points on both sides for marriage, and neither cancels the other. Which side you feel more depends on the time of life you are in, and the dates below show which is which. In the harder times, lean on what is good between you.
 
 When:
-- Now: the mahadasha of Ketu, which began 5 years before 1 Jan 1910 and runs until 17 Jan 1912. Within it, the antardasha of Saturn began 20 days before 1 Jan 1910 and runs until 20 Jan 1911. The antardasha is the one that bears on marriage matters. Saturn governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 20 Jan 1911 to 17 Jan 1912: an ordinary time for marriage matters, with nothing special either way.
-- 1912 to 1932: the mahadasha of Venus. Venus is the planet of affection and married life. A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.
-- 1924 to 1928 (inside the stretch above): the antardasha of Saturn within the mahadasha of Venus. Saturn governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 1932 to 1934: an ordinary time for marriage matters, with nothing special either way.
-- 1934 to 1935: the antardasha of Saturn within the mahadasha of the Sun. Saturn governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
+- Right now, until 20 Jan 1911: a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.
+- 20 Jan 1911 to 17 Jan 1912: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1912 to 1932: a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.
+- 1924 to 1928 (part of the time above): a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
+- 1932 to 1934: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1934 to 1935: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
 
 ▸ All periods and their reasons
 Earlier periods:
-- 1889 to 1891: an ordinary time for marriage matters, with nothing special either way.
-- 1891 to 1894: the antardasha of Venus within the mahadasha of Mercury. Venus is the planet of affection and married life. A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.
-- 1894 to 1902: an ordinary time for marriage matters, with nothing special either way.
-- 1902 to 1905: the antardasha of Saturn within the mahadasha of Mercury. Saturn governs partnership and marriage in your chart. A stretch that asks for more patience in marriage matters: plans may move slowly, and plain talk and steady care tend to help.
-- 1905 to 1906: the antardasha of Venus within the mahadasha of Ketu. Venus is the planet of affection and married life. A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.
-- 1906 to 1909: an ordinary time for marriage matters, with nothing special either way.
+- 1889 to 1891: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1891 to 1894: a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.
+- 1894 to 1902: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1902 to 1905: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
+- 1905 to 1906: a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.
+- 1906 to 1909: an ordinary time for married life. Nothing about this time pushes it one way or the other.
 
-- 1935 to 1937: an ordinary time for marriage matters, with nothing special either way.
-- 1937 to 1938: the antardasha of Venus within the mahadasha of the Sun. Venus is the planet of affection and married life. A stretch with both support and strain for marriage matters: easier spells and harder ones may come in turns, and steady care through both tends to help.
-- 1938 to 1940: an ordinary time for marriage matters, with nothing special either way.
+- 1935 to 1937: an ordinary time for married life. Nothing about this time pushes it one way or the other.
+- 1937 to 1938: a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.
+- 1938 to 1940: an ordinary time for married life. Nothing about this time pushes it one way or the other.
 
 The periods below are those whose ruling planet owns or occupies your seventh house, or is Venus, from the start of your life to thirty years after 1910. Parashara reads matters of marriage as more active in them (BPHS 48.1). How a period reads depends on its ruler's role for your rising sign, which Parashara sets by the houses it rules (BPHS 34.2). These are periods, not dates of events.
 - Antardasha of Venus within the mahadasha of Mercury, 1891 to 1894: a period in which marriage matters are read as both supported and asking more patience. Venus is the karaka of marriage and sits in your fourth house. For your rising sign it is a functional malefic: it rules your fourth and eleventh houses, and Parashara holds the rulers of the third, sixth and eleventh to give difficult results. In its favour: its place in your fourth house, a kendra. Against it: its role as a functional malefic and the company of Mercury, ruler of your third and twelfth houses.
@@ -523,4 +523,4 @@ What the classical texts say of each placement in your chart, one at a time. The
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your fourth house: BPHS 24.136
 
-Content en@0.4.1-r16; as of 1910-01-01.
+Content en@0.4.1-r17; as of 1910-01-01.
