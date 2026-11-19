@@ -42,6 +42,11 @@ At the time you gave: favourable. At another time within your birth-time range: 
 #### Lord of the Moon sign, read as a second lagna: Challenging
 - Ketu shares a sign with Saturn, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1).
 
+#### Combinations, read as a second lagna: Depends on your exact birth time
+At the time you gave: no deciding finding. At another time within your birth-time range: challenging.
+- At another time within your birth-time range, no planet other than the Moon stands in an angle from your lagna (the first, fourth, seventh or tenth house). Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37).
+- At another time within your birth-time range, the Moon stands without a planet beside it, but a planet stands in an angle from the Moon. Popular tradition takes this as relief from Kemadruma, though Parashara states none (BPHS chapter 37), so the difficulty no longer counts here but is not a strength either.
+
 ## Career and standing: Good and hard times mixed
 The overall picture here could be different if your birth time is off by a little, so take it with some caution.
 One part of this reading changes if your birth time is off by a few minutes, so take it with some caution.
@@ -646,4 +651,4 @@ Depending on your exact birth time, some placements would read differently, so t
 - Venus in Taurus: Brihat Jataka 18.14
 - Saturn in Pisces: Brihat Jataka 18.19
 
-Content en@0.4.1-r20; as of 2026-10-20.
+Content en@0.4.1-r21; as of 2026-10-20.

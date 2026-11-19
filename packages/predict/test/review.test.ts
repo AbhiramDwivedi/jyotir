@@ -443,6 +443,7 @@ const args = (over: Partial<Record<string, string>>): Args => ({
   bj: 'first',
   hasBridge: 'no',
   bridge: '',
+  route: 'none',
   how: 'joins',
   nature: 'natural',
   companion: 'Saturn',

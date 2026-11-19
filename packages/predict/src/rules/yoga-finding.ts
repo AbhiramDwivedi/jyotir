@@ -14,7 +14,7 @@ import type { BaseFact, Domain, FactRef, Graha, NonEmpty, RuleMatch } from '@jyo
 import type { FactsView, Insufficient, Rule } from '../types.js';
 import { isInsufficient } from '../types.js';
 import { moonMergesIntoLagna } from '../frames/dedupe.js';
-import { yogaDefinition } from '../yogas/catalog.js';
+import { KEMADRUMA_VIA, yogaDefinition } from '../yogas/catalog.js';
 import type { YogaFinding, YogaId } from '../yogas/types.js';
 import { draftRef, frameMissing } from './common.js';
 import { matchOf } from './match.js';
@@ -31,6 +31,12 @@ import { classicalNeechaBhanga, strongYogaGraha, yogasOf } from './yogas.js';
  */
 export type YogaGate = 'strong' | 'sound' | 'flanks';
 
+/** The grahas that are a rule's base facts, when not every graha the finding names. */
+export type BaseGrahas = (f: YogaFinding) => readonly Graha[];
+
+/** The finding's grahas without the Moon: the pivot the yoga is read from, not a forming graha. */
+export const withoutMoon: BaseGrahas = (f) => f.grahas.filter((g) => g !== 'Moon');
+
 export interface YogaRuleOptions {
   /** `<domain>.yoga.<slug>`. */
   readonly id: string;
@@ -41,6 +47,13 @@ export interface YogaRuleOptions {
   readonly text: 'BPHS' | 'PD';
   readonly locator: string;
   readonly gate?: YogaGate;
+  /** Base facts when they are not every graha of the finding (the gate still reads all of them). */
+  readonly base?: BaseGrahas;
+  /**
+   * The yoga has a second formation route that reads the lagna (kemadruma, BPHS 37.11-12): with
+   * no finding and no lagna the rule cannot rule it out, so it says TIME_UNKNOWN.
+   */
+  readonly lagnaRoute?: boolean;
 }
 
 const sound = (view: FactsView, g: Graha): boolean => {
@@ -82,14 +95,25 @@ function gated(
   return unknown ?? kept;
 }
 
-const baseOf = (f: YogaFinding): NonEmpty<BaseFact> => {
-  const gs: readonly Graha[] = f.grahas.length > 0 ? f.grahas : ['Moon'];
+const baseOf = (f: YogaFinding, base?: BaseGrahas): NonEmpty<BaseFact> => {
+  const named = base === undefined ? f.grahas : base(f);
+  const gs: readonly Graha[] = named.length > 0 ? named : ['Moon'];
   const [first, ...rest] = gs.map((g): BaseFact => ({ graha: g, varga: 'D1' }));
   return [first as BaseFact, ...rest];
 };
 
+/** Which route formed a kemadruma finding: 'moon', 'lagna' or 'both' (the text says which). */
+const kemadrumaRoute = (f: YogaFinding): string => {
+  const moon = f.via.includes(KEMADRUMA_VIA.moon);
+  const lagna = f.via.includes(KEMADRUMA_VIA.lagna);
+  return moon && lagna ? 'both' : lagna ? 'lagna' : 'moon';
+};
+
 const factsOf = (f: YogaFinding): readonly FactRef[] => [
   { path: `yogas.${f.id}`, value: f.key },
+  ...(f.id === 'kemadruma'
+    ? [{ path: 'yogas.kemadruma.route', value: kemadrumaRoute(f) } satisfies FactRef]
+    : []),
   ...f.grahas.map((g, i): FactRef => ({ path: `yogas.${f.id}.${g}`, value: f.houses[i] ?? 0 })),
 ];
 
@@ -118,8 +142,12 @@ export function yogaRule(o: YogaRuleOptions): Rule {
       }
       const found = gated(facts, o.yoga, o.gate);
       if (!Array.isArray(found)) return found as Insufficient;
+      if (o.lagnaRoute && found.length === 0) {
+        const missing = frameMissing(facts, 'lagna');
+        if (missing) return missing;
+      }
       return (found as readonly YogaFinding[]).map((f) =>
-        matchOf(rule, frame, factsOf(f), baseOf(f)),
+        matchOf(rule, frame, factsOf(f), baseOf(f, o.base)),
       );
     },
   };

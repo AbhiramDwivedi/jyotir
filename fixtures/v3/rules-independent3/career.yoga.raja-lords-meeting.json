@@ -155,9 +155,7 @@
             "varga": "D1"
           }
         ]
-      },
-      "expectedFailure": true,
-      "finding": "F07"
+      }
     }
   ]
 }

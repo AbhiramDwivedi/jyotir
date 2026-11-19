@@ -474,7 +474,7 @@
     },
     {
       "id": "rule.personality.yoga.kemadruma@1",
-      "text": "No planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it. Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37).",
+      "text": "{route, select, lagna {No planet other than the Moon stands in an angle from your lagna (the first, fourth, seventh or tenth house).} both {No planet other than the Sun stands in the second or twelfth house from your Moon, or with it, and no planet other than the Moon stands in an angle from your lagna.} other {No planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it.}} Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37).",
       "impact": "You may feel more on your own than the people around you, and you may keep your moods to yourself. Friendships and a few steady routines help, and it is worth asking for help sooner.",
       "status": "draft",
       "sourceRefs": ["rule:personality.yoga.kemadruma@1", "verse:BPHS 37.11-12"]

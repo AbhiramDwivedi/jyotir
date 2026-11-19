@@ -532,4 +532,4 @@ What the classical texts say about each placement, one at a time. These single p
 - The ruler of your eleventh house in your fourth house: BPHS 24.124
 - The ruler of your twelfth house in your fourth house: BPHS 24.136
 
-Content en@0.4.1-r20; as of 1910-01-01.
+Content en@0.4.1-r21; as of 1910-01-01.

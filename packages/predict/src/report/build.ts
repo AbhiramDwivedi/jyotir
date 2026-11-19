@@ -389,6 +389,12 @@ export function companionOf(m: RuleMatch): Graha | undefined {
 const namesCompanion = (cat: Catalog, ruleKey: string): boolean =>
   cat.entries.get(`rule.${ruleKey}`)?.text.includes('{companionNature,') ?? false;
 
+/** The route of a kemadruma finding: 'moon' (BPHS 37.11), 'lagna' (the second half) or 'both'. */
+function kemadrumaRoute(m: RuleMatch): string {
+  const route = m.facts.find((f) => f.path === 'yogas.kemadruma.route')?.value;
+  return typeof route === 'string' ? route : 'none';
+}
+
 /**
  * ICU arguments for a rule line, read from the match itself (and from the
  * chart, for the BPHS 3.11 nature reason). Select arguments are raw keys
@@ -457,6 +463,8 @@ export function matchArgs(m: RuleMatch, gender: string, view?: FactsView, and = 
     bj: 'first',
     hasBridge: 'no',
     bridge: '',
+    // Which formation route a kemadruma finding took (fact `yogas.kemadruma.route`).
+    route: kemadrumaRoute(m),
   };
 }
 

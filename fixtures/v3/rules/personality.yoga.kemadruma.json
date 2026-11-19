@@ -64,7 +64,24 @@
       "id": "V3/rules/personality.yoga.kemadruma/boundary-2",
       "kind": "boundary",
       "frame": "moon",
-      "derivedFrom": "A planet with the Moon (Venus in Aquarius) prevents it, as the catalog reads the verse.",
+      "derivedFrom": "A planet with the Moon (Venus in Aquarius) prevents the first route, as the catalog reads the verse; Mercury in Cancer, a kendra from the Libra lagna, prevents the second.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Cancer 5",
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/route2-positive-1",
+      "kind": "positive",
+      "frame": "moon",
+      "derivedFrom": "BPHS 37.11, second half: Venus stands with the Moon in Aquarius, so the first route fails, but no graha but the Moon is in Libra, Capricorn, Aries or Cancer, the kendras from the Libra lagna (Sun Sagittarius, Mars Leo, Mercury Scorpio, Jupiter and Saturn Gemini).",
       "chart": {
         "base": "libra",
         "set": {
@@ -74,7 +91,89 @@
         }
       },
       "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/route2-negative-1",
+      "kind": "negative",
+      "frame": "moon",
+      "derivedFrom": "Neither route: Venus with the Moon blocks the first, and the Sun in Capricorn, a kendra from the Libra lagna, blocks the second (the verse excepts only the Moon there).",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5",
+          "Sun": "Capricorn 10",
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
         "matches": []
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/route2-boundary-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Rahu in a lagna kendra (Aries) does not block the second route: the nodes are not counted. Venus with the Moon blocks the first route.",
+      "chart": {
+        "base": "libra",
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5",
+          "Rahu": "Aries 10",
+          "Venus": "Aquarius 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
+      }
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/no-time-1",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Without the birth time the first route fails (Mercury in Capricorn, the 12th from the Moon) and the second cannot be checked, as it needs the lagna kendras: insufficient.",
+      "chart": {
+        "base": "libra",
+        "lagna": null
+      },
+      "expect": "insufficient"
+    },
+    {
+      "id": "V3/rules/personality.yoga.kemadruma/no-time-2",
+      "kind": "boundary",
+      "frame": "moon",
+      "derivedFrom": "Without the birth time the first route alone already forms it (nothing but the Sun in the 1st, 2nd or 12th from the Moon): the answer does not need the lagna.",
+      "chart": {
+        "base": "libra",
+        "lagna": null,
+        "set": {
+          "Jupiter": "Gemini 10",
+          "Mercury": "Scorpio 5"
+        }
+      },
+      "expect": {
+        "matches": [
+          {
+            "direction": "afflicts",
+            "grahas": ["Moon"],
+            "varga": "D1"
+          }
+        ]
       }
     },
     {

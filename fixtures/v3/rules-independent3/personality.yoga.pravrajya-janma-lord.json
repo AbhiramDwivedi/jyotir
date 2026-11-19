@@ -30,9 +30,7 @@
             "varga": "D1"
           }
         ]
-      },
-      "expectedFailure": true,
-      "finding": "F08"
+      }
     },
     {
       "id": "V3/rules-independent3/personality.yoga.pravrajya-janma-lord/negative-1",

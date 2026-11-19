@@ -616,4 +616,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Saturn rules your seventh house, or the seventh house of your navamsa: BPHS 80.24
 - Only benefics in your seventh house: BPHS 80.19
 
-Content en@0.4.1-r20; as of 1940-01-01.
+Content en@0.4.1-r21; as of 1940-01-01.

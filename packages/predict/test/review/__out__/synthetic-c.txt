@@ -27,7 +27,8 @@ The findings counted from the lagna need the birth time, so they are not shown.
 - Saturn shares a sign with Venus, lord of your Moon sign. Parashara reads the lord in a malefic's company as taking away some bodily comfort (BPHS 12.1). (already outweighed by the finding above)
 - Venus, lord of your Moon sign, is debilitated. Parashara links this with a tendency to minor ailments (BPHS 12.2); it is a tendency, not a diagnosis. (outweighed by the cancellation of Venus's debilitation)
 
-#### Combinations, read as a second lagna: Counted elsewhere
+#### Combinations, read as a second lagna: Depends on your exact birth time
+At the time you gave: counted elsewhere. At another time within your birth-time range: not enough data.
 - Depending on your exact birth time, the Moon stands without a planet beside it, but a planet stands in an angle from the Moon. Popular tradition takes this as relief from Kemadruma, though Parashara states none (BPHS chapter 37), so the difficulty no longer counts here but is not a strength either.
 - Depending on your exact birth time, no planet other than the Sun stands in the second or twelfth house from your Moon, and none stands with it. Parashara calls this Kemadruma and links it to feeling alone and to struggling for means (BPHS chapter 37). (outweighed by the relief of an unsupported Moon by a planet in an angle from it)
 - Venus also rules your Moon sign, so it is read under "Lord of the Moon sign, read as a second lagna" and not counted again here.
@@ -279,4 +280,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r20; as of 2026-10-20.
+Content en@0.4.1-r21; as of 2026-10-20.

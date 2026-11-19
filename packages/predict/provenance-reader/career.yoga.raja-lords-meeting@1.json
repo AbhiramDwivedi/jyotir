@@ -40,9 +40,19 @@
       },
       "verseSa": "सुतेशे धर्मनाथेन युते लग्नेश्वरेण वा । लग्ने सुखेऽथवा माने स्थिते जातो नृपो भवेत् ॥",
       "translationShownEn": "The lord of the 5th joined with the lord of the 9th or with the lagna lord, standing in the lagna, the 4th or the 10th: one becomes a king."
+    },
+    {
+      "text": "Brihat Parashara Hora Shastra",
+      "locator": {
+        "scheme": "etext:sanskrit/raw_etexts@1ee0342b",
+        "chapter": 39,
+        "verse": "39"
+      },
+      "verseSa": "धर्मस्थाने स्थिते जीवे स्वगृहे भृगुसंयुते । पञ्चमाधिपयुक्ते वा जातश्चेदिह राजभाक् ॥",
+      "translationShownEn": "Jupiter in the 9th house in its own sign, joined with Venus or with the lord of the 5th: here one shares in rulership."
     }
   ],
-  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, and reads them as a rise to authority and wide renown.",
+  "noteEn": "Parashara describes several meetings of the lords of the lagna, the fourth, fifth, ninth and tenth houses, among them Jupiter at home in the ninth with the lord of the fifth, and reads them as a rise to authority and wide renown.",
   "review": {
     "status": "draft"
   }

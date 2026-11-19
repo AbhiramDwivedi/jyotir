@@ -88,6 +88,7 @@ const RULE_ARGS = [
   'bj',
   'hasBridge',
   'bridge',
+  'route',
 ];
 const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^row\./, ['gender', 'clauses']],
@@ -219,6 +220,7 @@ const SAMPLE_RULE_ARGS = {
   bj: 'first',
   hasBridge: 'yes',
   bridge: 'lord of your lagna in its own sign',
+  route: 'moon',
 };
 /** The longest clause list a summary can carry (every input on some side). */
 const SAMPLE_CLAUSES =
@@ -493,7 +495,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r20');
+    expect(cat.contentVersion).toBe('en@0.4.1-r21');
   });
 });
 
