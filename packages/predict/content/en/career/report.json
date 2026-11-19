@@ -69,8 +69,8 @@
     },
     {
       "id": "timing.career.quiet",
-      "text": "{start} to {end}: no period listed here bears specially on work and standing.",
-      "impact": "{start} to {end}{current, select, yes { (current)} other {}}: an ordinary time for work and standing, with nothing special either way.",
+      "text": "{start} to {end}: no period listed here affects work and standing in particular.",
+      "impact": "{start} to {end}{current, select, yes { (now)} other {}}: an ordinary time for your work. Nothing about this time pushes it one way or the other.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
@@ -80,7 +80,7 @@
     {
       "id": "timing.career.window",
       "text": "{level, select, MD {Mahadasha} other {Antardasha}} of {lord}{parent, select, none {} other { within the mahadasha of {parentName}}}, {single, select, yes {in {start}} other {{start} to {end}}}: a period in which work and standing are read as {direction, select, supports {more supported} afflicts {asking more patience} other {both supported and asking more patience}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}.",
-      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (current, inside the stretch above)} other { (current)}}} other {{within, select, yes { (inside the stretch above)} other {}}}}: {level, select, MD {the mahadasha of {lord}} other {{sameParent, select, yes {the antardasha of {lord} within its own mahadasha} other {the antardasha of {lord} within the mahadasha of {parentName}}}}}.{more, select, yes { The later part falls under {others}.} other {}} {role, select, owns {{Lord} governs work and public standing in your chart{karakaToo, select, yes {, and is also one of the planets of work} other {}}} occupies {{Lord} sits where your chart speaks of work and public standing{karakaToo, select, yes {, and is also one of the planets of work} other {}}} other {{Lord} is one of the planets of work, and stands for {grahaKey, select, Sun {authority and public standing} Mercury {skill and trade} Jupiter {counsel and learned work} other {steady labour and service}}}}. {direction, select, supports {A supportive stretch for work and standing: effort tends to be noticed, and progress comes more readily.} afflicts {A stretch that asks for more patience in work and standing: progress may be slower or harder won, and careful, steady work tends to carry you through.} other {A stretch with both support and strain for work and standing: some efforts tend to go well while others ask more, so pacing yourself helps.}}{approx, select, yes { The years are approximate.} other {}}",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes {{within, select, yes { (now, part of the time above)} other { (now)}}} other {{within, select, yes { (part of the time above)} other {}}}}: {direction, select, supports {a good time for your work. Your effort is more likely to be noticed, and a step up may come more easily.} afflicts {a slower, harder time for your work. Progress may take longer than you hope, so keep doing careful, steady work.} other {a time of ups and downs at work. Some efforts go well while others take more out of you, so pace yourself.}}{approx, select, yes { The years are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
@@ -137,14 +137,14 @@
     {
       "id": "timing.career.none",
       "text": "No periods for work are read without the birth time: the tenth house and its lord are counted from the lagna.",
-      "impact": "Times for work need your birth time, so none are listed.",
+      "impact": "The good and hard times for your work can only be found from your birth time, so none are shown here.",
       "status": "draft",
       "sourceRefs": ["rule:career.bhava.dasha-of-10th-lord-or-occupant@1"]
     },
     {
       "id": "timing.career.empty",
       "text": "No period ruled by the lord of your tenth house, a planet in it, or one of the four karakas of work falls within the thirty years from {from}.",
-      "impact": "No stretch in the thirty years from {from} stands out for work and standing.",
+      "impact": "No time in the thirty years from {from} stands out for your work, either as easier or as harder.",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",
@@ -154,7 +154,7 @@
     {
       "id": "timing.career.now",
       "text": "{same, select, yes {Antardasha of {ad} within its own mahadasha} other {Antardasha of {ad} within the mahadasha of {md}}}, {single, select, yes {in {start}} other {{start} to {end}}}{approx, select, yes { (the years are approximate, because your birth time is not exact)} other {}}: {same, select, yes {{Ad} neither owns nor occupies your tenth house and is not one of the four karakas of work} other {neither {ad} nor {md} owns or occupies your tenth house or is one of the four karakas of work}}, so Parashara does not read matters of work as especially active in it (BPHS 48.6).",
-      "impact": "Now: the mahadasha of {md}, which began {mdSince} and runs until {mdEnd}. Within it, the antardasha of {ad} began {adSince} and runs until {adEnd}. {reading, select, none {Neither period bears specially on work and standing.} MD {The mahadasha is the one that bears on work and standing. {role, select, owns {{Lord} governs work and public standing in your chart{karakaToo, select, yes {, and is also one of the planets of work} other {}}} occupies {{Lord} sits where your chart speaks of work and public standing{karakaToo, select, yes {, and is also one of the planets of work} other {}}} other {{Lord} is one of the planets of work, and stands for {grahaKey, select, Sun {authority and public standing} Mercury {skill and trade} Jupiter {counsel and learned work} other {steady labour and service}}}}. {direction, select, supports {A supportive stretch for work and standing: effort tends to be noticed, and progress comes more readily.} afflicts {A stretch that asks for more patience in work and standing: progress may be slower or harder won, and careful, steady work tends to carry you through.} other {A stretch with both support and strain for work and standing: some efforts tend to go well while others ask more, so pacing yourself helps.}}} other {The antardasha is the one that bears on work and standing. {role, select, owns {{Lord} governs work and public standing in your chart{karakaToo, select, yes {, and is also one of the planets of work} other {}}} occupies {{Lord} sits where your chart speaks of work and public standing{karakaToo, select, yes {, and is also one of the planets of work} other {}}} other {{Lord} is one of the planets of work, and stands for {grahaKey, select, Sun {authority and public standing} Mercury {skill and trade} Jupiter {counsel and learned work} other {steady labour and service}}}}. {direction, select, supports {A supportive stretch for work and standing: effort tends to be noticed, and progress comes more readily.} afflicts {A stretch that asks for more patience in work and standing: progress may be slower or harder won, and careful, steady work tends to carry you through.} other {A stretch with both support and strain for work and standing: some efforts tend to go well while others ask more, so pacing yourself helps.}}}}{approx, select, yes { The dates are approximate.} other {}}",
+      "impact": "Right now, until {until}: {reading, select, none {an ordinary time for your work.{within, select, supports {} afflicts {} mixed {} other { Nothing about this time pushes it one way or the other.}}} other {{direction, select, supports {a good time for your work.{within, select, supports {} afflicts {} mixed {} other { Your effort is more likely to be noticed now, and a step up may come more easily.}}} afflicts {a slower, harder time for your work.{within, select, supports {} afflicts {} mixed {} other { Progress may take longer than you hope, so keep doing careful, steady work.}}} other {a time of ups and downs at work.{within, select, supports {} afflicts {} mixed {} other { Some efforts go well while others take more out of you, so pace yourself.}}}}}}{within, select, supports { It is part of a longer good time for your work that lasts to {withinEnd}.} afflicts { It is part of a longer, harder time for your work that lasts to {withinEnd}.} mixed { It is part of a longer time of ups and downs at work that lasts to {withinEnd}.} other {}}{approx, select, yes { The dates are approximate.} other {}}",
       "status": "draft",
       "sourceRefs": [
         "rule:career.bhava.dasha-of-10th-lord-or-occupant@1",

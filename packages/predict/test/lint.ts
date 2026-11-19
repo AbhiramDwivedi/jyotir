@@ -196,6 +196,7 @@ export const PLAIN_DOMAINS: readonly string[] = [
   'wealth',
   'health',
   'personality',
+  'career',
 ];
 
 /**
