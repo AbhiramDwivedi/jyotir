@@ -1747,22 +1747,25 @@ const DISAGREES: Readonly<Record<DescriptiveLean['direction'], readonly DomainSt
 };
 
 /**
- * ADR 0033: a reading never stands flat against its domain's verdict. For each domain whose
- * verdict (at the stated instant) the reading's direction disagrees with, one line saying the
- * domain reading weighs more of the chart and takes precedence (decision-tables section 4: only
- * the decision table combines the evidence, and one placement is one input to it).
+ * ADR 0033: a reading never stands flat against its domain's verdict. When the reading's
+ * direction disagrees with one or more domains' verdicts (at the stated instant), one line saying
+ * the overall reading takes precedence, naming the domain when there is only one (decision-tables
+ * section 4: only the decision table combines the evidence, and one placement is one input to it).
  */
 function precedenceLines(
   cat: Catalog,
   e: DescriptiveEntry,
   verdicts: ReadonlyMap<Domain, DomainState>,
 ): readonly Text[] {
-  return (e.domains ?? []).flatMap((l) => {
+  const against = (e.domains ?? []).filter((l) => {
     const state = verdicts.get(l.domain);
-    return state !== undefined && DISAGREES[l.direction].includes(state)
-      ? [render(cat, 'label.placements.precedence', { domain: l.domain })]
-      : [];
+    return state !== undefined && DISAGREES[l.direction].includes(state);
   });
+  // One short line per reading, however many domains it disagrees with: the section intro
+  // already says single placements often disagree, so the note is never repeated on one item.
+  if (against.length === 0) return [];
+  const domain = against.length === 1 ? against[0]!.domain : 'several';
+  return [render(cat, 'label.placements.precedence', { domain })];
 }
 
 /**

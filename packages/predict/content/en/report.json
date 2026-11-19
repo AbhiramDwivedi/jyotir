@@ -290,7 +290,7 @@
     },
     {
       "id": "label.placements.intro",
-      "text": "What the classical texts say about each placement, one at a time. The readings above weigh them together; here each one stands on its own.",
+      "text": "What the classical texts say about each placement, one at a time. These single placements often disagree with each other; the readings above weigh them together.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -326,7 +326,7 @@
     },
     {
       "id": "label.placements.precedence",
-      "text": "Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} weighs this placement with the rest of your chart, so go by that reading where the two differ.",
+      "text": "{domain, select, several {Your overall readings above take this into account, so go by those.} other {Your overall reading for {domain, select, marriage {marriage} personality {personality and constitution} career {career} wealth {wealth} health {health} children {children} education {education} other {this area}} above takes this into account, so go by that.}}",
       "status": "draft",
       "sourceRefs": []
     },
@@ -338,7 +338,7 @@
     },
     {
       "id": "label.placement.yoga",
-      "text": "Nithya yoga of your birth: {name}",
+      "text": "Sun and Moon combination (nithya yoga) of your birth: {name}",
       "status": "draft",
       "sourceRefs": []
     },

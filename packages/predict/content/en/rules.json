@@ -33,7 +33,7 @@
     {
       "id": "rule.marriage.bhavesh.7th-lord-own-or-exalted@1",
       "text": "{Lord}, lord of the seventh house {frame, select, lagna {from your lagna} other {counted from your Moon}}, is {dignity, select, exalted {exalted} moolatrikona {in its moolatrikona} other {in its own sign}}. Parashara promises full happiness from the {gender, select, male {wife} female {husband} other {spouse}} when this is so (BPHS 18.1).",
-      "impact": "{again, select, more {That contentment runs deep on both sides.} other {{frame, select, moon {You feel deeply content in a settled partnership.} other {Marriage tends to bring you real contentment.}} {gender, select, male {Your wife} female {Your husband} other {Your partner}} is likely to be capable and well regarded, and the two of you are proud of each other.}}",
+      "impact": "{again, select, more {That contentment runs deep on both sides.} other {{frame, select, moon {You feel deeply content in a settled partnership.} other {Marriage tends to bring you real contentment.}} Your partner is likely to be capable and well regarded, and the two of you are proud of each other.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.bhavesh.7th-lord-own-or-exalted@1", "verse:BPHS 18.1"]
     },
@@ -115,14 +115,14 @@
     {
       "id": "rule.marriage.karaka.benefic-in-7th-from-venus@1",
       "text": "{Graha} occupies the seventh sign from Venus. Parashara also reads the {gender, select, male {wife} female {husband} other {spouse}} from the seventh from Venus (BPHS 32.23), and a benefic there supports the marriage.",
-      "impact": "{gender, select, male {Your wife} female {Your husband} other {Your partner}} is likely to be {grahaKey, select, Jupiter {wise and generous} Venus {affectionate and easy to please} Mercury {good company and quick-witted} Moon {caring and attentive} other {good-natured}}, and the two of you get on well. Home feels like a place you want to come back to.",
+      "impact": "Your partner is likely to be {grahaKey, select, Jupiter {wise and generous} Venus {affectionate and easy to please} Mercury {good company and quick-witted} Moon {caring and attentive} other {good-natured}}, and the two of you get on well. Home feels like a place you want to come back to.",
       "status": "draft",
       "sourceRefs": ["rule:marriage.karaka.benefic-in-7th-from-venus@1", "verse:BPHS 32.23"]
     },
     {
       "id": "rule.marriage.karaka.malefic-in-7th-from-venus@1",
       "text": "{Graha} occupies the seventh sign from Venus{nature, select, waningmoon {; the Moon, waning at your birth, counts as a malefic here (BPHS 3.11)} mercury {; Mercury, in the company of {associate}, takes on its nature and counts as a malefic here (BPHS 3.11)} other {}}{hasBridge, select, yes {, though, as {bridge}, it also counts in favour} other {}}. Parashara reads the {gender, select, male {wife} female {husband} other {spouse}} from this sign too (BPHS 32.23), and a malefic there adds strain.",
-      "impact": "{again, select, more {{grahaKey, select, Sun {Pride} Mars {A quick temper} Saturn {A reserved manner} Rahu {Unconventional ideas} Ketu {A distant streak} Moon {Changeable moods} Mercury {A critical streak} other {Firm views}} may also show in {gender, select, male {your wife} female {your husband} other {your partner}} at times, and accepting it helps.} other {{gender, select, male {Your wife} female {Your husband} other {Your partner}} may have {grahaKey, select, Sun {a proud streak and firm opinions} Mars {a quick temper} Saturn {a reserved, serious manner} Rahu {unconventional ideas} Ketu {a distant streak} Moon {changeable moods} Mercury {a restless, critical mind} other {firm views of their own}}, and differences between you may need talking through. Accepting that you see some things differently helps.}}",
+      "impact": "{again, select, more {{grahaKey, select, Sun {Pride} Mars {A quick temper} Saturn {A reserved manner} Rahu {Unconventional ideas} Ketu {A distant streak} Moon {Changeable moods} Mercury {A critical streak} other {Firm views}} may also show in your partner at times, and accepting it helps.} other {Your partner may have {grahaKey, select, Sun {a proud streak and firm opinions} Mars {a quick temper} Saturn {a reserved, serious manner} Rahu {unconventional ideas} Ketu {a distant streak} Moon {changeable moods} Mercury {a restless, critical mind} other {firm views of their own}}, and differences between you may need talking through. Accepting that you see some things differently helps.}}",
       "status": "draft",
       "sourceRefs": [
         "rule:marriage.karaka.malefic-in-7th-from-venus@1",
