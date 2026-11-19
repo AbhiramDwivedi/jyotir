@@ -249,6 +249,8 @@
   "readings.whyChevron": "Why we say this",
   "readings.periodsChevron": "All periods and their reasons",
   "readings.periodsEarlier": "Earlier periods",
+  "readings.periodsLater": "Later periods",
+  "readings.periodsReasons": "Each period and the reasons for it",
   "readings.popularChevron": "How this is worked out",
   "readings.overall": "Overall reading: {state}.",
   "readings.failed": "The readings could not be prepared for this chart. The chart details below are complete.",

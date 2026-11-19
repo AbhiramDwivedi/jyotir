@@ -150,10 +150,11 @@ export function DomainCard({
 }
 
 /**
- * "When": the running mahadasha and antardasha first (muted when they do not bear on the
- * domain), then the periods in plain words (current and next shown), then behind a chevron the
- * earlier ones (from birth), the later ones and the full list with each period's reasons and
- * Why?, past periods muted; a neutral running period's reason sits after the past ones.
+ * "When" (headed only when it has lines): the running mahadasha and antardasha first, as one
+ * line (muted when they do not bear on the domain), then the periods in plain words (current and
+ * next shown), then behind a chevron the earlier ones (from birth), the later ones and, under
+ * their own label, the full list with each period's reasons and Why?, past periods muted; a
+ * neutral running period's reason sits after the past ones.
  */
 function When({
   timing,
@@ -184,11 +185,18 @@ function When({
       </p>
     </li>
   ) : null;
+  // "When" heads its lines only when it has some.
+  const heading = now !== undefined || timing.whenNone !== undefined || shown.length > 0;
   return (
-    <section aria-labelledby={`${headingId}-when`} className="flex flex-col gap-2">
-      <h4 id={`${headingId}-when`} className={SUBHEAD}>
-        {t('readings.when')}
-      </h4>
+    <section
+      aria-labelledby={heading ? `${headingId}-when` : undefined}
+      className="flex flex-col gap-2"
+    >
+      {heading ? (
+        <h4 id={`${headingId}-when`} className={SUBHEAD}>
+          {t('readings.when')}
+        </h4>
+      ) : null}
       {now ? (
         <p
           className={`text-base${now.neutral ? ' text-muted-foreground' : ''}`}
@@ -239,19 +247,27 @@ function When({
             </div>
           ) : null}
           {later.length > 0 ? (
-            <ul className="flex flex-col gap-1.5" data-testid="when-later">
-              {later.map((w) => (
-                <li
-                  key={w.startUtc + w.direction}
-                  className={w.quiet ? 'text-base text-muted-foreground' : 'text-base'}
-                  data-testid="when-line"
-                  data-quiet={w.quiet ? 'true' : undefined}
-                >
-                  {w.text.text}
-                </li>
-              ))}
-            </ul>
+            <div className="flex flex-col gap-1.5">
+              <h5 className="text-sm font-semibold text-muted-foreground">
+                {t('readings.periodsLater')}
+              </h5>
+              <ul className="flex flex-col gap-1.5" data-testid="when-later">
+                {later.map((w) => (
+                  <li
+                    key={w.startUtc + w.direction}
+                    className={w.quiet ? 'text-base text-muted-foreground' : 'text-base'}
+                    data-testid="when-line"
+                    data-quiet={w.quiet ? 'true' : undefined}
+                  >
+                    {w.text.text}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ) : null}
+          <h5 className="text-sm font-semibold text-muted-foreground" data-testid="periods-reasons">
+            {t('readings.periodsReasons')}
+          </h5>
           {timing.intro ? (
             <p className="text-base leading-relaxed" data-testid="periods-intro">
               <GlossaryText segments={seg(timing.intro)} />

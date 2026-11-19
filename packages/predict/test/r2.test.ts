@@ -104,6 +104,8 @@ const SWEEP: readonly AssembledReport[] = await (() => {
 })();
 const ALL: readonly AssembledReport[] = [...REVIEW.values(), ...SWEEP];
 const cat = catalog('en');
+/** A When line said again short: the full sentence is given once per kind. */
+const isShort = (x: { id: string }): boolean => x.id === 'timing.again';
 /**
  * A When line's years and its direction head, without the planet and the longer wording. A
  * plain domain's line (PLAIN_DOMAINS) is "years: head. what helps."; the others name the period
@@ -188,12 +190,13 @@ describe('R2 "What this means for you"', () => {
         const paragraph = d.impact.map((i) => i.text.text).join(' ');
         const t = r.timing.find((x) => x.domain === domain);
         const lines = [
-          ...(t?.now ? [t.now.text.text] : []),
-          ...(t?.when.filter((w) => w.shown).map((w) => w.text.text) ?? []),
+          ...(t?.now ? [t.now.text] : []),
+          ...(t?.when.filter((w) => w.shown).map((w) => w.text) ?? []),
         ];
         for (const i of d.impact)
           expect(plainProblems(i.text.text), `${id}: ${i.text.text}`).toEqual([]);
-        for (const l of lines) expect(plainTimingProblems(l), `${id}: ${l}`).toEqual([]);
+        for (const l of lines)
+          expect(plainTimingProblems(l.text, isShort(l)), `${id}: ${l.text}`).toEqual([]);
         // the quiet line is one fixed, muted sentence pair by design, so it is left out of the
         // repeated-opening count (it is still linted line by line above)
         const varied = [
@@ -499,6 +502,9 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
         ad: 'Saturn',
         adSince: '1 year',
         adEnd: '2023',
+        until: '2030',
+        within: 'none',
+        withinEnd: '',
         reading: 'MD',
         direction: 'afflicts',
         approx: 'no',
@@ -535,7 +541,7 @@ describe('R2 "When": the periods in plain words', () => {
           // a plain domain's When line has its own, shorter shape (plainTimingProblems)
           if (!PLAIN_DOMAINS.includes(t.domain))
             expect(whenProblems(w.text.text), w.text.text).toEqual([]);
-          else expect(plainTimingProblems(w.text.text), w.text.text).toEqual([]);
+          else expect(plainTimingProblems(w.text.text, isShort(w.text)), w.text.text).toEqual([]);
         }
       }
   });
@@ -549,7 +555,8 @@ describe('R2 "When": the periods in plain words', () => {
         const current = periodLines.filter((w) => w.current);
         for (const c of t.when.filter((w) => w.current)) expect(c.shown).toBe(true);
         expect(shown.length).toBeLessThanOrEqual(Math.max(WHEN_SHOWN, current.length));
-        if (periodLines.length > 0) expect(shown.length).toBeGreaterThan(0);
+        // the current line may be folded into the Now line, leaving only earlier ones
+        if (periodLines.some((w) => !w.past)) expect(shown.length).toBeGreaterThan(0);
         if (periodLines.filter((w) => !w.past).length >= WHEN_SHOWN)
           expect(shown.length).toBeGreaterThanOrEqual(WHEN_SHOWN);
         const lastShown = Math.max(...shown.map((w) => Date.parse(w.startUtc)));
@@ -644,7 +651,8 @@ describe('R2 "When": the periods in plain words', () => {
     const t = rev('synthetic-b').timing.find((t) => t.domain === 'marriage');
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
-      '2041 to 2043: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.',
+      // the 'now' line says a slower, harder time in full first, so this line says it short
+      '2041 to 2043: another slower, harder time.',
     );
     expect(w?.periods.map((i) => t?.lines[i]?.window.period.lord)).toEqual(['Mercury', 'Venus']);
   });
@@ -658,14 +666,15 @@ describe('R2 "When": the periods in plain words', () => {
     expect(t?.now?.periods.map((i) => t.lines[i]?.window.period.lord)).toEqual(['Saturn']);
     expect(t?.when.filter((w) => w.shown && !w.quiet).map((w) => gist(w.text.text))).toEqual([
       '1912 to 1932: a time of ups and downs for married life',
-      '1924 to 1928 (part of the time above): a slower, harder time for married life',
-      '1934 to 1935: a slower, harder time for married life',
+      // the 'now' line says a slower, harder time in full first: these say it short
+      '1924 to 1928 (part of the time above): another slower, harder time',
+      '1934 to 1935: another slower, harder time',
     ]);
     // the years between the Now line and the Venus line, and between 1932 and 1934, are
     // listed as quiet so the list leaves no gap
     expect(t?.when.filter((w) => w.shown && w.quiet).map((w) => w.text.text)).toEqual([
       '20 Jan 1911 to 17 Jan 1912: an ordinary time for married life. Nothing about this time pushes it one way or the other.',
-      '1932 to 1934: an ordinary time for married life. Nothing about this time pushes it one way or the other.',
+      '1932 to 1934: an ordinary time.',
     ]);
     const venus = t?.when.find((w) => w.text.text.startsWith('1912 to 1932'));
     expect(venus?.periods.map((i) => t?.lines[i]?.window.period.level)).toEqual(['MD', 'AD']);
@@ -747,7 +756,7 @@ describe('R2 "When": the running periods come first', () => {
     expect(t?.now?.neutral).toBe(true);
     // a plain domain (PLAIN_DOMAINS): the end date and an ordinary time, no period named
     expect(t?.now?.text.text).toMatch(
-      /^Right now, until \d+ \w{3} \d{4}: an ordinary time for your health\. Nothing about this time leans it one way or the other\.$/,
+      /^Right now, until \d+ \w{3} \d{4}: an ordinary time for your health\. Nothing about this time pushes it one way or the other\.$/,
     );
     // the technical reason cites the domain's verse, for the chevron
     expect(t?.now?.reason?.text).toMatch(
@@ -764,10 +773,15 @@ describe('R2 "When": the running periods come first', () => {
     expect(t?.now?.text.text).toMatch(
       /^Right now, until [^:]+: a slower, harder time for married life\. [^.]+\.$/,
     );
-    // its own line is folded in, not repeated below
+    // its own line is folded in, not repeated below; so is the longer mahadasha line around it,
+    // which reads otherwise and is said in the same line (one current line per domain)
+    expect(t?.now?.text.text).toMatch(
+      / It is part of a longer time of ups and downs that lasts to \d{4}\.$/,
+    );
     expect(t?.now?.periods.length).toBeGreaterThan(0);
     for (const p of t?.now?.periods ?? [])
-      expect(t?.lines[p]?.window.period.lord).toBe(t?.now?.ad.lord);
+      expect([t?.now?.ad.lord, t?.now?.md.lord]).toContain(t?.lines[p]?.window.period.lord);
+    expect(t?.when.some((w) => w.current && !w.within)).toBe(false);
   });
 
   it('counts back from asOf, saying "ago" only when asOf is today', () => {
@@ -967,8 +981,87 @@ describe('"When" starts at birth and leaves no gap (user feedback, 2026-11)', ()
             expect(w.within).toBe(false);
             expect(nowProblems(w.text.text), w.text.text).toEqual([]);
             if (PLAIN_DOMAINS.includes(t.domain))
-              expect(plainTimingProblems(w.text.text), w.text.text).toEqual([]);
+              expect(plainTimingProblems(w.text.text, isShort(w.text)), w.text.text).toEqual([]);
           }
     expect(quiet).toBeGreaterThan(0);
+  });
+});
+
+describe('"When": one line per kind of time (user feedback, 2026-11)', () => {
+  const plain = (t: { domain: string }): boolean => PLAIN_DOMAINS.includes(t.domain);
+  const kind = (w: { quiet?: boolean; direction: string }): string =>
+    w.quiet ? 'none' : w.direction;
+
+  it('a plain domain has one current line: the Now line takes over the running lines', () => {
+    let within = 0;
+    for (const r of ALL)
+      for (const t of r.timing.filter(plain)) {
+        if (!t.now) continue;
+        const current = t.when.filter((w) => w.current && !w.within);
+        expect(
+          current.map((w) => w.text.text),
+          t.now.text.text,
+        ).toEqual([]);
+        if (/ It is part of a longer\b/.test(t.now.text.text)) within++;
+      }
+    // a short period that reads otherwise than the long one around it says both in one line
+    expect(within).toBeGreaterThan(0);
+  });
+
+  it('nehru health: the ordinary time around the running periods is said once, in the Now line', () => {
+    const t = rev('nehru').timing.find((x) => x.domain === 'health');
+    expect(t?.now?.text.text).toMatch(/^Right now, until \d+ \w{3} 1912: an ordinary time/);
+    expect(t?.when.filter((w) => w.current)).toEqual([]);
+  });
+
+  it('a range inside another shown range is always marked', () => {
+    // synthetic-b wealth: 2030 to 2033 sits inside the time the Now line runs to (2037)
+    const t = rev('synthetic-b').timing.find((x) => x.domain === 'wealth');
+    expect(t?.when.find((w) => w.text.text.startsWith('2030 to 2033'))?.text.text).toMatch(
+      /^2030 to 2033 \(part of the time above\): /,
+    );
+    for (const r of ALL)
+      for (const t of r.timing.filter(plain))
+        for (const w of t.when)
+          expect(/\((now, )?part of the time above\)/.test(w.text.text), w.text.text).toBe(
+            w.within,
+          );
+  });
+
+  it('the full sentence is given once per kind, later lines of that kind say it short', () => {
+    let short = 0;
+    for (const r of ALL)
+      for (const t of r.timing.filter(plain)) {
+        const order = [
+          ...t.when.filter((w) => w.shown),
+          ...t.when.filter((w) => w.past),
+          ...t.when.filter((w) => !w.shown && !w.past),
+        ];
+        const said = new Set<string>();
+        const now = t.now;
+        if (now && !/ It is part of a longer\b/.test(now.text.text))
+          said.add(now.neutral ? 'none' : (now.direction ?? 'none'));
+        for (const w of order) {
+          const k = kind(w);
+          expect(isShort(w.text), `${t.domain}: ${w.text.text}`).toBe(said.has(k));
+          if (isShort(w.text)) short++;
+          said.add(k);
+        }
+      }
+    expect(short).toBeGreaterThan(0);
+  });
+
+  it('"When:" is printed once per domain, and only with lines under it', () => {
+    for (const r of REVIEW.values()) {
+      const text = renderReportText(r);
+      for (const section of text.split(/^## /m)) {
+        const lines = section.split('\n');
+        const at = lines.flatMap((l, i) => (l === 'When:' ? [i] : []));
+        expect(at.length, section.slice(0, 60)).toBeLessThanOrEqual(1);
+        for (const i of at) expect(lines[i + 1] ?? '', section.slice(0, 60)).not.toBe('');
+      }
+      // the period reasons after the plain lists have a label of their own
+      if (text.includes(`▸ ${CHEVRON.periods}`)) expect(text).toContain(`${CHEVRON.reasons}:`);
+    }
   });
 });
