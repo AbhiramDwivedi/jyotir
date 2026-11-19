@@ -189,7 +189,7 @@ export const nowProblems = (text: string): string[] =>
  * below apply on top of the impact lint, and the When and Now lines lose their period names. A
  * domain joins when its `rule.*`, `row.*` and `timing.<domain>.*` impacts are rewritten.
  */
-export const PLAIN_DOMAINS: readonly string[] = ['marriage', 'children'];
+export const PLAIN_DOMAINS: readonly string[] = ['marriage', 'children', 'education'];
 
 /**
  * Stilted, translationese or vague words the audit found in the visible layer, each with a plain
