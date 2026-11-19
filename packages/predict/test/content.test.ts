@@ -16,6 +16,7 @@ import {
   RULES,
   catalog,
   decide,
+  glossary,
   render,
   renderImpact,
 } from '../src/index.js';
@@ -788,5 +789,36 @@ describe('summary.part labels', () => {
       if (!f.endsWith('.txt')) continue;
       expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toMatch(/ {2}speak/);
     }
+  });
+});
+
+/**
+ * Plain language for the descriptive readings ("Your placements") and the glossary (owner's
+ * feedback, 2026-11-18; STYLE.md section 6.1). These were rewritten to the plain standard in one
+ * pass, so unlike the domains they are not gated by PLAIN_DOMAINS: every entry passes now.
+ */
+describe('plain-language lint: descriptive readings and the glossary', () => {
+  const DESC = new URL('../content/en/descriptive/', import.meta.url);
+  for (const f of readdirSync(DESC).filter((x) => x.endsWith('.json'))) {
+    it(`every ${f} entry passes the plain lint`, () => {
+      const texts = JSON.parse(readFileSync(new URL(f, DESC), 'utf8')) as Record<string, string>;
+      const bad = Object.entries(texts).flatMap(([id, t]) =>
+        plainProblems(t).map((p) => `${id}: ${p}`),
+      );
+      expect(bad).toEqual([]);
+    });
+  }
+  // A glossary entry exists to explain the technical words, so it has to name them ("house",
+  // "lord", "lagna") and their sources (BPHS, Parashara): the jargon and citation checks of the
+  // impact layer do not apply. For the same reason "sign" here is the zodiac sign, not the vague
+  // "signs read for" the stilted-word check is after. Every other plain check holds.
+  const GLOSSARY_EXEMPT = /^(jargon|citation) |^stilted "signs?" \(signs \(not zodiac\)\)$/i;
+  it('every glossary entry passes the plain lint, less the checks a glossary cannot meet', () => {
+    const bad = glossary('en').flatMap((g) =>
+      plainProblems(g.text)
+        .filter((p) => !GLOSSARY_EXEMPT.test(p))
+        .map((p) => `${g.id}: ${p}`),
+    );
+    expect(bad).toEqual([]);
   });
 });

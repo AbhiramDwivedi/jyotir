@@ -170,7 +170,7 @@ describe('S13 and N1: engine line and print', () => {
     );
     const banner = screen.getByTestId('notices').querySelector('[data-code="TIME_UNKNOWN"]');
     expect(banner?.className).toContain('print-keep');
-    const hint = screen.getByText('Open one to see its antardashas.');
+    const hint = screen.getByText('Open one to see its sub-periods (antardashas).');
     expect(hint.className).toContain('screen-only');
   });
 });
