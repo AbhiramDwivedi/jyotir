@@ -2430,10 +2430,11 @@ export function domainImpact(
         text: renderImpact(cat, `rule.${x.from[0] ?? ''}`, { ...x.args, again: value }),
       };
     });
-  // A finding holding over only part of the birth-time window says so. When every finding said
-  // is such a finding, one lead sentence says it for all of them rather than each in turn.
+  // A finding holding over only part of the birth-time window says so, once: one lead sentence
+  // opens the paragraph whenever any finding said is such a finding, rather than "Depending on
+  // your exact birth time, ..." opening sentence after sentence (novice review, 2026-11-19).
   const picked = again(pickFor(IMPACT_MAX_FINDINGS));
-  const lead = picked.length >= 2 && picked.every((x) => !x.stable);
+  const lead = picked.some((x) => !x.stable);
   const said = ({ text, side, from, stable }: Picked): ImpactLine => ({
     side,
     from,

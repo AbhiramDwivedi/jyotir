@@ -79,7 +79,7 @@ describe('buildReport: contract', () => {
   it('is a superset of contracts.ts Report and echoes asOf and the content version', () => {
     const r = report(SAMPLE_A);
     expect(r.asOf).toBe('2026-10-20');
-    expect(r.contentVersion).toBe('en@0.4.1-r18');
+    expect(r.contentVersion).toBe('en@0.4.1-r19');
     expect(r.provenance.contentVersion).toBe(r.contentVersion);
     expect(r.domains.map((d) => d.domain)).toEqual(DOMAIN_SPECS.map((s) => s.domain));
   });
@@ -126,7 +126,9 @@ describe('buildReport: contract', () => {
 
   it('popular block: labelled, and outside the decision tables', () => {
     const r = report(SAMPLE_A);
-    expect(r.popularBlock.label.text).toBe('Popular tradition, not in classical texts');
+    expect(r.popularBlock.label.text).toBe(
+      'Mangal dosha (a marriage-matching check): popular tradition',
+    );
     expect(r.popular.every((m) => m.family === 'popular')).toBe(true);
     for (const d of r.domains)
       for (const f of d.families) expect(f.because.some((m) => m.family === 'popular')).toBe(false);

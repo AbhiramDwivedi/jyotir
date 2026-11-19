@@ -502,7 +502,7 @@ describe('M6: uncertain birth time is carried to each line', () => {
     const m = domain(r, 'marriage');
     expect(m.certainty).toBe('time-sensitive');
     expect(m.timeSensitive?.text).toMatch(
-      /^Depending on your exact birth time, this reading may instead be/,
+      /^The overall picture here could be different if your birth time is off/,
     );
   });
   it('a line that holds in only part of the window is qualified; other-segment findings are given too', () => {

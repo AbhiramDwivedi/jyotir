@@ -54,9 +54,7 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
         expect(within(card).getByTestId(tid).closest('details'), `${id} ${tid}`).toBeNull();
     }
     const m = screen.getByTestId('domain-marriage');
-    expect(within(m).getByTestId('domain-headline').textContent).toBe(
-      'Some real support, some strain',
-    );
+    expect(within(m).getByTestId('domain-headline').textContent).toBe('Good and hard times mixed');
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
     // each marriage line (plain language, STYLE.md section 6): the years, then what the time is
     // like and what helps, with no period or planet name

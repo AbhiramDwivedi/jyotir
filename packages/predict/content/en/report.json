@@ -1,7 +1,7 @@
 {
   "locale": "en",
   "kind": "report",
-  "contentVersion": "0.4.1-r18",
+  "contentVersion": "0.4.1-r19",
   "entries": [
     {
       "id": "timing.marriage.intro",
@@ -139,14 +139,14 @@
     },
     {
       "id": "popular.label",
-      "text": "Popular tradition, not in classical texts",
+      "text": "Mangal dosha (a marriage-matching check): popular tradition",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1"]
     },
     {
       "id": "popular.mangal.present",
       "text": "Mars is in {houses}. Popular tradition counts mangal dosha from these three points and calls it present when Mars is in the first, fourth, seventh, eighth or twelfth house from any of them; here that holds counted from {frames}. Counted from three points, most charts have it from at least one. {classical, select, present {Parashara counts from the lagna only, and by that rule your chart has it too (BPHS 80.47).} cancelled {Parashara counts from the lagna only; Mars is in such a house from it, but {reason} {both, select, yes {set} other {sets}} it aside (BPHS 80.47).{hasWeak, select, yes { The rule asks only for a benefic's company or aspect, so this holds though {weak}.} other {}}} absent {Parashara counts from the lagna only, and by that rule your chart does not have it (BPHS 80.47).} other {Parashara counts from the lagna only, which needs the birth time (BPHS 80.47).}}",
-      "impact": "{classical, select, present {By the classical rule you have mangal dosha, a point many families check when matching for marriage. The popular method agrees, and in matching it is set aside when both partners have it.} cancelled {By the classical rule you have mangal dosha, a point many families check when matching for marriage, but it is set aside for you. A popular method that checks from three starting points finds it, as it does for most people.} absent {By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method that checks from three starting points finds it, as it does for most people.} other {The classical rule for mangal dosha, a point many families check when matching for marriage, needs your birth time. A popular method that checks from three starting points finds it, as it does for most people.}}",
+      "impact": "{classical, select, present {By the classical rule you have mangal dosha, a point many families check when matching for marriage, and the popular method agrees. In matching it is set aside when both partners have it, and it is only one of many points weighed.} cancelled {By the classical rule your chart would have mangal dosha, a point families check when matching for marriage, but an exception in the same rule cancels it. A popular method also finds it, as it does for most people, so it is set aside here and is no cause for worry.} absent {By the classical rule you do not have mangal dosha, a point many families check when matching for marriage. A popular method finds it, as it does for most people, so it is set aside here and is no cause for worry.} other {The classical rule for mangal dosha, a point many families check when matching for marriage, needs your birth time. A popular method finds it, as it does for most people, so on its own it is no cause for worry.}}",
       "status": "draft",
       "sourceRefs": ["rule:marriage.popular.mangal-dosha-moon-venus@1", "verse:BPHS 80.47"]
     },
@@ -201,7 +201,7 @@
     },
     {
       "id": "label.domain.personality",
-      "text": "Personality and constitution",
+      "text": "Personality and temperament",
       "status": "draft",
       "sourceRefs": []
     },
@@ -261,7 +261,7 @@
     },
     {
       "id": "label.timeSensitive",
-      "text": "Depending on your exact birth time, this reading may instead be: {alts}.",
+      "text": "The overall picture here could be different if your birth time is off by a little, so take it with some caution.",
       "status": "draft",
       "sourceRefs": []
     },
@@ -291,13 +291,13 @@
     },
     {
       "id": "label.headline",
-      "text": "{state, select, favourable {Well supported} leansfavourable {Leaning towards support} mixed {Some real support, some strain} leanschallenging {Leaning towards strain} challenging {Needs patience and care} noindication {No strong lean either way} other {Too little to judge yet}}",
+      "text": "{state, select, favourable {Mostly good} leansfavourable {Fairly good} mixed {Good and hard times mixed} leanschallenging {Needs some care} challenging {Needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
       "status": "draft",
       "sourceRefs": []
     },
     {
       "id": "label.impactDependsOnTime",
-      "text": "Each of these points depends on your exact birth time.",
+      "text": "Some of what follows depends on your exact birth time, so take it with some caution.",
       "status": "draft",
       "sourceRefs": []
     },
