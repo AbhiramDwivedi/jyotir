@@ -132,7 +132,7 @@ test.describe('compatibility', () => {
     await expect(page.getByTestId('exceptions')).toBeVisible();
     await expect(page.getByTestId('mangal-classical')).toContainText('BPHS 80.47');
     await expect(page.getByTestId('mangal-popular')).toContainText(
-      'Mangal dosha (a marriage-matching check): popular tradition',
+      'Popular tradition, not in classical texts',
     );
     const text = (await page.getByTestId('compat-result').innerText()).toLowerCase();
     expect(text).not.toContain('%');

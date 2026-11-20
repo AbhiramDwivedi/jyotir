@@ -49,7 +49,7 @@ test('R2: the visible report has no technical words until a chevron is opened', 
   // the popular block: a plain sentence, its working behind a chevron
   const pop = page.getByTestId('popular');
   await expect(pop.getByTestId('popular-impact')).toHaveText(
-    /^By the classical rule you do not have mangal dosha\./,
+    /^By the classical rule you do not have mangal dosha,/,
   );
   await expect(pop.getByTestId('popular-text')).toBeHidden();
   expect(errors).toEqual([]);

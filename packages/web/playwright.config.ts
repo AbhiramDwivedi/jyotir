@@ -17,7 +17,16 @@ export default defineConfig({
     baseURL: `http://localhost:${String(PORT)}${BASE}/`,
     trace: 'retain-on-failure',
   },
-  projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+  // PW_CHANNEL=chrome runs on the installed Google Chrome instead of Playwright's own Chromium.
+  projects: [
+    {
+      name: 'chromium',
+      use: {
+        ...devices['Desktop Chrome'],
+        ...(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {}),
+      },
+    },
+  ],
   webServer: {
     command: 'node scripts/serve.mjs',
     url: `http://localhost:${String(PORT)}${BASE}/`,
