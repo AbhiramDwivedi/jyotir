@@ -570,7 +570,9 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
           ...args,
         }).text;
       const same = now({});
-      expect(same).toMatch(/^Right now, until 20 Jan 1911: .*Life often feels lighter after that\.$/);
+      expect(same).toMatch(
+        /^Right now, until 20 Jan 1911: .*Life often feels lighter after that\.$/,
+      );
       expect(same.match(/20 Jan 1911/g)).toHaveLength(1);
       // a good time inside a longer hard one that lasts to 2034, easing from a day in 2034: the
       // line names the longer time's end as a year, so the day is a different date and is kept

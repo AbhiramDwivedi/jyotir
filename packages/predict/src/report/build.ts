@@ -51,6 +51,8 @@ import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
 import { catalog, glossary, render, renderImpact, termUses } from './content.js';
 import { familyLineOrder } from './order.js';
+import type { PravasaReport } from './pravasa.js';
+import { pravasaReport } from './pravasa.js';
 
 export type ReportFacts = FactsSource &
   Pick<Facts, 'dasha' | 'provenance'> &
@@ -292,6 +294,8 @@ export interface AssembledReport extends Report {
   readonly domains: readonly DomainReport[];
   readonly timing: readonly TimingReport[];
   readonly popularBlock: PopularBlock;
+  /** Career: living or working away from home (decision-tables.md section 11.7). */
+  readonly pravasa: PravasaReport;
   readonly placements: PlacementsReport;
   /**
    * Ids of the glossary entries (content/<locale>/glossary.json) the report's text uses, in
@@ -2835,6 +2839,17 @@ export function buildReport(
     )
     .map((t) => glossTiming(contentLocale, t));
   const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
+  const whenDates: WhenDates = {
+    asOfMs,
+    offsetSec: facts.resolved.offsetSec,
+    tz: options.zone,
+  };
+  const pravasa = pravasaReport(cat, factsView(snapshot), valueAt(facts.dasha.periods, statedMs), {
+    asOfMs,
+    horizonMs: asOfMs + HORIZON_YEARS * 365.25 * DAY_MS,
+    shownMax: WHEN_SHOWN,
+    range: (s, e, exact) => whenRange(s, e, whenDates, exact),
+  });
 
   return {
     ok: true,
@@ -2847,6 +2862,7 @@ export function buildReport(
       timing: timingReports,
       popular: mangal.match ? [mangal.match] : [],
       popularBlock,
+      pravasa,
       placements: placementsReport(
         cat,
         facts,

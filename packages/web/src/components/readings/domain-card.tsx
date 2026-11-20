@@ -5,6 +5,7 @@ import type {
   FamilyReport,
   FindingLine,
   GlossaryEntry,
+  PravasaReport,
   Text,
   TimingReport,
 } from '@jyotir/predict/src/api';
@@ -20,6 +21,7 @@ import { Chevron } from '../ui/chevron';
 import { JumpLink } from '../ui/jump-link';
 import { Toggletip } from '../ui/toggletip';
 import { GlossaryText } from './glossary-text';
+import { PravasaSection } from './pravasa-section';
 import { VerdictLabel } from './verdict';
 import { Why } from './why';
 import { t, tn } from '../../i18n';
@@ -37,6 +39,7 @@ export function DomainCard({
   glossary,
   timeExact,
   timing,
+  pravasa,
 }: {
   domain: DomainReport;
   glossary: readonly GlossaryEntry[];
@@ -44,6 +47,8 @@ export function DomainCard({
   timeExact: boolean;
   /** The domain's periods (marriage). */
   timing?: TimingReport | undefined;
+  /** The career card's away-from-home block (section 11.7). */
+  pravasa?: PravasaReport | undefined;
 }) {
   // predict marks each glossary term at its first use in the card (Text.terms)
   const segOf = (x: Text): readonly Segment[] => segmentsOf(x, glossary);
@@ -116,6 +121,7 @@ export function DomainCard({
           ) : null}
         </section>
         {timing ? <When timing={timing} glossary={glossary} headingId={headingId} /> : null}
+        {pravasa ? <PravasaSection pravasa={pravasa} headingId={headingId} /> : null}
         <Chevron summary={t('readings.whyChevron')} testId="why-we-say">
           <p className="text-sm text-muted-foreground" data-testid="overall-state">
             {t('readings.overall', { state: d.stateLabel.text })}

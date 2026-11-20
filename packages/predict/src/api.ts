@@ -229,6 +229,7 @@ export type { ContentLocale, TermUse, Text } from './report/content.js';
 export type { DescriptiveModule, DescriptiveSource, DescriptiveText } from './descriptive/index.js';
 export type { TimingReading } from './timing/period-lines.js';
 export type { PopularMangal } from './popular/mangal.js';
+export type { PravasaPopularBlock, PravasaReport, PravasaWhenLine } from './report/pravasa.js';
 export type { DomainState, FamilyState, ReviewStatus, RuleMatch } from '@jyotir/engine';
 
 /** One located verse of a provenance record (packages/predict/provenance/<rule>@<v>.json). */

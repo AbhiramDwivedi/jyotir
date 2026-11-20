@@ -299,6 +299,25 @@ export function plainTimingProblems(text: string, short = false): string[] {
   return p;
 }
 
+/**
+ * Living away from home (decision-tables.md section 11.7, owner's ruling 2026-11): the classical
+ * lines say "away from home" and never promise foreign travel, settling or a move; foreign travel
+ * appears only in the popular block, and every popular line says it is popular tradition.
+ */
+export const PRAVASA_CLASSICAL_BANNED =
+  /\b(abroad|foreign\w*|overseas|emigrat\w*|settl\w*|visas?|will travel|will move)\b/i;
+
+export function pravasaProblems(text: string, popular = false): string[] {
+  const p: string[] = [];
+  if (popular) {
+    if (!/popular tradition/i.test(text)) p.push('popular line without "popular tradition"');
+  } else {
+    const b = PRAVASA_CLASSICAL_BANNED.exec(text);
+    if (b) p.push(`classical away-from-home line says "${b[0]}"`);
+  }
+  return p;
+}
+
 const opening = (s: string): string =>
   s
     .toLowerCase()

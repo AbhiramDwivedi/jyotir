@@ -113,7 +113,12 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     expect(
       [...marriage.querySelectorAll('details.chevron > summary')].map((s) => s.textContent),
     ).toEqual(['All periods and their reasons', 'Why we say this']);
-    expect(summaries.filter((s) => s === 'How this is worked out')).toHaveLength(1);
+    // one for the mangal block, and one for the career card's popular away-from-home block
+    const popular = [...readings.querySelectorAll('details.chevron > summary')].filter(
+      (s) => s.textContent === 'How this is worked out',
+    );
+    expect(popular.filter((s) => !s.closest('[data-testid="pravasa-popular"]'))).toHaveLength(1);
+    expect(popular.length).toBe(1 + screen.queryAllByTestId('pravasa-popular').length);
   });
 
   it('the periods chevron lists the earlier periods first, under their own heading', () => {
