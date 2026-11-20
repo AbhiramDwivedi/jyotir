@@ -15,6 +15,7 @@ import {
   buildReport,
   catalog,
   domainImpact,
+  easeSelect,
   familyLineOrder,
   lowerInitial,
   render,
@@ -484,10 +485,11 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
     const r = whenFolded(cat, 'health', lines, asOf, undefined, 0);
     expect(r.folded.easeFrom).toBe('2030');
     expect(r.when.flatMap((w) => w.periods)).toEqual([1]);
-    // unfolded, the When line says the same year
-    expect(whenLines(cat, 'health', lines, asOf)[0]?.text.text).toContain(
-      'Life often feels lighter from 2030',
-    );
+    // unfolded, the When line ends in 2030 itself, so it says "after that" (owner's feedback,
+    // 2026-11: the date is not said twice)
+    const unfolded = whenLines(cat, 'health', lines, asOf)[0]?.text.text;
+    expect(unfolded).toMatch(/^2020 to 2030 \(now\): .*Life often feels lighter after that\.$/);
+    expect(unfolded).not.toContain('lighter from');
     const now = (ease: string) =>
       renderImpact(cat, 'timing.health.now', {
         Lord: 'Saturn',
@@ -511,7 +513,77 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
         easeFrom: '2030',
       }).text;
     expect(now('yes')).toContain('Life often feels lighter from 2030');
+    expect(now('same')).toMatch(/^Right now, until 2030: .*Life often feels lighter after that\.$/);
     expect(now('no')).not.toContain('feels lighter');
+  });
+
+  // Owner's feedback, 2026-11: when the easing date is the line's own last date, the line says
+  // "after that" instead of repeating it; a different date is kept.
+  describe('the easing date is not said twice', () => {
+    it('easeSelect: the same date is "same", a different one "yes", none "no"', () => {
+      expect(easeSelect('1907', '1907')).toBe('same');
+      expect(easeSelect('20 Jan 1911', '20 Jan 1911')).toBe('same');
+      expect(easeSelect('2034', '2030')).toBe('yes');
+      expect(easeSelect('1911', '20 Jan 1911')).toBe('yes');
+      expect(easeSelect(undefined, '2030')).toBe('no');
+      expect(easeSelect('', '2030')).toBe('no');
+    });
+
+    it('a single-year short line says "after that"', () => {
+      const t = renderImpact(cat, 'timing.again', {
+        start: '1907',
+        end: '1907',
+        single: 'yes',
+        current: 'no',
+        within: 'no',
+        kind: 'afflicts',
+        domain: 'education',
+        approx: 'no',
+        ease: easeSelect('1907', '1907'),
+        easeFrom: '1907',
+      }).text;
+      expect(t).toBe('1907: another harder time. Life often feels lighter after that.');
+    });
+
+    it('a day-dated Now line says "after that"; one inside a longer hard time keeps its date', () => {
+      const now = (args: Record<string, string>) =>
+        renderImpact(cat, 'timing.marriage.now', {
+          Lord: 'Saturn',
+          grahaKey: 'Saturn',
+          role: 'karaka',
+          roleHouse: 'none',
+          karakaToo: 'no',
+          md: 'Ketu',
+          mdSince: '5 years',
+          mdEnd: '1912',
+          ad: 'Saturn',
+          adSince: '1 month',
+          adEnd: '20 Jan 1911',
+          until: '20 Jan 1911',
+          within: 'none',
+          withinEnd: '',
+          reading: 'AD',
+          direction: 'afflicts',
+          approx: 'no',
+          easeFrom: '20 Jan 1911',
+          ease: easeSelect('20 Jan 1911', '20 Jan 1911'),
+          ...args,
+        }).text;
+      const same = now({});
+      expect(same).toMatch(/^Right now, until 20 Jan 1911: .*Life often feels lighter after that\.$/);
+      expect(same.match(/20 Jan 1911/g)).toHaveLength(1);
+      // a good time inside a longer hard one that lasts to 2034, easing from a day in 2034: the
+      // line names the longer time's end as a year, so the day is a different date and is kept
+      const kept = now({
+        direction: 'supports',
+        within: 'afflicts',
+        withinEnd: '2034',
+        easeFrom: '15 Mar 2034',
+        ease: easeSelect('15 Mar 2034', '2034'),
+      });
+      expect(kept).toContain('It is part of a longer, harder time that lasts to 2034.');
+      expect(kept).toContain('Life often feels lighter from 15 Mar 2034.');
+    });
   });
 
   // Owner's feedback, 2026-11: every hard line says when it is likely to get lighter, only when
@@ -533,7 +605,9 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
     const asOf = Date.parse('2010-01-01T00:00:00Z');
     const texts = (domain: Parameters<typeof whenLines>[1], lines: TimingLine[]) =>
       whenLines(cat, domain, lines, asOf).map((w) => w.text.text);
-    const LIGHTER = /Life often feels lighter from (\d{4})\./;
+    // the easing date is the line's own end in every case below, so it says "after that"
+    const LIGHTER = /Life often feels lighter (?:from (\d{4})|after that)\./;
+    const AFTER = 'Life often feels lighter after that.';
 
     it.each(['marriage', 'children', 'education', 'wealth', 'health', 'career'] as const)(
       '%s: after a hard line followed by a good one, or by an ordinary time',
@@ -542,15 +616,15 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
           period(2020, 2030, 'afflicts'),
           period(2030, 2040, 'supports'),
         ]);
-        expect(good[0]).toMatch(LIGHTER);
-        expect(good[0]?.match(LIGHTER)?.[1]).toBe('2030');
+        expect(good[0]).toMatch(/^2020 to 2030/);
+        expect(good[0]).toContain(AFTER);
         expect(good[1]).not.toMatch(LIGHTER);
         // nothing listed after it: an ordinary time follows
         const quiet = texts(domain, [
           period(2020, 2030, 'afflicts'),
           period(2035, 2040, 'supports'),
         ]);
-        expect(quiet[0]?.match(LIGHTER)?.[1]).toBe('2030');
+        expect(quiet[0]).toContain(AFTER);
       },
     );
 
@@ -570,7 +644,8 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
       expect(t).toHaveLength(4);
       expect(t[0]).not.toMatch(LIGHTER);
       expect(t[1]).not.toMatch(LIGHTER);
-      expect(t[2]?.match(LIGHTER)?.[1]).toBe('2036');
+      expect(t[2]).toMatch(/^2030 to 2036/);
+      expect(t[2]).toContain(AFTER);
       expect(t.join(' ').match(new RegExp(LIGHTER.source, 'g'))).toHaveLength(1);
     });
 
@@ -580,7 +655,8 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
         period(2025, 2028, 'afflicts', 'AD'),
       ]);
       expect(t[1]).toContain('(part of the time above)');
-      expect(t[1]?.match(LIGHTER)?.[1]).toBe('2028');
+      expect(t[1]).toMatch(/^2025 to 2028/);
+      expect(t[1]).toContain(AFTER);
     });
 
     it('not when no end is known in the years shown', () => {
@@ -745,7 +821,7 @@ describe('R2 "When": the periods in plain words', () => {
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
       // the 'now' line says a slower, harder time in full first, so this line says it short
-      '2041 to 2043: another slower, harder time. Life often feels lighter from 2043.',
+      '2041 to 2043: another slower, harder time. Life often feels lighter after that.',
     );
     expect(w?.periods.map((i) => t?.lines[i]?.window.period.lord)).toEqual(['Mercury', 'Venus']);
   });
@@ -754,7 +830,7 @@ describe('R2 "When": the periods in plain words', () => {
     const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
     // the running Saturn antardasha, 11 Dec 1909 to 20 Jan 1911, is said in the 'now' line
     expect(t?.now?.text.text).toMatch(
-      /^Right now, until 20 Jan 1911: a slower, harder time for married life\. [^.]+\. Life often feels lighter from 20 Jan 1911\.$/,
+      /^Right now, until 20 Jan 1911: a slower, harder time for married life\. [^.]+\. Life often feels lighter after that\.$/,
     );
     expect(t?.now?.periods.map((i) => t.lines[i]?.window.period.lord)).toEqual(['Saturn']);
     expect(t?.when.filter((w) => w.shown && !w.quiet).map((w) => gist(w.text.text))).toEqual([

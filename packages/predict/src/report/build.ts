@@ -1392,6 +1392,7 @@ function whenGroup(
       !x.approx,
     );
     const ease = easeAt(x);
+    const easeFrom = ease ? easeLabel(ease) : '';
     // A line inside a stretch the 'now' line took over is marked too: the 'now' line is the
     // line above it (user feedback, 2026-11: a nested range is always marked).
     const args: Args = {
@@ -1402,8 +1403,8 @@ function whenGroup(
       within: x.within ? 'yes' : 'no',
       direction: x.direction,
       approx: x.approx ? 'yes' : 'no',
-      ease: ease ? 'yes' : 'no',
-      easeFrom: ease ? easeLabel(ease) : '',
+      ease: easeSelect(ease ? easeFrom : undefined, end),
+      easeFrom,
     };
     return remember(
       {
@@ -1469,6 +1470,17 @@ function easeAfter(
     t = Math.max(...hard.map((w) => Date.parse(w.endUtc)));
     inexact ||= hard.some((w) => w.approximate);
   }
+}
+
+/**
+ * The `ease` select of a hard line: 'same' when the easing date is the last date the line already
+ * gives (its own end, or the end of the longer time it names), so it says "Life often feels
+ * lighter after that." rather than the date again (owner's feedback, 2026-11); 'yes' with a
+ * different date; 'no' when nothing is said.
+ */
+export function easeSelect(easeFrom: string | undefined, lastDate: string): 'yes' | 'same' | 'no' {
+  if (easeFrom === undefined || easeFrom === '') return 'no';
+  return easeFrom === lastDate ? 'same' : 'yes';
 }
 
 /** The easing date as a When line gives its years: a year, or a day near asOf when exact. */
@@ -1668,14 +1680,16 @@ function nowLine(
   // line that reads the same, or the ordinary time around a neutral one, is folded in.
   const readEnd = Date.parse(read?.period.level === 'MD' ? md.end.latest : ad.end.latest);
   const untilMs = Math.max(readEnd, fold.untilMs ?? readEnd);
+  const untilText =
+    untilMs === readEnd
+      ? until(read?.period.level === 'MD' ? md : ad)
+      : label(untilMs, fold.untilApprox === true);
+  // the longer time is given in years, as the When lines give it
+  const withinEnd = fold.within ? String(zonedYmd(fold.within.endMs, dates).y) : '';
   const text = renderImpact(cat, key, {
-    until:
-      untilMs === readEnd
-        ? until(read?.period.level === 'MD' ? md : ad)
-        : label(untilMs, fold.untilApprox === true),
+    until: untilText,
     within: fold.within?.direction ?? 'none',
-    // the longer time is given in years, as the When lines give it
-    withinEnd: fold.within ? String(zonedYmd(fold.within.endMs, dates).y) : '',
+    withinEnd,
     Lord: ruler.Lord ?? '',
     grahaKey: ruler.grahaKey ?? 'none',
     role: ruler.role ?? 'none',
@@ -1691,7 +1705,9 @@ function nowLine(
     direction: read ? read.direction : 'none',
     approx: approx ? 'yes' : 'no',
     // The easier time after the hard time the line says (foldCurrent).
-    ease: fold.easeFrom === undefined ? 'no' : 'yes',
+    // "after that" when the date is the last one the line gives: the longer time's end when the
+    // line names one, else its own end.
+    ease: easeSelect(fold.easeFrom, fold.within ? withinEnd : untilText),
     easeFrom: fold.easeFrom ?? '',
   });
   const period = (p: Period): NowPeriod => ({

@@ -279,7 +279,7 @@ export const PLAIN_WHEN_SHORT_MAX_WORDS = 25;
  * every hard line says when it is likely to get lighter). It is a fixed addition, so a line
  * carrying it may run over the full form's range by its length (6 words, 8 with a day).
  */
-export const PLAIN_WHEN_EASE = /\bLife often feels lighter from [^.]+\./;
+export const PLAIN_WHEN_EASE = /\bLife often feels lighter (?:from [^.]+|after that)\./;
 
 /** The plain lint for a visible When or Now line; `short` for a line said again short. */
 export function plainTimingProblems(text: string, short = false): string[] {
