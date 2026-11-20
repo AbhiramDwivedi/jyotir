@@ -200,6 +200,17 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
     }
   });
 
+  it('the away-from-home reasons carry glossary terms, listed in the glossary', () => {
+    show();
+    const reasons = screen.getByTestId('pravasa-reasons');
+    const terms = within(reasons).queryAllByTestId(/^term-glossary\./);
+    expect(terms.length).toBeGreaterThan(0);
+    const ids = new Set(terms.map((el) => el.getAttribute('data-testid')?.replace(/^term-/, '')));
+    if (!reading.ok) throw new Error('no reading');
+    const listed = reading.glossary.map((g) => g.id);
+    for (const id of ids) expect(listed, id).toContain(id);
+  });
+
   it('a chevron opens from its summary, by click or keyboard', async () => {
     show();
     const user = userEvent.setup();

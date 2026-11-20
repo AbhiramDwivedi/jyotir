@@ -11,8 +11,10 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Graha, IsoUtc, Period } from '@jyotir/engine';
+import { termUses } from '../src/report/content.js';
 import {
   factsView,
+  glossary,
   pravasaNatal,
   pravasaPeriodHits,
   pravasaPopular,
@@ -188,6 +190,46 @@ describe('mahadasha rows of BPHS 47 (section 11.7.3)', () => {
     expect(hits(view({}), period('MD', 'Sun'))).toEqual([]);
   });
 
+  // 47.12 is a list of seven locatives; 6th, 8th and 12th cannot hold together, so the list is
+  // read as alternatives. Each condition alone fires; 'samyute' is joined (same sign), not aspect.
+  const sun = (p: Partial<Planets>): string[] => hits(view(p), period('MD', 'Sun'));
+  it('Sun 47.12: debilitated alone (Libra, the 7th, Saturn moved out) fires', () => {
+    expect(sun({ Sun: 'Libra 10', Saturn: 'Taurus 10' })).toEqual(['Sun:caution']);
+  });
+  it('Sun 47.12: in the 8th (Scorpio) fires; in the 12th (Pisces) fires', () => {
+    expect(sun({ Sun: 'Scorpio 5', Moon: 'Pisces 20' })).toEqual(['Sun:caution']);
+    expect(sun({ Sun: 'Pisces 5' })).toEqual(['Sun:caution']);
+  });
+  it('Sun 47.12: joined by Saturn (lord of 10 and 11, a malefic) fires', () => {
+    expect(sun({ Saturn: 'Leo 20' })).toEqual(['Sun:caution']);
+  });
+  it('Sun 47.12: joined by Rahu fires', () => {
+    expect(sun({ Rahu: 'Leo 20' })).toEqual(['Sun:caution']);
+  });
+  it('Sun 47.12: joined by Jupiter, a benefic but lord of the 12th (Aries lagna), fires', () => {
+    expect(sun({ Jupiter: 'Leo 20' })).toEqual(['Sun:caution']);
+  });
+  it('Sun 47.12: joined by the waning Moon (BPHS 3.11) fires; by the waxing Moon does not', () => {
+    expect(sun({ Moon: 'Leo 5' })).toEqual(['Sun:caution']);
+    expect(sun({ Moon: 'Leo 20' })).toEqual([]);
+  });
+  it('Sun 47.12: only aspected by Saturn (7th from Aquarius), not joined, does not fire', () => {
+    expect(sun({ Saturn: 'Aquarius 20' })).toEqual([]);
+  });
+
+  // 47.66 'papagrahayute drishte': joined with or aspected by a malefic (BPHS 3.11 malefics,
+  // the Sun included); full graha drishti.
+  const mer = (p: Partial<Planets>): string[] => hits(view(p), period('MD', 'Mercury'));
+  it('Mercury 47.66: aspected by Mars alone (7th from Sagittarius) fires', () => {
+    expect(mer({ Rahu: 'Leo 25', Mars: 'Sagittarius 10' })).toEqual(['Mercury:caution']);
+  });
+  it('Mercury 47.66: joined by the Sun, a malefic of BPHS 3.11, fires', () => {
+    expect(mer({ Rahu: 'Leo 25', Sun: 'Gemini 1' })).toEqual(['Mercury:caution']);
+  });
+  it('Mercury 47.66: joined by the waning Moon fires; by the waxing Moon does not', () => {
+    expect(mer({ Rahu: 'Leo 25', Moon: 'Gemini 25' })).toEqual(['Mercury:caution']);
+    expect(mer({ Rahu: 'Leo 25', Sun: 'Taurus 1', Moon: 'Gemini 25' })).toEqual([]);
+  });
   it('Mercury 47.65-66: joined by Saturn fires, caution', () => {
     expect(hits(view({ Saturn: 'Gemini 25', Rahu: 'Leo 25' }), period('MD', 'Mercury'))).toEqual([
       'Mercury:caution',
@@ -325,5 +367,41 @@ describe('the career verdict is untouched (owner ruling)', () => {
     );
     expect(files.length).toBeGreaterThan(0);
     for (const f of files) expect(readFileSync(new URL(f, dir), 'utf8'), f).not.toMatch(/pravasa/i);
+  });
+});
+
+describe('glossary coverage of the away-from-home text (section 11.7)', () => {
+  // Every technical word the block uses (classical and popular texts) has a glossary entry.
+  const TECH =
+    /\b(kendras?|trikonas?|dusthanas?|mahadashas?|antardashas?|yogakarakas?|rajju|pravasa|movable|nodes?|rahu|ketu|malefics?|benefics?|aspect\w*|debilitat\w*|exalt\w*|moolatrikona|own sign|lords? of (?:your|the|its) \w+|(?:its|their) lords?|lagna)\b/gi;
+  const texts = (
+    JSON.parse(
+      readFileSync(new URL('../content/en/career/pravasa.json', import.meta.url), 'utf8'),
+    ) as { entries: { text: string }[] }
+  ).entries.map((e) => e.text);
+  const patterns = glossary('en').flatMap((g) => g.match.map((m) => new RegExp(`^(?:${m})$`, 'i')));
+  it('each technical word in the pravasa content is matched by a glossary entry', () => {
+    const words = new Set(texts.flatMap((t) => [...t.matchAll(TECH)].map((m) => m[0])));
+    expect(words.size).toBeGreaterThan(10);
+    const missing = [...words].filter((w) => !patterns.some((re) => re.test(w)));
+    expect(missing).toEqual([]);
+  });
+  it('the new entries exist: dusthana, yogakaraka, movable, Rajju, pravasa', () => {
+    const ids = new Set(glossary('en').map((g) => g.id));
+    for (const id of ['dusthana', 'yogakaraka', 'movable', 'rajju', 'pravasa'])
+      expect(ids.has(`glossary.${id}`), id).toBe(true);
+  });
+  it('termUses marks the pravasa technical words', () => {
+    const [uses = []] = termUses('en', [
+      'joined by a malefic, a node or a yogakaraka, in a kendra; the Rajju yoga, movable signs',
+    ]);
+    expect(uses.map((u) => u.id)).toEqual([
+      'glossary.benefic-malefic',
+      'glossary.rahu-ketu',
+      'glossary.yogakaraka',
+      'glossary.kendra',
+      'glossary.rajju',
+      'glossary.movable',
+    ]);
   });
 });

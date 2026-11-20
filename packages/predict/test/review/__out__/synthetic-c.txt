@@ -279,4 +279,4 @@ The readings by house need your birth time.
 - Venus in Virgo: Brihat Jataka 18.15
 - Saturn in Virgo: Brihat Jataka 18.17
 
-Content en@0.4.1-r23; as of 2026-10-20.
+Content en@0.4.1-r24; as of 2026-10-20.

@@ -144,6 +144,8 @@
       "text": "The planet that rules the sign a house falls in; you could call it the house's owner. How that planet is placed shows a lot about the house.",
       "match": [
         "\\blord of (?:your|the|its) (?:(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) )?house\\b",
+        "\\blords? of (?:your|the|its) (?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth)\\b",
+        "\\b(?:its|their) lords?\\b",
         "\\blagna lord\\b",
         "\\b(?:first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth|eleventh|twelfth) lord\\b"
       ],
@@ -254,7 +256,7 @@
       "term": "Rahu and Ketu",
       "sanskrit": "Rahu (राहु), Ketu (केतु)",
       "text": "The two points where the Moon's path crosses the Sun's path, called the nodes of the Moon. They are treated as planets and as malefics. Here Rahu is the mean node, and Ketu sits exactly opposite it.",
-      "match": ["\\bRahu\\b", "\\bKetu\\b"],
+      "match": ["\\bRahu\\b", "\\bKetu\\b", "\\bnodes?\\b"],
       "status": "draft",
       "sourceRefs": ["verse:BPHS 3.11"]
     },
@@ -335,9 +337,54 @@
       "term": "Mahadasha and antardasha",
       "sanskrit": "mahadasha (महादशा), antardasha (अन्तर्दशा)",
       "text": "The planetary periods of the Vimshottari system, which divide your life into spans, each ruled by one planet. Each main period (mahadasha) is split into sub-periods (antardashas), ruled by each planet in turn.",
-      "match": ["\\bmahadasha\\b", "\\bantardasha\\b"],
+      "match": ["\\bmahadashas?\\b", "\\bantardashas?\\b"],
       "status": "draft",
       "sourceRefs": []
+    },
+    {
+      "id": "glossary.dusthana",
+      "term": "Dusthana",
+      "sanskrit": "dusthana (दुःस्थान), trika (त्रिक)",
+      "text": "The hard houses of the chart: the sixth, eighth and twelfth. A planet placed in one, or ruling one, tends to bring trouble in its own matters.",
+      "match": ["\\bdusthanas?\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.yogakaraka",
+      "term": "Yogakaraka",
+      "sanskrit": "yogakaraka (योगकारक)",
+      "text": "A planet that rules both a kendra and a trikona for your rising sign. It is the most helpful planet for that rising sign, and its periods tend to go well.",
+      "match": ["\\byogakarakas?\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 34.2"]
+    },
+    {
+      "id": "glossary.movable",
+      "term": "Movable, fixed and dual signs",
+      "sanskrit": "chara (चर), sthira (स्थिर), dvisvabhava (द्विस्वभाव)",
+      "text": "The three kinds of sign. Aries, Cancer, Libra and Capricorn are movable; Taurus, Leo, Scorpio and Aquarius are fixed; the other four are dual. Movable signs stand for change and moving about.",
+      "match": ["\\bmovable\\b"],
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "glossary.rajju",
+      "term": "Rajju yoga",
+      "sanskrit": "rajju yoga (रज्जु योग)",
+      "text": "A pattern in which all seven planets from the Sun to Saturn sit in movable signs. Parashara says those born with it like to wander and do well in another land.",
+      "match": ["\\brajju\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 35.18"]
+    },
+    {
+      "id": "glossary.pravasa",
+      "term": "Pravasa",
+      "sanskrit": "pravasa (प्रवास)",
+      "text": "Living or working away from home, in another place or land. Parashara reads it from the tenth house, the house of work.",
+      "match": ["\\bpravasa\\b"],
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.11"]
     },
     {
       "id": "glossary.bphs",

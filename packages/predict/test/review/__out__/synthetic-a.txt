@@ -570,4 +570,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Jupiter rules your seventh house, or the seventh house of your navamsa: BPHS 80.23
 - Only benefics in your seventh house: BPHS 80.19
 
-Content en@0.4.1-r23; as of 2026-10-20.
+Content en@0.4.1-r24; as of 2026-10-20.

@@ -68,6 +68,20 @@ General frame (47.5-6, not travel-specific): a period lord in the lagna, aspecte
 | **47.71-73** | 4600-4604 | Ketu | in a kendra, the 11th or a trikoṇa, in a benefic's sign, aspected by a benefic, exalted or in a benefic's varga | देशान्तरप्रयाणं च निर्दिशेत् तत् सुखावहम् ॥ "**journeying to another land**: declare it as bringing happiness." | favourable (the verse says so) | **Rule**; joint vs alternative **[uncertain]**; vargas not computed |
 | 47.74-76a | 4605-4610 | Ketu | in the 3rd, 6th or 11th | अन्ते दूराटनं "at the end [of the period], long wandering" | neutral | Descriptive; "at the end" is sub-period timing the engine does not do |
 
+### A.4a Sun and Mercury: the full verse blocks (re-read 2026-11, owner ruling "as per texts")
+
+Same pinned e-text; normalised as above.
+
+- **47.7-11** (lines 4458-4468), the Sun's favourable case: *mūlatrikoṇe svakṣetre svocce vā paramoccage / kendratrikoṇalābhasthe bhāgyakarmādhipair yute // sūrye balasamāyukte …* "… in the daśā of a strong Sun". It ends at 47.11; it is not a frame for 47.12.
+- **47.12** (4469-4470): नीचे षडष्टके रिःफे दुर्बले पापसंयुते । राहुकेतुसमायुक्ते दुःस्थानाधिपसंयुते ॥ "Debilitated; in the 6th or 8th; in the 12th; weak; joined with a malefic; joined with Rahu or Ketu; joined with the lord of a bad house —"
+- **47.13** (4471-4472): तस्मिन्दाये महापीडा धनधान्यविनाशकृत् । राजकोपः प्रवासश्च राजदण्डो धनक्षयः ॥ "in that period [cut: great distress, loss of wealth and grain], the king's anger, **living away**, [cut: the king's punishment, loss of wealth]." 47.14 continues the troubles (cut) with no condition.
+- Reading: seven bare locatives, no *ca*/*vā*. "In the 6th or 8th" and "in the 12th" exclude each other, so the list cannot be joint; it is a list of alternatives. *Durbala* dropped (strength not computed). Every "joined" term is *saṃyuta*/*samāyukta*: same sign, no aspect.
+- **47.61-64** (4578-4585): Mercury's favourable case (own/exalted sign, kendra, 11th, trikoṇa, a friend's sign): great happiness, etc.
+- **47.65** (4586-4587): शुभदृष्टियुते सौम्ये भाग्ये कर्माधिपे दशा । आधिपत्ये बलवती सम्पूर्णफलदायिका ॥ "Mercury joined or aspected by a benefic, as lord of the 9th or 10th: the period, strong by lordship, gives full results." A separate favourable case, not a frame for 47.66.
+- **47.66** (4588-4589): पापग्रहयुते दृष्टे राजद्वेषं मनोरुजम् । बन्धुजनविरोधं च विदेशगमनं लभेत् ॥ "Joined with or aspected by malefic grahas: [cut: the king's enmity, mental pain, opposition of kin], and one **goes to another land**."
+- **47.67** (4590-4592): Mercury in the 6th, 8th or 12th: loss of gains, enjoyments and wealth (and cut items). A third case; no travel clause.
+- Reading: *yute dṛṣṭe* as "joined or aspected", the idiom of 47.65 and 21.14. The condition is in 47.66 alone; the cite "47.65-66" is kept for the line span. "Malefic" (*pāpagraha*) is BPHS 3.11, the Sun included.
+
 ### A.5 Antardaśā by the house from the mahādaśā lord (BPHS ch. 52-60)
 
 These chapters judge each antardaśā by the AD lord's house **counted from the MD lord** (*dāyeśāt*, "from the period lord"), and sometimes from the lagna. Recurring pattern: an AD lord in the 6th, 8th or 12th from the MD lord, especially with a malefic, gives going to another land with distress; an AD lord in a kendra, trikoṇa, 3rd or 11th from the MD lord gives favourable travel in a few named pairs. Death, disease, poison, spouse and parent clauses are cut throughout. "MD-AD" below.

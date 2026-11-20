@@ -679,4 +679,4 @@ Depending on your exact birth time, some placements would read differently, so t
 - Venus in Taurus: Brihat Jataka 18.14
 - Saturn in Pisces: Brihat Jataka 18.19
 
-Content en@0.4.1-r23; as of 2026-10-20.
+Content en@0.4.1-r24; as of 2026-10-20.
