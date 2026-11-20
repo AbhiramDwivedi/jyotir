@@ -139,11 +139,11 @@ When:
 - 2029 to 2031 (part of the time above): a tighter time for money. Money may come in more slowly or go out faster, so plan your spending and keep something aside.
 - 2031 to 2032 (part of the time above): another tighter time.
 - 2034 to 2045: an ordinary time for money. Nothing about this time pushes it one way or the other.
-- 2045 to 2048: another tighter time.
+- 2045 to 2048: another tighter time. Life often feels lighter from 2048.
 
 ▸ All periods and their reasons
 Earlier periods:
-- 1996 to 2000: another tighter time.
+- 1996 to 2000: another tighter time. Life often feels lighter from 2000.
 - 2000 to 2003: an ordinary time.
 - 2003 to 2005: another time of ups and downs.
 - 2005 to 2016: an ordinary time.
@@ -267,7 +267,7 @@ When:
 - 2034 to 2037: an ordinary time for study. Nothing about this time pushes it one way or the other.
 - 2037 to 2040: a time of ups and downs for study. Some subjects come easily while others take more work, so build on what goes well.
 - 2040 to 2041: an ordinary time.
-- 2041 to 2044: a harder time for study. Learning may take more effort than usual, so keep a steady routine and ask for help early.
+- 2041 to 2044: a harder time for study. Learning may take more effort than usual, so keep a steady routine and ask for help early. Life often feels lighter from 2044.
 - 2044 to 2051: an ordinary time.
 - 2051 to 2070: another time of ups and downs.
 
@@ -275,13 +275,13 @@ When:
 Earlier periods:
 - 1996 to 1997: an ordinary time.
 - 1997 to 1998: another time of ups and downs.
-- 1998 to 1999: another harder time.
+- 1998 to 1999: another harder time. Life often feels lighter from 1999.
 - 1999 to 2003: an ordinary time.
 - 2003 to 2005: another time of ups and downs.
 - 2005 to 2008: an ordinary time.
 - 2008 to 2011: another time of ups and downs.
 - 2011 to 2012: an ordinary time.
-- 2012 to 2015: another harder time.
+- 2012 to 2015: another harder time. Life often feels lighter from 2015.
 - 2015 to 2018: an ordinary time.
 
 Each period and the reasons for it:
@@ -339,18 +339,18 @@ What this means for you: Commitment comes naturally to you, and a partnership, o
 When:
 - Right now, until 3 Mar 2029: a slower, harder time for married life. It is part of a longer time of ups and downs that lasts to 2034.
 - 2034 to 2041: an ordinary time for married life. Nothing about this time pushes it one way or the other.
-- 2041 to 2044: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time.
+- 2041 to 2044: a slower, harder time for married life. Plans may move slowly, so keep talking openly and give each other time. Life often feels lighter from 2044.
 - 2044 to 2051: an ordinary time.
 - 2051 to 2053: a time of ups and downs for married life. Easy spells and hard ones may take turns, so keep up the small kindnesses through both.
 
 ▸ All periods and their reasons
 Earlier periods:
 - 1996 to 1998: an ordinary time.
-- 1998 to 1999: another slower, harder time.
+- 1998 to 1999: another slower, harder time. Life often feels lighter from 1999.
 - 1999 to 2003: an ordinary time.
 - 2003 to 2005: another time of ups and downs.
 - 2005 to 2012: an ordinary time.
-- 2012 to 2015: another slower, harder time.
+- 2012 to 2015: another slower, harder time. Life often feels lighter from 2015.
 - 2015 to 2018: an ordinary time.
 
 Later periods:
@@ -392,18 +392,18 @@ What this means for you: Life with children is likely to bring you contentment. 
 When:
 - Right now, until 3 Mar 2029: a slower, harder time for plans to do with children. It is part of a longer time of ups and downs that lasts to 2034.
 - 2034 to 2041: an ordinary time for life with children. Nothing about this time pushes it one way or the other.
-- 2041 to 2044: a slower, harder time for plans to do with children. Things may take longer than you hope, so be patient and lean on support at home.
+- 2041 to 2044: a slower, harder time for plans to do with children. Things may take longer than you hope, so be patient and lean on support at home. Life often feels lighter from 2044.
 - 2044 to 2051: an ordinary time.
 - 2051 to 2053: a time of ups and downs with children. Some things go well while others take more care, so keep a calm, steady home.
 
 ▸ All periods and their reasons
 Earlier periods:
 - 1996 to 1998: an ordinary time.
-- 1998 to 1999: another slower, harder time.
+- 1998 to 1999: another slower, harder time. Life often feels lighter from 1999.
 - 1999 to 2003: an ordinary time.
 - 2003 to 2005: another time of ups and downs.
 - 2005 to 2012: an ordinary time.
-- 2012 to 2015: another slower, harder time.
+- 2012 to 2015: another slower, harder time. Life often feels lighter from 2015.
 - 2015 to 2018: an ordinary time.
 
 Later periods:
@@ -543,4 +543,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - Jupiter rules your seventh house, or the seventh house of your navamsa: BPHS 80.23
 - Only benefics in your seventh house: BPHS 80.19
 
-Content en@0.4.1-r21; as of 2026-10-20.
+Content en@0.4.1-r22; as of 2026-10-20.

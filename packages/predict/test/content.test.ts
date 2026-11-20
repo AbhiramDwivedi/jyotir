@@ -394,28 +394,8 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
     /^timing\.again$/,
     ['start', 'end', 'single', 'current', 'within', 'kind', 'domain', 'approx', 'ease', 'easeFrom'],
   ],
-  // Health's Now line carries the easier time after the stretch it folds in.
-  [
-    /^timing\.health\.now$/,
-    [
-      'md',
-      'mdSince',
-      'mdEnd',
-      'ad',
-      'adSince',
-      'adEnd',
-      'reading',
-      'direction',
-      'approx',
-      'ease',
-      'easeFrom',
-      ...NOW_FOLD_ARGS,
-      ...RULER_ARGS,
-    ],
-  ],
-  // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
-  [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
-  [timingId('window'), WINDOW_ARGS],
+  // Every hard When line names the easier time that follows it (owner's feedback, 2026-11).
+  [timingId('window'), [...WINDOW_ARGS, 'ease', 'easeFrom']],
   // A stretch no listed period covers: its years and whether it runs at asOf.
   [timingId('quiet'), ['start', 'end', 'current']],
   [timingId('empty'), ['from']],
@@ -432,6 +412,8 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'reading',
       'direction',
       'approx',
+      'ease',
+      'easeFrom',
       ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
@@ -495,7 +477,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r21');
+    expect(cat.contentVersion).toBe('en@0.4.1-r22');
   });
 });
 
