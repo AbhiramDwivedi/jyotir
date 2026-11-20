@@ -32,6 +32,7 @@ import {
   plainDomainProblems,
   plainProblems,
   plainTimingProblems,
+  pravasaProblems,
   sentences,
   tendCount,
   whenProblems,
@@ -50,7 +51,9 @@ const RECORDS = new Set(
     .map((f) => f.replace(/\.json$/, '')),
 );
 const VERSE_KEYS = new Set(
-  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': \{/gm)].map((m) => m[1] ?? ''),
+  [...versesSource().matchAll(/^ {2}'((?:BPHS|BJ|PD) [0-9.-]+)': (?:\{|ad\()/gm)].map(
+    (m) => m[1] ?? '',
+  ),
 );
 const ROWS = new Set(DOMAIN_SPECS.flatMap((s) => s.table.rows).map((r) => r.id));
 /** The domain an entry belongs to: `rule.<domain>.*`, `timing.<domain>.*`, or a row of its table. */
@@ -90,6 +93,22 @@ const RULE_ARGS = [
   'bridge',
   'route',
 ];
+const PRAVASA_ARGS = [
+  'Lord',
+  'lord',
+  'grahas',
+  'state',
+  'level',
+  'years',
+  'parentName',
+  'house',
+  'tone',
+  'single',
+  'start',
+  'end',
+  'current',
+  'approx',
+];
 const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [/^row\./, ['gender', 'clauses']],
   [/^rule\./, RULE_ARGS],
@@ -98,6 +117,8 @@ const ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   [timingId('(intro|empty)'), ['from']],
   // The short form of a later When line of a kind already said in full (user feedback, 2026-11).
   [/^timing\.again$/, ['start', 'end', 'single']],
+  // Living away from home (section 11.7): the report passes these to its texts.
+  [/^pravasa\./, PRAVASA_ARGS],
   [timingId('now'), ['md', 'ad', 'Ad', 'same', 'single', 'start', 'end', 'approx']],
   [timingId('quiet'), ['start', 'end']],
   [
@@ -309,6 +330,11 @@ describe.each(entries.map((e) => [e.id, e] as const))('entry %s', (id, e) => {
     expect([...placeholders(ast)].filter((p) => !(allowed ?? []).includes(p))).toEqual([]);
   });
 
+  if (id.startsWith('pravasa.'))
+    it('says "away from home", or for a popular entry "popular tradition" (section 11.7)', () => {
+      expect(pravasaProblems(e.text, id.startsWith('pravasa.popular.'))).toEqual([]);
+    });
+
   it('every sourceRef resolves', () => {
     for (const ref of e.sourceRefs) {
       const [kind, value = ''] = ref.split(/:(.*)/s);
@@ -389,33 +415,14 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
   // several), and `again` when the same planet was just read from the other side (domainImpact).
   [/^rule\./, ['grahaKey', 'gender', 'frame', 'companionKey', 'again']],
   [/^row\./, ['gender']],
+  [/^pravasa\./, PRAVASA_ARGS],
   // The short form of a later When line: its window args, the kind of time and the domain.
   [
     /^timing\.again$/,
     ['start', 'end', 'single', 'current', 'within', 'kind', 'domain', 'approx', 'ease', 'easeFrom'],
   ],
-  // Health's Now line carries the easier time after the stretch it folds in.
-  [
-    /^timing\.health\.now$/,
-    [
-      'md',
-      'mdSince',
-      'mdEnd',
-      'ad',
-      'adSince',
-      'adEnd',
-      'reading',
-      'direction',
-      'approx',
-      'ease',
-      'easeFrom',
-      ...NOW_FOLD_ARGS,
-      ...RULER_ARGS,
-    ],
-  ],
-  // Health names the easier stretch that follows a hard one (user's health rules, 2026-11-14).
-  [/^timing\.health\.window$/, [...WINDOW_ARGS, 'ease', 'easeFrom']],
-  [timingId('window'), WINDOW_ARGS],
+  // Every hard When line names the easier time that follows it (owner's feedback, 2026-11).
+  [timingId('window'), [...WINDOW_ARGS, 'ease', 'easeFrom']],
   // A stretch no listed period covers: its years and whether it runs at asOf.
   [timingId('quiet'), ['start', 'end', 'current']],
   [timingId('empty'), ['from']],
@@ -432,6 +439,8 @@ const IMPACT_ALLOWED: readonly (readonly [RegExp, readonly string[]])[] = [
       'reading',
       'direction',
       'approx',
+      'ease',
+      'easeFrom',
       ...NOW_FOLD_ARGS,
       ...RULER_ARGS,
     ],
@@ -495,7 +504,7 @@ describe('impact layer (R2): every rule, row and period reading has a plain line
     for (const d of ['supports', 'afflicts', '_other']) expect(dirs, d).toContain(d);
   });
   it('the content version is the R2 one', () => {
-    expect(cat.contentVersion).toBe('en@0.4.1-r21');
+    expect(cat.contentVersion).toBe('en@0.4.1-r23');
   });
 });
 
@@ -577,17 +586,21 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
   const isWindow = /^timing\.[a-z]+\.window$/.test(id);
   // The short form: its years, the kind of time, and for health when it eases; years approximate.
   const isAgain = id === 'timing.again';
+  // Away from home (section 11.7): the paragraph is three sentences, a When line up to three.
+  const isPravasa = id.startsWith('pravasa.');
   const maxSentences = id.startsWith('rule.')
     ? 3
-    : id.startsWith('row.')
-      ? 4
-      : isNow
-        ? 7
-        : isWindow
-          ? 6
-          : isAgain
-            ? 3
-            : 2;
+    : id === 'pravasa.row' || id === 'pravasa.when'
+      ? 3
+      : id.startsWith('row.')
+        ? 4
+        : isNow
+          ? 7
+          : isWindow
+            ? 6
+            : isAgain
+              ? 3
+              : 2;
 
   it(
     'has the sentence count STYLE.md section 6 allows',
@@ -614,6 +627,26 @@ describe.each(withImpact.map((e) => [e.id, e] as const))('impact of %s', (id, e)
           const problems = isAgain
             ? plainTimingProblems(t, true)
             : (isTimingLine ? plainTimingProblems : plainProblems)(t);
+          expect(problems, t).toEqual([]);
+        });
+      },
+      RENDER_ALL_TIMEOUT,
+    );
+
+  // Away from home (section 11.7, owner's ruling 2026-11): every plain line passes the plain
+  // lint (a When line the When lint) and names no planet; the classical lines say "away from
+  // home" and never "abroad" or a move; every popular line says it is popular tradition.
+  if (isPravasa)
+    it(
+      'passes the plain and away-from-home lints in every branch',
+      async () => {
+        const popular = id.startsWith('pravasa.popular.');
+        await eachYielding(await renderAll(), (t) => {
+          const problems = [
+            ...(id === 'pravasa.when' ? plainTimingProblems(t) : plainProblems(t)),
+            ...planetNameProblems(t),
+            ...pravasaProblems(t, popular),
+          ];
           expect(problems, t).toEqual([]);
         });
       },
@@ -777,6 +810,23 @@ describe('plain-language lint: the patterns themselves (STYLE.md section 6)', ()
       'Right now, until 20 Jan 1911: a slower, harder time for married life. Things may take longer than you hope, and patience and honest talk help most.',
     ])
       expect(plainTimingProblems(w), w).toEqual([]);
+  });
+  it('keeps foreign travel and moves out of a classical away-from-home line (section 11.7)', () => {
+    for (const w of [
+      'Time spent abroad may suit you.',
+      'A time of foreign travel for work.',
+      'Work overseas may come up.',
+      'You may emigrate in these years.',
+      'You may settle in another place.',
+      'A visa may come through.',
+      'You will travel for work.',
+      'You will move for work.',
+    ]) {
+      expect(pravasaProblems(w), w).not.toEqual([]);
+      expect(pravasaProblems(`In popular tradition: ${w}`, true), w).toEqual([]);
+    }
+    expect(pravasaProblems('A time that may take you away from home for work.')).toEqual([]);
+    expect(pravasaProblems('Travel abroad is a common belief.', true)).not.toEqual([]);
   });
   it('catches repeated openings, too many "tends to" and long sentences across a domain', () => {
     const same = 'Your chart is kind. Your chart is warm. Your chart is calm. Your chart is fair.';

@@ -15,6 +15,7 @@ import type {
   PlacementsReport,
   TimingReport,
 } from './build.js';
+import type { PravasaReport } from './pravasa.js';
 
 /** The chevron labels, as the web shows them. */
 export const CHEVRON = {
@@ -78,13 +79,52 @@ function when(out: string[], t: TimingReport): void {
   out.push('');
 }
 
-function domain(out: string[], d: DomainReport, timing: readonly TimingReport[]): void {
+/**
+ * The career card's "away from home" block (section 11.7): the plain paragraph, its own When
+ * lines, the findings and every period's reason behind one chevron, then the popular block.
+ * Nothing is printed when no rule fires, no period applies and no popular reading applies.
+ */
+function pravasa(out: string[], p: PravasaReport): void {
+  const shown = p.when.filter((w) => w.shown);
+  const hidden = p.when.filter((w) => !w.shown);
+  if (p.impact || p.when.length > 0) {
+    out.push(`### ${p.label.text}`);
+    if (p.impact) out.push(p.impact.text);
+    if (p.whenLead) out.push(p.whenLead.text);
+    for (const w of shown) out.push(`- ${w.text.text}`);
+    out.push('');
+    if (p.findings.length > 0 || p.when.length > 0) {
+      out.push(`▸ ${CHEVRON.why}`);
+      for (const f of p.findings) out.push(`- ${f.text}`);
+      if (hidden.length > 0) out.push(`${CHEVRON.periods}:`);
+      for (const w of hidden) out.push(`- ${w.text.text}`);
+      if (p.when.length > 0) out.push(`${CHEVRON.reasons}:`);
+      for (const w of p.when) for (const r of w.reasons) out.push(`- ${r.text}`);
+      out.push('');
+    }
+  }
+  if (p.popular) {
+    out.push(`### ${p.popular.label.text}`);
+    for (const i of p.popular.impact) out.push(`- ${i.text}`);
+    out.push('', `▸ ${CHEVRON.popular}`);
+    for (const f of p.popular.findings) out.push(`- ${f.text}`);
+    out.push('');
+  }
+}
+
+function domain(
+  out: string[],
+  d: DomainReport,
+  timing: readonly TimingReport[],
+  away?: PravasaReport,
+): void {
   out.push(`## ${d.title.text}: ${d.headline.text}`);
   if (d.timeSensitive) out.push(d.timeSensitive.text);
   for (const t of d.timeSensitiveInputs ?? []) out.push(t.text);
   out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
   if (d.careNote) out.push(d.careNote.text, '');
   for (const t of timing) if (t.domain === d.domain) when(out, t);
+  if (away) pravasa(out, away);
   out.push(`▸ ${CHEVRON.why}`);
   out.push(`Overall: ${d.stateLabel.text}.`, '', d.summary.text, '');
   if (d.mergeNote) out.push(d.mergeNote.text, '');
@@ -123,7 +163,8 @@ export function renderReportText(r: AssembledReport): string {
   const out: string[] = [];
   const draft = r.domains.some((d) => d.summary.status !== 'reviewed');
   if (draft) out.push('Draft: not yet reviewed by a qualified reader.', '');
-  for (const d of r.domains) domain(out, d, r.timing);
+  for (const d of r.domains)
+    domain(out, d, r.timing, d.domain === 'career' ? r.pravasa : undefined);
   out.push(`## ${r.popularBlock.label.text}`, r.popularBlock.impact.text, '');
   out.push(`▸ ${CHEVRON.popular}`, r.popularBlock.text.text, '');
   placements(out, r.placements);

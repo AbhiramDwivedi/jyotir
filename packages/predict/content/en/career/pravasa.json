@@ -1,0 +1,248 @@
+{
+  "locale": "en",
+  "kind": "report",
+  "entries": [
+    {
+      "id": "pravasa.label",
+      "text": "Living or working away from home",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.11"]
+    },
+    {
+      "id": "pravasa.row",
+      "text": "{state, select, supports {Parashara examines time away from home (pravasa) from the tenth house (BPHS 11.11). Every rule found here that speaks of it says one is happy or well while away, so it is read as favourable.} other {Parashara examines time away from home (pravasa) from the tenth house (BPHS 11.11). The rules found here name it without calling it good or bad, so it is read as neither.}}",
+      "impact": "{state, select, supports {Living or working away from home may suit you. Time spent away for work often goes well and can bring you something good. If a move or a long stay elsewhere comes up, it is worth weighing seriously.} other {Time living or working away from home may be part of your working life. That is neither good nor bad in itself, and much depends on how you plan it. If time away comes up, plan ahead so work, rest and the people close to you all get their share.}}",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 11.11", "verse:BPHS 24.62", "verse:BPHS 24.70", "verse:BPHS 35.18"]
+    },
+    {
+      "id": "pravasa.finding.12th-afflicted",
+      "text": "{Lord}, lord of your twelfth house, is joined by a malefic, a malefic sits in the twelfth, and a malefic aspects the twelfth or its lord ({grahas}). Parashara reads the three together as going from land to land (BPHS 23.11).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 23.11"]
+    },
+    {
+      "id": "pravasa.finding.12th-benefic",
+      "text": "{Lord}, lord of your twelfth house, is in a sign owned by a benefic, a benefic sits in the twelfth, and a benefic aspects the twelfth or its lord ({grahas}). Parashara reads the three together as moving away from one's own land (BPHS 23.12).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 23.12"]
+    },
+    {
+      "id": "pravasa.finding.6th-lord-in-2nd",
+      "text": "{Lord}, lord of your sixth house, is in your second house. Parashara says one born so lives in another land, is happy there and is devoted to their own work (BPHS 24.62).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 24.62"]
+    },
+    {
+      "id": "pravasa.finding.6th-lord-in-10th",
+      "text": "{Lord}, lord of your sixth house, is in your tenth house. Parashara says one born so is happy in another land (BPHS 24.70).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 24.70"]
+    },
+    {
+      "id": "pravasa.finding.11th-lord-in-6th",
+      "text": "{Lord}, lord of your eleventh house, is in your sixth house. Parashara counts one born so among those who live away from home (BPHS 24.126); only that clause of the verse is used.",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 24.126"]
+    },
+    {
+      "id": "pravasa.finding.rajju",
+      "text": "All seven planets from the Sun to Saturn are in movable signs, the Rajju yoga. Parashara calls those born in it fond of wandering and well in another land (BPHS 35.18), as does Varahamihira (Brihat Jataka 12.11).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 35.18", "verse:BJ 12.11"]
+    },
+    {
+      "id": "pravasa.timeLead",
+      "text": "The periods below are those whose ruler a finding above names, or which Parashara's chapters on the results of periods tie to time away from home (BPHS chapters 47 and 52 to 60).",
+      "impact": "Some times in your life may bring more time away from home for work. They are listed below.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.timePast",
+      "text": "Every period that Parashara's chapters on the results of periods, or a finding above, tie to time away from home ends before the report's date. They are listed below.",
+      "impact": "The times in your life that point to more time away from home for work have already passed.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.when",
+      "text": "{single, select, yes {{start}} other {{start} to {end}}}: a period read as a time away from home, {tone, select, supports {a favourable one} caution {with some strain} other {neither good nor bad}}{approx, select, yes { (the years are approximate)} other {}}.",
+      "impact": "{single, select, yes {{start}} other {{start} to {end}}}{current, select, yes { (now)} other {}}: {tone, select, supports {a time that may take you away from home for work, and time away often goes well. If a chance to work elsewhere comes up, it is worth a close look.} caution {a time that may take you away from home for work, and time away may come with some strain. Plan ahead and keep in touch with people close to you.} other {a time that may take you away from home for work. Plan ahead so time away and time at home stay in balance.}}{approx, select, yes { The years are approximate.} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.why.indicator",
+      "text": "{level, select, MD {Mahadasha of {lord}} other {Antardasha of {lord} within the mahadasha of {parentName}}}, {years}: {Lord} rules your {house} house and a finding above names it, so its period is read as a time away from home{tone, select, supports {, a favourable one} other {}}. This is the report's own reading, after the rule that a period brings the results of the houses its ruler owns; no verse ties this period to travel.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.why.md.Sun",
+      "text": "Mahadasha of the Sun, {years}: the Sun is debilitated, in the sixth, eighth or twelfth house, or joined by a malefic, a node or the lord of the sixth, eighth or twelfth. Parashara lists time away from home among the strains of such a period (BPHS 47.12-13).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.12"]
+    },
+    {
+      "id": "pravasa.why.md.Mars",
+      "text": "Mahadasha of Mars, {years}: Mars is exalted, in moolatrikona or in its own sign, in a kendra, a trikona, the second or the eleventh, and aspected by a benefic. Parashara gives gaining a position in another land in such a period (BPHS 47.28-30).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.28"]
+    },
+    {
+      "id": "pravasa.why.md.Rahu",
+      "text": "Mahadasha of Rahu, {years}: Rahu is in Taurus, his exaltation. Parashara gives honour from a ruler in another land in his period (BPHS 47.35-38).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.35"]
+    },
+    {
+      "id": "pravasa.why.md.Mercury",
+      "text": "Mahadasha of Mercury, {years}: Mercury is joined or aspected by a malefic. Parashara lists going to another land among the strains of such a period (BPHS 47.65-66).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.65"]
+    },
+    {
+      "id": "pravasa.why.md.Ketu",
+      "text": "Mahadasha of Ketu, {years}: Ketu is in a kendra, a trikona or the eleventh, in a benefic's sign, and aspected by a benefic. Parashara gives travel to another place that brings happiness (BPHS 47.71-73).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.71"]
+    },
+    {
+      "id": "pravasa.why.ad.Rahu-Sun-55.66",
+      "text": "Antardasha of the Sun within the mahadasha of Rahu, {years}: the Sun is in a kendra, a trikona, the third or the eleventh from Rahu. Parashara gives honour in another land (BPHS 55.66).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 55.66"]
+    },
+    {
+      "id": "pravasa.why.ad.Mercury-Moon-58.31",
+      "text": "Antardasha of the Moon within the mahadasha of Mercury, {years}: the Moon is in a kendra, a trikona, the third or the eleventh from Mercury. Parashara gives gain of wealth from another land (BPHS 58.31-32).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 58.31"]
+    },
+    {
+      "id": "pravasa.why.ad.Ketu-Jupiter-59.57",
+      "text": "Antardasha of Jupiter within the mahadasha of Ketu, {years}: Jupiter is in a kendra, a trikona, the third or the eleventh from Ketu, joined by a benefic. Parashara gives favourable travel to a distant place (BPHS 59.57-58).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 59.57"]
+    },
+    {
+      "id": "pravasa.why.ad.Mars-Sun-54.64",
+      "text": "Antardasha of the Sun within the mahadasha of Mars, {years}: the Sun is joined by the lord of the ninth or tenth house. Parashara gives meeting a ruler in another land (BPHS 54.64-66).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 54.64"]
+    },
+    {
+      "id": "pravasa.why.ad.Rahu-Sun-55.62",
+      "text": "Antardasha of the Sun within the mahadasha of Rahu, {years}: the Sun is joined by the lords of the ninth house and of the lagna, and aspected by the lord of the tenth. Parashara gives fame and going to another land (BPHS 55.62-63).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 55.62"]
+    },
+    {
+      "id": "pravasa.why.ad.Mercury-Ketu-58.7",
+      "text": "Antardasha of Ketu within the mahadasha of Mercury, {years}: Ketu is in a kendra or the eleventh from Mercury, joined by a yogakaraka for your lagna. Parashara gives wealth through travel (BPHS 58.7-8).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 58.7"]
+    },
+    {
+      "id": "pravasa.why.ad.Sun-Ketu-52.61",
+      "text": "Antardasha of Ketu within the mahadasha of the Sun, {years}: Ketu is in the eighth or twelfth from the Sun, joined by a malefic. Parashara lists going to another land among the strains of this period (BPHS 52.61).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 52.61"]
+    },
+    {
+      "id": "pravasa.why.ad.Moon-Sun-53.68",
+      "text": "Antardasha of the Sun within the mahadasha of the Moon, {years}: the Sun is in the eighth or twelfth from the Moon, joined by a malefic. Parashara gives hardship in going away (BPHS 53.68-69).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 53.68"]
+    },
+    {
+      "id": "pravasa.why.ad.Moon-Venus-53.62",
+      "text": "Antardasha of Venus within the mahadasha of the Moon, {years}: Venus is in the sixth, eighth or twelfth from the Moon, joined by a malefic. Parashara speaks of sorrow while living in another land (BPHS 53.62).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 53.62"]
+    },
+    {
+      "id": "pravasa.why.ad.Moon-Jupiter-53.29",
+      "text": "Antardasha of Jupiter within the mahadasha of the Moon, {years}: Jupiter is in the sixth, eighth or twelfth from the Moon. Parashara gives going to another land, good at the start and harder at the end (BPHS 53.29-30).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 53.29"]
+    },
+    {
+      "id": "pravasa.why.ad.Rahu-Saturn-55.27",
+      "text": "Antardasha of Saturn within the mahadasha of Rahu, {years}: Saturn is in the sixth, eighth or twelfth from Rahu, joined by a malefic. Parashara gives moving about in other lands (BPHS 55.27-28).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 55.27"]
+    },
+    {
+      "id": "pravasa.why.ad.Rahu-Sun-55.64",
+      "text": "Antardasha of the Sun within the mahadasha of Rahu, {years}: the Sun is in the sixth, eighth or twelfth from Rahu. Parashara gives travel with some trouble (BPHS 55.64-65).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 55.64"]
+    },
+    {
+      "id": "pravasa.why.ad.Jupiter-Mercury-56.25",
+      "text": "Antardasha of Mercury within the mahadasha of Jupiter, {years}: Mercury is in the sixth, eighth or twelfth from Jupiter, joined by a malefic and aspected by no benefic. Parashara gives going to another land and wandering in many places (BPHS 56.25-26).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 56.25"]
+    },
+    {
+      "id": "pravasa.why.ad.Saturn-Jupiter-57.74",
+      "text": "Antardasha of Jupiter within the mahadasha of Saturn, {years}: Jupiter is in the sixth, eighth or twelfth from Saturn, and debilitated or joined by a malefic. Parashara gives going to another land (BPHS 57.74-75).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 57.74"]
+    },
+    {
+      "id": "pravasa.why.ad.Ketu-Sun-59.18",
+      "text": "Antardasha of the Sun within the mahadasha of Ketu, {years}: the Sun is in the eighth or twelfth from Ketu, joined by a malefic. Parashara gives going to another land (BPHS 59.18-19).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 59.18"]
+    },
+    {
+      "id": "pravasa.why.ad.Venus-Moon-60.25",
+      "text": "Antardasha of the Moon within the mahadasha of Venus, {years}: the Moon is in the sixth, eighth or twelfth from Venus. Parashara gives moving about, going to another land and pilgrimage (BPHS 60.25-26).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 60.25"]
+    },
+    {
+      "id": "pravasa.why.ad.Venus-Jupiter-60.49",
+      "text": "Antardasha of Jupiter within the mahadasha of Venus, {years}: Jupiter is in the sixth or twelfth from Venus, joined by a malefic. Parashara gives a change of place and living away from home (BPHS 60.49-50).",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 60.49"]
+    },
+    {
+      "id": "pravasa.popular.label",
+      "text": "Travel abroad (a common modern reading): popular tradition",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.popular.12th-lord-foreign-settlement",
+      "text": "The lord of your twelfth house is in the twelfth. Popular tradition reads this as settling abroad; no classical source for it was found, and Parashara's verses on the twelfth speak of moving about, not of settling in another country (BPHS 23.11).",
+      "impact": "In popular tradition, this pattern is linked with settling abroad. No classical source says so, so treat it as a common belief only.",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 23.11"]
+    },
+    {
+      "id": "pravasa.popular.rahu-foreign",
+      "text": "Rahu is in your twelfth, ninth or tenth house, or joined by the lord of the twelfth. Popular tradition reads this as foreign connections; it is later tradition, and the nearest classical text is a period result, honour from a ruler of another land in Rahu's mahadasha (BPHS 47.35-38).",
+      "impact": "In popular tradition, this pattern is linked with foreign connections and work overseas. It is a later belief, not one of the classical rules used above.",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 47.35"]
+    },
+    {
+      "id": "pravasa.popular.9th-long-journeys",
+      "text": "The lord of your ninth house is joined by the lord of the twelfth, or the lord of the twelfth is in the ninth. Popular tradition reads this as long-distance travel; Parashara gives the ninth house pilgrimage only, and long-distance travel is later tradition.",
+      "impact": "In popular tradition, this pattern is linked with long-distance travel, often abroad. It is a later belief, not one of the classical rules used above.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "pravasa.popular.movable-signs",
+      "text": "At least three of your lagna, your twelfth house and their lords are in movable signs. Popular tradition reads this as a travelling life; only the full Rajju yoga, with all seven planets in movable signs, is classical (BPHS 35.18), and no source was found for this weaker form.",
+      "impact": "In popular tradition, this pattern is linked with a travelling life, often abroad. No classical source says so, so treat it as a common belief only.",
+      "status": "draft",
+      "sourceRefs": ["verse:BPHS 35.18"]
+    }
+  ]
+}

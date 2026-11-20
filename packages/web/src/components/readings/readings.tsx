@@ -50,6 +50,7 @@ export function Readings({
             glossary={glossary}
             timeExact={timeExact}
             timing={report.timing.find((tr) => tr.domain === d.domain)}
+            pravasa={d.domain === 'career' ? report.pravasa : undefined}
           />
         ))}
       </section>

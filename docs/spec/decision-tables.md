@@ -466,6 +466,8 @@ BPHS 48.1 (4640-4641) is a transition verse ("now I tell results from the mutual
 | children | `children.bhava.dasha-of-5th-lord-or-occupant@1` | `children.karaka.dasha-of-jupiter@1` (32.34, 70.3a) | 48.4a (*putrajaṃ sukham*) |
 | education | `education.bhava.dasha-of-5th-lord-or-occupant@1` | `education.karaka.dasha-of-karaka@1`: Jupiter (3.13, 70.3a), Mercury (PD 15.15) | 48.4a (*vidyāpti*) |
 
+Career's away-from-home theme (§11.7.3) has its own timing rules, activated by graha and by the antardaśā lord's house from the mahādaśā lord; it does not use this activation.
+
 **Direction.** Computed per period lord with the marriage leans, which hold for every domain (owner O4): functional nature; natal house: kendra or trikoṇa +, houses 2, 3, 6, 8, 11, 12 −; company of a 3rd/6th/11th lord −; lacking strength −; *śubhānām api*, 48.19a. Then any + with any − gives mixed. The house mapping is **editorial**: 48.8 says a graha in a good house gives good results and defines no house; 48.18b-20a supports the − for the 3rd, 6th, 8th and 11th. There is no own-house exception: no period verse supports one, and 48.18b-19a gives the 3rd, 6th and 11th evil results even for benefics, so a wealth period lord in the 2nd or 11th gets the − like any other. The natal 13.1b, 13.4 and 22.2 findings still show in the natal reading. Two changes, both **editorial**:
 1. **Malefic occupant.** The marriage lean "a natural malefic other than the nodes in the 7th: −" applies only where the domain's bhava input has a malefic-occupant rule: wealth (2nd, 13.2b) and health (1st, 12.3).
 2. **Career only.** The 10th lord joined by the 5th or 9th lord: + (48.9). The 10th lord in the lagna **and** the lagna lord in the 10th: + for both (48.17b-18a, joint). The Venus-in-the-11th exception (60.1) stays marriage-only.
@@ -484,13 +486,13 @@ A period lord that holds several roles in one domain gets **one** line listing e
 
 ## 11. DRAFT table: career (`career@0.1.0-draft`)
 
-The house is the 10th. BPHS 11.11 gives it rulership, *ākāśavṛtti* (livelihood) and honour; its father, living abroad and debt are **not used**. BPHS is primary for the house and its lord. The kāraka family is **Sun, Mercury, Jupiter, Saturn**, per Phaladīpikā 15.17 (10th: *jīva-bhānu-jña-mandāḥ*); BPHS 32.34 names Mercury alone for the 10th and so agrees on Mercury; 70.2b gives Mercury "trade, work, livelihood". The four are combined by §2.4 and rank below B and L in the rows. The D10 is the varga input. BPHS 7.3 says only *daśāṃśe mahat phalam*, "in the D10, the great result"; reading it for career is an **interpretation**, and the report labels it so. Frames: lagna, Moon, D10.
+The house is the 10th. BPHS 11.11 gives it rulership, *ākāśavṛtti* (livelihood) and honour; its father and debt are **not used**. Its *pravāsa*, living away from home, is used by the separate sub-section §11.7, which does not feed the career rows below. BPHS is primary for the house and its lord. The kāraka family is **Sun, Mercury, Jupiter, Saturn**, per Phaladīpikā 15.17 (10th: *jīva-bhānu-jña-mandāḥ*); BPHS 32.34 names Mercury alone for the 10th and so agrees on Mercury; 70.2b gives Mercury "trade, work, livelihood". The four are combined by §2.4 and rank below B and L in the rows. The D10 is the varga input. BPHS 7.3 says only *daśāṃśe mahat phalam*, "in the D10, the great result"; reading it for career is an **interpretation**, and the report labels it so. Frames: lagna, Moon, D10.
 
 ### 11.1 Principles cited (all located)
 
 | Ref | Sanskrit (normalised) | Translation |
 |---|---|---|
-| BPHS 11.11 | राज्यं चाकाशवृत्तिं च मानं चैव पितुस्तथा । प्रवासस्य ऋणस्यापि व्योमस्थानान्निरीक्षणम् ॥ (e-text `चाकाशंवृत्तिं` **[uncertain]**) | "Rulership, livelihood [uncertain: *ākāśavṛtti*] and honour, likewise of the father, of living abroad and of debt: examination from the 10th." |
+| BPHS 11.11 | राज्यं चाकाशवृत्तिं च मानं चैव पितुस्तथा । प्रवासस्य ऋणस्यापि व्योमस्थानान्निरीक्षणम् ॥ (e-text `चाकाशंवृत्तिं` **[uncertain]**) | "Rulership, livelihood [uncertain: *ākāśavṛtti*] and honour, likewise of the father, of living away from home (*pravāsa*) and of debt: examination from the 10th." *Pravāsa* is used in §11.7 |
 | BPHS 11.14-16 | (see §6.1) | A house prospers when joined or aspected by benefics; its results are destroyed when its lord is afflicted |
 | BPHS 21.2 | सबले कर्मभावेशे स्वोच्चे स्वांशे स्वराशिगे । जातस्तातसुखेनाढ्यो यशस्वी शुभकर्मकृत् ॥ | "When the 10th lord is strong, in exaltation, own aṃśa or own sign, the native is rich in happiness from the father, famous, a doer of good works." |
 | BPHS 21.3a | कर्माधिपो बलोनश्चेत् कर्मवैकल्यमादिशेत् । | "If the 10th lord lacks strength, declare deficiency in work." |
@@ -590,6 +592,137 @@ G = {B, L, Y}, the house-side inputs. Kāraka rule (§2.4): no full row fires on
 - Not used: PD 5.1-8 (livelihood from the navāṃśa of the 10th lord, and occupation lists; only PD 15.15 and 15.17 are cited, `sources.md` §1.2, and naming occupations is out of scope); 21.9 (about the 11th lord); 21.16 (*karmāṃśa* unclear); 21.5 and 21.6 (moral judgments).
 - "Good house" in 21.4 is read from ch. 24's per-house verses, so the 2nd, 3rd and 11th count as good here, although 32.35-36 calls them cruel. Editorial: the specific verses win.
 - Mercury is often within combustion range, so its kāraka slot may often be challenging (OQ-DT-11).
+
+### 11.7 Sub-section: away from home (`career.pravasa@1`)
+
+**Status: adopted (owner, 2026-11; OQ-DT-21 resolved), content en@0.4.1-r23.** Implemented in `packages/predict/src/pravasa/index.ts` (rules) and `src/report/pravasa.ts` (the career card's block). The owner's rulings:
+
+1. **Multi-condition verses are joint**, as O12 reads 21.18: 23.11, 23.12, the Mars (47.28-30) and Ketu (47.71-73) mahādaśā rows, and every antardaśā row whose verse lists conditions together. The Sun (47.12-13) and Mercury (47.65-66) mahādaśā rows stay **alternatives**, as those verses list them.
+2. **The aspect clause of 23.11 and 23.12 is read "either"**: a malefic (benefic) aspect on the 12th sign **or** on the 12th lord satisfies it. The locative *sandṛṣṭe* stands in the same absolute construction as *vyayeśe* (the 12th lord) and *vyaye/vyayarkṣe* (the 12th), so it agrees grammatically with both, and the verse does not choose.
+3. **Mars mahādaśā** (47.28-30): (exalted, mūlatrikoṇa or own sign) **and** (a kendra, a trikoṇa, the 2nd or the 11th) **and** aspected by a natural benefic. Full strength and a benefic aṃśa are left out.
+4. **Ketu mahādaśā** (47.71-73): (a kendra, a trikoṇa or the 11th) **and** a benefic's sign **and** aspected by a natural benefic. The "exalted or in a benefic's varga" term is dropped (no varga, and the Scorpio exaltation is not substituted for it).
+5. **The Mercury-Ketu row (58.7-8) is kept**, with the yogakāraka of the lagna from BPHS 34 (`yogakarakas(lagnaSign)`, `functional-nature.md`).
+6. **Classical lines say "away from home"**; foreign travel appears only in the popular block, labelled like the mangal block ("popular tradition"). Strength, varga and avasthā terms are left out everywhere.
+7. **Sensitive subjects**: no death, fate or certainty, no spouse-health or father content; a `caution` line says only that time away may come with some strain.
+8. **Placement**: inside the career card, after its When lines: a short plain paragraph when a natal rule fires; its own When lines (current and next shown, the rest and every period's reason with its verse behind the chevron); then the popular block with its own chevron. It never changes a CAR row, and its When lines carry **no easing clause** ("Life often feels lighter …" is for hard career/marriage/health lines only).
+
+Editorial points recorded with the adoption: Mercury made malefic **only** by the graha being judged does not count as that graha's malefic companion (else the Sun would always be "with a malefic" beside Mercury, since the Sun itself makes Mercury malefic, BPHS 3.11); all rules are read in the lagna frame at the stated birth time (no segment search), and a chart without a birth time gives PRV-00 and no period lines; a neutral period lying wholly inside a line of another tone is folded into that line, so one span never gets two lines.
+
+Verses, e-text lines, the cut clauses and the uncertainties are in `research-travel-verses.md` (cited below as RT §n). Owner's direction: travel belongs inside career, the classical concept is *pravāsa*, and the report says "away from home". Foreign travel and settlement abroad appear **only** in the popular-tradition table (§11.7.5), labelled "popular tradition".
+
+**Scope and shape.** Pravāsa is a theme inside the career card, not a fifth career input: it never feeds B, L, Y, K or N and never changes a CAR row. It is neither good nor bad by default (sensitive-subject rule). Each rule has a **tone**, `supports` only where its verse says the native is happy or well abroad, otherwise `neutral`; there is no `afflicts` direction at the natal level, because no natal verse used here judges the journey itself (23.11's malefics describe the 12th, not the travel). Frame: lagna only (the verses count from the lagna; the Moon frame and D10 are not used). Wording is about living or working away from one's usual place; never "abroad", "foreign" or "overseas" (content lint, §11.7.4), never certainty.
+
+#### 11.7.1 Principles cited (all located; RT §A)
+
+| Ref | Sanskrit (normalised) | Translation |
+|---|---|---|
+| BPHS 11.11 | (see §11.1) | *Pravāsa* is examined from the 10th: this places the theme under career |
+| BPHS 23.11 | व्ययेशे पापसंयुक्ते व्यये पापसमन्विते । पापग्रहेण सन्दृष्टे देशाद्देशान्तरं गतः ॥ | "The 12th lord joined with a malefic, the 12th joined with a malefic, aspected by a malefic: goes from land to land." |
+| BPHS 23.12 | व्ययेशे शुभराशिस्थे व्ययर्क्षे शुभसंयुते । शुभग्रहेण सन्दृष्टे स्वदेशात् सञ्चरो भवेत् ॥ (e-text `श्भु` ×3) | "The 12th lord in a benefic's sign, the 12th sign joined with a benefic, aspected by a benefic: there is movement from one's own land." *svadeśāt* "from" or "within" **[uncertain]** |
+| BPHS 24.62 | षष्ठेशे धनभावस्थे साहसी कुलविश्रुतः । परदेशी सुखी वक्ता स्वकर्मनिरतः सदा ॥ | "The 6th lord in the 2nd: bold, famed in the family, living in another land, happy, a speaker, always devoted to his own work." |
+| BPHS 24.70 | षष्ठेशे दशमे भावे मानवः कुलविश्रुतः । अभक्तश्च पितुर्वक्ता विदेशे च सुखी भवेत् ॥ | "The 6th lord in the 10th: famed in the family, … a speaker, and happy in another land." The father clause is not used |
+| BPHS 24.126 | लाभेशे रोगभावस्थे … प्रवासी च … ॥ | "The 11th lord in the 6th: … one who lives away …" Only *pravāsī* is used; the illness, cruel-mind and enemies clauses are not |
+| BPHS 35.7a, 35.18; BJ 12.11a | सर्वैश्चरे स्थितै रज्जुः … ॥ अटनप्रियाः सुरूपाः परदेशस्वास्थ्यभागिनो मनुजाः … ॥ | Rajju (all seven grahas in movable signs): "fond of wandering, handsome, sharing well-being in another land"; BJ: "devoted to other lands, fond of the road". The cruel and wicked clauses are not used |
+| BPHS 24.145-148 | (method) | A lord of two houses gives both results; contradictory results cancel |
+| BPHS 47.12-13, 47.28-30, 47.35-38a, 47.65-66, 47.71-73 | RT §A.4 | Mahādaśā results with a travel clause (§11.7.3) |
+| BPHS 52-60 (per pair) | RT §A.5 | Antardaśā results by the AD lord's house from the MD lord (§11.7.3) |
+| BPHS 48.20b | (see §10.1) | Infer period results from the house lords' relations: the basis of the editorial activation rule |
+
+#### 11.7.2 Natal rules
+
+12L, 6L, 11L = the lords of the 12th, 6th and 11th from the lagna. "With" means in the same sign (as §11.2). A "benefic's sign" is a sign owned by Jupiter, Venus, Mercury or the Moon (**editorial**: the natural benefics of §2; Mercury counted as a benefic owner whatever its company).
+
+| Rule id | Family | Rung | Tone | Frames | Condition | Base facts | Cites |
+|---|---|---|---|---|---|---|---|
+| `career.pravasa.12th-afflicted@1` | yoga | placement | neutral | L | 12L with a natural malefic **and** a natural malefic in the 12th **and** a natural malefic aspecting the 12th sign or 12L (joint; RT §D.1, **[uncertain]**) | 12L, the malefics | 23.11 |
+| `career.pravasa.12th-benefic@1` | yoga | placement | neutral | L | 12L in a benefic's sign **and** a natural benefic in the 12th **and** a natural benefic aspecting the 12th sign or 12L (joint) | 12L, the benefics | 23.12 |
+| `career.pravasa.6th-lord-in-2nd@1` | bhavesh | placement | supports | L | 6L in the 2nd | 6L | 24.62 (*paradeśī sukhī*) |
+| `career.pravasa.6th-lord-in-10th@1` | bhavesh | placement | supports | L | 6L in the 10th | 6L | 24.70 (*videśe sukhī*) |
+| `career.pravasa.11th-lord-in-6th@1` | bhavesh | placement | neutral | L | 11L in the 6th | 11L | 24.126 (*pravāsī*) |
+| `career.pravasa.rajju@1` | yoga | placement | supports | (none: sign-based) | Rajju fires (`nabhasa.ts`, id `rajju`) | the seven grahas | 35.7a, 35.18; BJ 12.2a, 12.11a |
+
+Notes:
+- Rahu and Ketu count as malefics in 23.11 only if the §2 malefic set includes them; the rule follows §2 (no new convention).
+- 23.11 and 23.12 can both fire when the 12th holds a benefic and a malefic and both aspect it. Both are then shown; both tones are neutral, so nothing conflicts.
+- 24.145-148: a 6th lord that also owns another house still fires; contradictory results are not modelled (as elsewhere in ch. 24 use).
+- Vihaga (35.25), 24.124, 24.137 (pilgrimage), 24.132 (*mleccha*), 11.8 (*adhva-prayāṇa*) and the ch. 45 avasthā results are **not used** (RT §A.2, §A.6).
+
+#### 11.7.3 Timing
+
+The career PeriodLineSpec (§10.2, §11.5) is unchanged. Pravāsa has three timing rules of its own; each yields a line "a period in which living or working away from home is to the fore", with its tone, under the career card.
+
+| Rule id | Level | Activation | Tone | Cites |
+|---|---|---|---|---|
+| `career.pravasa.dasha-of-indicator@1` | MD and AD | the period lord is the lord named by a fired natal rule: 12L (23.11, 23.12), 6L (24.62, 24.70), 11L (24.126). Rajju does not activate (it names all seven grahas) | the natal rule's tone | **editorial**, by 48.20b and §10.2 (owning activation). No verse says the 12th lord's period brings travel; 48.7b gives it "much hardship" and is **not** used |
+| `career.pravasa.mahadasha-of-graha@1` | MD only | one row per graha, condition as stated (below) | per row | BPHS 47 |
+| `career.pravasa.antardasha-from-mahadasha@1` | AD only | the AD lord's house counted from the MD lord's sign in D1 (*dāyeśāt*), per pair (below) | per row | BPHS 52-60 |
+
+Mahādaśā rows (ch. 47; adopted reading, ruling 1: Sun and Mercury alternatives, Mars and Ketu joint):
+
+| Graha | Condition | Tone | Wording basis | Cite |
+|---|---|---|---|---|
+| Sun | debilitated, or in the 6th, 8th or 12th, or with a natural malefic, or with Rahu or Ketu, or with the lord of the 6th, 8th or 12th (*durbala* not computed) | caution | *pravāsa* among troubles | 47.12-13 |
+| Mars | (exalted or mūlatrikoṇa or own sign) **and** (in a kendra, trikoṇa, the 2nd or 11th) **and** aspected by a natural benefic | supports | *videśe sthānalābha*, gaining a position away from home | 47.28-30 |
+| Rahu | in Taurus (exaltation per 47.35 and the engine profile) | supports | *videśa-rāja-sanmāna*, honour from an authority elsewhere | 47.35-38a, **[uncertain]** RT §D.9 |
+| Mercury | with or aspected by a natural malefic | caution | *videśagamana* among troubles | 47.65-66 |
+| Ketu | (in a kendra, trikoṇa or the 11th) **and** in a benefic's sign **and** aspected by a natural benefic (the varga term dropped) | supports (*sukhāvaham*) | *deśāntara-prayāṇa*, a journey elsewhere that brings happiness | 47.71-73 |
+
+Antardaśā rows: only the conditional pairs of RT §A.5 whose condition is computable. House *n* "from the MD lord" = the AD lord's sign counted from the MD lord's sign (1 = same sign). "With a malefic" = a natural malefic in the AD lord's sign.
+
+| MD-AD | Condition | Tone | Cite |
+|---|---|---|---|
+| Rahu-Sun | the Sun in 1, 4, 7, 10, 5, 9, 3 or 11 from Rahu | supports | 55.66 |
+| Mercury-Moon | the Moon in 1, 4, 7, 10, 5, 9, 3 or 11 from Mercury | supports | 58.31-32 |
+| Ketu-Jupiter | Jupiter in 1, 4, 7, 10, 5, 9, 3 or 11 from Ketu **and** with a natural benefic | supports | 59.57-58 |
+| Mars-Sun | the Sun with the 9th or 10th lord | supports | 54.64-66 |
+| Rahu-Sun | the Sun with the 9th lord **and** the lagna lord **and** aspected by the 10th lord | supports | 55.62-63 |
+| Mercury-Ketu | Ketu in 1, 4, 7, 10 or 11 from Mercury **and** with a yogakāraka (BPHS 34 sense, as the engine computes it; else not evaluated) | supports | 58.7-8 |
+| Sun-Ketu | Ketu in 8 or 12 from the Sun **and** with a malefic | caution | 52.61 |
+| Moon-Sun | the Sun in 8 or 12 from the Moon **and** with a malefic | caution | 53.68-69 |
+| Moon-Venus | Venus in 6, 8 or 12 from the Moon **and** with a malefic | caution | 53.62 |
+| Moon-Jupiter | Jupiter in 6, 8 or 12 from the Moon (*durbala* not computed) | caution | 53.29-30 |
+| Rahu-Saturn | Saturn in 6, 8 or 12 from Rahu **and** with a malefic | caution | 55.27-28 |
+| Rahu-Sun | the Sun in 6, 8 or 12 from Rahu | caution | 55.64-65 |
+| Jupiter-Mercury | Mercury in 6, 8 or 12 from Jupiter **and** with a malefic **and** aspected by no natural benefic | caution | 56.25-26 |
+| Saturn-Jupiter | Jupiter in 6, 8 or 12 from Saturn **and** (debilitated **or** with a malefic) | caution | 57.74-75 |
+| Ketu-Sun | the Sun in 8 or 12 from Ketu **and** with a malefic | caution | 59.18-19 |
+| Venus-Moon | the Moon in 6, 8 or 12 from Venus | neutral (the verse includes pilgrimage) | 60.25-26 |
+| Venus-Jupiter | Jupiter in 6 or 12 from Venus **and** with a malefic | caution | 60.49-50 |
+
+A `caution` line says only that time away from home may come with strain; the cut clauses (illness, enemies, loss, relatives) are never rendered. If a period has both a `supports` and a `caution` line, both are shown (no netting), as in §10.3 roles are listed, not added.
+
+Not used for timing (RT §A.5, OQ-DT-21): the unconditional pairs (55.40, 57.60, 57.63-64, 59.61-62, 54.40), which would fire for every chart; the direction-only pairs (53.16, 55.10-11, 55.24, 60.40-41); pairs with *uncertain* readings or uncomputable terms (54.9-11 partly, 54.30-31, 56.62, 56.74-75, 57.16-18, 59.31-33, 59.45-46, 59.63-65, 60.55-56); 57.4-5 and 58.52 (dominated by cut content or *sthānabhraṃśa*, loss of place, not living away); 47.38b-40 (*yavana*), 47.40b-41 (*sthānabhraṃśa*), 47.74-76a (end of the period).
+
+#### 11.7.4 Rows
+
+No favourable/challenging verdict; the sub-section reports whether the theme is present.
+
+| Id | Condition | State | Wording | Principle encoded |
+|---|---|---|---|---|
+| PRV-00 | lagna frame unavailable | insufficient | — | 23.11-12 and ch. 24 count from the lagna |
+| PRV-01 | at least one §11.7.2 rule fires **and** every fired rule's tone is `supports` | present (supports) | living or working away from home may suit you | 24.62, 24.70, 35.18 |
+| PRV-02 | at least one §11.7.2 rule fires | present (neutral) | time living or working away from home is a theme | 11.11, 23.11-12, 24.126 |
+| PRV-97 | none fires | no-indication | — | §1.1; the absence of a rule is not a statement that one stays home |
+
+Content lint for pravāsa wording: bans "abroad", "foreign", "overseas", "emigrat", "settle", "visa", "will travel", "will move". The popular table below is exempt only for its own label.
+
+#### 11.7.5 Popular tradition (labelled; not classical)
+
+Shown, if at all, under a "popular tradition" label, with no tone and no timing. Evidence follows `docs/research/remedies-popular.md`; no printed secondary has been checked (RT §B).
+
+| Rule id | Condition | Popular claim | Classical status |
+|---|---|---|---|
+| `career.popular.12th-lord-foreign-settlement@1` | 12L in the 12th, or a graha in the 12th joined with 12L | settling abroad | **No classical source found**; 23.11-12 speak of moving about, not foreign settlement |
+| `career.popular.rahu-foreign@1` | Rahu in the 12th, 9th or 10th, or joined with 12L | foreign connections, foreign work | Later tradition; BPHS 47.38 (honour from a foreign king in Rahu's period) is the nearest text, and it is a period result, not a natal indicator |
+| `career.popular.9th-long-journeys@1` | 9L or the 9th joined with 12L | long journeys | BPHS 11.10 gives the 9th pilgrimage only; "long journeys" is later tradition |
+| `career.popular.movable-signs@1` | the lagna, 12th and their lords mostly in movable signs | a travelling life | Only full Rajju is classical (§11.7.2); this weaker form has **no source found** |
+
+Not listed even as popular tradition (no source of any kind found, RT §B P5-P8): the afflicted 4th as leaving the homeland, water signs or the 8th for sea voyages, the Moon with Rahu, 9th-12th or 3rd-12th lord links. *Mleccha*/*yavana* verses are not rendered as "foreign employer" (P9).
+
+#### 11.7.6 What the build needs
+
+- Present: `houseLord`, `houseOf`, `occupants`, `signIn`, `dignityIn`, `aspectorsOfSign`, `aspectorsOfGraha`, `conjunctWith`, `nature` (FactsView); Rajju from `yogas/nabhasa.ts` (cite "35.7, 35.18", correct); `Period.parentLords` (MD lord of an AD); Rahu exalted in Taurus and Ketu in Scorpio in `profile/north-indian.ts`.
+- Missing: a helper for the AD lord's house counted from the MD lord's sign; a pravāsa timing function separate from `periodLines` (activation here is by graha identity and relative house, not by owning or occupying a domain house); a `neutral`/`caution` tone on a career sub-theme line; the content lint above; yogakāraka for the Mercury-Ketu row (else drop the row). Strength (*durbala*, *sampūrṇa-bala*), aṃśa/varga terms and ch. 45 avasthā are not computed and are left out of the conditions.
 
 ## 12. DRAFT table: wealth (`wealth@0.1.0-draft`)
 
@@ -1219,3 +1352,4 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 - **OQ-DT-18.** Education: the D24 (7.5); 41.20-21; PD 1.10 (learning in the 2nd); the Moon as kāraka of the 4th; whether L4 should ever be able to decide without L5 (EDU-04). The 5th lord in the 5th rests on 11.14 alone (§15.2), not on a learning verse.
 - **OQ-DT-19.** The §2.2 counting rule (coordinator decision, replacing the review's R6 proposal): a finding is identified by subject and kind, associates never trigger de-duplication, and there is no direction test. Consequences to confirm: Aries lagna, Saturn in Taurus, B2's malefic-in-2nd (afflicts) moves under L11's 11th-lord-in-2nd (supports), so the lord-led reading hides the occupant's affliction (§2.3(a)); in W1, Venus counts in L2 (as Jupiter's company) and in B2 (as an occupant), which turns WLT-98 into WLT-04 (§12.4). Should an opposite-direction match stay in place instead of moving?
 - **OQ-DT-20.** Closed in v0.4.0-draft (owner, M6a.1): marriage and personality use the §2.2 subject-kind rule (`marriage@0.3.0-draft`, `personality@0.3.0-draft`). The owner's reason and the effects are in §2.2; the review outputs were regenerated and are pinned (§16.6).
+- **OQ-DT-21. Resolved (owner, 2026-11):** adopted as §11.7 with the rulings listed there (joint readings; the 23.11-12 aspect on the 12th sign or its lord; Mars and Ketu joint; Mercury-Ketu kept via BPHS 34; popular rows shown under the popular-tradition label; the editorial indicator activation, unconditional and direction-only pairs, 11.8 and Vihaga stay as §11.7.3 and §11.7.2 state). The question as first put: Career pravāsa (§11.7, proposed): adopt at all; 23.11-12 joint (proposed) or alternatives; the aspect clause on the 12th sign or its lord; the editorial `dasha-of-indicator` activation (no verse gives travel to the 12th lord's period); whether the unconditional and direction-only antardaśā pairs should be shown; whether 11.8 (*adhva-prayāṇa*, the 7th) and Vihaga (35.25) are wanted; whether any popular-tradition row (§11.7.5) is shown at all. Verse readings: `research-travel-verses.md` §D.

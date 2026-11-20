@@ -22,6 +22,7 @@ import * as marriage from './verses/marriage.mjs';
 import * as personality from './verses/personality.mjs';
 import * as wealth from './verses/wealth.mjs';
 import * as yogaReadings from './verses/yoga-readings.mjs';
+import * as pravasa from './verses/pravasa.mjs';
 
 const MODULES = [
   common,
@@ -33,6 +34,7 @@ const MODULES = [
   children,
   education,
   yogaReadings,
+  pravasa,
 ];
 
 export { BJ, BPHS, RETRIEVED } from './verses/sources.mjs';

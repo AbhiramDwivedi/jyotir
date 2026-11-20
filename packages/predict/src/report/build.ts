@@ -51,6 +51,8 @@ import { ruleKey, rungRank } from '../types.js';
 import type { Args, Catalog, ContentLocale, Text } from './content.js';
 import { catalog, glossary, render, renderImpact, termUses } from './content.js';
 import { familyLineOrder } from './order.js';
+import type { PravasaReport } from './pravasa.js';
+import { pravasaReport } from './pravasa.js';
 
 export type ReportFacts = FactsSource &
   Pick<Facts, 'dasha' | 'provenance'> &
@@ -292,6 +294,8 @@ export interface AssembledReport extends Report {
   readonly domains: readonly DomainReport[];
   readonly timing: readonly TimingReport[];
   readonly popularBlock: PopularBlock;
+  /** Career: living or working away from home (decision-tables.md section 11.7). */
+  readonly pravasa: PravasaReport;
   readonly placements: PlacementsReport;
   /**
    * Ids of the glossary entries (content/<locale>/glossary.json) the report's text uses, in
@@ -1365,27 +1369,10 @@ function whenGroup(
   const current = kept.filter(isCurrent);
   const next = kept.filter((x) => x.start > asOfMs);
   const shown = new Set([...current, ...next].slice(0, Math.max(WHEN_SHOWN, current.length)));
-  const yearOf = (ms: number): number => new Date(ms).getUTCFullYear();
-  // A stretch asking for care names the easier time after it only when the lines show one: it
-  // sits inside a supported stretch that runs on past it, or the next stretch, starting by the
-  // year it ends, reads as supported. Otherwise nothing is said.
-  const easeAt = (x: Item): { ms: number; approx: boolean } | undefined => {
-    if (x.direction !== 'afflicts') return undefined;
-    if (x.within) {
-      const outer = items.find((o) => !o.within && o.start <= x.start && x.end <= o.end);
-      return outer?.direction === 'supports' && outer.end > x.end
-        ? { ms: x.end, approx: x.approx || outer.approx }
-        : undefined;
-    }
-    const after = items.find((y) => !y.within && y.start >= x.end);
-    return after?.direction === 'supports' && yearOf(after.start) <= yearOf(x.end)
-      ? { ms: after.start, approx: x.approx || after.approx }
-      : undefined;
-  };
-  const easeLabel = (e: { ms: number; approx: boolean }): string => {
-    const iso = new Date(e.ms).toISOString();
-    return whenRange(iso, iso, dates, !e.approx).start;
-  };
+  const horizon = asOfMs + HORIZON_YEARS * 365.25 * DAY_MS;
+  const easeAt = (x: Item): Ease | undefined =>
+    x.direction === 'afflicts' ? easeAfter(lines, x.start, x.end, x.approx, horizon) : undefined;
+  const easeLabel = (e: Ease): string => easeText(e, dates);
   if (out) {
     out.spans.push(...spans.values());
     // The 'now' line says the easier time after the stretch it reads, as that line would have.
@@ -1409,6 +1396,7 @@ function whenGroup(
       !x.approx,
     );
     const ease = easeAt(x);
+    const easeFrom = ease ? easeLabel(ease) : '';
     // A line inside a stretch the 'now' line took over is marked too: the 'now' line is the
     // line above it (user feedback, 2026-11: a nested range is always marked).
     const args: Args = {
@@ -1419,8 +1407,8 @@ function whenGroup(
       within: x.within ? 'yes' : 'no',
       direction: x.direction,
       approx: x.approx ? 'yes' : 'no',
-      ease: ease ? 'yes' : 'no',
-      easeFrom: ease ? easeLabel(ease) : '',
+      ease: easeSelect(ease ? easeFrom : undefined, end),
+      easeFrom,
     };
     return remember(
       {
@@ -1440,6 +1428,69 @@ function whenGroup(
       args,
     );
   });
+}
+
+/** When a hard stretch is likely to get lighter, and whether that date is approximate. */
+interface Ease {
+  readonly ms: number;
+  readonly approx: boolean;
+}
+
+/**
+ * The easier time after a hard stretch from `start` to `end` (owner's feedback, 2026-11: every
+ * hard When and Now line says when it is likely to get lighter), worked out from all the lines,
+ * at the precision the lines are merged in (a line starting by the year another ends follows
+ * straight on). At the stretch's end, a hard line still running, or starting by that year,
+ * carries it on: one that starts after the stretch is a later line of the same hard run, and
+ * the last line of the run says when the run ends, so nothing is said here; one that holds the
+ * stretch (the longer hard time a nested line sits in) carries it to its own end. The time
+ * after is easier when nothing of ups and downs runs then (a good line, or an ordinary time);
+ * a run that ends at or past the horizon, with no good line running on, has no known end in the years shown. Otherwise
+ * nothing is said.
+ */
+function easeAfter(
+  lines: readonly TimingLine[],
+  start: number,
+  end: number,
+  approx: boolean,
+  horizon: number,
+): Ease | undefined {
+  const yearOf = (ms: number): number => new Date(ms).getUTCFullYear();
+  let t = end;
+  let inexact = approx;
+  for (;;) {
+    const at = t;
+    const active = lines
+      .map((l) => l.window)
+      .filter((w) => yearOf(Date.parse(w.startUtc)) <= yearOf(at) && Date.parse(w.endUtc) > at);
+    const hard = active.filter((w) => w.direction === 'afflicts');
+    if (hard.length === 0) {
+      // an ordinary time past the horizon is not known: no line there is listed
+      if ((active.length === 0 && at >= horizon) || active.some((w) => w.direction !== 'supports'))
+        return undefined;
+      return { ms: at, approx: inexact || active.some((w) => w.approximate) };
+    }
+    if (hard.some((w) => Date.parse(w.startUtc) > start)) return undefined;
+    t = Math.max(...hard.map((w) => Date.parse(w.endUtc)));
+    inexact ||= hard.some((w) => w.approximate);
+  }
+}
+
+/**
+ * The `ease` select of a hard line: 'same' when the easing date is the last date the line already
+ * gives (its own end, or the end of the longer time it names), so it says "Life often feels
+ * lighter after that." rather than the date again (owner's feedback, 2026-11); 'yes' with a
+ * different date; 'no' when nothing is said.
+ */
+export function easeSelect(easeFrom: string | undefined, lastDate: string): 'yes' | 'same' | 'no' {
+  if (easeFrom === undefined || easeFrom === '') return 'no';
+  return easeFrom === lastDate ? 'same' : 'yes';
+}
+
+/** The easing date as a When line gives its years: a year, or a day near asOf when exact. */
+function easeText(e: Ease, dates: WhenDates | undefined): string {
+  const iso = new Date(e.ms).toISOString();
+  return whenRange(iso, iso, dates, !e.approx).start;
 }
 
 /**
@@ -1585,6 +1636,8 @@ interface NowFold {
     readonly endMs: number;
     readonly approx: boolean;
   };
+  /** When the hard time it says (its own, or the longer one around it) is likely to get lighter. */
+  readonly easeFrom?: string;
 }
 
 /**
@@ -1599,7 +1652,6 @@ function nowLine(
   described: number | undefined,
   periods: readonly number[],
   dates: WhenDates,
-  folded: Folded,
   fold: NowFold = {},
 ): NowLine {
   const key = `timing.${domain}.now`;
@@ -1632,14 +1684,16 @@ function nowLine(
   // line that reads the same, or the ordinary time around a neutral one, is folded in.
   const readEnd = Date.parse(read?.period.level === 'MD' ? md.end.latest : ad.end.latest);
   const untilMs = Math.max(readEnd, fold.untilMs ?? readEnd);
+  const untilText =
+    untilMs === readEnd
+      ? until(read?.period.level === 'MD' ? md : ad)
+      : label(untilMs, fold.untilApprox === true);
+  // the longer time is given in years, as the When lines give it
+  const withinEnd = fold.within ? String(zonedYmd(fold.within.endMs, dates).y) : '';
   const text = renderImpact(cat, key, {
-    until:
-      untilMs === readEnd
-        ? until(read?.period.level === 'MD' ? md : ad)
-        : label(untilMs, fold.untilApprox === true),
+    until: untilText,
     within: fold.within?.direction ?? 'none',
-    // the longer time is given in years, as the When lines give it
-    withinEnd: fold.within ? String(zonedYmd(fold.within.endMs, dates).y) : '',
+    withinEnd,
     Lord: ruler.Lord ?? '',
     grahaKey: ruler.grahaKey ?? 'none',
     role: ruler.role ?? 'none',
@@ -1654,9 +1708,11 @@ function nowLine(
     reading: read ? read.period.level : 'none',
     direction: read ? read.direction : 'none',
     approx: approx ? 'yes' : 'no',
-    // The easier time after the stretch read, carried over from its folded When line.
-    ease: folded.easeFrom === undefined ? 'no' : 'yes',
-    easeFrom: folded.easeFrom ?? '',
+    // The easier time after the hard time the line says (foldCurrent).
+    // "after that" when the date is the last one the line gives: the longer time's end when the
+    // line names one, else its own end.
+    ease: easeSelect(fold.easeFrom, fold.within ? withinEnd : untilText),
+    easeFrom: fold.easeFrom ?? '',
   });
   const period = (p: Period): NowPeriod => ({
     lord: p.lord,
@@ -1717,9 +1773,12 @@ function foldCurrent(
   dates: WhenDates,
   asOfMs: number,
 ): { when: WhenLine[]; fold: NowFold } {
-  const base: NowFold = folded.untilUtc
-    ? { untilMs: Date.parse(folded.untilUtc), untilApprox: folded.untilApprox === true }
-    : {};
+  const base: NowFold = {
+    ...(folded.untilUtc
+      ? { untilMs: Date.parse(folded.untilUtc), untilApprox: folded.untilApprox === true }
+      : {}),
+    ...(folded.easeFrom === undefined ? {} : { easeFrom: folded.easeFrom }),
+  };
   if (!run || !nowFolds(cat, domain)) return { when: [...when], fold: base };
   const read = described === undefined ? undefined : lines[described]?.window;
   const ms = (iso: string): number => Date.parse(iso);
@@ -1776,9 +1835,26 @@ function foldCurrent(
   }
   // the parts kept before and after the mahadasha go in their place in time
   out.sort((a, b) => ms(a.startUtc) - ms(b.startUtc) || (a.within ? 1 : 0) - (b.within ? 1 : 0));
+  // When the hard time the line says is likely to get lighter: its own, to the end it is given,
+  // else the longer hard time around it, to that one's end.
+  const horizon = asOfMs + HORIZON_YEARS * 365.25 * DAY_MS;
+  const readStart = read ? Math.max(birth, ms(read.startUtc)) : asOfMs;
+  const ease =
+    read?.direction === 'afflicts'
+      ? easeAfter(
+          lines,
+          readStart,
+          Math.max(untilMs ?? ms(read.endUtc), ms(read.endUtc)),
+          untilApprox || read.approximate,
+          horizon,
+        )
+      : within?.direction === 'afflicts'
+        ? easeAfter(lines, asOfMs, within.endMs, within.approx, horizon)
+        : undefined;
   const fold: NowFold = {
     ...(untilMs !== undefined ? { untilMs, untilApprox } : {}),
     ...(within ? { within } : {}),
+    ...(ease ? { easeFrom: easeText(ease, dates) } : {}),
   };
   return { when: reshown(out, asOfMs), fold };
 }
@@ -1933,7 +2009,6 @@ function timingReport(
         described,
         lines.flatMap((_, i) => (covered.has(i) ? [] : [i])),
         dates,
-        folded,
         current.fold,
       )
     : undefined;
@@ -2764,6 +2839,17 @@ export function buildReport(
     )
     .map((t) => glossTiming(contentLocale, t));
   const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
+  const whenDates: WhenDates = {
+    asOfMs,
+    offsetSec: facts.resolved.offsetSec,
+    tz: options.zone,
+  };
+  const pravasa = pravasaReport(cat, factsView(snapshot), valueAt(facts.dasha.periods, statedMs), {
+    asOfMs,
+    horizonMs: asOfMs + HORIZON_YEARS * 365.25 * DAY_MS,
+    shownMax: WHEN_SHOWN,
+    range: (s, e, exact) => whenRange(s, e, whenDates, exact),
+  });
 
   return {
     ok: true,
@@ -2776,6 +2862,7 @@ export function buildReport(
       timing: timingReports,
       popular: mangal.match ? [mangal.match] : [],
       popularBlock,
+      pravasa,
       placements: placementsReport(
         cat,
         facts,
