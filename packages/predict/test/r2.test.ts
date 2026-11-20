@@ -461,7 +461,7 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
     expect(checked).toBeGreaterThanOrEqual(0);
   });
 
-  it('health: the Now line keeps the "may ease from" of the stretch it folds in', () => {
+  it('health: the Now line keeps the "feels lighter from" of the stretch it folds in', () => {
     // no review chart has a strained running period followed by a supported one, so synthetic
     const period = (startUtc: string, endUtc: string, direction: string) =>
       ({
@@ -485,7 +485,9 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
     expect(r.folded.easeFrom).toBe('2030');
     expect(r.when.flatMap((w) => w.periods)).toEqual([1]);
     // unfolded, the When line says the same year
-    expect(whenLines(cat, 'health', lines, asOf)[0]?.text.text).toContain('may ease from 2030');
+    expect(whenLines(cat, 'health', lines, asOf)[0]?.text.text).toContain(
+      'Life often feels lighter from 2030',
+    );
     const now = (ease: string) =>
       renderImpact(cat, 'timing.health.now', {
         Lord: 'Saturn',
@@ -508,8 +510,102 @@ describe('R2 long-form fixes: names, the same planet again, the Now line', () =>
         ease,
         easeFrom: '2030',
       }).text;
-    expect(now('yes')).toContain('This may ease from 2030');
-    expect(now('no')).not.toContain('may ease');
+    expect(now('yes')).toContain('Life often feels lighter from 2030');
+    expect(now('no')).not.toContain('feels lighter');
+  });
+
+  // Owner's feedback, 2026-11: every hard line says when it is likely to get lighter, only when
+  // an easier time (good or ordinary) follows, once per hard run, and never past the horizon.
+  describe('a hard line says when it gets lighter', () => {
+    const at = (y: number) => `${String(y)}-06-01T00:00:00Z`;
+    const period = (from: number, to: number, direction: string, level = 'MD') =>
+      ({
+        window: {
+          startUtc: at(from),
+          endUtc: at(to),
+          direction,
+          approximate: false,
+          period: { level, lord: 'Saturn', parentLords: [] },
+          roles: [],
+          activates: ['karaka'],
+        },
+      }) as unknown as TimingLine;
+    const asOf = Date.parse('2010-01-01T00:00:00Z');
+    const texts = (domain: Parameters<typeof whenLines>[1], lines: TimingLine[]) =>
+      whenLines(cat, domain, lines, asOf).map((w) => w.text.text);
+    const LIGHTER = /Life often feels lighter from (\d{4})\./;
+
+    it.each(['marriage', 'children', 'education', 'wealth', 'health', 'career'] as const)(
+      '%s: after a hard line followed by a good one, or by an ordinary time',
+      (domain) => {
+        const good = texts(domain, [
+          period(2020, 2030, 'afflicts'),
+          period(2030, 2040, 'supports'),
+        ]);
+        expect(good[0]).toMatch(LIGHTER);
+        expect(good[0]?.match(LIGHTER)?.[1]).toBe('2030');
+        expect(good[1]).not.toMatch(LIGHTER);
+        // nothing listed after it: an ordinary time follows
+        const quiet = texts(domain, [
+          period(2020, 2030, 'afflicts'),
+          period(2035, 2040, 'supports'),
+        ]);
+        expect(quiet[0]?.match(LIGHTER)?.[1]).toBe('2030');
+      },
+    );
+
+    it('not after a hard line followed by ups and downs', () => {
+      const t = texts('marriage', [period(2020, 2030, 'afflicts'), period(2030, 2040, 'modifies')]);
+      expect(t.join(' ')).not.toMatch(LIGHTER);
+    });
+
+    it('back to back hard lines say when the whole run ends, once, on its last line', () => {
+      // a good time nested in the first keeps the two hard lines apart
+      const t = texts('marriage', [
+        period(2020, 2030, 'afflicts'),
+        period(2024, 2026, 'supports', 'AD'),
+        period(2030, 2036, 'afflicts'),
+        period(2036, 2045, 'supports'),
+      ]);
+      expect(t).toHaveLength(4);
+      expect(t[0]).not.toMatch(LIGHTER);
+      expect(t[1]).not.toMatch(LIGHTER);
+      expect(t[2]?.match(LIGHTER)?.[1]).toBe('2036');
+      expect(t.join(' ').match(new RegExp(LIGHTER.source, 'g'))).toHaveLength(1);
+    });
+
+    it('a nested hard line inside a good time says when it ends', () => {
+      const t = texts('wealth', [
+        period(2020, 2040, 'supports'),
+        period(2025, 2028, 'afflicts', 'AD'),
+      ]);
+      expect(t[1]).toContain('(part of the time above)');
+      expect(t[1]?.match(LIGHTER)?.[1]).toBe('2028');
+    });
+
+    it('not when no end is known in the years shown', () => {
+      // the hard time runs past the horizon (HORIZON_YEARS after asOf), where no line is listed
+      const t = texts('health', [period(2020, 2060, 'afflicts')]);
+      expect(t.join(' ')).not.toMatch(LIGHTER);
+    });
+
+    it('the short form keeps it, for every domain', () => {
+      for (const domain of ['marriage', 'wealth', 'health', 'career'])
+        expect(
+          renderImpact(cat, 'timing.again', {
+            start: '2041',
+            end: '2044',
+            single: 'no',
+            current: 'no',
+            within: 'no',
+            kind: 'afflicts',
+            domain,
+            approx: 'no',
+            ease: 'yes',
+            easeFrom: '2044',
+          }).text,
+        ).toMatch(/: another .*\. Life often feels lighter from 2044\.$/);
+    });
   });
 });
 
@@ -649,7 +745,7 @@ describe('R2 "When": the periods in plain words', () => {
     const w = t?.when.find((x) => x.text.text.startsWith('2041 to 2043'));
     expect(w?.text.text).toBe(
       // the 'now' line says a slower, harder time in full first, so this line says it short
-      '2041 to 2043: another slower, harder time.',
+      '2041 to 2043: another slower, harder time. Life often feels lighter from 2043.',
     );
     expect(w?.periods.map((i) => t?.lines[i]?.window.period.lord)).toEqual(['Mercury', 'Venus']);
   });
@@ -658,7 +754,7 @@ describe('R2 "When": the periods in plain words', () => {
     const t = rev('nehru').timing.find((t) => t.domain === 'marriage');
     // the running Saturn antardasha, 11 Dec 1909 to 20 Jan 1911, is said in the 'now' line
     expect(t?.now?.text.text).toMatch(
-      /^Right now, until 20 Jan 1911: a slower, harder time for married life\. [^.]+\.$/,
+      /^Right now, until 20 Jan 1911: a slower, harder time for married life\. [^.]+\. Life often feels lighter from 20 Jan 1911\.$/,
     );
     expect(t?.now?.periods.map((i) => t.lines[i]?.window.period.lord)).toEqual(['Saturn']);
     expect(t?.when.filter((w) => w.shown && !w.quiet).map((w) => gist(w.text.text))).toEqual([

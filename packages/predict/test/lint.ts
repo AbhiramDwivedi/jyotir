@@ -274,6 +274,13 @@ const TIMING_TERMS =
 export const PLAIN_WHEN_SHORT_MIN_WORDS = 4;
 export const PLAIN_WHEN_SHORT_MAX_WORDS = 25;
 
+/**
+ * The sentence a hard line ends with when an easier time follows (owner's feedback, 2026-11:
+ * every hard line says when it is likely to get lighter). It is a fixed addition, so a line
+ * carrying it may run over the full form's range by its length (6 words, 8 with a day).
+ */
+export const PLAIN_WHEN_EASE = /\bLife often feels lighter from [^.]+\./;
+
 /** The plain lint for a visible When or Now line; `short` for a line said again short. */
 export function plainTimingProblems(text: string, short = false): string[] {
   const p = plainProblems(text);
@@ -281,9 +288,10 @@ export function plainTimingProblems(text: string, short = false): string[] {
   if (t) p.push(`timing term "${t[0]}"`);
   p.push(...planetNameProblems(text));
   const n = wordCount(text);
+  const ease = PLAIN_WHEN_EASE.exec(text);
   const [min, max] = short
     ? [PLAIN_WHEN_SHORT_MIN_WORDS, PLAIN_WHEN_SHORT_MAX_WORDS]
-    : [PLAIN_WHEN_MIN_WORDS, PLAIN_WHEN_MAX_WORDS];
+    : [PLAIN_WHEN_MIN_WORDS, PLAIN_WHEN_MAX_WORDS + (ease ? wordCount(ease[0]) : 0)];
   if (n < min || n > max)
     p.push(
       `plain ${short ? 'short ' : ''}When line of ${String(n)} words, outside ${String(min)}-${String(max)}`,
