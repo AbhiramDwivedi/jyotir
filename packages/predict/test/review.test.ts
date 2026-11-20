@@ -999,6 +999,15 @@ describe('M3e item 6: glossary terms marked by predict at their first use', () =
       out.push(s);
     }
     out.push([r.popularBlock.text]);
+    // the career card's away-from-home block (section 11.7), classical then popular
+    const p = r.pravasa;
+    const s: Text[] = [p.label];
+    if (p.impact) s.push(p.impact);
+    s.push(...p.findings);
+    if (p.whenLead) s.push(p.whenLead);
+    for (const w of p.when) s.push(w.text, ...w.reasons);
+    if (p.popular) s.push(p.popular.label, ...p.popular.impact, ...p.popular.findings);
+    out.push(s);
     return out;
   }
   const all = [...REVIEW.map(([, r]) => r), ...SWEEP.slice(0, 60)];

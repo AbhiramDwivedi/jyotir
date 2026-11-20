@@ -1,7 +1,9 @@
 'use client';
 
-import type { PravasaReport } from '@jyotir/predict/src/api';
+import type { GlossaryEntry, PravasaReport, Text } from '@jyotir/predict/src/api';
+import { segmentsOf, type Segment } from '../../lib/readings-model';
 import { Chevron } from '../ui/chevron';
+import { GlossaryText } from './glossary-text';
 import { t } from '../../i18n';
 
 const SUBHEAD = 'text-sm font-semibold tracking-wide text-muted-foreground';
@@ -11,14 +13,18 @@ const SUBHEAD = 'text-sm font-semibold tracking-wide text-muted-foreground';
  * paragraph and the current and next When lines; behind a chevron the findings, the other
  * periods and each period's reason; then the popular-tradition block, labelled as such. It
  * renders nothing when no rule fires, no period applies and no popular reading applies.
+ * predict marks each glossary term at its first use in the block (Text.terms).
  */
 export function PravasaSection({
   pravasa: p,
+  glossary,
   headingId,
 }: {
   pravasa: PravasaReport;
+  glossary: readonly GlossaryEntry[];
   headingId: string;
 }) {
+  const seg = (x: Text): readonly Segment[] => segmentsOf(x, glossary);
   const shown = p.when.filter((w) => w.shown);
   const hidden = p.when.filter((w) => !w.shown);
   const classical = p.impact !== undefined || p.when.length > 0;
@@ -33,15 +39,19 @@ export function PravasaSection({
           </h4>
           {p.impact ? (
             <p className="text-base leading-relaxed" data-testid="pravasa-impact">
-              {p.impact.text}
+              <GlossaryText segments={seg(p.impact)} />
             </p>
           ) : null}
-          {p.whenLead ? <p className="text-base">{p.whenLead.text}</p> : null}
+          {p.whenLead ? (
+            <p className="text-base">
+              <GlossaryText segments={seg(p.whenLead)} />
+            </p>
+          ) : null}
           {shown.length > 0 ? (
             <ul className="flex flex-col gap-1.5" data-testid="pravasa-when">
               {shown.map((w) => (
                 <li key={w.startUtc + w.tone} className="text-base" data-testid="pravasa-when-line">
-                  {w.text.text}
+                  <GlossaryText segments={seg(w.text)} />
                 </li>
               ))}
             </ul>
@@ -51,7 +61,7 @@ export function PravasaSection({
               <ul className="flex flex-col gap-1.5" data-testid="pravasa-findings">
                 {p.findings.map((f) => (
                   <li key={f.id} className="text-base leading-relaxed">
-                    {f.text}
+                    <GlossaryText segments={seg(f)} />
                   </li>
                 ))}
               </ul>
@@ -69,7 +79,7 @@ export function PravasaSection({
                       data-testid="pravasa-when-line"
                       data-past={w.past ? 'true' : undefined}
                     >
-                      {w.text.text}
+                      <GlossaryText segments={seg(w.text)} />
                     </li>
                   ))}
                 </ul>
@@ -87,7 +97,7 @@ export function PravasaSection({
                         key={`${w.startUtc}-${w.tone}-${String(i)}`}
                         className="print-avoid border-l-2 border-border pl-3 text-sm text-muted-foreground"
                       >
-                        {r.text}
+                        <GlossaryText segments={seg(r)} />
                       </li>
                     )),
                   )}
@@ -109,7 +119,7 @@ export function PravasaSection({
           <ul className="flex flex-col gap-1.5">
             {p.popular.impact.map((i) => (
               <li key={i.id} className="text-base">
-                {i.text}
+                <GlossaryText segments={seg(i)} />
               </li>
             ))}
           </ul>
@@ -117,7 +127,7 @@ export function PravasaSection({
             <ul className="flex flex-col gap-1.5">
               {p.popular.findings.map((f) => (
                 <li key={f.id} className="text-base leading-relaxed">
-                  {f.text}
+                  <GlossaryText segments={seg(f)} />
                 </li>
               ))}
             </ul>

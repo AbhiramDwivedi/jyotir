@@ -2647,15 +2647,58 @@ function glossTiming(locale: ContentLocale, t: TimingReport): TimingReport {
   };
 }
 
+/**
+ * The away-from-home block (section 11.7) in reading order: its classical texts (label, plain
+ * paragraph, findings, When lines with their reasons), then the popular block's texts.
+ */
+function glossPravasa(locale: ContentLocale, p: PravasaReport): PravasaReport {
+  const run: Text[] = [p.label];
+  if (p.impact) run.push(p.impact);
+  run.push(...p.findings);
+  if (p.whenLead) run.push(p.whenLead);
+  for (const w of p.when) run.push(w.text, ...w.reasons);
+  if (p.popular) run.push(p.popular.label, ...p.popular.impact, ...p.popular.findings);
+  const g = glossRun(locale, run);
+  const at = (x: Text): Text => g.get(x) ?? x;
+  return {
+    ...p,
+    label: at(p.label),
+    ...(p.impact ? { impact: at(p.impact) } : {}),
+    findings: p.findings.map(at),
+    ...(p.whenLead ? { whenLead: at(p.whenLead) } : {}),
+    when: p.when.map((w) => ({ ...w, text: at(w.text), reasons: w.reasons.map(at) })),
+    ...(p.popular
+      ? {
+          popular: {
+            label: at(p.popular.label),
+            impact: p.popular.impact.map(at),
+            findings: p.popular.findings.map(at),
+          },
+        }
+      : {}),
+  };
+}
+
 /** Glossary ids used anywhere in the report, in glossary order. */
 function usedGlossary(
   locale: ContentLocale,
   d: readonly DomainReport[],
   t: readonly TimingReport[],
   p: PopularBlock,
+  pravasa: PravasaReport,
 ): string[] {
   const ids = new Set<string>();
   const note = (x: Text | undefined) => x?.terms?.forEach((u) => ids.add(u.id));
+  [
+    pravasa.label,
+    pravasa.impact,
+    ...pravasa.findings,
+    pravasa.whenLead,
+    ...pravasa.when.flatMap((w) => [w.text, ...w.reasons]),
+    pravasa.popular?.label,
+    ...(pravasa.popular?.impact ?? []),
+    ...(pravasa.popular?.findings ?? []),
+  ].forEach(note);
   for (const x of d) {
     [
       x.timeSensitive,
@@ -2844,12 +2887,15 @@ export function buildReport(
     offsetSec: facts.resolved.offsetSec,
     tz: options.zone,
   };
-  const pravasa = pravasaReport(cat, factsView(snapshot), valueAt(facts.dasha.periods, statedMs), {
-    asOfMs,
-    horizonMs: asOfMs + HORIZON_YEARS * 365.25 * DAY_MS,
-    shownMax: WHEN_SHOWN,
-    range: (s, e, exact) => whenRange(s, e, whenDates, exact),
-  });
+  const pravasa = glossPravasa(
+    contentLocale,
+    pravasaReport(cat, factsView(snapshot), valueAt(facts.dasha.periods, statedMs), {
+      asOfMs,
+      horizonMs: asOfMs + HORIZON_YEARS * 365.25 * DAY_MS,
+      shownMax: WHEN_SHOWN,
+      range: (s, e, exact) => whenRange(s, e, whenDates, exact),
+    }),
+  );
 
   return {
     ok: true,
@@ -2870,7 +2916,7 @@ export function buildReport(
         statedMs,
         new Map(glossedDomains.map((d) => [d.domain, d.state])),
       ),
-      glossary: usedGlossary(contentLocale, glossedDomains, timingReports, popularBlock),
+      glossary: usedGlossary(contentLocale, glossedDomains, timingReports, popularBlock, pravasa),
       diagnostics,
     },
     diagnostics,

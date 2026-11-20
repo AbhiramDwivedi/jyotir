@@ -590,4 +590,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your sixth house: BPHS 24.126
 - The ruler of your twelfth house in your sixth house: BPHS 24.138
 
-Content en@0.4.1-r23; as of 1880-01-01.
+Content en@0.4.1-r24; as of 1880-01-01.

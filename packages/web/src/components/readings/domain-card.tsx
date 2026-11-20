@@ -121,7 +121,9 @@ export function DomainCard({
           ) : null}
         </section>
         {timing ? <When timing={timing} glossary={glossary} headingId={headingId} /> : null}
-        {pravasa ? <PravasaSection pravasa={pravasa} headingId={headingId} /> : null}
+        {pravasa ? (
+          <PravasaSection pravasa={pravasa} glossary={glossary} headingId={headingId} />
+        ) : null}
         <Chevron summary={t('readings.whyChevron')} testId="why-we-say">
           <p className="text-sm text-muted-foreground" data-testid="overall-state">
             {t('readings.overall', { state: d.stateLabel.text })}

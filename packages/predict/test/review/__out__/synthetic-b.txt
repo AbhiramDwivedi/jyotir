@@ -729,4 +729,4 @@ A chart shows tendencies, not a fixed outcome, and what you do counts for more t
 - The ruler of your eleventh house in your twelfth house: BPHS 24.132
 - The ruler of your twelfth house in your twelfth house: BPHS 24.144
 
-Content en@0.4.1-r23; as of 2026-10-20.
+Content en@0.4.1-r24; as of 2026-10-20.
