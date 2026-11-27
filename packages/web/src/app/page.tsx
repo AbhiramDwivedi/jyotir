@@ -1,6 +1,10 @@
+import type { Metadata } from 'next';
+import { BASE_PATH } from '../lib/base-path';
 import Link from 'next/link';
 import { Button } from '../components/ui/button';
 import { t } from '../i18n';
+
+export const metadata: Metadata = { alternates: { canonical: `${BASE_PATH}/` } };
 
 export default function Home() {
   return (

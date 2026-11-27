@@ -1,8 +1,12 @@
+import { BASE_PATH } from '../../lib/base-path';
 import type { Metadata } from 'next';
 import { BirthForm } from '../../components/form/birth-form';
 import { t } from '../../i18n';
 
-export const metadata: Metadata = { title: t('generate.title') };
+export const metadata: Metadata = {
+  title: t('generate.title'),
+  alternates: { canonical: `${BASE_PATH}/generate/` },
+};
 
 export default function GeneratePage() {
   return (

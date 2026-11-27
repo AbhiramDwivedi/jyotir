@@ -1,3 +1,4 @@
+import { BASE_PATH } from '../../lib/base-path';
 import { glossary } from '@jyotir/predict/src/api';
 import type { Metadata } from 'next';
 import { GlossaryList } from '../../components/readings/glossary-list';
@@ -5,7 +6,10 @@ import type { ReactNode } from 'react';
 import { t } from '../../i18n';
 import { SOURCE_URL } from '../../lib/site';
 
-export const metadata: Metadata = { title: t('about.title') };
+export const metadata: Metadata = {
+  title: t('about.title'),
+  alternates: { canonical: `${BASE_PATH}/about/` },
+};
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (

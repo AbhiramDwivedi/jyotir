@@ -6,11 +6,19 @@ import { LocaleSwitch } from '../components/site/locale-switch';
 import { ServiceWorkerRegistration } from '../components/site/sw-register';
 import { t } from '../i18n';
 import { rich } from '../i18n/rich';
-import { CC_BY_SA_URL, CC_BY_URL, GEONAMES_URL, SOURCE_URL, SWISSEPH_URL } from '../lib/site';
+import {
+  CC_BY_SA_URL,
+  CC_BY_URL,
+  GEONAMES_URL,
+  SITE_URL,
+  SOURCE_URL,
+  SWISSEPH_URL,
+} from '../lib/site';
 import { devanagari, lora, sans } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: t('site.title'), template: t('site.titleTemplate') },
   description: t('site.description'),
   referrer: 'no-referrer',
