@@ -1,14 +1,23 @@
 import type { Metadata } from 'next';
-import { BASE_PATH } from '../lib/base-path';
 import Link from 'next/link';
 import { Button } from '../components/ui/button';
 import { t } from '../i18n';
+import { jsonLdText, pageMetadata, siteJsonLd } from '../lib/seo';
 
-export const metadata: Metadata = { alternates: { canonical: `${BASE_PATH}/` } };
+export const metadata: Metadata = pageMetadata({
+  path: '/',
+  title: t('seo.home.title'),
+  description: t('seo.home.description'),
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (
     <div className="flex flex-col gap-12 py-8">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdText(siteJsonLd()) }}
+      />
       <section className="flex flex-col items-start gap-5">
         <p className="text-sm font-medium uppercase tracking-wide text-primary">
           {t('home.overline')}
@@ -34,6 +43,26 @@ export default function Home() {
             <p className="text-sm">{d}</p>
           </div>
         ))}
+      </section>
+      <section aria-labelledby="tools" className="flex flex-col gap-4">
+        <h2 id="tools" className="font-serif text-2xl font-semibold">
+          {t('home.tools')}
+        </h2>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            ['/generate/', t('home.tool.chart'), t('home.tool.chart.text')],
+            ['/compatibility/', t('home.tool.match'), t('home.tool.match.text')],
+          ].map(([href, title, text]) => (
+            <div key={href} className="rounded-xl border border-border bg-card p-5">
+              <h3 className="mb-1 font-serif text-lg font-semibold">
+                <Link href={href ?? '/'} className="hover:text-primary hover:underline">
+                  {title}
+                </Link>
+              </h3>
+              <p className="text-sm">{text}</p>
+            </div>
+          ))}
+        </div>
       </section>
     </div>
   );

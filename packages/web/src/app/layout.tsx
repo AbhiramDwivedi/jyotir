@@ -14,6 +14,7 @@ import {
   SOURCE_URL,
   SWISSEPH_URL,
 } from '../lib/site';
+import { OG_IMAGE } from '../lib/seo';
 import { devanagari, lora, sans } from './fonts';
 import './globals.css';
 
@@ -22,6 +23,8 @@ export const metadata: Metadata = {
   title: { default: t('site.title'), template: t('site.titleTemplate') },
   description: t('site.description'),
   referrer: 'no-referrer',
+  openGraph: { type: 'website', siteName: t('site.name'), locale: 'en', images: [OG_IMAGE] },
+  twitter: { card: 'summary_large_image', images: [OG_IMAGE] },
 };
 
 export const viewport: Viewport = { themeColor: '#f8f9f6', width: 'device-width', initialScale: 1 };

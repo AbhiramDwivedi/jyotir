@@ -16,8 +16,13 @@ const walk = (d) =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 
-/** Lazily fetched data, cached at runtime instead (zone files, place shards). */
+/**
+ * Lazily fetched data, cached at runtime instead (zone files, place shards), and files only
+ * crawlers and link previews fetch (social card, llms.txt, robots.txt, sitemap).
+ */
+const CRAWLER_ONLY = new Set(['og-image.png', 'llms.txt', 'robots.txt', 'sitemap.xml']);
 const runtimeOnly = (rel) =>
+  CRAWLER_ONLY.has(rel) ||
   (rel.startsWith('tzdata/') && rel !== 'tzdata/index.json') ||
   (rel.startsWith('places/') && rel !== 'places/manifest.json');
 

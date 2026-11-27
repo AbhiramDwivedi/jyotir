@@ -1,12 +1,21 @@
-import { BASE_PATH } from '../../lib/base-path';
 import type { Metadata } from 'next';
 import { BirthForm } from '../../components/form/birth-form';
 import { t } from '../../i18n';
+import { pageMetadata } from '../../lib/seo';
 
-export const metadata: Metadata = {
-  title: t('generate.title'),
-  alternates: { canonical: `${BASE_PATH}/generate/` },
-};
+export const metadata: Metadata = pageMetadata({
+  path: '/generate/',
+  title: t('seo.generate.title'),
+  description: t('seo.generate.description'),
+});
+
+const SHOWS = [
+  t('generate.about.charts'),
+  t('generate.about.planets'),
+  t('generate.about.dasha'),
+  t('generate.about.panchang'),
+  t('generate.about.time'),
+];
 
 export default function GeneratePage() {
   return (
@@ -16,6 +25,17 @@ export default function GeneratePage() {
         <p className="text-base text-muted-foreground">{t('generate.intro')}</p>
       </header>
       <BirthForm />
+      <section aria-labelledby="chart-shows" className="no-print flex flex-col gap-2 pt-4 text-sm">
+        <h2 id="chart-shows" className="font-serif text-xl font-semibold">
+          {t('generate.about.heading')}
+        </h2>
+        <p>{t('generate.about.lead')}</p>
+        <ul className="list-disc space-y-1 pl-5">
+          {SHOWS.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }
