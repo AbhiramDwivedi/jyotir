@@ -1,0 +1,25 @@
+{
+  "name": "@jyotir/mcp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "assets": "node scripts/copy-assets.mjs",
+    "dev": "node scripts/copy-assets.mjs && wrangler dev",
+    "cf-deploy": "node scripts/copy-assets.mjs && wrangler deploy",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@jyotir/places": "workspace:*",
+    "@jyotir/predict": "workspace:*",
+    "@jyotir/swe-wasm": "workspace:*",
+    "@jyotir/tzdata": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261203.1",
+    "@types/node": "^22.20.5",
+    "wrangler": "^4.171.0"
+  }
+}

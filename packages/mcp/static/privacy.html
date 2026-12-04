@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jyotir MCP server: privacy</title>
+    <style>
+      body {
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        max-width: 42rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #222;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Privacy</h1>
+    <p>The Jyotir MCP server answers requests that an AI assistant sends on a user's behalf.</p>
+    <ul>
+      <li>
+        <b>What arrives:</b> the birth date, time, place and optional gender that the assistant
+        passes to a tool, and for ChatGPT an anonymous user id that ChatGPT generates.
+      </li>
+      <li>
+        <b>What is kept:</b> nothing from the birth details. They are used in memory to compute the
+        reply and then discarded. They are not written to storage or logs.
+      </li>
+      <li>
+        <b>Usage counts:</b> to enforce a free daily limit the server keeps a count of requests per
+        UTC day, overall and per anonymous ChatGPT id, stored only as a one-way hash. Counts are
+        deleted when the next day begins.
+      </li>
+      <li>
+        <b>Operational logs:</b> the hosting provider (Cloudflare) records request metadata such as
+        time, status and errors. Tool errors are logged by tool name only, without arguments.
+      </li>
+      <li>
+        <b>No sale or sharing:</b> no data is sold, shared or used for advertising or profiling.
+      </li>
+    </ul>
+    <p>
+      The assistant you use (Claude, ChatGPT or Grok) keeps your conversation under its own privacy
+      policy.
+    </p>
+    <p>Questions: open an issue on the project's source repository.</p>
+  </body>
+</html>

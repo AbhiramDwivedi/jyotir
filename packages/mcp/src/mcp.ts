@@ -1,0 +1,176 @@
+/**
+ * A stateless MCP server over Streamable HTTP, on web-standard Request and Response so it runs
+ * the same in a Cloudflare Worker, Node and tests. Every POST carries JSON-RPC and gets a JSON
+ * reply; there are no sessions and no server-sent streams, which the spec allows.
+ */
+import { callTool, errorResult, TOOLS, type ToolDeps, type ToolResult } from './tools.js';
+
+export const SERVER_INFO = {
+  name: 'jyotir',
+  title: 'Jyotir: Vedic birth charts',
+  version: '0.1.0',
+  websiteUrl: 'https://kundli.agentic-engineering.work/',
+} as const;
+
+const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as const;
+
+export const INSTRUCTIONS = `Jyotir computes Vedic (sidereal, Lahiri) birth charts with the Swiss Ephemeris and reads them with cited classical rules. Prefer its numbers to your own estimates of planetary positions, dashas or transits.
+Ask for date of birth, time (and how sure the person is of it) and place. Call birth_chart first, then chart_reading with topic "overview" and the topics the person cares about; transits for the current period; yogas; match_charts for marriage matching.
+Readings describe tendencies drawn from traditional texts, not certainties; do not present health, money or relationship findings as predictions or advice. Birth details are not stored by this server.`;
+
+export interface Quota {
+  /** null to allow the call, or the message to return as a tool error. */
+  charge(tool: string, cost: number, subject: string | undefined): Promise<string | null>;
+}
+
+export interface McpOptions {
+  readonly deps: ToolDeps;
+  readonly quota?: Quota;
+  /** Called for unexpected failures; never given the arguments (they hold birth details). */
+  readonly onError?: (tool: string, err: unknown) => void;
+}
+
+interface RpcRequest {
+  readonly jsonrpc?: string;
+  readonly id?: string | number | null;
+  readonly method?: string;
+  readonly params?: Record<string, unknown>;
+}
+
+type RpcResponse =
+  | { jsonrpc: '2.0'; id: string | number | null; result: unknown }
+  | { jsonrpc: '2.0'; id: string | number | null; error: { code: number; message: string } };
+
+const CORS = {
+  'access-control-allow-origin': '*',
+  'access-control-allow-methods': 'POST, GET, OPTIONS, DELETE',
+  'access-control-allow-headers':
+    'content-type, accept, authorization, mcp-protocol-version, mcp-session-id',
+  'access-control-expose-headers': 'mcp-session-id',
+};
+
+const json = (body: unknown, status = 200): Response =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { 'content-type': 'application/json', ...CORS },
+  });
+
+const rpcError = (id: RpcRequest['id'], code: number, message: string): RpcResponse => ({
+  jsonrpc: '2.0',
+  id: id ?? null,
+  error: { code, message },
+});
+
+export const toolList = (): unknown[] =>
+  TOOLS.map((t) => ({
+    name: t.name,
+    title: t.title,
+    description: t.description,
+    inputSchema: t.inputSchema,
+    annotations: { title: t.title, ...t.annotations },
+  }));
+
+/** The anonymous per-user id ChatGPT sends for rate limiting, when present. */
+function subjectOf(params: Record<string, unknown> | undefined): string | undefined {
+  const meta = params?._meta;
+  if (typeof meta !== 'object' || meta === null) return undefined;
+  const s = (meta as Record<string, unknown>)['openai/subject'];
+  return typeof s === 'string' && s.length > 0 && s.length < 200 ? s : undefined;
+}
+
+async function dispatch(req: RpcRequest, opts: McpOptions): Promise<RpcResponse | null> {
+  const id = req.id;
+  if (typeof req.method !== 'string') return rpcError(id, -32600, 'Invalid request');
+  const isNotification = id === undefined;
+  switch (req.method) {
+    case 'initialize': {
+      const asked = req.params?.protocolVersion;
+      const version = (PROTOCOLS as readonly unknown[]).includes(asked)
+        ? (asked as string)
+        : PROTOCOLS[0];
+      return {
+        jsonrpc: '2.0',
+        id: id ?? null,
+        result: {
+          protocolVersion: version,
+          capabilities: { tools: { listChanged: false } },
+          serverInfo: SERVER_INFO,
+          instructions: INSTRUCTIONS,
+        },
+      };
+    }
+    case 'ping':
+      return isNotification ? null : { jsonrpc: '2.0', id: id ?? null, result: {} };
+    case 'tools/list':
+      return { jsonrpc: '2.0', id: id ?? null, result: { tools: toolList() } };
+    case 'resources/list':
+      return { jsonrpc: '2.0', id: id ?? null, result: { resources: [] } };
+    case 'resources/templates/list':
+      return { jsonrpc: '2.0', id: id ?? null, result: { resourceTemplates: [] } };
+    case 'prompts/list':
+      return { jsonrpc: '2.0', id: id ?? null, result: { prompts: [] } };
+    case 'tools/call': {
+      const name = req.params?.name;
+      const args: unknown = req.params?.arguments ?? {};
+      if (typeof name !== 'string') return rpcError(id, -32602, 'params.name is required');
+      if (typeof args !== 'object' || args === null || Array.isArray(args)) {
+        return rpcError(id, -32602, 'params.arguments must be an object');
+      }
+      const tool = TOOLS.find((t) => t.name === name);
+      if (!tool) return rpcError(id, -32602, `Unknown tool ${name}`);
+      let result: ToolResult;
+      const refused = opts.quota
+        ? await opts.quota.charge(name, tool.cost, subjectOf(req.params))
+        : null;
+      if (refused !== null) result = errorResult(refused);
+      else {
+        try {
+          result = await callTool(name, args as Record<string, unknown>, opts.deps);
+        } catch (e) {
+          opts.onError?.(name, e);
+          result = errorResult(
+            'The chart engine hit an internal error on this input. Please try again, or check the birth details.',
+          );
+        }
+      }
+      return { jsonrpc: '2.0', id: id ?? null, result };
+    }
+    default:
+      if (req.method.startsWith('notifications/')) return null;
+      return isNotification ? null : rpcError(id, -32601, `Method not found: ${req.method}`);
+  }
+}
+
+/** Handles one HTTP request to the MCP endpoint. */
+export async function handleMcp(request: Request, opts: McpOptions): Promise<Response> {
+  if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
+  if (request.method !== 'POST') {
+    // No server-initiated stream and no sessions to end.
+    return new Response('Method not allowed', {
+      status: 405,
+      headers: { allow: 'POST, OPTIONS', ...CORS },
+    });
+  }
+  const len = Number(request.headers.get('content-length') ?? '0');
+  if (len > 64_000) return json(rpcError(null, -32600, 'Request too large'), 413);
+  let body: unknown;
+  try {
+    const raw = await request.text();
+    if (raw.length > 64_000) return json(rpcError(null, -32600, 'Request too large'), 413);
+    body = JSON.parse(raw);
+  } catch {
+    return json(rpcError(null, -32700, 'Parse error'), 400);
+  }
+  if (Array.isArray(body)) {
+    if (body.length === 0 || body.length > 20)
+      return json(rpcError(null, -32600, 'Invalid batch'), 400);
+    const out = (await Promise.all(body.map((r) => dispatch(r as RpcRequest, opts)))).filter(
+      (r) => r !== null,
+    );
+    return out.length === 0 ? new Response(null, { status: 202, headers: CORS }) : json(out);
+  }
+  if (typeof body !== 'object' || body === null)
+    return json(rpcError(null, -32600, 'Invalid request'), 400);
+  const res = await dispatch(body, opts);
+  return res === null ? new Response(null, { status: 202, headers: CORS }) : json(res);
+}

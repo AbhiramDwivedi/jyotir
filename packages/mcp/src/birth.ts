@@ -1,0 +1,243 @@
+/**
+ * Tool arguments in, the engine's BirthInput out. The person's birth details arrive in one
+ * tool call, are used for that call only and are never stored or logged (ADR 0033).
+ */
+import type { PlaceSearch } from '@jyotir/places';
+import type { BirthInput } from '@jyotir/predict/src/api';
+
+/** The birth fields every chart tool takes, as JSON Schema properties. */
+export const BIRTH_PROPERTIES = {
+  date: {
+    type: 'string',
+    description: 'Date of birth as YYYY-MM-DD, in the local calendar of the birth place.',
+    pattern: '^\\d{4}-\\d{2}-\\d{2}$',
+  },
+  time: {
+    type: 'string',
+    description:
+      'Local clock time of birth as HH:MM (24-hour). Leave out when the time is not known.',
+    pattern: '^\\d{2}:\\d{2}$',
+  },
+  time_accuracy: {
+    type: 'string',
+    enum: ['exact', 'approximate', 'unknown'],
+    description:
+      'How sure the person is of the time. Defaults to exact when a time is given, unknown otherwise.',
+  },
+  time_plus_minus_minutes: {
+    type: 'integer',
+    minimum: 1,
+    maximum: 720,
+    description: 'For an approximate time: how many minutes either side it may be. Default 30.',
+  },
+  place: {
+    type: 'string',
+    description:
+      'Birth town or city, optionally with state and country, e.g. "Pune, Maharashtra, India". Not needed when latitude and longitude are given.',
+  },
+  latitude: { type: 'number', minimum: -90, maximum: 90, description: 'North positive.' },
+  longitude: { type: 'number', minimum: -180, maximum: 180, description: 'East positive.' },
+  timezone: {
+    type: 'string',
+    description:
+      'IANA time zone such as "Asia/Kolkata". Normally left out: it is taken from the place.',
+  },
+  gender: {
+    type: 'string',
+    enum: ['male', 'female', 'unspecified'],
+    description: 'Some classical marriage readings differ by gender. Optional.',
+  },
+  ambiguity_choice: {
+    type: 'string',
+    enum: ['earlier', 'later'],
+    description:
+      'Only when a previous call said the local time falls in a daylight-saving change: which of the two clock readings was meant.',
+  },
+} as const;
+
+export const AS_OF_PROPERTY = {
+  as_of: {
+    type: 'string',
+    description: 'Date the running periods are read for, YYYY-MM-DD. Defaults to today (UTC).',
+    pattern: '^\\d{4}-\\d{2}-\\d{2}$',
+  },
+} as const;
+
+export class ToolInputError extends Error {}
+
+export interface ResolvedBirth {
+  readonly input: BirthInput;
+  /** How the place was read, for the reply ("Pune, Maharashtra, IN"). */
+  readonly placeLabel: string;
+  /** Other places the name matched, when the first was chosen among several. */
+  readonly alternatives: readonly string[];
+}
+
+const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
+const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
+
+type Args = Readonly<Record<string, unknown>>;
+
+function str(args: Args, key: string): string | undefined {
+  const v = args[key];
+  if (v === undefined || v === null || v === '') return undefined;
+  if (typeof v !== 'string') throw new ToolInputError(`${key} must be a string`);
+  return v.trim();
+}
+
+function num(args: Args, key: string): number | undefined {
+  const v = args[key];
+  if (v === undefined || v === null || v === '') return undefined;
+  const n = typeof v === 'string' ? Number(v) : v;
+  if (typeof n !== 'number' || !Number.isFinite(n))
+    throw new ToolInputError(`${key} must be a number`);
+  return n;
+}
+
+function isoDate(s: string, key: string): string {
+  const m = DATE.exec(s);
+  if (!m) throw new ToolInputError(`${key} must be YYYY-MM-DD`);
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
+    throw new ToolInputError(`${key} is not a real calendar date`);
+  }
+  if (y < 1800 || y > 2100) throw new ToolInputError(`${key} must be between 1800 and 2100`);
+  return s;
+}
+
+export const todayUtc = (now: Date = new Date()): string => now.toISOString().slice(0, 10);
+
+function oneOf<T extends string>(args: Args, key: string, allowed: readonly T[]): T | undefined {
+  const v = str(args, key);
+  if (v === undefined) return undefined;
+  if (!(allowed as readonly string[]).includes(v)) {
+    throw new ToolInputError(`${key} must be one of ${allowed.join(', ')}`);
+  }
+  return v as T;
+}
+
+/** "Pune, Maharashtra, India" -> name "pune", qualifiers ["maharashtra", "india"]. */
+function splitPlace(q: string): { name: string; qualifiers: string[] } {
+  const parts = q
+    .split(',')
+    .map((p) => p.trim())
+    .filter((p) => p.length > 0);
+  return { name: parts[0] ?? '', qualifiers: parts.slice(1).map((p) => p.toLowerCase()) };
+}
+
+const placeLabelOf = (p: { name: string; admin1: string; countryCode: string }): string =>
+  [p.name, p.admin1, p.countryCode].filter((s) => s.length > 0).join(', ');
+
+export interface PlaceMatch {
+  readonly name: string;
+  readonly label: string;
+  readonly country: string;
+  readonly lat: number;
+  readonly lon: number;
+  readonly tz: string;
+  readonly population: number;
+}
+
+/** Places matching a free-text query, best first (qualifier matches, then population). */
+export async function findPlaces(
+  places: PlaceSearch,
+  query: string,
+  limit = 5,
+): Promise<PlaceMatch[]> {
+  const { name, qualifiers } = splitPlace(query);
+  if (name.length < 2) throw new ToolInputError('place needs at least two letters');
+  const r = await places.search(name, 50);
+  if (!r.ok) throw new Error(`place search failed: ${r.message}`);
+  const score = (h: (typeof r.value)[number]): number => {
+    const hay = [h.admin1, h.country, h.countryCode].map((s) => s.toLowerCase());
+    return qualifiers.filter((q) => hay.some((s) => s === q || s.startsWith(q))).length;
+  };
+  return [...r.value]
+    .sort((a, b) => score(b) - score(a) || b.population - a.population)
+    .slice(0, limit)
+    .map((h) => ({
+      name: h.name,
+      label: placeLabelOf(h),
+      country: h.country,
+      lat: h.lat,
+      lon: h.lon,
+      tz: h.tz,
+      population: h.population,
+    }));
+}
+
+/** Validates the birth arguments and resolves the place, ready for the engine. */
+export async function resolveBirth(
+  args: Args,
+  places: PlaceSearch,
+  now: Date = new Date(),
+): Promise<ResolvedBirth> {
+  const date = isoDate(str(args, 'date') ?? '', 'date');
+  const time = str(args, 'time');
+  const accuracy =
+    oneOf(args, 'time_accuracy', ['exact', 'approximate', 'unknown'] as const) ??
+    (time === undefined ? 'unknown' : 'exact');
+  if (accuracy !== 'unknown') {
+    if (time === undefined)
+      throw new ToolInputError('time is required unless time_accuracy is unknown');
+    if (!TIME.test(time)) throw new ToolInputError('time must be HH:MM, 24-hour');
+  }
+  const plusMinus = num(args, 'time_plus_minus_minutes') ?? 30;
+  if (!Number.isInteger(plusMinus) || plusMinus < 1 || plusMinus > 720) {
+    throw new ToolInputError('time_plus_minus_minutes must be a whole number from 1 to 720');
+  }
+  const asOf = isoDate(str(args, 'as_of') ?? todayUtc(now), 'as_of');
+  const gender = oneOf(args, 'gender', ['male', 'female', 'unspecified'] as const);
+  const ambiguityChoice = oneOf(args, 'ambiguity_choice', ['earlier', 'later'] as const);
+
+  const lat = num(args, 'latitude');
+  const lon = num(args, 'longitude');
+  let tz = str(args, 'timezone');
+  let placeLabel: string;
+  let alternatives: string[] = [];
+  let at: { lat: number; lon: number };
+  if (lat !== undefined && lon !== undefined) {
+    if (Math.abs(lat) > 90 || Math.abs(lon) > 180)
+      throw new ToolInputError('latitude or longitude out of range');
+    at = { lat, lon };
+    const near = await places.nearest(lat, lon);
+    const hit = near.ok ? near.value : null;
+    tz ??= hit?.tz;
+    if (tz === undefined) {
+      throw new ToolInputError('no time zone known near these coordinates; pass timezone');
+    }
+    placeLabel =
+      str(args, 'place') ?? (hit ? `near ${placeLabelOf(hit)}` : `${String(lat)}, ${String(lon)}`);
+  } else {
+    const q = str(args, 'place');
+    if (q === undefined) throw new ToolInputError('give place, or latitude and longitude');
+    const hits = await findPlaces(places, q, 4);
+    const first = hits[0];
+    if (!first) {
+      throw new ToolInputError(
+        `no place matched "${q}". Try the nearest larger town, or pass latitude and longitude`,
+      );
+    }
+    at = { lat: first.lat, lon: first.lon };
+    tz ??= first.tz;
+    placeLabel = first.label;
+    alternatives = hits.slice(1).map((h) => h.label);
+  }
+
+  const time_ =
+    accuracy === 'unknown'
+      ? { timeAccuracy: 'unknown' as const }
+      : accuracy === 'exact'
+        ? { timeAccuracy: 'exact' as const, localTime: time }
+        : { timeAccuracy: 'window' as const, localTime: time, plusMinusMin: plusMinus };
+  const input = {
+    ...time_,
+    localDate: date,
+    place: { ...at, tz, label: placeLabel },
+    asOf,
+    ...(gender !== undefined ? { gender } : {}),
+    ...(ambiguityChoice !== undefined ? { ambiguityChoice } : {}),
+  } as BirthInput;
+  return { input, placeLabel, alternatives };
+}

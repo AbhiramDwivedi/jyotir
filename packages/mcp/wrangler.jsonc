@@ -1,0 +1,19 @@
+{
+  // Jyotir MCP server. Deploy: pnpm --filter @jyotir/mcp cf-deploy (see README.md).
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "jyotir-mcp",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-11-01",
+  // The engine needs ~40-200 ms of CPU per chart: the Workers Paid plan's default limit.
+  "limits": { "cpu_ms": 5000 },
+  "assets": { "directory": "./public", "binding": "ASSETS" },
+  "durable_objects": {
+    "bindings": [{ "name": "QUOTA", "class_name": "QuotaCounter" }],
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["QuotaCounter"] }],
+  "vars": {
+    "DAILY_GLOBAL_LIMIT": "5000",
+    "DAILY_SUBJECT_LIMIT": "30",
+  },
+  "observability": { "enabled": true, "head_sampling_rate": 1 },
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Jyotir for AI assistants</title>
+    <style>
+      body {
+        font:
+          16px/1.55 system-ui,
+          sans-serif;
+        max-width: 42rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        color: #222;
+      }
+      code {
+        background: #f3f1ec;
+        padding: 0.1em 0.35em;
+        border-radius: 4px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Jyotir for Claude, ChatGPT and Grok</h1>
+    <p>
+      Jyotir computes Vedic birth charts (sidereal zodiac, Lahiri ayanamsa) with the Swiss Ephemeris
+      and reads them with cited rules from the classical texts. This server lets an AI assistant use
+      the same engine as
+      <a href="https://kundli.agentic-engineering.work/">kundli.agentic-engineering.work</a>, so its
+      answers rest on computed positions, dashas and transits instead of estimates.
+    </p>
+
+    <h2>Server address</h2>
+    <p><code id="u">/mcp</code></p>
+    <script>
+      document.getElementById('u').textContent = location.origin + '/mcp';
+    </script>
+
+    <h2>Add it</h2>
+    <ul>
+      <li><b>Claude:</b> Settings, Connectors, Add custom connector, then paste the address.</li>
+      <li>
+        <b>ChatGPT:</b> with developer mode on, Settings, Apps, Create, then paste the address.
+      </li>
+      <li><b>Grok:</b> grok.com, Connectors, New connector, Custom, then paste the address.</li>
+    </ul>
+
+    <h2>Tools</h2>
+    <ul>
+      <li>
+        <b>birth_chart:</b> lagna, grahas, houses, nakshatras, navamsa, panchang and the running
+        Vimshottari dasha.
+      </li>
+      <li><b>chart_reading:</b> classical readings by topic, each finding with its verse.</li>
+      <li>
+        <b>yogas</b>, <b>transits</b> (including Sade Sati) and <b>match_charts</b> (Ashtakoota).
+      </li>
+      <li><b>find_place:</b> birth place to coordinates and time zone.</li>
+    </ul>
+
+    <h2>Privacy</h2>
+    <p>
+      Birth details arrive with each request, are used to compute the answer and are then discarded.
+      They are not stored or logged. See the <a href="/privacy.html">privacy policy</a>.
+    </p>
+
+    <h2>Source and licence</h2>
+    <p>
+      Free software under the AGPL-3.0, built on the Swiss Ephemeris. Place data from GeoNames (CC
+      BY 4.0).
+    </p>
+  </body>
+</html>
