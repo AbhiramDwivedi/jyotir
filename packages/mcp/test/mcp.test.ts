@@ -6,7 +6,7 @@ import { createJyotishWorkerApi } from '@jyotir/predict/src/api';
 import { loadSwe } from '@jyotir/swe-wasm';
 import { createZoneLoader } from '@jyotir/tzdata';
 import { nodeFsFetcher as tzFetcher } from '@jyotir/tzdata/node';
-import { handleMcp, type McpOptions, type Quota } from '../src/mcp.js';
+import { handleMcp, MAX_ARG_STRING, type McpOptions, type Quota } from '../src/mcp.js';
 
 const wasm = new Uint8Array(
   readFileSync(new URL('../../swe-wasm/artifact/swe.wasm', import.meta.url)),
@@ -177,5 +177,42 @@ describe('quota', () => {
     expect(seen[0]).toEqual(['birth_chart', 1, 'v1/abc']);
     const f = await call('find_place', { query: 'Delhi' }, opts(quota));
     expect(f.isError).toBeUndefined();
+  });
+});
+
+describe('guardrails', () => {
+  const post = (body: unknown, o: McpOptions = opts()): Promise<Response> =>
+    handleMcp(
+      new Request('https://x.invalid/mcp', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(body),
+      }),
+      o,
+    );
+  const callReq = (id: number, args: unknown = { query: 'Delhi' }): unknown => ({
+    jsonrpc: '2.0',
+    id,
+    method: 'tools/call',
+    params: { name: 'find_place', arguments: args },
+  });
+
+  it('refuses a caller the rate limit stops, with 429 and retry-after', async () => {
+    const res = await post(callReq(1), { ...opts(), rateLimit: () => Promise.resolve(false) });
+    expect(res.status).toBe(429);
+    expect(res.headers.get('retry-after')).toBe('60');
+  });
+
+  it('caps tool calls per batch', async () => {
+    const res = await post([1, 2, 3, 4, 5, 6].map((i) => callReq(i)));
+    expect(res.status).toBe(400);
+    const ok = await post([1, 2].map((i) => callReq(i)));
+    expect(ok.status).toBe(200);
+  });
+
+  it('turns away overlong arguments as a tool error', async () => {
+    const r = await call('find_place', { query: 'x'.repeat(MAX_ARG_STRING + 1) });
+    expect(r.isError).toBe(true);
+    expect(r.content[0]?.text).toMatch(/too long/);
   });
 });
