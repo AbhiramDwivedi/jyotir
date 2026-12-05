@@ -38,6 +38,7 @@ Or with Workers Builds (deploys on every push): Cloudflare dashboard, Workers & 
 - Root directory: `packages/mcp`
 - Build command: `cd ../.. && pnpm install --frozen-lockfile && cd packages/mcp && node scripts/copy-assets.mjs`
 - Deploy command: `npx wrangler deploy`
+- Production branch: the branch that holds `packages/mcp` (until it is merged, `claude/mcp-cloudflare`), since a build of a branch without it fails with "root directory not found"
 
 To serve it from your own domain, add a custom domain such as `mcp.kundli.agentic-engineering.work` under the Worker's Settings, Domains & Routes.
 
