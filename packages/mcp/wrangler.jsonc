@@ -1,7 +1,7 @@
 {
   // Jyotir MCP server. Deploy: pnpm --filter @jyotir/mcp cf-deploy (see README.md).
   "$schema": "../../node_modules/wrangler/config-schema.json",
-  "name": "jyotir-mcp",
+  "name": "mcp",
   "main": "src/worker.ts",
   "compatibility_date": "2026-11-01",
   // The engine needs ~40-200 ms of CPU per chart: the Workers Paid plan's default limit.

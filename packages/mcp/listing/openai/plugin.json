@@ -10,10 +10,10 @@
         "longDescription": "Jyotir computes Vedic (Jyotish) birth charts from a date, time and place of birth, using the Swiss Ephemeris with the sidereal zodiac and Lahiri ayanamsa. It gives ChatGPT exact numbers to work from instead of estimates.\n\nWhat it does:\n- Birth chart: lagna, Moon sign, nakshatra, the nine grahas with signs, degrees, houses, navamsa and dignity, panchang, and the Vimshottari dasha periods with dates.\n- Readings by topic (personality, career, wealth, health, education, marriage, children, Mangal dosha), each finding tied to the classical verse it comes from.\n- Yogas present in the chart.\n- Transits over the chart for any date, including Sade Sati periods.\n- Ashtakoota marriage matching, scored out of 36.\n- Birth place lookup with time zone history.\n\nWho it's for: anyone curious about their Vedic chart, and people who already read Jyotish and want accurate calculations.\n\nLimits: readings describe tendencies drawn from traditional texts, not predictions or advice. If the birth time is uncertain, results that depend on it are marked. Birth details are used for each request only and are not stored. A free daily usage limit applies.",
         "developerName": "Abhiram Dwivedi",
         "category": "Lifestyle",
-        "websiteURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/",
+        "websiteURL": "https://mcp.jyotir-ai.workers.dev/",
         "supportURL": "https://github.com/AbhiramDwivedi/jyotir/issues",
-        "privacyPolicyURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/privacy",
-        "termsOfServiceURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/terms",
+        "privacyPolicyURL": "https://mcp.jyotir-ai.workers.dev/privacy",
+        "termsOfServiceURL": "https://mcp.jyotir-ai.workers.dev/terms",
         "logo": "./assets/logo.png",
         "brandColor": "#34644E",
         "defaultPrompt": [
