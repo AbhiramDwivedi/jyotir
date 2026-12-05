@@ -46,6 +46,13 @@ To serve it from your own domain, add a custom domain such as `mcp.kundli.agenti
 
 `DAILY_GLOBAL_LIMIT` (default 5000) and `DAILY_SUBJECT_LIMIT` (default 30) in `wrangler.jsonc` cap the cost units spent per UTC day, overall and per ChatGPT user. Claude and Grok send no user id, so only the overall cap applies to them. Set either to `"0"` to turn it off.
 
+## Directory listings
+
+- **ChatGPT:** `listing/openai/` is the plugin package (`plugin.json`, `mcp.json`, logo, review test cases). Zip its contents (`cd listing/openai && zip -r ../jyotir-openai.zip .`) and upload it in OpenAI's plugin portal. For domain verification, set the token the portal gives you as the Worker variable `OPENAI_APPS_CHALLENGE`; the Worker serves it at `/.well-known/openai-apps-challenge`.
+- **Claude:** submit the `/mcp` URL in the Connectors Directory portal (claude.ai/directory/manage). No package is needed.
+
+Both listings point at `/privacy`, `/terms` and the repository's issues page, so the repository has to be public before you submit.
+
 ## Connect
 
 - Claude: Settings, Connectors, Add custom connector, URL `https://<worker>/mcp`.

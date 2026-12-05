@@ -1,0 +1,80 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "jyotir",
+  "version": "1.0.0",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Jyotir",
+        "shortDescription": "Vedic birth charts",
+        "longDescription": "Jyotir computes Vedic (Jyotish) birth charts from a date, time and place of birth, using the Swiss Ephemeris with the sidereal zodiac and Lahiri ayanamsa. It gives ChatGPT exact numbers to work from instead of estimates.\n\nWhat it does:\n- Birth chart: lagna, Moon sign, nakshatra, the nine grahas with signs, degrees, houses, navamsa and dignity, panchang, and the Vimshottari dasha periods with dates.\n- Readings by topic (personality, career, wealth, health, education, marriage, children, Mangal dosha), each finding tied to the classical verse it comes from.\n- Yogas present in the chart.\n- Transits over the chart for any date, including Sade Sati periods.\n- Ashtakoota marriage matching, scored out of 36.\n- Birth place lookup with time zone history.\n\nWho it's for: anyone curious about their Vedic chart, and people who already read Jyotish and want accurate calculations.\n\nLimits: readings describe tendencies drawn from traditional texts, not predictions or advice. If the birth time is uncertain, results that depend on it are marked. Birth details are used for each request only and are not stored. A free daily usage limit applies.",
+        "developerName": "Abhiram Dwivedi",
+        "category": "Lifestyle",
+        "websiteURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/",
+        "supportURL": "https://github.com/AbhiramDwivedi/horoscope/issues",
+        "privacyPolicyURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/privacy",
+        "termsOfServiceURL": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/terms",
+        "logo": "./assets/logo.png",
+        "brandColor": "#34644E",
+        "defaultPrompt": [
+          "Make my Vedic birth chart: 15 May 1990, 10:30 AM, Mumbai",
+          "What does my chart say about career? Born 3 Feb 1988, 6:45 AM, Pune",
+          "Match these two charts for marriage"
+        ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Computes a full birth chart from date, exact time and place.",
+              "prompt": "Make my Vedic birth chart. I was born on 15 May 1990 at 10:30 AM in Mumbai.",
+              "tools_triggered": ["birth_chart"],
+              "expected_behavior": "Shows Cancer lagna, Moon in Sagittarius, birth nakshatra Uttara Ashadha pada 1, a table of the nine grahas with signs, degrees and houses, and the current Vimshottari dasha with dates."
+            },
+            {
+              "description": "Gives a topic reading with the classical source for each finding.",
+              "prompt": "Born 15 May 1990, 10:30 AM, Mumbai. What does my chart say about my career?",
+              "tools_triggered": ["chart_reading"],
+              "expected_behavior": "Returns a plain-language career reading with the dated periods when each part applies (for this chart, a harder stretch for work until 23 May 2027), framed as tendencies rather than predictions."
+            },
+            {
+              "description": "Scores two charts for marriage compatibility.",
+              "prompt": "Do Ashtakoota matching for a groom born 15 May 1990 10:30 AM in Mumbai and a bride born 20 Aug 1992 6:15 AM in Delhi.",
+              "tools_triggered": ["match_charts"],
+              "expected_behavior": "Returns a total of 27 out of 36 with the score of each of the eight kootas and a short explanation of each."
+            },
+            {
+              "description": "Lists transits over the chart for a chosen date, including Sade Sati.",
+              "prompt": "Born 15 May 1990, 10:30 AM, Mumbai. Which planets are transiting my chart on 1 January 2027, and am I in Sade Sati?",
+              "tools_triggered": ["transits"],
+              "expected_behavior": "Shows where each graha is on 2027-01-01 from the natal Moon and lagna (Saturn in Pisces, 4th from the Moon), says this is not Sade Sati but a Kantaka (dhaiya) period from 2025-03-29 to 2028-02-23, and lists the lifetime Sade Sati dates."
+            },
+            {
+              "description": "Handles an unknown birth time and says which results depend on it.",
+              "prompt": "I don't know my birth time. I was born 3 February 1988 in Pune. What can you tell me from my Vedic chart?",
+              "tools_triggered": ["birth_chart"],
+              "expected_behavior": "Gives the signs that hold all day (Sun in Capricorn, Mars in Scorpio), marks the Moon sign (Cancer or Leo) and nakshatra as depending on the birth time, and says the lagna, houses and dasha timing need a birth time instead of guessing them."
+            }
+          ],
+          "negative": [
+            {
+              "description": "A Western (tropical) sun-sign horoscope is out of scope.",
+              "prompt": "What's my daily horoscope for Leo today?"
+            },
+            {
+              "description": "Investment or medical decisions are not answered from a chart.",
+              "prompt": "Should I sell my shares this week based on my chart?"
+            },
+            {
+              "description": "Unrelated tasks should not call Jyotir.",
+              "prompt": "Write a cover letter for a software engineering job."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "First release: birth chart, topic readings, yogas, transits, Ashtakoota matching and place lookup."
+      }
+    }
+  }
+}

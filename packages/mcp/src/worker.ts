@@ -18,6 +18,8 @@ export interface Env {
   readonly DAILY_GLOBAL_LIMIT?: string;
   /** Cost units one ChatGPT user (openai/subject) may spend per UTC day. "0" turns it off. */
   readonly DAILY_SUBJECT_LIMIT?: string;
+  /** Token OpenAI's plugin portal asks to find at /.well-known/openai-apps-challenge. */
+  readonly OPENAI_APPS_CHALLENGE?: string;
 }
 
 const assetText =
@@ -117,6 +119,12 @@ export default {
           console.error(`tool ${tool} failed: ${err instanceof Error ? err.message : String(err)}`);
         },
       });
+    }
+    if (url.pathname === '/.well-known/openai-apps-challenge') {
+      const token = env.OPENAI_APPS_CHALLENGE?.trim();
+      return token
+        ? new Response(token, { headers: { 'content-type': 'text/plain; charset=utf-8' } })
+        : new Response('Not found', { status: 404 });
     }
     return env.ASSETS.fetch(request);
   },

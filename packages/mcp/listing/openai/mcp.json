@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jyotir": {
+      "type": "streamable-http",
+      "url": "https://jyotir-mcp.abhiram-dwivedi.workers.dev/mcp"
+    }
+  }
+}
