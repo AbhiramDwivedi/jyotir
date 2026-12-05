@@ -8,13 +8,13 @@ Jyotir runs in two places:
 
 - **Website:** [kundli.agentic-engineering.work](https://kundli.agentic-engineering.work/), where
   every chart is computed in the browser.
-- **MCP server for AI assistants:** `https://jyotir-mcp.abhiram-dwivedi.workers.dev/mcp`, free with a
+- **MCP server for AI assistants:** `https://mcp.jyotir-ai.workers.dev/mcp`, free with a
   daily limit and no sign-in. Add it as a custom connector in Claude, a custom MCP server in ChatGPT
   or a custom connector in Grok. Setup, tools and limits are in [`packages/mcp`](packages/mcp).
 
 Birth details sent to the MCP server are used for one request and never stored. See the server's
-[privacy policy](https://jyotir-mcp.abhiram-dwivedi.workers.dev/privacy) and
-[terms](https://jyotir-mcp.abhiram-dwivedi.workers.dev/terms).
+[privacy policy](https://mcp.jyotir-ai.workers.dev/privacy) and
+[terms](https://mcp.jyotir-ai.workers.dev/terms).
 
 ## Packages
 
