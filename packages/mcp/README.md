@@ -56,5 +56,5 @@ Both listings point at `/privacy`, `/terms` and the repository's issues page, so
 ## Connect
 
 - Claude: Settings, Connectors, Add custom connector, URL `https://<worker>/mcp`.
-- ChatGPT: Settings, Apps, Advanced, developer mode on, then Create with the same URL.
+- ChatGPT: Plugins, Add, Add custom MCP server, the same URL, No authentication.
 - Grok: grok.com, Connectors, New connector, Custom.
