@@ -1,5 +1,5 @@
 /** Fixed site facts shown in the footer and on /about. */
-export const SOURCE_URL = 'https://github.com/AbhiramDwivedi/horoscope';
+export const SOURCE_URL = 'https://github.com/AbhiramDwivedi/jyotir';
 export const GEONAMES_URL = 'https://www.geonames.org';
 export const CC_BY_URL = 'https://creativecommons.org/licenses/by/4.0/';
 export const CC_BY_SA_URL = 'https://creativecommons.org/licenses/by-sa/4.0/';

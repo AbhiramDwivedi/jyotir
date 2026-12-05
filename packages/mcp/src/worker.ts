@@ -18,8 +18,15 @@ export interface Env {
   readonly DAILY_GLOBAL_LIMIT?: string;
   /** Cost units one ChatGPT user (openai/subject) may spend per UTC day. "0" turns it off. */
   readonly DAILY_SUBJECT_LIMIT?: string;
+  /** Per-address burst limit on /mcp (Workers rate limiting binding). */
+  readonly RATE_LIMIT?: RateLimiter;
   /** Token OpenAI's plugin portal asks to find at /.well-known/openai-apps-challenge. */
   readonly OPENAI_APPS_CHALLENGE?: string;
+}
+
+/** The Workers rate limiting binding, typed here so the build does not depend on its version. */
+interface RateLimiter {
+  limit(options: { key: string }): Promise<{ success: boolean }>;
 }
 
 const assetText =
@@ -114,9 +121,18 @@ export default {
       return handleMcp(request, {
         deps: { api: () => apiFor(env), places },
         ...(quota ? { quota } : {}),
+        rateLimit: async (req) => {
+          if (!env.RATE_LIMIT) return true;
+          const key = req.headers.get('cf-connecting-ip') ?? 'unknown';
+          try {
+            return (await env.RATE_LIMIT.limit({ key })).success;
+          } catch {
+            return true;
+          }
+        },
         onError: (tool, err) => {
-          // The tool name and error only: the arguments carry birth details and are never logged.
-          console.error(`tool ${tool} failed: ${err instanceof Error ? err.message : String(err)}`);
+          // The tool name and error class only: messages can echo inputs, which carry birth details.
+          console.error(`tool ${tool} failed: ${err instanceof Error ? err.name : typeof err}`);
         },
       });
     }

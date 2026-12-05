@@ -16,7 +16,7 @@ const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as co
 
 export const INSTRUCTIONS = `Jyotir computes Vedic (sidereal, Lahiri) birth charts with the Swiss Ephemeris and reads them with cited classical rules. Prefer its numbers to your own estimates of planetary positions, dashas or transits.
 Ask for date of birth, time (and how sure the person is of it) and place. Call birth_chart first, then chart_reading with topic "overview" and the topics the person cares about; transits for the current period; yogas; match_charts for marriage matching.
-Readings describe tendencies drawn from traditional texts, not certainties; do not present health, money or relationship findings as predictions or advice. Birth details are not stored by this server.`;
+Readings describe tendencies drawn from traditional texts, not certainties; do not present health, money or relationship findings as predictions or advice. Never use a chart to predict death, serious illness or the timing of either, and never tell anyone to make a medical, legal or financial decision from a reading. Birth details are not stored by this server.`;
 
 export interface Quota {
   /** null to allow the call, or the message to return as a tool error. */
@@ -26,6 +26,8 @@ export interface Quota {
 export interface McpOptions {
   readonly deps: ToolDeps;
   readonly quota?: Quota;
+  /** False when this caller has sent too many requests lately; the request is then refused. */
+  readonly rateLimit?: (request: Request) => Promise<boolean>;
   /** Called for unexpected failures; never given the arguments (they hold birth details). */
   readonly onError?: (tool: string, err: unknown) => void;
 }
@@ -49,10 +51,10 @@ const CORS = {
   'access-control-expose-headers': 'mcp-session-id',
 };
 
-const json = (body: unknown, status = 200): Response =>
+const json = (body: unknown, status = 200, extra: Record<string, string> = {}): Response =>
   new Response(JSON.stringify(body), {
     status,
-    headers: { 'content-type': 'application/json', ...CORS },
+    headers: { 'content-type': 'application/json', ...CORS, ...extra },
   });
 
 const rpcError = (id: RpcRequest['id'], code: number, message: string): RpcResponse => ({
@@ -76,6 +78,25 @@ function subjectOf(params: Record<string, unknown> | undefined): string | undefi
   if (typeof meta !== 'object' || meta === null) return undefined;
   const s = (meta as Record<string, unknown>)['openai/subject'];
   return typeof s === 'string' && s.length > 0 && s.length < 200 ? s : undefined;
+}
+
+/** Longest string argument and longest arguments object a tool call may carry. */
+export const MAX_ARG_STRING = 300;
+export const MAX_ARGS_JSON = 4_000;
+/** Most tools/call requests one batch may carry. */
+export const MAX_BATCH_CALLS = 5;
+const ARGS_TOO_LONG = `Arguments are too long: keep each text field under ${String(MAX_ARG_STRING)} characters.`;
+
+function argsWithinLimits(args: unknown): boolean {
+  if (JSON.stringify(args).length > MAX_ARGS_JSON) return false;
+  const ok = (v: unknown, depth: number): boolean => {
+    if (depth > 4) return false;
+    if (typeof v === 'string') return v.length <= MAX_ARG_STRING;
+    if (Array.isArray(v)) return v.every((x) => ok(x, depth + 1));
+    if (typeof v === 'object' && v !== null) return Object.values(v).every((x) => ok(x, depth + 1));
+    return true;
+  };
+  return ok(args, 0);
 }
 
 async function dispatch(req: RpcRequest, opts: McpOptions): Promise<RpcResponse | null> {
@@ -118,6 +139,9 @@ async function dispatch(req: RpcRequest, opts: McpOptions): Promise<RpcResponse 
       }
       const tool = TOOLS.find((t) => t.name === name);
       if (!tool) return rpcError(id, -32602, `Unknown tool ${name}`);
+      if (!argsWithinLimits(args)) {
+        return { jsonrpc: '2.0', id: id ?? null, result: errorResult(ARGS_TOO_LONG) };
+      }
       let result: ToolResult;
       const refused = opts.quota
         ? await opts.quota.charge(name, tool.cost, subjectOf(req.params))
@@ -151,6 +175,17 @@ export async function handleMcp(request: Request, opts: McpOptions): Promise<Res
       headers: { allow: 'POST, OPTIONS', ...CORS },
     });
   }
+  if (opts.rateLimit && !(await opts.rateLimit(request))) {
+    return json(
+      rpcError(
+        null,
+        -32000,
+        'Too many requests from this address. Please wait a minute and try again.',
+      ),
+      429,
+      { 'retry-after': '60' },
+    );
+  }
   const len = Number(request.headers.get('content-length') ?? '0');
   if (len > 64_000) return json(rpcError(null, -32600, 'Request too large'), 413);
   let body: unknown;
@@ -164,6 +199,14 @@ export async function handleMcp(request: Request, opts: McpOptions): Promise<Res
   if (Array.isArray(body)) {
     if (body.length === 0 || body.length > 20)
       return json(rpcError(null, -32600, 'Invalid batch'), 400);
+    const calls = body.filter(
+      (r) => typeof r === 'object' && r !== null && (r as RpcRequest).method === 'tools/call',
+    ).length;
+    if (calls > MAX_BATCH_CALLS)
+      return json(
+        rpcError(null, -32600, `At most ${String(MAX_BATCH_CALLS)} tool calls per batch`),
+        400,
+      );
     const out = (await Promise.all(body.map((r) => dispatch(r as RpcRequest, opts)))).filter(
       (r) => r !== null,
     );
