@@ -4,5 +4,6 @@
       "type": "streamable-http",
       "url": "https://mcp.jyotir-ai.workers.dev/mcp"
     }
-  }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"
 }
