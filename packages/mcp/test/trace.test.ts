@@ -298,9 +298,11 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     expect(r.text).toContain(`Total: ${String(m?.total)} of 36`);
   });
 
-  it('gives no trace on transits, which has no trace option', async () => {
+  it('gives transits a trace with only the conventions used, since it has no trace option', async () => {
     const r = await run('transits', GORAKHPUR);
-    expect(r.trace).toBeUndefined();
-    expect(r.text).not.toContain('Reasoning trace');
+    expect(r.trace).toMatchObject({
+      conventions: { ayanamsa: 'lahiri', node: 'mean', defaults: true },
+    });
+    expect(Object.keys(r.trace ?? {}).sort()).toEqual(['conventions', 'guide', 'schema']);
   });
 });

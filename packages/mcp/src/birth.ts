@@ -63,7 +63,7 @@ export const BIRTH_PROPERTIES = {
     type: 'string',
     enum: ['lahiri', 'raman', 'krishnamurti', 'yukteshwar'],
     description:
-      'Sidereal zodiac: lahiri (Chitrapaksha, default), raman, krishnamurti (KP) or yukteshwar. Only when the person asks for another ayanamsa; the readings are written for Lahiri.',
+      "Sidereal zodiac: lahiri (Chitrapaksha, default), raman, krishnamurti (KP) or yukteshwar. Only when the person asks for another ayanamsa; Jyotir's readings are verified on Lahiri, mean-node charts.",
   },
   ambiguity_choice: {
     type: 'string',
@@ -77,7 +77,7 @@ export const AS_OF_PROPERTY = {
   as_of: {
     type: 'string',
     description:
-      "Date the running periods and transits are read for, YYYY-MM-DD. Defaults to today in the birth place's time zone. For a birth on or after this date, periods are read at the birth moment.",
+      "Date the running periods and transits are read for, YYYY-MM-DD. Defaults to today in the birth place's time zone. When the person says today, pass their own date. For a birth on or after this date, periods are read at the birth moment.",
   },
 } as const;
 

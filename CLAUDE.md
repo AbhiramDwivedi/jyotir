@@ -15,6 +15,7 @@ Vedic (Jyotish) birth-chart engine, migrating to a static TypeScript site (see `
 
 - Sidereal zodiac, Lahiri (Chitrapaksha) ayanamsa: `swe.set_sid_mode(swe.SIDM_LAHIRI)`, flags `FLG_SIDEREAL | FLG_SPEED | FLG_MOSEPH` (built-in Moshier ephemeris, no data files).
 - Rahu = mean node by default (`--true-node` for the true node). Ketu = Rahu + 180.
+- Lahiri and the mean node stay the defaults but can be chosen on the MCP server (`ayanamsa`, `node`); the website offers no choice. See ADR 0034 (`docs/adr/0034-selectable-ayanamsa-and-node-on-mcp.md`).
 - Houses: whole-sign from the lagna (ascendant sign = house 1). Ascendant via `swe.houses_ex(jd, lat, lon, b'W', swe.FLG_SIDEREAL)`.
 - Planets: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, Ketu (no outer planets).
 - Time zones: historically correct offset from `zoneinfo` (needs `tzdata` on Windows). `--tz` accepts an IANA name, a fixed offset like `+05:30`, or `LMT` (longitude/15 h).

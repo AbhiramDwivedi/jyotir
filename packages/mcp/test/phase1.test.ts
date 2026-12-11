@@ -163,9 +163,9 @@ describe('births today and tomorrow', () => {
   it("defaults as_of to today in the birth place's zone", async () => {
     // At 22:00 UTC on 11 Dec it is already 12 Dec in India.
     const r = await run('birth_chart', { ...GORAKHPUR, trace: 'none' });
-    expect(r.text).toContain('running on 2026-12-12:');
+    expect(r.text).toContain('running on 2026-12-12 (Asia/Kolkata):');
     const t = await run('transits', GORAKHPUR);
-    expect(t.text).toContain('Where each graha is on 2026-12-12:');
+    expect(t.text).toContain('Where each graha is on 2026-12-12 (Asia/Kolkata):');
   });
 });
 
@@ -173,7 +173,7 @@ describe('transits window', () => {
   it('starts at as_of, not at the start of its year, and runs two years', async () => {
     const { text } = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
     expect(text).toContain('# Transits (gochar) from 2026-12-11 to 2028-12-11');
-    expect(text).toContain('Where each graha is on 2026-12-11:');
+    expect(text).toContain('Where each graha is on 2026-12-11 (Asia/Kolkata):');
     const changes = [...text.matchAll(/^- (\d{4}-\d{2}-\d{2}): \w+ enters/gm)].flatMap((m) =>
       m[1] === undefined ? [] : [m[1]],
     );
@@ -204,7 +204,7 @@ describe('node and ayanamsa options', () => {
     const tru = await run('birth_chart', { ...GORAKHPUR, node: 'true' });
     expect(tru.trace?.conventions.nodes).toBe('true');
     expect(tru.text).toContain('true nodes');
-    expect(tru.text).toContain('these are not the defaults');
+    expect(tru.text).toContain('not the defaults (Lahiri ayanamsa, mean node)');
     const rahu = (t?: Trace): number => t?.grahas.find((g) => g.graha === 'Rahu')?.deg ?? 0;
     expect(Math.abs(rahu(tru.trace) - rahu(mean.trace))).toBeGreaterThan(0.1);
     expect(tru.trace?.lagna).toEqual(mean.trace?.lagna);
@@ -239,5 +239,144 @@ describe('node and ayanamsa options', () => {
   it('refuses an unknown node or ayanamsa', async () => {
     expect((await run('birth_chart', { ...GORAKHPUR, node: 'osculating' })).isError).toBe(true);
     expect((await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'fagan' })).isError).toBe(true);
+  });
+});
+
+describe('review on PR #5: conventions note in every tool', () => {
+  const NOTE = "Jyotir's readings are verified on Lahiri, mean-node charts.";
+  const KP = { ...GORAKHPUR, ayanamsa: 'krishnamurti' };
+
+  it.each([
+    ['birth_chart', {}],
+    ['chart_reading', { topic: 'overview' }],
+    ['chart_reading', { topic: 'health' }],
+    ['yogas', {}],
+    ['transits', {}],
+  ])('%s names a non-default ayanamsa and carries the note', async (tool, extra) => {
+    const r = await run(tool, { ...KP, ...extra });
+    expect(r.isError).toBe(false);
+    expect(prose(r.text)).toContain('computed with the Krishnamurti ayanamsa and the mean node');
+    expect(prose(r.text)).toContain(NOTE);
+  });
+
+  it('match_charts carries the note for a non-default choice', async () => {
+    const r = await run('match_charts', { groom: KP, bride: GORAKHPUR, ayanamsa: 'krishnamurti' });
+    expect(r.isError).toBe(false);
+    expect(prose(r.text)).toContain(NOTE);
+  });
+
+  it('never claims the classical readings are written for the defaults', async () => {
+    for (const [tool, extra] of [
+      ['birth_chart', {}],
+      ['chart_reading', { topic: 'career' }],
+      ['yogas', {}],
+      ['transits', {}],
+    ] as const) {
+      const r = await run(tool, { ...GORAKHPUR, node: 'true', ...extra });
+      expect(r.text).not.toContain('written for the defaults');
+      expect(r.text).toContain('the true node');
+    }
+  });
+
+  it('says nothing extra on the defaults', async () => {
+    for (const [tool, extra] of [
+      ['birth_chart', {}],
+      ['chart_reading', { topic: 'overview' }],
+      ['yogas', {}],
+      ['transits', {}],
+    ] as const) {
+      const r = await run(tool, { ...GORAKHPUR, ...extra });
+      expect(r.text).not.toContain(NOTE);
+    }
+  });
+
+  it('puts the conventions used in every reasoning trace, from provenance', async () => {
+    const kp = { ayanamsa: 'krishnamurti', node: 'mean', defaults: false, note: NOTE };
+    const lahiri = { ayanamsa: 'lahiri', node: 'mean', defaults: true };
+    const bc = await run('birth_chart', KP);
+    expect(bc.trace?.conventions).toMatchObject(kp);
+    const cr = await run('chart_reading', { ...KP, topic: 'career' });
+    expect((cr.trace as unknown as { conventionsUsed: unknown }).conventionsUsed).toEqual(kp);
+    const yg = await run('yogas', KP);
+    expect((yg.trace as unknown as { conventions: unknown }).conventions).toEqual(kp);
+    const tr = await run('transits', KP);
+    expect((tr.trace as unknown as { conventions: unknown }).conventions).toEqual(kp);
+    const mt = await run('match_charts', { groom: KP, bride: KP });
+    expect((mt.trace as unknown as { conventions: unknown }).conventions).toEqual(kp);
+    const def = await run('yogas', GORAKHPUR);
+    expect((def.trace as unknown as { conventions: unknown }).conventions).toEqual(lahiri);
+  });
+});
+
+describe('review on PR #5: one ayanamsa and node per match', () => {
+  const BRIDE = { date: '1985-03-02', time: '06:45', place: 'Pune, India' };
+
+  it('refuses a different ayanamsa for each partner, naming both', async () => {
+    const r = await run('match_charts', {
+      groom: { ...GORAKHPUR, ayanamsa: 'lahiri' },
+      bride: { ...BRIDE, ayanamsa: 'krishnamurti' },
+    });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain('one ayanamsa for both partners');
+    expect(r.text).toContain('ayanamsa krishnamurti for the bride');
+  });
+
+  it('refuses a different node for each partner', async () => {
+    const r = await run('match_charts', {
+      groom: { ...GORAKHPUR, node: 'true' },
+      bride: { ...BRIDE, node: 'mean' },
+    });
+    expect(r.isError).toBe(true);
+    expect(r.text).toContain('one node for both partners');
+  });
+
+  it('refuses a top-level choice that differs from a partner', async () => {
+    const r = await run('match_charts', {
+      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      bride: BRIDE,
+      ayanamsa: 'krishnamurti',
+    });
+    expect(r.isError).toBe(true);
+  });
+
+  it('applies one choice given for a partner, or at the top level, to both', async () => {
+    const both = await run('match_charts', {
+      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      bride: { ...BRIDE, ayanamsa: 'raman' },
+    });
+    const one = await run('match_charts', {
+      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      bride: BRIDE,
+    });
+    const top = await run('match_charts', { groom: GORAKHPUR, bride: BRIDE, ayanamsa: 'raman' });
+    const lahiri = await run('match_charts', { groom: GORAKHPUR, bride: BRIDE });
+    expect(one.isError).toBe(false);
+    expect(prose(one.text)).toBe(prose(both.text));
+    expect(prose(top.text)).toBe(prose(both.text));
+    expect(prose(both.text)).not.toBe(prose(lahiri.text));
+  });
+});
+
+describe('review on PR #5: as_of printed with its zone', () => {
+  it('prints the zone with the as_of date in birth_chart, chart_reading and transits', async () => {
+    const bc = await run('birth_chart', { ...GORAKHPUR, as_of: '2026-12-11', trace: 'none' });
+    expect(bc.text).toContain('Vimshottari dasha running on 2026-12-11 (Asia/Kolkata):');
+    const cr = await run('chart_reading', { ...GORAKHPUR, as_of: '2026-12-11', topic: 'career' });
+    expect(cr.text).toContain('read on 2026-12-11 (Asia/Kolkata).');
+    const tr = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    expect(tr.text).toContain('Where each graha is on 2026-12-11 (Asia/Kolkata):');
+  });
+
+  it('keeps the birth-moment marker in front of the zone', async () => {
+    const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-15', trace: 'none' });
+    expect(r.text).toContain('running on 1982-09-15 (at the birth moment) (Asia/Kolkata):');
+  });
+
+  it("tells callers to pass the person's own date when they say today", async () => {
+    const { TOOLS } = await import('../src/tools.js');
+    const t = TOOLS.find((x) => x.name === 'birth_chart');
+    const props = (t?.inputSchema as { properties: { as_of: { description: string } } }).properties;
+    expect(props.as_of.description).toContain('When the person says today, pass their own date');
+    expect(props.as_of.description).toContain("Defaults to today in the birth place's time zone");
   });
 });

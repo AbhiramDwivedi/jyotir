@@ -74,6 +74,51 @@ export interface ChartHeader {
   readonly tz?: string | undefined;
 }
 
+/** The note shown when a chart was not computed with the defaults (Lahiri, mean node). */
+export const NON_DEFAULT_NOTE = "Jyotir's readings are verified on Lahiri, mean-node charts.";
+
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The non-default conventions of a chart, as data for the reasoning trace. */
+export interface ConventionsTrace {
+  readonly ayanamsa: string;
+  readonly node: string;
+  readonly defaults: boolean;
+  readonly note?: string;
+}
+
+/** The ayanamsa and node a chart was computed with, from its provenance. */
+export function conventionsTrace(p: FullFacts['provenance']): ConventionsTrace {
+  const defaults = p.ayanamsa === 'lahiri' && p.node === 'mean';
+  return {
+    ayanamsa: p.ayanamsa,
+    node: p.node,
+    defaults,
+    ...(defaults ? {} : { note: NON_DEFAULT_NOTE }),
+  };
+}
+
+/**
+ * A line naming the ayanamsa and node when either is not the default, else undefined.
+ * Read from the chart's provenance, so it says what was actually computed.
+ */
+export function conventionsNote(...facts: readonly FullFacts[]): string | undefined {
+  const odd = facts
+    .map((f) => f.provenance)
+    .filter((p) => p.ayanamsa !== 'lahiri' || p.node !== 'mean');
+  const first = odd[0];
+  if (first === undefined) return undefined;
+  return `Note: computed with the ${cap(first.ayanamsa)} ayanamsa and the ${first.node} node, not the defaults (Lahiri ayanamsa, mean node). ${NON_DEFAULT_NOTE}`;
+}
+
+/** The zone an as_of date is read in: the birth place's IANA zone, or its UTC offset. */
+export function zoneLabel(tz: string | undefined, offsetSec: number): string {
+  if (tz !== undefined) return tz;
+  const sign = offsetSec < 0 ? '-' : '+';
+  const a = Math.abs(offsetSec);
+  return `UTC${sign}${String(Math.floor(a / 3600)).padStart(2, '0')}:${String(Math.floor((a % 3600) / 60)).padStart(2, '0')}`;
+}
+
 /** The whole birth chart: lagna, planets, panchang, avakhada and Vimshottari periods. */
 export function chartText(f: FullFacts, h: ChartHeader): string {
   const out: string[] = [];
@@ -86,11 +131,8 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
   out.push(
     `Conventions: sidereal zodiac, ${ay.charAt(0).toUpperCase()}${ay.slice(1)} ayanamsa, whole-sign houses, ${f.provenance.node} nodes, Vimshottari dasha, North Indian profile.`,
   );
-  if (ay !== 'lahiri' || f.provenance.node !== 'mean') {
-    out.push(
-      'Note: these are not the defaults (Lahiri ayanamsa, mean node); the classical readings are written for the defaults.',
-    );
-  }
+  const note = conventionsNote(f);
+  if (note !== undefined) out.push(note);
   out.push(
     `Born: ${h.date}, ${h.time} local time (${offTxt}, offset source ${r.offsetSource}) at ${h.placeLabel}.`,
   );
