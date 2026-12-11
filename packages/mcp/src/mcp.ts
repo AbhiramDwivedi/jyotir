@@ -8,7 +8,7 @@ import { callTool, errorResult, TOOLS, type ToolDeps, type ToolResult } from './
 export const SERVER_INFO = {
   name: 'jyotir',
   title: 'Jyotir: Vedic birth charts',
-  version: '0.3.0',
+  version: '0.3.1',
   websiteUrl: 'https://kundli.agentic-engineering.work/',
 } as const;
 
