@@ -2,7 +2,9 @@
  * The reasoning trace on tool replies. Each engine tool adds the evidence behind its answer
  * (rules fired and overridden, the decision-table row, period reasons, chart sensitivity) as
  * JSON, in structuredContent and, for clients that pass only text to the model, at the end of
- * the text. The prose before it is unchanged.
+ * the text. The prose before it is unchanged. structuredContent also carries that prose as
+ * `text`, because some clients (Claude among them) give the model only structuredContent when
+ * a reply has it.
  */
 import { TRACE_SCHEMA, type TraceDetail } from '@jyotir/predict/src/api';
 import { ToolInputError } from './birth.js';
@@ -37,17 +39,24 @@ export const TRACE_GUIDE =
   'Pass on each entry of warnings. ' +
   'These are tendencies from classical texts, not certainties.';
 
-/** The text with the trace appended, and the structured content carrying it. */
+/**
+ * The text with the trace appended, and the structured content carrying both: the prose as
+ * `text` (first, so a model reading only structuredContent meets the reading before the data),
+ * any tool data, then the trace.
+ */
 export function withTrace(
   text: string,
   trace: Record<string, unknown> | undefined,
   structured: Record<string, unknown> = {},
 ): { text: string; structured: Record<string, unknown> | undefined } {
   if (trace === undefined)
-    return { text, structured: Object.keys(structured).length > 0 ? structured : undefined };
+    return {
+      text,
+      structured: Object.keys(structured).length > 0 ? { text, ...structured } : undefined,
+    };
   const body = { schema: TRACE_SCHEMA, guide: TRACE_GUIDE, ...trace };
   return {
     text: `${text}\n\n## Reasoning trace (${TRACE_SCHEMA})\n\`\`\`json\n${JSON.stringify(body)}\n\`\`\``,
-    structured: { ...structured, trace: body },
+    structured: { text, ...structured, trace: body },
   };
 }

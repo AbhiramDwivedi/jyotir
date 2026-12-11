@@ -134,6 +134,28 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     }
   });
 
+  it('carries the prose in structuredContent for clients that show the model only that', async () => {
+    for (const [name, args] of [
+      ['birth_chart', GORAKHPUR],
+      ['chart_reading', { ...GORAKHPUR, topic: 'overview' }],
+      ['chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'none' }],
+      ['birth_chart', { ...GORAKHPUR, trace: 'none' }],
+    ] as const) {
+      const r = await callTool(name, args, deps);
+      const full = r.content[0]?.text ?? '';
+      const s = r.structuredContent as { text?: string } | undefined;
+      if (s === undefined) continue; // text only: nothing to show instead of it
+      expect(Object.keys(s)[0]).toBe('text');
+      expect(full.startsWith(s.text ?? '\u0000')).toBe(true);
+      expect(s.text).not.toContain('## Reasoning trace');
+    }
+    const o = await callTool('chart_reading', { ...GORAKHPUR, topic: 'overview' }, deps);
+    const ot = (o.structuredContent as { text: string }).text;
+    expect(ot).toContain('In your chart:');
+    expect(ot).toContain('Period now:');
+    expect(ot).toContain('What this means for you');
+  });
+
   it('leaves the prose before the trace unchanged', async () => {
     const withIt = await run('chart_reading', { ...GORAKHPUR, topic: 'career' });
     const without = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'none' });
