@@ -7,8 +7,6 @@ import {
   GRAHAS,
   NAKSHATRAS,
   SIGNS,
-  chartTrace,
-  type ChartTrace,
   type FullFacts,
   type Period,
   type Segmented,
@@ -171,33 +169,6 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
     'For classical readings by topic call chart_reading; for current transits and Sade Sati call transits; for yogas call yogas. These texts are computed, not reviewed by an astrologer, and describe tendencies, not certainties.',
   );
   return out.join('\n');
-}
-
-/** Compact structured view of the chart, for apps that draw it. */
-/**
- * The chart as structured data, at the stated birth instant. Each value carries an `ambiguous`
- * flag that is true when the given birth-time window crosses a boundary of that value, so a
- * client never has to read it out of the prose.
- */
-export function chartData(f: FullFacts, c: ChartTrace = chartTrace(f)): Record<string, unknown> {
-  return {
-    lagna: c.lagna
-      ? { sign: c.lagna.sign, degree: c.lagna.deg, ambiguous: c.lagna.ambiguous }
-      : null,
-    planets: c.grahas.map((g) => ({
-      graha: g.graha,
-      sign: g.sign,
-      degree: g.deg,
-      house: g.house ?? null,
-      nakshatra: g.nakshatra,
-      pada: g.pada,
-      retro: g.retro === true,
-      dignity: g.dignity,
-      ambiguous: g.ambiguous,
-    })),
-    timeCertain: f.uncertainty.durationSec === 0,
-    warnings: c.warnings,
-  };
 }
 
 /** Transits over the window: running Saturn periods, sign changes and stations. */

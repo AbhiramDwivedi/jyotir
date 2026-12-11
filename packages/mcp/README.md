@@ -15,7 +15,7 @@ The Jyotir engine as a remote MCP server for Claude, ChatGPT and Grok (ADR 0033)
 
 ## Reasoning trace
 
-`birth_chart`, `chart_reading`, `yogas` and `match_charts` end their text with a JSON block, `## Reasoning trace (jyotir-trace@1)`, and carry the same object as `structuredContent.trace`. `structuredContent.text` holds the prose without the trace, for clients such as Claude that give the model only `structuredContent` when a reply has it. It gives the model the evidence behind the prose so that two models reading the same chart reach the same verdicts:
+`birth_chart`, `chart_reading`, `yogas` and `match_charts` end their text with a JSON block, `## Reasoning trace (jyotir-trace@1)`. Every reply is one text block with no `structuredContent`: Claude gives the model only `structuredContent` when a reply has it and ChatGPT gives the model both, so a single text block is the one layout every client passes to the model once. The trace gives the model the evidence behind the prose so that two models reading the same chart reach the same verdicts:
 
 - `conventions`: ayanamsa, ephemeris, house system, nodes, dasha system, engine version.
 - `warnings` (on `birth_chart`, also in its text under "Birth-time checks"): Lagna near a sign edge (under 30 minutes), navamsa lagna near an edge (under 15 minutes), Moon within a degree of a sign or nakshatra edge, Moon in gandanta, and every Lagna, Moon or navamsa change inside a given `time_plus_minus_minutes` window.
