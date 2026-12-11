@@ -5,7 +5,13 @@
 import type { PlaceSearch } from '@jyotir/places';
 import {
   buildReport,
+  chartTrace,
+  domainTrace,
+  mangalTrace,
   matchFromFacts,
+  overviewTrace,
+  TRACE_DOMAINS,
+  yogasTrace,
   NORTH_INDIAN_V1,
   yogaReport,
   type FullFacts,
@@ -21,6 +27,7 @@ import {
   type ResolvedBirth,
 } from './birth.js';
 import { chartData, chartText, transitsText } from './format.js';
+import { TRACE_PROPERTY, traceMode, withTrace, type TraceMode } from './trace.js';
 
 export interface ToolDeps {
   readonly api: () => Promise<JyotishWorkerApi>;
@@ -62,11 +69,18 @@ export const errorResult = (t: string): ToolResult => ({
   isError: true,
 });
 
-const BIRTH_SCHEMA = {
+/** Birth details only: transits and each partner of match_charts. */
+const BIRTH_ONLY_SCHEMA = {
   type: 'object',
   properties: { ...BIRTH_PROPERTIES, ...AS_OF_PROPERTY },
   required: ['date'],
   additionalProperties: false,
+} as const;
+
+/** Birth details and the reasoning trace to return. */
+const BIRTH_SCHEMA = {
+  ...BIRTH_ONLY_SCHEMA,
+  properties: { ...BIRTH_ONLY_SCHEMA.properties, ...TRACE_PROPERTY },
 } as const;
 
 const PRIVACY =
@@ -89,6 +103,56 @@ async function chartFor(
     );
   }
   return { facts: r.value, birth };
+}
+
+const traced = (
+  t: string,
+  trace: Record<string, unknown> | undefined,
+  structured?: Record<string, unknown>,
+): ToolResult => {
+  const w = withTrace(t, trace, structured);
+  return text(w.text, w.structured);
+};
+
+/** The chart part of a trace: conventions, sensitivity (only fragile points unless full), running periods. */
+function chartContext(facts: FullFacts, mode: TraceMode): Record<string, unknown> {
+  const c = chartTrace(facts);
+  return {
+    conventions: c.conventions,
+    birthTime: c.birthTime,
+    sensitivity: mode === 'full' ? c.sensitivity : c.sensitivity.filter((x) => x.fragile),
+    dashaNow: c.dashaNow,
+  };
+}
+
+/** The trace for one chart_reading topic. */
+function readingTrace(
+  facts: FullFacts,
+  topic: Topic,
+  asOf: string,
+  mode: TraceMode,
+): Record<string, unknown> | undefined {
+  if (mode === 'none') return undefined;
+  const ctx = chartContext(facts, mode);
+  if (topic === 'overview')
+    return { ...ctx, overview: overviewTrace(facts, asOf), mangalDosha: mangalTrace(facts) };
+  if (topic === 'mangal_dosha') return { ...ctx, mangalDosha: mangalTrace(facts) };
+  if (topic === 'placements') {
+    const c = chartTrace(facts);
+    return {
+      ...ctx,
+      ...(c.lagna ? { lagna: c.lagna } : {}),
+      grahas: c.grahas,
+      ...(c.yogakarakas ? { yogakarakas: c.yogakarakas } : {}),
+    };
+  }
+  if (!TRACE_DOMAINS.includes(topic)) return ctx;
+  const d = domainTrace(facts, topic, asOf, mode);
+  return {
+    ...ctx,
+    ...(d ? { domain: d } : {}),
+    ...(topic === 'marriage' ? { mangalDosha: mangalTrace(facts) } : {}),
+  };
 }
 
 const header = (b: ResolvedBirth): Parameters<typeof chartText>[1] => ({
@@ -201,15 +265,29 @@ export const TOOLS: readonly ToolDef[] = [
     annotations: READ_ONLY,
     cost: 1,
     async run(args, deps) {
+      const mode = traceMode(args);
       const { facts, birth } = await chartFor(args, deps);
-      return text(chartText(facts, header(birth)), chartData(facts));
+      const c = chartTrace(facts);
+      const trace =
+        mode === 'none'
+          ? undefined
+          : {
+              ...c,
+              sensitivity:
+                mode === 'full'
+                  ? c.sensitivity
+                  : c.sensitivity.filter(
+                      (x) => x.fragile || x.point === 'Lagna' || x.point === 'Moon',
+                    ),
+            };
+      return traced(chartText(facts, header(birth)), trace, chartData(facts));
     },
   },
   {
     name: 'chart_reading',
     title: 'Read a birth chart by topic',
     description:
-      'Classical readings from the birth chart, weighed by rules from BPHS and Brihat Jataka with the verse cited for each finding, and the dasha periods that bring each theme forward. Start with topic "overview", then ask for one topic at a time.' +
+      'Classical readings from the birth chart, weighed by rules from BPHS and Brihat Jataka with the verse cited for each finding, and the dasha periods that bring each theme forward. Start with topic "overview", then ask for one topic at a time. The reply ends with a reasoning trace: the decision-table row behind the verdict, the findings that decided it (rule, planet, house, verse), those outranked or overridden by an exception, and the periods with their reasons; base your answer on it rather than on your own reading of the chart.' +
       PRIVACY,
     inputSchema: {
       ...BIRTH_SCHEMA,
@@ -230,6 +308,7 @@ export const TOOLS: readonly ToolDef[] = [
       if (topic === undefined || !(topic in TOPICS)) {
         throw new ToolInputError(`topic must be one of ${Object.keys(TOPICS).join(', ')}`);
       }
+      const mode = traceMode(args);
       const { facts, birth } = await chartFor(args, deps);
       const r = buildReport(facts, NORTH_INDIAN_V1, 'en', {
         asOf: birth.input.asOf,
@@ -240,11 +319,12 @@ export const TOOLS: readonly ToolDef[] = [
       if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
       const { preamble, sections } = reportSections(renderReportText(r.value));
       const intro = `${preamble ? `${preamble}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n\n`;
-      if (topic === 'overview') return text(intro + overview(sections));
+      const trace = readingTrace(facts, topic, birth.input.asOf, mode);
+      if (topic === 'overview') return traced(intro + overview(sections), trace);
       const want = TOPICS[topic];
       const hit = sections.filter((s) => s.heading.startsWith(want));
-      if (hit.length === 0) return text(`${intro}This chart has no "${topic}" reading.`);
-      return text(intro + hit.map((s) => `## ${s.heading}\n${s.body}`).join('\n\n'));
+      if (hit.length === 0) return traced(`${intro}This chart has no "${topic}" reading.`, trace);
+      return traced(intro + hit.map((s) => `## ${s.heading}\n${s.body}`).join('\n\n'), trace);
     },
   },
   {
@@ -257,6 +337,7 @@ export const TOOLS: readonly ToolDef[] = [
     annotations: READ_ONLY,
     cost: 1,
     async run(args, deps) {
+      const mode = traceMode(args);
       const { facts } = await chartFor(args, deps);
       const r = yogaReport(facts);
       if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
@@ -271,7 +352,10 @@ export const TOOLS: readonly ToolDef[] = [
         );
       }
       out.push('', `${String(r.value.checked.length)} yogas were checked in all.`);
-      return text(out.join('\n'));
+      return traced(
+        out.join('\n'),
+        mode === 'none' ? undefined : { yogas: yogasTrace(r.value, mode) },
+      );
     },
   },
   {
@@ -280,7 +364,7 @@ export const TOOLS: readonly ToolDef[] = [
     description:
       'Gochar: where each graha transits relative to the natal Moon and lagna over a two-year window, sign changes, retrograde stations, and Saturn periods such as Sade Sati, Kantaka and Ashtama Shani, past and present.' +
       PRIVACY,
-    inputSchema: BIRTH_SCHEMA,
+    inputSchema: BIRTH_ONLY_SCHEMA,
     annotations: READ_ONLY,
     cost: 2,
     async run(args, deps) {
@@ -300,8 +384,15 @@ export const TOOLS: readonly ToolDef[] = [
     inputSchema: {
       type: 'object',
       properties: {
-        groom: { ...BIRTH_SCHEMA, description: 'Birth details of the groom (or first partner).' },
-        bride: { ...BIRTH_SCHEMA, description: 'Birth details of the bride (or second partner).' },
+        groom: {
+          ...BIRTH_ONLY_SCHEMA,
+          description: 'Birth details of the groom (or first partner).',
+        },
+        bride: {
+          ...BIRTH_ONLY_SCHEMA,
+          description: 'Birth details of the bride (or second partner).',
+        },
+        ...TRACE_PROPERTY,
       },
       required: ['groom', 'bride'],
       additionalProperties: false,
@@ -318,6 +409,7 @@ export const TOOLS: readonly ToolDef[] = [
         chartFor(g as Record<string, unknown>, deps),
         chartFor(b as Record<string, unknown>, deps),
       ]);
+      const mode = traceMode(args);
       const pairs = matchFromFacts(gc.facts, bc.facts, NORTH_INDIAN_V1);
       const out: string[] = ['# Ashtakoota matching'];
       if (pairs.length > 1)
@@ -346,7 +438,34 @@ export const TOOLS: readonly ToolDef[] = [
         '',
         'Guna milan is one traditional check among many and says nothing certain about a marriage.',
       );
-      return text(out.join('\n'));
+      const trace =
+        mode === 'none'
+          ? undefined
+          : {
+              matches: pairs.map((p) => ({
+                groomMoon: `${p.result.groom.sign}, ${p.result.groom.nakshatra}`,
+                brideMoon: `${p.result.bride.sign}, ${p.result.bride.nakshatra}`,
+                total: p.result.total,
+                max: p.result.max,
+                kootas: p.result.kootas.map((k) => ({
+                  koota: k.koota,
+                  score: k.score,
+                  max: k.max,
+                  ...(k.dosha ? { dosha: true } : {}),
+                  ...(k.exceptions.length > 0
+                    ? {
+                        cancelledBy: k.exceptions.map(
+                          (e) => `${e.condition} (${e.source.text} ${e.source.locator})`,
+                        ),
+                      }
+                    : {}),
+                })),
+                nadiDosha: p.result.nadiDosha,
+                bhakootDosha: p.result.bhakootDosha,
+              })),
+              mangalDosha: { groom: mangalTrace(gc.facts), bride: mangalTrace(bc.facts) },
+            };
+      return traced(out.join('\n'), trace);
     },
   },
 ];
