@@ -45,6 +45,20 @@
       "sourceRefs": ["row:CAR-05", "verse:BPHS 21.3", "verse:BPHS 21.18"]
     },
     {
+      "id": "row.CAR-96",
+      "text": "Your chart leans favourably on work and standing. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges a house first by what joins it and by its lord (BPHS 11.14). The findings below give the reasons.",
+      "impact": "Overall, your working life is likely to go fairly well, and the weaker point only tempers it. This is a mild pointer only. It shows most in the good times listed below.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-96", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "row.CAR-96c",
+      "text": "Your chart leans towards strain on work and standing. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges a house first by what joins it and by its lord (BPHS 11.14). The findings below give the reasons.",
+      "impact": "Overall, work may take more effort than you hope, though the good point above eases it. This is a mild pointer only. Steady, careful work helps most.",
+      "status": "draft",
+      "sourceRefs": ["row:CAR-96c", "verse:BPHS 11.14"]
+    },
+    {
       "id": "row.CAR-97",
       "text": "None of the classical indicators read here (the tenth house, its lord, the combinations, the four karakas and the dashamsa) points either way for work in your chart, so this reading gives no lean. That is not a poor sign. It means your working life is shaped more by the periods you pass through, and by your own choices, than by a marked indication at birth. The periods below show when matters of work are most active, and each is read on its own merits.",
       "impact": "Nothing here pushes your working life either way, since none of the points weighed for career stands out as a strength or a difficulty. That is not a bad thing: it leaves more room for the times you pass through and the choices you make in them. The skills you build and the work you take on may carry more weight in your working life than anything fixed at birth. A good employer, a useful contact or a well-timed move may matter more than any single point, so keep an eye out for them.",

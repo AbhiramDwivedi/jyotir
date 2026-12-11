@@ -19,8 +19,8 @@ import { EDUCATION_TABLE } from '../src/decision/tables/education.js';
 
 /** Tables whose condition cells are ahead of docs/spec/decision-tables.md (see the handoff). */
 const PENDING_SPEC: ReadonlySet<string> = new Set([
-  'wealth@0.2.0-draft',
-  'personality@0.4.0-draft',
+  'wealth@0.3.0-draft',
+  'personality@0.5.0-draft',
 ]);
 
 const S = (s: string): FamilyState =>
@@ -57,6 +57,8 @@ describe('transcription: row ids, order and states as in decision-tables.md 6.3 
       'MAR-03:challenging',
       'MAR-04:challenging',
       'MAR-05:favourable',
+      'MAR-96:leans-favourable',
+      'MAR-96c:leans-challenging',
       'MAR-97:no-indication',
       'MAR-98:leans-favourable',
       'MAR-98c:leans-challenging',
@@ -69,6 +71,8 @@ describe('transcription: row ids, order and states as in decision-tables.md 6.3 
       'PER-01:insufficient',
       'PER-02:favourable',
       'PER-03:challenging',
+      'PER-96:leans-favourable',
+      'PER-96c:leans-challenging',
       'PER-97:no-indication',
       'PER-98:leans-favourable',
       'PER-98c:leans-challenging',
@@ -242,8 +246,11 @@ describe('one case per row (marriage)', () => {
     ['ffnn', true, 'MAR-98'],
     ['cnnn', true, 'MAR-98c'], // V3/semantic/marriage/one-sided-challenging-1
     ['fcfm', true, 'MAR-99'], // V3/semantic/marriage/contradiction-1
-    ['fffc', true, 'MAR-99'],
-    ['ccfc', true, 'MAR-99'], // 0.1.0 had MAR-03 here; 0.2.0 sends it to MAR-99 (version note)
+    ['ffcn', true, 'MAR-96'], // V3/semantic/marriage/house-leads-1
+    ['fffc', true, 'MAR-96'],
+    ['ccfn', true, 'MAR-96c'], // V3/semantic/marriage/house-leads-challenging-1
+    ['ccfc', true, 'MAR-96c'], // 0.1.0 had MAR-03, 0.2.0 MAR-99; 0.4.0 leans (version note)
+    ['fcfn', true, 'MAR-99'], // the house side itself is split
   ] as const)('%s lagna=%s -> %s', (code, lagna, row) => {
     expect(marRow(code, lagna)).toBe(row);
   });
@@ -262,7 +269,9 @@ describe('one case per row (personality)', () => {
     ['nnf', true, 'PER-98'],
     ['cnn', true, 'PER-98c'],
     ['mff', true, 'PER-99'], // V3/semantic/personality/moon-in-lagna-1: B mixed
-    ['ffc', true, 'PER-99'],
+    ['ffc', true, 'PER-96'], // V3/semantic/personality/house-leads-1
+    ['ccf', true, 'PER-96c'], // V3/semantic/personality/house-leads-challenging-1
+    ['fcf', true, 'PER-99'],
   ] as const)('%s lagna=%s -> %s', (code, lagna, row) => {
     expect(perRow(code, lagna)).toBe(row);
   });
@@ -311,7 +320,13 @@ describe('table validator over every combination', () => {
   });
 
   it('overlaps are only specific rows ahead of the structural fallbacks (intended shadowing)', () => {
+    // MAR-96/PER-96 and their mirrors are lean fallbacks too (spec v0.5.0-draft): a full row such
+    // as MAR-02 with a mixed N fires first, as intended.
     const structural = new Set([
+      'MAR-96',
+      'MAR-96c',
+      'PER-96',
+      'PER-96c',
       'MAR-97',
       'MAR-98',
       'MAR-98c',
@@ -368,7 +383,7 @@ describe('the validator finds defects in a broken table', () => {
   it('a mixed catch-all reached without contradiction is reported', () => {
     const t = {
       ...PERSONALITY_TABLE,
-      rows: [PERSONALITY_TABLE.rows[7]],
+      rows: [PERSONALITY_TABLE.rows[9]],
     } as unknown as typeof PERSONALITY_TABLE;
     expect(validateTable(t).mixedWithoutContradiction.length).toBeGreaterThan(0);
   });

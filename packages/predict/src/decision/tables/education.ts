@@ -1,6 +1,6 @@
 /** DRAFT table education@0.1.0-draft, transcribed from decision-tables.md section 15.3. Not reviewed. */
 import type { DecisionTable } from '../types.js';
-import { and, anyIn, allIn, count, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
+import { allIn, and, anyIn, count, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
 /**
  * B5 and L4 are supports-only (review-M6a D6): their rules are benefic occupants and aspects, the
@@ -8,11 +8,12 @@ import { and, anyIn, allIn, count, isIn, lagnaUnavailable, noneIn, otherwise } f
  */
 export type EducationInput = 'B5' | 'L5' | 'L4' | 'K';
 const ALL = ['B5', 'L5', 'L4', 'K'] as const;
+const CORE = ['B5', 'L5', 'L4'] as const;
 const HOUSE_SIDE = ['B5', 'L5', 'L4'] as const;
 
 export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
   domain: 'education',
-  version: 'education@0.1.0-draft',
+  version: 'education@0.2.0-draft',
   inputs: {
     B5: {
       kind: 'd1',
@@ -83,7 +84,7 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       principle: ['BPHS 11.6', 'BPHS 24.49a', 'BPHS 24.52', 'BPHS 24.57', 'BPHS 24.59'],
       basis: 'classical',
       principleText:
-        '11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-99). L5 alone gives EDU-98',
+        '11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-96). L5 alone gives EDU-98',
       fixtures: [
         'V3/semantic/education/example-e1',
         'V3/semantic/education/example-e1-contrast',
@@ -129,6 +130,43 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
         'V3/semantic/education/fourth-lord-1',
         'V3/semantic/education/fourth-lord-mixed-karaka-1',
         'V3/semantic/education/fourth-lord-b5-1',
+      ],
+    },
+    {
+      id: 'EDU-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        isIn('K', 'challenging'),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B5, L5, L4} = favourable **and** none of B5, L5, L4 is challenging or mixed **and** K = challenging',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house and its lord lead. The kāraka confirms or blocks a full row but never turns a one-sided house side into mixed, so the reading leans the way of the house side. A mixed K is already a lean (EDU-98, O7)',
+      fixtures: [
+        'V3/semantic/education/house-leads-1',
+        'V3/semantic/education/house-leads-split-1',
+        'V3/semantic/education/house-leads-mixed-karaka-1',
+      ],
+    },
+    {
+      id: 'EDU-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        isIn('K', 'favourable'),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B5, L5, L4} = challenging **and** none of B5, L5, L4 is favourable or mixed **and** K = favourable',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of EDU-96 (editorial)',
+      fixtures: [
+        'V3/semantic/education/house-leads-challenging-1',
+        'V3/semantic/education/house-leads-challenging-split-1',
+        'V3/semantic/education/house-leads-challenging-mixed-karaka-1',
       ],
     },
     {
@@ -188,7 +226,8 @@ export const EDUCATION_TABLE: DecisionTable<EducationInput> = {
       spec: 'otherwise',
       principle: [],
       basis: 'structural',
-      principleText: 'plan §6.4. Includes K challenging against a favourable house side',
+      principleText:
+        'plan §6.4. K against a one-sided house side gives a lean instead (EDU-96, EDU-96c)',
       fixtures: [
         'V3/semantic/education/karaka-against-1',
         'V3/semantic/education/mixed-karaka-not-contradiction-1',

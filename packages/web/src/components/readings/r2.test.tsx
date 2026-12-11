@@ -54,7 +54,9 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
         expect(within(card).getByTestId(tid).closest('details'), `${id} ${tid}`).toBeNull();
     }
     const m = screen.getByTestId('domain-marriage');
-    expect(within(m).getByTestId('domain-headline').textContent).toBe('Good and hard times mixed');
+    expect(within(m).getByTestId('domain-headline').textContent).toBe(
+      'Married life may need some extra care',
+    );
     const lines = within(within(m).getByTestId('when')).getAllByTestId('when-line');
     // each marriage line (plain language, STYLE.md section 6): the years, then what the time is
     // like and what helps, with no period or planet name
@@ -161,7 +163,10 @@ describe('R2: impact first, the technical text behind closed chevrons', () => {
       expect(JARGON.exec(plain)?.[0], plain).toBeUndefined();
     }
     const c = readings.cloneNode(true) as Element;
-    c.querySelectorAll('[data-testid="when-now"], [data-testid="when-line"]').forEach((n) => {
+    // "In your chart" and "Period now" name placements, yogas and verses on purpose (grounds.ts)
+    c.querySelectorAll(
+      '[data-testid="when-now"], [data-testid="when-line"], [data-testid="domain-grounds"]',
+    ).forEach((n) => {
       n.remove();
     });
     const text = visibleText(c);

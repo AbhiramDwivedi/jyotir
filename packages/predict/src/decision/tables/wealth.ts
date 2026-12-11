@@ -5,11 +5,13 @@ import { allIn, and, anyIn, count, isIn, lagnaUnavailable, noneIn, otherwise } f
 
 export type WealthInput = 'B2' | 'L2' | 'B11' | 'L11' | 'K' | 'Y';
 const ALL = ['B2', 'L2', 'B11', 'L11', 'K', 'Y'] as const;
+const CORE = ['B2', 'L2', 'B11', 'L11'] as const;
+const SECONDARY = ['K', 'Y'] as const;
 const LORDS = ['L2', 'L11'] as const;
 
 export const WEALTH_TABLE: DecisionTable<WealthInput> = {
   domain: 'wealth',
-  version: 'wealth@0.2.0-draft',
+  version: 'wealth@0.3.0-draft',
   inputs: {
     B2: { kind: 'd1', family: 'bhava', house: 2, meaning: 'D1(bhava) for the 2nd house' },
     L2: { kind: 'd1', family: 'bhavesh', house: 2, meaning: 'D1(bhavesh) for the 2nd lord' },
@@ -140,6 +142,43 @@ export const WEALTH_TABLE: DecisionTable<WealthInput> = {
         'V3/semantic/wealth/one-lord-challenging-1',
         'V3/semantic/wealth/one-lord-challenging-b11-1',
         'V3/semantic/wealth/secondary-lord-challenging-1',
+      ],
+    },
+    {
+      id: 'WLT-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        anyIn(SECONDARY, 'challenging', 'mixed'),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B2, L2, B11, L11} = favourable **and** none of B2, L2, B11, L11 is challenging or mixed **and** at least one of {K, Y} is challenging or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house and its lord lead. The kāraka and yoga inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side',
+      fixtures: [
+        'V3/semantic/wealth/house-leads-1',
+        'V3/semantic/wealth/house-leads-split-1',
+        'V3/semantic/wealth/house-leads-mixed-karaka-1',
+      ],
+    },
+    {
+      id: 'WLT-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        anyIn(SECONDARY, 'favourable', 'mixed'),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B2, L2, B11, L11} = challenging **and** none of B2, L2, B11, L11 is favourable or mixed **and** at least one of {K, Y} is favourable or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of WLT-96 (editorial)',
+      fixtures: [
+        'V3/semantic/wealth/house-leads-challenging-1',
+        'V3/semantic/wealth/house-leads-challenging-split-1',
+        'V3/semantic/wealth/house-leads-challenging-mixed-karaka-1',
       ],
     },
     {
