@@ -160,6 +160,7 @@ const header = (b: ResolvedBirth): Parameters<typeof chartText>[1] => ({
         ? `${b.input.localTime} ± ${String(b.input.plusMinusMin)} min`
         : b.input.localTime,
   asOf: b.input.asOf,
+  notes: b.notes,
 });
 
 /** Report sections by topic, matched on the start of their "## " heading. */
@@ -348,7 +349,8 @@ export const TOOLS: readonly ToolDef[] = [
         .filter((l) => !l.startsWith('Draft: not yet reviewed'))
         .join('\n')
         .trim();
-      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n\n`;
+      const read = birth.notes.length > 0 ? `Input read as: ${birth.notes.join('; ')}.\n` : '';
+      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n${read}\n`;
       const rt = readingTrace(facts, topic, birth.input.asOf, mode);
       const trace = rt && {
         reading: {
