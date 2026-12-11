@@ -32,7 +32,9 @@ export const TRACE_GUIDE =
   'Findings: "decided" set the family state; "lower-rung" fired but a higher rung (exception > dignity > placement > aspect) decided; ' +
   '"overridden" was set aside by the exception named; "counted-elsewhere" is counted once under another heading. ' +
   'Name the rule, planet, house and source behind each claim. Claim no yoga that is not in yogas.present. ' +
-  'Where sensitivity says fragile, say the point depends on the exact birth time. ' +
+  'Where sensitivity says fragile, say the point depends on the exact birth time; ' +
+  'a field whose ambiguous flag is true differs inside the given birth-time window, so give both values or ask for a closer time. ' +
+  'Pass on each entry of warnings. ' +
   'These are tendencies from classical texts, not certainties.';
 
 /** The text with the trace appended, and the structured content carrying it. */

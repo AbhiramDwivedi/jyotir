@@ -63,6 +63,57 @@ export interface Sensitivity {
   readonly ifBorn: 'earlier' | 'later';
   /** minutes < 15: treat readings resting on this point as time-sensitive. */
   readonly fragile: boolean;
+  /** The given birth-time window reaches an edge of this division (false for an exact time). */
+  readonly ambiguous: boolean;
+}
+
+/**
+ * Per field: true when the given birth-time window crosses a boundary of that field, so its
+ * value differs inside the window. Always false for an exact time.
+ */
+export interface GrahaAmbiguity {
+  readonly sign: boolean;
+  readonly nakshatra: boolean;
+  readonly pada: boolean;
+  readonly navamsa: boolean;
+  readonly house: boolean;
+  readonly dignity: boolean;
+  readonly retro: boolean;
+}
+
+export interface LagnaAmbiguity {
+  readonly sign: boolean;
+  readonly nakshatra: boolean;
+  readonly navamsa: boolean;
+}
+
+/** A point a reader should treat with care, with the figure behind it. */
+export interface BirthWarning {
+  readonly code:
+    | 'lagna-near-sign-edge'
+    | 'navamsa-lagna-near-edge'
+    | 'moon-near-sign-edge'
+    | 'moon-near-nakshatra-edge'
+    | 'moon-gandanta'
+    | 'window-crosses-boundary';
+  readonly point: Graha | 'Lagna';
+  /** One plain sentence. */
+  readonly text: string;
+  /** Minutes of birth time to the edge, where that is the measure. */
+  readonly minutes?: number;
+  /** Degrees to the edge or junction. */
+  readonly degToEdge?: number;
+  readonly ambiguous: boolean;
+}
+
+/** A value that changes inside the given birth-time window (engine boundary event). */
+export interface WindowChange {
+  readonly kind: string;
+  readonly point?: string;
+  /** Local clock time of the change. */
+  readonly at: string;
+  readonly from: string;
+  readonly to: string;
 }
 
 export interface GrahaTrace {
@@ -97,6 +148,7 @@ export interface GrahaTrace {
   readonly aspectedBy?: readonly Graha[];
   /** Houses (from the lagna) it casts graha drishti on. */
   readonly aspectsHouses?: readonly number[];
+  readonly ambiguous: GrahaAmbiguity;
 }
 
 export interface DashaTrace {
@@ -104,6 +156,8 @@ export interface DashaTrace {
   readonly lord: Graha;
   readonly start: string;
   readonly end: string;
+  /** The period running on asOf differs inside the birth-time window. */
+  readonly ambiguous: boolean;
 }
 
 export interface ChartTrace {
@@ -113,7 +167,11 @@ export interface ChartTrace {
     readonly accuracy: 'exact' | 'window' | 'unknown';
     /** Width of the birth-time window in minutes (0 for an exact time). */
     readonly windowMinutes: number;
+    /** What changes inside the window, in time order; absent for an exact time. */
+    readonly changes?: readonly WindowChange[];
   };
+  /** Lagna or Moon near an edge, Moon in gandanta, or a window that crosses an edge. */
+  readonly warnings: readonly BirthWarning[];
   readonly lagna?: {
     readonly sign: string;
     readonly deg: number;
@@ -121,6 +179,7 @@ export interface ChartTrace {
     readonly pada: number;
     readonly lord: Graha;
     readonly navamsa?: string;
+    readonly ambiguous: LagnaAmbiguity;
   };
   readonly sensitivity: readonly Sensitivity[];
   readonly grahas: readonly GrahaTrace[];
@@ -220,6 +279,8 @@ export interface DomainTrace {
   readonly verdict: DomainState;
   /** 'time-sensitive': another instant of the birth-time window gives another verdict. */
   readonly certainty: 'stable' | 'time-sensitive';
+  /** certainty === 'time-sensitive', as a flag. */
+  readonly ambiguous: boolean;
   /** Verdicts at other instants of the birth-time window. */
   readonly otherVerdicts?: readonly { readonly verdict: DomainState; readonly row: string }[];
   readonly decision: {
@@ -277,6 +338,7 @@ export interface OverviewDomainTrace {
   readonly domain: string;
   readonly verdict: DomainState;
   readonly certainty: 'stable' | 'time-sensitive';
+  readonly ambiguous: boolean;
   readonly row: string;
   readonly when: string;
   readonly inputs: Readonly<Record<string, FamilyState>>;

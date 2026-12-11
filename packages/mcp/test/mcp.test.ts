@@ -114,6 +114,7 @@ describe('tools', () => {
     expect(r.structuredContent?.lagna).toEqual({
       sign: 'Cancer',
       degree: expect.any(Number) as number,
+      ambiguous: { sign: false, nakshatra: false, navamsa: false },
     });
   });
 

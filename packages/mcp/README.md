@@ -18,6 +18,9 @@ The Jyotir engine as a remote MCP server for Claude, ChatGPT and Grok (ADR 0033)
 `birth_chart`, `chart_reading`, `yogas` and `match_charts` end their text with a JSON block, `## Reasoning trace (jyotir-trace@1)`, and carry the same object as `structuredContent.trace`. It gives the model the evidence behind the prose so that two models reading the same chart reach the same verdicts:
 
 - `conventions`: ayanamsa, ephemeris, house system, nodes, dasha system, engine version.
+- `warnings` (on `birth_chart`, also in its text under "Birth-time checks"): Lagna near a sign edge (under 30 minutes), navamsa lagna near an edge (under 15 minutes), Moon within a degree of a sign or nakshatra edge, Moon in gandanta, and every Lagna, Moon or navamsa change inside a given `time_plus_minus_minutes` window.
+- `ambiguous` flags on every chart field (`lagna`, each graha's sign, nakshatra, pada, navamsa, house, dignity, retrograde, each running dasha, each domain verdict): true when the given birth-time window crosses a boundary of that field. `birthTime.changes` lists what changes inside the window and when.
+- `reading` (on `chart_reading`): that readings are tendencies from classical texts, and whether the content has been reviewed. The text itself carries no review banner.
 - `sensitivity`: how many minutes of birth-time error would move the Lagna, Moon or Sun across a sign, nakshatra or navamsa edge, with `fragile` under 15 minutes.
 - `domain` (or `overview`): the verdict, the decision-table row that fired (`row`, `when`, its principle and verses) and its inputs, then each family's findings: rule id, `role` (`decided`, `lower-rung`, `overridden` with the exception that overrode it, `counted-elsewhere`, `modifier`), rung, direction, grahas, facts and source verse.
 - `periods`: the dasha periods that bring the domain forward, with the reasons for and against and the houses the lord rules.

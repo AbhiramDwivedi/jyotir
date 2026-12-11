@@ -14,6 +14,7 @@ import {
   yogasTrace,
   NORTH_INDIAN_V1,
   yogaReport,
+  type ChartTrace,
   type FullFacts,
   type JyotishWorkerApi,
 } from '@jyotir/predict/src/api';
@@ -216,6 +217,27 @@ function overview(sections: { heading: string; body: string }[]): string {
   return out.join('\n');
 }
 
+/** The birth-time checks under a chart: how far each key point is from changing, then the warnings. */
+function birthChecks(c: ChartTrace): string {
+  const out = ['Birth-time checks (minutes of birth-time error that would change each point):'];
+  const line = (label: string, point: string, b: string): void => {
+    const s = c.sensitivity.find((x) => x.point === point && x.boundary === b);
+    if (!s) return;
+    out.push(
+      `- ${label}: ${s.value}, becomes ${s.becomes} if born ${String(s.minutes)} minutes ${s.ifBorn}${s.ambiguous ? ' (inside the given window, so uncertain)' : ''}`,
+    );
+  };
+  line('Lagna sign', 'Lagna', 'sign');
+  line('Navamsa lagna', 'Lagna', 'navamsa');
+  line('Moon sign', 'Moon', 'sign');
+  line('Moon nakshatra', 'Moon', 'nakshatra');
+  if (c.warnings.length > 0) {
+    out.push('', 'Warnings:');
+    for (const w of c.warnings) out.push(`- ${w.text}`);
+  }
+  return out.join('\n');
+}
+
 export const TOOLS: readonly ToolDef[] = [
   {
     name: 'find_place',
@@ -280,7 +302,11 @@ export const TOOLS: readonly ToolDef[] = [
                       (x) => x.fragile || x.point === 'Lagna' || x.point === 'Moon',
                     ),
             };
-      return traced(chartText(facts, header(birth)), trace, chartData(facts));
+      return traced(
+        `${chartText(facts, header(birth))}\n\n${birthChecks(c)}`,
+        trace,
+        chartData(facts, c),
+      );
     },
   },
   {
@@ -318,8 +344,23 @@ export const TOOLS: readonly ToolDef[] = [
       });
       if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
       const { preamble, sections } = reportSections(renderReportText(r.value));
-      const intro = `${preamble ? `${preamble}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n\n`;
-      const trace = readingTrace(facts, topic, birth.input.asOf, mode);
+      const reviewed = r.value.domains.every((d) => d.summary.status === 'reviewed');
+      // The site's review banner stays on the site; the trace says the same thing as data.
+      const pre = preamble
+        .split('\n')
+        .filter((l) => !l.startsWith('Draft: not yet reviewed'))
+        .join('\n')
+        .trim();
+      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n\n`;
+      const rt = readingTrace(facts, topic, birth.input.asOf, mode);
+      const trace = rt && {
+        reading: {
+          basis: 'classical texts',
+          kind: 'tendencies, not certainties',
+          reviewed,
+        },
+        ...rt,
+      };
       if (topic === 'overview') return traced(intro + overview(sections), trace);
       const want = TOPICS[topic];
       const hit = sections.filter((s) => s.heading.startsWith(want));

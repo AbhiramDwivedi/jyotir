@@ -207,6 +207,7 @@ export function domainTrace(
     domain: spec.domain,
     verdict: stated.state,
     certainty: ev.verdict.certainty,
+    ambiguous: ev.verdict.certainty !== 'stable',
     ...(others.length > 0
       ? { otherVerdicts: others.map((s) => ({ verdict: s.state, row: s.decisionRow })) }
       : {}),

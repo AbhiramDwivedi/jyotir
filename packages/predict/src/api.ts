@@ -328,17 +328,21 @@ export {
   FRAGILE_MINUTES,
 } from './trace/index.js';
 export type {
+  BirthWarning,
   ChartTrace,
   DomainTrace,
   FamilyTrace,
   FindingTrace,
+  GrahaAmbiguity,
   GrahaTrace,
+  LagnaAmbiguity,
   MangalTrace,
   OverviewDomainTrace,
   PeriodTrace,
   Sensitivity,
   TraceDetail,
   TraceRole,
+  WindowChange,
   YogasTrace,
   YogaTrace,
 } from './trace/index.js';

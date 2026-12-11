@@ -27,6 +27,7 @@ export function overviewTrace(facts: FullFacts, asOf: string): OverviewDomainTra
       domain: t.domain,
       verdict: t.verdict,
       certainty: t.certainty,
+      ambiguous: t.ambiguous,
       row: t.decision.row,
       when: t.decision.when,
       inputs: Object.fromEntries(t.decision.inputs.map((i) => [i.input, i.state])),
