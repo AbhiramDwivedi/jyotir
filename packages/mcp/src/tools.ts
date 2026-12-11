@@ -27,7 +27,7 @@ import {
   ToolInputError,
   type ResolvedBirth,
 } from './birth.js';
-import { chartData, chartText, transitsText } from './format.js';
+import { chartText, transitsText } from './format.js';
 import { TRACE_PROPERTY, traceMode, withTrace, type TraceMode } from './trace.js';
 
 export interface ToolDeps {
@@ -38,7 +38,6 @@ export interface ToolDeps {
 
 export interface ToolResult {
   readonly content: readonly { type: 'text'; text: string }[];
-  readonly structuredContent?: Record<string, unknown>;
   readonly isError?: boolean;
 }
 
@@ -60,9 +59,9 @@ const READ_ONLY = {
   openWorldHint: false,
 } as const;
 
-const text = (t: string, structured?: Record<string, unknown>): ToolResult => ({
+/** One text block per reply: see trace.ts for why there is no structuredContent. */
+const text = (t: string): ToolResult => ({
   content: [{ type: 'text', text: t }],
-  ...(structured ? { structuredContent: structured } : {}),
 });
 
 export const errorResult = (t: string): ToolResult => ({
@@ -106,14 +105,8 @@ async function chartFor(
   return { facts: r.value, birth };
 }
 
-const traced = (
-  t: string,
-  trace: Record<string, unknown> | undefined,
-  structured?: Record<string, unknown>,
-): ToolResult => {
-  const w = withTrace(t, trace, structured);
-  return text(w.text, w.structured);
-};
+const traced = (t: string, trace: Record<string, unknown> | undefined): ToolResult =>
+  text(withTrace(t, trace));
 
 /** The chart part of a trace: conventions, sensitivity (only fragile points unless full), running periods. */
 function chartContext(facts: FullFacts, mode: TraceMode): Record<string, unknown> {
@@ -282,7 +275,7 @@ export const TOOLS: readonly ToolDef[] = [
         (h, i) =>
           `${String(i + 1)}. ${h.label} (${h.country}): ${h.lat.toFixed(4)}, ${h.lon.toFixed(4)}, ${h.tz}`,
       );
-      return text(lines.join('\n'), { places: hits });
+      return text(lines.join('\n'));
     },
   },
   {
@@ -310,11 +303,7 @@ export const TOOLS: readonly ToolDef[] = [
                       (x) => x.fragile || x.point === 'Lagna' || x.point === 'Moon',
                     ),
             };
-      return traced(
-        `${chartText(facts, header(birth))}\n\n${birthChecks(c)}`,
-        trace,
-        chartData(facts, c),
-      );
+      return traced(`${chartText(facts, header(birth))}\n\n${birthChecks(c)}`, trace);
     },
   },
   {
