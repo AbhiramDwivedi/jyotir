@@ -31,7 +31,7 @@ import {
   type ResolvedBirth,
 } from './birth.js';
 import { addYears, localDay, localMidnightUtc } from './dates.js';
-import { chartText, transitsText } from './format.js';
+import { chartText, conventionsNote, conventionsTrace, transitsText, zoneLabel } from './format.js';
 import { TRACE_PROPERTY, traceMode, withTrace, type TraceMode } from './trace.js';
 
 export interface ToolDeps {
@@ -169,7 +169,17 @@ function readingTrace(
   };
 }
 
-const header = (b: ResolvedBirth): Parameters<typeof chartText>[1] => ({
+/** The as_of date a reply is read for, marked when the periods are read at the birth moment. */
+/** The conventions note as its own line with a blank line after, or nothing for the defaults. */
+const conventionLine = (...facts: readonly FullFacts[]): string => {
+  const n = conventionsNote(...facts);
+  return n === undefined ? '' : `${n}\n`;
+};
+
+const asOfLabel = (b: ResolvedBirth): string =>
+  b.readAtBirth === true ? `${b.asOfDate} (at the birth moment)` : b.asOfDate;
+
+const header = (b: ResolvedBirth, facts: FullFacts): Parameters<typeof chartText>[1] => ({
   placeLabel: b.placeLabel,
   alternatives: b.alternatives,
   date: b.input.localDate,
@@ -179,7 +189,7 @@ const header = (b: ResolvedBirth): Parameters<typeof chartText>[1] => ({
       : b.input.timeAccuracy === 'window'
         ? `${b.input.localTime} ± ${String(b.input.plusMinusMin)} min`
         : b.input.localTime,
-  asOf: b.readAtBirth === true ? `${b.asOfDate} (at the birth moment)` : b.asOfDate,
+  asOf: `${asOfLabel(b)} (${zoneLabel(b.input.place.tz, facts.resolved.offsetSec)})`,
   notes: b.notes,
   tz: b.input.place.tz,
 });
@@ -318,6 +328,7 @@ export const TOOLS: readonly ToolDef[] = [
           ? undefined
           : {
               ...c,
+              conventions: { ...c.conventions, ...conventionsTrace(facts.provenance) },
               sensitivity:
                 mode === 'full'
                   ? c.sensitivity
@@ -325,7 +336,7 @@ export const TOOLS: readonly ToolDef[] = [
                       (x) => x.fragile || x.point === 'Lagna' || x.point === 'Moon',
                     ),
             };
-      return traced(`${chartText(facts, header(birth))}\n\n${birthChecks(c)}`, trace);
+      return traced(`${chartText(facts, header(birth, facts))}\n\n${birthChecks(c)}`, trace);
     },
   },
   {
@@ -371,9 +382,10 @@ export const TOOLS: readonly ToolDef[] = [
         .join('\n')
         .trim();
       const read = birth.notes.length > 0 ? `Input read as: ${birth.notes.join('; ')}.\n` : '';
-      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.asOfDate}${birth.readAtBirth === true ? ' (at the birth moment)' : ''}.\n${read}\n`;
+      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${asOfLabel(birth)} (${zoneLabel(birth.input.place.tz, facts.resolved.offsetSec)}).\n${read}${conventionLine(facts)}\n`;
       const rt = readingTrace(facts, topic, birth.asOfDate, mode);
       const trace = rt && {
+        conventionsUsed: conventionsTrace(facts.provenance),
         reading: {
           basis: 'classical texts',
           kind: 'tendencies, not certainties',
@@ -404,7 +416,12 @@ export const TOOLS: readonly ToolDef[] = [
       if (!r.ok) throw new Error(r.diagnostics.map((d) => d.message).join('; '));
       const line = (y: (typeof r.value.found)[number]): string =>
         `- ${y.name} (${y.sanskrit}), ${y.tradition}: ${y.grahas.join(', ')} via ${y.via.join(', ')}. ${y.meaning} [${y.source.text} ${y.source.locator}]`;
-      const out = ['# Yogas present', ...r.value.found.map(line)];
+      const note = conventionsNote(facts);
+      const out = [
+        '# Yogas present',
+        ...(note === undefined ? [] : [note]),
+        ...r.value.found.map(line),
+      ];
       if (r.value.timeDependent.length > 0) {
         out.push(
           '',
@@ -415,7 +432,9 @@ export const TOOLS: readonly ToolDef[] = [
       out.push('', `${String(r.value.checked.length)} yogas were checked in all.`);
       return traced(
         out.join('\n'),
-        mode === 'none' ? undefined : { yogas: yogasTrace(r.value, mode) },
+        mode === 'none'
+          ? undefined
+          : { conventions: conventionsTrace(facts.provenance), yogas: yogasTrace(r.value, mode) },
       );
     },
   },
@@ -444,7 +463,16 @@ export const TOOLS: readonly ToolDef[] = [
         toUtc: toUtc as TransitWindow['toUtc'],
       });
       if (!t.ok) throw new Error(t.diagnostics.map((d) => d.message).join('; '));
-      return text(transitsText(t.value, { asOf: birth.asOfDate, tz: z, offsetSec: off }));
+      const note = conventionsNote(facts);
+      const body = transitsText(t.value, {
+        asOf: `${birth.asOfDate} (${zoneLabel(z, off)})`,
+        tz: z,
+        offsetSec: off,
+      });
+      // transits has no trace argument: its trace holds only the conventions used.
+      return traced(note === undefined ? body : `${body}\n\n${note}`, {
+        conventions: conventionsTrace(facts.provenance),
+      });
     },
   },
   {
@@ -464,6 +492,16 @@ export const TOOLS: readonly ToolDef[] = [
           ...BIRTH_ONLY_SCHEMA,
           description: 'Birth details of the bride (or second partner).',
         },
+        node: {
+          ...BIRTH_PROPERTIES.node,
+          description:
+            'Node for both partners: mean (default) or true. Give it here rather than for each partner.',
+        },
+        ayanamsa: {
+          ...BIRTH_PROPERTIES.ayanamsa,
+          description:
+            'Ayanamsa for both partners: lahiri (default), raman, krishnamurti or yukteshwar. Give it here rather than for each partner.',
+        },
         ...TRACE_PROPERTY,
       },
       required: ['groom', 'bride'],
@@ -477,13 +515,17 @@ export const TOOLS: readonly ToolDef[] = [
       if (typeof g !== 'object' || g === null || typeof b !== 'object' || b === null) {
         throw new ToolInputError('groom and bride must each be an object of birth details');
       }
+      // One ayanamsa and one node for the whole match: Moon nakshatras from two zodiacs, or
+      // from the mean and the true node, are not comparable.
+      const conventions = matchConventions(args, g, b);
       const [gc, bc] = await Promise.all([
-        chartFor(g as Record<string, unknown>, deps),
-        chartFor(b as Record<string, unknown>, deps),
+        chartFor({ ...(g as Record<string, unknown>), ...conventions }, deps),
+        chartFor({ ...(b as Record<string, unknown>), ...conventions }, deps),
       ]);
       const mode = traceMode(args);
       const pairs = matchFromFacts(gc.facts, bc.facts, NORTH_INDIAN_V1);
-      const out: string[] = ['# Ashtakoota matching'];
+      const note = conventionsNote(gc.facts, bc.facts);
+      const out: string[] = ['# Ashtakoota matching', ...(note === undefined ? [] : [note])];
       if (pairs.length > 1)
         out.push('The result depends on the exact birth times; each possibility is shown.');
       for (const p of pairs) {
@@ -514,6 +556,7 @@ export const TOOLS: readonly ToolDef[] = [
         mode === 'none'
           ? undefined
           : {
+              conventions: conventionsTrace(gc.facts.provenance),
               matches: pairs.map((p) => ({
                 groomMoon: `${p.result.groom.sign}, ${p.result.groom.nakshatra}`,
                 brideMoon: `${p.result.bride.sign}, ${p.result.bride.nakshatra}`,
@@ -541,6 +584,33 @@ export const TOOLS: readonly ToolDef[] = [
     },
   },
 ];
+
+/**
+ * The ayanamsa and node for a match: the top-level choice, or one given for a partner. Two
+ * different choices anywhere in the call are refused.
+ */
+function matchConventions(
+  args: Readonly<Record<string, unknown>>,
+  groom: object,
+  bride: object,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of ['ayanamsa', 'node'] as const) {
+    const given = [
+      ['the match', args[key]],
+      ['the groom', (groom as Record<string, unknown>)[key]],
+      ['the bride', (bride as Record<string, unknown>)[key]],
+    ].filter((e): e is [string, string] => typeof e[1] === 'string' && e[1] !== '');
+    const values = [...new Set(given.map((e) => e[1]))];
+    if (values.length > 1) {
+      throw new ToolInputError(
+        `match_charts takes one ${key} for both partners, but got ${given.map(([who, v]) => `${key} ${v} for ${who}`).join(' and ')}. Moon positions from two conventions are not comparable; pass one ${key} for the whole match.`,
+      );
+    }
+    if (values.length === 1) out[key] = values[0];
+  }
+  return out;
+}
 
 /** Runs a tool by name; input problems come back as tool errors the model can act on. */
 export async function callTool(
