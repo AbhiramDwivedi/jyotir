@@ -113,6 +113,20 @@ export const REVIEW_CHARTS: readonly ReviewChart[] = [
     },
   },
   {
+    // A reader's chart (Dec 2026) whose report read as generic: kept as the
+    // fixture for the specific-readings rewrite.
+    id: 'gorakhpur-1982',
+    label: 'Gorakhpur 1982-09-15 10:10 IST, 26.76N 83.37E, female, asOf 2026-12-11',
+    input: {
+      localDate: date('1982-09-15'),
+      timeAccuracy: 'exact',
+      localTime: clock('10:10'),
+      place: { lat: 26.76 as Degrees, lon: 83.37 as Degrees, offsetOverrideSec: IST },
+      asOf: date('2026-12-11'),
+      gender: 'female',
+    },
+  },
+  {
     // Not in the review brief: synthetic A with a +-2 h window, so the
     // uncertain-time wording (M6) has a real chart to be read on.
     id: 'synthetic-a-window',

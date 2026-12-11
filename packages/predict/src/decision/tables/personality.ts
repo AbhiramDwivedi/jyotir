@@ -1,14 +1,16 @@
 /** DRAFT table personality@0.4.0-draft, transcribed from decision-tables.md section 7.3, plus the Y input and its
  * rows (docs/handoff/yogas-in-readings.md, unit U2). Not reviewed. */
 import type { DecisionTable } from '../types.js';
-import { and, anyIn, allIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
+import { allIn, and, anyIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
 export type PersonalityInput = 'B' | 'L' | 'K' | 'Y';
 const ALL = ['B', 'L', 'K', 'Y'] as const;
+const CORE = ['B', 'L'] as const;
+const SECONDARY = ['K', 'Y'] as const;
 
 export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
   domain: 'personality',
-  version: 'personality@0.4.0-draft',
+  version: 'personality@0.5.0-draft',
   inputs: {
     B: {
       kind: 'd1',
@@ -81,6 +83,35 @@ export const PERSONALITY_TABLE: DecisionTable<PersonalityInput> = {
       principleText:
         'Mirror of PER-02. BPHS 12.1a (lagna lord with malefics in 6/8/12), 12.2 (afflicted lagna lord), 12.3 (lagna/Moon with malefics, no benefic aspect)',
       fixtures: [],
+    },
+    {
+      id: 'PER-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        anyIn(SECONDARY, 'challenging', 'mixed'),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B, L} = favourable **and** none of B, L is challenging or mixed **and** at least one of {K, Y} is challenging or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house and its lord lead. The kāraka and yoga inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side',
+      fixtures: ['V3/semantic/personality/house-leads-1'],
+    },
+    {
+      id: 'PER-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        anyIn(SECONDARY, 'favourable', 'mixed'),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B, L} = challenging **and** none of B, L is favourable or mixed **and** at least one of {K, Y} is favourable or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of PER-96 (editorial)',
+      fixtures: ['V3/semantic/personality/house-leads-challenging-1'],
     },
     {
       id: 'PER-97',

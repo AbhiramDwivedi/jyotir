@@ -4,10 +4,12 @@ import { allIn, and, anyIn, isIn, lagnaUnavailable, noneIn, otherwise } from '..
 
 export type ChildrenInput = 'B' | 'L' | 'K' | 'N';
 const ALL = ['B', 'L', 'K', 'N'] as const;
+const CORE = ['B', 'L'] as const;
+const SECONDARY = ['K', 'N'] as const;
 
 export const CHILDREN_TABLE: DecisionTable<ChildrenInput> = {
   domain: 'children',
-  version: 'children@0.1.0-draft',
+  version: 'children@0.2.0-draft',
   inputs: {
     // B is supports-only (section 5, D6): the malefic-in-the-5th verses (24.53b, 16.17) are excluded.
     B: {
@@ -132,6 +134,43 @@ export const CHILDREN_TABLE: DecisionTable<ChildrenInput> = {
         'V3/semantic/children/lord-and-d7-challenging-1',
         'V3/semantic/children/lord-and-d7-challenging-b-1',
         'V3/semantic/children/d7-only-challenging-1',
+      ],
+    },
+    {
+      id: 'CHI-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        anyIn(SECONDARY, 'challenging', 'mixed'),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B, L} = favourable **and** none of B, L is challenging or mixed **and** at least one of {K, N} is challenging or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house and its lord lead. The kāraka and D7 inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side',
+      fixtures: [
+        'V3/semantic/children/house-leads-1',
+        'V3/semantic/children/house-leads-split-1',
+        'V3/semantic/children/house-leads-d7-mixed-1',
+      ],
+    },
+    {
+      id: 'CHI-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        anyIn(SECONDARY, 'favourable', 'mixed'),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B, L} = challenging **and** none of B, L is favourable or mixed **and** at least one of {K, N} is favourable or mixed',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of CHI-96 (editorial)',
+      fixtures: [
+        'V3/semantic/children/house-leads-challenging-1',
+        'V3/semantic/children/house-leads-challenging-split-1',
+        'V3/semantic/children/house-leads-challenging-d7-mixed-1',
       ],
     },
     {

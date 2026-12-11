@@ -34,7 +34,7 @@ describe('decision engine diagnostics', () => {
         {
           code: 'INVALID_INPUT',
           severity: 'error',
-          message: 'marriage@0.3.0-draft: inputs missing: K, N',
+          message: 'marriage@0.4.0-draft: inputs missing: K, N',
         },
       ],
     });
@@ -54,7 +54,7 @@ describe('decision engine diagnostics', () => {
         {
           code: 'INVALID_INPUT',
           severity: 'error',
-          message: `personality@0.4.0-draft: no row matches ${JSON.stringify(ctx)}`,
+          message: `personality@0.5.0-draft: no row matches ${JSON.stringify(ctx)}`,
         },
       ],
     });
@@ -271,7 +271,7 @@ describe('validator details', () => {
   it('mixed without contradiction: one-sided favourable counts, fav + chal does not', () => {
     const t = {
       ...PERSONALITY_TABLE,
-      rows: [PERSONALITY_TABLE.rows[7]],
+      rows: [PERSONALITY_TABLE.rows[9]],
     } as unknown as typeof PERSONALITY_TABLE;
     const r = validateTable(t);
     expect(
@@ -302,7 +302,7 @@ describe('validator details', () => {
     expect(validateTable(only02).asymmetric).toEqual([]);
     const with99 = {
       ...PERSONALITY_TABLE,
-      rows: [PERSONALITY_TABLE.rows[2], PERSONALITY_TABLE.rows[7]],
+      rows: [PERSONALITY_TABLE.rows[2], PERSONALITY_TABLE.rows[9]],
     } as unknown as typeof PERSONALITY_TABLE;
     expect(validateTable(with99).asymmetric).toContainEqual({
       ctx: {
@@ -317,14 +317,14 @@ describe('validator details', () => {
     const rows = PERSONALITY_TABLE.rows;
     const swapped = {
       ...PERSONALITY_TABLE,
-      rows: [...rows.slice(0, 5), rows[6], rows[5], rows[7]],
+      rows: [...rows.slice(0, 7), rows[8], rows[7], rows[9]],
     } as unknown as typeof PERSONALITY_TABLE;
     expect(validateTable(swapped).tailOrderOk).toBe(false);
-    const last = rows[7];
+    const last = rows[9];
     if (!last) throw new Error('fixture');
     const notOtherwise = {
       ...PERSONALITY_TABLE,
-      rows: [...rows.slice(0, 7), { ...last, when: { op: 'and', all: [] } }],
+      rows: [...rows.slice(0, 9), { ...last, when: { op: 'and', all: [] } }],
     } as unknown as typeof PERSONALITY_TABLE;
     expect(validateTable(notOtherwise).tailOrderOk).toBe(false);
   });

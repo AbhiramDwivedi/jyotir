@@ -31,6 +31,20 @@
       "sourceRefs": ["row:HLT-03", "verse:BPHS 17.13-14", "verse:BPHS 12.2", "verse:BPHS 12.3"]
     },
     {
+      "id": "row.HLT-96",
+      "text": "Your chart leans favourably on your health. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges the lagna first by its lord (BPHS 12.1). The findings below give the reasons.",
+      "impact": "Overall, your health is likely to be fairly good, and the weaker point only tempers it. This is a mild pointer only, not a promise. Steady habits help keep it that way.",
+      "status": "draft",
+      "sourceRefs": ["row:HLT-96", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "row.HLT-96c",
+      "text": "Your chart leans towards strain on your health. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges the lagna first by its lord (BPHS 12.1). The findings below give the reasons.",
+      "impact": "Overall, your health may need some care at times, though the good point above eases it. This is a mild pointer only. Regular habits and timely medical advice help.",
+      "status": "draft",
+      "sourceRefs": ["row:HLT-96c", "verse:BPHS 12.1"]
+    },
+    {
       "id": "row.HLT-97",
       "text": "Neither the lagna nor its lord shows a marked condition in your chart, the Sun is in an ordinary sign, and the two combinations Parashara names for the body are not present, so the classical rules used here give no lean either way. Nothing here points to a difficulty, and nothing marks out a particular strength. Your health is then more a matter of ordinary habits than of anything in the chart.",
       "impact": "Nothing stands out either way for your health, since no particular strength and no particular difficulty shows among the points read here. How well you feel then rests more on everyday habits, rest and the care you take than on anything fixed at birth. With a reading like this, regular sleep, good meals and some time to unwind each day make more difference than any single point. Notice how you feel through busy times, and see a doctor whenever something seems wrong, since that habit serves you well over the years.",

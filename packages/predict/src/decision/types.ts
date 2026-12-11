@@ -48,6 +48,7 @@ export type Condition<S extends string> =
       readonly max: number;
     }
   | { readonly op: 'and'; readonly all: readonly Condition<S>[] }
+  | { readonly op: 'or'; readonly any: readonly Condition<S>[] }
   | { readonly op: 'otherwise' };
 
 export interface DecisionRow<S extends string> {
@@ -99,3 +100,4 @@ export const allIn = <S extends string>(inputs: readonly S[], ...states: FamilyS
 export const noneIn = <S extends string>(inputs: readonly S[], ...states: FamilyState[]) =>
   count(inputs, states, 0, 0);
 export const and = <S extends string>(...all: Condition<S>[]): Condition<S> => ({ op: 'and', all });
+export const or = <S extends string>(...any: Condition<S>[]): Condition<S> => ({ op: 'or', any });

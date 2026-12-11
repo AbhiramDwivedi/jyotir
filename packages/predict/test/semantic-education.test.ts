@@ -55,7 +55,7 @@ const TABLE_FIXTURES: readonly (readonly [string, string, boolean, string])[] = 
   ['karaka-favourable-1', 'nfnf', true, 'EDU-02'],
   ['insufficient-b5-1', 'innn', true, 'EDU-01'],
   ['example-e1', 'ffnm', true, 'EDU-02'],
-  ['example-e1-contrast', 'ffnc', true, 'EDU-99'],
+  ['example-e1-contrast', 'ffnc', true, 'EDU-96'],
   ['lord-and-fourth-1', 'nffn', true, 'EDU-02'],
   ['lord-challenging-1', 'ncnc', true, 'EDU-03'],
   ['lord-challenging-b5-1', 'fcnc', true, 'EDU-99'],
@@ -67,12 +67,18 @@ const TABLE_FIXTURES: readonly (readonly [string, string, boolean, string])[] = 
   ['karaka-only-1', 'nnnf', true, 'EDU-98'],
   ['karaka-only-challenging-1', 'nnnc', true, 'EDU-98c'],
   ['lean-1', 'nnfn', true, 'EDU-98'],
-  ['lean-against-1', 'nnfc', true, 'EDU-99'],
+  ['lean-against-1', 'nnfc', true, 'EDU-96'],
   ['lord-alone-1', 'nfnn', true, 'EDU-98'],
   ['lean-challenging-1', 'ncnn', true, 'EDU-98c'],
   ['lean-challenging-b5-1', 'fcnn', true, 'EDU-99'],
   ['lean-challenging-mixed-karaka-1', 'ncnm', true, 'EDU-98c'],
-  ['karaka-against-1', 'nfnc', true, 'EDU-99'],
+  ['karaka-against-1', 'ncfc', true, 'EDU-99'],
+  ['house-leads-1', 'nffc', true, 'EDU-96'],
+  ['house-leads-split-1', 'ncff', true, 'EDU-99'],
+  ['house-leads-mixed-karaka-1', 'nfnm', true, 'EDU-98'],
+  ['house-leads-challenging-1', 'ncnf', true, 'EDU-96c'],
+  ['house-leads-challenging-split-1', 'fcnf', true, 'EDU-99'],
+  ['house-leads-challenging-mixed-karaka-1', 'ncnm', true, 'EDU-98c'],
   ['mixed-karaka-not-contradiction-1', 'ffnm', true, 'EDU-02'],
   ['lords-disagree-1', 'ncfn', true, 'EDU-99'],
 ];
@@ -175,12 +181,12 @@ describe('V3/semantic/education/example-e1 (section 15.4), real positions', () =
       expect.arrayContaining(['education.karaka.debilitated-or-enemy', 'education.karaka.combust']),
     );
   });
-  it('example-e1-contrast: Jupiter at 5 Capricorn (debilitated) makes K challenging: EDU-99', () => {
+  it('example-e1-contrast: Jupiter at 5 Capricorn (debilitated) makes K challenging: EDU-96', () => {
     const e = evaluate({ ...E1, planets: { ...E1.planets, Jupiter: 'Capricorn 5' } });
     expect(e.stated.inputs.K).toBe('challenging');
     expect(e.stated.inputs.L5).toBe('favourable');
     expect(e.stated.inputs.B5).toBe('favourable');
-    expect(e.stated.decisionRow).toBe('EDU-99');
+    expect(e.stated.decisionRow).toBe('EDU-96');
   });
 });
 

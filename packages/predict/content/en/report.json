@@ -296,6 +296,102 @@
       "sourceRefs": []
     },
     {
+      "id": "label.headline.personality",
+      "text": "{state, select, favourable {Your nature is a real strength} leansfavourable {Your nature is mostly a strength} mixed {Your nature has strong and weak sides} leanschallenging {Your energy and mood need some care} challenging {Your energy and mood need care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.career",
+      "text": "{state, select, favourable {Work is likely to go well} leansfavourable {Work is likely to go fairly well} mixed {Work has its good and hard stretches} leanschallenging {Work may need some extra care} challenging {Work needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.wealth",
+      "text": "{state, select, favourable {Money is likely to go well} leansfavourable {Money is likely to go fairly well} mixed {Money has its good and tight years} leanschallenging {Money may need some extra care} challenging {Money needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.health",
+      "text": "{state, select, favourable {Your health is likely to hold up well} leansfavourable {Your health is likely to hold up fairly well} mixed {Your health has stronger and weaker spells} leanschallenging {Your health may need some extra care} challenging {Your health needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.education",
+      "text": "{state, select, favourable {Study is likely to go well} leansfavourable {Study is likely to go fairly well} mixed {Study has its easy and hard stretches} leanschallenging {Study may need some extra effort} challenging {Study needs effort and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.marriage",
+      "text": "{state, select, favourable {Married life is likely to go well} leansfavourable {Married life is likely to go fairly well} mixed {Married life has its good and hard times} leanschallenging {Married life may need some extra care} challenging {Married life needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.headline.children",
+      "text": "{state, select, favourable {Life with children is likely to go well} leansfavourable {Life with children is likely to go fairly well} mixed {Life with children has its easy and hard times} leanschallenging {Life with children may need some extra patience} challenging {Life with children needs care and patience} noindication {Nothing stands out either way} other {Too little to judge yet}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds",
+      "text": "In your chart: {items}.",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.house",
+      "text": "{houseKey, select, h1 {{domain, select, health {the body} other {the self}}} h2 {money and family} h4 {{domain, select, education {schooling} other {home}}} h5 {{domain, select, children {children} other {learning}}} h7 {marriage} h10 {work and standing} h11 {gains} other {this topic}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.lord",
+      "text": "{Lord} rules your {house} {count, plural, one {house} other {houses}} ({topic}){same, select, yes { and sits there} no { and sits in your {at}} other {}}{dignity, select, exalted {, exalted} moolatrikona {, in its own sign} own {, in its own sign} enemy {, in an enemy’s sign} debilitated {, debilitated} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.graha",
+      "text": "{graha}{dignity, select, exalted { (exalted)} moolatrikona { (in its own sign)} own { (in its own sign)} enemy { (in an enemy’s sign)} debilitated { (debilitated)} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.occupants",
+      "text": "{grahas} {count, plural, one {sits} other {sit}} in your {house}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.karaka",
+      "text": "{Karaka}, karaka of {domain, select, personality {{karakaKey, select, sun {the self} other {the mind}}} career {work} wealth {wealth} health {bodily vigour} education {learning} marriage {marriage} children {children} other {this}}, is {dignity, select, exalted {exalted} moolatrikona {in its own sign} own {in its own sign} enemy {in an enemy’s sign} debilitated {debilitated} other {placed}}{placed, select, yes { in your {house}} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.karakaRole",
+      "text": "is karaka of {domain, select, personality {{karakaKey, select, sun {the self} other {the mind}}} career {work} wealth {wealth} health {bodily vigour} education {learning} marriage {marriage} children {children} other {this}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.grounds.yoga",
+      "text": "{name}: {where} ({source}{popular, select, yes {, a common modern reading} other {}})",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
+      "id": "label.driver",
+      "text": "Period now: {md} mahadasha until {mdUntil}, with its {ad} antardasha until {adUntil}. {tied, select, yes {{ties}.} other {Neither ruler rules or sits in the houses read for this topic.}}{reading, select, supports { For {domain, select, personality {your temperament} career {work} wealth {money} health {your health} education {study} marriage {married life} children {life with children} other {this}}, this stretch reads as supportive.} afflicts { For {domain, select, personality {your temperament} career {work} wealth {money} health {your health} education {study} marriage {married life} children {life with children} other {this}}, this stretch reads as one that asks for care.} mixed { For {domain, select, personality {your temperament} career {work} wealth {money} health {your health} education {study} marriage {married life} children {life with children} other {this}}, this stretch reads as one of ups and downs.} other {}}",
+      "status": "draft",
+      "sourceRefs": []
+    },
+    {
       "id": "label.impactDependsOnTime",
       "text": "Some of what follows depends on your exact birth time, so take it with some caution.",
       "status": "draft",

@@ -169,7 +169,7 @@ describe('table-level fixtures (16.3)', () => {
     expect(row('ffnn')).toBe('HLT-98');
   });
   it('V3/semantic/health/lean-mixed-karaka-1', () => {
-    expect(row('fnmn')).toBe('HLT-99');
+    expect(row('fnmn')).toBe('HLT-96');
   });
   it('V3/semantic/health/yoga-without-lord-1', () => {
     expect(row('nnnf')).toBe('HLT-98');
@@ -178,7 +178,7 @@ describe('table-level fixtures (16.3)', () => {
     expect(row('cnnn')).toBe('HLT-98c');
   });
   it('V3/semantic/health/lean-challenging-against-1', () => {
-    expect(row('cnfn')).toBe('HLT-99');
+    expect(row('cnfn')).toBe('HLT-96c');
   });
   it('V3/semantic/health/yoga-karaka-challenging-1', () => {
     expect(row('nncc')).toBe('HLT-98c');
@@ -190,7 +190,25 @@ describe('table-level fixtures (16.3)', () => {
     expect(row('nfmf')).toBe('HLT-02');
   });
   it('V3/semantic/health/karaka-against-1', () => {
-    expect(row('nfcf')).toBe('HLT-99');
+    expect(row('nfcf')).toBe('HLT-96');
+  });
+  it('V3/semantic/health/house-leads-1', () => {
+    expect(row('ffcn')).toBe('HLT-96');
+  });
+  it('V3/semantic/health/house-leads-split-1', () => {
+    expect(row('fccn')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/house-leads-mixed-karaka-1', () => {
+    expect(row('nnmf')).toBe('HLT-96');
+  });
+  it('V3/semantic/health/house-leads-challenging-1', () => {
+    expect(row('ccfn')).toBe('HLT-96c');
+  });
+  it('V3/semantic/health/house-leads-challenging-split-1', () => {
+    expect(row('cffn')).toBe('HLT-99');
+  });
+  it('V3/semantic/health/house-leads-challenging-mixed-karaka-1', () => {
+    expect(row('cnmn')).toBe('HLT-96c');
   });
 });
 

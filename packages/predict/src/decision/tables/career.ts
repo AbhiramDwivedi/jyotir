@@ -1,6 +1,6 @@
 /** DRAFT table career@0.1.0-draft, transcribed from decision-tables.md section 11.3. Not reviewed. */
 import type { DecisionTable } from '../types.js';
-import { allIn, and, anyIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
+import { allIn, and, anyIn, isIn, lagnaUnavailable, noneIn, or, otherwise } from '../types.js';
 
 export type CareerInput = 'B' | 'L' | 'Y' | 'K' | 'N';
 /** G, the house-side inputs. */
@@ -8,10 +8,11 @@ const G = ['B', 'L', 'Y'] as const;
 const HOUSE_SIDE_BY = ['B', 'Y'] as const;
 const NO_K = ['B', 'L', 'Y', 'N'] as const;
 const ALL = ['B', 'L', 'Y', 'K', 'N'] as const;
+const CORE = ['B', 'L', 'Y'] as const;
 
 export const CAREER_TABLE: DecisionTable<CareerInput> = {
   domain: 'career',
-  version: 'career@0.1.0-draft',
+  version: 'career@0.2.0-draft',
   inputs: {
     // BPHS 11.14 gives benefics on the house; malefics count only inside 21.18's combination (Y). D6.
     B: {
@@ -84,7 +85,7 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       ],
       basis: 'classical',
       principleText:
-        '11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-99) but cannot turn it. The D10 must not contradict',
+        '11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-96) but cannot turn it. The D10 must not contradict',
       fixtures: [
         'V3/semantic/career/example-c1',
         'V3/semantic/career/karaka-blocks-1',
@@ -105,7 +106,7 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       principle: ['BPHS 21.3a', 'BPHS 21.18', 'BPHS 11.15-16'],
       basis: 'editorial',
       principleText:
-        'Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side',
+        'Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-96c). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side',
       fixtures: [
         'V3/semantic/career/both-challenging-1',
         'V3/semantic/career/karaka-blocks-challenging-1',
@@ -152,6 +153,43 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
         'V3/semantic/career/one-house-input-challenging-1',
         'V3/semantic/career/d10-against-1',
         'V3/semantic/career/yoga-only-challenging-1',
+      ],
+    },
+    {
+      id: 'CAR-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        or(isIn('K', 'challenging'), isIn('N', 'challenging', 'mixed')),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B, L, Y} = favourable **and** none of B, L, Y is challenging or mixed **and** (K = challenging **or** N ∈ {challenging, mixed})',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house and its lord lead. The kāraka and D10 inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side. A mixed K alone is already a lean (CAR-98, O7)',
+      fixtures: [
+        'V3/semantic/career/house-leads-1',
+        'V3/semantic/career/house-leads-split-1',
+        'V3/semantic/career/house-leads-mixed-karaka-1',
+      ],
+    },
+    {
+      id: 'CAR-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        or(isIn('K', 'favourable'), isIn('N', 'favourable', 'mixed')),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B, L, Y} = challenging **and** none of B, L, Y is favourable or mixed **and** (K = favourable **or** N ∈ {favourable, mixed})',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of CAR-96 (editorial)',
+      fixtures: [
+        'V3/semantic/career/house-leads-challenging-1',
+        'V3/semantic/career/house-leads-challenging-split-1',
+        'V3/semantic/career/house-leads-challenging-d10-mixed-1',
       ],
     },
     {
@@ -212,7 +250,8 @@ export const CAREER_TABLE: DecisionTable<CareerInput> = {
       spec: 'otherwise',
       principle: [],
       basis: 'structural',
-      principleText: 'plan §6.4. Includes every case where K contradicts G',
+      principleText:
+        'plan §6.4. Includes K contradicting a split or mixed G. Against a one-sided G, K or N gives a lean instead (CAR-96, CAR-96c)',
       fixtures: [
         'V3/semantic/career/contradiction-1',
         'V3/semantic/career/mixed-karaka-not-contradiction-1',

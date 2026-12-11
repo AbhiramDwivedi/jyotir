@@ -125,16 +125,16 @@ const FIXTURES: readonly (readonly [string, string, boolean, string])[] = [
   ['d10-silent-1', 'B:f L:f', true, 'CAR-02'],
   ['insufficient-karaka-1', 'K:i', true, 'CAR-01'],
   ['example-c1', 'B:f L:f K:m N:f', true, 'CAR-02'],
-  ['karaka-blocks-1', 'B:f L:f K:c', true, 'CAR-99'],
+  ['karaka-blocks-1', 'B:f L:f K:c', true, 'CAR-96'],
   ['lord-and-yoga-1', 'L:f Y:f', true, 'CAR-02'],
   ['both-challenging-1', 'L:c Y:c N:c', true, 'CAR-03'],
-  ['karaka-blocks-challenging-1', 'L:c Y:c K:f', true, 'CAR-99'],
+  ['karaka-blocks-challenging-1', 'L:c Y:c K:f', true, 'CAR-96c'],
   ['mixed-karaka-challenging-1', 'L:c Y:c K:m', true, 'CAR-03'],
   ['one-house-input-1', 'B:f N:f', true, 'CAR-04'],
-  ['d10-mixed-1', 'B:f K:f N:m', true, 'CAR-99'],
+  ['d10-mixed-1', 'B:f K:f N:m', true, 'CAR-96'],
   ['mixed-karaka-1', 'B:f K:m N:f', true, 'CAR-04'],
   ['one-house-input-challenging-1', 'L:c K:c', true, 'CAR-05'],
-  ['d10-against-1', 'L:c K:c N:f', true, 'CAR-99'],
+  ['d10-against-1', 'L:c K:c N:f', true, 'CAR-96c'],
   ['yoga-only-challenging-1', 'Y:c K:m N:c', true, 'CAR-05'],
   ['all-silent-1', '', true, 'CAR-97'],
   ['karaka-only-1', 'K:f', true, 'CAR-98'],
@@ -143,11 +143,17 @@ const FIXTURES: readonly (readonly [string, string, boolean, string])[] = [
   ['lord-alone-1', 'L:f', true, 'CAR-98'],
   ['lean-mixed-karaka-1', 'B:f K:m', true, 'CAR-98'],
   ['lean-challenging-1', 'L:c', true, 'CAR-98c'],
-  ['lean-challenging-against-1', 'L:c K:f', true, 'CAR-99'],
+  ['lean-challenging-against-1', 'L:c K:f', true, 'CAR-96c'],
   ['karaka-only-challenging-1', 'K:c', true, 'CAR-98c'],
   ['contradiction-1', 'L:f Y:c', true, 'CAR-99'],
   ['mixed-karaka-not-contradiction-1', 'L:f Y:f K:m', true, 'CAR-02'],
-  ['karaka-against-lord-1', 'L:f K:c', true, 'CAR-99'],
+  ['karaka-against-lord-1', 'L:f K:c', true, 'CAR-96'],
+  ['house-leads-1', 'B:f L:f N:c', true, 'CAR-96'],
+  ['house-leads-split-1', 'B:f L:c K:c', true, 'CAR-99'],
+  ['house-leads-mixed-karaka-1', 'L:f K:m', true, 'CAR-98'],
+  ['house-leads-challenging-1', 'L:c Y:c N:f', true, 'CAR-96c'],
+  ['house-leads-challenging-split-1', 'B:f L:c N:f', true, 'CAR-99'],
+  ['house-leads-challenging-d10-mixed-1', 'L:c N:m', true, 'CAR-96c'],
 ];
 
 describe('career table rows (section 16.1)', () => {
@@ -155,10 +161,10 @@ describe('career table rows (section 16.1)', () => {
     expect(row(inputs, lagna)).toBe(expected);
   });
 
-  it('section 16.1 has thirty fixtures, every row is reached, and every row names fixtures that exist', () => {
+  it('section 16.1 has thirty-six fixtures, every row is reached, and every row names fixtures that exist', () => {
     // A row's fixtures are the ones that test it, negatives included (decision.test.ts checks
     // them against the Row column of section 16.1), so they need not all fire that row.
-    expect(FIXTURES).toHaveLength(30);
+    expect(FIXTURES).toHaveLength(36);
     const reached = new Set(FIXTURES.map(([, i, l]) => row(i, l)));
     expect([...reached].sort()).toEqual(CAREER_TABLE.rows.map((r) => r.id).sort());
     const known = new Set(FIXTURES.map(([id]) => `V3/semantic/career/${id}`));
