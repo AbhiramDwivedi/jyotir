@@ -3,7 +3,7 @@
  * tool call, are used for that call only and are never stored or logged (ADR 0033).
  */
 import type { PlaceSearch } from '@jyotir/places';
-import type { BirthInput } from '@jyotir/predict/src/api';
+import type { AyanamsaName, BirthInput, FactsOptions } from '@jyotir/predict/src/api';
 import { DateInputError, localDay, parseDate, parseTime, type DateOrder } from './dates.js';
 
 /** The birth fields every chart tool takes, as JSON Schema properties. */
@@ -53,6 +53,18 @@ export const BIRTH_PROPERTIES = {
     enum: ['male', 'female', 'unspecified'],
     description: 'Some classical marriage readings differ by gender. Optional.',
   },
+  node: {
+    type: 'string',
+    enum: ['mean', 'true'],
+    description:
+      'Rahu and Ketu from the mean node (default, the Jyotir convention) or the true node. Only when the person asks for the true node.',
+  },
+  ayanamsa: {
+    type: 'string',
+    enum: ['lahiri', 'raman', 'krishnamurti', 'yukteshwar'],
+    description:
+      'Sidereal zodiac: lahiri (Chitrapaksha, default), raman, krishnamurti (KP) or yukteshwar. Only when the person asks for another ayanamsa; the readings are written for Lahiri.',
+  },
   ambiguity_choice: {
     type: 'string',
     enum: ['earlier', 'later'],
@@ -83,6 +95,8 @@ export interface ResolvedBirth {
   readonly asOfDate: string;
   /** True when the caller passed as_of; false when it defaulted to today. */
   readonly asOfGiven: boolean;
+  /** The node and ayanamsa asked for, when not the defaults. */
+  readonly options: FactsOptions;
   /** True when the birth is on or after as_of, so the periods are read at the birth moment. */
   readonly readAtBirth?: boolean;
 }
@@ -209,6 +223,17 @@ export async function resolveBirth(
   }
   const gender = oneOf(args, 'gender', ['male', 'female', 'unspecified'] as const);
   const ambiguityChoice = oneOf(args, 'ambiguity_choice', ['earlier', 'later'] as const);
+  const node = oneOf(args, 'node', ['mean', 'true'] as const);
+  const ayanamsa = oneOf(args, 'ayanamsa', [
+    'lahiri',
+    'raman',
+    'krishnamurti',
+    'yukteshwar',
+  ] as const satisfies readonly AyanamsaName[]);
+  const options: FactsOptions = {
+    ...(node !== undefined ? { node } : {}),
+    ...(ayanamsa !== undefined ? { ayanamsa } : {}),
+  };
 
   const lat = num(args, 'latitude');
   const lon = num(args, 'longitude');
@@ -279,5 +304,6 @@ export async function resolveBirth(
     notes,
     asOfDate: asOf,
     asOfGiven: rawAsOf !== undefined,
+    options,
   };
 }

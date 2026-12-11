@@ -190,3 +190,54 @@ describe('transits window', () => {
     expect(text).toMatch(/- Mars in Leo .* until 2027-03-10/);
   });
 });
+
+describe('node and ayanamsa options', () => {
+  it('keeps Lahiri and the mean node by default', async () => {
+    const { text, trace } = await run('birth_chart', GORAKHPUR);
+    expect(trace?.conventions).toMatchObject({ ayanamsa: 'lahiri', nodes: 'mean' });
+    expect(text).toContain('Lahiri ayanamsa, whole-sign houses, mean nodes');
+    expect(text).not.toContain('these are not the defaults');
+  });
+
+  it('moves Rahu for the true node and leaves the rest of the chart', async () => {
+    const mean = await run('birth_chart', GORAKHPUR);
+    const tru = await run('birth_chart', { ...GORAKHPUR, node: 'true' });
+    expect(tru.trace?.conventions.nodes).toBe('true');
+    expect(tru.text).toContain('true nodes');
+    expect(tru.text).toContain('these are not the defaults');
+    const rahu = (t?: Trace): number => t?.grahas.find((g) => g.graha === 'Rahu')?.deg ?? 0;
+    expect(Math.abs(rahu(tru.trace) - rahu(mean.trace))).toBeGreaterThan(0.1);
+    expect(tru.trace?.lagna).toEqual(mean.trace?.lagna);
+  });
+
+  it('shifts every sidereal longitude by the ayanamsa difference', async () => {
+    const lahiri = await run('birth_chart', GORAKHPUR);
+    const raman = await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'raman' });
+    const kp = await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'krishnamurti' });
+    expect(raman.trace?.conventions.ayanamsa).toBe('raman');
+    expect(raman.text).toContain('Raman ayanamsa');
+    const moon = (t?: Trace): number => t?.grahas.find((g) => g.graha === 'Moon')?.deg ?? 0;
+    // Raman is about 1°27' behind Lahiri in 1982, KP about 6'.
+    const dRaman = moon(raman.trace) - moon(lahiri.trace);
+    const dKp = moon(kp.trace) - moon(lahiri.trace);
+    expect(dRaman).toBeGreaterThan(1.3);
+    expect(dRaman).toBeLessThan(1.6);
+    expect(dKp).toBeGreaterThan(0.05);
+    expect(dKp).toBeLessThan(0.15);
+    expect((raman.trace?.lagna.deg ?? 0) - (lahiri.trace?.lagna.deg ?? 0)).toBeCloseTo(dRaman, 2);
+  });
+
+  it('uses the chosen ayanamsa for transits and readings too', async () => {
+    const t = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11', ayanamsa: 'raman' });
+    const l = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    expect(t.isError).toBe(false);
+    expect(t.text).not.toBe(l.text);
+    const r = await run('chart_reading', { ...GORAKHPUR, topic: 'career', ayanamsa: 'raman' });
+    expect(r.isError).toBe(false);
+  });
+
+  it('refuses an unknown node or ayanamsa', async () => {
+    expect((await run('birth_chart', { ...GORAKHPUR, node: 'osculating' })).isError).toBe(true);
+    expect((await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'fagan' })).isError).toBe(true);
+  });
+});

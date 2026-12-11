@@ -8,16 +8,16 @@ import { callTool, errorResult, TOOLS, type ToolDeps, type ToolResult } from './
 export const SERVER_INFO = {
   name: 'jyotir',
   title: 'Jyotir: Vedic birth charts',
-  version: '0.3.1',
+  version: '0.4.0',
   websiteUrl: 'https://kundli.agentic-engineering.work/',
 } as const;
 
 const PROTOCOLS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'] as const;
 
 export const INSTRUCTIONS = `Jyotir computes Vedic (sidereal, Lahiri) birth charts with the Swiss Ephemeris and reads them with cited classical rules. Prefer its numbers to your own estimates of planetary positions, dashas or transits.
-Ask for date of birth, time (and how sure the person is of it) and place. Call birth_chart first, then chart_reading with topic "overview" and the topics the person cares about; transits for the current period; yogas; match_charts for marriage matching.
+Ask for date of birth, time (and how sure the person is of it) and place. Dates may be day-first or month-first when the order is clear (15/09/1982, 15 Sep 1982); if a date could be read both ways the tool says so, so ask the person which they meant and pass date_order. Times may be 24-hour or with AM or PM. Keep the defaults, the Lahiri ayanamsa and the mean node, unless the person asks for another ayanamsa or the true node. Call birth_chart first, then chart_reading with topic "overview" and the topics the person cares about; transits for the current period; yogas; match_charts for marriage matching.
 Each reply ends with a reasoning trace (JSON): the decision-table row behind every verdict and its inputs, the rules that decided each part with their planets, houses and verses, the rules that fired but were outranked or overridden by an exception, the dasha periods that bring a topic forward with the reasons for and against, and how many minutes of birth time would change the lagna, Moon or Sun. Ground your answer in it: keep its verdicts, explain them with the findings that decided them, mention an override or cancellation where one applies, and say when a point is fragile. birth_chart lists birth-time warnings (Lagna or Moon near an edge, Moon in gandanta, a time window that crosses an edge): pass them on, and where a field is marked ambiguous, give both values or ask for a closer birth time. Do not recompute positions, verdicts or periods, and do not add yogas, doshas or periods that the trace does not list. Pass trace "full" when you need the findings that did not decide or every period.
-Readings describe tendencies drawn from traditional texts, not certainties; do not present health, money or relationship findings as predictions or advice. Never use a chart to predict death, serious illness or the timing of either, and never tell anyone to make a medical, legal or financial decision from a reading. Birth details are not stored by this server.`;
+When a reply has an "Input read as" line, tell the person how their date or time was read. Readings describe tendencies drawn from traditional texts, not certainties; do not present health, money or relationship findings as predictions or advice. Never use a chart to predict death, serious illness or the timing of either, and never tell anyone to make a medical, legal or financial decision from a reading. Birth details are not stored by this server.`;
 
 export interface Quota {
   /** null to allow the call, or the message to return as a tool error. */

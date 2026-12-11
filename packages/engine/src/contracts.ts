@@ -444,7 +444,7 @@ export interface Provenance {
   readonly engineVersion: string;
   readonly seVersion: string; // e.g. "2.10.03"
   readonly ephemeris: 'moshier'; // asserted from returned flags
-  readonly ayanamsa: 'lahiri'; // SE_SIDM_LAHIRI (1)
+  readonly ayanamsa: 'lahiri' | 'raman' | 'krishnamurti' | 'yukteshwar'; // profile.ayanamsa.name; lahiri (SE_SIDM_LAHIRI, 1) by default
   readonly node: 'mean' | 'true';
   readonly tzdbVersion: string;
   readonly profile: 'north-indian@1';

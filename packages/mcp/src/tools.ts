@@ -96,7 +96,7 @@ async function chartFor(
 ): Promise<{ facts: FullFacts; birth: ResolvedBirth }> {
   let birth = await resolveBirth(args, deps.places, deps.now?.());
   const api = await deps.api();
-  let r = await api.facts(birth.input);
+  let r = await api.facts(birth.input, birth.options);
   const early = r.ok ? undefined : r.diagnostics.find((d) => d.code === 'ASOF_BEFORE_BIRTH');
   const latest = early?.data?.latestBirthUtc;
   if (early !== undefined && typeof latest === 'string') {
@@ -111,7 +111,7 @@ async function chartFor(
       asOfDate: born > birth.asOfDate ? born : birth.asOfDate,
       readAtBirth: true,
     };
-    r = await api.facts(birth.input);
+    r = await api.facts(birth.input, birth.options);
   }
   if (!r.ok) {
     const msgs = r.diagnostics.map((d) => `${d.code}: ${d.message}`).join('; ');
