@@ -7,6 +7,8 @@ import {
   GRAHAS,
   NAKSHATRAS,
   SIGNS,
+  chartTrace,
+  type ChartTrace,
   type FullFacts,
   type Period,
   type Segmented,
@@ -172,24 +174,29 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
 }
 
 /** Compact structured view of the chart, for apps that draw it. */
-export function chartData(f: FullFacts): Record<string, unknown> {
-  const lf = f.lagnaFrame?.[0].value;
+/**
+ * The chart as structured data, at the stated birth instant. Each value carries an `ambiguous`
+ * flag that is true when the given birth-time window crosses a boundary of that value, so a
+ * client never has to read it out of the prose.
+ */
+export function chartData(f: FullFacts, c: ChartTrace = chartTrace(f)): Record<string, unknown> {
   return {
-    lagna: lf ? { sign: sign(lf.lagna.sign), degree: lf.lagna.degInSign } : null,
-    planets: GRAHAS.map((g) => {
-      const p = first(f.planets[g]);
-      return {
-        graha: g,
-        sign: sign(p.sign),
-        degree: Math.round(p.degInSign * 100) / 100,
-        house: lf ? lf.planetHouses[g] : null,
-        nakshatra: nakshatra(p.nakshatra),
-        pada: p.pada,
-        retro: p.retro,
-        dignity: p.dignity.state,
-      };
-    }),
+    lagna: c.lagna
+      ? { sign: c.lagna.sign, degree: c.lagna.deg, ambiguous: c.lagna.ambiguous }
+      : null,
+    planets: c.grahas.map((g) => ({
+      graha: g.graha,
+      sign: g.sign,
+      degree: g.deg,
+      house: g.house ?? null,
+      nakshatra: g.nakshatra,
+      pada: g.pada,
+      retro: g.retro === true,
+      dignity: g.dignity,
+      ambiguous: g.ambiguous,
+    })),
     timeCertain: f.uncertainty.durationSec === 0,
+    warnings: c.warnings,
   };
 }
 
