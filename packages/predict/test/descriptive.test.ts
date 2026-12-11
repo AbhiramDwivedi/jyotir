@@ -67,7 +67,8 @@ describe('a reading against its domain verdict says which wins (ADR 0033)', () =
     ]);
     // A reading carries at most one such line, however many domains it disagrees with.
     expect(readings.every((x) => (x.precedence?.length ?? 0) <= 1)).toBe(true);
-    // Five readings on this chart disagree with a verdict; the rest stand without the line.
-    expect(readings.filter((x) => x.precedence).map((x) => x.id)).toHaveLength(5);
+    // Seven readings on this chart disagree with a verdict (five before the -96 lean rows turned
+    // two mixed verdicts into leans); the rest stand without the line.
+    expect(readings.filter((x) => x.precedence).map((x) => x.id)).toHaveLength(7);
   });
 });

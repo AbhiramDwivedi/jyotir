@@ -1,6 +1,6 @@
-# Evidence families, frame de-duplication and domain decision tables (spec v0.4.0-draft, ADR 11)
+# Evidence families, frame de-duplication and domain decision tables (spec v0.5.0-draft, ADR 11)
 
-Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`); §2.4 extended to personality in v0.3.2-draft; owner decisions M6a.1 (`review-M6a.1.md`) in v0.4.0-draft: the ten M6a build defects fixed, twin rule ids (§2.5), marriage and personality on the §2.2 counting rule (OQ-DT-20 closed), children vargottama, and a Wording column in the M6a row tables. Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7; v0.3.0-draft of both tables since spec v0.4.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
+Status: **draft, M0b; M6a domain tables added in v0.3.0-draft and revised after review in v0.3.1-draft** (`review-M6a.md`); §2.4 extended to personality in v0.3.2-draft; owner decisions M6a.1 (`review-M6a.1.md`) in v0.4.0-draft: the ten M6a build defects fixed, twin rule ids (§2.5), marriage and personality on the §2.2 counting rule (OQ-DT-20 closed), children vargottama, and a Wording column in the M6a row tables. v0.5.0-draft (specific readings) adds the -96 and -96c rows to all seven tables: a one-sided house side leans its way when only a secondary input (kāraka, varga, yoga) dissents, instead of falling to mixed (§2.4). Refines plan §6. This is the format plus DRAFT tables for **marriage** and **personality (lagna/Moon)** (§6, §7; v0.3.0-draft of both tables since spec v0.4.0-draft) and for **career, wealth, health, children and education** (§10 to §17, new). The tables are our structuring of classical principles (plan §15). Each row cites the principle it encodes, and every cited verse was located (see `sources.md`; for §10 to §15, `research-M6a-verses.md`, whose e-text line numbers apply). They need review by a Jyotiṣa-literate human before M3 (marriage, personality) and M6 (the rest) ship them.
 
 Verse locators:
 - BPHS: e-text numbering of `sanskrit/raw_etexts@1ee0342b` (`jyotiSham/parashara_hora_shastra.md`)
@@ -229,7 +229,7 @@ Rules for tables:
 - **Accepted case: one mixed kāraka or varga input** (decided D7, owner O7). A row that the house and lord inputs decide may fire favourable or challenging while K or N is `mixed` (MAR-02, CAR-02/03, WLT-02/03, HLT-02/03, CHI-02/03, EDU-02); in career and education a mixed K also does not stop CAR-04/05 or the leans rows CAR-98/98c and EDU-98/98c. This is the only case where a favourable or challenging row fires with a contradiction among its inputs. Why: with four kārakas a mixed K is common, and the kāraka confirms or stops a row, never overturns the house and its lord (§2.4).
 - **Supports-only inputs** (decided D6). An input whose rules can only support (career B, wealth B11, children B, education B5 and L4) is declared in its `InputSpec` with `directions: 'supports-only'`. Its reachable states are `favourable`, `n/a` and `insufficient`, and `validateTable` enumerates only those for it. An asymmetry left by such an input (a challenging mirror that cannot be reached) is labelled `editorial` in the row. Unreachable mirror contexts are skipped by the validator's mirror check, as today.
 
-## 6. DRAFT table: marriage (`marriage@0.3.0-draft`)
+## 6. DRAFT table: marriage (`marriage@0.4.0-draft`)
 
 The house is the 7th: BPHS 11.8 assigns wife, travel, trade, loss and "death of one's own body" to the 7th. Only the marriage significations are used here, and the maraka sense is **not** used (no death timing, plan §2). Gender: BPHS 18 is written for a male native ("wife"). The product text is neutral ("spouse"). The karaka for a female native is an open question (OQ-DT-3).
 
@@ -270,12 +270,14 @@ The house is the 7th: BPHS 11.8 assigns wife, travel, trade, loss and "death of 
 | MAR-03 | at least two of {B, L, K} = challenging, the rest challenging or n/a, **and** N = challenging | challenging | **Editorial**: mirror of MAR-02/MAR-05 (D9 confirms). Classical colour from BPHS 11.15–16 (house results destroyed when its lord is afflicted) and 18.16 (house or lord with malefics). BPHS 18.18 is **related only**: it is one specific combination (Moon in the 7th, 7th lord in the 12th, kāraka weak), not general affliction of B, L and K |
 | MAR-04 | B = L = K = challenging **and** N ∈ {mixed, n/a} | challenging | **Editorial**: mirror of MAR-02 (D9 does not contradict). BPHS 18.18 related only, as for MAR-03 |
 | MAR-05 | two of {B, L, K} = favourable, the third = n/a, **and** N = favourable | favourable | BPHS 11.14–15 (no contrary indicator; D9 supports). **Editorial**: the third family being silent is not counted against. Its mirror is the "two challenging + n/a + N challenging" case of MAR-03 |
+| MAR-96 | at least one of {B, L} = favourable **and** none of B, L is challenging or mixed **and** at least one of {K, N} is challenging or mixed | leans-favourable | **Editorial** (§2.4): the house and its lord lead. The kāraka and D9 inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side |
+| MAR-96c | at least one of {B, L} = challenging **and** none of B, L is favourable or mixed **and** at least one of {K, N} is favourable or mixed | leans-challenging | Mirror of MAR-96 (editorial) |
 | MAR-97 | B, L, K, N all `n/a` | no-indication | Nothing points either way (§1.1) |
 | MAR-98 | none of B, L, K, N is challenging or mixed, at least one is favourable | leans-favourable | One-sided evidence below a full row (§1.1) |
 | MAR-98c | none of B, L, K, N is favourable or mixed, at least one is challenging | leans-challenging | Mirror of MAR-98 |
 | MAR-99 | otherwise | mixed | plan §6.4: contradictions are shown, never averaged. Reached only when some input is favourable and another challenging, or an input is mixed |
 
-Version note: in `@0.1.0-draft` MAR-03 also fired with the third family **favourable** (two challenging, one favourable, N challenging). That was a contradiction resolved by counting, so in `@0.2.0-draft` it falls to MAR-99. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so an input's state can differ from `@0.2.0-draft` on the same chart. Rule bump: `marriage.bhavesh.7th-lord-with-malefic@2` lists [7th lord, malefic] (§2.2 item 1).
+Version note: in `@0.1.0-draft` MAR-03 also fired with the third family **favourable** (two challenging, one favourable, N challenging). That was a contradiction resolved by counting, so in `@0.2.0-draft` it falls to MAR-99. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so an input's state can differ from `@0.2.0-draft` on the same chart. Rule bump: `marriage.bhavesh.7th-lord-with-malefic@2` lists [7th lord, malefic] (§2.2 item 1). `@0.4.0-draft` (spec v0.5.0-draft, specific readings) adds MAR-96 and MAR-96c (**editorial**, §2.4): when the house side is one-sided, a contrary kāraka or D9 no longer sends the reading to MAR-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one MAR-99), which read as generic.
 
 ### 6.4 Worked example M1: vargottama (schematic chart, not a real person)
 
@@ -318,7 +320,7 @@ If the Moon also changes sign during that day:
 
 7th lord debilitated: `afflicts` on the dignity rung (BPHS 18.5). A neecha-bhanga rule fires: `exception`, `exceptionOf` = the debilitation rule, direction `modifies`. The affliction is cancelled, and the family verdict is decided by the next rung, e.g. placement. **The neecha-bhanga verse is NOT LOCATED in this session.** Searched: the BPHS e-text (no "नीचभङ्ग"); GRETIL Bṛhajjātaka not yet searched for an equivalent. The rule therefore stays `draft`, and the fixture asserts only the precedence mechanics.
 
-## 7. DRAFT table: personality, lagna and Moon (`personality@0.3.0-draft`)
+## 7. DRAFT table: personality, lagna and Moon (`personality@0.5.0-draft`)
 
 The house is the 1st. BPHS 11.2: body, appearance, knowledge, complexion, strength and weakness, happiness and suffering, and nature, all judged from the lagna.
 
@@ -355,12 +357,14 @@ The **Moon frame is part of this domain by BPHS 12.11 and 12.3**, so §3.1 de-du
 | PER-01 | any of B, L, K is `insufficient` | insufficient | plan §6.4. K is included because PER-02 and PER-03 read it |
 | PER-02 | L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | BPHS 12.1b (lagna lord in kendra/trikoṇa gives bodily happiness), 12.4 (benefics on the lagna), 12.5. K is listed positively, so an `insufficient` K can never pass (it is caught by PER-01 anyway) |
 | PER-03 | L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a} | challenging | Mirror of PER-02. BPHS 12.1a (lagna lord with malefics in 6/8/12), 12.2 (afflicted lagna lord), 12.3 (lagna/Moon with malefics, no benefic aspect) |
+| PER-96 | at least one of {B, L} = favourable **and** none of B, L is challenging or mixed **and** at least one of {K, Y} is challenging or mixed | leans-favourable | **Editorial** (§2.4): the house and its lord lead. The kāraka and yoga inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side |
+| PER-96c | at least one of {B, L} = challenging **and** none of B, L is favourable or mixed **and** at least one of {K, Y} is favourable or mixed | leans-challenging | Mirror of PER-96 (editorial) |
 | PER-97 | B, L, K all `n/a` | no-indication | §1.1 |
 | PER-98 | none of B, L, K is challenging or mixed, at least one is favourable | leans-favourable | §1.1 |
 | PER-98c | none of B, L, K is favourable or mixed, at least one is challenging | leans-challenging | Mirror of PER-98 |
 | PER-99 | otherwise | mixed | plan §6.4. Reached only through a contradiction or a mixed input |
 
-Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L challenging, B n/a, K challenging; editorial) but no challenging mirror of PER-02's "L favourable, B n/a, K not challenging". `@0.2.0-draft` merges them into the symmetric PER-03; the id PER-04 is retired. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so B can lose the lagna lord's own occupancy or aspect of the 1st to L (§2.2 item 5). Rule bump: `personality.bhavesh.lord-with-malefic@2` lists [lagna lord, malefic] (§2.2 item 1).
+Version note: `@0.1.0-draft` had PER-03 (L and B challenging) and PER-04 (L challenging, B n/a, K challenging; editorial) but no challenging mirror of PER-02's "L favourable, B n/a, K not challenging". `@0.2.0-draft` merges them into the symmetric PER-03; the id PER-04 is retired. `@0.3.0-draft` (spec v0.4.0-draft) changes no row: its inputs are counted by §2.2 (OQ-DT-20, closed), so B can lose the lagna lord's own occupancy or aspect of the 1st to L (§2.2 item 5). Rule bump: `personality.bhavesh.lord-with-malefic@2` lists [lagna lord, malefic] (§2.2 item 1). `@0.5.0-draft` (spec v0.5.0-draft, specific readings) adds PER-96 and PER-96c (**editorial**, §2.4): when the house side is one-sided, a contrary kāraka or yoga no longer sends the reading to PER-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one PER-99), which read as generic.
 
 ### 7.4 Worked example P1: frame de-duplication, Moon in the lagna sign (schematic)
 
@@ -415,6 +419,10 @@ The engine evaluates every segment. `DomainVerdict.state` is the state of the se
 | `V3/semantic/marriage/combust-own-sign-1` | 7th lord in own sign and combust: own-sign match in `overriddenBy`, combustion `afflicts` on the exception rung, L = challenging |
 | `V3/semantic/personality/insufficient-karaka-1` | L = favourable, B = favourable, K = insufficient (a Moon-strength rule on the dignity rung needs a not-yet-computed fact) → **PER-01 insufficient**, not PER-02 |
 | `V3/semantic/personality/insufficient-below-rung-1` | bhavesh: own-sign `supports` on the dignity rung, plus an unevaluated aspect-rung rule → family stays **favourable** (the unevaluated rule is below the deciding rung, §2 step 1) |
+| `V3/semantic/marriage/house-leads-1` | B = favourable, L = favourable, K = challenging, N = n/a → **MAR-96 leans-favourable**, not mixed: the house and its lord lead (§2.4) |
+| `V3/semantic/marriage/house-leads-challenging-1` | B = challenging, L = challenging, K = favourable, N = n/a → **MAR-96c leans-challenging** |
+| `V3/semantic/personality/house-leads-1` | B = favourable, L = favourable, K = challenging → **PER-96 leans-favourable** |
+| `V3/semantic/personality/house-leads-challenging-1` | B = challenging, L = challenging, K = favourable → **PER-96c leans-challenging** |
 | `V3/semantic/marriage/vargottama-debilitated-1` | 7th lord debilitated and vargottama: no vargottama match, `vargottama` lists the graha, L = challenging (§3.3 policy) |
 
 ## 9. Open questions on the tables
@@ -484,7 +492,7 @@ Career's away-from-home theme (§11.7.3) has its own timing rules, activated by 
 
 A period lord that holds several roles in one domain gets **one** line listing every role, e.g. "Jupiter: lord of the 2nd and the 11th; kāraka" for Aquarius. Roles do not add up: the direction is computed once, from the leans above. A lord of one house that occupies the other is listed once with both roles ("Mercury: lord of the 11th, in the 2nd"). The education 4th lord does not activate (48.3b is house and land, §15.5), so education timing is single-house in practice; wealth is the two-house case.
 
-## 11. DRAFT table: career (`career@0.1.0-draft`)
+## 11. DRAFT table: career (`career@0.2.0-draft`)
 
 The house is the 10th. BPHS 11.11 gives it rulership, *ākāśavṛtti* (livelihood) and honour; its father and debt are **not used**. Its *pravāsa*, living away from home, is used by the separate sub-section §11.7, which does not feed the career rows below. BPHS is primary for the house and its lord. The kāraka family is **Sun, Mercury, Jupiter, Saturn**, per Phaladīpikā 15.17 (10th: *jīva-bhānu-jña-mandāḥ*); BPHS 32.34 names Mercury alone for the 10th and so agrees on Mercury; 70.2b gives Mercury "trade, work, livelihood". The four are combined by §2.4 and rank below B and L in the rows. The D10 is the varga input. BPHS 7.3 says only *daśāṃśe mahat phalam*, "in the D10, the great result"; reading it for career is an **interpretation**, and the report labels it so. Frames: lagna, Moon, D10.
 
@@ -547,14 +555,18 @@ G = {B, L, Y}, the house-side inputs. Kāraka rule (§2.4): no full row fires on
 |---|---|---|---|---|
 | CAR-00 | lagna frame unavailable | insufficient | — | The 10th is counted from the lagna (11.11) |
 | CAR-01 | any of B, L, Y, K, N is `insufficient` | insufficient | — | plan §6.4; every later row reads all five |
-| CAR-02 | L = favourable **and** at least one of {B, Y} = favourable **and** neither B nor Y is challenging or mixed **and** K ∈ {favourable, mixed, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | — | 11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-99) but cannot turn it. The D10 must not contradict |
-| CAR-03 | L = challenging **and** at least one of {B, Y} = challenging **and** neither B nor Y is favourable or mixed **and** K ∈ {challenging, mixed, n/a} **and** N ∈ {challenging, mixed, n/a} | challenging | work may meet obstacles | Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-99). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side |
+| CAR-02 | L = favourable **and** at least one of {B, Y} = favourable **and** neither B nor Y is challenging or mixed **and** K ∈ {favourable, mixed, n/a} **and** N ∈ {favourable, mixed, n/a} | favourable | — | 11.14-15 (benefics on the 10th), 21.2 and 21.14 (10th lord dignified and well placed), 21.4 (with benefics), 21.15 and 48.17b-18a (the two lords related). House and lord decide; K may confirm or be silent or mixed (§5), and a challenging K blocks the row (→ CAR-96) but cannot turn it. The D10 must not contradict |
+| CAR-03 | L = challenging **and** at least one of {B, Y} = challenging **and** neither B nor Y is favourable or mixed **and** K ∈ {challenging, mixed, n/a} **and** N ∈ {challenging, mixed, n/a} | challenging | work may meet obstacles | Mirror of CAR-02. 21.3a and 21.18 (deficiency in work), 11.15-16. A favourable K blocks it (→ CAR-96c). **Editorial asymmetry**: B is supports-only, so only Y (21.18) reaches the challenging house side |
 | CAR-04 | at least one of G = favourable **and** none of G is challenging or mixed **and** at least one of {K, N} = favourable **and** K ≠ challenging **and** N ∉ {challenging, mixed} | favourable | — | 11.14-15, 21.4. **Editorial**: a silent house-side input is not counted against; K or the D10 confirms a house finding, never stands in for it; a mixed K does not stop it (owner O7) |
 | CAR-05 | at least one of G = challenging **and** none of G is favourable or mixed **and** at least one of {K, N} = challenging **and** K ≠ favourable **and** N ∉ {favourable, mixed} | challenging | — | Mirror of CAR-04. 21.3a, 21.18. **Editorial**, as CAR-04: a silent house-side input is not counted against, and K or the D10 confirms a house finding, never stands in for it |
+| CAR-96 | at least one of {B, L, Y} = favourable **and** none of B, L, Y is challenging or mixed **and** (K = challenging **or** N ∈ {challenging, mixed}) | leans-favourable | — | **Editorial** (§2.4): the house and its lord lead. The kāraka and D10 inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side. A mixed K alone is already a lean (CAR-98, O7) |
+| CAR-96c | at least one of {B, L, Y} = challenging **and** none of B, L, Y is favourable or mixed **and** (K = favourable **or** N ∈ {favourable, mixed}) | leans-challenging | — | Mirror of CAR-96 (editorial) |
 | CAR-97 | B, L, Y, K, N all `n/a` | no-indication | — | §1.1 |
 | CAR-98 | none of B, L, Y, N is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | — | §1.1. K alone may give a lean (decided D2; a lean overturns nothing), and a mixed K does not stop it (O7) |
 | CAR-98c | none of B, L, Y, N is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | — | Mirror of CAR-98 |
-| CAR-99 | otherwise | mixed | — | plan §6.4. Includes every case where K contradicts G |
+| CAR-99 | otherwise | mixed | — | plan §6.4. Includes K contradicting a split or mixed G. Against a one-sided G, K or N gives a lean instead (CAR-96, CAR-96c) |
+
+Version note: `@0.2.0-draft` (spec v0.5.0-draft, specific readings) adds CAR-96 and CAR-96c (**editorial**, §2.4): when the house side is one-sided, a contrary K or D10 (a mixed K alone already leans, CAR-98) no longer sends the reading to CAR-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one CAR-99), which read as generic.
 
 ### 11.4 Worked example C1: one graha as lagna lord, 10th lord and kāraka (schematic)
 
@@ -729,7 +741,7 @@ Not listed even as popular tradition (no source of any kind found, RT §B P5-P8)
 - Present: `houseLord`, `houseOf`, `occupants`, `signIn`, `dignityIn`, `aspectorsOfSign`, `aspectorsOfGraha`, `conjunctWith`, `nature` (FactsView); Rajju from `yogas/nabhasa.ts` (cite "35.7, 35.18", correct); `Period.parentLords` (MD lord of an AD); Rahu exalted in Taurus and Ketu in Scorpio in `profile/north-indian.ts`.
 - Missing: a helper for the AD lord's house counted from the MD lord's sign; a pravāsa timing function separate from `periodLines` (activation here is by graha identity and relative house, not by owning or occupying a domain house); a `neutral`/`caution` tone on a career sub-theme line; the content lint above; yogakāraka for the Mercury-Ketu row (else drop the row). Strength (*durbala*, *sampūrṇa-bala*), aṃśa/varga terms and ch. 45 avasthā are not computed and are left out of the conditions.
 
-## 12. DRAFT table: wealth (`wealth@0.1.0-draft`)
+## 12. DRAFT table: wealth (`wealth@0.3.0-draft`)
 
 Two houses: the 2nd (BPHS 11.3: wealth, grain, metals, gems; its other significations are not used) and the 11th (11.12: income, growth, gain). The kāraka is **Jupiter** (32.34 for both houses; 70.3a *artha*). Frames: lagna, Moon. There is **no varga input**: BPHS 7.1 assigns wealth to the horā (D2), but the horā has only two signs and no located verse says how to judge it (OQ-DT-14). §2.3 applies throughout.
 
@@ -797,10 +809,14 @@ Frames: L = lagna, M = Moon. 2L, 11L = the 2nd and 11th lords. All base facts in
 | WLT-03 | L2 = L11 = challenging **and** B2 ∈ {challenging, n/a} **and** B11 = n/a **and** K ∈ {challenging, mixed, n/a} | challenging | — | Mirror of WLT-02. 13.2a, 13.6 and 22.11, softened. B11 must be n/a because it cannot be challenging (asymmetry above), so a favourable B11 blocks the row |
 | WLT-04 | one of {L2, L11} = favourable, the other n/a, **and** at least one of {B2, B11, K} = favourable, **and** none of B2, B11, K is challenging or mixed | favourable | — | 13.1-2, 22.2. **Editorial**: the silent lord is not counted against (it is n/a in the §2.3(a) cases, Leo and Aquarius), but a second family must agree |
 | WLT-05 | one of {L2, L11} = challenging, the other n/a, **and** at least one of {B2, K} = challenging, **and** B11 = n/a, **and** neither B2 nor K is favourable or mixed | challenging | — | Mirror of WLT-04, with 13.2a and 22.11 as WLT-03. B11 cannot confirm a challenge (asymmetry), so it must be silent |
+| WLT-96 | at least one of {B2, L2, B11, L11} = favourable **and** none of B2, L2, B11, L11 is challenging or mixed **and** at least one of {K, Y} is challenging or mixed | leans-favourable | — | **Editorial** (§2.4): the house and its lord lead. The kāraka and yoga inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side |
+| WLT-96c | at least one of {B2, L2, B11, L11} = challenging **and** none of B2, L2, B11, L11 is favourable or mixed **and** at least one of {K, Y} is favourable or mixed | leans-challenging | — | Mirror of WLT-96 (editorial) |
 | WLT-97 | B2, L2, B11, L11, K all `n/a` | no-indication | — | §1.1 |
 | WLT-98 | none of the five is challenging or mixed, at least one is favourable | leans-favourable | — | §1.1 |
 | WLT-98c | none of the five is favourable or mixed, at least one is challenging | leans-challenging | — | Mirror of WLT-98 |
 | WLT-99 | otherwise | mixed | — | plan §6.4 |
+
+Version note: `@0.3.0-draft` (spec v0.5.0-draft, specific readings) adds WLT-96 and WLT-96c (**editorial**, §2.4): when the house side is one-sided, a contrary kāraka or yoga no longer sends the reading to WLT-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one WLT-99), which read as generic.
 
 ### 12.4 Worked example W1: Jupiter in three roles (schematic)
 
@@ -834,7 +850,7 @@ Frames: L = lagna, M = Moon. 2L, 11L = the 2nd and 11th lords. All base facts in
 - Not used: 13.7, 13.8 (stigmatising), 13.12-13 (eyes, disease), 22.4-8 (sums and ages), 24.18 (body part), 41.2-17 (yogas, for later), D2.
 - 41.16 and 32.35-36 as recorded above.
 
-## 13. DRAFT table: health (`health@0.1.0-draft`)
+## 13. DRAFT table: health (`health@0.2.0-draft`)
 
 One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). The kāraka is **the Sun** (32.34 for the 1st; 70.1 *śakti*, strength, read as bodily vigour [uncertain]). Frames: lagna, Moon; the yoga input in the lagna frame only. No varga input.
 
@@ -889,10 +905,14 @@ One house: the 1st (BPHS 11.2: *deha*, the body, with *sukha* and *duḥkha*). T
 | HLT-01 | any of B, L, K, Y is `insufficient` | insufficient | — | plan §6.4 |
 | HLT-02 | Y = L = favourable **and** B ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} | favourable | — | 12.2b with a well-placed lagna lord (11.14); 12.4b agrees or is silent |
 | HLT-03 | Y = L = challenging **and** B ∈ {challenging, n/a} **and** K ∈ {challenging, mixed, n/a} | challenging | needs care | Mirror of HLT-02: 17.13b-14a with an afflicted lagna lord (11.15-16); 12.3 agrees or is silent |
+| HLT-96 | at least one of {B, L, Y} = favourable **and** none of B, L, Y is challenging or mixed **and** K ∈ {challenging, mixed} | leans-favourable | — | **Editorial** (§2.4): the house, its lord and the health yogas lead (as HLT-02). The kāraka confirms or blocks a full row but never turns a one-sided house side into mixed, so the reading leans the way of the house side |
+| HLT-96c | at least one of {B, L, Y} = challenging **and** none of B, L, Y is favourable or mixed **and** K ∈ {favourable, mixed} | leans-challenging | may need care | Mirror of HLT-96 (editorial) |
 | HLT-97 | B, L, K, Y all `n/a` | no-indication | — | §1.1 |
 | HLT-98 | none challenging or mixed, at least one favourable | leans-favourable | — | §1.1 |
 | HLT-98c | none favourable or mixed, at least one challenging | leans-challenging | may need care | Mirror of HLT-98 |
 | HLT-99 | otherwise | mixed | — | plan §6.4 |
+
+Version note: `@0.2.0-draft` (spec v0.5.0-draft, specific readings) adds HLT-96 and HLT-96c (**editorial**, §2.4): when the house side is one-sided, a contrary kāraka no longer sends the reading to HLT-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one HLT-99), which read as generic.
 
 **Asymmetry (editorial).** There is no row with B and L alone, as PER-02 has: B and L are the personality evidence, and a health reading resting only on them would duplicate §7. Y is what makes the reading a health one.
 
@@ -922,7 +942,7 @@ The lagna lord (48.2a for fame; the health sense is editorial, §10.2), occupant
 - **Known limit, Leo lagna.** The Sun is both the lagna lord and the kāraka, so K's matches move under L by §2.2 and K is usually `n/a` (in the Moon frame the same holds whenever the Moon is in Leo). HLT-02 and HLT-03 still fire, since K ∈ {…, n/a} is allowed; K simply does not confirm. Recorded, not changed.
 - Y in the Moon frame, the Moon in 12.2b and the strict "all" reading are OQ-DT-15.
 
-## 14. DRAFT table: children (`children@0.1.0-draft`)
+## 14. DRAFT table: children (`children@0.2.0-draft`)
 
 One house: the 5th (BPHS 11.6, *putra*; 32.33). The kāraka is **Jupiter only** (32.23, the 5th from Jupiter for the son; 32.34, Jupiter as the 5th's kāraka). The varga N is the **D7** (7.2; rule 6.10). Frames: lagna, Moon, D7.
 
@@ -986,10 +1006,14 @@ One house: the 5th (BPHS 11.6, *putra*; 32.33). The kāraka is **Jupiter only** 
 | CHI-03 | L = K = challenging **and** B = n/a **and** N ∈ {challenging, mixed, n/a} | challenging | delay or effort | Mirror of CHI-02: 16.7 *kaṣṭāt*, 11.15-16. **Editorial asymmetry**: B is supports-only, so a favourable B blocks the row and B = n/a stands in for "B challenging or n/a" |
 | CHI-04 | L = favourable **and** K = n/a **and** B ∈ {favourable, n/a} **and** N = favourable | favourable | — | 16.1b-2a with 7.2. **Editorial**: a silent kāraka is not counted against when the D7 confirms the lord |
 | CHI-05 | L = challenging **and** K = n/a **and** B = n/a **and** N = challenging | challenging | delay or effort | Exact mirror of CHI-04, on 16.7 *kaṣṭāt* as CHI-03 (B supports-only, as CHI-03). Neither CHI-04 nor CHI-05 fires with L `n/a` (owner O15, review R1) |
+| CHI-96 | at least one of {B, L} = favourable **and** none of B, L is challenging or mixed **and** at least one of {K, N} is challenging or mixed | leans-favourable | — | **Editorial** (§2.4): the house and its lord lead. The kāraka and D7 inputs confirm or block a full row but never turn a one-sided house side into mixed, so the reading leans the way of the house side |
+| CHI-96c | at least one of {B, L} = challenging **and** none of B, L is favourable or mixed **and** at least one of {K, N} is favourable or mixed | leans-challenging | may need patience | Mirror of CHI-96 (editorial) |
 | CHI-97 | B, L, K, N all `n/a` | no-indication | — | §1.1 |
 | CHI-98 | none of B, L, K, N is challenging or mixed, at least one is favourable | leans-favourable | — | §1.1 |
 | CHI-98c | none of B, L, K, N is favourable or mixed, at least one is challenging | leans-challenging | may need patience | Mirror of CHI-98 |
 | CHI-99 | otherwise | mixed | — | plan §6.4 |
+
+Version note: `@0.2.0-draft` (spec v0.5.0-draft, specific readings) adds CHI-96 and CHI-96c (**editorial**, §2.4): when the house side is one-sided, a contrary kāraka or D7 no longer sends the reading to CHI-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one CHI-99), which read as generic.
 
 K never decides a full row alone or against the lord: every full row needs L, and K only confirms (CHI-02, CHI-03) or is silent (CHI-04, CHI-05). K alone, or K with B, gives a lean.
 
@@ -1014,7 +1038,7 @@ D7 (6.10: an odd sign counts from itself, an even sign from its 7th): the D7 lag
 | K (Jupiter) | own sign: supports (dignity); Venus, a benefic, in the 5th from Jupiter: supports (placement, 32.23). Jupiter in the 6th is not a K rule | **favourable** |
 | N (D7) | the D7 5th lord, the Moon, exalted: supports | **favourable** |
 
-**Row fired.** CHI-02 → **favourable**. *Contrast:* move Mars to 15° Cancer (the 1st, debilitated). L: debilitated afflicts (dignity), which outranks the kendra placement; L is challenging, K favourable, so CHI-02 to CHI-05 fail, the leans fail, and **CHI-99 → mixed**.
+**Row fired.** CHI-02 → **favourable**. *Contrast:* move Mars to 15° Cancer (the 1st, debilitated). L: debilitated afflicts (dignity), which outranks the kendra placement; L is challenging, K favourable, so CHI-02 to CHI-05 fail and **CHI-96c → leans-challenging**: the lord leads and the kāraka only tempers it (`children@0.2.0-draft`; before, CHI-99 mixed).
 
 ### 14.5 Period lines
 
@@ -1028,7 +1052,7 @@ The 5th lord (48.4a, *putrajaṃ sukham*), occupants of the 5th (**editorial**, 
 - The 5th lord in a dusthāna (O16) and combust (16.3) are not encoded; whether an editorial combustion rule is wanted is OQ-DT-17.
 - The 11th lord in the 5th (24.125) is not used as a B rule in this draft (OQ-DT-17).
 
-## 15. DRAFT table: education (`education@0.1.0-draft`)
+## 15. DRAFT table: education (`education@0.2.0-draft`)
 
 Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kāraka family is **Jupiter** (3.13 *jñānasukhada*; 3.27 *sarvaśāstraviśārada*; 70.3a *vidyā*) and **Mercury** (PD 15.15, *vidyā*). Each is judged on its own and combined by §2.4. "Jupiter then Mercury" is display order only (decided D8): §2.4 treats the two alike. Frames: lagna, Moon. No varga input. §2.3 applies throughout.
 
@@ -1090,13 +1114,17 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 |---|---|---|---|---|
 | EDU-00 | lagna frame unavailable | insufficient | — | 11.6 |
 | EDU-01 | any of B5, L5, L4, K is `insufficient` | insufficient | — | plan §6.4 |
-| EDU-02 | L5 = favourable **and** B5 ∈ {favourable, n/a} **and** L4 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** at least one of {B5, L4, K} = favourable | favourable | — | 11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-99). L5 alone gives EDU-98 |
+| EDU-02 | L5 = favourable **and** B5 ∈ {favourable, n/a} **and** L4 ∈ {favourable, n/a} **and** K ∈ {favourable, mixed, n/a} **and** at least one of {B5, L4, K} = favourable | favourable | — | 11.6, 24.49a, 24.52, 24.57, 24.59. The 5th lord leads and a second input confirms; a mixed K does not block (§5); a challenging K blocks (→ EDU-96). L5 alone gives EDU-98 |
 | EDU-03 | L5 = challenging **and** B5 = n/a **and** L4 = n/a **and** K = challenging | challenging | learning may need sustained effort | Mirror of EDU-02, 11.15-16. **Editorial asymmetry**: B5 and L4 are supports-only, so only K can confirm, and a favourable B5 or L4 blocks the row. K confirms the lord here; it does not decide |
 | EDU-04 | L5 = n/a **and** L4 = favourable **and** K = favourable **and** B5 ∈ {favourable, n/a} | favourable | — | 24.37, 24.40, 24.43 with 3.13 (or PD 15.15). The 4th lord supplies the house evidence and K confirms it. **Editorial asymmetry**: no mirror row, because L4 is supports-only |
+| EDU-96 | at least one of {B5, L5, L4} = favourable **and** none of B5, L5, L4 is challenging or mixed **and** K = challenging | leans-favourable | — | **Editorial** (§2.4): the house and its lord lead. The kāraka confirms or blocks a full row but never turns a one-sided house side into mixed, so the reading leans the way of the house side. A mixed K is already a lean (EDU-98, O7) |
+| EDU-96c | at least one of {B5, L5, L4} = challenging **and** none of B5, L5, L4 is favourable or mixed **and** K = favourable | leans-challenging | — | Mirror of EDU-96 (editorial) |
 | EDU-97 | B5, L5, L4, K all `n/a` | no-indication | — | §1.1 |
 | EDU-98 | none of B5, L5, L4 is challenging or mixed **and** K ≠ challenging **and** at least one input is favourable | leans-favourable | — | §1.1. K alone may give a lean (D2); a mixed K does not stop it (O7) |
 | EDU-98c | none of B5, L5, L4 is favourable or mixed **and** K ≠ favourable **and** at least one input is challenging | leans-challenging | — | Mirror of EDU-98. Only L5 and K can be challenging |
-| EDU-99 | otherwise | mixed | — | plan §6.4. Includes K challenging against a favourable house side |
+| EDU-99 | otherwise | mixed | — | plan §6.4. K against a one-sided house side gives a lean instead (EDU-96, EDU-96c) |
+
+Version note: `@0.2.0-draft` (spec v0.5.0-draft, specific readings) adds EDU-96 and EDU-96c (**editorial**, §2.4): when the house side is one-sided, a contrary K (a mixed K already leans, EDU-98) no longer sends the reading to EDU-99 mixed; it leans the way of the house side, and the reader text names the weaker point. Before, a single dissenting secondary input turned most real charts to mixed (seven of nine review charts had at least one EDU-99), which read as generic.
 
 ### 15.4 Worked example E1: one graha as 4th and 5th lord (schematic)
 
@@ -1117,7 +1145,7 @@ Two houses: the **5th** (BPHS 11.6: *vidyā*, *buddhi*) and the **4th**. The kā
 | K: Mercury | combust: afflicts (exception rung, decides); debilitated and with the Sun are lower rungs | challenging |
 | K (§2.4) | favourable and challenging | **mixed** |
 
-**Row fired.** EDU-02: L5 favourable, B5 favourable, L4 `n/a`, K mixed. **EDU-02 → favourable.** *Contrast:* move Jupiter to 5° Capricorn (debilitated, with Saturn, 70° from the Sun). K is challenging; EDU-02 fails, EDU-03 fails (L5 favourable), EDU-04 fails, the leans fail, and **EDU-99 → mixed**. K blocks, but it does not turn the reading to challenging.
+**Row fired.** EDU-02: L5 favourable, B5 favourable, L4 `n/a`, K mixed. **EDU-02 → favourable.** *Contrast:* move Jupiter to 5° Capricorn (debilitated, with Saturn, 70° from the Sun). K is challenging; EDU-02 fails, EDU-03 fails (L5 favourable), EDU-04 fails, and **EDU-96 → leans-favourable** (`education@0.2.0-draft`; before, EDU-99 mixed). K blocks the full row, but it does not turn the reading to challenging or mixed.
 
 ### 15.5 Period lines
 
@@ -1145,17 +1173,23 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | CAR-01 | `V3/semantic/career/d10-silent-1` | negative | B favourable, L favourable | **CAR-02**; an empty D10 is n/a, not insufficient |
 | CAR-01 | `V3/semantic/career/insufficient-karaka-1` | boundary | K insufficient | **CAR-01**; one kāraka insufficient makes K insufficient (§2.4) |
 | CAR-02 | `V3/semantic/career/example-c1` | positive | B favourable, L favourable, K mixed, N favourable | **CAR-02**; §11.4; Mercury's K slot in `countedUnder` |
-| CAR-02 | `V3/semantic/career/karaka-blocks-1` | negative | B favourable, L favourable, K challenging | **CAR-99**; K blocks, does not decide |
+| CAR-02 | `V3/semantic/career/karaka-blocks-1` | negative | B favourable, L favourable, K challenging | **CAR-96**; K blocks the full row, and the house side still leads |
 | CAR-02 | `V3/semantic/career/lord-and-yoga-1` | boundary | L favourable, Y favourable | **CAR-02**; B n/a; Y is the second house-side input |
 | CAR-03 | `V3/semantic/career/both-challenging-1` | positive | L challenging, Y challenging, N challenging | **CAR-03** |
-| CAR-03 | `V3/semantic/career/karaka-blocks-challenging-1` | negative | L challenging, Y challenging, K favourable | **CAR-99** |
+| CAR-03 | `V3/semantic/career/karaka-blocks-challenging-1` | negative | L challenging, Y challenging, K favourable | **CAR-96c** |
 | CAR-03 | `V3/semantic/career/mixed-karaka-challenging-1` | boundary | L challenging, Y challenging, K mixed | **CAR-03**; §5 accepted case |
 | CAR-04 | `V3/semantic/career/one-house-input-1` | positive | B favourable, N favourable | **CAR-04** |
-| CAR-04 | `V3/semantic/career/d10-mixed-1` | negative | B favourable, K favourable, N mixed | **CAR-99**; a mixed N stops CAR-04 |
+| CAR-04 | `V3/semantic/career/d10-mixed-1` | negative | B favourable, K favourable, N mixed | **CAR-96**; a mixed N stops CAR-04, and the house side still leads |
 | CAR-04 | `V3/semantic/career/mixed-karaka-1` | boundary | B favourable, K mixed, N favourable | **CAR-04**; a mixed K does not (O7) |
 | CAR-05 | `V3/semantic/career/one-house-input-challenging-1` | positive | L challenging, K challenging | **CAR-05** |
-| CAR-05 | `V3/semantic/career/d10-against-1` | negative | L challenging, K challenging, N favourable | **CAR-99** |
+| CAR-05 | `V3/semantic/career/d10-against-1` | negative | L challenging, K challenging, N favourable | **CAR-96c** |
 | CAR-05 | `V3/semantic/career/yoga-only-challenging-1` | boundary | Y challenging, K mixed, N challenging | **CAR-05** |
+| CAR-96 | `V3/semantic/career/house-leads-1` | positive | B favourable, L favourable, N challenging | **CAR-96**; the D10 tempers, it does not mix |
+| CAR-96 | `V3/semantic/career/house-leads-split-1` | negative | B favourable, L challenging, K challenging | **CAR-99**; the house side itself is split |
+| CAR-96 | `V3/semantic/career/house-leads-mixed-karaka-1` | boundary | L favourable, K mixed | **CAR-98**; a mixed K alone is already a lean (O7) |
+| CAR-96c | `V3/semantic/career/house-leads-challenging-1` | positive | L challenging, Y challenging, N favourable | **CAR-96c** |
+| CAR-96c | `V3/semantic/career/house-leads-challenging-split-1` | negative | B favourable, L challenging, N favourable | **CAR-99** |
+| CAR-96c | `V3/semantic/career/house-leads-challenging-d10-mixed-1` | boundary | L challenging, N mixed | **CAR-96c**; a mixed N tips it, a mixed K would give CAR-98c |
 | CAR-97 | `V3/semantic/career/all-silent-1` | positive | all `n/a` | **CAR-97** |
 | CAR-97 | `V3/semantic/career/karaka-only-1` | negative | K favourable | **CAR-98**; K alone gives a lean (D2), not no-indication |
 | CAR-97 | `V3/semantic/career/karaka-mixed-only-1` | boundary | K mixed | **CAR-99** |
@@ -1163,11 +1197,11 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | CAR-98 | `V3/semantic/career/lord-alone-1` | negative | L favourable | **CAR-98**; L alone does not reach CAR-02 or CAR-04 |
 | CAR-98 | `V3/semantic/career/lean-mixed-karaka-1` | boundary | B favourable, K mixed | **CAR-98**; a mixed K does not stop the lean (O7) |
 | CAR-98c | `V3/semantic/career/lean-challenging-1` | positive | L challenging | **CAR-98c** |
-| CAR-98c | `V3/semantic/career/lean-challenging-against-1` | negative | L challenging, K favourable | **CAR-99** |
+| CAR-98c | `V3/semantic/career/lean-challenging-against-1` | negative | L challenging, K favourable | **CAR-96c** |
 | CAR-98c | `V3/semantic/career/karaka-only-challenging-1` | boundary | K challenging | **CAR-98c** |
 | CAR-99 | `V3/semantic/career/contradiction-1` | positive | L favourable, Y challenging | **CAR-99** |
 | CAR-99 | `V3/semantic/career/mixed-karaka-not-contradiction-1` | negative | L favourable, Y favourable, K mixed | **CAR-02** |
-| CAR-99 | `V3/semantic/career/karaka-against-lord-1` | boundary | L favourable, K challenging | **CAR-99** |
+| CAR-99 | `V3/semantic/career/karaka-against-lord-1` | boundary | L favourable, K challenging | **CAR-96**; K against a one-sided house side leans, it does not mix |
 
 ### 16.2 Wealth
 
@@ -1191,18 +1225,24 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | WLT-05 | `V3/semantic/wealth/one-lord-challenging-1` | positive | L2 challenging, B2 challenging | **WLT-05** |
 | WLT-05 | `V3/semantic/wealth/one-lord-challenging-b11-1` | negative | L2 challenging, B2 challenging, B11 favourable | **WLT-99** |
 | WLT-05 | `V3/semantic/wealth/secondary-lord-challenging-1` | boundary | L11 challenging, K challenging | **WLT-05** |
+| WLT-96 | `V3/semantic/wealth/house-leads-1` | positive | L2 favourable, B11 favourable, K challenging | **WLT-96** |
+| WLT-96 | `V3/semantic/wealth/house-leads-split-1` | negative | L2 favourable, L11 challenging, K challenging | **WLT-99**; the lords disagree |
+| WLT-96 | `V3/semantic/wealth/house-leads-mixed-karaka-1` | boundary | L2 favourable, K mixed | **WLT-96**; a mixed K tempers the lean |
+| WLT-96c | `V3/semantic/wealth/house-leads-challenging-1` | positive | L2 challenging, B2 challenging, K favourable | **WLT-96c** |
+| WLT-96c | `V3/semantic/wealth/house-leads-challenging-split-1` | negative | L2 challenging, B11 favourable, K favourable | **WLT-99** |
+| WLT-96c | `V3/semantic/wealth/house-leads-challenging-mixed-karaka-1` | boundary | L11 challenging, K mixed | **WLT-96c** |
 | WLT-97 | `V3/semantic/wealth/all-silent-1` | positive | all `n/a` | **WLT-97** |
 | WLT-97 | `V3/semantic/wealth/karaka-only-challenging-1` | negative | K challenging | **WLT-98c** |
 | WLT-97 | `V3/semantic/wealth/karaka-mixed-only-1` | boundary | K mixed | **WLT-99** |
 | WLT-98 | `V3/semantic/wealth/lean-1` | positive | B11 favourable | **WLT-98** |
-| WLT-98 | `V3/semantic/wealth/lean-mixed-karaka-1` | negative | B11 favourable, K mixed | **WLT-99**; the wealth leans are not in the §5 accepted case |
+| WLT-98 | `V3/semantic/wealth/lean-mixed-karaka-1` | negative | B11 favourable, K mixed | **WLT-96** |
 | WLT-98 | `V3/semantic/wealth/karaka-only-1` | boundary | K favourable | **WLT-98** |
 | WLT-98c | `V3/semantic/wealth/lean-challenging-1` | positive | K challenging | **WLT-98c** |
-| WLT-98c | `V3/semantic/wealth/lean-challenging-against-1` | negative | K challenging, B11 favourable | **WLT-99** |
+| WLT-98c | `V3/semantic/wealth/lean-challenging-against-1` | negative | K challenging, B11 favourable | **WLT-96**; the house side leads |
 | WLT-98c | `V3/semantic/wealth/one-lord-only-challenging-1` | boundary | L2 challenging | **WLT-98c**; one lord alone does not reach WLT-05 |
 | WLT-99 | `V3/semantic/wealth/contradiction-1` | positive | L2 favourable, L11 challenging | **WLT-99** |
 | WLT-99 | `V3/semantic/wealth/mixed-karaka-not-contradiction-1` | negative | L2 favourable, L11 favourable, K mixed | **WLT-02** |
-| WLT-99 | `V3/semantic/wealth/karaka-against-lord-1` | boundary | L2 favourable, K challenging | **WLT-99** |
+| WLT-99 | `V3/semantic/wealth/karaka-against-lord-1` | boundary | L2 favourable, K challenging | **WLT-96** |
 
 ### 16.3 Health
 
@@ -1220,18 +1260,24 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | HLT-03 | `V3/semantic/health/yoga-challenging-1` | positive | Y challenging, L challenging | **HLT-03**; 17.13b-14a all three parts, lagna lord debilitated; wording "needs care" |
 | HLT-03 | `V3/semantic/health/yoga-challenging-bhava-against-1` | negative | Y challenging, L challenging, B favourable | **HLT-99** |
 | HLT-03 | `V3/semantic/health/yoga-challenging-mixed-karaka-1` | boundary | Y challenging, L challenging, B challenging, K mixed | **HLT-03** |
+| HLT-96 | `V3/semantic/health/house-leads-1` | positive | B favourable, L favourable, K challenging | **HLT-96** |
+| HLT-96 | `V3/semantic/health/house-leads-split-1` | negative | B favourable, L challenging, K challenging | **HLT-99** |
+| HLT-96 | `V3/semantic/health/house-leads-mixed-karaka-1` | boundary | Y favourable, K mixed | **HLT-96**; Y is house side (as HLT-02) |
+| HLT-96c | `V3/semantic/health/house-leads-challenging-1` | positive | B challenging, L challenging, K favourable | **HLT-96c**; wording "may need care" |
+| HLT-96c | `V3/semantic/health/house-leads-challenging-split-1` | negative | B challenging, L favourable, K favourable | **HLT-99** |
+| HLT-96c | `V3/semantic/health/house-leads-challenging-mixed-karaka-1` | boundary | B challenging, K mixed | **HLT-96c** |
 | HLT-97 | `V3/semantic/health/all-silent-1` | positive | all `n/a` | **HLT-97** |
 | HLT-97 | `V3/semantic/health/karaka-only-1` | negative | K favourable | **HLT-98** |
 | HLT-97 | `V3/semantic/health/karaka-mixed-only-1` | boundary | K mixed | **HLT-99** |
 | HLT-98 | `V3/semantic/health/lean-1` | positive | B favourable, L favourable | **HLT-98**; no Y: the §13.3 asymmetry |
-| HLT-98 | `V3/semantic/health/lean-mixed-karaka-1` | negative | B favourable, K mixed | **HLT-99** |
+| HLT-98 | `V3/semantic/health/lean-mixed-karaka-1` | negative | B favourable, K mixed | **HLT-96** |
 | HLT-98 | `V3/semantic/health/yoga-without-lord-1` | boundary | Y favourable | **HLT-98** |
 | HLT-98c | `V3/semantic/health/lean-challenging-1` | positive | B challenging | **HLT-98c**; 12.3 |
-| HLT-98c | `V3/semantic/health/lean-challenging-against-1` | negative | B challenging, K favourable | **HLT-99** |
+| HLT-98c | `V3/semantic/health/lean-challenging-against-1` | negative | B challenging, K favourable | **HLT-96c** |
 | HLT-98c | `V3/semantic/health/yoga-karaka-challenging-1` | boundary | Y challenging, K challenging | **HLT-98c**; K does not stand in for L |
 | HLT-99 | `V3/semantic/health/contradiction-1` | positive | Y favourable, L challenging | **HLT-99** |
 | HLT-99 | `V3/semantic/health/mixed-karaka-not-contradiction-1` | negative | Y favourable, L favourable, K mixed | **HLT-02** |
-| HLT-99 | `V3/semantic/health/karaka-against-1` | boundary | Y favourable, L favourable, K challenging | **HLT-99** |
+| HLT-99 | `V3/semantic/health/karaka-against-1` | boundary | Y favourable, L favourable, K challenging | **HLT-96**; K against a one-sided house side leans, it does not mix |
 | HLT-03 | `V3/semantic/health/yoga-partial-1` | boundary | 17.13b-14a with Saturn not joined to Rahu | no Y match (all three parts needed) |
 | all | `V3/semantic/health/no-forbidden-text-1` | lint | every health output string, on the 65-chart set (five planet sets × 12 lagnas, plus unknown time) | `research-M6a-verses.md` §8 is binding for the verses it names: none is in a rule's sources or reader text. §8 names verses, not words, so the term list `HEALTH_FORBIDDEN` (`packages/predict/test/health-forbidden.ts`) is our **editorial** reading of it (death, longevity, disease and body-part names); no output string contains a listed term, and period lines contain neither "8th" nor "eighth" (D4; D10, M6a.1) |
 
@@ -1246,7 +1292,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | CHI-01 | `V3/semantic/children/d7-silent-1` | negative | L favourable, K favourable | **CHI-02**; a time-sensitive D7 is judged, not insufficient (O8) |
 | CHI-01 | `V3/semantic/children/insufficient-bhava-1` | boundary | B insufficient | **CHI-01** |
 | CHI-02 | `V3/semantic/children/example-c2` | positive | L favourable, K favourable, N favourable | **CHI-02**; §14.4 |
-| CHI-02 | `V3/semantic/children/example-c2-contrast` | negative | L challenging, K favourable, N favourable | **CHI-99**; §14.4 contrast, Mars in Cancer |
+| CHI-02 | `V3/semantic/children/example-c2-contrast` | negative | L challenging, K favourable, N favourable | **CHI-96c**; §14.4 contrast, Mars in Cancer |
 | CHI-02 | `V3/semantic/children/d7-mixed-1` | boundary | L favourable, K favourable, N mixed | **CHI-02**; §5 accepted case |
 | CHI-03 | `V3/semantic/children/both-challenging-1` | positive | L challenging, K challenging | **CHI-03**; wording "delay or effort" |
 | CHI-03 | `V3/semantic/children/b-blocks-1` | negative | L challenging, K challenging, B favourable | **CHI-99** |
@@ -1257,18 +1303,24 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | CHI-05 | `V3/semantic/children/lord-and-d7-challenging-1` | positive | L challenging, N challenging | **CHI-05** |
 | CHI-05 | `V3/semantic/children/lord-and-d7-challenging-b-1` | negative | L challenging, N challenging, B favourable | **CHI-99** |
 | CHI-05 | `V3/semantic/children/d7-only-challenging-1` | boundary | N challenging | **CHI-98c**; CHI-05 needs L |
+| CHI-96 | `V3/semantic/children/house-leads-1` | positive | B favourable, L favourable, K challenging | **CHI-96** |
+| CHI-96 | `V3/semantic/children/house-leads-split-1` | negative | B favourable, L challenging, K challenging | **CHI-99** |
+| CHI-96 | `V3/semantic/children/house-leads-d7-mixed-1` | boundary | L favourable, N mixed | **CHI-96** |
+| CHI-96c | `V3/semantic/children/house-leads-challenging-1` | positive | B challenging, L challenging, K favourable | **CHI-96c**; wording "may need patience" |
+| CHI-96c | `V3/semantic/children/house-leads-challenging-split-1` | negative | B challenging, L favourable, K favourable | **CHI-99** |
+| CHI-96c | `V3/semantic/children/house-leads-challenging-d7-mixed-1` | boundary | L challenging, N mixed | **CHI-96c** |
 | CHI-97 | `V3/semantic/children/all-silent-1` | positive | all `n/a` | **CHI-97** |
 | CHI-97 | `V3/semantic/children/karaka-only-1` | negative | K favourable | **CHI-98** |
 | CHI-97 | `V3/semantic/children/d7-mixed-only-1` | boundary | N mixed | **CHI-99** |
 | CHI-98 | `V3/semantic/children/lean-1` | positive | B favourable | **CHI-98** |
-| CHI-98 | `V3/semantic/children/lean-d7-mixed-1` | negative | B favourable, N mixed | **CHI-99** |
+| CHI-98 | `V3/semantic/children/lean-d7-mixed-1` | negative | B favourable, N mixed | **CHI-96** |
 | CHI-98 | `V3/semantic/children/lord-and-bhava-1` | boundary | L favourable, B favourable | **CHI-98**; K and N silent |
 | CHI-98c | `V3/semantic/children/lean-challenging-1` | positive | K challenging | **CHI-98c**; wording "may need patience" |
-| CHI-98c | `V3/semantic/children/lean-challenging-against-1` | negative | K challenging, B favourable | **CHI-99** |
+| CHI-98c | `V3/semantic/children/lean-challenging-against-1` | negative | K challenging, B favourable | **CHI-96**; the house side leads |
 | CHI-98c | `V3/semantic/children/lord-only-challenging-1` | boundary | L challenging | **CHI-98c** |
-| CHI-99 | `V3/semantic/children/contradiction-1` | positive | L favourable, K challenging | **CHI-99** |
+| CHI-99 | `V3/semantic/children/contradiction-1` | positive | B favourable, L challenging | **CHI-99** (before `@0.2.0-draft` this fixture had L favourable, K challenging, which now gives CHI-96) |
 | CHI-99 | `V3/semantic/children/d7-mixed-not-contradiction-1` | negative | L favourable, K favourable, N mixed | **CHI-02** |
-| CHI-99 | `V3/semantic/children/d7-against-1` | boundary | L favourable, K favourable, N challenging | **CHI-99** |
+| CHI-99 | `V3/semantic/children/d7-against-1` | boundary | L favourable, K favourable, N challenging | **CHI-96**; N against a one-sided house side leans, it does not mix |
 | §3.3 | `V3/semantic/children/vargottama-lord-1` | positive | chart: Capricorn lagna, Venus (the 5th lord) at 15° Taurus (own sign, Taurus navāṃśa), the Sun at 20° Aries; no other graha vargottama | L has `children.bhavesh.vargottama@1` (Venus); K has no vargottama match |
 | §3.3 | `V3/semantic/children/vargottama-none-1` | negative | as `vargottama-lord-1` with Venus at 5° Taurus (Aquarius navāṃśa) | no `children.*.vargottama` match |
 | §3.3 | `V3/semantic/children/vargottama-jupiter-both-roles-1` | boundary | chart: Leo lagna 10°; the Sun at 20° Taurus, the Moon at 20° Libra, Mars at 20° Scorpio, Mercury at 5° Taurus, Jupiter at 28° Sagittarius (own sign, vargottama), Venus at 10° Aries, Saturn at 10° Libra, Rahu at 10° Taurus | Jupiter is 5th lord and kāraka: exactly one vargottama match, `children.bhavesh.vargottama@1` under L; none under K (§2.3(b) item 1) |
@@ -1286,7 +1338,7 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | EDU-01 | `V3/semantic/education/karaka-favourable-1` | negative | L5 favourable, K favourable | **EDU-02** |
 | EDU-01 | `V3/semantic/education/insufficient-b5-1` | boundary | B5 insufficient | **EDU-01** |
 | EDU-02 | `V3/semantic/education/example-e1` | positive | B5 favourable, L5 favourable, K mixed | **EDU-02**; §15.4; L4 in `countedUnder` |
-| EDU-02 | `V3/semantic/education/example-e1-contrast` | negative | B5 favourable, L5 favourable, K challenging | **EDU-99**; §15.4 contrast; not EDU-03 |
+| EDU-02 | `V3/semantic/education/example-e1-contrast` | negative | B5 favourable, L5 favourable, K challenging | **EDU-96**; §15.4 contrast; not EDU-03 or EDU-99 |
 | EDU-02 | `V3/semantic/education/lord-and-fourth-1` | boundary | L5 favourable, L4 favourable | **EDU-02**; L4 confirms, K silent |
 | EDU-03 | `V3/semantic/education/lord-challenging-1` | positive | L5 challenging, K challenging | **EDU-03** |
 | EDU-03 | `V3/semantic/education/lord-challenging-b5-1` | negative | L5 challenging, K challenging, B5 favourable | **EDU-99** |
@@ -1294,16 +1346,22 @@ Every row has a **positive** fixture (the row fires), a **negative** one (a near
 | EDU-04 | `V3/semantic/education/fourth-lord-1` | positive | L4 favourable, K favourable | **EDU-04** |
 | EDU-04 | `V3/semantic/education/fourth-lord-mixed-karaka-1` | negative | L4 favourable, K mixed | **EDU-98** |
 | EDU-04 | `V3/semantic/education/fourth-lord-b5-1` | boundary | L4 favourable, K favourable, B5 favourable | **EDU-04** |
+| EDU-96 | `V3/semantic/education/house-leads-1` | positive | L5 favourable, L4 favourable, K challenging | **EDU-96** |
+| EDU-96 | `V3/semantic/education/house-leads-split-1` | negative | L5 challenging, L4 favourable, K favourable | **EDU-99**; the lords disagree |
+| EDU-96 | `V3/semantic/education/house-leads-mixed-karaka-1` | boundary | L5 favourable, K mixed | **EDU-98**; a mixed K is already a lean (O7) |
+| EDU-96c | `V3/semantic/education/house-leads-challenging-1` | positive | L5 challenging, K favourable | **EDU-96c** |
+| EDU-96c | `V3/semantic/education/house-leads-challenging-split-1` | negative | B5 favourable, L5 challenging, K favourable | **EDU-99** |
+| EDU-96c | `V3/semantic/education/house-leads-challenging-mixed-karaka-1` | boundary | L5 challenging, K mixed | **EDU-98c**; a mixed K is already a lean |
 | EDU-97 | `V3/semantic/education/all-silent-1` | positive | all `n/a` | **EDU-97** |
 | EDU-97 | `V3/semantic/education/karaka-only-1` | negative | K favourable | **EDU-98**; K alone gives a lean (D2) |
 | EDU-97 | `V3/semantic/education/karaka-only-challenging-1` | boundary | K challenging | **EDU-98c** |
 | EDU-98 | `V3/semantic/education/lean-1` | positive | L4 favourable | **EDU-98** |
-| EDU-98 | `V3/semantic/education/lean-against-1` | negative | L4 favourable, K challenging | **EDU-99** |
+| EDU-98 | `V3/semantic/education/lean-against-1` | negative | L4 favourable, K challenging | **EDU-96** |
 | EDU-98 | `V3/semantic/education/lord-alone-1` | boundary | L5 favourable | **EDU-98**; not EDU-02 |
 | EDU-98c | `V3/semantic/education/lean-challenging-1` | positive | L5 challenging | **EDU-98c** |
 | EDU-98c | `V3/semantic/education/lean-challenging-b5-1` | negative | L5 challenging, B5 favourable | **EDU-99** |
 | EDU-98c | `V3/semantic/education/lean-challenging-mixed-karaka-1` | boundary | L5 challenging, K mixed | **EDU-98c**; O7 |
-| EDU-99 | `V3/semantic/education/karaka-against-1` | positive | L5 favourable, K challenging | **EDU-99** |
+| EDU-99 | `V3/semantic/education/karaka-against-1` | positive | L5 challenging, L4 favourable, K challenging | **EDU-99**; the lords disagree, and K cannot settle it (before `@0.2.0-draft` this fixture had L5 favourable, which now gives EDU-96) |
 | EDU-99 | `V3/semantic/education/mixed-karaka-not-contradiction-1` | negative | L5 favourable, B5 favourable, K mixed | **EDU-02** |
 | EDU-99 | `V3/semantic/education/lords-disagree-1` | boundary | L5 challenging, L4 favourable | **EDU-99** |
 | EDU-02 | `V3/semantic/education/own-house-lord-1` | boundary | chart: Taurus lagna, the Sun at 20° Leo (the 4th), Mercury (the 5th lord) alone at 11° Virgo (exalted; 21° from the Sun, so not combust; Aries navāṃśa, so not vargottama); no benefic aspects Virgo. Corrected in v0.4.0-draft (D1): v0.3.x put the Sun in Aries, which is impossible, as Mercury is never more than about 28° from the Sun | L5 has `education.bhavesh.5th-lord-in-5th@1` (Mercury, placement); B5's benefic-in-5th match on Mercury is in `countedUnder` naming it; B5 = n/a (§2.2 item 5) |

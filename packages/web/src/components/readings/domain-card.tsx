@@ -107,6 +107,20 @@ export function DomainCard({
         ) : null}
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
+        {d.grounds || d.driver ? (
+          <div className="flex flex-col gap-1.5 text-sm" data-testid="domain-grounds">
+            {d.grounds ? (
+              <p data-testid="grounds">
+                <GlossaryText segments={segOf(d.grounds)} />
+              </p>
+            ) : null}
+            {d.driver ? (
+              <p data-testid="driver">
+                <GlossaryText segments={segOf(d.driver)} />
+              </p>
+            ) : null}
+          </div>
+        ) : null}
         <section aria-labelledby={`${headingId}-impact`} className="flex flex-col gap-1.5">
           <h4 id={`${headingId}-impact`} className={SUBHEAD}>
             {t('readings.impactHeading')}

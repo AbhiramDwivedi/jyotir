@@ -984,7 +984,8 @@ describe('M3e item 6: glossary terms marked by predict at their first use', () =
     const out: Text[][] = [];
     for (const d of r.domains) {
       const s: Text[] = [];
-      for (const t of [d.timeSensitive, d.summary, d.mergeNote, d.timeNeeded]) if (t) s.push(t);
+      for (const t of [d.timeSensitive, d.grounds, d.driver, d.summary, d.mergeNote, d.timeNeeded])
+        if (t) s.push(t);
       for (const f of d.families) {
         const { deciding, more } = familyLineOrder(f);
         s.push(...deciding.map((l) => l.text), ...f.notes, ...more.map((l) => l.text));

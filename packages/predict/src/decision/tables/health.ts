@@ -1,13 +1,15 @@
 /** DRAFT table health@0.1.0-draft, transcribed from decision-tables.md section 13.3. Not reviewed. */
 import type { DecisionTable } from '../types.js';
-import { and, anyIn, allIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
+import { allIn, and, anyIn, isIn, lagnaUnavailable, noneIn, otherwise } from '../types.js';
 
 export type HealthInput = 'B' | 'L' | 'K' | 'Y';
 const ALL = ['B', 'L', 'K', 'Y'] as const;
+const CORE = ['B', 'L', 'Y'] as const;
+const SECONDARY = ['K'] as const;
 
 export const HEALTH_TABLE: DecisionTable<HealthInput> = {
   domain: 'health',
-  version: 'health@0.1.0-draft',
+  version: 'health@0.2.0-draft',
   inputs: {
     B: {
       kind: 'd1',
@@ -93,6 +95,43 @@ export const HEALTH_TABLE: DecisionTable<HealthInput> = {
         'V3/semantic/health/yoga-challenging-bhava-against-1',
         'V3/semantic/health/yoga-challenging-mixed-karaka-1',
         'V3/semantic/health/yoga-partial-1',
+      ],
+    },
+    {
+      id: 'HLT-96',
+      when: and(
+        anyIn(CORE, 'favourable'),
+        noneIn(CORE, 'challenging', 'mixed'),
+        anyIn(SECONDARY, 'challenging', 'mixed'),
+      ),
+      state: 'leans-favourable',
+      spec: 'at least one of {B, L, Y} = favourable **and** none of B, L, Y is challenging or mixed **and** K ∈ {challenging, mixed}',
+      principle: [],
+      basis: 'editorial',
+      principleText:
+        '**Editorial** (§2.4): the house, its lord and the health yogas lead (as HLT-02). The kāraka confirms or blocks a full row but never turns a one-sided house side into mixed, so the reading leans the way of the house side',
+      fixtures: [
+        'V3/semantic/health/house-leads-1',
+        'V3/semantic/health/house-leads-split-1',
+        'V3/semantic/health/house-leads-mixed-karaka-1',
+      ],
+    },
+    {
+      id: 'HLT-96c',
+      when: and(
+        anyIn(CORE, 'challenging'),
+        noneIn(CORE, 'favourable', 'mixed'),
+        anyIn(SECONDARY, 'favourable', 'mixed'),
+      ),
+      state: 'leans-challenging',
+      spec: 'at least one of {B, L, Y} = challenging **and** none of B, L, Y is favourable or mixed **and** K ∈ {favourable, mixed}',
+      principle: [],
+      basis: 'editorial',
+      principleText: 'Mirror of HLT-96 (editorial)',
+      fixtures: [
+        'V3/semantic/health/house-leads-challenging-1',
+        'V3/semantic/health/house-leads-challenging-split-1',
+        'V3/semantic/health/house-leads-challenging-mixed-karaka-1',
       ],
     },
     {

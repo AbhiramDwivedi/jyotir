@@ -148,14 +148,20 @@ const FIXTURES: readonly (readonly [string, string, boolean, string])[] = [
   ['karaka-only-challenging-1', 'K:c', true, 'WLT-98c'],
   ['karaka-mixed-only-1', 'K:m', true, 'WLT-99'],
   ['lean-1', 'B11:f', true, 'WLT-98'],
-  ['lean-mixed-karaka-1', 'B11:f K:m', true, 'WLT-99'],
+  ['lean-mixed-karaka-1', 'B11:f K:m', true, 'WLT-96'],
   ['karaka-only-1', 'K:f', true, 'WLT-98'],
   ['lean-challenging-1', 'K:c', true, 'WLT-98c'],
-  ['lean-challenging-against-1', 'K:c B11:f', true, 'WLT-99'],
+  ['lean-challenging-against-1', 'K:c B11:f', true, 'WLT-96'],
   ['one-lord-only-challenging-1', 'L2:c', true, 'WLT-98c'],
   ['contradiction-1', 'L2:f L11:c', true, 'WLT-99'],
   ['mixed-karaka-not-contradiction-1', 'L2:f L11:f K:m', true, 'WLT-02'],
-  ['karaka-against-lord-1', 'L2:f K:c', true, 'WLT-99'],
+  ['karaka-against-lord-1', 'L2:f K:c', true, 'WLT-96'],
+  ['house-leads-1', 'L2:f B11:f K:c', true, 'WLT-96'],
+  ['house-leads-split-1', 'L2:f L11:c K:c', true, 'WLT-99'],
+  ['house-leads-mixed-karaka-1', 'L2:f K:m', true, 'WLT-96'],
+  ['house-leads-challenging-1', 'L2:c B2:c K:f', true, 'WLT-96c'],
+  ['house-leads-challenging-split-1', 'L2:c B11:f K:f', true, 'WLT-99'],
+  ['house-leads-challenging-mixed-karaka-1', 'L11:c K:m', true, 'WLT-96c'],
 ];
 
 describe('wealth table rows (section 16.2)', () => {

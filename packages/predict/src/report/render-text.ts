@@ -121,6 +121,9 @@ function domain(
   out.push(`## ${d.title.text}: ${d.headline.text}`);
   if (d.timeSensitive) out.push(d.timeSensitive.text);
   for (const t of d.timeSensitiveInputs ?? []) out.push(t.text);
+  if (d.grounds || d.driver) out.push('');
+  if (d.grounds) out.push(d.grounds.text);
+  if (d.driver) out.push(d.driver.text);
   out.push('', `What this means for you: ${d.impact.map((i) => i.text.text).join(' ')}`, '');
   if (d.careNote) out.push(d.careNote.text, '');
   for (const t of timing) if (t.domain === d.domain) when(out, t);

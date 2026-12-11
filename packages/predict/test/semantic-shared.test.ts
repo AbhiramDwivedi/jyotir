@@ -24,6 +24,10 @@
  * orb, so Bhadra is no longer found; in some synthetic-a-window segments the Shadbala of the
  * forming grahas of Hamsa falls below its minimum, so 15 of the 26 segments that read PER-99 read
  * PER-03 (the yoga that made the row mixed is gone), and Bhadra leaves the window's fired ids.
+ * Moved on purpose since: the -96 lean rows (marriage@0.4.0-draft, personality@0.5.0-draft, spec
+ * v0.5.0-draft). Where the house and its lord are one-sided and only K, N or Y dissents, MAR-99 and
+ * PER-99 become MAR-96, MAR-96c or PER-96c (14 runs on nehru, tagore, synthetic-a and
+ * synthetic-a-window); inputs and family verdicts are unchanged.
  *
  * V3/semantic/counting/no-role-to-bhava-1 (section 2.2 item 2): a graha with no lord or karaka
  * role in the domain is stated by the bhava input, and the karaka input's reading of the same
@@ -79,7 +83,7 @@ function runs(e: DomainEvaluation): string[] {
 const BASELINE: Readonly<Record<string, { marriage: string[]; personality: string[] }>> = {
   nehru: {
     marriage: [
-      '1x MAR-99 mixed | B=n L=c K=f N=c | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '1x MAR-96c leans-challenging | B=n L=c K=f N=c | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
     ],
     personality: [
       '1x PER-02 favourable | B=n L=f K=n Y=f | bhava/lagna=n:0/1 bhavesh/lagna=f:2/0 karaka/lagna=n:0/1 yoga/lagna=f:1/0',
@@ -103,7 +107,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
   },
   tagore: {
     marriage: [
-      '1x MAR-99 mixed | B=n L=c K=c N=m | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=c:1/0 bhava/D9=f:1/0 bhavesh/D9=c:1/0 karaka/D9=f:1/0',
+      '1x MAR-96c leans-challenging | B=n L=c K=c N=m | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=c:1/0 bhava/D9=f:1/0 bhavesh/D9=c:1/0 karaka/D9=f:1/0',
     ],
     personality: [
       '1x PER-99 mixed | B=c L=f K=f Y=n | bhava/lagna=c:1/1 bhavesh/lagna=f:2/0 karaka/lagna=f:1/0 yoga/lagna=n:0/1',
@@ -122,7 +126,7 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
       '1x MAR-02 favourable | B=f L=f K=f N=m | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=m:2/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
-      '1x PER-99 mixed | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '1x PER-96c leans-challenging | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
     ],
   },
   'synthetic-b': {
@@ -147,27 +151,27 @@ const BASELINE: Readonly<Record<string, { marriage: string[]; personality: strin
   },
   'synthetic-a-window': {
     marriage: [
-      '4x MAR-99 mixed | B=f L=n K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '2x MAR-99 mixed | B=f L=n K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '2x MAR-99 mixed | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '4x MAR-96 leans-favourable | B=f L=n K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '2x MAR-96 leans-favourable | B=f L=n K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=n:0/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '2x MAR-96 leans-favourable | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
       '3x MAR-02 favourable | B=f L=f K=f N=n | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
       '3x MAR-02 favourable | B=f L=f K=f N=m | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=m:2/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
-      '3x MAR-99 mixed | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
+      '3x MAR-96 leans-favourable | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
       '2x MAR-02 favourable | B=f L=f K=f N=n | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
       '5x MAR-02 favourable | B=f L=f K=f N=m | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=m:2/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
       '3x MAR-02 favourable | B=f L=f K=f N=n | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
-      '3x MAR-99 mixed | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '2x MAR-99 mixed | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:2/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '6x MAR-99 mixed | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '3x MAR-99 mixed | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '3x MAR-99 mixed | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
-      '2x MAR-99 mixed | B=c L=c K=f N=n | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
+      '3x MAR-96 leans-favourable | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '2x MAR-96 leans-favourable | B=f L=f K=f N=c | bhava/lagna=f:2/0 bhavesh/lagna=f:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:2/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '6x MAR-96c leans-challenging | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '3x MAR-96c leans-challenging | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=c:1/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '3x MAR-96c leans-challenging | B=c L=c K=f N=c | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=c:1/0 karaka/D9=n:0/0',
+      '2x MAR-96c leans-challenging | B=c L=c K=f N=n | bhava/lagna=c:1/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=n:0/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
       '2x MAR-99 mixed | B=f L=c K=f N=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=f:1/0 bhava/moon=f:1/0 bhavesh/moon=n:0/0 karaka/moon=n:0/0 bhava/D9=n:0/0 bhavesh/D9=n:0/0 karaka/D9=n:0/0',
     ],
     personality: [
       '6x PER-99 mixed | B=c L=m K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=f:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
       '15x PER-03 challenging | B=c L=c K=n Y=n | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=n:0/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
-      '11x PER-99 mixed | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
+      '11x PER-96c leans-challenging | B=c L=c K=n Y=f | bhava/lagna=c:2/1 bhavesh/lagna=c:3/0 karaka/lagna=n:0/0 yoga/lagna=f:1/1 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:0/0',
       '14x PER-99 mixed | B=n L=m K=n Y=c | bhava/lagna=n:0/1 bhavesh/lagna=f:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=c:1/0',
       '2x PER-03 challenging | B=n L=c K=n Y=n | bhava/lagna=n:0/0 bhavesh/lagna=c:1/0 karaka/lagna=n:0/0 yoga/lagna=n:1/0 bhava/moon=n:0/0 bhavesh/moon=c:1/0 karaka/moon=n:0/0 yoga/moon=n:1/0',
     ],
@@ -377,12 +381,15 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   },
 };
 
+// The pin covers the nine M3 review charts; later review charts (gorakhpur-1982) are not pinned.
+const M3_CHARTS = REVIEW_CHARTS.filter((c) => c.id !== 'gorakhpur-1982');
+
 describe('V3/semantic/counting/marriage-personality-pin-1 (section 2.2, OQ-DT-20 closed)', () => {
   it('pins all nine M3 review charts', () => {
-    expect(REVIEW_CHARTS).toHaveLength(9);
-    expect(REVIEW_CHARTS.map((c) => c.id).sort()).toEqual(Object.keys(BASELINE).sort());
+    expect(M3_CHARTS).toHaveLength(9);
+    expect(M3_CHARTS.map((c) => c.id).sort()).toEqual(Object.keys(BASELINE).sort());
   });
-  it.each(REVIEW_CHARTS.map((c) => c.id))(
+  it.each(M3_CHARTS.map((c) => c.id))(
     '%s: marriage and personality rows and family verdicts as pinned',
     (id) => {
       const want = BASELINE[id];
@@ -395,7 +402,7 @@ describe('V3/semantic/counting/marriage-personality-pin-1 (section 2.2, OQ-DT-20
       }
     },
   );
-  it.each(REVIEW_CHARTS.map((c) => c.id))('%s: fired rule ids per family and frame', (id) => {
+  it.each(M3_CHARTS.map((c) => c.id))('%s: fired rule ids per family and frame', (id) => {
     const got: Record<string, string[]> = {};
     for (const spec of [MARRIAGE, PERSONALITY]) {
       const r = evaluateDomain(spec, RULES, reviewFacts(id));
