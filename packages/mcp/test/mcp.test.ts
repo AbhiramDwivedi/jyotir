@@ -136,7 +136,13 @@ describe('tools', () => {
     const ot = o.content[0]?.text ?? '';
     expect(ot).toContain('## Personality and temperament');
     expect(ot).toContain('## Marriage');
-    expect(ot.length).toBeLessThan(15_000);
+    // The "In your chart" and "Period now" lines add about 1.5k characters across seven topics.
+    expect(ot.length).toBeLessThan(20_000);
+    // Each topic keeps the placements and period behind it, and its plain summary.
+    const career = ot.split('## ').find((x) => x.startsWith('Career')) ?? '';
+    expect(career).toContain('In your chart:');
+    expect(career).toContain('Period now:');
+    expect(career).toContain('What this means for you');
     const m = await call('chart_reading', { ...MUMBAI, topic: 'marriage', gender: 'male' });
     const mt = m.content[0]?.text ?? '';
     expect(mt).toContain('## Marriage');
