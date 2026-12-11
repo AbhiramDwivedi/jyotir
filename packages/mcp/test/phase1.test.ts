@@ -151,13 +151,15 @@ describe('births today and tomorrow', () => {
     const reading = await run('chart_reading', { ...b, topic: 'career', trace: 'none' });
     expect(reading.isError, reading.text).toBe(false);
     const chart = await run('birth_chart', { ...b, trace: 'none' });
-    expect(chart.text).toContain(`running on ${b.date} (at the birth moment)`);
+    expect(chart.text).toMatch(
+      new RegExp(`running on ${b.date} \\([A-Za-z_/]+, at the birth moment\\)`),
+    );
   });
 
   it('reads a birth earlier on the as_of date at the birth moment too', async () => {
     const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-15', trace: 'none' });
     expect(r.isError).toBe(false);
-    expect(r.text).toContain('running on 1982-09-15 (at the birth moment)');
+    expect(r.text).toContain('running on 1982-09-15 (Asia/Kolkata, at the birth moment)');
   });
 
   it("defaults as_of to today in the birth place's zone", async () => {
@@ -259,6 +261,13 @@ describe('review on PR #5: conventions note in every tool', () => {
     expect(prose(r.text)).toContain(NOTE);
   });
 
+  it('puts the transits note under the heading, as the other tools do', async () => {
+    const r = await run('transits', KP);
+    const lines = prose(r.text).split('\n');
+    expect(lines[0]).toMatch(/^# Transits/);
+    expect(lines[1]).toContain(NOTE);
+  });
+
   it('match_charts carries the note for a non-default choice', async () => {
     const r = await run('match_charts', { groom: KP, bride: GORAKHPUR, ayanamsa: 'krishnamurti' });
     expect(r.isError).toBe(false);
@@ -294,7 +303,14 @@ describe('review on PR #5: conventions note in every tool', () => {
     const kp = { ayanamsa: 'krishnamurti', node: 'mean', defaults: false, note: NOTE };
     const lahiri = { ayanamsa: 'lahiri', node: 'mean', defaults: true };
     const bc = await run('birth_chart', KP);
-    expect(bc.trace?.conventions).toMatchObject(kp);
+    // birth_chart's trace keeps its own conventions block (nodes, not node), plus the flags.
+    expect(bc.trace?.conventions).toMatchObject({
+      ayanamsa: 'krishnamurti',
+      nodes: 'mean',
+      defaults: false,
+      note: NOTE,
+    });
+    expect(bc.trace?.conventions).not.toHaveProperty('node');
     const cr = await run('chart_reading', { ...KP, topic: 'career' });
     expect((cr.trace as unknown as { conventionsUsed: unknown }).conventionsUsed).toEqual(kp);
     const yg = await run('yogas', KP);
@@ -369,7 +385,7 @@ describe('review on PR #5: as_of printed with its zone', () => {
 
   it('keeps the birth-moment marker in front of the zone', async () => {
     const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-15', trace: 'none' });
-    expect(r.text).toContain('running on 1982-09-15 (at the birth moment) (Asia/Kolkata):');
+    expect(r.text).toContain('running on 1982-09-15 (Asia/Kolkata, at the birth moment):');
   });
 
   it("tells callers to pass the person's own date when they say today", async () => {

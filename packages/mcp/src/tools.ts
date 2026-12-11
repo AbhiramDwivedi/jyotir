@@ -169,15 +169,24 @@ function readingTrace(
   };
 }
 
-/** The as_of date a reply is read for, marked when the periods are read at the birth moment. */
 /** The conventions note as its own line with a blank line after, or nothing for the defaults. */
 const conventionLine = (...facts: readonly FullFacts[]): string => {
   const n = conventionsNote(...facts);
   return n === undefined ? '' : `${n}\n`;
 };
 
-const asOfLabel = (b: ResolvedBirth): string =>
-  b.readAtBirth === true ? `${b.asOfDate} (at the birth moment)` : b.asOfDate;
+/**
+ * The as_of date a reply is read for, with the zone it is read in, marked when the periods are
+ * read at the birth moment: "2026-12-12 (Asia/Kolkata, at the birth moment)".
+ */
+const asOfLabel = (b: ResolvedBirth, facts: FullFacts): string =>
+  `${b.asOfDate} (${zoneLabel(b.input.place.tz, facts.resolved.offsetSec)}${b.readAtBirth === true ? ', at the birth moment' : ''})`;
+
+/** Whether a chart used the defaults, and the note when it did not, for birth_chart's trace. */
+function conventionsFlags(facts: FullFacts): { defaults: boolean; note?: string } {
+  const { defaults, note } = conventionsTrace(facts.provenance);
+  return { defaults, ...(note === undefined ? {} : { note }) };
+}
 
 const header = (b: ResolvedBirth, facts: FullFacts): Parameters<typeof chartText>[1] => ({
   placeLabel: b.placeLabel,
@@ -189,7 +198,7 @@ const header = (b: ResolvedBirth, facts: FullFacts): Parameters<typeof chartText
       : b.input.timeAccuracy === 'window'
         ? `${b.input.localTime} ± ${String(b.input.plusMinusMin)} min`
         : b.input.localTime,
-  asOf: `${asOfLabel(b)} (${zoneLabel(b.input.place.tz, facts.resolved.offsetSec)})`,
+  asOf: asOfLabel(b, facts),
   notes: b.notes,
   tz: b.input.place.tz,
 });
@@ -328,7 +337,8 @@ export const TOOLS: readonly ToolDef[] = [
           ? undefined
           : {
               ...c,
-              conventions: { ...c.conventions, ...conventionsTrace(facts.provenance) },
+              // c.conventions already names the ayanamsa and nodes; add only defaults and note.
+              conventions: { ...c.conventions, ...conventionsFlags(facts) },
               sensitivity:
                 mode === 'full'
                   ? c.sensitivity
@@ -382,7 +392,7 @@ export const TOOLS: readonly ToolDef[] = [
         .join('\n')
         .trim();
       const read = birth.notes.length > 0 ? `Input read as: ${birth.notes.join('; ')}.\n` : '';
-      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${asOfLabel(birth)} (${zoneLabel(birth.input.place.tz, facts.resolved.offsetSec)}).\n${read}${conventionLine(facts)}\n`;
+      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${asOfLabel(birth, facts)}.\n${read}${conventionLine(facts)}\n`;
       const rt = readingTrace(facts, topic, birth.asOfDate, mode);
       const trace = rt && {
         conventionsUsed: conventionsTrace(facts.provenance),
@@ -469,8 +479,10 @@ export const TOOLS: readonly ToolDef[] = [
         tz: z,
         offsetSec: off,
       });
-      // transits has no trace argument: its trace holds only the conventions used.
-      return traced(note === undefined ? body : `${body}\n\n${note}`, {
+      // The note goes under the heading, where the other tools put it. transits has no trace
+      // argument: its trace holds only the conventions used.
+      const [heading, ...rest] = body.split('\n');
+      return traced(note === undefined ? body : [heading, note, ...rest].join('\n'), {
         conventions: conventionsTrace(facts.provenance),
       });
     },
