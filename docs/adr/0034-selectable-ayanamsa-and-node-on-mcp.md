@@ -1,6 +1,6 @@
 # ADR 0034: Lahiri and the mean node stay the defaults, selectable on MCP
 
-Status: Proposed
+Status: Accepted
 
 ## Context
 
