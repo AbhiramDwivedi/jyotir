@@ -16,6 +16,8 @@ export function holds<S extends string>(c: Condition<S>, ctx: TableContext<S>): 
     }
     case 'and':
       return c.all.every((x) => holds(x, ctx));
+    case 'or':
+      return c.any.some((x) => holds(x, ctx));
   }
 }
 

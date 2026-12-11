@@ -116,18 +116,26 @@ const gist = (s: string): string =>
   `${s.split(': ')[0] ?? ''}: ${/\. (A [^:.]+):/.exec(s)?.[1] ?? /^[^:]+: ([^.]+)\./.exec(s)?.[1] ?? ''}`;
 
 describe('R2 headline: the state in plain words', () => {
-  it('every domain has a plain headline, one per state', () => {
-    const byState = new Map<string, string>();
+  it('every domain has a plain headline of its own, one per state', () => {
+    // Each topic words its headline for itself (the user, 2026-12-11: "Give each topic its own
+    // heading ... Stop repeating one heading across topics"), still with no planet and no jargon.
+    const byDomainState = new Map<string, string>();
     for (const r of ALL)
       for (const d of r.domains) {
         expect(impactProblems(d.headline.text), d.headline.text).toEqual([]);
         expect(planetNameProblems(d.headline.text), d.headline.text).toEqual([]);
-        const prior = byState.get(d.state);
+        const key = `${d.domain}:${d.state}`;
+        const prior = byDomainState.get(key);
         if (prior) expect(d.headline.text).toBe(prior);
-        byState.set(d.state, d.headline.text);
+        byDomainState.set(key, d.headline.text);
       }
-    expect(byState.get('mixed')).toBe('Good and hard times mixed');
-    expect(new Set(byState.values()).size).toBe(byState.size);
+    expect(byDomainState.get('marriage:mixed')).toBe('Married life has its good and hard times');
+    // no two domains share a headline, and no two states of one domain do (the states that read
+    // nothing, no indication and too little to judge, keep one wording everywhere)
+    const read = [...byDomainState]
+      .filter(([k]) => !/:(no-indication|insufficient)$/.test(k))
+      .map(([, v]) => v);
+    expect(new Set(read).size).toBe(read.length);
   });
 });
 
@@ -1018,8 +1026,14 @@ describe('R2 renderReportText: impact first, technical text after the chevron', 
         ...t.when.map((w) => w.text.text),
       ]);
       for (const n of now) expect(nowProblems(n), n).toEqual([]);
+      // "In your chart" and "Period now" name the placements, yogas and periods on purpose,
+      // with their verses (grounds.ts); the rest of the plain layer stays free of them.
+      const grounds = r.domains.flatMap((d) => [
+        ...(d.grounds ? [d.grounds.text] : []),
+        ...(d.driver ? [d.driver.text] : []),
+      ]);
       for (const part of beforeChevrons(renderReportText(r))) {
-        const body = [...labels, ...now].reduce(
+        const body = [...labels, ...now, ...grounds].reduce(
           (s, l) => s.split(l).join(''),
           part.split('\n').slice(1).join('\n'),
         );

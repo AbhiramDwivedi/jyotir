@@ -53,6 +53,8 @@ import { catalog, glossary, render, renderImpact, termUses } from './content.js'
 import { familyLineOrder } from './order.js';
 import type { PravasaReport } from './pravasa.js';
 import { pravasaReport } from './pravasa.js';
+import { domainDriver, domainGrounds } from './grounds.js';
+import { yogaReport } from '../yogas/index.js';
 
 export type ReportFacts = FactsSource &
   Pick<Facts, 'dasha' | 'provenance'> &
@@ -152,6 +154,13 @@ export interface DomainReport extends DomainVerdict {
    * set when the spec asks for it (health: tendencies, what the reader can do, see a doctor).
    */
   readonly careNote?: Text;
+  /**
+   * The placements the verdict rests on, named in the chart's own terms ("In your chart: the
+   * Moon rules your 10th house ..."), with the yogas that bear on the domain (grounds.ts).
+   */
+  readonly grounds?: Text;
+  /** The mahadasha and antardasha running at asOf and how their rulers tie to the domain. */
+  readonly driver?: Text;
   readonly families: readonly FamilyReport[];
 }
 
@@ -2601,6 +2610,8 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
   };
   add(d.timeSensitive);
   d.timeSensitiveInputs?.forEach(add);
+  add(d.grounds);
+  add(d.driver);
   add(d.summary);
   add(d.mergeNote);
   add(d.timeNeeded);
@@ -2621,6 +2632,8 @@ function glossDomain(locale: ContentLocale, d: DomainReport): DomainReport {
     ...(d.mergeNote ? { mergeNote: at(d.mergeNote) } : {}),
     ...(d.timeNeeded ? { timeNeeded: at(d.timeNeeded) } : {}),
     ...(d.careNote ? { careNote: at(d.careNote) } : {}),
+    ...(d.grounds ? { grounds: at(d.grounds) } : {}),
+    ...(d.driver ? { driver: at(d.driver) } : {}),
     families: d.families.map((f) => ({
       ...f,
       lines: f.lines.map((l) => ({ ...l, text: at(l.text) })),
@@ -2703,6 +2716,8 @@ function usedGlossary(
     [
       x.timeSensitive,
       ...(x.timeSensitiveInputs ?? []),
+      x.grounds,
+      x.driver,
       x.summary,
       x.mergeNote,
       x.timeNeeded,
@@ -2773,6 +2788,16 @@ export function buildReport(
     if (s.timing) timings.push({ spec: s.timing, lines: periodLines(facts, s.timing) });
   for (const t of timings) diagnostics.push(...t.lines.diagnostics);
   const known = new Set(rules.map((r) => `${r.id}@${String(r.version)}`));
+  // The chart behind each verdict (grounds.ts), read at the stated birth time.
+  const statedView = factsView(snapshotAt(facts, statedMs));
+  const yogasFound = (() => {
+    const y = yogaReport(facts);
+    return y.ok ? y.value.found : [];
+  })();
+  const groundsOf = (spec: DomainSpec): { grounds: Text } | undefined => {
+    const g = domainGrounds(cat, spec, statedView, yogasFound);
+    return g ? { grounds: g } : undefined;
+  };
   const domains: DomainReport[] = [];
   for (const spec of DOMAIN_SPECS) {
     const r = evaluateDomain(spec, rules, facts);
@@ -2825,7 +2850,7 @@ export function buildReport(
         ),
       }),
       stateLabel: render(cat, 'label.state', { state: stateKey(v.state) }),
-      headline: render(cat, 'label.headline', { state: stateKey(v.state) }),
+      headline: render(cat, `label.headline.${spec.domain}`, { state: stateKey(v.state) }),
       impact: domainImpact(cat, v.decisionRow, families, gender, readFamilies(spec)),
       ...(altStates.length > 0
         ? {
@@ -2843,6 +2868,7 @@ export function buildReport(
         ? { mergeNote: render(cat, 'label.mergeNote') }
         : {}),
       ...(spec.report.careNote ? { careNote: render(cat, `label.careNote.${spec.domain}`) } : {}),
+      ...(groundsOf(spec) ?? {}),
       families,
     });
   }
@@ -2881,7 +2907,34 @@ export function buildReport(
       ),
     )
     .map((t) => glossTiming(contentLocale, t));
-  const glossedDomains = finishLines(cat, domains).map((d) => glossDomain(contentLocale, d));
+  const periodEnd = (p: Period): string => {
+    const exact = p.end.earliest === p.end.latest && p.start.earliest === p.start.latest;
+    const e = zonedYmd(Date.parse(p.end.latest), {
+      asOfMs,
+      offsetSec: facts.resolved.offsetSec,
+      tz: options.zone,
+    });
+    return exact ? `${String(e.d)} ${MONTH_ABBR[e.mo] ?? ''} ${String(e.y)}` : String(e.y);
+  };
+  const withDriver = (d: DomainReport): DomainReport => {
+    const spec = DOMAIN_SPECS.find((s) => s.domain === d.domain);
+    const now = timingReports.find((t) => t.domain === d.domain)?.now;
+    const driver =
+      spec &&
+      domainDriver(
+        cat,
+        spec,
+        statedView,
+        yogasFound,
+        running,
+        periodEnd,
+        now && !now.neutral ? now.direction : undefined,
+      );
+    return driver ? { ...d, driver } : d;
+  };
+  const glossedDomains = finishLines(cat, domains)
+    .map(withDriver)
+    .map((d) => glossDomain(contentLocale, d));
   const whenDates: WhenDates = {
     asOfMs,
     offsetSec: facts.resolved.offsetSec,

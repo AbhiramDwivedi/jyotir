@@ -146,9 +146,9 @@ function outcome(r: Rule, f: FactsSource, frame: Frame): unknown {
 }
 
 describe('V3/semantic/twins/equivalence-1', () => {
-  it('the chart set is the 9 review charts and the 65 health charts', () => {
-    expect(REVIEW_CHARTS).toHaveLength(9);
-    expect(CHARTS).toHaveLength(9 + 65);
+  it('the chart set is the 10 review charts and the 65 health charts', () => {
+    expect(REVIEW_CHARTS).toHaveLength(10);
+    expect(CHARTS).toHaveLength(10 + 65);
   });
 
   it('every rule whose id matches a rule of the domain it copies is a registered twin', () => {

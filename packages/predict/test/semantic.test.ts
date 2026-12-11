@@ -90,7 +90,7 @@ describe('V3/semantic/marriage/vargottama-1 (section 6.4)', () => {
     });
     expect(e().verdict.decisionRow).toBe('MAR-02');
     expect(e().verdict.state).toBe('favourable');
-    expect(e().verdict.tableVersion).toBe('marriage@0.3.0-draft');
+    expect(e().verdict.tableVersion).toBe('marriage@0.4.0-draft');
     expect(e().verdict.certainty).toBe('stable');
   });
   it('family verdicts as in the worked example', () => {

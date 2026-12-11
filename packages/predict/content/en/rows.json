@@ -45,6 +45,20 @@
       "sourceRefs": ["row:MAR-05", "verse:BPHS 11.14", "verse:BPHS 11.15"]
     },
     {
+      "id": "row.MAR-96",
+      "text": "Your chart leans favourably on marriage. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges a house first by what joins it and by its lord (BPHS 11.14). The findings below give the reasons.",
+      "impact": "Overall, married life is likely to go fairly well, and the point that needs care only tempers it. This is a mild pointer only. Give that one point some patience.",
+      "status": "draft",
+      "sourceRefs": ["row:MAR-96", "verse:BPHS 11.14"]
+    },
+    {
+      "id": "row.MAR-96c",
+      "text": "Your chart leans towards strain on marriage. {clauses}. The house and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges a house first by what joins it and by its lord (BPHS 11.14). The findings below give the reasons.",
+      "impact": "Overall, married life may need some care, though the good point above eases it. This is a mild pointer only. Hold on to what is good between you in the harder times.",
+      "status": "draft",
+      "sourceRefs": ["row:MAR-96c", "verse:BPHS 11.14"]
+    },
+    {
       "id": "row.MAR-97",
       "text": "None of the classical indicators read here (the seventh house, its lord and Venus, in the birth chart and the navamsa) points either way for marriage in your chart, so this reading gives no lean. That is not a poor sign. It means married life is shaped more by the periods you pass through, and by your own choices, than by a marked indication at birth. The periods below show when matters of marriage are most active, and each is read on its own merits.",
       "impact": "Your chart does not push married life either way, and that is not a bad thing for you or for a partner. How partnership goes rests more on the times you pass through, and on the choices you both make, than on anything fixed at birth. The time of life you are in makes more difference here, so each time is worth looking at on its own. In a chart like this, the goodwill you bring and ordinary kindness, kept up day after day, carry real weight in your married life.",
@@ -99,6 +113,20 @@
       "impact": "Overall, your energy and confidence may need regular looking after. This is a fairly clear pointer, not a fixed outcome. Good sleep, set mealtimes and daily movement often make a real difference.",
       "status": "draft",
       "sourceRefs": ["row:PER-03", "verse:BPHS 12.1", "verse:BPHS 12.2", "verse:BPHS 12.3"]
+    },
+    {
+      "id": "row.PER-96",
+      "text": "Your lagna leans favourably on the whole. {clauses}. The lagna and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges the lagna first by its lord (BPHS 12.1). The findings below give the reasons.",
+      "impact": "Overall, your strong side is the one people are likely to notice most, and the weaker point only tempers it. This is a mild pointer only.",
+      "status": "draft",
+      "sourceRefs": ["row:PER-96", "verse:BPHS 12.1"]
+    },
+    {
+      "id": "row.PER-96c",
+      "text": "Your lagna leans towards strain on the whole. {clauses}. The lagna and its lord lead here, so the weaker point tempers the reading rather than turning it. Parashara judges the lagna first by its lord (BPHS 12.1). The findings below give the reasons.",
+      "impact": "Overall, one side of your temperament may need looking after, though the good point above softens it. This is a mild pointer only. Building on that good point helps.",
+      "status": "draft",
+      "sourceRefs": ["row:PER-96c", "verse:BPHS 12.1"]
     },
     {
       "id": "row.PER-97",

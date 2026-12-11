@@ -71,7 +71,14 @@ describe('Readings (Nehru, 1889-11-14 23:30 LMT)', () => {
     );
     for (const card of [marriage, personality]) {
       const v = within(card).getByTestId('verdict');
-      expect(['Favourable', 'Mixed', 'Challenging', 'Not enough data']).toContain(v.textContent);
+      expect([
+        'Favourable',
+        'Leans favourable',
+        'Mixed',
+        'Leans challenging',
+        'Challenging',
+        'Not enough data',
+      ]).toContain(v.textContent);
       // neutral tokens, never alarm colours
       expect(v.className).not.toMatch(/red|green|destructive/);
       expect(v.querySelector('svg[aria-hidden="true"]')).not.toBeNull();
