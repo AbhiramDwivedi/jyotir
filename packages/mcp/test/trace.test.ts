@@ -66,6 +66,12 @@ async function run(
   return { text, ...(trace ? { trace } : {}), ...(r.isError ? { isError: true } : {}) };
 }
 
+interface Amb {
+  lagna: { ambiguous: { sign: boolean; nakshatra: boolean; navamsa: boolean } };
+  grahas: { graha: string; ambiguous: Record<string, boolean> }[];
+}
+const r = (t?: Trace): Amb => t as unknown as Amb;
+
 /** The JSON block at the end of the text, for clients that pass only text to the model. */
 function traceInText(text: string): Trace | undefined {
   const m = /## Reasoning trace \(jyotir-trace@1\)\n```json\n(.*)\n```$/s.exec(text);
@@ -134,6 +140,55 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     expect(without.trace).toBeUndefined();
     expect(without.text).not.toContain('Reasoning trace');
     expect(withIt.text.startsWith(without.text)).toBe(true);
+  });
+
+  it('warns about the points this birth time leaves close to an edge', async () => {
+    const { text, trace } = await run('birth_chart', GORAKHPUR);
+    const codes = (trace?.warnings as { code: string; ambiguous: boolean }[]).map((w) => w.code);
+    // Lagna 15 minutes from Scorpio, navamsa lagna a tenth of a minute from Taurus, and the Moon
+    // at 27.9 degrees Cancer, in the last pada before the Cancer-Leo junction.
+    expect(codes).toEqual(['lagna-near-sign-edge', 'navamsa-lagna-near-edge', 'moon-gandanta']);
+    expect(text).toContain('Birth-time checks');
+    expect(text).toMatch(/Lagna sign: Libra, becomes Scorpio if born 15\.4 minutes later/);
+    expect(text).toMatch(/Moon is in gandanta/);
+    // An exact time leaves nothing ambiguous.
+    const s = r(trace);
+    expect(s.lagna.ambiguous).toEqual({ sign: false, nakshatra: false, navamsa: false });
+    for (const g of s.grahas) expect(Object.values(g.ambiguous).some(Boolean)).toBe(false);
+    for (const w of trace?.warnings as { ambiguous: boolean }[]) expect(w.ambiguous).toBe(false);
+  });
+
+  it('flags each field the given time window crosses, and only those', async () => {
+    const approx = { ...GORAKHPUR, time_accuracy: 'approximate', time_plus_minus_minutes: 30 };
+    const res = await callTool('birth_chart', approx, deps);
+    const trace = (res.structuredContent as { trace: Trace }).trace;
+    const s = r(trace);
+    // 10:10 plus or minus 30 minutes reaches 10:26, where the Lagna turns Scorpio.
+    expect(s.lagna.ambiguous.sign).toBe(true);
+    expect(s.lagna.ambiguous.navamsa).toBe(true);
+    const moon = s.grahas.find((g) => g.graha === 'Moon');
+    expect(moon?.ambiguous.sign).toBe(false);
+    expect(moon?.ambiguous.house).toBe(true);
+    const changes = (trace.birthTime as { changes: { kind: string; to: string }[] }).changes;
+    expect(changes).toContainEqual(
+      expect.objectContaining({ kind: 'lagna-sign', to: 'Scorpio' }) as unknown,
+    );
+    const codes = (trace.warnings as { code: string }[]).map((w) => w.code);
+    expect(codes).toContain('window-crosses-boundary');
+    // The same flags reach structuredContent outside the trace, for clients that read only that.
+    const lagna = (res.structuredContent as { lagna: { ambiguous: { sign: boolean } } }).lagna;
+    expect(lagna.ambiguous.sign).toBe(true);
+  });
+
+  it('drops the review banner from readings and says what a reading is as data', async () => {
+    const { text, trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'overview' });
+    expect(text).not.toContain('Draft: not yet reviewed');
+    expect(trace?.reading).toEqual({
+      basis: 'classical texts',
+      kind: 'tendencies, not certainties',
+      reviewed: false,
+    });
+    for (const o of trace?.overview as { ambiguous: boolean }[]) expect(o.ambiguous).toBe(false);
   });
 
   it('turns away a trace value it does not know', async () => {
