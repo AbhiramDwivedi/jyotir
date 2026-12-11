@@ -62,7 +62,7 @@ async function run(
 ): Promise<{ text: string; trace?: Trace; isError?: boolean }> {
   const r = await callTool(name, args, deps);
   const text = r.content[0]?.text ?? '';
-  const trace = (r.structuredContent as { trace?: Trace } | undefined)?.trace;
+  const trace = traceInText(text);
   return { text, ...(trace ? { trace } : {}), ...(r.isError ? { isError: true } : {}) };
 }
 
@@ -122,38 +122,27 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     expect(await at('10:26')).toBe('Scorpio');
   });
 
-  it('puts the same trace in the text and in structuredContent', async () => {
+  it('sends each reply once, as one text block with no structuredContent', async () => {
+    // Claude shows the model only structuredContent when it is present and ChatGPT shows both,
+    // so a reply with both would reach one model without its prose and the other twice.
     for (const [name, args] of [
       ['birth_chart', GORAKHPUR],
-      ['chart_reading', { ...GORAKHPUR, topic: 'overview' }],
-      ['yogas', GORAKHPUR],
-    ] as const) {
-      const { text, trace } = await run(name, args);
-      expect(trace).toBeDefined();
-      expect(traceInText(text)).toEqual(trace);
-    }
-  });
-
-  it('carries the prose in structuredContent for clients that show the model only that', async () => {
-    for (const [name, args] of [
-      ['birth_chart', GORAKHPUR],
+      ['birth_chart', { ...GORAKHPUR, trace: 'none' }],
       ['chart_reading', { ...GORAKHPUR, topic: 'overview' }],
       ['chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'none' }],
-      ['birth_chart', { ...GORAKHPUR, trace: 'none' }],
+      ['yogas', GORAKHPUR],
     ] as const) {
       const r = await callTool(name, args, deps);
-      const full = r.content[0]?.text ?? '';
-      const s = r.structuredContent as { text?: string } | undefined;
-      if (s === undefined) continue; // text only: nothing to show instead of it
-      expect(Object.keys(s)[0]).toBe('text');
-      expect(full.startsWith(s.text ?? '\u0000')).toBe(true);
-      expect(s.text).not.toContain('## Reasoning trace');
+      expect(r).not.toHaveProperty('structuredContent');
+      expect(r.content).toHaveLength(1);
+      const t = r.content[0]?.text ?? '';
+      expect(t.split('## Reasoning trace').length).toBeLessThanOrEqual(2);
     }
-    const o = await callTool('chart_reading', { ...GORAKHPUR, topic: 'overview' }, deps);
-    const ot = (o.structuredContent as { text: string }).text;
-    expect(ot).toContain('In your chart:');
-    expect(ot).toContain('Period now:');
-    expect(ot).toContain('What this means for you');
+    const { text, trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'overview' });
+    expect(trace?.schema).toBe('jyotir-trace@1');
+    expect(text).toContain('In your chart:');
+    expect(text).toContain('Period now:');
+    expect(text).toContain('What this means for you');
   });
 
   it('leaves the prose before the trace unchanged', async () => {
@@ -183,7 +172,7 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   it('flags each field the given time window crosses, and only those', async () => {
     const approx = { ...GORAKHPUR, time_accuracy: 'approximate', time_plus_minus_minutes: 30 };
     const res = await callTool('birth_chart', approx, deps);
-    const trace = (res.structuredContent as { trace: Trace }).trace;
+    const trace = traceInText(res.content[0]?.text ?? '') as Trace;
     const s = r(trace);
     // 10:10 plus or minus 30 minutes reaches 10:26, where the Lagna turns Scorpio.
     expect(s.lagna.ambiguous.sign).toBe(true);
@@ -197,9 +186,6 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     );
     const codes = (trace.warnings as { code: string }[]).map((w) => w.code);
     expect(codes).toContain('window-crosses-boundary');
-    // The same flags reach structuredContent outside the trace, for clients that read only that.
-    const lagna = (res.structuredContent as { lagna: { ambiguous: { sign: boolean } } }).lagna;
-    expect(lagna.ambiguous.sign).toBe(true);
   });
 
   it('drops the review banner from readings and says what a reading is as data', async () => {

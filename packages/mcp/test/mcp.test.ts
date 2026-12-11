@@ -47,6 +47,10 @@ interface CallResult {
   isError?: boolean;
   structuredContent?: Record<string, unknown>;
 }
+
+/** The trace JSON at the end of a reply's text. */
+const traceOf = (t: string): Record<string, unknown> =>
+  JSON.parse(/```json\n(.*)\n```$/s.exec(t)?.[1] ?? '{}') as Record<string, unknown>;
 const call = async (name: string, args: unknown, o?: McpOptions): Promise<CallResult> =>
   (await rpc('tools/call', { name, arguments: args }, o)) as CallResult;
 
@@ -111,9 +115,9 @@ describe('tools', () => {
     expect(t).toContain('Moon sign (rashi): Sagittarius');
     expect(t).toContain('Rahu mahadasha / Sun antardasha / Saturn pratyantardasha');
     expect(t).toContain('Mumbai, Maharashtra, IN');
-    expect(r.structuredContent?.lagna).toEqual({
+    expect(r.structuredContent).toBeUndefined();
+    expect(traceOf(t).lagna).toMatchObject({
       sign: 'Cancer',
-      degree: expect.any(Number) as number,
       ambiguous: { sign: false, nakshatra: false, navamsa: false },
     });
   });
