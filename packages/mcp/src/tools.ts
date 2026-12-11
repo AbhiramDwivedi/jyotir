@@ -203,13 +203,21 @@ export function reportSections(full: string): {
   };
 }
 
-/** Overview: each section's headline and its "What this means for you" paragraph only. */
+/** The lines under a heading that name the placements and the running period behind it. */
+const GROUNDS = /^(In your chart|Period now):/;
+
+/**
+ * Overview: each section's headline, its "In your chart" and "Period now" lines, and its
+ * "What this means for you" paragraph only.
+ */
 function overview(sections: { heading: string; body: string }[]): string {
   const out: string[] = [];
   for (const s of sections) {
     if (s.heading.startsWith('Your placements')) continue;
-    const firstPara = s.body.split('\n\n')[0] ?? '';
-    out.push(`## ${s.heading}`, firstPara, '');
+    const paras = s.body.split('\n\n');
+    const first = paras[0] ?? '';
+    const grounded = first.split('\n').some((l) => GROUNDS.test(l));
+    out.push(`## ${s.heading}`, ...(grounded ? [first, '', paras[1] ?? ''] : [first]), '');
   }
   out.push(
     'Where a summary mentions dates, they come with that topic: call chart_reading with the topic for its periods and the classical reasons behind each finding.',
