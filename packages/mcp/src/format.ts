@@ -82,9 +82,15 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
   const day = dayIn({ tz: h.tz, offsetSec: off });
   const offTxt = `UTC${off < 0 ? '-' : '+'}${String(Math.floor(Math.abs(off) / 3600)).padStart(2, '0')}:${String(Math.floor((Math.abs(off) % 3600) / 60)).padStart(2, '0')}`;
   out.push('# Vedic birth chart (Jyotir engine)');
+  const ay = f.provenance.ayanamsa;
   out.push(
-    'Conventions: sidereal zodiac, Lahiri ayanamsa, whole-sign houses, mean nodes, Vimshottari dasha, North Indian profile.',
+    `Conventions: sidereal zodiac, ${ay.charAt(0).toUpperCase()}${ay.slice(1)} ayanamsa, whole-sign houses, ${f.provenance.node} nodes, Vimshottari dasha, North Indian profile.`,
   );
+  if (ay !== 'lahiri' || f.provenance.node !== 'mean') {
+    out.push(
+      'Note: these are not the defaults (Lahiri ayanamsa, mean node); the classical readings are written for the defaults.',
+    );
+  }
   out.push(
     `Born: ${h.date}, ${h.time} local time (${offTxt}, offset source ${r.offsetSource}) at ${h.placeLabel}.`,
   );

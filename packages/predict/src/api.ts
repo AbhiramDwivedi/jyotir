@@ -12,6 +12,8 @@ import {
   computeFactsWith,
   computeTransitsWith,
   NORTH_INDIAN_V1,
+  withAyanamsa,
+  type AyanamsaName,
   type BirthInput,
   type FullFacts,
   type Result,
@@ -23,6 +25,8 @@ export {
   computeFactsWith,
   matchFromFacts,
   NORTH_INDIAN_V1,
+  AYANAMSAS,
+  withAyanamsa,
   ENGINE_VERSION,
   GRAHAS,
   SIGNS,
@@ -147,13 +151,22 @@ export type {
   RashiDashaValue,
 } from '@jyotir/engine';
 
+/** Choices a caller may make instead of the profile's defaults (Lahiri, mean node). */
+export interface FactsOptions {
+  readonly node?: 'mean' | 'true';
+  readonly ayanamsa?: AyanamsaName;
+}
+export type { AyanamsaName };
+
 /** What the web worker exposes: facts for one birth, computed with the north-indian@1 profile. */
 export interface JyotishWorkerApi {
-  facts(input: BirthInput): Promise<Result<FullFacts>>;
+  /** opts picks the true node or another ayanamsa; left out, the profile defaults hold. */
+  facts(input: BirthInput, opts?: FactsOptions): Promise<Result<FullFacts>>;
   /**
    * Transits for a chart whose facts came from facts(input): sign segments, ingresses, stations,
    * Sade Sati and the dhaiyas. The window defaults to 1 January of the asOf year through
-   * 31 December of the following year, in the chart's time zone.
+   * 31 December of the following year, in the chart's time zone. The node and ayanamsa follow
+   * the facts' provenance.
    */
   transits(
     input: BirthInput,
@@ -168,13 +181,25 @@ export type JyotishWorkerDeps = Pick<Parameters<typeof computeFactsWith>[1], 'sw
 /** Binds computeFactsWith to a loaded ephemeris and a tzdata loader (profile north-indian@1). */
 export function createJyotishWorkerApi(deps: JyotishWorkerDeps): JyotishWorkerApi {
   return {
-    facts: (input) =>
-      computeFactsWith(input, { swe: deps.swe, loader: deps.loader, profile: NORTH_INDIAN_V1 }),
+    facts: (input, opts = {}) =>
+      computeFactsWith(input, {
+        swe: deps.swe,
+        loader: deps.loader,
+        profile:
+          opts.ayanamsa === undefined
+            ? NORTH_INDIAN_V1
+            : withAyanamsa(NORTH_INDIAN_V1, opts.ayanamsa),
+        ...(opts.node === undefined ? {} : { node: opts.node }),
+      }),
     transits: (input, facts, window) =>
       computeTransitsWith(
         input,
         facts,
-        { swe: deps.swe, loader: deps.loader, profile: NORTH_INDIAN_V1 },
+        {
+          swe: deps.swe,
+          loader: deps.loader,
+          profile: withAyanamsa(NORTH_INDIAN_V1, facts.provenance.ayanamsa),
+        },
         window === undefined ? {} : { window },
       ),
   };
