@@ -14,9 +14,11 @@ import {
   yogasTrace,
   NORTH_INDIAN_V1,
   yogaReport,
+  type BirthInput,
   type ChartTrace,
   type FullFacts,
   type JyotishWorkerApi,
+  type TransitWindow,
 } from '@jyotir/predict/src/api';
 import { renderReportText } from '@jyotir/predict/src/report/render-text';
 import {
@@ -24,9 +26,11 @@ import {
   BIRTH_PROPERTIES,
   findPlaces,
   resolveBirth,
+  todayIn,
   ToolInputError,
   type ResolvedBirth,
 } from './birth.js';
+import { addYears, localDay, localMidnightUtc } from './dates.js';
 import { chartText, transitsText } from './format.js';
 import { TRACE_PROPERTY, traceMode, withTrace, type TraceMode } from './trace.js';
 
@@ -90,9 +94,25 @@ async function chartFor(
   args: Readonly<Record<string, unknown>>,
   deps: ToolDeps,
 ): Promise<{ facts: FullFacts; birth: ResolvedBirth }> {
-  const birth = await resolveBirth(args, deps.places, deps.now?.());
+  let birth = await resolveBirth(args, deps.places, deps.now?.());
   const api = await deps.api();
-  const r = await api.facts(birth.input);
+  let r = await api.facts(birth.input);
+  const early = r.ok ? undefined : r.diagnostics.find((d) => d.code === 'ASOF_BEFORE_BIRTH');
+  const latest = early?.data?.latestBirthUtc;
+  if (early !== undefined && typeof latest === 'string') {
+    // as_of is on the birth day (an as_of before it was refused in resolveBirth), or it
+    // defaulted to today for a birth still to come: read the running periods at the birth
+    // moment instead of failing.
+    const z = birth.input.place.tz;
+    const born = localDay(latest, z);
+    birth = {
+      ...birth,
+      input: { ...birth.input, asOf: latest as BirthInput['asOf'] },
+      asOfDate: born > birth.asOfDate ? born : birth.asOfDate,
+      readAtBirth: true,
+    };
+    r = await api.facts(birth.input);
+  }
   if (!r.ok) {
     const msgs = r.diagnostics.map((d) => `${d.code}: ${d.message}`).join('; ');
     const dst = r.diagnostics.some((d) => d.code === 'TZ_AMBIGUOUS' || d.code === 'TZ_GAP');
@@ -159,8 +179,9 @@ const header = (b: ResolvedBirth): Parameters<typeof chartText>[1] => ({
       : b.input.timeAccuracy === 'window'
         ? `${b.input.localTime} ± ${String(b.input.plusMinusMin)} min`
         : b.input.localTime,
-  asOf: b.input.asOf,
+  asOf: b.readAtBirth === true ? `${b.asOfDate} (at the birth moment)` : b.asOfDate,
   notes: b.notes,
+  tz: b.input.place.tz,
 });
 
 /** Report sections by topic, matched on the start of their "## " heading. */
@@ -335,8 +356,8 @@ export const TOOLS: readonly ToolDef[] = [
       const mode = traceMode(args);
       const { facts, birth } = await chartFor(args, deps);
       const r = buildReport(facts, NORTH_INDIAN_V1, 'en', {
-        asOf: birth.input.asOf,
-        asOfIsToday: birth.input.asOf === (deps.now?.() ?? new Date()).toISOString().slice(0, 10),
+        asOf: birth.asOfDate as BirthInput['asOf'],
+        asOfIsToday: birth.asOfDate === todayIn(birth.input.place.tz, deps.now?.()),
         ...(birth.input.gender !== undefined ? { gender: birth.input.gender } : {}),
         zone: birth.input.place.tz,
       });
@@ -350,8 +371,8 @@ export const TOOLS: readonly ToolDef[] = [
         .join('\n')
         .trim();
       const read = birth.notes.length > 0 ? `Input read as: ${birth.notes.join('; ')}.\n` : '';
-      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.input.asOf}.\n${read}\n`;
-      const rt = readingTrace(facts, topic, birth.input.asOf, mode);
+      const intro = `${pre ? `${pre}\n` : ''}Chart for ${birth.input.localDate} at ${birth.placeLabel}, read on ${birth.asOfDate}${birth.readAtBirth === true ? ' (at the birth moment)' : ''}.\n${read}\n`;
+      const rt = readingTrace(facts, topic, birth.asOfDate, mode);
       const trace = rt && {
         reading: {
           basis: 'classical texts',
@@ -402,7 +423,7 @@ export const TOOLS: readonly ToolDef[] = [
     name: 'transits',
     title: 'Transits over a birth chart',
     description:
-      'Gochar: where each graha transits relative to the natal Moon and lagna over a two-year window, sign changes, retrograde stations, and Saturn periods such as Sade Sati, Kantaka and Ashtama Shani, past and present.' +
+      'Gochar: where each graha transits relative to the natal Moon and lagna over the two years from as_of (today by default), sign changes, retrograde stations, and Saturn periods such as Sade Sati, Kantaka and Ashtama Shani, past and present.' +
       PRIVACY,
     inputSchema: BIRTH_ONLY_SCHEMA,
     annotations: READ_ONLY,
@@ -410,9 +431,20 @@ export const TOOLS: readonly ToolDef[] = [
     async run(args, deps) {
       const { facts, birth } = await chartFor(args, deps);
       const api = await deps.api();
-      const t = await api.transits(birth.input, facts);
+      // Two years from the start of as_of in the birth place's zone (from the birth moment
+      // for a birth on or after as_of), so the window never opens before the date asked about.
+      const z = birth.input.place.tz;
+      const off = facts.resolved.offsetSec;
+      const start = localMidnightUtc(birth.asOfDate, z, off);
+      const born = facts.resolved.window[1];
+      const fromUtc = birth.readAtBirth === true && born > start ? born : start;
+      const toUtc = localMidnightUtc(addYears(birth.asOfDate, 2), z, off);
+      const t = await api.transits(birth.input, facts, {
+        fromUtc: fromUtc as TransitWindow['fromUtc'],
+        toUtc: toUtc as TransitWindow['toUtc'],
+      });
       if (!t.ok) throw new Error(t.diagnostics.map((d) => d.message).join('; '));
-      return text(transitsText(t.value, birth.input.asOf));
+      return text(transitsText(t.value, { asOf: birth.asOfDate, tz: z, offsetSec: off }));
     },
   },
   {

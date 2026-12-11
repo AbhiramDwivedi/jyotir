@@ -4,7 +4,7 @@
  */
 import type { PlaceSearch } from '@jyotir/places';
 import type { BirthInput } from '@jyotir/predict/src/api';
-import { DateInputError, parseDate, parseTime, type DateOrder } from './dates.js';
+import { DateInputError, localDay, parseDate, parseTime, type DateOrder } from './dates.js';
 
 /** The birth fields every chart tool takes, as JSON Schema properties. */
 export const BIRTH_PROPERTIES = {
@@ -64,7 +64,8 @@ export const BIRTH_PROPERTIES = {
 export const AS_OF_PROPERTY = {
   as_of: {
     type: 'string',
-    description: 'Date the running periods are read for, YYYY-MM-DD. Defaults to today (UTC).',
+    description:
+      "Date the running periods and transits are read for, YYYY-MM-DD. Defaults to today in the birth place's time zone. For a birth on or after this date, periods are read at the birth moment.",
   },
 } as const;
 
@@ -78,6 +79,12 @@ export interface ResolvedBirth {
   readonly alternatives: readonly string[];
   /** How a date or time not given in the canonical form was read, for the reply. */
   readonly notes: readonly string[];
+  /** The as_of date (YYYY-MM-DD) the reply is read for; input.asOf may be a later instant. */
+  readonly asOfDate: string;
+  /** True when the caller passed as_of; false when it defaulted to today. */
+  readonly asOfGiven: boolean;
+  /** True when the birth is on or after as_of, so the periods are read at the birth moment. */
+  readonly readAtBirth?: boolean;
 }
 
 type Args = Readonly<Record<string, unknown>>;
@@ -109,6 +116,10 @@ function asToolInput<T>(f: () => T): T {
 }
 
 export const todayUtc = (now: Date = new Date()): string => now.toISOString().slice(0, 10);
+
+/** Today's date on the wall clock of a zone (UTC for a zone the runtime does not know). */
+export const todayIn = (tz: string | undefined, now: Date = new Date()): string =>
+  localDay(now.getTime(), tz);
 
 function oneOf<T extends string>(args: Args, key: string, allowed: readonly T[]): T | undefined {
   const v = str(args, key);
@@ -196,13 +207,6 @@ export async function resolveBirth(
   if (!Number.isInteger(plusMinus) || plusMinus < 1 || plusMinus > 720) {
     throw new ToolInputError('time_plus_minus_minutes must be a whole number from 1 to 720');
   }
-  const rawAsOf = str(args, 'as_of');
-  let asOf = todayUtc(now);
-  if (rawAsOf !== undefined) {
-    const a = asToolInput(() => parseDate(rawAsOf, 'as_of', order));
-    if (a.note) notes.push(a.note);
-    asOf = a.iso;
-  }
   const gender = oneOf(args, 'gender', ['male', 'female', 'unspecified'] as const);
   const ambiguityChoice = oneOf(args, 'ambiguity_choice', ['earlier', 'later'] as const);
 
@@ -240,6 +244,20 @@ export async function resolveBirth(
     alternatives = hits.slice(1).map((h) => h.label);
   }
 
+  const rawAsOf = str(args, 'as_of');
+  let asOf: string;
+  if (rawAsOf === undefined) asOf = todayIn(tz, now);
+  else {
+    const a = asToolInput(() => parseDate(rawAsOf, 'as_of', order));
+    if (a.note) notes.push(a.note);
+    asOf = a.iso;
+  }
+  if (rawAsOf !== undefined && asOf < date) {
+    throw new ToolInputError(
+      `as_of ${asOf} is before the birth date ${date}; leave as_of out, or give a date on or after the birth`,
+    );
+  }
+
   const time_ =
     accuracy === 'unknown'
       ? { timeAccuracy: 'unknown' as const }
@@ -254,5 +272,12 @@ export async function resolveBirth(
     ...(gender !== undefined ? { gender } : {}),
     ...(ambiguityChoice !== undefined ? { ambiguityChoice } : {}),
   } as BirthInput;
-  return { input, placeLabel, alternatives, notes };
+  return {
+    input,
+    placeLabel,
+    alternatives,
+    notes,
+    asOfDate: asOf,
+    asOfGiven: rawAsOf !== undefined,
+  };
 }
