@@ -206,6 +206,7 @@ export function computeFacts(input: BirthInput, deps: FactsDeps): Result<FullFac
       severity: 'error',
       message: `asOf precedes the latest possible birth instant ${resolved.window[1]}`,
       path: '/asOf',
+      data: { latestBirthUtc: resolved.window[1] },
     });
   }
 

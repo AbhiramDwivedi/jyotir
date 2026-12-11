@@ -18,10 +18,22 @@ export interface CombustionOrb {
   readonly retrograde: number;
 }
 
+/**
+ * Ayanamsas a caller may choose instead of the default Lahiri, with their swe_set_sid_mode
+ * values. Only ones the built-in Moshier ephemeris computes without a fixed-star file.
+ */
+export const AYANAMSAS = {
+  lahiri: 1, // SE_SIDM_LAHIRI (Chitrapaksha), the profile default
+  raman: 3, // SE_SIDM_RAMAN
+  krishnamurti: 5, // SE_SIDM_KRISHNAMURTI (KP)
+  yukteshwar: 7, // SE_SIDM_YUKTESHWAR
+} as const;
+export type AyanamsaName = keyof typeof AYANAMSAS;
+
 export interface ConventionProfile {
   readonly id: 'north-indian@1';
   /** seSidMode is passed to every sidereal Swiss Ephemeris call (chart, uncertainty sampler, panchang). */
-  readonly ayanamsa: { readonly name: 'lahiri'; readonly seSidMode: number };
+  readonly ayanamsa: { readonly name: AyanamsaName; readonly seSidMode: number };
   /** Rahu = mean node unless the caller asks for the true node. Ketu = Rahu + 180. */
   readonly node: { readonly default: 'mean' | 'true' };
   /**
@@ -116,3 +128,12 @@ export const NORTH_INDIAN_V1: ConventionProfile = {
     'mc6.35-same-nakshatra-different-pada',
   ],
 };
+
+/**
+ * The profile with another ayanamsa. Every rule stays the same; only the sidereal zodiac moves.
+ * Provenance records the ayanamsa, so facts computed this way are never mistaken for Lahiri.
+ */
+export function withAyanamsa(profile: ConventionProfile, name: AyanamsaName): ConventionProfile {
+  if (profile.ayanamsa.name === name) return profile;
+  return { ...profile, ayanamsa: { name, seSidMode: AYANAMSAS[name] } };
+}

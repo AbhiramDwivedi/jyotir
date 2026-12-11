@@ -12,6 +12,7 @@ import {
   type Segmented,
   type TransitReport,
 } from '@jyotir/predict/src/api';
+import { localDay } from './dates.js';
 
 export const sign = (i: number): string => SIGNS[i] ?? `sign ${String(i)}`;
 export const nakshatra = (i: number): string => NAKSHATRAS[i] ?? `nakshatra ${String(i)}`;
@@ -26,7 +27,17 @@ export function dms(deg: number): string {
   return `${String(d)}°${String(m).padStart(2, '0')}'`;
 }
 
-const day = (iso: string): string => iso.slice(0, 10);
+/** Where dates are printed: the birth place's zone, or a fixed offset when it has none. */
+export interface DayZone {
+  readonly tz?: string | undefined;
+  readonly offsetSec: number;
+}
+
+/** The calendar date of a UTC instant in the birth place's zone, as chart_reading gives it. */
+const dayIn =
+  (z: DayZone) =>
+  (iso: string): string =>
+    localDay(iso, z.tz, z.offsetSec);
 
 /** The value's text, or "A or B (depends on the exact birth time)" when segments differ. */
 export function seg<T>(s: Segmented<T> | undefined, f: (v: T) => string): string {
@@ -39,7 +50,7 @@ export function seg<T>(s: Segmented<T> | undefined, f: (v: T) => string): string
 
 const first = <T>(s: Segmented<T>): T => s[0].value;
 
-function period(p: Period): string {
+function period(p: Period, day: (iso: string) => string): string {
   const end =
     p.end.earliest === p.end.latest
       ? day(p.end.earliest)
@@ -57,6 +68,55 @@ export interface ChartHeader {
   readonly date: string;
   readonly time: string;
   readonly asOf: string;
+  /** How a date or time not in canonical form was read. */
+  readonly notes?: readonly string[];
+  /** IANA zone of the birth place; dates print in it. */
+  readonly tz?: string | undefined;
+}
+
+/** The note shown when a chart was not computed with the defaults (Lahiri, mean node). */
+export const NON_DEFAULT_NOTE = "Jyotir's readings are verified on Lahiri, mean-node charts.";
+
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** The non-default conventions of a chart, as data for the reasoning trace. */
+export interface ConventionsTrace {
+  readonly ayanamsa: string;
+  readonly node: string;
+  readonly defaults: boolean;
+  readonly note?: string;
+}
+
+/** The ayanamsa and node a chart was computed with, from its provenance. */
+export function conventionsTrace(p: FullFacts['provenance']): ConventionsTrace {
+  const defaults = p.ayanamsa === 'lahiri' && p.node === 'mean';
+  return {
+    ayanamsa: p.ayanamsa,
+    node: p.node,
+    defaults,
+    ...(defaults ? {} : { note: NON_DEFAULT_NOTE }),
+  };
+}
+
+/**
+ * A line naming the ayanamsa and node when either is not the default, else undefined.
+ * Read from the chart's provenance, so it says what was actually computed.
+ */
+export function conventionsNote(...facts: readonly FullFacts[]): string | undefined {
+  const odd = facts
+    .map((f) => f.provenance)
+    .filter((p) => p.ayanamsa !== 'lahiri' || p.node !== 'mean');
+  const first = odd[0];
+  if (first === undefined) return undefined;
+  return `Note: computed with the ${cap(first.ayanamsa)} ayanamsa and the ${first.node} node, not the defaults (Lahiri ayanamsa, mean node). ${NON_DEFAULT_NOTE}`;
+}
+
+/** The zone an as_of date is read in: the birth place's IANA zone, or its UTC offset. */
+export function zoneLabel(tz: string | undefined, offsetSec: number): string {
+  if (tz !== undefined) return tz;
+  const sign = offsetSec < 0 ? '-' : '+';
+  const a = Math.abs(offsetSec);
+  return `UTC${sign}${String(Math.floor(a / 3600)).padStart(2, '0')}:${String(Math.floor((a % 3600) / 60)).padStart(2, '0')}`;
 }
 
 /** The whole birth chart: lagna, planets, panchang, avakhada and Vimshottari periods. */
@@ -64,14 +124,20 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
   const out: string[] = [];
   const r = f.resolved;
   const off = r.offsetSec;
+  const day = dayIn({ tz: h.tz, offsetSec: off });
   const offTxt = `UTC${off < 0 ? '-' : '+'}${String(Math.floor(Math.abs(off) / 3600)).padStart(2, '0')}:${String(Math.floor((Math.abs(off) % 3600) / 60)).padStart(2, '0')}`;
   out.push('# Vedic birth chart (Jyotir engine)');
+  const ay = f.provenance.ayanamsa;
   out.push(
-    'Conventions: sidereal zodiac, Lahiri ayanamsa, whole-sign houses, mean nodes, Vimshottari dasha, North Indian profile.',
+    `Conventions: sidereal zodiac, ${ay.charAt(0).toUpperCase()}${ay.slice(1)} ayanamsa, whole-sign houses, ${f.provenance.node} nodes, Vimshottari dasha, North Indian profile.`,
   );
+  const note = conventionsNote(f);
+  if (note !== undefined) out.push(note);
   out.push(
     `Born: ${h.date}, ${h.time} local time (${offTxt}, offset source ${r.offsetSource}) at ${h.placeLabel}.`,
   );
+  if (h.notes !== undefined && h.notes.length > 0)
+    out.push(`Input read as: ${h.notes.join('; ')}.`);
   if (h.alternatives.length > 0) {
     out.push(
       `The place name also matched: ${h.alternatives.join('; ')}. If one of those was meant, call again with that place.`,
@@ -138,21 +204,21 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
     `Vimshottari dasha running on ${h.asOf}: ${seg(f.dasha.currentAsOf, (v) => `${v[0].lord} mahadasha / ${v[1].lord} antardasha / ${v[2].lord} pratyantardasha`)}`,
   );
   const cur = first(f.dasha.currentAsOf);
-  out.push(`- Mahadasha ${period(cur[0])}`);
-  out.push(`- Antardasha ${period(cur[1])}`);
-  out.push(`- Pratyantardasha ${period(cur[2])}`);
+  out.push(`- Mahadasha ${period(cur[0], day)}`);
+  out.push(`- Antardasha ${period(cur[1], day)}`);
+  out.push(`- Pratyantardasha ${period(cur[2], day)}`);
   out.push(
     `Balance at birth: ${seg(f.dasha.balance, (v) => `${v.lord} ${v.yearsMin.toFixed(2)} years`)}`,
   );
   out.push('Mahadasha sequence:');
   for (const p of first(f.dasha.periods).filter((x) => x.level === 'MD'))
-    out.push(`- ${period(p)}`);
+    out.push(`- ${period(p, day)}`);
   out.push('Antardashas of the running mahadasha:');
   for (const p of first(f.dasha.periods).filter(
     (x) => x.level === 'AD' && x.parentLords[0] === cur[0].lord,
   )) {
     if (p.start.earliest >= cur[0].start.earliest && p.end.latest <= cur[0].end.latest)
-      out.push(`- ${period(p)}`);
+      out.push(`- ${period(p, day)}`);
   }
   out.push('');
 
@@ -172,7 +238,10 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
 }
 
 /** Transits over the window: running Saturn periods, sign changes and stations. */
-export function transitsText(t: TransitReport, asOf: string): string {
+export function transitsText(t: TransitReport, at: { readonly asOf: string } & DayZone): string {
+  const { asOf } = at;
+  const day = dayIn(at);
+  const startMs = Date.parse(t.window.fromUtc);
   const out: string[] = [];
   out.push(`# Transits (gochar) from ${day(t.window.fromUtc)} to ${day(t.window.toUtc)}`);
   out.push(
@@ -181,7 +250,9 @@ export function transitsText(t: TransitReport, asOf: string): string {
   out.push('');
   out.push(`Where each graha is on ${asOf}:`);
   for (const [g, spans] of Object.entries(t.planets)) {
-    const now = spans.find((s) => day(s.fromUtc) <= asOf && asOf < day(s.toUtc));
+    const now = spans.find(
+      (s) => Date.parse(s.fromUtc) <= startMs && startMs < Date.parse(s.toUtc),
+    );
     if (!now) continue;
     const fromLagna =
       now.houseFromLagna !== undefined ? `, house ${String(now.houseFromLagna)} from lagna` : '';
