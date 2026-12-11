@@ -4,19 +4,25 @@
  */
 import type { PlaceSearch } from '@jyotir/places';
 import type { BirthInput } from '@jyotir/predict/src/api';
+import { DateInputError, parseDate, parseTime, type DateOrder } from './dates.js';
 
 /** The birth fields every chart tool takes, as JSON Schema properties. */
 export const BIRTH_PROPERTIES = {
   date: {
     type: 'string',
-    description: 'Date of birth as YYYY-MM-DD, in the local calendar of the birth place.',
-    pattern: '^\\d{4}-\\d{2}-\\d{2}$',
+    description:
+      'Date of birth in the local calendar of the birth place. YYYY-MM-DD is best; 15/09/1982, 09/15/1982 and 15 Sep 1982 are read too. A numeric date whose first two parts could both be a month (05/06/1990) needs date_order.',
+  },
+  date_order: {
+    type: 'string',
+    enum: ['DMY', 'MDY'],
+    description:
+      'Only for a numeric date such as 05/06/1990: DMY when the day comes first (5 June), MDY when the month does (May 6). Ask the person rather than guess.',
   },
   time: {
     type: 'string',
     description:
-      'Local clock time of birth as HH:MM (24-hour). Leave out when the time is not known.',
-    pattern: '^\\d{2}:\\d{2}$',
+      'Local clock time of birth: HH:MM 24-hour (14:30), or 12-hour with AM or PM (2:30 PM). Leave out when the time is not known.',
   },
   time_accuracy: {
     type: 'string',
@@ -59,7 +65,6 @@ export const AS_OF_PROPERTY = {
   as_of: {
     type: 'string',
     description: 'Date the running periods are read for, YYYY-MM-DD. Defaults to today (UTC).',
-    pattern: '^\\d{4}-\\d{2}-\\d{2}$',
   },
 } as const;
 
@@ -71,10 +76,9 @@ export interface ResolvedBirth {
   readonly placeLabel: string;
   /** Other places the name matched, when the first was chosen among several. */
   readonly alternatives: readonly string[];
+  /** How a date or time not given in the canonical form was read, for the reply. */
+  readonly notes: readonly string[];
 }
-
-const DATE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const TIME = /^([01]\d|2[0-3]):([0-5]\d)$/;
 
 type Args = Readonly<Record<string, unknown>>;
 
@@ -94,16 +98,14 @@ function num(args: Args, key: string): number | undefined {
   return n;
 }
 
-function isoDate(s: string, key: string): string {
-  const m = DATE.exec(s);
-  if (!m) throw new ToolInputError(`${key} must be YYYY-MM-DD`);
-  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
-  const dt = new Date(Date.UTC(y, mo - 1, d));
-  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) {
-    throw new ToolInputError(`${key} is not a real calendar date`);
+/** parseDate or parseTime, with their errors as tool errors. */
+function asToolInput<T>(f: () => T): T {
+  try {
+    return f();
+  } catch (e) {
+    if (e instanceof DateInputError) throw new ToolInputError(e.message);
+    throw e;
   }
-  if (y < 1800 || y > 2100) throw new ToolInputError(`${key} must be between 1800 and 2100`);
-  return s;
 }
 
 export const todayUtc = (now: Date = new Date()): string => now.toISOString().slice(0, 10);
@@ -173,21 +175,34 @@ export async function resolveBirth(
   places: PlaceSearch,
   now: Date = new Date(),
 ): Promise<ResolvedBirth> {
-  const date = isoDate(str(args, 'date') ?? '', 'date');
-  const time = str(args, 'time');
+  const order = oneOf<DateOrder>(args, 'date_order', ['DMY', 'MDY']);
+  const notes: string[] = [];
+  const d = asToolInput(() => parseDate(str(args, 'date') ?? '', 'date', order));
+  if (d.note) notes.push(d.note);
+  const date = d.iso;
+  const rawTime = str(args, 'time');
   const accuracy =
     oneOf(args, 'time_accuracy', ['exact', 'approximate', 'unknown'] as const) ??
-    (time === undefined ? 'unknown' : 'exact');
+    (rawTime === undefined ? 'unknown' : 'exact');
+  let time: string | undefined;
   if (accuracy !== 'unknown') {
-    if (time === undefined)
+    if (rawTime === undefined)
       throw new ToolInputError('time is required unless time_accuracy is unknown');
-    if (!TIME.test(time)) throw new ToolInputError('time must be HH:MM, 24-hour');
+    const t = asToolInput(() => parseTime(rawTime));
+    if (t.note) notes.push(t.note);
+    time = t.clock;
   }
   const plusMinus = num(args, 'time_plus_minus_minutes') ?? 30;
   if (!Number.isInteger(plusMinus) || plusMinus < 1 || plusMinus > 720) {
     throw new ToolInputError('time_plus_minus_minutes must be a whole number from 1 to 720');
   }
-  const asOf = isoDate(str(args, 'as_of') ?? todayUtc(now), 'as_of');
+  const rawAsOf = str(args, 'as_of');
+  let asOf = todayUtc(now);
+  if (rawAsOf !== undefined) {
+    const a = asToolInput(() => parseDate(rawAsOf, 'as_of', order));
+    if (a.note) notes.push(a.note);
+    asOf = a.iso;
+  }
   const gender = oneOf(args, 'gender', ['male', 'female', 'unspecified'] as const);
   const ambiguityChoice = oneOf(args, 'ambiguity_choice', ['earlier', 'later'] as const);
 
@@ -239,5 +254,5 @@ export async function resolveBirth(
     ...(gender !== undefined ? { gender } : {}),
     ...(ambiguityChoice !== undefined ? { ambiguityChoice } : {}),
   } as BirthInput;
-  return { input, placeLabel, alternatives };
+  return { input, placeLabel, alternatives, notes };
 }

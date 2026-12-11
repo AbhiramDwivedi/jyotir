@@ -57,6 +57,8 @@ export interface ChartHeader {
   readonly date: string;
   readonly time: string;
   readonly asOf: string;
+  /** How a date or time not in canonical form was read. */
+  readonly notes?: readonly string[];
 }
 
 /** The whole birth chart: lagna, planets, panchang, avakhada and Vimshottari periods. */
@@ -72,6 +74,8 @@ export function chartText(f: FullFacts, h: ChartHeader): string {
   out.push(
     `Born: ${h.date}, ${h.time} local time (${offTxt}, offset source ${r.offsetSource}) at ${h.placeLabel}.`,
   );
+  if (h.notes !== undefined && h.notes.length > 0)
+    out.push(`Input read as: ${h.notes.join('; ')}.`);
   if (h.alternatives.length > 0) {
     out.push(
       `The place name also matched: ${h.alternatives.join('; ')}. If one of those was meant, call again with that place.`,
