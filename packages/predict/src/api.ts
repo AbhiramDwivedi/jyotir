@@ -314,3 +314,35 @@ export type {
   YogaSource,
   YogaTradition,
 } from './yogas/index.js';
+
+// ---- Reasoning trace: the evidence behind each reading as data (rules fired, overrides,
+// decision-table rows, period reasons, chart sensitivity), for the MCP server and prose layers.
+export {
+  TRACE_SCHEMA,
+  chartTrace,
+  domainTrace,
+  overviewTrace,
+  mangalTrace,
+  yogasTrace,
+  TRACE_DOMAINS,
+  FRAGILE_MINUTES,
+} from './trace/index.js';
+export type {
+  BirthWarning,
+  ChartTrace,
+  DomainTrace,
+  FamilyTrace,
+  FindingTrace,
+  GrahaAmbiguity,
+  GrahaTrace,
+  LagnaAmbiguity,
+  MangalTrace,
+  OverviewDomainTrace,
+  PeriodTrace,
+  Sensitivity,
+  TraceDetail,
+  TraceRole,
+  WindowChange,
+  YogasTrace,
+  YogaTrace,
+} from './trace/index.js';
