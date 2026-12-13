@@ -2,6 +2,8 @@
 
 The Jyotir engine as a remote MCP server for Claude, ChatGPT and Grok (ADR 0033). Stateless: birth details come in with each tool call and are never stored.
 
+The request and deploy paths are drawn in [`docs/mcp-architecture.md`](../../docs/mcp-architecture.md).
+
 ## Tools
 
 | Tool            | What it returns                                                                                                                                                  | Quota cost |
