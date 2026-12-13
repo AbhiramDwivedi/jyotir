@@ -11,7 +11,7 @@ export const BIRTH_PROPERTIES = {
   date: {
     type: 'string',
     description:
-      'Date of birth in the local calendar of the birth place. YYYY-MM-DD is best; 15/09/1982, 09/15/1982 and 15 Sep 1982 are read too. A numeric date whose first two parts could both be a month (05/06/1990) needs date_order.',
+      'Date of birth in the local calendar of the birth place. YYYY-MM-DD is best; 28/09/1929, 09/28/1929 and 28 Sep 1929 are read too. A numeric date whose first two parts could both be a month (05/06/1990) needs date_order.',
   },
   date_order: {
     type: 'string',

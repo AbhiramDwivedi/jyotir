@@ -1,8 +1,9 @@
 /**
- * Input handling and option checks on the tools, and a regression on one reviewed chart:
- * 15 Sep 1982, 10:10 IST, Gorakhpur, checked against an independent Swiss Ephemeris run
- * (Lagna Libra 26°41'38" Vishakha 3, Moon Cancer 27°52' Ashlesha 4 in gandanta,
- * Moon mahadasha 2018-06-04 to 2028-06-04).
+ * Input handling and option checks on the tools, and a regression on a public figure's chart:
+ * Sachin Tendulkar, 24 Apr 1973, 16:20 IST, Mumbai (a review chart in packages/predict),
+ * checked against an independent PyEphem run with the Lahiri ayanamsa (Lagna Virgo 4°20.1'
+ * Uttara Phalguni 3, Moon Sagittarius 26°14.5' Purva Ashadha 4), with the Jupiter mahadasha
+ * 2014-12-08 to 2030-12-08. Matches use Indira Gandhi's chart as the bride.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -28,7 +29,8 @@ const deps: ToolDeps = {
   now: () => NOW,
 };
 
-const GORAKHPUR = { date: '1982-09-15', time: '10:10', place: 'Gorakhpur, India' };
+const TENDULKAR = { date: '1973-04-24', time: '16:20', place: 'Mumbai, India' };
+const INDIRA = { date: '1917-11-19', time: '23:11', place: 'Allahabad, India' };
 
 interface Trace {
   lagna: { sign: string; deg: number; nakshatra: string; pada: number };
@@ -52,51 +54,52 @@ async function run(
 
 const prose = (t: string): string => t.split('## Reasoning trace')[0] ?? t;
 
-describe('regression: 15 Sep 1982 10:10 IST Gorakhpur', () => {
+describe('regression: Tendulkar 24 Apr 1973 16:20 IST Mumbai', () => {
   it('gives the reviewed Lagna, Moon and running mahadasha', async () => {
-    const { text, trace } = await run('birth_chart', { ...GORAKHPUR, as_of: '2026-12-11' });
-    // Lagna Libra 26°41'38" (Vishakha 3)
-    expect(trace?.lagna).toMatchObject({ sign: 'Libra', nakshatra: 'Vishakha', pada: 3 });
-    expect(Math.abs((trace?.lagna.deg ?? 0) - (26 + 41 / 60 + 38 / 3600)) * 60).toBeLessThan(0.5);
-    // Moon Cancer 27°52' (Ashlesha 4)
+    const { text, trace } = await run('birth_chart', { ...TENDULKAR, as_of: '2026-12-11' });
+    // Lagna Virgo 4°20.1' (Uttara Phalguni 3)
+    expect(trace?.lagna).toMatchObject({ sign: 'Virgo', nakshatra: 'Uttara Phalguni', pada: 3 });
+    expect(Math.abs((trace?.lagna.deg ?? 0) - (4 + 20.1 / 60)) * 60).toBeLessThan(1);
+    // Moon Sagittarius 26°14.5' (Purva Ashadha 4)
     const moon = trace?.grahas.find((g) => g.graha === 'Moon');
-    expect(moon).toMatchObject({ sign: 'Cancer', nakshatra: 'Ashlesha', pada: 4 });
-    expect(Math.abs((moon?.deg ?? 0) - (27 + 52 / 60)) * 60).toBeLessThan(0.5);
-    // The text rounds to the minute; the engine's value is within 0.5' of the reference.
-    expect(text).toContain("Lagna (ascendant): Libra 26°41', Vishakha pada 3");
-    expect(text).toContain('Birth nakshatra: Ashlesha pada 4');
-    // Moon mahadasha 2018-06-04 to 2028-06-04, Venus antardasha, Rahu pratyantardasha
-    expect(text).toContain('- Mahadasha Moon (2018-06-04 to 2028-06-04)');
-    expect(text).toContain('- Antardasha Venus (2026-04-04 to 2027-12-04)');
-    expect(text).toContain('Moon mahadasha / Venus antardasha / Rahu pratyantardasha');
-    // Boundary warnings: Moon gandanta and the Lagna changing about 15 minutes later
-    expect(text).toMatch(/Moon is in gandanta/);
-    expect(text).toMatch(/Lagna sign: Libra, becomes Scorpio if born 15\.\d minutes later/);
+    expect(moon).toMatchObject({ sign: 'Sagittarius', nakshatra: 'Purva Ashadha', pada: 4 });
+    expect(Math.abs((moon?.deg ?? 0) - (26 + 14.5 / 60)) * 60).toBeLessThan(1);
+    // The text rounds to the minute; the engine's value is within 1' of the reference.
+    expect(text).toContain("Lagna (ascendant): Virgo 4°20', Uttara Phalguni pada 3");
+    expect(text).toContain('Birth nakshatra: Purva Ashadha pada 4');
+    // Jupiter mahadasha 2014-12-08 to 2030-12-08, Moon antardasha, Saturn pratyantardasha
+    expect(text).toContain('- Mahadasha Jupiter (2014-12-08 to 2030-12-08)');
+    expect(text).toContain('- Antardasha Moon (2026-04-09 to 2027-08-09)');
+    expect(text).toContain('Jupiter mahadasha / Moon antardasha / Saturn pratyantardasha');
+    // Boundary warnings: the Lagna changing about 18 minutes earlier, the Moon near its nakshatra edge
+    expect(text).toMatch(/Lagna sign: Virgo, becomes Leo if born 18\.\d minutes earlier/);
+    expect(text).toMatch(/Moon is 0\.4\d degrees from leaving Purva Ashadha/);
+    expect(text).not.toMatch(/gandanta/);
   });
 
   it('keeps the Health reading, with its grounds and no review banner', async () => {
     const { text, isError } = await run('chart_reading', {
-      ...GORAKHPUR,
+      ...TENDULKAR,
       topic: 'health',
       trace: 'none',
     });
     expect(isError).toBe(false);
     expect(text).toMatch(/^## Health/m);
-    expect(text).toMatch(/^In your chart: Venus rules your 1st house/m);
-    expect(text).toMatch(/^Period now: Moon mahadasha until 4 Jun 2028/m);
+    expect(text).toMatch(/^In your chart: Mercury rules your 1st house/m);
+    expect(text).toMatch(/^Period now: Jupiter mahadasha until 8 Dec 2030/m);
     expect(text).not.toContain('Draft: not yet reviewed');
   });
 
   it('reads the same chart from day-first, month-first, written-month and AM/PM input', async () => {
-    const base = prose((await run('birth_chart', { ...GORAKHPUR, trace: 'none' })).text);
+    const base = prose((await run('birth_chart', { ...TENDULKAR, trace: 'none' })).text);
     for (const [date, time] of [
-      ['15/09/1982', '10:10 AM'],
-      ['09/15/1982', '10:10am'],
-      ['15 Sep 1982', '10:10 a.m.'],
-      ['September 15, 1982', '10:10'],
+      ['24/04/1973', '4:20 PM'],
+      ['04/24/1973', '4:20pm'],
+      ['24 Apr 1973', '4:20 p.m.'],
+      ['April 24, 1973', '16:20'],
     ] as const) {
       const { text, isError } = await run('birth_chart', {
-        ...GORAKHPUR,
+        ...TENDULKAR,
         date,
         time,
         trace: 'none',
@@ -109,31 +112,31 @@ describe('regression: 15 Sep 1982 10:10 IST Gorakhpur', () => {
   });
 
   it('reads a PM time as the afternoon', async () => {
-    const am = await run('birth_chart', { ...GORAKHPUR, time: '10:10 AM' });
-    const pm = await run('birth_chart', { ...GORAKHPUR, time: '10:10 PM' });
-    const at22 = await run('birth_chart', { ...GORAKHPUR, time: '22:10' });
-    expect(am.trace?.lagna.sign).toBe('Libra');
-    expect(pm.trace?.lagna).toEqual(at22.trace?.lagna);
-    expect(pm.trace?.lagna.sign).not.toBe('Libra');
+    const am = await run('birth_chart', { ...TENDULKAR, time: '4:20 AM' });
+    const pm = await run('birth_chart', { ...TENDULKAR, time: '4:20 PM' });
+    const at16 = await run('birth_chart', { ...TENDULKAR, time: '16:20' });
+    expect(pm.trace?.lagna.sign).toBe('Virgo');
+    expect(pm.trace?.lagna).toEqual(at16.trace?.lagna);
+    expect(am.trace?.lagna.sign).not.toBe('Virgo');
   });
 });
 
 describe('input checks', () => {
   it('asks which order an ambiguous numeric date is in, and accepts date_order', async () => {
-    const amb = await run('birth_chart', { ...GORAKHPUR, date: '05/06/1990' });
+    const amb = await run('birth_chart', { ...TENDULKAR, date: '05/06/1990' });
     expect(amb.isError).toBe(true);
     expect(amb.text).toContain('ambiguous');
     expect(amb.text).toContain('date_order');
-    const dmy = await run('birth_chart', { ...GORAKHPUR, date: '05/06/1990', date_order: 'DMY' });
-    const iso = await run('birth_chart', { ...GORAKHPUR, date: '1990-06-05' });
+    const dmy = await run('birth_chart', { ...TENDULKAR, date: '05/06/1990', date_order: 'DMY' });
+    const iso = await run('birth_chart', { ...TENDULKAR, date: '1990-06-05' });
     expect(dmy.isError).toBe(false);
     expect(dmy.trace?.lagna).toEqual(iso.trace?.lagna);
   });
 
   it('refuses an as_of before the birth date with a plain message', async () => {
-    const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-14' });
+    const r = await run('birth_chart', { ...TENDULKAR, as_of: '1973-04-23' });
     expect(r.isError).toBe(true);
-    expect(r.text).toContain('as_of 1982-09-14 is before the birth date 1982-09-15');
+    expect(r.text).toContain('as_of 1973-04-23 is before the birth date 1973-04-24');
   });
 });
 
@@ -157,23 +160,23 @@ describe('births today and tomorrow', () => {
   });
 
   it('reads a birth earlier on the as_of date at the birth moment too', async () => {
-    const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-15', trace: 'none' });
+    const r = await run('birth_chart', { ...TENDULKAR, as_of: '1973-04-24', trace: 'none' });
     expect(r.isError).toBe(false);
-    expect(r.text).toContain('running on 1982-09-15 (Asia/Kolkata, at the birth moment)');
+    expect(r.text).toContain('running on 1973-04-24 (Asia/Kolkata, at the birth moment)');
   });
 
   it("defaults as_of to today in the birth place's zone", async () => {
     // At 22:00 UTC on 11 Dec it is already 12 Dec in India.
-    const r = await run('birth_chart', { ...GORAKHPUR, trace: 'none' });
+    const r = await run('birth_chart', { ...TENDULKAR, trace: 'none' });
     expect(r.text).toContain('running on 2026-12-12 (Asia/Kolkata):');
-    const t = await run('transits', GORAKHPUR);
+    const t = await run('transits', TENDULKAR);
     expect(t.text).toContain('Where each graha is on 2026-12-12 (Asia/Kolkata):');
   });
 });
 
 describe('transits window', () => {
   it('starts at as_of, not at the start of its year, and runs two years', async () => {
-    const { text } = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    const { text } = await run('transits', { ...TENDULKAR, as_of: '2026-12-11' });
     expect(text).toContain('# Transits (gochar) from 2026-12-11 to 2028-12-11');
     expect(text).toContain('Where each graha is on 2026-12-11 (Asia/Kolkata):');
     const changes = [...text.matchAll(/^- (\d{4}-\d{2}-\d{2}): \w+ enters/gm)].flatMap((m) =>
@@ -188,22 +191,22 @@ describe('transits window', () => {
 
   it('gives sign-change dates on the birth-place calendar', async () => {
     // Mars enters Virgo on 9 Mar 2027 in UTC but after midnight in India: 10 Mar there.
-    const { text } = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    const { text } = await run('transits', { ...TENDULKAR, as_of: '2026-12-11' });
     expect(text).toMatch(/- Mars in Leo .* until 2027-03-10/);
   });
 });
 
 describe('node and ayanamsa options', () => {
   it('keeps Lahiri and the mean node by default', async () => {
-    const { text, trace } = await run('birth_chart', GORAKHPUR);
+    const { text, trace } = await run('birth_chart', TENDULKAR);
     expect(trace?.conventions).toMatchObject({ ayanamsa: 'lahiri', nodes: 'mean' });
     expect(text).toContain('Lahiri ayanamsa, whole-sign houses, mean nodes');
     expect(text).not.toContain('these are not the defaults');
   });
 
   it('moves Rahu for the true node and leaves the rest of the chart', async () => {
-    const mean = await run('birth_chart', GORAKHPUR);
-    const tru = await run('birth_chart', { ...GORAKHPUR, node: 'true' });
+    const mean = await run('birth_chart', TENDULKAR);
+    const tru = await run('birth_chart', { ...TENDULKAR, node: 'true' });
     expect(tru.trace?.conventions.nodes).toBe('true');
     expect(tru.text).toContain('true nodes');
     expect(tru.text).toContain('not the defaults (Lahiri ayanamsa, mean node)');
@@ -213,13 +216,13 @@ describe('node and ayanamsa options', () => {
   });
 
   it('shifts every sidereal longitude by the ayanamsa difference', async () => {
-    const lahiri = await run('birth_chart', GORAKHPUR);
-    const raman = await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'raman' });
-    const kp = await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'krishnamurti' });
+    const lahiri = await run('birth_chart', TENDULKAR);
+    const raman = await run('birth_chart', { ...TENDULKAR, ayanamsa: 'raman' });
+    const kp = await run('birth_chart', { ...TENDULKAR, ayanamsa: 'krishnamurti' });
     expect(raman.trace?.conventions.ayanamsa).toBe('raman');
     expect(raman.text).toContain('Raman ayanamsa');
     const moon = (t?: Trace): number => t?.grahas.find((g) => g.graha === 'Moon')?.deg ?? 0;
-    // Raman is about 1°27' behind Lahiri in 1982, KP about 6'.
+    // Raman is about 1°27' behind Lahiri in 1973, KP about 6'.
     const dRaman = moon(raman.trace) - moon(lahiri.trace);
     const dKp = moon(kp.trace) - moon(lahiri.trace);
     expect(dRaman).toBeGreaterThan(1.3);
@@ -230,23 +233,23 @@ describe('node and ayanamsa options', () => {
   });
 
   it('uses the chosen ayanamsa for transits and readings too', async () => {
-    const t = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11', ayanamsa: 'raman' });
-    const l = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    const t = await run('transits', { ...TENDULKAR, as_of: '2026-12-11', ayanamsa: 'raman' });
+    const l = await run('transits', { ...TENDULKAR, as_of: '2026-12-11' });
     expect(t.isError).toBe(false);
     expect(t.text).not.toBe(l.text);
-    const r = await run('chart_reading', { ...GORAKHPUR, topic: 'career', ayanamsa: 'raman' });
+    const r = await run('chart_reading', { ...TENDULKAR, topic: 'career', ayanamsa: 'raman' });
     expect(r.isError).toBe(false);
   });
 
   it('refuses an unknown node or ayanamsa', async () => {
-    expect((await run('birth_chart', { ...GORAKHPUR, node: 'osculating' })).isError).toBe(true);
-    expect((await run('birth_chart', { ...GORAKHPUR, ayanamsa: 'fagan' })).isError).toBe(true);
+    expect((await run('birth_chart', { ...TENDULKAR, node: 'osculating' })).isError).toBe(true);
+    expect((await run('birth_chart', { ...TENDULKAR, ayanamsa: 'fagan' })).isError).toBe(true);
   });
 });
 
 describe('review on PR #5: conventions note in every tool', () => {
   const NOTE = "Jyotir's readings are verified on Lahiri, mean-node charts.";
-  const KP = { ...GORAKHPUR, ayanamsa: 'krishnamurti' };
+  const KP = { ...TENDULKAR, ayanamsa: 'krishnamurti' };
 
   it.each([
     ['birth_chart', {}],
@@ -269,7 +272,7 @@ describe('review on PR #5: conventions note in every tool', () => {
   });
 
   it('match_charts carries the note for a non-default choice', async () => {
-    const r = await run('match_charts', { groom: KP, bride: GORAKHPUR, ayanamsa: 'krishnamurti' });
+    const r = await run('match_charts', { groom: KP, bride: TENDULKAR, ayanamsa: 'krishnamurti' });
     expect(r.isError).toBe(false);
     expect(prose(r.text)).toContain(NOTE);
   });
@@ -281,7 +284,7 @@ describe('review on PR #5: conventions note in every tool', () => {
       ['yogas', {}],
       ['transits', {}],
     ] as const) {
-      const r = await run(tool, { ...GORAKHPUR, node: 'true', ...extra });
+      const r = await run(tool, { ...TENDULKAR, node: 'true', ...extra });
       expect(r.text).not.toContain('written for the defaults');
       expect(r.text).toContain('the true node');
     }
@@ -294,7 +297,7 @@ describe('review on PR #5: conventions note in every tool', () => {
       ['yogas', {}],
       ['transits', {}],
     ] as const) {
-      const r = await run(tool, { ...GORAKHPUR, ...extra });
+      const r = await run(tool, { ...TENDULKAR, ...extra });
       expect(r.text).not.toContain(NOTE);
     }
   });
@@ -319,17 +322,17 @@ describe('review on PR #5: conventions note in every tool', () => {
     expect((tr.trace as unknown as { conventions: unknown }).conventions).toEqual(kp);
     const mt = await run('match_charts', { groom: KP, bride: KP });
     expect((mt.trace as unknown as { conventions: unknown }).conventions).toEqual(kp);
-    const def = await run('yogas', GORAKHPUR);
+    const def = await run('yogas', TENDULKAR);
     expect((def.trace as unknown as { conventions: unknown }).conventions).toEqual(lahiri);
   });
 });
 
 describe('review on PR #5: one ayanamsa and node per match', () => {
-  const BRIDE = { date: '1985-03-02', time: '06:45', place: 'Pune, India' };
+  const BRIDE = INDIRA;
 
   it('refuses a different ayanamsa for each partner, naming both', async () => {
     const r = await run('match_charts', {
-      groom: { ...GORAKHPUR, ayanamsa: 'lahiri' },
+      groom: { ...TENDULKAR, ayanamsa: 'lahiri' },
       bride: { ...BRIDE, ayanamsa: 'krishnamurti' },
     });
     expect(r.isError).toBe(true);
@@ -339,7 +342,7 @@ describe('review on PR #5: one ayanamsa and node per match', () => {
 
   it('refuses a different node for each partner', async () => {
     const r = await run('match_charts', {
-      groom: { ...GORAKHPUR, node: 'true' },
+      groom: { ...TENDULKAR, node: 'true' },
       bride: { ...BRIDE, node: 'mean' },
     });
     expect(r.isError).toBe(true);
@@ -348,7 +351,7 @@ describe('review on PR #5: one ayanamsa and node per match', () => {
 
   it('refuses a top-level choice that differs from a partner', async () => {
     const r = await run('match_charts', {
-      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      groom: { ...TENDULKAR, ayanamsa: 'raman' },
       bride: BRIDE,
       ayanamsa: 'krishnamurti',
     });
@@ -357,15 +360,15 @@ describe('review on PR #5: one ayanamsa and node per match', () => {
 
   it('applies one choice given for a partner, or at the top level, to both', async () => {
     const both = await run('match_charts', {
-      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      groom: { ...TENDULKAR, ayanamsa: 'raman' },
       bride: { ...BRIDE, ayanamsa: 'raman' },
     });
     const one = await run('match_charts', {
-      groom: { ...GORAKHPUR, ayanamsa: 'raman' },
+      groom: { ...TENDULKAR, ayanamsa: 'raman' },
       bride: BRIDE,
     });
-    const top = await run('match_charts', { groom: GORAKHPUR, bride: BRIDE, ayanamsa: 'raman' });
-    const lahiri = await run('match_charts', { groom: GORAKHPUR, bride: BRIDE });
+    const top = await run('match_charts', { groom: TENDULKAR, bride: BRIDE, ayanamsa: 'raman' });
+    const lahiri = await run('match_charts', { groom: TENDULKAR, bride: BRIDE });
     expect(one.isError).toBe(false);
     expect(prose(one.text)).toBe(prose(both.text));
     expect(prose(top.text)).toBe(prose(both.text));
@@ -375,17 +378,17 @@ describe('review on PR #5: one ayanamsa and node per match', () => {
 
 describe('review on PR #5: as_of printed with its zone', () => {
   it('prints the zone with the as_of date in birth_chart, chart_reading and transits', async () => {
-    const bc = await run('birth_chart', { ...GORAKHPUR, as_of: '2026-12-11', trace: 'none' });
+    const bc = await run('birth_chart', { ...TENDULKAR, as_of: '2026-12-11', trace: 'none' });
     expect(bc.text).toContain('Vimshottari dasha running on 2026-12-11 (Asia/Kolkata):');
-    const cr = await run('chart_reading', { ...GORAKHPUR, as_of: '2026-12-11', topic: 'career' });
+    const cr = await run('chart_reading', { ...TENDULKAR, as_of: '2026-12-11', topic: 'career' });
     expect(cr.text).toContain('read on 2026-12-11 (Asia/Kolkata).');
-    const tr = await run('transits', { ...GORAKHPUR, as_of: '2026-12-11' });
+    const tr = await run('transits', { ...TENDULKAR, as_of: '2026-12-11' });
     expect(tr.text).toContain('Where each graha is on 2026-12-11 (Asia/Kolkata):');
   });
 
   it('keeps the birth-moment marker in front of the zone', async () => {
-    const r = await run('birth_chart', { ...GORAKHPUR, as_of: '1982-09-15', trace: 'none' });
-    expect(r.text).toContain('running on 1982-09-15 (Asia/Kolkata, at the birth moment):');
+    const r = await run('birth_chart', { ...TENDULKAR, as_of: '1973-04-24', trace: 'none' });
+    expect(r.text).toContain('running on 1973-04-24 (Asia/Kolkata, at the birth moment):');
   });
 
   it("tells callers to pass the person's own date when they say today", async () => {

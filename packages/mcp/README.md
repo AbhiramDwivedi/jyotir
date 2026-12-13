@@ -15,8 +15,8 @@ The Jyotir engine as a remote MCP server for Claude, ChatGPT and Grok (ADR 0033)
 
 ## Dates, times and as_of
 
-- `date` and `as_of` take YYYY-MM-DD, day-month-year or month-day-year with `/`, `-` or `.`, or a written month (`15 Sep 1982`, `September 15, 1982`). When the first two numbers could both be a month (`05/06/1990`), the call is refused with both readings named, unless `date_order` (`DMY` or `MDY`) says which was meant. Two-digit years are refused.
-- `time` takes 24-hour `HH:MM` (or `H:MM`), with optional seconds, or 12-hour with AM or PM (`10:10 AM`, `9pm`).
+- `date` and `as_of` take YYYY-MM-DD, day-month-year or month-day-year with `/`, `-` or `.`, or a written month (`28 Sep 1929`, `September 28, 1929`). When the first two numbers could both be a month (`05/06/1990`), the call is refused with both readings named, unless `date_order` (`DMY` or `MDY`) says which was meant. Two-digit years are refused.
+- `time` takes 24-hour `HH:MM` (or `H:MM`), with optional seconds, or 12-hour with AM or PM (`9:45 AM`, `9pm`).
 - When a date or time was not in the canonical form, the reply says how it was read ("Input read as: ...").
 - `as_of` defaults to today in the birth place's time zone; when the person says today, pass their own date. If the birth is on or after `as_of` (a birth today or tomorrow), the running periods are read at the birth moment instead of failing with `ASOF_BEFORE_BIRTH`, and the reply says "(at the birth moment)". A given `as_of` before the birth date is refused with a plain message.
 - Dasha and transit dates are printed on the birth place's calendar.

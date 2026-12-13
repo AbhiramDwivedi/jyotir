@@ -2,10 +2,10 @@
  * Dates and clock times as people write them, and calendar days in the birth place's zone.
  *
  * Dates: YYYY-MM-DD as before, plus day-month-year and month-day-year with / - or . between
- * the parts, and written months ("15 Sep 1982", "September 15, 1982"). A numeric date whose
+ * the parts, and written months ("28 Sep 1929", "September 28, 1929"). A numeric date whose
  * first two parts could both be a month (05/06/1990) is ambiguous; it is refused unless
  * date_order says which order was meant, so a model asks rather than guesses.
- * Times: 24-hour H:MM or HH:MM (optionally :SS), and 12-hour with AM or PM ("10:10 AM", "9pm").
+ * Times: 24-hour H:MM or HH:MM (optionally :SS), and 12-hour with AM or PM ("9:45 AM", "9pm").
  */
 
 export class DateInputError extends Error {}
@@ -51,7 +51,7 @@ const MONTH_NAMES_SHORT = [
 
 const pad2 = (n: number): string => String(n).padStart(2, '0');
 
-/** "15 Sep 1982" for a note. */
+/** "28 Sep 1929" for a note. */
 export const longDate = (y: number, mo: number, d: number): string =>
   `${String(d)} ${MONTH_NAMES_SHORT[mo - 1] ?? '?'} ${String(y)}`;
 
@@ -77,7 +77,7 @@ const MONTH_FIRST = /^([a-z]+\.?)[\s-]+(\d{1,2})(?:st|nd|rd|th)?,?[\s-]+(\d{2,4}
 function fourDigitYear(y: string, key: string): number {
   if (y.length !== 4) {
     throw new DateInputError(
-      `${key} needs a four-digit year (for example 1982, not 82), so the century is not guessed`,
+      `${key} needs a four-digit year (for example 1929, not 29), so the century is not guessed`,
     );
   }
   return Number(y);
@@ -130,7 +130,7 @@ export function parseDate(raw: string, key: string, order?: DateOrder): ParsedDa
     y = fourDigitYear(mf[3] ?? '', key);
     how = 'month by name';
   } else {
-    throw new DateInputError(`${key} must be a date such as 1982-09-15, 15/09/1982 or 15 Sep 1982`);
+    throw new DateInputError(`${key} must be a date such as 1929-09-28, 28/09/1929 or 28 Sep 1929`);
   }
   real(y, mo, d, key);
   if (y < 1800 || y > 2100) throw new DateInputError(`${key} must be between 1800 and 2100`);

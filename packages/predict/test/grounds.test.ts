@@ -1,9 +1,9 @@
 /**
  * "In your chart" and "Period now" (src/report/grounds.ts): the placements, yogas and periods
- * behind each verdict, named where the reader sees them. Pinned on the Gorakhpur 1982 chart
- * (Libra lagna; the Moon in Cancer in the 10th, the Sun in Leo in the 11th, Jupiter in the 1st,
- * Gajakesari; Moon mahadasha with its Venus antardasha at asOf 2026-12-11), then held as
- * properties over every review chart.
+ * behind each verdict, named where the reader sees them. Pinned on the Tendulkar review chart
+ * (Virgo lagna; Mercury, lord of the 1st and 10th, debilitated in the 7th; the Sun exalted in the
+ * 8th; Jupiter mahadasha with its Moon antardasha at asOf 2026-10-20) and, for a lord of two
+ * houses, on the M. Gandhi review chart, then held as properties over every review chart.
  */
 import { NORTH_INDIAN_V1 } from '@jyotir/engine';
 import { describe, expect, it } from 'vitest';
@@ -39,38 +39,38 @@ describe('nth', () => {
   });
 });
 
-describe('Gorakhpur 1982: the chart behind each verdict', () => {
-  const r = report('gorakhpur-1982');
+describe('Tendulkar: the chart behind each verdict', () => {
+  const r = report('tendulkar');
 
-  it('career names the 10th lord in its own sign there, the Sun in its own sign and Gajakesari', () => {
+  it('career names the 10th lord, the planet in the 10th, the exalted Sun and the yogas', () => {
     const g = domain(r, 'career').grounds?.text ?? '';
     expect(g).toMatch(
-      /^In your chart: The Moon rules your 10th house \(work and standing\) and sits there, in its own sign;/,
+      /^In your chart: Mercury rules your 10th house \(work and standing\) and sits in your 7th, debilitated; Ketu sits in your 10th;/,
     );
-    expect(g).toContain('the Sun, karaka of work, is in its own sign in your 11th');
-    expect(g).toContain(
-      'Gajakesari yoga: the Moon in your 10th and Jupiter in your 1st (Phaladipika ch. 6)',
-    );
+    expect(g).toContain('the Sun, karaka of work, is exalted in your 8th');
+    expect(g).toContain('Vimala yoga: the Sun in your 8th (Phaladipika ch. 6)');
   });
 
-  it('the period now names the mahadasha and antardasha and ties the Moon to the 10th', () => {
+  it('the period now names the mahadasha and antardasha and ties Jupiter to work', () => {
     const d = domain(r, 'career').driver?.text ?? '';
     expect(d).toMatch(
-      /^Period now: Moon mahadasha until 4 Jun 2028, with its Venus antardasha until 4 Dec 2027\./,
+      /^Period now: Jupiter mahadasha until 8 Dec 2030, with its Moon antardasha until 9 Aug 2027\./,
     );
-    expect(d).toContain('The Moon rules your 10th, sits in your 10th and forms Gajakesari yoga.');
-  });
-
-  it('a lord ruling two domain houses is named once', () => {
-    const g = domain(r, 'education').grounds?.text ?? '';
-    expect(g).toContain('Saturn rules your 4th and 5th houses (schooling and learning)');
-    expect(g.match(/Saturn rules/g)).toHaveLength(1);
+    expect(d).toContain('Jupiter is karaka of work and forms Raja yoga');
   });
 
   it('each topic has its own headline', () => {
     const heads = r.domains.map((d) => d.headline.text);
     expect(new Set(heads).size).toBe(heads.length);
-    expect(domain(r, 'wealth').headline.text).toBe('Money is likely to go fairly well');
+    expect(domain(r, 'wealth').headline.text).toBe('Money has its good and tight years');
+  });
+});
+
+describe('M. Gandhi: a lord of two domain houses', () => {
+  it('is named once', () => {
+    const g = domain(report('m-gandhi'), 'education').grounds?.text ?? '';
+    expect(g).toContain('Saturn rules your 4th and 5th houses (schooling and learning)');
+    expect(g.match(/Saturn rules/g)).toHaveLength(1);
   });
 });
 

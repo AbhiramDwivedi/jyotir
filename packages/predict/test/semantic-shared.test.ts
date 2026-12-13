@@ -381,8 +381,8 @@ const RULE_IDS: Readonly<Record<string, Record<string, string[]>>> = {
   },
 };
 
-// The pin covers the nine M3 review charts; later review charts (gorakhpur-1982) are not pinned.
-const M3_CHARTS = REVIEW_CHARTS.filter((c) => c.id !== 'gorakhpur-1982');
+// The pin covers the nine M3 review charts.
+const M3_CHARTS = REVIEW_CHARTS;
 
 describe('V3/semantic/counting/marriage-personality-pin-1 (section 2.2, OQ-DT-20 closed)', () => {
   it('pins all nine M3 review charts', () => {

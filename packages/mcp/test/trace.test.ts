@@ -1,7 +1,9 @@
 /**
- * The reasoning trace on tool replies, checked on one real chart: 15 Sep 1982, 10:10, Gorakhpur.
- * Positions are checked against independent values (PyEphem with the Lahiri ayanamsa); the
- * trace's structure is checked for the invariants a model relies on when it reads it.
+ * The reasoning trace on tool replies, checked on a public figure's chart: Sachin Tendulkar,
+ * 24 Apr 1973, 16:20, Mumbai (a review chart in packages/predict). Positions are checked against
+ * independent values (PyEphem with the Lahiri ayanamsa); the trace's structure is checked for the
+ * invariants a model relies on when it reads it. Mangal dosha and the match use Indira Gandhi's
+ * chart, and the gandanta warning a synthetic moment that is no one's birth.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -26,7 +28,10 @@ const deps: ToolDeps = {
   now: () => NOW,
 };
 
-const GORAKHPUR = { date: '1982-09-15', time: '10:10', place: 'Gorakhpur, India' };
+const TENDULKAR = { date: '1973-04-24', time: '16:20', place: 'Mumbai, India' };
+const INDIRA = { date: '1917-11-19', time: '23:11', place: 'Allahabad, India' };
+/** Not a person's birth: a moment chosen because the Moon is in the last pada of Pisces. */
+const GANDANTA_MOMENT = { date: '1973-05-01', time: '18:00', place: 'Mumbai, India' };
 const RUNG_ORDER = ['exception', 'dignity', 'placement', 'aspect'];
 
 interface Finding {
@@ -78,31 +83,31 @@ function traceInText(text: string): Trace | undefined {
   return m?.[1] ? (JSON.parse(m[1]) as Trace) : undefined;
 }
 
-describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
+describe('reasoning trace, Tendulkar 24 Apr 1973 16:20 Mumbai', () => {
   it('gives the chart positions that independent ephemerides give', async () => {
-    const { trace } = await run('birth_chart', GORAKHPUR);
+    const { trace } = await run('birth_chart', TENDULKAR);
     expect(trace?.schema).toBe('jyotir-trace@1');
     const lagna = trace?.lagna as { sign: string; deg: number; nakshatra: string; lord: string };
-    expect(lagna.sign).toBe('Libra');
-    expect(lagna.deg).toBeCloseTo(26.7, 1);
-    expect(lagna.nakshatra).toBe('Vishakha');
-    expect(lagna.lord).toBe('Venus');
+    expect(lagna.sign).toBe('Virgo');
+    expect(lagna.deg).toBeCloseTo(4.3, 1);
+    expect(lagna.nakshatra).toBe('Uttara Phalguni');
+    expect(lagna.lord).toBe('Mercury');
     const g = Object.fromEntries(
       (trace?.grahas as { graha: string; sign: string; deg: number; nakshatra: string }[]).map(
         (x) => [x.graha, x],
       ),
     );
-    expect(g.Moon).toMatchObject({ sign: 'Cancer', nakshatra: 'Ashlesha' });
-    expect(g.Moon?.deg).toBeCloseTo(27.9, 1);
-    expect(g.Sun).toMatchObject({ sign: 'Leo' });
-    expect(g.Sun?.deg).toBeCloseTo(28.4, 1);
-    expect(g.Rahu).toMatchObject({ sign: 'Gemini' });
-    expect(g.Rahu?.deg).toBeCloseTo(16.0, 0);
+    expect(g.Moon).toMatchObject({ sign: 'Sagittarius', nakshatra: 'Purva Ashadha' });
+    expect(g.Moon?.deg).toBeCloseTo(26.25, 1);
+    expect(g.Sun).toMatchObject({ sign: 'Aries' });
+    expect(g.Sun?.deg).toBeCloseTo(10.6, 1);
+    expect(g.Rahu).toMatchObject({ sign: 'Sagittarius' });
+    expect(g.Rahu?.deg).toBeCloseTo(17.8, 0);
     expect(trace?.conventions).toMatchObject({ ayanamsa: 'lahiri', houses: 'whole-sign' });
   });
 
   it('says how far the birth time can move before the Lagna changes, and is right', async () => {
-    const { trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'full' });
+    const { trace } = await run('chart_reading', { ...TENDULKAR, topic: 'career', trace: 'full' });
     const s = (
       trace?.sensitivity as {
         point: string;
@@ -112,25 +117,25 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
         ifBorn: string;
       }[]
     ).find((x) => x.point === 'Lagna' && x.boundary === 'sign');
-    expect(s).toMatchObject({ becomes: 'Scorpio', ifBorn: 'later' });
-    expect(s?.minutes).toBeGreaterThan(14);
-    expect(s?.minutes).toBeLessThan(17);
-    // The chart itself agrees: still Libra 15 minutes later, Scorpio a minute after.
+    expect(s).toMatchObject({ becomes: 'Leo', ifBorn: 'earlier' });
+    expect(s?.minutes).toBeGreaterThan(17);
+    expect(s?.minutes).toBeLessThan(20);
+    // The chart itself agrees: still Virgo 18 minutes earlier, Leo a minute before that.
     const at = async (time: string): Promise<string> =>
-      ((await run('birth_chart', { ...GORAKHPUR, time })).trace?.lagna as { sign: string }).sign;
-    expect(await at('10:25')).toBe('Libra');
-    expect(await at('10:26')).toBe('Scorpio');
+      ((await run('birth_chart', { ...TENDULKAR, time })).trace?.lagna as { sign: string }).sign;
+    expect(await at('16:02')).toBe('Virgo');
+    expect(await at('16:01')).toBe('Leo');
   });
 
   it('sends each reply once, as one text block with no structuredContent', async () => {
     // Claude shows the model only structuredContent when it is present and ChatGPT shows both,
     // so a reply with both would reach one model without its prose and the other twice.
     for (const [name, args] of [
-      ['birth_chart', GORAKHPUR],
-      ['birth_chart', { ...GORAKHPUR, trace: 'none' }],
-      ['chart_reading', { ...GORAKHPUR, topic: 'overview' }],
-      ['chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'none' }],
-      ['yogas', GORAKHPUR],
+      ['birth_chart', TENDULKAR],
+      ['birth_chart', { ...TENDULKAR, trace: 'none' }],
+      ['chart_reading', { ...TENDULKAR, topic: 'overview' }],
+      ['chart_reading', { ...TENDULKAR, topic: 'career', trace: 'none' }],
+      ['yogas', TENDULKAR],
     ] as const) {
       const r = await callTool(name, args, deps);
       expect(r).not.toHaveProperty('structuredContent');
@@ -138,7 +143,7 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
       const t = r.content[0]?.text ?? '';
       expect(t.split('## Reasoning trace').length).toBeLessThanOrEqual(2);
     }
-    const { text, trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'overview' });
+    const { text, trace } = await run('chart_reading', { ...TENDULKAR, topic: 'overview' });
     expect(trace?.schema).toBe('jyotir-trace@1');
     expect(text).toContain('In your chart:');
     expect(text).toContain('Period now:');
@@ -146,22 +151,25 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('leaves the prose before the trace unchanged', async () => {
-    const withIt = await run('chart_reading', { ...GORAKHPUR, topic: 'career' });
-    const without = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'none' });
+    const withIt = await run('chart_reading', { ...TENDULKAR, topic: 'career' });
+    const without = await run('chart_reading', { ...TENDULKAR, topic: 'career', trace: 'none' });
     expect(without.trace).toBeUndefined();
     expect(without.text).not.toContain('Reasoning trace');
     expect(withIt.text.startsWith(without.text)).toBe(true);
   });
 
   it('warns about the points this birth time leaves close to an edge', async () => {
-    const { text, trace } = await run('birth_chart', GORAKHPUR);
+    const { text, trace } = await run('birth_chart', TENDULKAR);
     const codes = (trace?.warnings as { code: string; ambiguous: boolean }[]).map((w) => w.code);
-    // Lagna 15 minutes from Scorpio, navamsa lagna a tenth of a minute from Taurus, and the Moon
-    // at 27.9 degrees Cancer, in the last pada before the Cancer-Leo junction.
-    expect(codes).toEqual(['lagna-near-sign-edge', 'navamsa-lagna-near-edge', 'moon-gandanta']);
+    // Lagna 18 minutes from Leo, the navamsa lagna close to its edge, and the Moon 0.42 degrees
+    // from leaving Purva Ashadha.
+    expect(codes).toEqual([
+      'lagna-near-sign-edge',
+      'navamsa-lagna-near-edge',
+      'moon-near-nakshatra-edge',
+    ]);
     expect(text).toContain('Birth-time checks');
-    expect(text).toMatch(/Lagna sign: Libra, becomes Scorpio if born 15\.4 minutes later/);
-    expect(text).toMatch(/Moon is in gandanta/);
+    expect(text).toMatch(/Lagna sign: Virgo, becomes Leo if born 18\.3 minutes earlier/);
     // An exact time leaves nothing ambiguous.
     const s = r(trace);
     expect(s.lagna.ambiguous).toEqual({ sign: false, nakshatra: false, navamsa: false });
@@ -169,12 +177,20 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     for (const w of trace?.warnings as { ambiguous: boolean }[]) expect(w.ambiguous).toBe(false);
   });
 
+  it('warns when the Moon is in gandanta', async () => {
+    const { text, trace } = await run('birth_chart', GANDANTA_MOMENT);
+    const codes = (trace?.warnings as { code: string }[]).map((w) => w.code);
+    // Moon at 28.9 degrees Pisces, in the last pada before the Pisces-Aries junction.
+    expect(codes).toEqual(['lagna-near-sign-edge', 'navamsa-lagna-near-edge', 'moon-gandanta']);
+    expect(text).toMatch(/Moon is in gandanta/);
+  });
+
   it('flags each field the given time window crosses, and only those', async () => {
-    const approx = { ...GORAKHPUR, time_accuracy: 'approximate', time_plus_minus_minutes: 30 };
+    const approx = { ...TENDULKAR, time_accuracy: 'approximate', time_plus_minus_minutes: 30 };
     const res = await callTool('birth_chart', approx, deps);
     const trace = traceInText(res.content[0]?.text ?? '') as Trace;
     const s = r(trace);
-    // 10:10 plus or minus 30 minutes reaches 10:26, where the Lagna turns Scorpio.
+    // 16:20 plus or minus 30 minutes reaches back past 16:01, where the Lagna is Leo.
     expect(s.lagna.ambiguous.sign).toBe(true);
     expect(s.lagna.ambiguous.navamsa).toBe(true);
     const moon = s.grahas.find((g) => g.graha === 'Moon');
@@ -182,14 +198,14 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
     expect(moon?.ambiguous.house).toBe(true);
     const changes = (trace.birthTime as { changes: { kind: string; to: string }[] }).changes;
     expect(changes).toContainEqual(
-      expect.objectContaining({ kind: 'lagna-sign', to: 'Scorpio' }) as unknown,
+      expect.objectContaining({ kind: 'lagna-sign', from: 'Leo', to: 'Virgo' }) as unknown,
     );
     const codes = (trace.warnings as { code: string }[]).map((w) => w.code);
     expect(codes).toContain('window-crosses-boundary');
   });
 
   it('drops the review banner from readings and says what a reading is as data', async () => {
-    const { text, trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'overview' });
+    const { text, trace } = await run('chart_reading', { ...TENDULKAR, topic: 'overview' });
     expect(text).not.toContain('Draft: not yet reviewed');
     expect(trace?.reading).toEqual({
       basis: 'classical texts',
@@ -200,18 +216,18 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('turns away a trace value it does not know', async () => {
-    const r = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'verbose' });
+    const r = await run('chart_reading', { ...TENDULKAR, topic: 'career', trace: 'verbose' });
     expect(r.isError).toBe(true);
     expect(r.text).toMatch(/trace must be one of/);
   });
 
   it('shows each verdict with the decision row and the findings behind it', async () => {
-    const { trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'full' });
+    const { trace } = await run('chart_reading', { ...TENDULKAR, topic: 'career', trace: 'full' });
     const d = trace?.domain as Domain;
     expect(d.domain).toBe('career');
-    expect(d.verdict).toBe('favourable');
-    expect(d.decision.row).toBe('CAR-02');
-    expect(d.decision.inputs.find((i) => i.input === 'L')?.state).toBe('favourable');
+    expect(d.verdict).toBe('mixed');
+    expect(d.decision.row).toBe('CAR-99');
+    expect(d.decision.inputs.find((i) => i.input === 'L')?.state).toBe('challenging');
     for (const f of d.families) {
       const ranked = f.findings.filter(
         (x) => x.role !== 'modifier' && x.role !== 'counted-elsewhere',
@@ -234,13 +250,13 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('agrees with the overview on every domain verdict', async () => {
-    const { trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'overview' });
+    const { trace } = await run('chart_reading', { ...TENDULKAR, topic: 'overview' });
     const overview = trace?.overview as { domain: string; verdict: string; row: string }[];
     expect(overview.map((x) => x.domain)).toContain('marriage');
     for (const o of overview) {
       const topic = o.domain === 'personality' ? undefined : o.domain;
       if (topic === undefined) continue;
-      const d = (await run('chart_reading', { ...GORAKHPUR, topic })).trace?.domain as Domain;
+      const d = (await run('chart_reading', { ...TENDULKAR, topic })).trace?.domain as Domain;
       expect({ domain: o.domain, verdict: d.verdict, row: d.decision.row }).toEqual({
         domain: o.domain,
         verdict: o.verdict,
@@ -250,8 +266,8 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('keeps the compact trace short and lists only periods ahead', async () => {
-    const compact = await run('chart_reading', { ...GORAKHPUR, topic: 'career' });
-    const full = await run('chart_reading', { ...GORAKHPUR, topic: 'career', trace: 'full' });
+    const compact = await run('chart_reading', { ...TENDULKAR, topic: 'career' });
+    const full = await run('chart_reading', { ...TENDULKAR, topic: 'career', trace: 'full' });
     const size = (t?: Trace): number => JSON.stringify(t).length;
     expect(size(compact.trace)).toBeLessThan(12_000);
     expect(size(full.trace)).toBeGreaterThan(size(compact.trace));
@@ -263,23 +279,24 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('reports Mangal dosha by the classical rule and the popular one apart', async () => {
-    const { trace } = await run('chart_reading', { ...GORAKHPUR, topic: 'mangal_dosha' });
+    const { trace } = await run('chart_reading', { ...INDIRA, topic: 'mangal_dosha' });
     const m = trace?.mangalDosha as {
       classical: string;
       marsHouse: number;
       popular: { present: boolean; frames: string[] };
       source: string;
     };
-    // Mars in the 2nd from Libra Lagna: not a Mangal house by BPHS 80.47, but the popular
-    // reckoning from Venus finds it, and the trace keeps the two apart.
+    // Mars in the 2nd from the Lagna: not a Mangal house by BPHS 80.47, but the popular
+    // reckoning from the Moon finds it, and the trace keeps the two apart.
     expect(m.marsHouse).toBe(2);
     expect(m.classical).toBe('absent');
     expect(m.popular.present).toBe(true);
+    expect(m.popular.frames).toEqual(['Moon']);
     expect(m.source).toBe('BPHS 80.47');
   });
 
   it('lists only yogas that formed, and says how many were checked', async () => {
-    const { text, trace } = await run('yogas', GORAKHPUR);
+    const { text, trace } = await run('yogas', TENDULKAR);
     const y = trace?.yogas as { present: { name: string }[]; checked: number; absent?: unknown };
     expect(y.checked).toBeGreaterThan(y.present.length);
     expect(y.absent).toBeUndefined();
@@ -288,8 +305,8 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
 
   it('adds the koota scores to a match', async () => {
     const r = await run('match_charts', {
-      groom: GORAKHPUR,
-      bride: { date: '1984-03-02', time: '07:45', place: 'Lucknow, India' },
+      groom: TENDULKAR,
+      bride: INDIRA,
     });
     const m = (r.trace?.matches as { total: number; kootas: { score: number }[] }[])[0];
     expect(m?.kootas).toHaveLength(8);
@@ -299,7 +316,7 @@ describe('reasoning trace, 15 Sep 1982 10:10 Gorakhpur', () => {
   });
 
   it('gives transits a trace with only the conventions used, since it has no trace option', async () => {
-    const r = await run('transits', GORAKHPUR);
+    const r = await run('transits', TENDULKAR);
     expect(r.trace).toMatchObject({
       conventions: { ayanamsa: 'lahiri', node: 'mean', defaults: true },
     });
