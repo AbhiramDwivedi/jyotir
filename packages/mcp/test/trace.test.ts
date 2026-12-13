@@ -239,12 +239,21 @@ describe('reasoning trace, Tendulkar 24 Apr 1973 16:20 Mumbai', () => {
       for (const x of decided) expect(RUNG_ORDER.indexOf(x.rung)).toBe(top);
       for (const x of ranked.filter((y) => y.role === 'lower-rung'))
         expect(RUNG_ORDER.indexOf(x.rung)).toBeGreaterThan(top);
-      // An overridden finding names the exception that overrode it, and that exception decided.
+      // An overridden finding names the exception that overrode it, and that exception is in the
+      // same family, on the exception rung, cancelling that rule. A cancelling exception (here
+      // neecha-bhanga on Jupiter) can stand as a modifier: it sets the finding aside without
+      // deciding the family's state itself.
       for (const x of ranked.filter((y) => y.role === 'overridden')) {
         expect(x.overriddenBy).toBeDefined();
-        expect(decided.map((y) => y.rule)).toContain(x.overriddenBy);
+        const by = f.findings.find((y) => y.rule === x.overriddenBy);
+        expect(by?.rung).toBe('exception');
+        expect(['decided', 'modifier']).toContain(by?.role);
+        expect((by as { cancels?: string } | undefined)?.cancels ?? x.rule).toBe(x.rule);
       }
     }
+    // This chart has one: Jupiter's debilitation as karaka of work, cancelled by neecha-bhanga.
+    const overridden = d.families.flatMap((f) => f.findings).filter((x) => x.role === 'overridden');
+    expect(overridden.map((x) => x.overriddenBy)).toContain('career.karaka.neecha-bhanga@1');
     // The period the native is in now is marked.
     expect(d.periods.some((p) => (p as { now?: boolean }).now)).toBe(true);
   });
